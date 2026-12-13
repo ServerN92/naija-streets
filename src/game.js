@@ -13,24 +13,24 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=74f5491dbb';
-import * as C2 from './char2.js?v=74f5491dbb';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=74f5491dbb';
-import { createPhone } from './phone.js?v=74f5491dbb';
-import { createGuide } from './guide.js?v=74f5491dbb';
+import * as CLOCK from './clock.js?v=c6c7c22967';
+import * as C2 from './char2.js?v=c6c7c22967';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=c6c7c22967';
+import { createPhone } from './phone.js?v=c6c7c22967';
+import { createGuide } from './guide.js?v=c6c7c22967';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=74f5491dbb';
+import { createFootball } from './football.js?v=c6c7c22967';
 import { createHair } from './hair.js?v=d75e665983';
-import { createHome } from './home.js?v=74f5491dbb';
-import { createFarm } from './farm.js?v=74f5491dbb';
-import { createBusiness } from './business.js?v=74f5491dbb';
-import { createOnline } from './online.js?v=74f5491dbb';
-import { createPolice } from './police.js?v=74f5491dbb';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=74f5491dbb';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=74f5491dbb';
+import { createHome } from './home.js?v=c6c7c22967';
+import { createFarm } from './farm.js?v=c6c7c22967';
+import { createBusiness } from './business.js?v=c6c7c22967';
+import { createOnline } from './online.js?v=c6c7c22967';
+import { createPolice } from './police.js?v=c6c7c22967';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c6c7c22967';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c6c7c22967';
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='74f5491dbb';
+const BUILD='c6c7c22967';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
