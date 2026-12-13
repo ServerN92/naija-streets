@@ -164,7 +164,51 @@ export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {})
       for (const k of ['map', 'normalMap']) if (m[k]) m[k].anisotropy = maxAniso;
       if (m.alphaTest > 0) { m.transparent = false; m.depthWrite = true; }
       m.emissive = m.map ? new THREE.Color(0xffffff) : m.color.clone(); m.emissiveMap = m.map || null; m.emissiveIntensity = 0; } });   // the game lifts dark bodies at night with a little emissive (plain cloth in its own colour)
+  root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || Array.isArray(m)) return;
+    if (SKIN.test(m.name)) skinLook(m); else if (SCALP.test(m.name)) capLook(o); });
   return { root, meta, mats, info: skeletonInfo(root) };
+}
+
+// skin that reads as skin, not plastic: light wraps softly round the form with a warm glow where it turns away (what light
+// under real skin does), and a soft warm rim at the edges. One extra line of maths per light: cheap on phones.
+const SKIN = /_(body|head)_\d*$/, SCALP = /_scalp_\d*$/;
+function skinLook(m) {
+  if (m.userData.skinLook) return; m.userData.skinLook = 1;
+  m.roughness = Math.max(m.roughness, .58);
+  m.onBeforeCompile = sh => {
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;',
+        'vec3 irradiance = dotNL * directLight.color; float nlw = dot( geometryNormal, directLight.direction ); vec3 irrW = ( vec3( saturate( ( nlw + .3 ) / 1.3 ) ) + vec3( .17, .04, .0 ) * ( 1. - abs( nlw ) ) ) * directLight.color;')
+        .replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', 'reflectedLight.directDiffuse += irrW * BRDF_Lambert( material.diffuseColor );'))   // (the wrap is for the skin's colour only: the shine keeps the true light angle, or edges glow white)
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * vec3( 1., .8, .66 ) * pow( 1. - saturate( dot( normalize( normal ), normalize( vViewPosition ) ) ), 3. ) * .35;\n#include <opaque_fragment>');
+  };
+  m.customProgramCacheKey = () => 'skinLook2'; m.needsUpdate = true;
+}
+
+// a cut-low haircut cap: fine stubble grain instead of flat paint, and a hairline that fades into the skin instead of a
+// hard edge (each vertex's distance from the cap's edge, in rings, sets how much of it shows; alpha-hash = no sorting)
+function capLook(o) {
+  const g = o.geometry, m = o.material; if (!g || !g.index || m.userData.capLook) return; m.userData.capLook = 1;
+  const P = g.attributes.position, n = P.count, I = g.index.array, key = new Map(), id = new Int32Array(n);
+  for (let i = 0; i < n; i++) { const k = P.getX(i).toFixed(5) + ',' + P.getY(i).toFixed(5) + ',' + P.getZ(i).toFixed(5); if (!key.has(k)) key.set(k, key.size); id[i] = key.get(k); }   // weld seams: a uv seam is not the cap's edge
+  const E = new Map(), nb = Array.from({ length: key.size }, () => new Set());
+  for (let t = 0; t < I.length; t += 3) for (let e = 0; e < 3; e++) { const a = id[I[t + e]], b = id[I[t + (e + 1) % 3]]; if (a === b) continue; const k = a < b ? a + '_' + b : b + '_' + a; E.set(k, (E.get(k) || 0) + 1); nb[a].add(b); nb[b].add(a); }
+  const ring = new Float32Array(key.size).fill(99), q = [];
+  for (const [k, c] of E) if (c === 1) for (const v of k.split('_').map(Number)) if (ring[v] !== 0) { ring[v] = 0; q.push(v); }
+  for (let h = 0; h < q.length; h++) { const v = q[h]; if (ring[v] >= 3) continue; for (const w of nb[v]) if (ring[w] > ring[v] + 1) { ring[w] = ring[v] + 1; q.push(w); } }
+  const A = new Float32Array(n); for (let i = 0; i < n; i++) A[i] = Math.min(1, ring[id[i]] / 3);
+  g.setAttribute('capEdge', new THREE.BufferAttribute(A, 1));
+  m.alphaHash = true; m.transparent = false; m.depthWrite = true; m.roughness = .9;
+  g.computeBoundingBox(); const sz = g.boundingBox.getSize(new THREE.Vector3()), capK = 900 * .22 / Math.max(1e-6, sz.x, sz.y, sz.z);   // (a cap is about 22 cm across, whatever units the packed file uses)
+  m.onBeforeCompile = sh => {
+    sh.uniforms.capK = { value: capK };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float capEdge; varying float vCapEdge; varying vec3 vCapP;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvCapEdge = capEdge; vCapP = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vCapEdge; varying vec3 vCapP; uniform float capK;')
+      .replace('#include <alphahash_fragment>', 'float capN = fract( sin( dot( floor( vCapP * capK ), vec3( 12.9898, 78.233, 37.719 ) ) ) * 43758.5453 );\n'
+        + 'diffuseColor.rgb *= .75 + .7 * capN; diffuseColor.a *= smoothstep( .0, 1., vCapEdge ) * ( .78 + .22 * capN );\n#include <alphahash_fragment>');
+  };
+  m.customProgramCacheKey = () => 'capLook1'; m.needsUpdate = true;
 }
 
 // body shape for a woman: 0 slim (as she comes) .. 1 thick. Bust forward, hips wider, a fuller bottom and thighs. Works on the

@@ -12,6 +12,8 @@ WFACE = ([T('measure-neck-circ-incr', .2), T('head-oval', .4), T('head-fat-decr'
           T('eyebrows-trans-up', .2), T('eyebrows-angle-up', .15)]
          + LRw('eye-scale-decr', .18) + LRw('eye-height2-decr', .2) + LRw('eye-height1-decr', .1) + LRw('eye-height3-decr', .1) + LRw('eye-eyefold-down', .2)
          + LRw('cheek-bones-incr', .3) + LRw('cheek-volume-decr', .1) + LRw('eye-corner1-up', .15) + LRw('eye-bag-decr', .5))
+# the same clearer definition for the women, kept soft: cheekbones, a cleaner nose, a little chin; no square jaw
+WFACE = WFACE + [T('chin-prominent-incr', .15), T('nose-scale-horiz-decr', .1), T('nose-hump-decr', .15), T('eyebrows-trans-forward', .1)] + LRw('cheek-inner-decr', .15) + LRw('cheek-bones-incr', .15)
 BROW_BAND = (.0018, .0046)   # (her brows thin and shaped, not a man's)
 W_SKIN_LIFT = 1.5
 LOOK2 = {   # her hair (as build_women.LOOK)

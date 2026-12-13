@@ -40,6 +40,12 @@ FACE2 = {   # nine different men, not brothers: head shape, nose, lips, jaw, bro
                         T('mouth-scale-horiz-incr', .15)]),
 }
 # skin from deep to light brown, so the nine read as nine (SKIN in women_lib: deep, dark, medium, caramel, fair; 'brown' in men_lib)
+# the look he picked (December 2026, "B strong"): clear jaw and brow, slimmer cheeks, cleaner nose; on top of each man's own face
+APPEAL_B = ([T('head-fat-decr', .3), T('chin-prominent-incr', .35), T('chin-bones-incr', .3), T('eyebrows-trans-forward', .35), T('forehead-nubian-incr', .3),
+             T('nose-scale-horiz-decr', .1), T('nose-hump-decr', .2), T('mouth-cupidsbow-incr', .4), T('neck-scale-horiz-incr', .2),
+             T('head-square', .3), T('chin-width-incr', .2), T('eyebrows-angle-down', .2), T('mouth-scale-depth-incr', .2)]
+            + LRt('cheek-volume-decr', .25) + LRt('cheek-bones-incr', .3) + LRt('eye-height2-decr', .15))
+for _n in list(FACE2): FACE2[_n] = FACE2[_n] + APPEAL_B
 TONE2 = {'Tunde': 'brown', 'Emeka': 'caramel', 'Dayo': 'medium', 'Chidi': 'dark', 'Musa': 'caramel', 'Femi': 'medium', 'Segun': 'brown', 'Baba Sule': 'medium', 'Sgt Okon': 'dark'}
 if 'MEN' in globals():
     for _n, _t in TONE2.items():
