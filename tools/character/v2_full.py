@@ -16,6 +16,7 @@ try:
     exec(compile(open(ld, encoding='utf8').read(), os.path.basename(ld), 'exec'), globals())
     exec(compile(open(os.path.join(R0, 'efcc_cloth.py'), encoding='utf8').read(), 'efcc_cloth.py', 'exec'), globals())
     exec(compile(open(os.path.join(M0, 'men_v2.py'), encoding='utf8').read(), 'men_v2.py', 'exec'), globals())
+    exec(compile(open(os.path.join(R0, 'face_units.py'), encoding='utf8').read(), 'face_units.py', 'exec'), globals())
     if not male: exec(compile(open(os.path.join(W0, 'women_v2.py'), encoding='utf8').read(), 'women_v2.py', 'exec'), globals())
     if male: EXP_M = os.path.join(M0, 'export_v2')
     else: EXP = os.path.join(W0, 'export_v2')

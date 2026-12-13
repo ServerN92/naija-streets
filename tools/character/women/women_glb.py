@@ -105,6 +105,7 @@ class Part:
         self.JI, self.JW = g('JI'), g('JW')
         self.uv = {k[len(key) + 4:]: z[k] for k in z.files if k.startswith(key + '_UV_')}
         self.attr = {k[len(key) + 3:]: z[k] for k in z.files if k.startswith(key + '_A_')}
+        self.keys = {k[len(key) + 3:]: z[k] for k in sorted(z.files) if k.startswith(key + '_K_')}
     def faces(self): return [self.L[s:s + t].tolist() for s, t in zip(self.LS, self.LT)]
 
 def weld(part, corner_uvs, extra_v=None, polys=None):
@@ -189,8 +190,10 @@ class Woman:
             for k, v in attrs.items(): a[k] = g.acc(np.asarray(v, np.float32), {1: 'SCALAR', 2: 'VEC2', 3: 'VEC3', 4: 'VEC4'}[1 if v.ndim == 1 else v.shape[1]], 34962)
             a['JOINTS_0'] = g.acc(d['JI'].astype(np.uint8), 'VEC4', 34962); a['WEIGHTS_0'] = g.acc(d['JW'].astype(np.float32), 'VEC4', 34962)
             it = T.astype(np.uint16 if len(d['P']) < 65536 else np.uint32).ravel()
-            out.append(dict(attributes=a, indices=g.acc(it, 'SCALAR', 34963), material=mat))
-        g.js['meshes'].append(dict(name=name, primitives=out))
+            pr = dict(attributes=a, indices=g.acc(it, 'SCALAR', 34963), material=mat)
+            if d.get('K'): pr['targets'] = [dict(POSITION=g.acc(gl(K), 'VEC3', 34962, minmax=True)) for K in d['K'].values()]; tn = list(d['K'])
+            out.append(pr)
+        g.js['meshes'].append(dict(name=name, primitives=out, **(dict(extras=dict(targetNames=tn)) if any('targets' in p for p in out) else {})))
         n = g.node(name=name, mesh=len(g.js['meshes']) - 1, skin=0, extras=extras)
         g.js['nodes'][self.char]['children'].append(n); return n
 
@@ -203,6 +206,7 @@ class Woman:
             if uv_fn: uvs = uv_fn(part)
             else: uvs = [part.uv[u] if u in part.uv else np.zeros((len(part.L), 2), np.float32) for u in uvmaps]
             d, T = weld(part, uvs, extra_v=extra, polys=polys)
+            if part.keys: d['K'] = {nm: K[d['src']] for nm, K in part.keys.items()}
             attrs = {}
             for i, u in enumerate(d['UV']): attrs[f'TEXCOORD_{i}'] = np.stack([u[:, 0], 1 - u[:, 1]], 1)
             if extra is not None:   # which outfits cover each vertex, as bytes in a second colour set (gltfpack keeps it; the game reads it back)

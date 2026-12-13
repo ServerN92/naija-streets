@@ -71,6 +71,7 @@ def build2w(name, x):
             for sl in o.material_slots: mh.data.materials.append(sl.material)
             bpy.data.objects.remove(o, do_unlink=True)
     h, eo = native_head(name); eye_mats(name)
+    if 'face_keys' in globals(): face_keys(name)   # blink, mouth_open, smile (face_units.py)
     if kind in ('dl', 'mh'): head_scalp(name, front=.052)
     if kind == 'dl':
         hh = bpy.data.objects[src]; hh.hide_render = False; hh.hide_set(False); fit(hh, name, **opt); to_head(hh, name)

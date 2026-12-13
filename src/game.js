@@ -13,24 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=22ee5f45bd';
-import * as C2 from './char2.js?v=22ee5f45bd';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=22ee5f45bd';
-import { createPhone } from './phone.js?v=22ee5f45bd';
-import { createGuide } from './guide.js?v=22ee5f45bd';
+import * as CLOCK from './clock.js?v=94b3ed847c';
+import * as C2 from './char2.js?v=94b3ed847c';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=94b3ed847c';
+import { createPhone } from './phone.js?v=94b3ed847c';
+import { createGuide } from './guide.js?v=94b3ed847c';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=22ee5f45bd';
+import { createFootball } from './football.js?v=94b3ed847c';
 import { createHair } from './hair.js?v=d75e665983';
-import { createHome } from './home.js?v=22ee5f45bd';
-import { createFarm } from './farm.js?v=22ee5f45bd';
-import { createBusiness } from './business.js?v=22ee5f45bd';
-import { createOnline } from './online.js?v=22ee5f45bd';
-import { createPolice } from './police.js?v=22ee5f45bd';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=22ee5f45bd';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=22ee5f45bd';
+import { createFaces } from './face.js?v=0';
+import { createHome } from './home.js?v=94b3ed847c';
+import { createFarm } from './farm.js?v=94b3ed847c';
+import { createBusiness } from './business.js?v=94b3ed847c';
+import { createOnline } from './online.js?v=94b3ed847c';
+import { createPolice } from './police.js?v=94b3ed847c';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=94b3ed847c';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=94b3ed847c';
+const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='22ee5f45bd';
+const BUILD='94b3ed847c';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -1621,7 +1623,7 @@ function castSit(id){ const C=PEOPLE.casts[id]; if(!C) return null; if(C._sit!==
 const townCasts=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&k!=='schoolboy');
 function setPerson(id,at,clip,list){ const C=PEOPLE.casts[id]; if(!C||!clip) return null; const inner=cloneCast(C), root=new THREE.Group(); root.scale.setScalar(C.sc); root.add(inner); inner.position.y=C.y0;
   root.position.set(at.x,at.y||0,at.z); root.rotation.y=at.yaw||0; scene.add(root); const mixer=new THREE.AnimationMixer(inner), a=mixer.clipAction(clip); a.play(); a.time=Math.random()*clip.duration;
-  root.traverse(o=>{ if(o.isMesh){ o.castShadow=Q.shadows; o.layers.set(1); } }); const f={root,mixer}; list.push(f); return f; }
+  root.traverse(o=>{ if(o.isMesh){ o.castShadow=Q.shadows; o.layers.set(1); } }); const f={root,mixer,clip:clip.name}; FACES.on(inner,f); list.push(f); return f; }
 function airportFolk(dt,d){ const S=this&&this.seats?this:SETS.find(q=>q.name==='set_airport'); if(!S||!S.seats) return;
   if(d<S.detailDist&&!S.peopleIn&&PEOPLE.n){ const ids=townCasts(); if(!ids.length) return; S.peopleIn=true; const R=mulberry32(77), seats=S.seats.slice(); const nSit=Q.npc>=24?44:Q.npc>=14?30:18;
     for(let i=0;i<nSit&&seats.length;i++){ const k=(R()*seats.length)|0, st=seats.splice(k,1)[0], id=ids[(R()*ids.length)|0], clip=castSit(id); if(!clip) continue; setPerson(id,{x:st.x,y:0,z:st.z,yaw:st.yaw},clip,S.folk); }
@@ -3019,6 +3021,7 @@ try{
   const act={idle:mixer.clipAction(inPlace(CL[0])),walk:mixer.clipAction(inPlace(CL[1])),run:mixer.clipAction(inPlace(CL[2])),car:mixer.clipAction(CL[3])};
   act.car.setLoop(THREE.LoopOnce,1); act.car.clampWhenFinished=true;
   for(const k of ['idle','walk','run']){ act[k].play(); act[k].setEffectiveWeight(k==='idle'?1:0); }
+  FACES.on(cObj,null,{look:false});
   hero={root,mixer,act,w:{idle:1,walk:0,run:0,text:0,phone:0,fight:0},ov:null,carT:0,hips:hips||cObj,cObj,hipsRest:hips?hips.position.clone():null,still:0,fid:null,rest:snapRest(cObj)};
   scene.remove(rig.root); rig={root}; scene.add(root); WALK_V=1.7; RUN_V=4.9; { let l2=null; try{ l2=localStorage.getItem('naija-look2'); }catch(e){} if(isF()||(PROFILE&&l2!=='me')) root.visible=false; }   // you appear once your own person (Tunde, Amaka, Ada) is on
 }catch(e){ console.warn('Character files could not load, using the built-in model.',e); }
@@ -3331,7 +3334,7 @@ let SPEAKERS=null;
 // people talk out loud (recorded Pidgin lines, assets/sounds say_*): a family per kind of line, women's lines in say_*_f
 const SAYV={t:0};
 function sayAt(p,fam,gain=1){ if(!SND||!p||T0-SAYV.t<.8) return; const f=p.cast&&CAST[p.cast]&&CAST[p.cast].f&&SND.has(fam+'_f')?fam+'_f':fam; if(!SND.has(f)) return; SAYV.t=T0;
-  SND.play(f,{x:p.x,z:p.z,y:1.6,b:'voice',ref:4,gain,rate:.97+Math.random()*.06}); }
+  SND.play(f,{x:p.x,z:p.z,y:1.6,b:'voice',ref:4,gain,rate:.97+Math.random()*.06}); if(p.body) FACES.talk(p.body.inner,1.4); }
 function musTick(x,z,h,inside){ if(!SND||!SND.SONGS.length) return;
   // channel 0: home radio, else your vehicle's radio, else the cab you ride in
   const dv=mode==='drive'&&drive.v?drive.v:null, ty=dv?dv.type:'';
@@ -4431,7 +4434,7 @@ const FROM_START=new Set(['start_walk','hail','no','argue']);
 function makeBody(id){ const C=PEOPLE.casts[id], inner=cloneCast(C), root=new THREE.Group(); root.rotation.order='YXZ'; root.scale.setScalar(C.sc); root.add(inner); inner.position.y=C.y0; root.visible=false; scene.add(root);
   let hips=null; inner.traverse(o=>{ if(!hips&&o.isBone&&/Hips$/.test(o.name)) hips=o; });
   if(CAST[id]&&CAST[id].tray&&C.v2) trayOn(inner);   // (the old hawker had her tray in her own mesh)
-  const b={id,root,inner,hips,mixer:new THREE.AnimationMixer(inner),acts:{},cur:null,clip:null,seq:-1,oy:0,acc:0,p:null,slot:bodySlot++}; BODIES.push(b); return b; }
+  const b={id,root,inner,hips,mixer:new THREE.AnimationMixer(inner),acts:{},cur:null,clip:null,seq:-1,oy:0,acc:0,p:null,slot:bodySlot++}; BODIES.push(b); FACES.on(inner,b); return b; }
 // a hawker's enamel tray of tomatoes, sat level on top of the head (the Head bone carries it, so it moves with her)
 let TRAY=null;
 function trayOn(inner){ let head=null; inner.traverse(o=>{ if(!head&&o.isBone&&/Head$/.test(o.name)) head=o; }); if(!head) return;
@@ -10980,7 +10983,7 @@ function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-last
   T0+=dt; warm++;
   try{ simulate(dt); }catch(e){ reportErr(e); }
   if(ON&&started) try{ ON.frame(dt); }catch(e){ reportErr(e); }
-  try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); renderFrame(dt); if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
+  try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
   if(started&&!ctxLost&&!document.hidden){ if(raw>250){ perfAcc=perfN=0; perfIv.length=0; return; }   // back from another app: don't count that gap
     perfAcc+=raw; perfN++; perfIv.push(raw); if(perfN>=40){ const avg=perfAcc/perfN; perfAcc=perfN=0; prCool-=.7; tuneResolution(avg,perfIv); perfIv.length=0; } } }
 // the farm: its own module, given what it needs from the game

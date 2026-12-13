@@ -44,6 +44,12 @@ def grab(o, origin, bone_index, keep_masks=(), attrs=()):
         out = dict(V=V.astype(np.float32), L=L, LS=LS, LT=LT, MI=MI, N=N.astype(np.float32))
         for uv in me.uv_layers:
             a = np.zeros(nl * 2, np.float32); uv.data.foreach_get('uv', a); out['UV_' + uv.name] = a.reshape(-1, 2)
+        ks = o.data.shape_keys
+        if ks and len(ks.key_blocks) > 1 and len(o.data.vertices) == n:   # shape keys (the face's blink, mouth, smile) as deltas, in world axes
+            b0 = np.zeros(n * 3, np.float32); ks.key_blocks[0].data.foreach_get('co', b0)
+            for kb in ks.key_blocks[1:]:
+                a = np.zeros(n * 3, np.float32); kb.data.foreach_get('co', a)
+                out['K_' + kb.name] = ((a - b0).reshape(-1, 3) @ M[:3, :3].T).astype(np.float32)
         for nm in attrs:
             at = me.attributes.get(nm)
             if at and at.domain == 'POINT' and at.data_type == 'FLOAT':

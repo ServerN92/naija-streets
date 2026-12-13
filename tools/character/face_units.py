@@ -4,7 +4,7 @@ import bpy, os
 from mathutils import Vector, kdtree
 MPFB_DATA = r'C:\Users\user\AppData\Roaming\Blender Foundation\Blender\5.3\extensions\blender_org\mpfb\data'
 FACE_UNITS = {'blink': [('eye-left-closure', 1.), ('eye-right-closure', 1.)],
-              'mouth_open': [('mouth-open', .75)],
+              'mouth_open': [('mouth-open', .4)],
               'smile': [('mouth-corner-puller', .7)]}
 
 def face_keys(name, race='african'):
@@ -19,6 +19,10 @@ def face_keys(name, race='african'):
     for v in h.data.vertices:
         co, i, d = kd.find(mw @ v.co); idx.append(i); worst = max(worst, d)
     if not h.data.shape_keys: h.shape_key_add(name='Basis', from_mix=False)
+    zs = [(mw @ v.co).z for v in h.data.vertices]; z0 = min(zs)
+    def sm(x, a, b):
+        t = max(0., min(1., (x - a) / (b - a))); return t * t * (3 - 2 * t)
+    seam = [sm(z, z0 + .006, z0 + .04) for z in zs]   # nothing moves at the cut along the neck (the body's side of it can't follow)
     for key, parts in FACE_UNITS.items():
         D = [Vector() for _ in idx]
         for unit, w in parts:
@@ -30,8 +34,38 @@ def face_keys(name, race='african'):
                 body.shape_key_remove(kb)
             for k, i in enumerate(idx): D[k] += V1[i] - V0[i]
         s = h.shape_key_add(name=key, from_mix=False)
-        for k, v in enumerate(h.data.vertices): s.data[k].co = v.co + inv @ D[k]
+        for k, v in enumerate(h.data.vertices): s.data[k].co = v.co + inv @ (D[k] * seam[k])
         s.value = 0.
     mx = {kb.name: round(max((kb.data[k].co - h.data.vertices[k].co).length for k in range(len(idx))), 4) for kb in h.data.shape_keys.key_blocks[1:]}
+    mouth_dark(name, h)
     log('face keys', name, 'match', round(worst, 5), mx)
     return h
+
+def mouth_dark(name, h):
+    """the inside of the mouth painted dark (there are no teeth or tongue): the head's vertices behind the lips, between
+    the corners, from the lips' own mask; mixed into the skin material as 'mk_mouth'"""
+    me = h.data; mw = h.matrix_world; HV = [mw @ v.co for v in me.vertices]
+    la = me.attributes.get('mk_lips'); LV = [la.data[k].value for k in range(len(HV))] if la else [0.] * len(HV)
+    lp = [p for p, v in zip(HV, LV) if v > .3]
+    if not lp: log('mouth dark', name, 'no lips'); return
+    mx = sum(p.x for p in lp) / len(lp); front = min(p.y for p in lp)
+    zt, zb = max(p.z for p in lp), min(p.z for p in lp); hw = max(abs(p.x - mx) for p in lp)
+    def sm(x, a, b):
+        t = max(0., min(1., (x - a) / (b - a))); return t * t * (3 - 2 * t)
+    vals = []
+    for p, lv in zip(HV, LV):
+        d = sm(p.y, front + .004, front + .009) * (1 - sm(abs(p.x - mx), hw * .7, hw * .95)) * sm(p.z, zb - .008, zb - .003) * (1 - sm(p.z, zt + .003, zt + .008))
+        vals.append(float(d * (1 - min(1., lv * 1.5))))
+    a = me.attributes.get('mk_mouth') or me.attributes.new('mk_mouth', 'FLOAT', 'POINT'); a.data.foreach_set('value', vals)
+    m = h.material_slots[0].material if h.material_slots else None
+    if m and not any(getattr(n, 'attribute_name', '') == 'mk_mouth' for n in m.node_tree.nodes):
+        nt = m.node_tree; L = nt.links; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+        cur = b.inputs['Base Color'].links[0].from_socket
+        at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'mk_mouth'; at.attribute_type = 'GEOMETRY'
+        n = nt.nodes.new('ShaderNodeMix'); n.data_type = 'RGBA'; n.blend_type = 'MIX'
+        L.new(at.outputs['Fac'], next(i for i in n.inputs if i.name == 'Factor' and i.type == 'VALUE'))
+        L.new(cur, next(i for i in n.inputs if i.name == 'A' and i.type == 'RGBA')); next(i for i in n.inputs if i.name == 'B' and i.type == 'RGBA').default_value = (.035, .014, .014, 1)
+        o = next(o for o in n.outputs if o.type == 'RGBA'); L.new(o, b.inputs['Base Color'])
+        sc = b.inputs.get('Subsurface Color')
+        if sc is not None and sc.is_linked: L.new(o, sc)
+    log('mouth dark', name, sum(1 for v in vals if v > .5), 'verts')

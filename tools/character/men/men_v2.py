@@ -212,6 +212,7 @@ def build2(name, x):
         if o.get('nw') == name: bpy.data.objects.remove(o, do_unlink=True)
     r, b = make_man2(name, x=x, clothes=PREVIEW_WEAR_M)
     h, eo = native_head(name); eye_mats(name)
+    if 'face_keys' in globals(): face_keys(name)   # blink, mouth_open, smile (face_units.py)
     kind, src = P['hair']
     if kind == 'cap': haircut(name, src)
     elif kind == 'dl':
