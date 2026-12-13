@@ -52,10 +52,11 @@ def mouth_dark(name, h):
     zt, zb = max(p.z for p in lp), min(p.z for p in lp); hw = max(abs(p.x - mx) for p in lp)
     def sm(x, a, b):
         t = max(0., min(1., (x - a) / (b - a))); return t * t * (3 - 2 * t)
-    vals = []
-    for p, lv in zip(HV, LV):
-        d = sm(p.y, front + .004, front + .009) * (1 - sm(abs(p.x - mx), hw * .7, hw * .95)) * sm(p.z, zb - .008, zb - .003) * (1 - sm(p.z, zt + .003, zt + .008))
-        vals.append(float(d * (1 - min(1., lv * 1.5))))
+    vals = []; nm = mw.to_3x3().inverted().transposed(); c = Vector((mx, front + .025, (zt + zb) / 2))
+    for v, p, lv in zip(me.vertices, HV, LV):
+        d = sm(p.y, front + .004, front + .009) * (1 - sm(abs(p.x - mx), hw * .6, hw * .85)) * sm(p.z, zb - .008, zb - .003) * (1 - sm(p.z, zt + .003, zt + .008))
+        n = (nm @ v.normal).normalized(); inward = n.dot((c - p).normalized())   # the mouth's own inside faces its middle; the cheek's skin faces out
+        vals.append(float(d * sm(inward, .05, .35) * (1 - min(1., lv * 1.5))))
     a = me.attributes.get('mk_mouth') or me.attributes.new('mk_mouth', 'FLOAT', 'POINT'); a.data.foreach_set('value', vals)
     m = h.material_slots[0].material if h.material_slots else None
     if m and not any(getattr(n, 'attribute_name', '') == 'mk_mouth' for n in m.node_tree.nodes):
