@@ -18,8 +18,11 @@ def face_keys(name, race='african'):
     idx = []; worst = 0.
     for v in h.data.vertices:
         co, i, d = kd.find(mw @ v.co); idx.append(i); worst = max(worst, d)
+    n0 = len(h.data.vertices)
+    if not h.data.shape_keys:
+        mouth_dark(name, h); mouth_pocket(name, h)   # (before the shape keys: new geometry can't be added under them)
     if not h.data.shape_keys: h.shape_key_add(name='Basis', from_mix=False)
-    zs = [(mw @ v.co).z for v in h.data.vertices]; z0 = min(zs)
+    zs = [(mw @ v.co).z for v in h.data.vertices[:n0]]; z0 = min(zs)
     def sm(x, a, b):
         t = max(0., min(1., (x - a) / (b - a))); return t * t * (3 - 2 * t)
     seam = [sm(z, z0 + .006, z0 + .04) for z in zs]   # nothing moves at the cut along the neck (the body's side of it can't follow)
@@ -34,10 +37,9 @@ def face_keys(name, race='african'):
                 body.shape_key_remove(kb)
             for k, i in enumerate(idx): D[k] += V1[i] - V0[i]
         s = h.shape_key_add(name=key, from_mix=False)
-        for k, v in enumerate(h.data.vertices): s.data[k].co = v.co + inv @ (D[k] * seam[k])
+        for k, v in enumerate(h.data.vertices): s.data[k].co = v.co + (inv @ (D[k] * seam[k]) if k < n0 else Vector())
         s.value = 0.
     mx = {kb.name: round(max((kb.data[k].co - h.data.vertices[k].co).length for k in range(len(idx))), 4) for kb in h.data.shape_keys.key_blocks[1:]}
-    mouth_dark(name, h)
     log('face keys', name, 'match', round(worst, 5), mx)
     return h
 
@@ -70,3 +72,38 @@ def mouth_dark(name, h):
         sc = b.inputs.get('Subsurface Color')
         if sc is not None and sc.is_linked: L.new(o, sc)
     log('mouth dark', name, sum(1 for v in vals if v > .5), 'verts')
+
+def mouth_pocket(name, h):
+    """a small dark pocket inside the mouth (the head has no inside of its own: an open mouth showed the back of the face
+    skin). Part of the head mesh, on the Head bone, its uvs on one dark-painted point so the bake colours it dark."""
+    import bmesh
+    me = h.data; mw = h.matrix_world; mwi = mw.inverted()
+    la = me.attributes.get('mk_lips'); ma = me.attributes.get('mk_mouth')
+    if not la or not ma: return
+    HV = [mw @ v.co for v in me.vertices]; LV = [d.value for d in la.data]; MV = [d.value for d in ma.data]
+    lp = [p for p, v in zip(HV, LV) if v > .3]
+    if not lp: return
+    mx = sum(p.x for p in lp) / len(lp); front = min(p.y for p in lp); zt, zb = max(p.z for p in lp), min(p.z for p in lp); hw = max(abs(p.x - mx) for p in lp)
+    dark = max(range(len(MV)), key=lambda k: MV[k])
+    uvl = me.uv_layers.active; duv = None
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            if me.loops[li].vertex_index == dark: duv = tuple(uvl.data[li].uv); break
+        if duv: break
+    if duv is None: return
+    bm = bmesh.new(); bm.from_mesh(me); n_before = len(bm.verts)
+    c = Vector((mx, front + .024, (zt + zb) / 2 - .002))
+    res = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.)
+    rx, ry, rz = hw * .78, .015, (zt - zb) * .75 + .004
+    for v in res['verts']: v.co = mwi @ Vector((c.x + v.co.x * rx, c.y + v.co.y * ry, c.z + v.co.z * rz))
+    uv = bm.loops.layers.uv.active
+    for f in {f for v in res['verts'] for f in v.link_faces}:
+        f.material_index = 0
+        for l in f.loops: l[uv].uv = duv
+    bm.to_mesh(me); bm.free(); me.update()
+    new = list(range(n_before, len(me.vertices)))
+    g = h.vertex_groups.get('mixamorig:Head') or h.vertex_groups.new(name='mixamorig:Head'); g.add(new, 1., 'REPLACE')
+    a = me.attributes.get('mk_mouth'); vals = [d.value for d in a.data]
+    for k in new: vals[k] = 1.
+    a.data.foreach_set('value', vals)
+    log('mouth pocket', name, len(new), 'verts')
