@@ -17,7 +17,7 @@ W_SKIN_LIFT = 1.5
 LOOK2 = {   # her hair (as build_women.LOOK)
     'Amaka': ('dl', 'HAIR_cornrows', dict(scale=1.0, lift=.006)), 'Ada': ('dl', 'HAIR_afro', dict(width=.30, lift=.03)), 'Chioma': ('mh', 'ponytail01', {}),
     'Bisi': ('mh', 'long01', {}), 'Kemi': ('mh', 'short02', {}), 'Funmi': ('mh', 'bob02', {}), 'Mama Nkechi': ('gele', None, {}), 'Iya Basira': ('scarf', None, {}),
-    'Sgt Halima': ('dl', 'HAIR_bun', dict(scale=1.0, lift=.004)),
+    'Sgt Halima': ('dl', 'HAIR_cornrows', dict(scale=1.0, lift=.006)),   # (neat, pulled back: a sergeant; the bun styles put strands across her face)
 }
 
 def to_head(h, name):
