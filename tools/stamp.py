@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = {'index.html': ROOT / 'index.html', 'game': ROOT / 'src' / 'game.js'}
 PATTERNS = {
     'index.html': [r'(<meta name="ns-build" content=")([^"]*)(")', r'(src/game\.js\?v=)([^"]*)(")'],
-    'game': [r"(const BUILD=')([^']*)(')", r"(\./clock\.js\?v=)([^']*)(')", r"(\./mapview\.js\?v=)([^']*)(')", r"(\./char2\.js\?v=)([^']*)(')", r"(\./skater\.js\?v=)([^']*)(')", r"(\./phone\.js\?v=)([^']*)(')", r"(\./guide\.js\?v=)([^']*)(')", r"(\./farm\.js\?v=)([^']*)(')", r"(\./online\.js\?v=)([^']*)(')", r"(\./business\.js\?v=)([^']*)(')", r"(\./park\.js\?v=)([^']*)(')", r"(\./police\.js\?v=)([^']*)(')", r"(\./football\.js\?v=)([^']*)(')", r"(\./home\.js\?v=)([^']*)(')"],
+    'game': [r"(const BUILD=')([^']*)(')", r"(\./clock\.js\?v=)([^']*)(')", r"(\./mapview\.js\?v=)([^']*)(')", r"(\./char2\.js\?v=)([^']*)(')", r"(\./skater\.js\?v=)([^']*)(')", r"(\./phone\.js\?v=)([^']*)(')", r"(\./guide\.js\?v=)([^']*)(')", r"(\./farm\.js\?v=)([^']*)(')", r"(\./online\.js\?v=)([^']*)(')", r"(\./business\.js\?v=)([^']*)(')", r"(\./park\.js\?v=)([^']*)(')", r"(\./police\.js\?v=)([^']*)(')", r"(\./football\.js\?v=)([^']*)(')", r"(\./home\.js\?v=)([^']*)(')", r"(\./hair\.js\?v=)([^']*)(')", r"(\./face\.js\?v=)([^']*)(')"],
 }
 
 def neutral(text, key):
