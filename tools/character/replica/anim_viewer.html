@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#8d9aa6}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.js/build/three.module.js","three/addons/":"./three.js/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { prepChar, setOutfit, outfitCount, skeletonInfo, retargetClip } from './game/src/char2.js';
+import { createHair } from './game/src/hair.js';
+import { createFaces } from './game/src/face.js';
+const q = new URLSearchParams(location.search), file = q.get('p'), W = +(q.get('w') || 420), H = +(q.get('h') || 760), clipName = q.get('clip') || 'v2_walk', T = +(q.get('t') || .3), side = +(q.get('side') || .5);
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; document.body.appendChild(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x8d9aa6);
+S.add(new THREE.HemisphereLight(0xffffff, 0x667788, 1.2)); const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(1.5, 3, 2.5); S.add(d);
+const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const K = new KTX2Loader().setTranscoderPath('./three.js/examples/jsm/libs/basis/').detectSupport(R); L.setKTX2Loader(K);
+const mv = await L.loadAsync('./game/assets/people/moves2.glb'); const MS = skeletonInfo(mv.scene);
+L.load((q.get('d') || './game/assets/people/') + file + '.glb', g => {
+  const { root, meta } = prepChar(g, { layer: null, shadows: false }); setOutfit(root, 0); S.add(root);
+  const D = skeletonInfo(root); const src = mv.animations.find(a => a.name === clipName); const clip = retargetClip(src, MS, D, { norm: true });
+  const mixer = new THREE.AnimationMixer(root); const act = mixer.clipAction(clip); act.play(); mixer.setTime(T * clip.duration);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), h = box.max.y - box.min.y;
+  const cam = new THREE.PerspectiveCamera(28, W / H, .05, 100); cam.position.set(c.x + Math.sin(side) * h * 2.2, c.y + h * .05, c.z + Math.cos(side) * h * 2.2); cam.lookAt(c);
+  R.render(S, cam); window.__done = { h: +h.toFixed(2), dur: clip.duration };
+}, undefined, e => { window.__done = { err: String(e) }; });
+</script></body></html>
