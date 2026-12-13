@@ -31,6 +31,21 @@ export function createHair(A) {
   function own(root, on, scalpOff) { const s = root.userData.outfitChar || '-';   // a woman's dark scalp cap stays under a style (it hides the skin between the strands); a man's cut goes
     root.traverse(o => { let m; if ((m = /^hair~([0-9a-z]*)~/.exec(o.name)) && !o.userData.hairx) { o.userData.hairOff = !on; o.visible = on && !m[1].includes(s); } else if (/^scalp/.test(o.name)) o.visible = on || !scalpOff; }); }
   function clear(root) { const gone = []; root.traverse(o => { if (o.userData.hairx) gone.push(o); }); for (const o of gone) o.parent.remove(o); }
+  // one hair mesh, skinned to the person's Head bone (and Spine2 below the neck for long hair)
+  function bindOn(root, body, d, fit, long, neck, hairList) {
+    const geo = d.geo.clone(), P = geo.attributes.position, n = P.count, k = fit.k, ax = fit.a[0], ay = fit.a[2], az = -fit.a[1];   // Blender x,y,z -> game x,z,-y
+    const bones = body.skeleton.bones, hi = bones.findIndex(b => /Head$/.test(b.name)), si = bones.findIndex(b => /Spine2$/.test(b.name));
+    const JI = new Uint16Array(n * 4), JW = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { const x = P.getX(i) * k + ax, y = P.getY(i) * k + ay, z = P.getZ(i) * k + az; P.setXYZ(i, x, y, z);
+      const w = long && si >= 0 ? Math.min(1, Math.max(0, (y - (neck - .1)) / .14)) : 1;
+      JI[i * 4] = hi; JI[i * 4 + 1] = si >= 0 ? si : hi; JW[i * 4] = w; JW[i * 4 + 1] = 1 - w; }
+    P.needsUpdate = true; geo.applyMatrix4(body.matrix.clone().invert());   // into the body's own (quantized) space: the skin's bind matrices were made for that space (gltfpack), not for metres
+    geo.setAttribute('skinIndex', new THREE.BufferAttribute(JI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(JW, 4)); geo.computeBoundingSphere();
+    const mesh = new THREE.SkinnedMesh(geo, d.mat); mesh.name = `hair~${hairList}~x`; mesh.userData.hairx = 1; mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = true; mesh.layers.mask = body.layers.mask;
+    body.parent.add(mesh); mesh.bind(body.skeleton, new THREE.Matrix4());   // the hair is in the person's own rest frame (metres), the frame the skin's bind matrices expect; the body itself is quantized and carries its own bind
+    mesh.visible = !(hairList && root.userData.outfitChar && hairList.includes(root.userData.outfitChar));
+    return mesh;
+  }
   // put a style on a person's body (root: the cloned person; pid: who they are). style null: their own hair back
   async function apply(root, pid, style) {
     if (!root) return false; await load().catch(() => null); if (!H.J) return false;
@@ -48,17 +63,12 @@ export function createHair(A) {
     let body = null, hairList = ''; root.traverse(o => { if (!body && o.isSkinnedMesh && o.skeleton) body = o; const m = /^hair~([0-9a-z]*)~/.exec(o.name); if (m) hairList = m[1]; });
     if (!body) return false;
     const fit = H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid] ? { k: 1, a: [0, 0, 0] } : s.fits[pid];
-    const geo = d.geo.clone(), P = geo.attributes.position, n = P.count, k = fit.k, ax = fit.a[0], ay = fit.a[2], az = -fit.a[1];   // Blender x,y,z -> game x,z,-y
-    const bones = body.skeleton.bones, hi = bones.findIndex(b => /Head$/.test(b.name)), si = bones.findIndex(b => /Spine2$/.test(b.name)), neck = per.neck;
-    const JI = new Uint16Array(n * 4), JW = new Float32Array(n * 4);
-    for (let i = 0; i < n; i++) { const x = P.getX(i) * k + ax, y = P.getY(i) * k + ay, z = P.getZ(i) * k + az; P.setXYZ(i, x, y, z);
-      const w = s.long && si >= 0 ? Math.min(1, Math.max(0, (y - (neck - .1)) / .14)) : 1;
-      JI[i * 4] = hi; JI[i * 4 + 1] = si >= 0 ? si : hi; JW[i * 4] = w; JW[i * 4 + 1] = 1 - w; }
-    P.needsUpdate = true; geo.applyMatrix4(body.matrix.clone().invert());   // into the body's own (quantized) space: the skin's bind matrices were made for that space (gltfpack), not for metres
-    geo.setAttribute('skinIndex', new THREE.BufferAttribute(JI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(JW, 4)); geo.computeBoundingSphere();
-    const mesh = new THREE.SkinnedMesh(geo, d.mat); mesh.name = `hair~${hairList}~x`; mesh.userData.hairx = 1; mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = true; mesh.layers.mask = body.layers.mask;
-    body.parent.add(mesh); mesh.bind(body.skeleton, new THREE.Matrix4());   // the hair is in the person's own rest frame (metres), the frame the skin's bind matrices expect; the body itself is quantized and carries its own bind
-    mesh.visible = !(hairList && root.userData.outfitChar && hairList.includes(root.userData.outfitChar));
+    bindOn(root, body, d, fit, !!s.long, per.neck, hairList);
+    // a woman with no hair of her own showing (a gele or scarf person) gets her own dark low cut under a style, so no scalp shows between the strands
+    const base = H.J.caps && H.J.caps.lowcut && H.J.caps.lowcut[pid];
+    let scalp = false; root.traverse(o => { if (/^scalp/.test(o.name) && !o.userData.hairx) scalp = true; });
+    if (!root.userData.male && !cap && base && !scalp) { let b; try { b = await glb(`hair_lowcut_${pid}`); } catch (e) { b = null; }
+      if (b && root.userData.hair === style) bindOn(root, body, b, { k: 1, a: [0, 0, 0] }, false, per.neck, hairList); }
     return true;
   }
   // ---- buying: the menu rows for a place (who: 'f' or 'm'; kinds: the categories it does; mult: the place's price factor)

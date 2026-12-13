@@ -13,24 +13,24 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=c6c7c22967';
-import * as C2 from './char2.js?v=c6c7c22967';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=c6c7c22967';
-import { createPhone } from './phone.js?v=c6c7c22967';
-import { createGuide } from './guide.js?v=c6c7c22967';
+import * as CLOCK from './clock.js?v=22ee5f45bd';
+import * as C2 from './char2.js?v=22ee5f45bd';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=22ee5f45bd';
+import { createPhone } from './phone.js?v=22ee5f45bd';
+import { createGuide } from './guide.js?v=22ee5f45bd';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=c6c7c22967';
+import { createFootball } from './football.js?v=22ee5f45bd';
 import { createHair } from './hair.js?v=d75e665983';
-import { createHome } from './home.js?v=c6c7c22967';
-import { createFarm } from './farm.js?v=c6c7c22967';
-import { createBusiness } from './business.js?v=c6c7c22967';
-import { createOnline } from './online.js?v=c6c7c22967';
-import { createPolice } from './police.js?v=c6c7c22967';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c6c7c22967';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c6c7c22967';
+import { createHome } from './home.js?v=22ee5f45bd';
+import { createFarm } from './farm.js?v=22ee5f45bd';
+import { createBusiness } from './business.js?v=22ee5f45bd';
+import { createOnline } from './online.js?v=22ee5f45bd';
+import { createPolice } from './police.js?v=22ee5f45bd';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=22ee5f45bd';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=22ee5f45bd';
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='c6c7c22967';
+const BUILD='22ee5f45bd';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2375,7 +2375,8 @@ const ROLE_W={mama:[['p_nkechi',['iro_buba','gown']],['p_basira',['iro_buba','go
   lady_black:[['p_ada',['jeans','club','bodycon']],['p_kemi',['jeans','fitness','joggers']]],
   suit_lady:[['p_funmi',['office']],['p_halima',['office']]],
   girl:[['p_chioma',['jeans','joggers','fitness','bodycon']],['p_kemi',['fitness','joggers','jeans']],['p_ada',['jeans','joggers']]],
-  police_f:[['p_halima',['police']],['p_bisi',['police']]]};   // the policewoman who comes with the vans: Sgt Halima (or Bisi) in uniform
+  police_f:[['p_halima',['police']],['p_bisi',['police']]],
+  hawker:[['p_basira',['iro_buba']],['p_nkechi',['iro_buba']]]};   // the hawker: Iya Basira (or Mama Nkechi) with her tomato tray (trayOn)   // the policewoman who comes with the vans: Sgt Halima (or Bisi) in uniform
 const W_IN=(()=>{ let me=null; try{ me=localStorage.getItem('naija-look2'); }catch(e){} if(!(me in WOMEN)) me=PROFILE&&PROFILE.c in WOMEN?PROFILE.c:null; if(!isF()) me=null;
   const want=SAFE?2:qKey==='low'?4:qKey==='high'?6:5, S=new Set(), pick={}, rnd=L=>L[(Math.random()*L.length)|0];
   for(const r in ROLE_W){ const L=ROLE_W[r].filter(([w])=>w!==me), fresh=L.filter(([w])=>!S.has(w)), here=L.filter(([w])=>S.has(w));
@@ -2392,7 +2393,8 @@ const M_SKIN={p_tunde:'#473224',p_emeka:'#503929',p_dayo:'#473224',p_chidi:'#392
 const M_STREET=['senator','kaftan','jersey','tee_jeans','suit','singlet','hoodie','ankara','polo'];   // (police for the police, rags for nobody)
 const ROLE_M={baba:[['p_sule',['kaftan','senator']],['p_segun',['senator','kaftan','polo']]],
   areaboy:[['p_femi',['singlet','jersey','hoodie']],['p_chidi',['singlet','jersey']],['p_tunde',['jersey','tee_jeans','singlet','hoodie']],['p_emeka',['hoodie','tee_jeans','jersey']]],
-  police_m:[['p_okon',['police']],['p_chidi',['police']],['p_musa',['police']]]};
+  police_m:[['p_okon',['police']],['p_chidi',['police']],['p_musa',['police']]],
+  schoolboy:[['p_tobi',['polo']]]};   // Tobi in his school shirt and trousers
 const M_IN=(()=>{ let me=null; try{ me=localStorage.getItem('naija-look2'); }catch(e){} if(!(me in MEN)) me=PROFILE&&PROFILE.c in MEN?PROFILE.c:null; if(isF()) me=null;
   const want=SAFE?2:qKey==='low'?4:qKey==='high'?6:5, S=new Set(), pick={}, rnd=L=>L[(Math.random()*L.length)|0];
   for(const r in ROLE_M){ const L=ROLE_M[r].filter(([w])=>w!==me), fresh=L.filter(([w])=>!S.has(w)), here=L.filter(([w])=>S.has(w));
@@ -4428,7 +4430,20 @@ const BODY_POOL={}, BODIES=[]; let bodySlot=0;
 const FROM_START=new Set(['start_walk','hail','no','argue']);
 function makeBody(id){ const C=PEOPLE.casts[id], inner=cloneCast(C), root=new THREE.Group(); root.rotation.order='YXZ'; root.scale.setScalar(C.sc); root.add(inner); inner.position.y=C.y0; root.visible=false; scene.add(root);
   let hips=null; inner.traverse(o=>{ if(!hips&&o.isBone&&/Hips$/.test(o.name)) hips=o; });
+  if(CAST[id]&&CAST[id].tray&&C.v2) trayOn(inner);   // (the old hawker had her tray in her own mesh)
   const b={id,root,inner,hips,mixer:new THREE.AnimationMixer(inner),acts:{},cur:null,clip:null,seq:-1,oy:0,acc:0,p:null,slot:bodySlot++}; BODIES.push(b); return b; }
+// a hawker's enamel tray of tomatoes, sat level on top of the head (the Head bone carries it, so it moves with her)
+let TRAY=null;
+function trayOn(inner){ let head=null; inner.traverse(o=>{ if(!head&&o.isBone&&/Head$/.test(o.name)) head=o; }); if(!head) return;
+  if(!TRAY){ const g=new THREE.Group();
+    const dish=new THREE.Mesh(new THREE.CylinderGeometry(.27,.22,.05,20,1,true),new THREE.MeshStandardMaterial({color:0x2f8fa0,roughness:.45,metalness:.25,side:THREE.DoubleSide})); dish.position.y=.035; g.add(dish);
+    const base=new THREE.Mesh(new THREE.CircleGeometry(.22,20),dish.material); base.rotation.x=-Math.PI/2; base.position.y=.012; g.add(base);
+    const pad=new THREE.Mesh(new THREE.TorusGeometry(.07,.025,6,14),new THREE.MeshStandardMaterial({color:0x8a2b2b,roughness:.9})); pad.rotation.x=Math.PI/2; g.add(pad);
+    const tm=new THREE.MeshStandardMaterial({color:0xc8261c,roughness:.35}), tg=new THREE.SphereGeometry(.045,10,8);
+    for(let ring=0;ring<3;ring++){ const r=[.17,.09,0][ring], n=[11,6,1][ring]; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2+ring; const t=new THREE.Mesh(tg,tm); t.position.set(Math.cos(a)*r,.06+ring*.05,Math.sin(a)*r); t.scale.setScalar(.9+((i*7)%5)*.05); g.add(t); } }
+    g.traverse(o=>{ if(o.isMesh){ o.castShadow=Q.shadows; o.layers.set(1); } }); TRAY=g; }
+  inner.updateMatrixWorld(true); const hp=new THREE.Vector3(), hq=new THREE.Quaternion(), hs=new THREE.Vector3(); head.matrixWorld.decompose(hp,hq,hs);
+  const t=TRAY.clone(), top=hp.clone(); top.y+=.19; head.worldToLocal(top); t.position.copy(top); t.quaternion.copy(hq).invert(); t.scale.setScalar(1/(hs.x||1)); head.add(t); }
 function takeBody(id){ if(BODIES.length>=Q.npc+4){ let drop=null; for(const k in BODY_POOL) if(BODY_POOL[k].length){ drop=BODY_POOL[k].pop(); break; } if(!drop) return null;   // swap a spare body of someone else
     scene.remove(drop.root); drop.mixer.stopAllAction(); drop.mixer.uncacheRoot(drop.inner); drop.inner.traverse(o=>{ if(o.isSkinnedMesh) o.skeleton.dispose(); }); BODIES.splice(BODIES.indexOf(drop),1); }
   return makeBody(id); }
@@ -6180,7 +6195,7 @@ const nearWard=()=>!!hero&&mode==='interior'&&ROOM===INT&&Math.hypot(player.x-IN
    Mixamo skeleton whose bones are turned like Mixamo's, so the game's moves (fighting, phone, getting up…) play on it as they are.
    Their own idle, walk, swagger, run and jump come from moves2.glb, fitted bone by bone (src/char2.js). */
 const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0})),
-    ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1})),{id:'p_lin',name:'Lin',f:1,mx:1,shape:1,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
+    ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1})),{id:'p_lin',name:'Lin',f:1,mx:1,shape:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
   moves:null,job:{},casts:{},fit:{},shape:{},sw:{}};
 try{ const s=JSON.parse(localStorage.getItem('naija-fit')||'null'); if(s&&typeof s==='object') V2.fit=s; }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem('naija-shape')||'null'); if(s&&typeof s==='object') V2.shape=s; }catch(e){}
