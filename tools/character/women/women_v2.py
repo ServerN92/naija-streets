@@ -49,7 +49,7 @@ def make_woman2(name, x=0., subdiv=1, clothes=()):
     sk = tuple(c * W_SKIN_LIFT for c in SKIN[P['tone']]); lp = P.get('lips', (.4, .08, .1))
     lp = tuple(a * .5 + b * .4 for a, b in zip(lp, sk))   # (her own lip colour, softened toward her skin: natural, not painted)
     m = skin_material(name, skin_path, skin=sk, lips=lp, detail=SKIN_DETAIL)
-    paint_layers(m, beard=False, brow_col=(.022, .016, .013), brow_k=.8)
+    paint_layers(m, beard=False, brow_col=(.04, .028, .022), brow_k=.45)
     for sl in body.material_slots: sl.material = m
     log('woman2', name, P['body'], 'height', round(body.dimensions.z, 3))
     return rig, body
