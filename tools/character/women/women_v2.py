@@ -13,8 +13,8 @@ WFACE = ([T('measure-neck-circ-incr', .2), T('head-oval', .4), T('head-fat-decr'
          + LRw('eye-scale-decr', .18) + LRw('eye-height2-decr', .2) + LRw('eye-height1-decr', .1) + LRw('eye-height3-decr', .1) + LRw('eye-eyefold-down', .2)
          + LRw('cheek-bones-incr', .3) + LRw('cheek-volume-decr', .1) + LRw('eye-corner1-up', .15) + LRw('eye-bag-decr', .5))
 # the same clearer definition for the women, kept soft: cheekbones, a cleaner nose, a little chin; no square jaw
-WFACE = WFACE + [T('chin-prominent-incr', .15), T('nose-scale-horiz-decr', .1), T('nose-hump-decr', .15), T('eyebrows-trans-forward', .1)] + LRw('cheek-inner-decr', .15) + LRw('cheek-bones-incr', .15)
-BROW_BAND = (.0018, .0046)   # (her brows thin and shaped, not a man's)
+WFACE = WFACE + [T('chin-prominent-incr', .15), T('nose-scale-horiz-decr', .1), T('nose-hump-decr', .15), T('eyebrows-trans-backward', .15), T('eyebrows-angle-up', .1)] + LRw('cheek-inner-decr', .15) + LRw('cheek-bones-incr', .15)
+BROW_BAND = (.0013, .0036)   # (her brows thin and shaped, not a man's)
 W_SKIN_LIFT = 1.5
 LOOK2 = {   # her hair (as build_women.LOOK)
     'Amaka': ('dl', 'HAIR_cornrows', dict(scale=1.0, lift=.006)), 'Ada': ('dl', 'HAIR_afro', dict(width=.30, lift=.03)), 'Chioma': ('mh', 'ponytail01', {}),
@@ -49,7 +49,7 @@ def make_woman2(name, x=0., subdiv=1, clothes=()):
     sk = tuple(c * W_SKIN_LIFT for c in SKIN[P['tone']]); lp = P.get('lips', (.4, .08, .1))
     lp = tuple(a * .5 + b * .4 for a, b in zip(lp, sk))   # (her own lip colour, softened toward her skin: natural, not painted)
     m = skin_material(name, skin_path, skin=sk, lips=lp, detail=SKIN_DETAIL)
-    paint_layers(m, beard=False, brow_col=(.018, .013, .011), brow_k=.9)
+    paint_layers(m, beard=False, brow_col=(.022, .016, .013), brow_k=.8)
     for sl in body.material_slots: sl.material = m
     log('woman2', name, P['body'], 'height', round(body.dimensions.z, 3))
     return rig, body
