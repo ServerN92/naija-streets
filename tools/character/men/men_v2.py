@@ -78,7 +78,7 @@ def make_man2(name, x=0., subdiv=1, clothes=()):
     log('man2', name, P['body'], 'height', round(body.dimensions.z, 3))
     return rig, body
 
-def paint_layers(m, grey=False, beard=True, brow_col=(.012, .009, .008), brow_k=.92):
+def paint_layers(m, grey=False, beard=True, brow_col=(.014, .011, .009), brow_k=.78):
     """brows (strong: the brow cards are hidden) and a beard, mixed over the skin from the head's painted values"""
     nt = m.node_tree; L = nt.links; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     cur = b.inputs['Base Color'].links[0].from_socket
