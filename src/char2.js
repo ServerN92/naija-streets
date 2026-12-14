@@ -156,7 +156,7 @@ function fitShoes(root) {
 // the clothes over it. Each spring follows the bone it hangs from as the moves play (the hips' bob and sway in a walk), it
 // lags, overshoots and settles; the character walking or turning as a whole does not drive it (the springs live in the
 // character's own space). It runs as the skeleton is drawn, so every game loop gets it with no call of its own.
-export const JIGGLE = { Breast: { k: 150, c: 6.5, max: .024, gain: 1.6 }, Butt: { k: 110, c: 5, max: .032, gain: 1.9 } };
+export const JIGGLE = { Breast: { k: 40, c: 7, max: .008, gain: .45 }, Butt: { k: 34, c: 6.5, max: .008, gain: .4 } };   // slow and soft: felt more than seen
 const _jt = new THREE.Vector3(), _jo = new THREE.Vector3(), _jm = new THREE.Matrix4(), _ji = new THREE.Matrix4(), _jq = new THREE.Quaternion(), _js = new THREE.Vector3(), _jp = new THREE.Vector3();
 function jiggleSetup(root) {
   const J = [];

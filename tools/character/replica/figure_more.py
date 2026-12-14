@@ -29,7 +29,7 @@ def skin_mats(o, me):
     return A[:, :3, :3], C, W
 
 def field(W, d):
-    zero = dict(bust=0, waist=0, hips=0, bum=0); zero.update(d)
+    zero = dict(bust=0, waist=0, hips=0, bum=0, thigh=0); zero.update(d)
     return figure(W, **zero) - W
 
 out = {}
