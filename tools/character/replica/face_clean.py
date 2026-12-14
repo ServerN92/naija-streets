@@ -68,6 +68,14 @@ if band.sum() > 100:
     rng = np.random.default_rng(2); gn = cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 1.2)[..., None] * 3
     wn = (1 - np.clip((z - 1.360) / .016, 0, 1))[..., None] * ok[..., None]
     out = out * (1 - wn) + (nc + gn) * wn
+# under the eyes: the filled lid skin comes out lighter than the cheeks, which reads as bags; match it to the cheeks
+und = ok & (y < -.02) & (np.hypot(np.abs(x) - .029, (z - 1.488) * 1.6) < .03)
+cheek_l = np.median(out[cheek].mean(1)); und_l = np.median(out[und].mean(1)) if und.any() else cheek_l
+k = cheek_l / max(und_l, 1)
+if k < 1:
+    wu = cv2.GaussianBlur(und.astype(np.float32), (0, 0), 10)[..., None]
+    out = out * (1 - wu * (1 - k))
+print('under-eye tone', round(float(k), 3))
 # bleed the picture into the empty space between islands, so seams never sample black
 okf = (ok | islands & (A.sum(2) > 20)).astype(np.float32)
 for sig in (4, 16, 48):
