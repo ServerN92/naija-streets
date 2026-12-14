@@ -30,6 +30,7 @@ grain = np.clip(lum/np.maximum(lb, 1), .8, 1.2)[..., None]
 ys, xs = np.where(lip > 0); mid = (ys.min()+ys.max())/2
 yy = np.arange(H)[:, None]*np.ones((1, W))
 tone_lo = np.array([56, 62, 112], np.float32); tone_up = np.array([54, 58, 104], np.float32)   # BGR
+if len(sys.argv) > 4: tone_lo = np.array([float(v) for v in sys.argv[4].split(',')], np.float32); tone_up = tone_lo * .92
 t = np.clip((yy-mid)/12+.5, 0, 1)[..., None]          # image rows: lower lip is above (chin side) in this layout
 tone = tone_up*t + tone_lo*(1-t)
 L = tone*grain
