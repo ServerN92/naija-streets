@@ -66,6 +66,6 @@ Y[:, 1] += .0030 * opt['bridge'] * bw
 for sgn in (1, -1):
     ck = np.array([sgn * .045, tip[1] + .035, tip[2] + .005])
     w = g(np.linalg.norm(Y - ck, axis=1), .025)
-    Y[:, 0] += sgn * .0015 * w; Y[:, 1] -= .0012 * w
+    Y[:, 0] += sgn * .0015 * opt.get('cheek', 1.) * w; Y[:, 1] -= .0012 * opt.get('cheek', 1.) * w
 np.save(out, Y.astype(np.float32))
 print('tip', tip.round(3), 'mouth z', round(float(mz), 3), 'mouth scale', round(float(s), 3), 'moved max', float(np.abs(Y - X).max().round(4)))
