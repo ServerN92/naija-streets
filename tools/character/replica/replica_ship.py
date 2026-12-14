@@ -22,6 +22,18 @@ hp = os.path.join(dst, 'hair.png')
 if os.path.exists(hp):
     a = np.asarray(Image.open(hp).convert('RGB'), np.float32)/255; a = np.clip(a*1.35 + .012, 0, 1)
     Image.fromarray((a*255+.5).astype(np.uint8)).save(hp)
+# the blazer must carry no skin: scan patches of skin colour (armpits, wrists) become blazer black
+bp = os.path.join(dst, 'blazer.png')
+if os.path.exists(bp):
+    import cv2
+    a = cv2.imread(bp); hsv = cv2.cvtColor(a, cv2.COLOR_BGR2HSV)
+    skin = ((hsv[..., 0] < 22) | (hsv[..., 0] > 170)) & (hsv[..., 1] > 70) & (hsv[..., 2] > 60)
+    mk = cv2.dilate(skin.astype(np.uint8), np.ones((7, 7), np.uint8))
+    base = np.median(a[(hsv[..., 2] > 8) & (hsv[..., 2] < 60) & ~skin], 0)
+    noise = cv2.GaussianBlur(a, (0, 0), 3).astype(np.float32); lum = noise.mean(2, keepdims=True)
+    fill = np.clip(base[None, None, :] * (0.9 + 0.2*np.random.default_rng(0).random(a.shape[:2])[..., None]), 0, 255)
+    k = cv2.GaussianBlur(mk.astype(np.float32), (0, 0), 1.5)[..., None]
+    cv2.imwrite(bp, (a*(1-k) + fill*k).astype(np.uint8)); print('blazer skin px', int(skin.sum()))
 r = subprocess.run(['python3', GLB, WORK, '/tmp', RAW, NAME], capture_output=True, text=True, cwd=os.path.dirname(GLB))
 print([l for l in r.stdout.split('\n') if '->' in l], r.stderr[-600:])
 pid = m['id']; q = subprocess.run([GP, '-i', os.path.join(RAW, pid + '.glb'), '-o', os.path.join(VIEW, pid + '.glb'), '-tc', '-tl', '1024', '-cc', '-kn', '-km', '-ke'], capture_output=True, text=True)

@@ -32,6 +32,12 @@ for k, ok in [('trousers', (np.abs(x) < .26) & (z > hem) & (z < 1.0) & (lab != '
         g = (Adj @ (lab == k).astype(float) > 0) & ok & (lab != k) & (lab != 'trousers' if k == 'top' else True)
         if not g.any(): break
         lab[g] = k
+# close small holes in the blazer (skin-coloured scan patches inside it), never open skin areas
+for _ in range(8):
+    nb = Adj @ (lab == 'top').astype(float)
+    g = (lab == 'skin') & (nb >= 2) & (z < 1.33) & (z > .85) & (np.abs(x) < .44)
+    if not g.any(): break
+    lab[g] = 'top'
 for k in ['skin', 'hair', 'top', 'trousers', 'shoes', 'other']: print(k, (lab == k).sum())
 o = lab == 'other'; print('other z range', np.percentile(z[o], [5, 50, 95]).round(3) if o.any() else '')
 np.save(D+'../../../../outputs/replica/carla_labels.npy' if False else '/mnt/user-data/outputs/replica/carla_labels.npy', lab.astype('U8'))

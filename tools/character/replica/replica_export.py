@@ -117,7 +117,8 @@ def joined(names, new):
         src = s.data if len(s.data.vertices) == len(me.vertices) else None
         if src:
             for v in src.vertices:
-                for ge in v.groups: o.vertex_groups[s.vertex_groups[ge.group].name].add([v.index], ge.weight, 'REPLACE')
+                for ge in v.groups:
+                    if ge.group < len(s.vertex_groups): o.vertex_groups[s.vertex_groups[ge.group].name].add([v.index], ge.weight, 'REPLACE')
         objs.append(o)
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
@@ -260,6 +261,10 @@ def run():
     c.vertex_groups.clear(); gl_ = c.vertex_groups.new(name='CC_Base_L_Foot_06'); gr_ = c.vertex_groups.new(name='CC_Base_R_Foot_021')
     for v in c.data.vertices: (gl_ if (c.matrix_world @ v.co).x > 0 else gr_).add([v.index], 1.0, 'REPLACE')
     add(c, 'shoe', [dict(kind='flat', color=(.018, .016, .015), rough=.38)], dict(outfits=[0], shoe='flats'))
+    sk = bpy.data.objects.get('RP_Socks')
+    if sk:
+        c = joined(['RP_Socks'], 'RPX_socks'); temp.append(c.name); copy_weights(c, ['RP_Leg'])
+        add(c, 'cloth', [dict(kind='flat', color=(.03, .028, .03), rough=.85)], dict(outfit=0, piece='socks'))
     outfits = [dict(id='office', name='Office', shoes='flats', sw=['#2a2a2d', '#9a9a9c'])]
     height = max((h.matrix_world @ v.co).z for v in h.data.vertices)
     meta = dict(person=NAME, id=PID, skin=[0.33, 0.13, 0.065], height=float(height), outfits=outfits, bones=bones, parts=parts,

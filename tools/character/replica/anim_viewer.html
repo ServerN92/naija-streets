@@ -21,7 +21,7 @@ L.load((q.get('d') || './game/assets/people/') + file + '.glb', g => {
   const mixer = new THREE.AnimationMixer(root); const act = mixer.clipAction(clip); act.play(); mixer.setTime(T * clip.duration);
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), h = box.max.y - box.min.y;
-  const cam = new THREE.PerspectiveCamera(28, W / H, .05, 100); cam.position.set(c.x + Math.sin(side) * h * 2.2, c.y + h * .05, c.z + Math.cos(side) * h * 2.2); cam.lookAt(c);
+  const cam = new THREE.PerspectiveCamera(28, W / H, .05, 100); const zf = +(q.get('zoom') || 1), ty = +(q.get('ty') || 0); c.y += ty; cam.position.set(c.x + Math.sin(side) * h * 2.2 / zf, c.y + h * .05, c.z + Math.cos(side) * h * 2.2 / zf); cam.lookAt(c);
   R.render(S, cam); window.__done = { h: +h.toFixed(2), dur: clip.duration };
 }, undefined, e => { window.__done = { err: String(e) }; });
 </script></body></html>
