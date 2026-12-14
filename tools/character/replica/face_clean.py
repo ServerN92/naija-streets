@@ -64,7 +64,7 @@ out = A * (1 - m) + (fill.astype(np.float32) + .3 * grain * (1 - (bad > 0)[..., 
 # the lower neck (under any collar): the neck's own tone just above, with a little grain, blended in softly
 band = ok & (z > 1.378) & (z < 1.395) & ~(bad > 0) & (np.abs(hsv[..., 0] - skin_h) < 12) & (S > .2)
 if band.sum() > 100:
-    nc = np.percentile(A[band].astype(np.float32), 35, axis=0)
+    nc = np.median(A[cheek].astype(np.float32), 0) * .93
     rng = np.random.default_rng(2); gn = cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 1.2)[..., None] * 3
     wn = (1 - np.clip((z - 1.360) / .016, 0, 1))[..., None] * ok[..., None]
     out = out * (1 - wn) + (nc + gn) * wn
@@ -76,6 +76,13 @@ if k < 1:
     wu = cv2.GaussianBlur(und.astype(np.float32), (0, 0), 10)[..., None]
     out = out * (1 - wu * (1 - k))
 print('under-eye tone', round(float(k), 3))
+# ears (the clean base ears): keep the shading, take the colour from the cheeks
+ear = ok & (np.abs(x) > .058) & (z > 1.425) & (z < 1.535) & (y > -.04) & (y < .045)
+if ear.any():
+    cm = np.median(out[cheek].reshape(-1, 3), 0); lum_o = out.mean(2, keepdims=True); lum_c = cm.mean()
+    rec = cm[None, None] * np.clip(lum_o / max(lum_c, 1) , .55, 1.25)
+    we = cv2.GaussianBlur(ear.astype(np.float32), (0, 0), 6)[..., None]
+    out = out * (1 - we) + rec * we
 # bleed the picture into the empty space between islands, so seams never sample black
 okf = (ok | islands & (A.sum(2) > 20)).astype(np.float32)
 for sig in (4, 16, 48):
