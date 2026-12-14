@@ -267,7 +267,7 @@ def boundary(F, n):
         if c == 1: m[a] = m[b] = True
     return m
 
-def covered(V, N, P, F, tube=None, near=.045, edge=.025, pad=.012):
+def covered(V, N, P, F, tube=None, near=.045, edge=.025, pad=.012, poke=.002):
     if tube:
         R, K = tube; G3 = P.reshape(R, K, 3); zs = G3[:, 0, 2]; out = np.zeros(len(V), bool)
         z_hi, z_lo = zs.max() - .015, zs.min() + .025
@@ -279,7 +279,7 @@ def covered(V, N, P, F, tube=None, near=.045, edge=.025, pad=.012):
             k = np.argmin(np.abs((ra - ang + math.pi) % (2 * math.pi) - math.pi)); out[i] = np.linalg.norm(d) < rr[k] + pad
         return out
     dist, idx = cKDTree(P).query(V)
-    outside = ((P[idx] - V) * N).sum(1) > -.002
+    outside = ((P[idx] - V) * N).sum(1) > -poke
     bp = P[boundary(F, len(P))]
     de = cKDTree(bp).query(P[idx])[0] if len(bp) else np.full(len(V), 1.)
     return (dist < near) & outside & (de > edge)
@@ -294,7 +294,7 @@ def build(folder, texc, out_dir):
         if not ois or p.get('piece') in NO_HIDE: continue
         Q = Part(Wm.z, p['key']); tube = None
         if p.get('piece') in TUBES and len(Q.V) % 72 == 0: tube = (len(Q.V) // 72, 72)
-        c = covered(B.V, BN, Q.V, Q.faces(), tube, **(dict(near=.05, edge=.02) if k == 'shoe' else {}))
+        c = covered(B.V, BN, Q.V, Q.faces(), tube, **(dict(near=.05, edge=.02, poke=.008) if k == 'shoe' else {}), **p.get('cover', {}))
         for oi in ois: hide[c] |= 1 << oi
     # where the head's neck meets the body (the men's head is zipped onto the body's own edge): one normal for both, no seam
     hp = next((p for p in parts if p['kind'] == 'head'), None)

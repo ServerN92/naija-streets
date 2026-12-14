@@ -196,14 +196,20 @@ def smart_uv(o, name, margin=.01):
     bpy.ops.object.mode_set(mode='OBJECT')
 
 def atlas_uv(o, src='UVMap', name='Atlas', quads=None):
-    """each source mesh's uvs into its own quarter (quads: list of vertex-index ranges per part)"""
+    """each source part's uvs into its own quarter, chosen by the part's material (body, arm, leg, nails)"""
     if name not in o.data.uv_layers: o.data.uv_layers.new(name=name)
     a = o.data.uv_layers[src].data; b = o.data.uv_layers[name].data
+    def q_of(m):
+        n = m.name.lower() if m else ''
+        return 1 if 'arm' in n else 2 if 'leg' in n else 3 if 'nail' in n else 0
+    qm = [q_of(m) for m in o.data.materials]
     for poly in o.data.polygons:
-        q = next(i for i, (lo, hi) in enumerate(quads) if lo <= poly.vertices[0] < hi)
+        q = qm[poly.material_index] if poly.material_index < len(qm) else 0
         ox, oy = (q % 2) * .5, (q // 2) * .5
-        for li in poly.loop_indices:
-            u, v = a[li].uv; b[li].uv = (ox + .5 * (u % 1.0 if u != 1.0 else 1.0), oy + .5 * (v % 1.0 if v != 1.0 else 1.0))
+        lis = list(poly.loop_indices)
+        tu = math.floor(sum(a[li].uv[0] for li in lis) / len(lis)); tv = math.floor(sum(a[li].uv[1] for li in lis) / len(lis))   # one tile per face
+        for li in lis:
+            u, v = a[li].uv; b[li].uv = (ox + .5 * min(max(u - tu, 0.0), 1.0), oy + .5 * min(max(v - tv, 0.0), 1.0))
 
 def ruv(o): return next(u.name for u in o.data.uv_layers if u.active_render)
 
@@ -249,23 +255,23 @@ def run():
     src_uv = ruv(hc); smart_uv(hc, 'Bake', .004)
     bake_image(hc, os.path.join(OUT, 'hair.png'), 1024, src_uv, 'Bake')
     add(hc, 'hair', [dict(kind='hair', img='hair.png', tint=None, alpha=False, range=None, rough=.55)], dict(hide=[]), uv_names={'Bake': 'UVMap'})
-    # the outfit: her blazer + top and trousers (from the scan), flat shoes
-    for nm, piece in (('RP_Top', 'blazer'), ('RP_Trousers', 'trousers')):
+    # the outfit 'street': red crop top and skinny jeans made on her own body, white sneakers
+    for nm, piece in (('RP_CropTop', 'croptop'), ('RP_Jeans', 'jeans')):
         s = bpy.data.objects[nm]; c = s.copy(); c.data = s.data.copy(); c.name = 'RPX_' + piece; bpy.context.scene.collection.objects.link(c); temp.append(c.name)
         copy_weights(c, ['RP_Body', 'RP_Arm', 'RP_Leg'])
         src_uv = ruv(c); smart_uv(c, 'Bake', .004)
         bake_image(c, os.path.join(OUT, piece + '.png'), 1024, src_uv, 'Bake')
-        add(c, 'cloth', [dict(kind='image', img=piece + '.png', rough=.75)], dict(outfit=0, piece=piece), uv_names={'Bake': 'UVMap'})
-    sh = bpy.data.objects['RP_Shoes']; c = joined(['RP_Shoes'], 'RPX_shoes'); temp.append(c.name)
+        add(c, 'cloth', [dict(kind='image', img=piece + '.png', rough=.8)], dict(outfit=0, piece=piece), uv_names={'Bake': 'UVMap'})
+    for nm, piece, col in (('RP_Waistband', 'waistband', (.02, .034, .08)), ('RP_Pockets', 'pockets', (.012, .022, .055)), ('RP_Cuffs', 'cuffs', (.085, .12, .20))):
+        if not bpy.data.objects.get(nm): continue
+        c = joined([nm], 'RPX_' + piece); temp.append(c.name); copy_weights(c, ['RP_Body', 'RP_Leg'])
+        add(c, 'cloth', [dict(kind='flat', color=col, rough=.85)], dict(outfit=0, piece=piece))
+    c = joined(['RP_Sneakers'], 'RPX_sneakers'); temp.append(c.name)
     # a shoe is stiff: each one rides its foot bone alone (bending at the toes would fold it)
     c.vertex_groups.clear(); gl_ = c.vertex_groups.new(name='CC_Base_L_Foot_06'); gr_ = c.vertex_groups.new(name='CC_Base_R_Foot_021')
     for v in c.data.vertices: (gl_ if (c.matrix_world @ v.co).x > 0 else gr_).add([v.index], 1.0, 'REPLACE')
-    add(c, 'shoe', [dict(kind='flat', color=(.018, .016, .015), rough=.38)], dict(outfits=[0], shoe='flats'))
-    sk = bpy.data.objects.get('RP_Socks')
-    if sk:
-        c = joined(['RP_Socks'], 'RPX_socks'); temp.append(c.name); copy_weights(c, ['RP_Leg'])
-        add(c, 'cloth', [dict(kind='flat', color=(.03, .028, .03), rough=.85)], dict(outfit=0, piece='socks'))
-    outfits = [dict(id='office', name='Office', shoes='flats', sw=['#2a2a2d', '#9a9a9c'])]
+    add(c, 'shoe', [dict(kind='flat', color=(.80, .80, .78), rough=.45), dict(kind='flat', color=(.30, .18, .09), rough=.7)], dict(outfits=[0], shoe='sneakers'))
+    outfits = [dict(id='street', name='Street', shoes='sneakers', sw=['#8a0f18', '#1d2c55'])]
     height = max((h.matrix_world @ v.co).z for v in h.data.vertices)
     meta = dict(person=NAME, id=PID, skin=[0.33, 0.13, 0.065], height=float(height), outfits=outfits, bones=bones, parts=parts,
                 eye=dict(k=1.25, white=[.36, .33, .31]))
