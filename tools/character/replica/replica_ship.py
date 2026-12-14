@@ -3,7 +3,7 @@ python3 replica_ship.py [Name]"""
 import json, os, subprocess, sys, shutil
 import numpy as np
 from PIL import Image
-NAME = sys.argv[1] if len(sys.argv) > 1 else 'Carla'
+NAME = next((a for a in sys.argv[1:] if not a.startswith('--')), 'Carla')
 EXP = '/mnt/user-data/uploads/Documents/naija_rooms/replica/export'
 WORK = '/tmp/claude-0/replica_work'; RAW = '/tmp/claude-0/replica_out'; VIEW = '/tmp/claude-0/viewer/rep'
 GLB = '/home/claude/naija-streets/tools/character/women/women_glb.py'; GP = '/tmp/claude-0/meshoptimizer/build/gltfpack'
@@ -19,6 +19,9 @@ for p in m['parts']:
     # sleeves lift off the arm when it swings: keep the arm skin under the sleeve rim (no see-through gap)
     if p.get('piece') == 'croptop': p['cover'] = dict(edge=.06)
 json.dump(m, open(os.path.join(dst, 'parts.json'), 'w'), indent=1)
+for f in os.listdir(dst): os.chmod(os.path.join(dst, f), 0o644)
+if '--nojiggle' not in sys.argv:   # spring bones for bust and bum (src/char2.js drives them)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import jiggle; jiggle.run(dst)
 # the scan's hair reads too black under the game's light: lift it a little, keep its strands
 hp = os.path.join(dst, 'hair.png')
 if os.path.exists(hp):

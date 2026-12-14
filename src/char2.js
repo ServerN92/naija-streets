@@ -152,12 +152,42 @@ function fitShoes(root) {
   return fixed;
 }
 
+// bust and bum that move with her: spring bones (jiggle_*, tools/character/replica/jiggle.py) hold a share of that skin and
+// the clothes over it. Each spring follows the bone it hangs from as the moves play (the hips' bob and sway in a walk), it
+// lags, overshoots and settles; the character walking or turning as a whole does not drive it (the springs live in the
+// character's own space). It runs as the skeleton is drawn, so every game loop gets it with no call of its own.
+export const JIGGLE = { Breast: { k: 150, c: 6.5, max: .024, gain: 1.6 }, Butt: { k: 110, c: 5, max: .032, gain: 1.9 } };
+const _jt = new THREE.Vector3(), _jo = new THREE.Vector3(), _jm = new THREE.Matrix4(), _ji = new THREE.Matrix4(), _jq = new THREE.Quaternion(), _js = new THREE.Vector3(), _jp = new THREE.Vector3();
+function jiggleSetup(root) {
+  const J = [];
+  root.traverse(o => { const m = /^jiggle_(Breast|Butt)/.exec(o.name); if (m && o.parent) J.push({ b: o, p: o.parent, rest: o.position.clone(), cfg: JIGGLE[m[1]], x: null, v: new THREE.Vector3() }); });
+  if (!J.length) return 0;
+  let last = 0;
+  const step = () => {
+    const now = (JIGGLE.clock ? JIGGLE.clock() : performance.now()) / 1000, dt = Math.min(last ? now - last : 0, .05); if (last && now - last < 1e-4) return; last = now; if (dt <= 0) return;
+    _ji.copy(root.matrixWorld).invert();
+    for (const j of J) { const C = j.cfg;
+      _jm.multiplyMatrices(_ji, j.p.matrixWorld); _jm.decompose(_jp, _jq, _js); const sc = _js.x || 1;
+      _jt.copy(j.rest).applyMatrix4(_jm);                                   // where the bone sits with no jiggle, in her own space
+      if (!j.x || j.x.distanceTo(_jt) > .4 * sc) { j.x = _jt.clone(); j.v.set(0, 0, 0); }
+      const n = Math.ceil(dt * 240), h = dt / n;
+      for (let i = 0; i < n; i++) { _jo.subVectors(_jt, j.x).multiplyScalar(C.k).addScaledVector(j.v, -C.c); j.v.addScaledVector(_jo, h); j.x.addScaledVector(j.v, h); }
+      _jo.subVectors(j.x, _jt).multiplyScalar(C.gain); const L = _jo.length(), M = C.max * sc; if (L > M) _jo.multiplyScalar(M / L);
+      _jo.applyQuaternion(_jq.invert()).divideScalar(sc);
+      j.b.position.copy(j.rest).add(_jo); j.b.updateMatrix(); j.b.matrixWorld.multiplyMatrices(j.p.matrixWorld, j.b.matrix); } };
+  const seen = new Set();
+  root.traverse(o => { const k = o.isSkinnedMesh && o.skeleton; if (!k || seen.has(k) || !k.bones.some(b => b.name.startsWith('jiggle_'))) return; seen.add(k);
+    const up = k.update.bind(k); k.update = () => { step(); up(); }; });
+  return J.length;
+}
+
 // the character as it comes out of the file, ready for the street
 export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {}) {
   const root = gltf.scene, meta = root.userData || {}, mats = [];
   root.traverse(o => { if (/mixamorig\d+:?/.test(o.name)) o.name = o.name.replace(/mixamorig\d+:?/, 'mixamorig'); });   // some Mixamo files say mixamorig9Hips: one name for every move
   try { root.userData.shoesFixed = fitShoes(root); } catch (e) { console.warn('shoes', e); }
   root.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.color_1) bodyFits(o, outfitCount(meta)); });
+  try { root.userData.jiggles = jiggleSetup(root); } catch (e) { console.warn('jiggle', e); }
   root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = shadows; o.receiveShadow = true; if (layer != null) o.layers.set(layer);
     const ms = Array.isArray(o.material) ? o.material : [o.material];
     for (const m of ms) { if (mats.includes(m)) continue; mats.push(m);
