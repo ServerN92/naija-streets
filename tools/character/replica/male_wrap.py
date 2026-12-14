@@ -7,8 +7,9 @@ import sys, os, numpy as np, scipy.sparse as sp
 from scipy.spatial import cKDTree
 U = sys.argv[1]; OUT = sys.argv[2]
 opt = dict(scale=1.10, pre=0.953, maxd=.06, smooth=40)
-for kv in sys.argv[3:]: k, v = kv.split('='); opt[k] = float(v)
-f = np.load(os.path.join(U, 'fineboy_rest.npz'), allow_pickle=True); c = np.load(os.path.join(U, 'carla_posed_bodies.npz'))
+for kv in sys.argv[3:]:
+    k, v = kv.split('='); opt[k] = v if k == 'target' else float(v)
+f = np.load(os.path.join(U, opt.get('target', 'fineboy_rest.npz')), allow_pickle=True); c = np.load(os.path.join(U, 'carla_posed_bodies.npz'))
 p = np.load(os.path.join(U, 'carla_preshape_posed.npz')); fz = np.load(os.path.join(U, 'carla_body_faces.npz'))
 def sm(v, a, b): t = np.clip((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 # ---- the CC body (target frame) and its parts
@@ -31,8 +32,44 @@ def segw(W, names):
     return {k: W[:, [idx[b] for b in v if b in idx]].sum(1) if any(b in idx for b in v) else np.zeros(len(W)) for k, v in SEG.items()}
 Sc = segw(Wc, JN)
 # ---- fine boy, scaled to the CC body's height first
-Vf = f['V'].astype(float) * opt['pre']; Wf = f['W'].astype(float); Sf = segw(Wf, list(f['names']))
+Vf = f['V'].astype(float) * opt['pre']; Vf[:, 2] -= Vf[:, 2].min() - P[:, 2].min()
 Vf[:, :2] -= Vf[:, :2].mean(0) - P[:, :2].mean(0)
+if 'W' in f.files: Wf = f['W'].astype(float); Sf = segw(Wf, list(f['names']))
+else:
+    # no skin weights on the target: line it up as a whole (rigid ICP), then each target point takes the body part
+    # of the nearest CC point
+    tp = cKDTree(P)
+    for it in range(25):
+        d, i = tp.query(Vf); keep = d < np.percentile(d, 85); A_, B_ = Vf[keep], P[i[keep]]
+        ma, mb = A_.mean(0), B_.mean(0); U_, S_, Vt = np.linalg.svd((B_ - mb).T @ (A_ - ma))
+        R0 = U_ @ np.diag([1, 1, np.sign(np.linalg.det(U_ @ Vt))]) @ Vt; Vf = (Vf - ma) @ R0.T + mb
+    # each target point goes to the body part of the nearest bone (skeleton segments, CC joints)
+    PARENT = {}
+    for n in JN:
+        for s_ in ('Left', 'Right'):
+            pass
+    segs = []   # (segment name, a, b)
+    def add(seg, a_, b_):
+        if a_ in JN and b_ in JN: segs.append((seg, J[JN.index(a_)], J[JN.index(b_)]))
+    add('torso', 'Hips', 'Spine'); add('torso', 'Spine', 'Spine1'); add('torso', 'Spine1', 'Spine2'); add('torso', 'Spine2', 'Neck')
+    add('head', 'Neck', 'Head'); add('head', 'Head', 'HeadTop_End')
+    for s_ in ('Left', 'Right'):
+        add('torso', 'Spine2', s_ + 'Shoulder'); add('torso', s_ + 'Shoulder', s_ + 'Arm')
+        add(s_ + 'Upper', s_ + 'Arm', s_ + 'ForeArm'); add(s_ + 'Fore', s_ + 'ForeArm', s_ + 'Hand')
+        add(s_ + 'HandSeg', s_ + 'Hand', s_ + 'HandMiddle1'); add(s_ + 'HandSeg', s_ + 'HandMiddle1', s_ + 'HandMiddle4')
+        add('torso', 'Hips', s_ + 'UpLeg'); add(s_ + 'Thigh', s_ + 'UpLeg', s_ + 'Leg'); add(s_ + 'Shin', s_ + 'Leg', s_ + 'Foot')
+        add(s_ + 'FootSeg', s_ + 'Foot', s_ + 'ToeBase'); add(s_ + 'FootSeg', s_ + 'ToeBase', s_ + 'Toe_End')
+    D_ = np.zeros((len(Vf), len(segs)))
+    for k_, (sg, a_, b_) in enumerate(segs):
+        ab = b_ - a_; t_ = np.clip((Vf - a_) @ ab / max(ab @ ab, 1e-9), 0, 1); D_[:, k_] = np.linalg.norm(Vf - (a_ + t_[:, None] * ab), axis=1)
+    best = np.argmin(D_, 1); Sf = {k: np.zeros(len(Vf)) for k in SEG}
+    for k_, (sg, a_, b_) in enumerate(segs): Sf[sg][best == k_] = 1
+    # soften the part borders over the target mesh
+    Ft = f['F']; nT = len(Vf); I_ = np.r_[Ft[:, 0], Ft[:, 1], Ft[:, 2]]; J_ = np.r_[Ft[:, 1], Ft[:, 2], Ft[:, 0]]
+    At = sp.coo_matrix((np.ones(2 * len(I_)), (np.r_[I_, J_], np.r_[J_, I_])), (nT, nT)).tocsr(); dt = np.maximum(np.asarray(At.sum(1)).ravel(), 1)
+    for k in Sf:
+        for _ in range(6): Sf[k] = .5 * Sf[k] + .5 * np.asarray(At @ Sf[k]).ravel() / dt
+    print('target lined up, median gap mm', round(float(np.median(d) * 1000), 1))
 def rigid(A, B):
     ma, mb = A.mean(0), B.mean(0); U_, S_, Vt = np.linalg.svd((B - mb).T @ (A - ma)); D = np.eye(3); D[2, 2] = np.sign(np.linalg.det(U_ @ Vt)); R = U_ @ D @ Vt
     return R, mb - R @ ma
