@@ -47,18 +47,24 @@ def build():
         pts = [v.co for e in loop for v in e.verts]; c = sum(pts, Vector()) / len(pts)
         if max((p - c).length for p in pts) < .02: holes += loop
     bmesh.ops.holes_fill(top, edges=holes, sides=60)
-    o = place(shell(top, 'NM_Tee', .004, mat_knit('NM_knit_black', (.018, .018, .02)), smooth=6))
+    o = place(shell(top, 'NM_Tee', .006, mat_knit('NM_knit_black', (.018, .018, .02)), smooth=6))
     sk = skin_union()
-    drape(o, sk, 40, .004, lambda p: p.z > TEE_HEM + .02 and p.y < .03)      # a T-shirt hangs off the chest, it does not hug
-    drape(o, sk, 0, .004, lambda p: False); out.append(o.name)
+    drape(o, sk, 70, .006, lambda p: p.z > TEE_HEM + .02)      # a T-shirt hangs off the chest, it does not hug
+    # the cloth spans the chest: no nipple points through a T-shirt
+    bt = bmesh.new(); bt.from_mesh(o.data); bt.transform(LOC.inverted() @ o.matrix_world)
+    nz = [v for v in bt.verts if not v.is_boundary and v.co.y < -.02 and 1.12 < v.co.z < 1.42 and abs(v.co.x) < .15]
+    for _ in range(25): bmesh.ops.smooth_vert(bt, verts=nz, factor=.6, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bt.transform((LOC.inverted() @ o.matrix_world).inverted()); bt.to_mesh(o.data); o.data.update()
+    drape(o, sk, 0, .0075, lambda p: False)            # and still clear of the skin everywhere (collarbones)
+    out.append(o.name)
     # jeans: straight, a little loose
     jb = posed_full('NM_Body'); cut(jb, Vector((0, 0, WAIST_Z)), Vector((0, 0, 1)))
     jl = posed_full('NM_Leg'); cut(jl, Vector((0, 0, HEM_Z)), Vector((0, 0, -1)))
-    je = merge([jb, jl]); o = place(shell(je, 'NM_Jeans', .0045, mat_denim()))
+    je = merge([jb, jl]); o = place(shell(je, 'NM_Jeans', .013, mat_denim()))
     lg = skin_union(('NM_Body', 'NM_Leg'))
-    drape(o, lg, 20, .0045, lambda p: p.z < .62 * SC); out.append(o.name)          # straight shins, no cling
+    drape(o, lg, 90, .011, lambda p: p.z < WAIST_Z - .05); out.append(o.name)          # straight legs, the hips spanned          # straight shins, no cling
     wb = posed_full('NM_Body'); cut(wb, Vector((0, 0, WAIST_Z)), Vector((0, 0, 1))); cut(wb, Vector((0, 0, WAIST_Z - .038)), Vector((0, 0, -1)))
-    o = place(shell(wb, 'NM_Waistband', .0062, bpy.data.materials['RP_denim'], smooth=1)); out.append(o.name)
+    o = place(shell(wb, 'NM_Waistband', .0145, bpy.data.materials['RP_denim'], smooth=1)); out.append(o.name)
     # sneakers (as hers, scaled to his feet)
     fb = posed_full('NM_Leg'); fb.normal_update(); res = bmesh.new(); me = bpy.data.meshes.new('t')
     for side in (1, -1):
