@@ -10,3 +10,14 @@
 - Test 1 (PIE + InputToolset + viewport recording): runs, jumps, clothes follow. Bug: dark sheet between legs
   (two-sided cloth backfaces) -> M_Cloth set one-sided. Parts had collision (camera pulled in) -> NoCollision.
 - PIE ticks only while the Unreal window is in front (world time stays 0 in background).
+
+## Fix (same day): "skirt"/sheet between legs
+Cause: Carla's skeleton had no root bone; the retargeter's Root Motion op used mixamorigHips as root and pinned it to
+the floor (children absorbed the height), so every vertex skinned to Hips was dragged to the ground.
+Fix: tools/unreal/glb_add_root.py adds a 'root' node at the origin above Hips (joint 0, identity-world IBM, JOINTS_0+1)
+-> p_carla_root.glb -> /Game/Characters/Carla/G3. New IK_Carla4 / RTG_Quinn_to_Carla4 (default ops incl. Root Motion
+on 'root'), batch -> /Game/Characters/Carla/Anims4. BP_Carla now uses G3 meshes + Anims4/ABP_Unarmed_Carla.
+Ruled out on the way: weights (thigh 94% UpLeg), bind matrices (exact), joint order (DFS reorder made no difference),
+FBX route (Blender FBX changes bone axes - don't reuse the GLB skeleton with it).
+Old folders to delete later: p_carla, G2, Parts, Anims, Anims2, Anims3, retargeters 1-3.
+PIE test: editor must be the active window (full control click on the PIE window), else the game pauses.
