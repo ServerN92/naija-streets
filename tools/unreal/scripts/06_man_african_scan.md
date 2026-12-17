@@ -56,4 +56,4 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
 - Spaghetti-arm diagnosis: the elbow joint sat ~4 cm behind the arm's centre (on the skin of the back of the arm), so the
   arm bent like rubber. Fix in man_body.py: left elbow moved to (0.426, 0.039, 1.245) before mirroring to the right;
   arm weights rebuilt with crisp elbow (6 cm) and wrist (3.6 cm) blends instead of smeared heat weights.
-  (In progress when the PC disconnected: re-run man_body.py, check man_body_pose.py renders, re-import + re-retarget in Unreal.)
+  Done: re-imported, IK_Man3/RTG refreshed, AnimsC re-retargeted, BS speeds re-applied (retarget overwrites the BS).

@@ -62,7 +62,7 @@ detail=labimg-low
 target=np.array([108.0,140.5,139.5],np.float32)     # the man's own skin tone (face/hands median, Lab)
 target_img=np.broadcast_to(target,(S,S,3)).copy()
 # keep 25% of the anatomical low-frequency shading (nipples, lips of navel etc are high-freq anyway)
-dist=cv2.distanceTransform(cov,cv2.DIST_L2,5); ew=np.clip((dist-2)/14,0,1)[...,None]   # fade detail near UV island borders
+dist=cv2.distanceTransform(cov,cv2.DIST_L2,5); ew=np.clip((dist-1)/3,0,1)[...,None]   # fade detail near UV island borders
 low_c=cv2.GaussianBlur(np.where(cov[...,None]>0,low,0),(0,0),30)/np.maximum(cv2.GaussianBlur(m,(0,0),30),1e-4)[...,None]
 newlab=target_img+0.0*(low_c-np.median(low[cov>0],0))*np.clip((dist[...,None]-2)/30,0,1)+np.array([0.7,1,1],np.float32)*detail*ew
 o2=cv2.cvtColor(np.clip(newlab,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
@@ -77,7 +77,7 @@ print('flattened; coverage',cov.mean().round(3))
 # ---- normal map: Mindfront NRM, flattened toward island borders (no seam lines) and near the neck/wrist joins, padded
 nrm=cv2.resize(cv2.imread('/mnt/user-data/uploads/Documents/naija_rooms/men/tex_mindfront/skin_male_african_middleage_NRM.png')[:,:,:3],(S,S)).astype(np.float32)
 flat=np.array([255,128,128],np.float32)
-ewn=np.clip((dist-3)/10,0,1)[...,None]
+ewn=np.clip((dist-1)/4,0,1)[...,None]
 old=cv2.imread('T_ManBody_N.png').astype(np.float32)          # from tex.py: already flattened near the seams
 seamflat=np.clip(1-np.abs(old-nrm).sum(2,keepdims=True)/30,0,1)  # 1 where tex.py left it unflattened
 w=ewn*seamflat*0.45          # softer relief (the full Mindfront NRM is too deep in Unreal)
