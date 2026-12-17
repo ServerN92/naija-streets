@@ -71,20 +71,40 @@ for v in body.data.vertices:
         if n in bidx: BW[v.index,bidx[n]]=gg.weight
 be.to_mesh_clear()
 
+# ---- garments worn underneath (e.g. inner kaftan) count as body for the push-out
+bvh_push=bvh
+BCY=float(np.median(BV[:,1]))
+if CFG.get('under'):
+    UV=[BV]; UF=list(BF); off=len(BV)
+    for u in CFG['under']:
+        with bpy.data.libraries.load(u['blend']) as (a,b2): b2.objects=[u['obj']]
+        uo=b2.objects[0]; bpy.context.scene.collection.objects.link(uo); uo.parent=rig
+        for md in uo.modifiers:
+            if md.type=='ARMATURE': md.object=rig
+        bpy.context.view_layer.update(); dg2=bpy.context.evaluated_depsgraph_get()
+        ue=uo.evaluated_get(dg2); um=ue.to_mesh()
+        uv=np.array([v.co for v in um.vertices]); uv=(np.array(uo.matrix_world)[:3,:3]@uv.T).T+np.array(uo.matrix_world)[:3,3]
+        UV.append(uv); UF+=[[i+off for i in p.vertices] for p in um.polygons]; off+=len(uv)
+        ue.to_mesh_clear(); bpy.data.objects.remove(uo,do_unlink=True)
+    AV=np.vstack(UV); bvh_push=BVHTree.FromPolygons([Vector(v) for v in AV],UF)
+    log('under garments added, verts',len(AV))
 # ---- push garment out of the body
 bm=bmesh.new(); bm.from_mesh(g.data); bm.verts.ensure_lookup_table()
 nbr=[[e.other_vert(v).index for e in v.link_edges] for v in bm.verts]
 P=np.array([v.co for v in bm.verts]); OFF=CFG.get('offset',0.012)
-for it in range(4):
+for it in range(CFG.get('push_iters',4)):
     disp=np.zeros_like(P)
     for i,p in enumerate(P):
-        loc,nrm,fi,dist=bvh.find_nearest(Vector(p),0.3)
+        loc,nrm,fi,dist=bvh_push.find_nearest(Vector(p),0.3)
         if loc is None: continue
+        radial=Vector((loc.x,loc.y-BCY,0))
+        if radial.length>1e-4 and nrm.dot(radial)<0 and abs(loc.x)<0.3: nrm=-nrm   # inner shell of a solidified under-garment: always push outward
         d=(Vector(p)-loc).dot(nrm)
         if d<OFF: disp[i]=np.array(nrm)*(OFF-d)
-    for k in range(3):
+    for k in range(CFG.get('push_smooth',3)):
         sm=np.array([disp[n].mean(0) if n else disp[i] for i,n in enumerate(nbr)])
-        disp=np.maximum(np.abs(disp),np.abs(sm))*np.sign(disp+sm+1e-12)
+        if CFG.get('push_avg'): disp=0.5*disp+0.5*sm if k<CFG['push_smooth']-2 else np.where(np.linalg.norm(disp,axis=1,keepdims=True)>np.linalg.norm(sm,axis=1,keepdims=True),disp,sm)
+        else: disp=np.maximum(np.abs(disp),np.abs(sm))*np.sign(disp+sm+1e-12)
     P+=disp; log('push it',it,'moved',int((np.abs(disp).sum(1)>1e-5).sum()))
 
 # ---- overlay parts (e.g. embroidery panels) must sit above the main cloth
@@ -155,6 +175,25 @@ for i in range(len(R)):
     for j in np.nonzero(GW[i])[0]: g.vertex_groups[bones[j]].add([i],float(GW[i,j]),'REPLACE')
 g.parent=rig; m=g.modifiers.new('Armature','ARMATURE'); m.object=rig
 
+# optional recolour / re-texture of the garment's own materials (new outfit from the same cut)
+for mn,spec in CFG.get('retint',{}).items():
+    for i,m in enumerate(g.data.materials):
+        if m and (m.name==mn or (mn.startswith('~') and mn[1:] in m.name)):
+            m2=m.copy(); m2.name=spec.get('rename',m.name+'_rt'); nt=m2.node_tree
+            bs=[n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'][0]
+            for l in list(bs.inputs['Base Color'].links): nt.links.remove(l)
+            if 'image' in spec:
+                tx=nt.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(spec['image'])
+                nt.links.new(tx.outputs['Color'],bs.inputs['Base Color'])
+            else:
+                bs.inputs['Base Color'].default_value=(*spec['tint'],1)
+            if spec.get('drop_normal'):
+                for n in list(nt.nodes):
+                    if n.type=='NORMAL_MAP': nt.nodes.remove(n)
+            for k in ('Metallic',):
+                for l in list(bs.inputs[k].links): nt.links.remove(l)
+            bs.inputs['Metallic'].default_value=0.0
+            g.data.materials[i]=m2
 for im in bpy.data.images:
     if im.size[0]>CFG.get('texmax',1024):
         k=CFG.get('texmax',1024)/im.size[0]; im.scale(int(im.size[0]*k),int(im.size[1]*k))

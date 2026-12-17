@@ -280,7 +280,9 @@ for P in CFG['pieces']:
     if P.get('uvproj')=='cube':
         bpy.ops.object.mode_set(mode='OBJECT')
         # straight-grain print: per-face axis projection, never rotated (motifs stay upright)
-        me_=ob.data; uvl=me_.uv_layers.active.data; k=P.get('uv_per_m',6.0)
+        me_=ob.data
+        if not me_.uv_layers: me_.uv_layers.new(name='UVMap')
+        uvl=me_.uv_layers.active.data; k=P.get('uv_per_m',6.0)
         for p_ in me_.polygons:
             n=p_.normal; ax=max(range(3),key=lambda i:abs(n[i]))
             for li in p_.loop_indices:
