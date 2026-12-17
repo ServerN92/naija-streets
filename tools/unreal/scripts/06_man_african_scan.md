@@ -50,3 +50,6 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
   foot IK removed, BS walk 215/.719 jog 560/.936 (set via BlendSpaceScriptingLibrary.setup, snap off).
   Materials /Game/Characters/Man/Materials: M_SkinN (M_Skin + Normal, used_with_skeletal_mesh!), MI_Man_Body, MI_Man_Body_Clothed
   (masked), MI_Man_HeadHands. Normal textures need flip_green_channel=True with M_SkinN.
+- Arm fix: the scan's right arm was bent (rubbery). Right half of the body below the neck = mirror of the left
+  (MPFB mirror vertex pairs, 5 cm blend at the midline, neck kept for the head join); right hand = mirrored left scan hand;
+  right arm bones mirrored from the left before skinning. Re-imported, IK_Man3/RTG refreshed, AnimsC re-retargeted.

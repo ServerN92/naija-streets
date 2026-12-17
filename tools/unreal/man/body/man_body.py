@@ -21,7 +21,7 @@ try:
     scan.parent=rig
     # ---- planes (blender coords)
     NECK_CO=Vector((0,0,1.54)); NECK_NO=Vector((0,-0.22,1)).normalized()
-    HAND={'L':(Vector((0.418,0.057,1.236)),Vector((0.576,0.054,1.08)),1),'R':(Vector((-0.414,0.102,1.257)),Vector((-0.56,0.09,1.09)),-1)}
+    HAND={'L':(Vector((0.418,0.057,1.236)),Vector((0.576,0.054,1.08)),1),'R':(Vector((-0.418,0.057,1.236)),Vector((-0.576,0.054,1.08)),-1)}   # mirror of the left arm (symmetric arms)
     WR={}
     for S,(fo,h,s) in HAND.items():
         ax=(h-fo).normalized(); WR[S]=(h-0.02*ax,ax,s)
@@ -118,6 +118,16 @@ try:
         bmesh.ops.bisect_plane(bm,geom=g+ge+gf,plane_co=co,plane_no=no,dist=1e-5)
     dl=[f for f in bm.faces if mb_side(f.calc_center_median())]
     bmesh.ops.delete(bm,geom=dl,context='FACES')
+    # right hand = mirror of the left hand (the scan's right arm/hand was bent; arms are now symmetric)
+    rh=[f for f in bm.faces if f.calc_center_median().x<-0.3]
+    bmesh.ops.delete(bm,geom=rh,context='FACES')
+    lh=[f for f in bm.faces if f.calc_center_median().x>0.3]
+    dup=bmesh.ops.duplicate(bm,geom=lh)
+    nv=[g for g in dup['geom'] if isinstance(g,bmesh.types.BMVert)]; nf=[g for g in dup['geom'] if isinstance(g,bmesh.types.BMFace)]
+    for v in nv: v.co.x=-v.co.x
+    bmesh.ops.reverse_faces(bm,faces=nf)
+    loose=[v for v in bm.verts if not v.link_faces]; bmesh.ops.delete(bm,geom=loose,context='VERTS')
+    log('right hand replaced by mirrored left hand: faces',len(nf),'removed',len(rh))
     # remove bisect slivers and relax the scan band at every seam (no lips, no spikes)
     def seamdist(p):
         d=abs((p-NECK_CO).dot(NECK_NO)) if (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14 else 9
@@ -268,6 +278,16 @@ try:
                 src_=[l2 for l2 in l.vert.link_loops if l2.face.material_index==bmi_ and l2.face not in r['faces']]
                 if src_: l[uvl].uv=src_[0][uvl].uv
         log('small seam gaps filled',len(be),'faces',len(r['faces']))
+    for tries in range(3):
+        be=[e for e in bm.edges if e.is_boundary]
+        if not be: break
+        bv=list({v for e in be for v in e.verts})
+        bmesh.ops.remove_doubles(bm,verts=bv,dist=0.002+0.002*tries)
+        be=[e for e in bm.edges if e.is_boundary]
+        if be:
+            r=bmesh.ops.holes_fill(bm,edges=be,sides=0)
+            for f in r['faces']: f.material_index=bmi_; f.smooth=True
+        log('gap close pass',tries,'boundary left',len([e for e in bm.edges if e.is_boundary]))
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
     bodymat=[i for i,m in enumerate(body.data.materials) if m.name.startswith('M_ManBody')][0]
     nonstrip=[f for f in bm.faces if len(f.verts)>0]
@@ -324,6 +344,24 @@ try:
     if g_: body.vertex_groups.remove(g_)
     bpy.data.objects.remove(ref,do_unlink=True)
     log('seam band custom normals verts',nb_,'has custom normals',body.data.has_custom_normals)
+    # ---- symmetric arm bones: right arm chain = mirror of the left
+    for ob in bpy.context.selected_objects: ob.select_set(False)
+    rig.select_set(True); bpy.context.view_layer.objects.active=rig
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb=rig.data.edit_bones; names=[b.name for b in eb]; mirrored=[]
+    def partner(n):
+        for a,b in (('_r','_l'),('_R','_L'),('.R','.L'),('Right','Left'),('right','left')):
+            if a in n: return n.replace(a,b)
+        return None
+    armkeys=('clavicle','upperarm','lowerarm','hand','thumb','index','middle','ring','pinky','arm','shoulder','finger','wrist','elbow')
+    for n in names:
+        p=partner(n)
+        if p and p in eb and any(k in n.lower() for k in armkeys):
+            L_=eb[p]; R_=eb[n]
+            R_.head=Vector((-L_.head.x,L_.head.y,L_.head.z)); R_.tail=Vector((-L_.tail.x,L_.tail.y,L_.tail.z)); R_.roll=-L_.roll
+            mirrored.append(n)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    log('mirrored right-arm bones',mirrored)
     # ---- skin to the rig (heat), root never deforms
     rootb=rig.data.bones.get('root')
     if rootb: rootb.use_deform=False
