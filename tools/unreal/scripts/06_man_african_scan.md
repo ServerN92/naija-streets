@@ -31,3 +31,14 @@ Idle: hands level (92.7 / 93.4 cm), spine/head centred.
   BP_Man: Mesh=body + ABP_Unarmed_ManB; Part_o0_croptop=top_tank, Part_o0_jeans=bottom_shorts, Part_shoe0_sneakers=shoes_red.
 - PIE: full outfit walks clean; hiding parts shows body underneath (simplified skin, not meant to be seen bare).
 Known: thin striped slivers at armhole edges on the body (skin-labelled border faces) — recolour later.
+
+## Real body (replaces the fake "clothes pushed in" base)
+- MPFB male base mesh (subsurf 1, 75k verts) fitted to our skeleton per segment (`fit.py`, surface-smoothed weights: no joint/midline creases).
+- `wrap.py`: non-rigid wrap (point-to-plane ICP + membrane regulariser, stiffness 60 -> 1). Where the scan shows skin the body
+  conforms to it (median gap 0.5 mm), where it is clothed the body keeps MPFB anatomy and sits >= 9 mm inside the fabric.
+  Hands excluded (scan fists kept), feet scaled inside the shoes (`feet.py`).
+- Seams only at neck and wrists, where the wrapped body and the scan coincide; bridged in Blender (`man_body.py`).
+- `tex.py`: body texture in MPFB UV = real scan skin where visible (colour-gated so tank print/hem never copy) +
+  Mindfront African skin tone-matched (Lab) under the clothes. Normal = Mindfront NRM.
+- Boxers = body pelvis offset 4 mm. Output african_man_body.blend / .glb (body, boxers, tank, shorts, shoes, ManRig).
+- Rejected approaches (all left fabric imprints or bands): cloth-contact snap, slice/sector shrink, cloth-boundary keep mask.
