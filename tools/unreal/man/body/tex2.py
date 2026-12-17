@@ -56,7 +56,7 @@ for i,f in enumerate(F):
     uv=UV[fstart[i]:fstart[i]+len(ff)]; pts=np.stack([uv[:,0]*S,(1-uv[:,1])*S],1).astype(np.int32)
     cv2.fillConvexPoly(cov,pts,1)
 labimg=lab(mf).reshape(S,S,3); m=cov.astype(np.float32)
-sig=18
+sig=8
 low=cv2.GaussianBlur(labimg*m[...,None],(0,0),sig)/np.maximum(cv2.GaussianBlur(m,(0,0),sig),1e-4)[...,None]
 detail=labimg-low
 target=np.array([108.0,140.5,139.5],np.float32)     # the man's own skin tone (face/hands median, Lab)
@@ -80,7 +80,9 @@ flat=np.array([255,128,128],np.float32)
 ewn=np.clip((dist-1)/4,0,1)[...,None]
 old=cv2.imread('T_ManBody_N.png').astype(np.float32)          # from tex.py: already flattened near the seams
 seamflat=np.clip(1-np.abs(old-nrm).sum(2,keepdims=True)/30,0,1)  # 1 where tex.py left it unflattened
-w=ewn*seamflat*0.45          # softer relief (the full Mindfront NRM is too deep in Unreal)
+w=ewn*seamflat*0.7          # softer relief (the full Mindfront NRM is too deep in Unreal)
+lowf=cv2.GaussianBlur(nrm,(0,0),5)
+nrm=np.clip(nrm-lowf+flat,0,255)          # keep only skin-scale detail (pores, hair); drop painted muscle lines
 nn_=nrm*w+flat*(1-w)
 nn_[cov==0]=flat
 cv2.imwrite('T_ManBody_N.png',np.clip(nn_,0,255).astype(np.uint8))

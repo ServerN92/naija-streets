@@ -61,3 +61,9 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
   centreline wandered up to 2.5 cm off the bone. New arm: upper 33.5 cm (0.186 H), forearm 26.3 cm (0.146 H), MPFB arm
   mapped per segment onto the straight bones, centreline on the bone, girth profile 31.5/32.5/27.2 (elbow)/29/26/20.5/17.5 cm,
   smoothed (smootharm.py). Scan hand + hand bone moved 3.8 cm with the longer forearm; right side mirrored.
+- Shoulder "smashed rubber" + boxers sagging: cause = heat weights. Fix: MPFB's own professional mixamo skin weights
+  (data/rigs/standard/weights.mixamo.json, copied to men/body) mapped onto the wrapped MPFB body (same topology),
+  seam-ring weight blend, spine-chain weights diffused; garments get weights from the body. Root weights -> Hips.
+- Chest: crease under the pecs smoothed (pecfix2.py, Gaussian band at y 1.31); painted muscle shading removed from the
+  body texture/normal (high-pass sig 8). UE virtual-shadow artifacts on the torso come from the skeletal mesh shadow cache.
+- Tools: man_uepose_test.py poses the Blender rig with Unreal bone transforms (ue_pose.json) for clay checks.

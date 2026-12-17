@@ -84,7 +84,7 @@ try:
     bx=body.copy(); bx.data=me.copy(); bx.name='boxers'; bx.data.name='boxers'; sc.collection.objects.link(bx)
     bm=bmesh.new(); bm.from_mesh(bx.data)
     g=lambda: bm.verts[:]+bm.edges[:]+bm.faces[:]
-    bmesh.ops.bisect_plane(bm,geom=g(),plane_co=Vector((0,0,1.0)),plane_no=Vector((0,0.12,1)).normalized(),clear_outer=True,dist=1e-5)
+    bmesh.ops.bisect_plane(bm,geom=g(),plane_co=Vector((0,0,1.02)),plane_no=Vector((0,-0.25,1)).normalized(),clear_outer=True,dist=1e-5)
     bmesh.ops.bisect_plane(bm,geom=g(),plane_co=Vector((0,0,0.70)),plane_no=Vector((0,0,-1)),clear_outer=True,dist=1e-5)
     dl=[f for f in bm.faces if any(abs(v.co.x)>0.30 for v in f.verts)]   # nothing from the arms
     bmesh.ops.delete(bm,geom=dl,context='FACES')
@@ -418,6 +418,100 @@ try:
         bpy.ops.object.datalayout_transfer(modifier='dt'); bpy.ops.object.modifier_apply(modifier='dt')
         body.vertex_groups.remove(body.vertex_groups['_fix'])
         log('fallback weights applied')
+    # ---- professional MPFB mixamo skin weights for the whole MPFB body (same topology); scan head/hands keep heat weights
+    import numpy as _np, json as _json
+    from mathutils import kdtree as _kd
+    WJ=_json.load(open(D+r'\body\weights.mixamo.json'))['weights']
+    zb=_np.load(D+r'\mb_body.npz'); zs=_np.load(D+r'\mb_body_sub.npz')
+    VB=zb['V']; VS=zs['V']; nb=len(VB)
+    def bname(k):
+        k=k.replace('mixamorig:','mixamorig')
+        for f in ('Thumb','Index','Middle','Ring','Pinky'):
+            if f in k: return k.split('Hand')[0]+'Hand'
+        return k
+    bw={}
+    for k,lst in WJ.items():
+        bn=bname(k)
+        if bn not in body.vertex_groups: continue
+        for vi,w in lst:
+            d_=bw.setdefault(int(vi),{}); d_[bn]=d_.get(bn,0)+float(w)
+    basebody=[i for i in range(nb) if i in bw]
+    kdb=_kd.KDTree(len(basebody))
+    for j,i in enumerate(basebody): kdb.insert(Vector(VB[i]),j)
+    kdb.balance()
+    Vcur=_np.load(D+r'\body\mb_wrap_blender.npy')
+    kdc=_kd.KDTree(len(used))
+    for j,i in enumerate(used): kdc.insert(Vector(Vcur[i]),j)
+    kdc.balance()
+    bodymi=[i for i,m in enumerate(body.data.materials) if m and m.name in ('M_ManBody','M_ManBody_Seam')]
+    isbody=_np.zeros(len(body.data.vertices),bool)
+    for p in body.data.polygons:
+        if p.material_index in bodymi:
+            for vi in p.vertices: isbody[vi]=True
+    scanv=_np.zeros(len(body.data.vertices),bool)
+    for p in body.data.polygons:
+        if p.material_index not in bodymi:
+            for vi in p.vertices: scanv[vi]=True
+    newW={}
+    far=0
+    for v in body.data.vertices:
+        if not isbody[v.index] or scanv[v.index]: continue
+        co_,j,dd=kdc.find(body.matrix_world@v.co)
+        if dd>0.02: far+=1
+        rest=Vector(VS[used[j]])
+        acc={}; tw=0
+        for (c2,k2,d2) in kdb.find_n(rest,4):
+            wgt=1.0/(d2+1e-4); tw+=wgt
+            for bn,w in bw[basebody[k2]].items(): acc[bn]=acc.get(bn,0)+w*wgt
+        tot=sum(acc.values())
+        newW[v.index]={bn:w/tot for bn,w in acc.items() if w/tot>0.005}
+    for vi,ws in newW.items():
+        for g in list(body.data.vertices[vi].groups):
+            body.vertex_groups[g.group].remove([vi])
+        s_=sum(ws.values())
+        for bn,w in ws.items(): body.vertex_groups[bn].add([vi],w/s_,'REPLACE')
+    log('MPFB mixamo weights applied to verts',len(newW),'far matches',far)
+    # blend weights across the neck/wrist joins (shared seam verts + 2 rings each side)
+    ed=_np.array([e.vertices[:] for e in body.data.edges]); nv_=len(body.data.vertices)
+    band=(isbody&scanv).astype(float)
+    for _ in range(3):
+        nb_=_np.zeros(nv_); _np.add.at(nb_,ed[:,0],band[ed[:,1]]); _np.add.at(nb_,ed[:,1],band[ed[:,0]]); band=_np.maximum(band,(nb_>0).astype(float))
+    GI=[g.index for g in body.vertex_groups]
+    W=_np.zeros((nv_,len(GI)))
+    for v in body.data.vertices:
+        for g in v.groups: W[v.index,g.group]=g.weight
+    for it in range(10):
+        acc=_np.zeros_like(W); cnt=_np.zeros(nv_)
+        _np.add.at(acc,ed[:,0],W[ed[:,1]]); _np.add.at(acc,ed[:,1],W[ed[:,0]]); _np.add.at(cnt,ed[:,0],1); _np.add.at(cnt,ed[:,1],1)
+        W=_np.where(band[:,None]>0,0.5*W+0.5*acc/_np.maximum(cnt,1)[:,None],W)
+    W=W/_np.maximum(W.sum(1,keepdims=True),1e-9)
+    for vi in _np.where(band>0)[0]:
+        for gi in range(len(GI)):
+            w=float(W[vi,gi])
+            if w>0.002: body.vertex_groups[gi].add([int(vi)],w,'REPLACE')
+            else: body.vertex_groups[gi].remove([int(vi)])
+    log('seam weight blend verts',int(band.sum()))
+    # spine: our spine joints sit at other heights than MPFB's rig -> diffuse the spine-chain weights so the torso bends evenly
+    sp_names=['mixamorigHips','mixamorigSpine','mixamorigSpine1','mixamorigSpine2']
+    sp_idx=[body.vertex_groups[n].index for n in sp_names if n in body.vertex_groups]
+    W=_np.zeros((nv_,len(GI)))
+    for v in body.data.vertices:
+        for g in v.groups: W[v.index,g.group]=g.weight
+    spw=W[:,sp_idx].sum(1)
+    reg=(spw>0.02)&isbody
+    for it in range(60):
+        acc=_np.zeros((nv_,len(sp_idx))); cnt=_np.zeros(nv_)
+        _np.add.at(acc,ed[:,0],W[ed[:,1]][:,sp_idx]); _np.add.at(acc,ed[:,1],W[ed[:,0]][:,sp_idx]); _np.add.at(cnt,ed[:,0],1); _np.add.at(cnt,ed[:,1],1)
+        avg=acc/_np.maximum(cnt,1)[:,None]
+        cur=W[:,sp_idx]; tot=cur.sum(1,keepdims=True)
+        avg=avg/_np.maximum(avg.sum(1,keepdims=True),1e-9)*tot      # keep each vertex's total spine share (arm/leg/neck share untouched)
+        W[:,sp_idx]=_np.where(reg[:,None],0.5*cur+0.5*avg,cur)
+    for vi in _np.where(reg)[0]:
+        for j,gi in enumerate(sp_idx):
+            w=float(W[vi,gi])
+            if w>0.002: body.vertex_groups[gi].add([int(vi)],w,'REPLACE')
+            else: body.vertex_groups[gi].remove([int(vi)])
+    log('spine weights diffused verts',int(reg.sum()))
     # boxers: weights from the body
     bx.parent=rig; am=bx.modifiers.new('Armature','ARMATURE'); am.object=rig
     dt=bx.modifiers.new('dt','DATA_TRANSFER'); dt.object=body; dt.use_vert_data=True; dt.data_types_verts={'VGROUP_WEIGHTS'}
@@ -438,6 +532,22 @@ try:
         while co_.modifiers[0].name!='dtw': bpy.ops.object.modifier_move_up(modifier='dtw')
         bpy.ops.object.modifier_apply(modifier='dtw')
         log('weights from body ->',cn,'groups',len(co_.vertex_groups))
+    # no vertex may follow the 'root' bone (it stays on the floor while the legs move -> stretched sheets): move to Hips
+    for on in ['body','man_body','boxers','top_tank','bottom_shorts','shoes_red']:
+        o_=bpy.data.objects.get(on)
+        if not o_ or o_.type!='MESH': continue
+        for gname in ('root','Root'):
+            g=o_.vertex_groups.get(gname)
+            if not g: continue
+            hips=o_.vertex_groups.get('mixamorigHips') or o_.vertex_groups.new(name='mixamorigHips')
+            n_=0
+            for v in o_.data.vertices:
+                for e_ in v.groups:
+                    if e_.group==g.index and e_.weight>0:
+                        cur=[x.weight for x in v.groups if x.group==hips.index]
+                        hips.add([v.index],(cur[0] if cur else 0)+e_.weight,'REPLACE'); n_+=1
+            o_.vertex_groups.remove(g)
+            log('root weights moved to Hips on',on,'verts',n_)
     bpy.data.objects.remove(scan,do_unlink=True)
     body.name='body'; body.data.name='body'
     bpy.ops.wm.save_as_mainfile(filepath=D+r'\african_man_body.blend')
