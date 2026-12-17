@@ -21,7 +21,8 @@ try:
     scan.parent=rig
     # ---- planes (blender coords)
     NECK_CO=Vector((0,0,1.54)); NECK_NO=Vector((0,-0.22,1)).normalized()
-    HAND={'L':(Vector((0.418,0.057,1.236)),Vector((0.576,0.054,1.08)),1),'R':(Vector((-0.418,0.057,1.236)),Vector((-0.576,0.054,1.08)),-1)}   # mirror of the left arm (symmetric arms)
+    HAND={'L':(Vector((0.4254,0.0391,1.2456)),Vector((0.6018,0.0567,1.0516)),1),'R':(Vector((-0.4254,0.0391,1.2456)),Vector((-0.6018,0.0567,1.0516)),-1)}   # anatomical arm: upper 33.5 cm, forearm 26.3 cm, straight
+    DELTA=Vector((0.0258,0.0030,-0.0284)); OLDWR={'L':(Vector((0.576,0.054,1.08)),Vector((0.418,0.057,1.236)))}
     WR={}
     for S,(fo,h,s) in HAND.items():
         ax=(h-fo).normalized(); WR[S]=(h-0.02*ax,ax,s)
@@ -112,6 +113,10 @@ try:
     # ---- scan pieces: head + hands, cut exactly on the same planes
     sm=scan.data.copy(); scut=bpy.data.objects.new('scan_cut',sm); sc.collection.objects.link(scut)
     bm=bmesh.new(); bm.from_mesh(sm)
+    h_,f_=OLDWR['L']; axo=(h_-f_).normalized(); co_=h_-0.02*axo; nmv=0
+    for v in bm.verts:
+        if v.co.x>0.3 and (v.co-co_).dot(axo)>-0.06: v.co+=DELTA; nmv+=1
+    log('scan left hand moved with the longer forearm, verts',nmv)
     bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=NECK_CO,plane_no=NECK_NO,dist=1e-5)
     for S,(co,no,s) in WR.items():
         g=[v for v in bm.verts if v.co.x*s>0.25]; ge=[e for e in bm.edges if all(v.co.x*s>0.25 for v in e.verts)]; gf=[f for f in bm.faces if all(v.co.x*s>0.25 for v in f.verts)]
@@ -351,9 +356,14 @@ try:
     eb=rig.data.edit_bones; names=[b.name for b in eb]; mirrored=[]
     # elbow joint into the arm's real centre (it sat ~4 cm behind it, on the skin of the back of the arm -> rubbery bending)
     if 'mixamorigLeftForeArm' in eb:
-        ne_=Vector((0.426,0.039,1.245)); fa=eb['mixamorigLeftForeArm']; ua=eb['mixamorigLeftArm']
+        ne_=Vector((0.4254,0.0391,1.2456)); fa=eb['mixamorigLeftForeArm']; ua=eb['mixamorigLeftArm']
         log('left elbow moved from',tuple(round(x,3) for x in fa.head),'to',tuple(ne_))
         fa.head=ne_; ua.tail=ne_
+        hb=eb['mixamorigLeftHand']; nw=Vector((0.6018,0.0567,1.0516)); dlt=nw-hb.head
+        fa.tail=nw
+        for b_ in [hb]+list(hb.children_recursive):
+            b_.head=b_.head+dlt; b_.tail=b_.tail+dlt
+        log('left wrist moved by',tuple(round(x,4) for x in dlt))
     def partner(n):
         for a,b in (('_r','_l'),('_R','_L'),('.R','.L'),('Right','Left'),('right','left')):
             if a in n: return n.replace(a,b)

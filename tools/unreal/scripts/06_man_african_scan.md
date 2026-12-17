@@ -57,3 +57,7 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
   arm bent like rubber. Fix in man_body.py: left elbow moved to (0.426, 0.039, 1.245) before mirroring to the right;
   arm weights rebuilt with crisp elbow (6 cm) and wrist (3.6 cm) blends instead of smeared heat weights.
   Done: re-imported, IK_Man3/RTG refreshed, AnimsC re-retargeted, BS speeds re-applied (retarget overwrites the BS).
+- Arm rebuild by measurement (newarm.py): forearm was 22.3 cm vs upper arm 33.6 (ratio 0.67, anatomy ~0.79) and the arm's
+  centreline wandered up to 2.5 cm off the bone. New arm: upper 33.5 cm (0.186 H), forearm 26.3 cm (0.146 H), MPFB arm
+  mapped per segment onto the straight bones, centreline on the bone, girth profile 31.5/32.5/27.2 (elbow)/29/26/20.5/17.5 cm,
+  smoothed (smootharm.py). Scan hand + hand bone moved 3.8 cm with the longer forearm; right side mirrored.
