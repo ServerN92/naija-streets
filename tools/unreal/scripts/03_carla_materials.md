@@ -6,3 +6,9 @@
 - Waistband/pockets/cuffs/sneakers keep the glTF MIs (their UVs don't map to the jeans texture).
 - Lookdev level /Game/Dev/Lvl_Lookdev: floor, Key directional (10 lux, rot -35,-25), real-time SkyLight 1.0, SkyAtmosphere. Carla at origin, yaw 90 (faces -X).
 - Capture tool: SceneCaptureToolset.Capture world=/Game/Dev/Lvl_Lookdev.Lvl_Lookdev mode=Lit (offscreen, works when editor is behind other windows).
+
+## Hair strands pass (v3)
+- tools/unreal/hair_strand_normal.py: from the scan hair albedo, structure-tensor flow (sigma 22) + LIC of fine noise (L 44) -> strand normal (tilt ~0.25) + strand AO. 2048 px, shipped as JPG q95 (PNG 8 MB timed out over the bridge).
+- New master /Game/Characters/Shared/M_HairStrand (two-sided, opaque, default lit): BaseColor*Tint*Brightness*lerp(AODark .7,1,AO); Roughness lerp(.75 cavity,.42 strand,AO); Specular .35; Normal*(s,s,1).
+- AO sampler must be Linear Grayscale (TC_GRAYSCALE, sRGB off) or the material fails silently -> grey checker. Check with EditorToolset.MaterialToolset.GetStatistics.
+- MI_Carla_Hair now parents M_HairStrand, uses T_Carla_Hair_N2 / T_Carla_Hair_AO2.
