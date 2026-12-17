@@ -19,6 +19,15 @@ def material(spec):
     if 'from' in spec:
         with bpy.data.libraries.load(spec['from']) as (a,b): b.materials=[spec['mat']]
         m=b.materials[0]; m.name=spec.get('rename',m.name)
+        if 'image' in spec:  # printed fabric (e.g. Ankara): image as base colour, keep the weave normal
+            m=m.copy(); m.name=spec['rename']; nt=m.node_tree
+            bsdf=[n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'][0]
+            for l in list(bsdf.inputs['Base Color'].links): nt.links.remove(l)
+            tx=nt.nodes.new('ShaderNodeTexImage'); tx.image=bpy.data.images.load(spec['image'])
+            nt.links.new(tx.outputs['Color'],bsdf.inputs['Base Color'])
+            for k in ('Roughness','Metallic'):
+                for l in list(bsdf.inputs[k].links): nt.links.remove(l)
+            bsdf.inputs['Roughness'].default_value=spec.get('rough',0.7); bsdf.inputs['Metallic'].default_value=0.0
         if 'tint' in spec:   # keep the weave normal, replace the colour
             m=m.copy(); m.name=spec['rename']
             bsdf=[n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]
@@ -268,8 +277,22 @@ for P in CFG['pieces']:
         for p_ in ob.data.polygons: p_.material_index=1 if tv[p_.index].value else 0
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=0.01,scale_to_bounds=False)
-    bpy.ops.object.mode_set(mode='OBJECT')
+    if P.get('uvproj')=='cube':
+        bpy.ops.object.mode_set(mode='OBJECT')
+        # straight-grain print: per-face axis projection, never rotated (motifs stay upright)
+        me_=ob.data; uvl=me_.uv_layers.active.data; k=P.get('uv_per_m',6.0)
+        for p_ in me_.polygons:
+            n=p_.normal; ax=max(range(3),key=lambda i:abs(n[i]))
+            for li in p_.loop_indices:
+                c=me_.vertices[me_.loops[li].vertex_index].co
+                if ax==2: uv=(c.x,c.y)
+                elif ax==0: uv=(c.y*(1 if n.x>0 else -1),c.z)
+                else: uv=(c.x*(-1 if n.y>0 else 1),c.z)
+                uvl[li].uv=(uv[0]*k,uv[1]*k)
+        P['_uvdone']=True
+    else:
+        bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=0.01,scale_to_bounds=False)
+        bpy.ops.object.mode_set(mode='OBJECT')
     # texel density: 1 UV unit = 1/uv_per_m metres, same on every garment
     uvs=ob.data.uv_layers.active.data; me_=ob.data
     a3=sum(p_.area for p_ in me_.polygons); a2=0.0
@@ -277,7 +300,8 @@ for P in CFG['pieces']:
         lo=list(p_.loop_indices); u=[uvs[i].uv for i in lo]
         for k in range(1,len(u)-1): a2+=abs((u[k]-u[0]).cross(u[k+1]-u[0]))/2
     sc=(a3/max(a2,1e-9))**0.5*P.get('uv_per_m',6.0)
-    for l in uvs: l.uv=l.uv*sc
+    if not P.get('_uvdone'):
+        for l in uvs: l.uv=l.uv*sc
     for p_ in ob.data.polygons: p_.use_smooth=True
     log(P['name'],'faces',len(ob.data.polygons)); made.append(ob)
 
