@@ -18,3 +18,16 @@ along its axis to match the right (weighted by arm weights), elbows/wrists place
 Unreal: reimport with update_skeleton_reference_pose=True, IKRigController.set_skeletal_mesh to refresh the IK rig cache,
 reset + auto-align retarget pose, batch retarget (overwrite) -> redo ABP foot-IK removal + BS speeds (walk .719 / jog .936).
 Idle: hands level (92.7 / 93.4 cm), spine/head centred.
+
+## Swappable clothes base (2026-12-17)
+- man/seg2.py: texture-space masks (blue shorts, white/stripe tank via closing, vivid red + dilation shoes). man/seg3.py: per-face votes,
+  height/torso priors (shoes y<.20, shorts .38-.94 & front <.915, tank torso only), graph smoothing, islands <350 faces absorbed.
+- man_parts.py (Blender): labels matched by face centroid; copies top_tank / bottom_shorts / shoes_red keep only their faces + weights;
+  body keeps all faces, covered region inset (13-16 mm, 7 mm under shoes) ramped by geodesic distance from the skin boundary
+  (watertight at neck/armholes/leg openings), Taubin-smoothed, own material UnderSkin (T_Man_UnderSkin = tile of his back skin,
+  colour-matched to neck/upper arm/thigh).
+- Unreal: /Game/Characters/Man/G2 (own skeleton root_Skeleton — SkeletalMesh.skeleton is read-only, so animations re-retargeted:
+  IK_Man2 / RTG_Quinn_to_Man2 -> /Game/Characters/Man/AnimsB *_ManB, ABP foot IK removed, BS walk 215/.719 jog 560/.936).
+  BP_Man: Mesh=body + ABP_Unarmed_ManB; Part_o0_croptop=top_tank, Part_o0_jeans=bottom_shorts, Part_shoe0_sneakers=shoes_red.
+- PIE: full outfit walks clean; hiding parts shows body underneath (simplified skin, not meant to be seen bare).
+Known: thin striped slivers at armhole edges on the body (skin-labelled border faces) — recolour later.
