@@ -168,6 +168,21 @@ try:
         if be:
             r_=bmesh.ops.holes_fill(bm,edges=be,sides=0)
             for f in r_['faces']: f.material_index=bmi
+    # smooth the jaw-to-neck step on the sides/back (it showed as a dark shadow strip under the ears)
+    bm.verts.ensure_lookup_table()
+    sw={}
+    for v in bm.verts:
+        d=(v.co-NECK_CO).dot(NECK_NO)
+        if -0.03<d<0.085 and abs(v.co.x)>0.02 and not (abs(v.co.x)>0.068 and d>0.055) and v.co.y>NECK_CO.y-0.09:
+            t=1-abs(d-0.025)/0.06; sw[v]=max(0.0,min(1.0,t))
+    for it in range(14):
+        newp={}
+        for v,wt in sw.items():
+            if wt<=0 or not v.link_edges: continue
+            avg=sum((e.other_vert(v).co for e in v.link_edges),Vector())/len(v.link_edges)
+            newp[v]=v.co.lerp(avg,0.5*wt)
+        for v,p in newp.items(): v.co=p
+    log('neck smooth verts',len(sw))
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
     nb=sum(1 for e in bm.edges if e.is_boundary and onp(e.verts[0].co))
     bm.to_mesh(body.data); bm.free()
