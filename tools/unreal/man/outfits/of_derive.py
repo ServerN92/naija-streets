@@ -130,6 +130,25 @@ def build_tunic(P):
     bs=set(best); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in bs],context='VERTS')
     bm.normal_update()
     for v in bm.verts: v.co+=v.normal*interp(P['offset'],v.co.z-hipz)
+    if P.get('drape',True):
+        # cloth hangs straight down from the chest/shoulder blades: no undercut below pecs or lats
+        zchest=B('mixamorigSpine2').z+0.06; bw=0.02
+        tors=[v for v in bm.verts if abs(v.co.x)<0.2 and zcut+0.09<v.co.z<zchest+0.04 and handw[v.index]<0.01 and not v.is_boundary]
+        for side in (-1,1):                     # -1 front (y<0), +1 back
+            prof={}
+            for v in tors:
+                if (v.co.y-(B('mixamorigSpine1').y))*side<=0: continue
+                k=int(round(v.co.x/bw)); prof.setdefault(k,[]).append(v)
+            for k,vs in prof.items():
+                vs.sort(key=lambda v:-v.co.z); ey=None; ez=None
+                slope=P.get('drape_slope',0.12)          # cloth falls back 12 cm per metre below the peak
+                for v in vs:
+                    y=v.co.y*side
+                    lim=None if ey is None else ey-slope*(ez-v.co.z)
+                    if lim is None or y>=lim: ey,ez=y,v.co.z
+                    else:
+                        t=min(1.0,max(0.0,(zchest+0.04-v.co.z)/0.05))
+                        v.co.y=side*(y+(lim-y)*t*P.get('drape_k',0.95))
     for it in range(P.get('smooth',6)):
         bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
     for v in bm.verts:
