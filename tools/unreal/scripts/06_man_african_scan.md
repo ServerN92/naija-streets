@@ -42,3 +42,11 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
   Mindfront African skin tone-matched (Lab) under the clothes. Normal = Mindfront NRM.
 - Boxers = body pelvis offset 4 mm. Output african_man_body.blend / .glb (body, boxers, tank, shorts, shoes, ManRig).
 - Rejected approaches (all left fabric imprints or bands): cloth-contact snap, slice/sector shrink, cloth-boundary keep mask.
+- Seams stitched exactly (imprint + weld, no strip, 0 open edges); custom normals from the continuous wrapped surface in a 2 cm band.
+- Body texture (`tex2.py`): Mindfront detail on an even skin tone (Lab 108/140.5/139.5 = face/hands), low-frequency blotches removed,
+  detail faded at UV borders; `scanfix.py` blends the scan head/hand texture into it over 3 cm at the joins. Normal map at 45 %.
+- Garments get the body's skin weights; `hidemask.py` -> T_ManBody_HideMask (body hidden under tank/shorts/shoes).
+- Unreal: /Game/Characters/Man/G3 (body, boxers, tank, shorts, shoes), IK_Man3 / RTG_Quinn_to_Man3 -> AnimsC (*_ManC),
+  foot IK removed, BS walk 215/.719 jog 560/.936 (set via BlendSpaceScriptingLibrary.setup, snap off).
+  Materials /Game/Characters/Man/Materials: M_SkinN (M_Skin + Normal, used_with_skeletal_mesh!), MI_Man_Body, MI_Man_Body_Clothed
+  (masked), MI_Man_HeadHands. Normal textures need flip_green_channel=True with M_SkinN.

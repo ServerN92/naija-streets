@@ -50,7 +50,7 @@ try:
     bsdf=[n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'][0]
     ti=nt.nodes.new('ShaderNodeTexImage'); ti.image=bpy.data.images.load(D+r'\body\T_ManBody_D.jpg'); ti.image.pack()
     nt.links.new(ti.outputs['Color'],bsdf.inputs['Base Color'])
-    tn=nt.nodes.new('ShaderNodeTexImage'); tn.image=bpy.data.images.load(D+r'\tex_mindfront\skin_male_african_middleage_NRM.png'); tn.image.colorspace_settings.name='Non-Color'; tn.image.pack()
+    tn=nt.nodes.new('ShaderNodeTexImage'); tn.image=bpy.data.images.load(D+r'\body\T_ManBody_N.png'); tn.image.colorspace_settings.name='Non-Color'; tn.image.pack()
     nm=nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value=0.6
     nt.links.new(tn.outputs['Color'],nm.inputs['Color']); nt.links.new(nm.outputs['Normal'],bsdf.inputs['Normal'])
     bsdf.inputs['Roughness'].default_value=0.55
@@ -82,11 +82,29 @@ try:
     # ---- boxers from the pelvis region of the body (before join)
     bx=body.copy(); bx.data=me.copy(); bx.name='boxers'; bx.data.name='boxers'; sc.collection.objects.link(bx)
     bm=bmesh.new(); bm.from_mesh(bx.data)
-    dl=[f for f in bm.faces if not all(0.70<v.co.z<1.03 and abs(v.co.x)<0.26 for v in f.verts)]
-    bmesh.ops.delete(bm,geom=dl,context='FACES'); bm.normal_update()
+    g=lambda: bm.verts[:]+bm.edges[:]+bm.faces[:]
+    bmesh.ops.bisect_plane(bm,geom=g(),plane_co=Vector((0,0,1.0)),plane_no=Vector((0,0.12,1)).normalized(),clear_outer=True,dist=1e-5)
+    bmesh.ops.bisect_plane(bm,geom=g(),plane_co=Vector((0,0,0.70)),plane_no=Vector((0,0,-1)),clear_outer=True,dist=1e-5)
+    dl=[f for f in bm.faces if any(abs(v.co.x)>0.30 for v in f.verts)]   # nothing from the arms
+    bmesh.ops.delete(bm,geom=dl,context='FACES')
+    bm.verts.ensure_lookup_table(); seen=set(); comps=[]
+    for v in bm.verts:
+        if v in seen: continue
+        st=[v]; comp=[]; seen.add(v)
+        while st:
+            x=st.pop(); comp.append(x)
+            for e in x.link_edges:
+                y=e.other_vert(x)
+                if y not in seen: seen.add(y); st.append(y)
+        comps.append(comp)
+    comps.sort(key=len)
+    for c in comps[:-1]: bmesh.ops.delete(bm,geom=c,context='VERTS')
+    bm.normal_update()
     for v in bm.verts: v.co+=v.normal*0.004
-    for it in range(3): bmesh.ops.smooth_vert(bm,verts=bm.verts[:],factor=0.3,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+    for it in range(2): bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=0.3,use_axis_x=True,use_axis_y=True,use_axis_z=True)
     bm.to_mesh(bx.data); bm.free()
+    so=bx.modifiers.new('so','SOLIDIFY'); so.thickness=0.0025; so.offset=-1
+    bpy.context.view_layer.objects.active=bx; bpy.ops.object.modifier_apply(modifier='so')
     bmat=bpy.data.materials.new('M_Boxers'); bmat.use_nodes=True
     bb=[n for n in bmat.node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]; bb.inputs['Base Color'].default_value=(0.035,0.04,0.05,1); bb.inputs['Roughness'].default_value=0.85
     bx.data.materials.clear(); bx.data.materials.append(bmat)
@@ -100,6 +118,63 @@ try:
         bmesh.ops.bisect_plane(bm,geom=g+ge+gf,plane_co=co,plane_no=no,dist=1e-5)
     dl=[f for f in bm.faces if mb_side(f.calc_center_median())]
     bmesh.ops.delete(bm,geom=dl,context='FACES')
+    # remove bisect slivers and relax the scan band at every seam (no lips, no spikes)
+    def seamdist(p):
+        d=abs((p-NECK_CO).dot(NECK_NO)) if (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14 else 9
+        for S,(co,no,s) in WR.items():
+            if p.x*s>0.3: d=min(d,abs((p-co).dot(no)))
+        return d
+    def project(v):
+        p=v.co
+        if (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14 and abs((p-NECK_CO).dot(NECK_NO))<0.0025:
+            v.co=p-NECK_NO*((p-NECK_CO).dot(NECK_NO)); return
+        for S,(co,no,s) in WR.items():
+            if p.x*s>0.3 and abs((p-co).dot(no))<0.0025: v.co=p-no*((p-co).dot(no)); return
+    near=[v for v in bm.verts if seamdist(v.co)<0.0025]
+    for v in near:
+        if not v.is_boundary: project(v)
+    bmesh.ops.remove_doubles(bm,verts=near,dist=0.0018)
+    bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=1e-5)
+    band=[]
+    # drop small disconnected scan bits (fins, stray strap pieces) - keep head and the two hands
+    bm.verts.ensure_lookup_table(); seen=set(); comps=[]
+    for v in bm.verts:
+        if v in seen: continue
+        st=[v]; comp=[]; seen.add(v)
+        while st:
+            x=st.pop(); comp.append(x)
+            for e in x.link_edges:
+                y=e.other_vert(x)
+                if y not in seen: seen.add(y); st.append(y)
+        comps.append(comp)
+    small=[c for c in comps if len(c)<150]
+    for c in small: bmesh.ops.delete(bm,geom=c,context='VERTS')
+    log('scan components',sorted(len(c) for c in comps)[-6:],'removed small',len(small))
+    log('scan seam cleanup: near verts',len(near),'band relaxed',len(band))
+    # neck band of the scan: blend onto the wrapped body surface (removes scan fins/folds right at the seam)
+    from mathutils.bvhtree import BVHTree
+    tv=[tuple(V[v]) for v in used]
+    bvh=BVHTree.FromPolygons(tv,faces)
+    nmv=0
+    for v in bm.verts:
+        dd=(v.co-NECK_CO).dot(NECK_NO)
+        if 0<=dd<0.015 and (Vector((v.co.x,v.co.y,0))-Vector((0,0.05,0))).length<0.14:
+            hit=bvh.find_nearest(v.co)
+            if hit[0] is not None and hit[3]<(0.06 if v.is_boundary else 0.03):
+                w=1-dd/0.015; w=w*w*(3-2*w); tgt=hit[0]
+                if v.is_boundary: tgt=tgt-NECK_NO*((tgt-NECK_CO).dot(NECK_NO))   # seam verts stay exactly on the plane
+                v.co=v.co.lerp(tgt,w); nmv+=1
+    log('scan neck band verts blended',nmv)
+    # remove scan flaps at the neck seam that stand off the (conformed) body surface
+    fl=[]
+    for f in bm.faces:
+        c=f.calc_center_median(); dd=(c-NECK_CO).dot(NECK_NO)
+        if dd<0.02 and (Vector((c.x,c.y,0))-Vector((0,0.05,0))).length<0.16:
+            hit=bvh.find_nearest(c)
+            if hit[0] is None or hit[3]>0.008: fl.append(f)
+    bmesh.ops.delete(bm,geom=fl,context='FACES')
+    loose=[v for v in bm.verts if not v.link_faces]; bmesh.ops.delete(bm,geom=loose,context='VERTS')
+    log('neck flap faces removed',len(fl))
     bm.to_mesh(sm); bm.free()
     log('scan head+hands verts',len(sm.vertices),'faces',len(sm.polygons))
     # ---- join (scan material first, then body material)
@@ -107,30 +182,148 @@ try:
     scut.select_set(True); body.select_set(True); bpy.context.view_layer.objects.active=body
     bpy.ops.object.join()
     body.vertex_groups.clear()
-    # ---- bridge the 3 seams
-    bpy.ops.object.mode_set(mode='EDIT')
-    def seam_select(test):
-        bm=bmesh.from_edit_mesh(body.data)
-        for e in bm.edges: e.select_set(False)
-        for f in bm.faces: f.select_set(False)
-        n=0
-        for e in bm.edges:
-            if e.is_boundary and all(test(v.co) for v in e.verts): e.select_set(True); n+=1
-        bmesh.update_edit_mesh(body.data); return n
-    seams=[('neck',lambda p: abs((p-NECK_CO).dot(NECK_NO))<0.003 and (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14)]
+    # scan head/hands use a copy of the scan material whose texture is blended into the body colour at the seams
+    for i,m in enumerate(body.data.materials):
+        if m and not m.name.startswith('M_ManBody'):
+            mc=m.copy(); mc.name='M_ManHeadHands'; body.data.materials[i]=mc
+            for nd in mc.node_tree.nodes:
+                if nd.type=='TEX_IMAGE' and nd.image and 'normal' not in nd.image.name.lower():
+                    im=bpy.data.images.load(D+r'\body\T_ManScan_D.jpg'); im.pack(); nd.image=im; log('head/hands texture replaced in',mc.name)
+                elif nd.type=='TEX_IMAGE' and nd.image:
+                    im=bpy.data.images.load(D+r'\body\T_ManScan_N.png'); im.colorspace_settings.name='Non-Color'; im.pack(); nd.image=im; log('head/hands normal replaced')
+    # ---- snap the body's seam rings onto the scan's cut rings (no step, no ledge), smooth falloff into the body
+    import numpy as np
+    from mathutils import kdtree
+    bm=bmesh.new(); bm.from_mesh(body.data)
+    bmi=[i for i,m in enumerate(body.data.materials) if m.name.startswith('M_ManBody')][0]
+    SEAMS=[(NECK_CO,NECK_NO,lambda p: (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14)]
+    for S,(co,no,s) in WR.items(): SEAMS.append((co,no,(lambda co,no,s: lambda p: p.x*s>0.3 and ((p-co)-no*(p-co).dot(no)).length<0.08)(co,no,s)))
+    for co,no,inreg in SEAMS:
+        onp=lambda p: abs((p-co).dot(no))<0.003 and inreg(p)
+        segs=[(e.verts[0].co.copy(),e.verts[1].co.copy()) for e in bm.edges if e.is_boundary and e.link_faces[0].material_index!=bmi and all(onp(v.co) for v in e.verts)]
+        mb=[v for v in bm.verts if v.is_boundary and onp(v.co) and all(f.material_index==bmi for f in v.link_faces)]
+        if not segs or not mb: log('snap: nothing for seam',len(segs),len(mb)); continue
+        A_=np.array([a for a,b in segs]); B_=np.array([b for a,b in segs])
+        kd=kdtree.KDTree(len(mb)); deltas=[]
+        for i,v in enumerate(mb):
+            p=np.array(v.co); ab=B_-A_; t=np.clip(((p-A_)*ab).sum(1)/np.maximum((ab*ab).sum(1),1e-12),0,1)
+            q=A_+ab*t[:,None]; j=np.argmin(((q-p)**2).sum(1)); deltas.append(Vector(q[j]-p)); kd.insert(v.co,i)
+        kd.balance()
+        mx=max(d.length for d in deltas)
+        moved=0
+        for v in bm.verts:
+            if not all(f.material_index==bmi for f in v.link_faces): continue
+            dpl=-(v.co-co).dot(no)
+            if -1e-4<=dpl<0.03 and inreg(v.co):
+                c_,i,dd=kd.find(v.co); w=1-dpl/0.03; w=w*w*(3-2*w)
+                v.co+=deltas[i]*w; moved+=1
+        log('snap seam: body ring verts',len(mb),'scan segs',len(segs),'max step closed mm',round(mx*1000,1),'verts moved',moved)
+    bm.to_mesh(body.data); bm.free()
+    # ---- stitch the 3 seams exactly: imprint each ring's vertices on the other ring, then weld (no strip, no holes)
+    bm=bmesh.new(); bm.from_mesh(body.data); uvl=bm.loops.layers.uv.active
+    bmi_=[i for i,m in enumerate(body.data.materials) if m.name=='M_ManBody'][0]
+    SEAMT=[lambda p: abs((p-NECK_CO).dot(NECK_NO))<0.002 and (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14]
     for S,(co,no,s) in WR.items():
-        seams.append(('wrist'+S,(lambda co,no: (lambda p: abs((p-co).dot(no))<0.003 and ((p-co)-no*(p-co).dot(no)).length<0.07))(co,no)))
-    for nm_,t in seams:
-        n=seam_select(t)
-        try:
-            bpy.ops.mesh.bridge_edge_loops()
-            log('bridged',nm_,'edges',n)
-        except Exception as ex: log('BRIDGE FAIL',nm_,n,str(ex)[:200])
-    bpy.ops.mesh.select_all(action='DESELECT')
-    bpy.ops.object.mode_set(mode='OBJECT')
+        SEAMT.append((lambda co,no,s: lambda p: p.x*s>0.3 and abs((p-co).dot(no))<0.002 and ((p-co)-no*(p-co).dot(no)).length<0.08)(co,no,s))
+    def ring(test,body_side):
+        return [e for e in bm.edges if e.is_valid and e.is_boundary and all(test(v.co) for v in e.verts) and ((e.link_faces[0].material_index==bmi_)==body_side)]
+    def nearest_on(edges,p):
+        best=None
+        for e in edges:
+            a_,b_=e.verts[0].co,e.verts[1].co; ab=b_-a_; L2=ab.length_squared
+            t=0.0 if L2<1e-14 else max(0.0,min(1.0,(p-a_).dot(ab)/L2)); q=a_+ab*t; d=(q-p).length
+            if best is None or d<best[0]: best=(d,e,t,q)
+        return best
+    def imprint(test,src_body):
+        # every vertex of one ring gets a partner vertex on the other ring (split edge if needed), then weld
+        src=list({v for e in ring(test,src_body) for v in e.verts})
+        tm={}; splits=0
+        for v in src:
+            dst=ring(test,not src_body)
+            if not dst: break
+            if any(v in e_.verts for e_ in dst): continue          # already shared by both rings
+            d,e,t,q=nearest_on(dst,v.co)
+            if d>0.008: continue
+            a_,b_=e.verts
+            if (a_.co-q).length<2e-4: tgt=a_
+            elif (b_.co-q).length<2e-4: tgt=b_
+            else:
+                ne,nv=bmesh.utils.edge_split(e,a_,t); nv.co=q; tgt=nv; splits+=1
+            if tgt is v or tgt in tm or v in tm.values(): continue
+            if tgt not in tm.values(): tm[v]=tgt
+        bmesh.ops.weld_verts(bm,targetmap=tm)
+        return len(tm),splits
+    names=['neck','wristL','wristR']
+    for nm_,test in zip(names,SEAMT):
+        n1=imprint(test,True); n2=imprint(test,False); n3=imprint(test,True)
+        left=len([e for e in bm.edges if e.is_boundary and all(test(v.co) for v in e.verts)])
+        log('stitch',nm_,'pass welds/splits',n1,n2,n3,'open edges left',left)
+    bmesh.ops.dissolve_degenerate(bm,edges=bm.edges[:],dist=1e-6)
+    be=[e for e in bm.edges if e.is_boundary]
+    if be:
+        r=bmesh.ops.holes_fill(bm,edges=be,sides=0)
+        for f in r['faces']:
+            f.material_index=bmi_; f.smooth=True
+            for l in f.loops:
+                src_=[l2 for l2 in l.vert.link_loops if l2.face.material_index==bmi_ and l2.face not in r['faces']]
+                if src_: l[uvl].uv=src_[0][uvl].uv
+        log('small seam gaps filled',len(be),'faces',len(r['faces']))
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    bodymat=[i for i,m in enumerate(body.data.materials) if m.name.startswith('M_ManBody')][0]
+    nonstrip=[f for f in bm.faces if len(f.verts)>0]
+    # strip faces = faces with verts from both sides: detect as faces whose verts all lie within 4 mm of a seam plane
+    def onseam(p):
+        if abs((p-NECK_CO).dot(NECK_NO))<0.004: return True
+        for S,(co,no,s) in WR.items():
+            if p.x*s>0.3 and abs((p-co).dot(no))<0.004: return True
+        return False
+    strip=[] and [f for f in bm.faces if all(onseam(v.co) for v in f.verts) and len({x.material_index for x in [f]})==1 and
+           any(lf.material_index==bodymat for e in f.edges for lf in e.link_faces if lf is not f) and
+           any(lf.material_index!=bodymat for e in f.edges for lf in e.link_faces if lf is not f)]
+    # uv lookup from body-material faces
+    from mathutils import kdtree
+    bl=[(l.vert.co.copy(),l[uvl].uv.copy()) for f in bm.faces if f.material_index==bodymat and f not in strip for l in f.loops if onseam(l.vert.co)]
+    kd=kdtree.KDTree(len(bl))
+    for i,(co,_) in enumerate(bl): kd.insert(co,i)
+    kd.balance()
+    smat=mat.copy(); smat.name='M_ManBody_Seam'
+    for nd in list(smat.node_tree.nodes):
+        if nd.type=='NORMAL_MAP': smat.node_tree.nodes.remove(nd)
+    body.data.materials.append(smat); seammat=len(body.data.materials)-1
+    for f in strip:
+        f.material_index=seammat
+        for l in f.loops:
+            co,i,dd=kd.find(l.vert.co); l[uvl].uv=bl[i][1]
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    bm.to_mesh(body.data); bm.free()
+    log('bridge strip faces retextured',len(strip))
     for p in body.data.polygons: p.use_smooth=True
     bm=bmesh.new(); bm.from_mesh(body.data); nb=sum(1 for e in bm.edges if e.is_boundary); bm.free()
     log('joined verts',len(body.data.vertices),'tris~',sum(len(p.vertices)-2 for p in body.data.polygons),'boundary edges left',nb)
+    # ---- smooth shading across the seams: custom normals from the continuous wrapped surface in a 2 cm band
+    refme=bpy.data.meshes.new('ref'); allF=[[int(v) for v in F[i] if v>=0] for i in keepF]
+    refme.from_pydata([tuple(x) for x in V],[],allF); refme.update()
+    for p in refme.polygons: p.use_smooth=True
+    ref=bpy.data.objects.new('ref',refme); sc.collection.objects.link(ref)
+    vg=body.vertex_groups.new(name='seamband'); nb_=0
+    for v in body.data.vertices:
+        p=v.co; d=abs((p-NECK_CO).dot(NECK_NO)) if (Vector((p.x,p.y,0))-Vector((0,0.05,0))).length<0.14 else 9
+        for S,(co,no,s) in WR.items():
+            if p.x*s>0.3:
+                sd=(p-co).dot(no)          # >0 = hand side: the reference hand is not the scan hand, so body side only
+                d=min(d,abs(sd) if sd<=0.0005 else 9)
+        if d<0.02:
+            w=1-d/0.02; vg.add([v.index],w*w*(3-2*w),'REPLACE'); nb_+=1
+    dt=body.modifiers.new('nt','DATA_TRANSFER'); dt.object=ref; dt.use_loop_data=True; dt.data_types_loops={'CUSTOM_NORMAL'}
+    dt.loop_mapping='POLYINTERP_NEAREST'; dt.vertex_group='seamband'
+    bpy.context.view_layer.objects.active=body
+    for ob in bpy.context.selected_objects: ob.select_set(False)
+    body.select_set(True)
+    bpy.ops.object.modifier_apply(modifier='nt')
+    g_=body.vertex_groups.get('seamband')
+    if g_: body.vertex_groups.remove(g_)
+    bpy.data.objects.remove(ref,do_unlink=True)
+    log('seam band custom normals verts',nb_,'has custom normals',body.data.has_custom_normals)
     # ---- skin to the rig (heat), root never deforms
     rootb=rig.data.bones.get('root')
     if rootb: rootb.use_deform=False
@@ -154,6 +347,20 @@ try:
     dt.vert_mapping='POLYINTERP_NEAREST'; dt.layers_vgroup_select_src='ALL'; dt.layers_vgroup_select_dst='NAME'
     bpy.context.view_layer.objects.active=bx
     bpy.ops.object.datalayout_transfer(modifier='dt'); bx.modifiers.move(1,0); bpy.ops.object.modifier_apply(modifier='dt')
+    # clothes follow the body exactly: copy the body's skin weights onto every garment (no poke-through when animated)
+    for cn in ['top_tank','bottom_shorts','shoes_red']:
+        co_=bpy.data.objects.get(cn)
+        if not co_: continue
+        co_.vertex_groups.clear()
+        dt=co_.modifiers.new('dtw','DATA_TRANSFER'); dt.object=body; dt.use_vert_data=True; dt.data_types_verts={'VGROUP_WEIGHTS'}
+        dt.vert_mapping='POLYINTERP_NEAREST'; dt.layers_vgroup_select_src='ALL'; dt.layers_vgroup_select_dst='NAME'
+        bpy.context.view_layer.objects.active=co_
+        for ob in bpy.context.selected_objects: ob.select_set(False)
+        co_.select_set(True)
+        bpy.ops.object.datalayout_transfer(modifier='dtw')
+        while co_.modifiers[0].name!='dtw': bpy.ops.object.modifier_move_up(modifier='dtw')
+        bpy.ops.object.modifier_apply(modifier='dtw')
+        log('weights from body ->',cn,'groups',len(co_.vertex_groups))
     bpy.data.objects.remove(scan,do_unlink=True)
     body.name='body'; body.data.name='body'
     bpy.ops.wm.save_as_mainfile(filepath=D+r'\african_man_body.blend')
