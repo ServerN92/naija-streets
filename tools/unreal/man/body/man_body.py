@@ -349,6 +349,11 @@ try:
     rig.select_set(True); bpy.context.view_layer.objects.active=rig
     bpy.ops.object.mode_set(mode='EDIT')
     eb=rig.data.edit_bones; names=[b.name for b in eb]; mirrored=[]
+    # elbow joint into the arm's real centre (it sat ~4 cm behind it, on the skin of the back of the arm -> rubbery bending)
+    if 'mixamorigLeftForeArm' in eb:
+        ne_=Vector((0.426,0.039,1.245)); fa=eb['mixamorigLeftForeArm']; ua=eb['mixamorigLeftArm']
+        log('left elbow moved from',tuple(round(x,3) for x in fa.head),'to',tuple(ne_))
+        fa.head=ne_; ua.tail=ne_
     def partner(n):
         for a,b in (('_r','_l'),('_R','_L'),('.R','.L'),('Right','Left'),('right','left')):
             if a in n: return n.replace(a,b)
@@ -370,6 +375,30 @@ try:
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
     empty=[v.index for v in body.data.vertices if len(v.groups)==0]
     log('heat done, unweighted verts',len(empty),'groups',len(body.vertex_groups))
+    # ---- arms: crisp anatomical joints (heat weights smear the elbow/wrist into a rubbery bend)
+    def ss(x): x=max(0.0,min(1.0,x)); return x*x*(3-2*x)
+    bones=rig.data.bones; mw=rig.matrix_world
+    for S in ('Left','Right'):
+        nU,nF,nH='mixamorig%sArm'%S,'mixamorig%sForeArm'%S,'mixamorig%sHand'%S
+        if not all(n in bones and n in body.vertex_groups for n in (nU,nF,nH)): log('arm weights: missing bones for',S); continue
+        A=mw@bones[nU].head_local; E=mw@bones[nF].head_local; H=mw@bones[nH].head_local; T=mw@bones[nH].tail_local
+        ne=((E-A).normalized()+(H-E).normalized()).normalized(); nw=((H-E).normalized()+(T-H).normalized()).normalized()
+        gU,gF,gH=body.vertex_groups[nU],body.vertex_groups[nF],body.vertex_groups[nH]
+        iU,iF,iH=gU.index,gF.index,gH.index; n=0
+        for v in body.data.vertices:
+            ws={g.group:g.weight for g in v.groups}
+            m=ws.get(iU,0)+ws.get(iF,0)+ws.get(iH,0)
+            if m<1e-4: continue
+            p=body.matrix_world@v.co
+            de=(p-E).dot(ne); dw=(p-H).dot(nw)
+            if (p-A).dot((E-A).normalized())<0.04: continue          # leave the shoulder blend from heat
+            we=ss((de+0.03)/0.06); wh=ss((dw+0.018)/0.036)
+            wU=(1-wh)*(1-we)*m; wF=(1-wh)*we*m; wH=wh*m
+            for g,w in ((gU,wU),(gF,wF),(gH,wH)):
+                if w>1e-4: g.add([v.index],w,'REPLACE')
+                else: g.remove([v.index])
+            n+=1
+        log('arm weights rebuilt',S,'verts',n)
     if len(empty)>50:
         # fallback for unweighted verts: copy from the original scan (nearest face)
         dt=body.modifiers.new('dt','DATA_TRANSFER'); dt.object=scan; dt.use_vert_data=True; dt.data_types_verts={'VGROUP_WEIGHTS'}

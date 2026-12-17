@@ -53,3 +53,7 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
 - Arm fix: the scan's right arm was bent (rubbery). Right half of the body below the neck = mirror of the left
   (MPFB mirror vertex pairs, 5 cm blend at the midline, neck kept for the head join); right hand = mirrored left scan hand;
   right arm bones mirrored from the left before skinning. Re-imported, IK_Man3/RTG refreshed, AnimsC re-retargeted.
+- Spaghetti-arm diagnosis: the elbow joint sat ~4 cm behind the arm's centre (on the skin of the back of the arm), so the
+  arm bent like rubber. Fix in man_body.py: left elbow moved to (0.426, 0.039, 1.245) before mirroring to the right;
+  arm weights rebuilt with crisp elbow (6 cm) and wrist (3.6 cm) blends instead of smeared heat weights.
+  (In progress when the PC disconnected: re-run man_body.py, check man_body_pose.py renders, re-import + re-retarget in Unreal.)
