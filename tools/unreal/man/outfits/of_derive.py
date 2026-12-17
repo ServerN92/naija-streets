@@ -258,6 +258,25 @@ for P in CFG['pieces']:
                 t=max(0.0,(v.co.z-zring))/(top-zring)
                 v.co.z=zring+(v.co.z-zring)*P.get('zscale',1.0)
                 v.co.x+=P.get('flop',0.0)*t*t; v.co.y+=P.get('back',0.0)*t*t
+        if P.get('straight_leg'):
+            # trousers hang straight from the knee: widen each lower leg to a tube of the knee's width
+            sl=P['straight_leg']
+            for sd,sx in (('Left',1),('Right',-1)):
+                k=B('mixamorig%sLeg'%sd); a=B('mixamorig%sFoot'%sd); ax=(a-k); th=B('mixamorig%sUpLeg'%sd)
+                side=[v for v in bm.verts if v.co.x*sx>0.01 and v.co.z<th.z-0.05]
+                def rad(v):
+                    t=max(0.0,min(1.0,(v.co-k).dot(ax)/ax.length_squared)); c=k+ax*t
+                    d=v.co-c; d.z=0; return t,d
+                kr=[rad(v)[1].length for v in side if abs(v.co.z-(k.z+0.02))<0.03]
+                R=(sorted(kr)[int(len(kr)*0.8)] if kr else 0.06)+sl.get('ease',0.006)
+                n=0
+                for v in side:
+                    t,d=rad(v)
+                    if v.co.z>k.z+0.06 or d.length<1e-5: continue
+                    blend=min(1.0,(k.z+0.06-v.co.z)/0.12)
+                    target=R*(1-sl.get('taper',0.12)*t)
+                    if d.length<target: v.co+=d.normalized()*(target-d.length)*blend; n+=1
+                log('straight leg',sd,'R',round(R,3),'moved',n)
         # smooth a little so it reads as cloth not skin
         for it in range(P.get('smooth',4)):
             bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
