@@ -21,3 +21,11 @@ Ruled out on the way: weights (thigh 94% UpLeg), bind matrices (exact), joint or
 FBX route (Blender FBX changes bone axes - don't reuse the GLB skeleton with it).
 Old folders to delete later: p_carla, G2, Parts, Anims, Anims2, Anims3, retargeters 1-3.
 PIE test: editor must be the active window (full control click on the PIE window), else the game pauses.
+
+## Walk / sprint / jiggle (2026-12-17)
+- Walk anim authored at ~268 cm/s (root). BS_Idle_Walk_Run_Carla: Speed axis grid 30, walk samples at 200 with rate 0.75,
+  jog samples at 540. CharacterMovement MaxWalkSpeed 200.
+- IA_Sprint (LeftShift, Gamepad_LeftThumbstick) in IMC_Default.default_key_mappings; BP_Carla: Started -> 540, Completed/Canceled -> 200.
+- ABP_Unarmed_Carla AnimGraph: Slot -> LocalToComponent -> AnimDynamics x4 (jiggle_BreastL/R k2600, jiggle_ButtL/R k2400;
+  component space, damping .9, gravity .15, acc scale .35, linear limit +-0.6 cm, angular +-5..6 deg) -> ComponentToLocal -> Root.
+  Removed CR_Mannequin_FootIK (mannequin bone names; doesn't fit mixamo skeleton). Foot IK for Carla = later.
