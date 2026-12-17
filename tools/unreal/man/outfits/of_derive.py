@@ -18,7 +18,17 @@ def interp(prof,z):
 def material(spec):
     if 'from' in spec:
         with bpy.data.libraries.load(spec['from']) as (a,b): b.materials=[spec['mat']]
-        m=b.materials[0]; m.name=spec.get('rename',m.name); return m
+        m=b.materials[0]; m.name=spec.get('rename',m.name)
+        if 'tint' in spec:   # keep the weave normal, replace the colour
+            m=m.copy(); m.name=spec['rename']
+            bsdf=[n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]
+            for l in list(bsdf.inputs['Base Color'].links): m.node_tree.links.remove(l)
+            bsdf.inputs['Base Color'].default_value=(*spec['tint'],1)
+            bsdf.inputs['Roughness'].default_value=spec.get('rough',0.75)
+            for l in list(bsdf.inputs['Roughness'].links): m.node_tree.links.remove(l)
+            for l in list(bsdf.inputs['Metallic'].links): m.node_tree.links.remove(l)
+            bsdf.inputs['Metallic'].default_value=0.0
+        return m
     m=bpy.data.materials.new(spec['rename']); m.use_nodes=True
     bs=[n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]
     bs.inputs['Base Color'].default_value=(*spec['color'],1); bs.inputs['Roughness'].default_value=spec.get('rough',0.8)
@@ -64,9 +74,142 @@ def build_fila(P):
     a=ob.modifiers.new('Armature','ARMATURE'); a.object=rig
     return ob
 
+def build_tunic(P):
+    """Knee/ankle-length tunic: torso+sleeves copied from the body, a one-piece skirt lofted below the hips, stand collar, front trim."""
+    ob=body.copy(); ob.data=body.data.copy(); ob.name=P['name']; ob.data.name=P['name']
+    bpy.context.scene.collection.objects.link(ob)
+    me=ob.data; hidx=[i for i,m in enumerate(me.materials) if m and 'Head' in m.name]
+    gname={vg.index:vg.name for vg in ob.vertex_groups}
+    handw=np.zeros(len(me.vertices))
+    for v in me.vertices:
+        for g in v.groups:
+            n=gname[g.group]
+            if 'Hand' in n: handw[v.index]+=g.weight
+    zcut=hipz+P.get('hem_top',-0.06); zneck=B('mixamorigNeck').z+P.get('neck',-0.005)
+    bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
+    def keep(f):
+        if f.material_index in hidx: return False
+        for v in f.verts:
+            if v.co.z<zcut or v.co.z>zneck+v.co.y*P.get('neck_front',0.25) or handw[v.index]>P.get('cuff',0.35): return False
+        return True
+    bmesh.ops.delete(bm,geom=[f for f in bm.faces if not keep(f)],context='FACES')
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+    # clean sleeve ends: cut with a plane across each wrist
+    for sd in ('Left','Right'):
+        hh=B('mixamorig%sHand'%sd); fh=B('mixamorig%sForeArm'%sd); dv=(hh-fh).normalized()
+        co=hh-dv*P.get('cuff_back',0.015)
+        sx=1 if sd=='Left' else -1
+        side=[f for f in bm.faces if all(v.co.x*sx>0.25 for v in f.verts)]
+        sv={v for f in side for v in f.verts}; se={e for f in side for e in f.edges}
+        bmesh.ops.bisect_plane(bm,geom=list(sv)+list(se)+side,plane_co=co,plane_no=dv,dist=1e-5)
+        bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(v.co.x*sx>0.24 for v in f.verts) and (f.calc_center_median()-co).dot(dv)>0],context='FACES')
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS')
+    # keep the biggest connected piece (drops stray islands)
+    bm.verts.ensure_lookup_table(); seen=set(); best=[]
+    for v0 in bm.verts:
+        if v0 in seen: continue
+        comp=[]; st=[v0]; seen.add(v0)
+        while st:
+            v=st.pop(); comp.append(v)
+            for e in v.link_edges:
+                o=e.other_vert(v)
+                if o not in seen: seen.add(o); st.append(o)
+        if len(comp)>len(best): best=comp
+    bs=set(best); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in bs],context='VERTS')
+    bm.normal_update()
+    for v in bm.verts: v.co+=v.normal*interp(P['offset'],v.co.z-hipz)
+    for it in range(P.get('smooth',6)):
+        bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=0.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+    for v in bm.verts:
+        if v.is_boundary and handw[v.index]>0.05 and v.co.z>zcut+0.06:
+            v.co-= v.normal*P.get('cuff_in',0.0)
+    dl=bm.verts.layers.deform.verify()
+    # ---- order the bottom boundary loop
+    bed=[e for e in bm.edges if e.is_boundary and all(v.co.z<zcut+0.06 and abs(v.co.x)<0.3 for v in e.verts)]
+    adj={}
+    for e in bed:
+        a,b=e.verts; adj.setdefault(a,[]).append(b); adj.setdefault(b,[]).append(a)
+    bv=list(adj.keys()); c0=sum((v.co for v in bv),Vector())/len(bv)
+    import math
+    loop=sorted(bv,key=lambda v: math.atan2(v.co.y-c0.y,v.co.x-c0.x))
+    # order around a center so the skirt is a clean tube
+    cen=sum((v.co for v in loop),Vector())/len(loop)
+    log('tunic hem loop',len(loop),'of',len(adj),'zspan',round(min(v.co.z for v in loop),3),round(max(v.co.z for v in loop),3))
+    # body leg silhouette per height to keep the skirt clear of the legs
+    BVt=np.array([v.co for v in body.data.vertices])
+    def leg_extent(z):
+        m=(BVt[:,2]>z-0.02)&(BVt[:,2]<z+0.02)&(np.abs(BVt[:,0])<0.32)
+        return (np.abs(BVt[m,0]).max() if m.sum() else 0.2, BVt[m,1].min() if m.sum() else -0.1, BVt[m,1].max() if m.sum() else 0.1)
+    zbot=hipz+P['hem']; rings=P.get('skirt_rings',10)
+    deform=lambda: None
+    hips=ob.vertex_groups['mixamorigHips'].index; lu=ob.vertex_groups['mixamorigLeftUpLeg'].index; ru=ob.vertex_groups['mixamorigRightUpLeg'].index
+    prevring=loop
+    for j in range(1,rings+1):
+        t=j/rings; z0=sum(v.co.z for v in loop)/len(loop); z=z0+(zbot-z0)*t
+        ring=[]
+        m=(BVt[:,2]>z-0.03)&(BVt[:,2]<z+0.03)&(np.abs(BVt[:,0])<0.32)
+        sec=BVt[m][:,:2]-np.array([cen.x,cen.y]) if m.sum() else np.zeros((0,2))
+        fl=1+P.get('flare',0.10)*t
+        base=[Vector(((v.co.x-cen.x)*fl,(v.co.y-cen.y)*fl,0)) for v in loop]
+        sreq=1.0
+        if len(sec):
+            ang=np.arctan2(sec[:,1],sec[:,0]); rad=np.linalg.norm(sec,axis=1)
+            for d in base:
+                th=np.arctan2(d.y,d.x); dd=np.abs((ang-th+np.pi)%(2*np.pi)-np.pi)<0.12
+                if dd.any(): sreq=max(sreq,(rad[dd].max()+P.get('ease',0.04))/max(d.length,1e-3))
+        for d in base:
+            p=Vector((cen.x+d.x*sreq,cen.y+d.y*sreq,z))
+            nv=bm.verts.new(p); k=P.get('skirt_legs',0.3)
+            sxw=max(0.0,min(1.0,0.5+0.5*(p.x-cen.x)/P.get('side_blend',0.12)))   # 1 = fully on the left-leg side
+            kk=k*(0.6+0.4*t)
+            nv[dl][hips]=1-kk; nv[dl][lu]=kk*sxw; nv[dl][ru]=kk*(1-sxw)
+            ring.append(nv)
+        n=len(loop)
+        for i in range(n):
+            a,b=prevring[i],prevring[(i+1)%n]; c,d_=ring[(i+1)%n],ring[i]
+            try: bm.faces.new((a,b,c,d_))
+            except ValueError: pass
+        prevring=ring
+    # blend the top body rows of weights toward the skirt so the waist doesn't split
+    for v in bm.verts:
+        if zcut<=v.co.z<zcut+0.08:
+            t=1-(v.co.z-zcut)/0.08; k=P.get('skirt_legs',0.3)
+            legsum=sum(w for g,w in v[dl].items() if 'Leg' in gname.get(g,'') or 'Foot' in gname.get(g,''))
+            for g in list(v[dl].keys()):
+                if 'Leg' in gname.get(g,'') or 'Foot' in gname.get(g,''): v[dl][g]*= (1-t)
+            v[dl][hips]=v[dl].get(hips,0)+legsum*t*(1-k); v[dl][lu]=v[dl].get(lu,0)+legsum*t*k/2; v[dl][ru]=v[dl].get(ru,0)+legsum*t*k/2
+    # ---- stand collar on the neck opening
+    ned=[e for e in bm.edges if e.is_boundary and all(v.co.z>zneck-0.08 for v in e.verts) and all(abs(v.co.x)<0.12 for v in e.verts)]
+    nv_=list({v for e in ned for v in e.verts})
+    if nv_:
+        zc=sum(v.co.z for v in nv_)/len(nv_); ncen=sum((v.co for v in nv_),Vector())/len(nv_)
+        for v in nv_:
+            v.co.z=zc+(v.co.y-ncen.y)*0.35   # clean ring, slightly lower at the front
+    if nv_ and P.get('collar',0.03)>0:
+        r=bmesh.ops.extrude_edge_only(bm,edges=ned); newv=[g for g in r['geom'] if isinstance(g,bmesh.types.BMVert)]
+        nc=sum((v.co for v in nv_),Vector())/len(nv_)
+        for v in newv:
+            v.co.z+=P.get('collar',0.03); d=Vector((v.co.x-nc.x,v.co.y-nc.y,0)); v.co-=d*0.12
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    # ---- trim: front placket stripe + hem/cuff/collar bands
+    tl=bm.faces.layers.int.new('trim')
+    for f in bm.faces:
+        c=f.calc_center_median()
+        front=(abs(c.x)<P.get('placket',0.018) and c.y<cen.y and c.z>zneck-P.get('placket_len',0.30))
+        hemb=P.get('hem_band',False) and c.z<zbot+0.03; coll=c.z>zneck-0.005 and abs(c.x)<0.12
+        cuff=False
+        if 'cuff_band' in P:
+            cuff=all(handw[v.index]>0.02 for v in f.verts if v.index<len(handw)) if False else False
+        f[tl]=1 if (front or hemb or coll) else 0
+    bm.to_mesh(me); bm.free()
+    return ob
+
 made=[]
 for P in CFG['pieces']:
-    if P['kind']=='fila':
+    if P['kind']=='tunic':
+        ob=build_tunic(P)
+    elif P['kind']=='fila':
         ob=build_fila(P)
         sub=ob.modifiers.new('sub','SUBSURF'); sub.levels=1
         bpy.context.view_layer.objects.active=ob
@@ -119,11 +262,21 @@ for P in CFG['pieces']:
     bpy.ops.object.modifier_apply(modifier='sol')
     # UVs: fresh projection so fabric tiles evenly
     ob.data.materials.clear(); ob.data.materials.append(material(P['material']))
+    if 'trim' in P and 'trim' in ob.data.attributes:
+        ob.data.materials.append(material(P['trim']))
+        tv=ob.data.attributes['trim'].data
+        for p_ in ob.data.polygons: p_.material_index=1 if tv[p_.index].value else 0
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=0.01,scale_to_bounds=False)
     bpy.ops.object.mode_set(mode='OBJECT')
-    uvs=ob.data.uv_layers.active.data; sc=P.get('uvscale',3.0)
+    # texel density: 1 UV unit = 1/uv_per_m metres, same on every garment
+    uvs=ob.data.uv_layers.active.data; me_=ob.data
+    a3=sum(p_.area for p_ in me_.polygons); a2=0.0
+    for p_ in me_.polygons:
+        lo=list(p_.loop_indices); u=[uvs[i].uv for i in lo]
+        for k in range(1,len(u)-1): a2+=abs((u[k]-u[0]).cross(u[k+1]-u[0]))/2
+    sc=(a3/max(a2,1e-9))**0.5*P.get('uv_per_m',6.0)
     for l in uvs: l.uv=l.uv*sc
     for p_ in ob.data.polygons: p_.use_smooth=True
     log(P['name'],'faces',len(ob.data.polygons)); made.append(ob)
