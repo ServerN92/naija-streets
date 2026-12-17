@@ -122,6 +122,18 @@ for i,p in enumerate(P):
     f=min(1,max(0,(dist-FALL[0])/FALL[1]))
     a=np.zeros(len(bones)); a[(bidx['mixamorigSpine2'] if p[2]>hipz+0.3 else anch_up) if p[2]>hipz else anch_lo]=1
     GW[i]=(1-f)*w+f*a
+# skirt mode: below the hips the cloth must move as ONE piece (no splitting between the legs)
+if CFG.get('skirt'):
+    legs=[bidx[n] for n in bones if any(k in n for k in ('UpLeg','LeftLeg','RightLeg','Foot','ToeBase'))]
+    lu,ru=bidx['mixamorigLeftUpLeg'],bidx['mixamorigRightUpLeg']; hp=bidx['mixamorigHips']
+    kmax=CFG['skirt'].get('legs',0.3)
+    for i,p in enumerate(P):
+        if p[2]>=hipz: continue
+        s=GW[i,legs].sum()
+        if s<=0: continue
+        t=min(1.0,(hipz-p[2])/0.25)           # blend in over 25 cm below the hip joint
+        GW[i,legs]*= (1-t)
+        GW[i,hp]+= s*t*(1-kmax); GW[i,lu]+=s*t*kmax/2; GW[i,ru]+=s*t*kmax/2
 for k in range(CFG.get('wsmooth',6)):
     GW=0.5*GW+0.5*np.array([GW[n].mean(0) if n else GW[i] for i,n in enumerate(nbr)])
 # keep top 4
