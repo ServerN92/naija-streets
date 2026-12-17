@@ -67,3 +67,8 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
 - Chest: crease under the pecs smoothed (pecfix2.py, Gaussian band at y 1.31); painted muscle shading removed from the
   body texture/normal (high-pass sig 8). UE virtual-shadow artifacts on the torso come from the skeletal mesh shadow cache.
 - Tools: man_uepose_test.py poses the Blender rig with Unreal bone transforms (ue_pose.json) for clay checks.
+
+## v2 — rebuilt from scratch from the reference photo (body2/)
+- pb_fit.py: MPFB male fitted to photo silhouette widths (all within 1.3%).
+- pb_build.py: MPFB mixamo rig + weights, subdiv x1, 1.80 m, scan head stitched at neck (side fins trimmed, cut 38 mm above MPFB neck), boxers. Out: african_man_v2.glb.
+- UE: /Game/Characters/Man/G4, MI_Man4_Body/Head (M_SkinN), IK_Man4 (+finger chains), RTG_Quinn_to_Man4 (reset pose, auto-align arms+legs only — spine align caused a hunch), AnimsD, BP_Man uses G4 body + boxers in waistband slot, override mats cleared of old HideMask MI.
