@@ -72,3 +72,9 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
 - pb_fit.py: MPFB male fitted to photo silhouette widths (all within 1.3%).
 - pb_build.py: MPFB mixamo rig + weights, subdiv x1, 1.80 m, scan head stitched at neck (side fins trimmed, cut 38 mm above MPFB neck), boxers. Out: african_man_v2.glb.
 - UE: /Game/Characters/Man/G4, MI_Man4_Body/Head (M_SkinN), IK_Man4 (+finger chains), RTG_Quinn_to_Man4 (reset pose, auto-align arms+legs only — spine align caused a hunch), AnimsD, BP_Man uses G4 body + boxers in waistband slot, override mats cleared of old HideMask MI.
+
+## Outfits (man v2) — tools/unreal/man/outfits
+- of_fit.py + cfg_*.json: Sketchfab garment -> scale/align, arms-down pose, push out of body, nearest-surface weights with falloff to spine/hips, inverse-skin to rest, export outfit_<name>.glb. Overlay mats (embroidery) pushed above base cloth; seams welded first (cracks otherwise).
+- of_derive.py: body-derived garments (trousers via height offset profile) + parametric fila cap.
+- UE: /Game/Characters/Man/Outfits/<Set>; normals flip green, two-sided, metallic 0. BP_Man slots: croptop=top, jeans=bottom, hair=cap.
+- Credits: "Agbada Cloth" by Prostudios (CC-BY) https://sketchfab.com/3d-models/659ca408ce8748819e448fe5857205f6
