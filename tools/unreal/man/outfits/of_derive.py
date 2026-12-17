@@ -107,6 +107,8 @@ def build_tunic(P):
     for sd in ('Left','Right'):
         hh=B('mixamorig%sHand'%sd); fh=B('mixamorig%sForeArm'%sd); dv=(hh-fh).normalized()
         co=hh-dv*P.get('cuff_back',0.015)
+        if P.get('short'):
+            ah=B('mixamorig%sArm'%sd); dv=(fh-ah).normalized(); co=fh-dv*P.get('short',0.07)
         sx=1 if sd=='Left' else -1
         side=[f for f in bm.faces if all(v.co.x*sx>0.25 for v in f.verts)]
         sv={v for f in side for v in f.verts}; se={e for f in side for e in f.edges}
