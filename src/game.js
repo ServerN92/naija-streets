@@ -3065,6 +3065,18 @@ addEventListener('resize',onResize); addEventListener('orientationchange',()=>se
 function setScene(sc){ curScene=sc; if(renderPass) renderPass.scene=sc; }
 let usePost=true;
 function grabFrame(){ const src=renderer.domElement, W=Math.min(1280,src.width), c=document.createElement('canvas'); c.width=W; c.height=Math.round(W*src.height/src.width); c.getContext('2d').drawImage(src,0,0,c.width,c.height); return c; }
+// ---- the safety net: one bad number (a divide by zero in a crash, a knock-back from exactly on top of someone) turns a
+// position into NaN, and NaN spreads through every collision: people vanish, the camera goes white, the GPS says "NaN m".
+// Every frame: anything that went bad goes back to where it last was fine (a person who never was fine is put away).
+const SAN={warn:0}; const fin=o=>Number.isFinite(o.x)&&Number.isFinite(o.z)&&Number.isFinite(o.y||0);
+function sanity(){ let bad=0;
+  if(fin(player)&&Number.isFinite(player.yaw)) player.__ok=[player.x,player.y||0,player.z,player.yaw];
+  else { const k=player.__ok||[0,0,0,0]; player.x=k[0]; player.y=k[1]; player.z=k[2]; player.yaw=k[3]; player.speed=0; player.vy=0; if(MG.on){ MG.on=false; MG.v=null; ARMS.aim=false; } bad++; }
+  for(const v of vehicles){ if(fin(v)&&Number.isFinite(v.h)&&Number.isFinite(v.speed||0)){ v.__ok=[v.x,v.y||0,v.z,v.h]; continue; }
+    const k=v.__ok; if(k){ v.x=k[0]; v.y=k[1]; v.z=k[2]; v.h=k[3]; } else { v.x=player.x+40; v.z=player.z+40; v.y=0; v.h=0; } v.speed=0; if(v.vy!==undefined) v.vy=0; bad++; }
+  for(const q of peds){ if(q.state==='off') continue; if(fin(q)){ q.__ok=[q.x,q.y||0,q.z]; continue; } const k=q.__ok; if(k){ q.x=k[0]; q.y=k[1]; q.z=k[2]; q.speed=0; } else { q.state='off'; q.x=0; q.z=0; q.y=0; } bad++; }
+  const c=camState; if(!Number.isFinite(c.yaw)) c.yaw=0; if(c.pitch!==undefined&&!Number.isFinite(c.pitch)) c.pitch=.3;
+  if(bad&&SAN.warn<5){ SAN.warn++; console.warn('sanity: put back',bad,'thing(s) that went NaN'); } }
 function renderFrame(dt){ if(PERF) renderer.info.reset(); if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
 
 /* ================= world clock: sun, sky and weather (the same for every player) ================= */
@@ -3463,7 +3475,20 @@ function dijkstraW(s,next,N=nodes.length){ const dist=new Float64Array(N).fill(1
 function driveStart(v){ const [e,d]=nearestRoad(v.x,v.z,q=>q.drive); if(!e||d>8) return nearestNode(v.x,v.z); const fx=Math.cos(v.h), fz=-Math.sin(v.h), along=fx*e.fx+fz*e.fz;
   if(along>=0) return e.b; if(!e.ow) return e.a; return e.b; }
 function driveEnd(x,z){ const [e]=nearestRoad(x,z,q=>q.drive); if(!e) return nearestNode(x,z); const A=nodes[e.a], B=nodes[e.b]; return Math.hypot(A.x-x,A.z-z)<Math.hypot(B.x-x,B.z-z)?e.a:e.b; }
-function routeTo(x0,z0,x1,z1){ const car=mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'; let s, t, prev;
+// ---- an estate has one gate. Its streets are not on the town's street graph, so from inside one the GPS used to send you
+// to the nearest road outside, straight through the wall. Now: from where you are, along your street to the boulevard,
+// down the boulevard lane to the gate and out to the road; the town route starts from there (and the same backwards in).
+function estWay(E,x,z){ const q=EST.loc(E,x,z), at=(u,v)=>{ const w=EST.at(E,u,v); return [w.x,w.z]; }, s=q.u<0?-1:1, out=[];
+  if(Math.abs(q.u)>13&&q.v>30){ const cuts=[...EST.ROWS,EST.BACK]; let R=cuts[0]; for(const c of cuts) if(Math.abs(c-q.v)<Math.abs(R-q.v)) R=c;
+    if(Math.abs(q.v-R)>2.5) out.push(at(q.u,R)); out.push(at(s*8,R)); }
+  out.push(at(s*8,EST.VG+6),at(s*8,-4),at(s*8,-12)); return out; }
+function estOf(x,z){ const E=EST.in(x,z,-1); return E; }
+function routeTo(x0,z0,x1,z1){ const E0=estOf(x0,z0), E1=estOf(x1,z1);
+  if(E0&&E0===E1){ const a=estWay(E0,x0,z0).slice(0,-2), b=estWay(E1,x1,z1).slice(0,-2).reverse(); return [[x0,z0],...a,...b,[x1,z1]]; }
+  const head=E0?estWay(E0,x0,z0):[], tail=E1?estWay(E1,x1,z1).reverse():[];
+  const s0=head.length?head[head.length-1]:[x0,z0], t0=tail.length?tail[0]:[x1,z1], mid=routeTo0(s0[0],s0[1],t0[0],t0[1]);
+  return [[x0,z0],...head,...mid.slice(1,-1),...tail,[x1,z1]]; }
+function routeTo0(x0,z0,x1,z1){ const car=mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'; let s, t, prev;
   if(car){ s=driveStart(drive.v); t=driveEnd(x1,z1); ({prev}=dijkstraW(s,drvOut)); if(prev[t]<0&&s!==t){ s=nearestNode(x0,z0); ({prev}=dijkstraW(s,drvOut)); } }
   if(!car||(prev[t]<0&&s!==t)){ s=nearestNode(x0,z0); t=nearestNode(x1,z1); ({prev}=dijkstra(s,u=>nodes[u].wadj.length?nodes[u].wadj:nodes[u].adj)); if(prev[t]<0&&s!==t) ({prev}=dijkstra(s,u=>nodes[u].adj)); }
   const path=[]; for(let u=t;u>=0;u=prev[u]){ path.unshift([nodes[u].x,nodes[u].z]); if(u===s) break; } path.unshift([x0,z0]); path.push([x1,z1]); return path; }
@@ -8001,11 +8026,11 @@ function btBurst(q,v,T,dt){ if((q.mgT=(q.mgT??mrr(.4,1))-dt)>0) return; const B=
 // ---- you on the gun: walk up to a stopped bandit truck with nobody in its bed, E: you stand behind the gun and the camera aims it
 const MG={on:false,v:null,ft:0};
 function mgNear(){ if(mode!=='walk'||MG.on||FIGHT.ko||FIGHT.dead) return null; for(const v of vehicles){ const B=BTY[v.type]; if(!B||!v.gunM||v===drive.v||Math.abs(v.speed)>.6||v.fire||v.wreck) continue;
-    const P=bcAt(v,B.stand-1.9,0); if(Math.hypot(player.x-P.x,player.z-P.z)>2.4) continue; if(BC.tr.some(T=>T.v===v&&T.men.some(q=>upright(q)&&q.crook&&q.crook.st==='ride'))) continue; return v; } return null; }
+    const P=bcAt(v,B.stand-1.9,0); if(!(Math.hypot(player.x-P.x,player.z-P.z)<=2.4)) continue; if(BC.tr.some(T=>T.v===v&&T.men.some(q=>upright(q)&&q.crook&&q.crook.st==='ride'))) continue; return v; } return null; }
 function mgOn(v){ MG.on=true; MG.v=v; MG.ft=0; v.parked=true; v.speed=0; if(v.ai){ v.ai=null; } ARMS.aim=true; ARMS.trig=false; player.speed=0;
   toast(touchUI?'You dey on the gun! Look around to aim, FIRE to shoot. E to come down.':'You dey on the gun! Mouse to aim, left click or J to shoot. E to come down.',3.4); }
 function mgOff(){ const v=MG.v; MG.on=false; MG.v=null; ARMS.aim=false; ARMS.trig=false; if(!v) return; const B=BTY[v.type], P=bcAt(v,B.stand-3.6,0); player.x=P.x; player.z=P.z; player.y=groundY(P.x,P.z); player.vy=0; rig.root.position.set(player.x,player.y,player.z); }
-function mgTick(dt){ const v=MG.v; if(!v||!vehicles.includes(v)||v.fire||v.wreck||drive.v===v||Math.abs(v.speed)>.8||mode!=='walk'||FIGHT.dead){ mgOff(); return; }
+function mgTick(dt){ const v=MG.v; if(!v||!Number.isFinite(v.x+v.z+v.h)||!vehicles.includes(v)||v.fire||v.wreck||drive.v===v||Math.abs(v.speed)>.8||mode!=='walk'||FIGHT.dead){ mgOff(); return; }
   const B=BTY[v.type], P=bcAt(v,...B.slots[0]); player.x=P.x; player.z=P.z; player.y=P.y; player.speed=0; player.vy=0;
   crosshair(); btAim(v,AIM.pt.x,AIM.pt.y,AIM.pt.z,dt,14); player.yaw=lerpA(player.yaw,Math.atan2(AIM.pt.x-player.x,AIM.pt.z-player.z),Math.min(1,dt*10));
   rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false);
@@ -9085,8 +9110,14 @@ function estStyle(k,g0,g1){ const lite=isTouch&&Q===QUAL.low, P=estGeo(g0.scene)
   const S=ESTM.styles[k]={k,boxes:[],gboxes:[]}; setColliders(EST_KINDS.flatMap(q=>P.GR[q]||[]),0,0,0,{cs:.35,out:S.boxes});
   if(GT){ const C=new CullSet([{...GT,dist:Q.draw*.7,shadow:true}],items(),{shadowDist:Q.shR,name:'est_gt_'+k}); for(const it of C.items) it.plot.gateIt=it;
     setColliders(EST_KINDS.flatMap(q=>P.GT[q]||[]),0,0,0,{cs:.35,out:S.gboxes}); } }
-function estGateModel(g){ const P=estGeo(g.scene), L=estMerge([P.GR,P.GD,P.GT]); if(!L) return;
+function estGateModel(g){ estGateTrim(g.scene); const P=estGeo(g.scene), L=estMerge([P.GR,P.GD,P.GT]); if(!L) return;
   new CullSet([{...L,dist:Q.draw*1.4,shadow:true}],EST.list.map(E=>{ const o=EST.at(E,0,EST.VG); return {x:o.x,y:0,z:o.z,ry:E.ry+Math.PI,sc:1}; }),{shadowDist:Q.shR,name:'est_gate'}); }
+// the gate's grass island ran ~4 m past the estate's edge into the near lane of the main road (players hit it): pull its
+// road end back to just inside the frontage (model +z points at the road; the gate stands at v = VG, so v = VG - z)
+function estGateTrim(root){ const ZMAX=EST.VG-1.5, M=new THREE.Matrix4(), Mi=new THREE.Matrix4(), v=new THREE.Vector3(); root.updateMatrixWorld(true);
+  root.traverse(o=>{ if(!o.isMesh) return; const P=o.geometry.attributes.position; M.copy(o.matrixWorld); Mi.copy(M).invert(); let n=0;
+    for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(M); if(v.z>ZMAX&&v.y<.6&&Math.abs(v.x)<3.4){ v.z=ZMAX; v.applyMatrix4(Mi); P.setXYZ(i,v.x,v.y,v.z); n++; } }
+    if(n){ P.needsUpdate=true; o.geometry.computeBoundingSphere(); } }); }
 // palms: in the gardens of every house, down the median, along the green belts between the plots, outside the wall, by the gate
 function estPalms(){ const J=ESTM.J, R=mulberry32(5150);
   for(const E of EST.list){ const L=E.palms=[], add=(x,z,y,sc)=>L.push({x,y:y||0,z,ry:R()*6.28,sc:sc*(.9+R()*.2)}), at=(u,v,sc=1)=>{ const q=EST.at(E,u,v); add(q.x,q.z,0,sc); }, cuts=[...EST.ROWS,EST.BACK];
@@ -10472,7 +10503,11 @@ function foodSpots(){ const L=[]; try{ if(BIZ&&BIZ.sites) for(const b of Object.
   if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your house · cook'}); } return L; }
 function toiletSpots(){ const L=[]; for(const C of CAMPS) if(C.door) L.push({x:C.door.x,z:C.door.z,t:'Public toilet · ₦50'}); if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your toilet'}); } return L; }
 const HAWK_OK=new Set(['walk','idle','spot','react']);
-function wayTarget(){ if(!started||busy||mode==='interior'||mode==='enter'||JAIL.left>0||FIGHT.dead) return null;
+function wayTarget(){ const T=wayTarget0(); if(!T||mode==='interior') return T; const f=mode==='drive'&&drive.v?drive.v:player, E0=estOf(f.x,f.z), E1=estOf(T.x,T.z);
+  if(E0&&E0!==E1){ const W=estWay(E0,f.x,f.z); for(const w of W) if(Math.hypot(w[0]-f.x,w[1]-f.z)>7) return {x:w[0],z:w[1],y:3,t:'Estate gate · the way out'}; }   // one gate: lead there first
+  if(E1&&E1!==E0){ const g=estWay(E1,T.x,T.z).pop(); if(Math.hypot(g[0]-f.x,g[1]-f.z)>9) return {x:g[0],z:g[1],y:3,t:E1.name+' · the gate'}; }
+  return T; }
+function wayTarget0(){ if(!started||busy||mode==='interior'||mode==='enter'||JAIL.left>0||FIGHT.dead) return null;
   const f=mode==='drive'&&drive.v?drive.v:player, x=f.x, z=f.z;
   if(FARM&&(FARM.inYard()||FARM.nearSettlement())) return null;   // the farm has its own arrows
   if(LIFE.ease>=.9){ const q=nearestOf(toiletSpots(),x,z); if(q) return {...q,y:3}; }
@@ -10986,6 +11021,7 @@ function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-last
   T0+=dt; warm++;
   try{ simulate(dt); }catch(e){ reportErr(e); }
   if(ON&&started) try{ ON.frame(dt); }catch(e){ reportErr(e); }
+  try{ sanity(); }catch(e){}
   try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(FILM.post) try{ FILM.post(dt); }catch(e){ console.warn('film post',e); FILM.post=null; } if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
   if(started&&!ctxLost&&!document.hidden&&!FILM.step){ if(raw>250){ perfAcc=perfN=0; perfIv.length=0; return; }   // back from another app: don't count that gap
     perfAcc+=raw; perfN++; perfIv.push(raw); if(perfN>=40){ const avg=perfAcc/perfN; perfAcc=perfN=0; prCool-=.7; tuneResolution(avg,perfIv); perfIv.length=0; } } }
