@@ -15,9 +15,10 @@ window.D=(()=>{ const F=__ns.film, P=()=>F.P, V=(x,y,z)=>new (P().THREE.Vector3)
       const fr=new VideoFrame(gl,{timestamp:Math.round(n*1e6/D.fps),duration:Math.round(1e6/D.fps)}); enc.encode(fr,{keyFrame:n%30===0}); fr.close(); n++; D.n=n;
       t+=(S.ts?S.ts(t):1)/D.fps; D.prog=n+'/'+N;
       if(n>=N){ F.post(null); F.fn(null); F.step(0); F.ts(1); (async()=>{ await enc.flush(); mux.finalize(); const b=new Blob([mux.target.buffer],{type:'video/mp4'});
-        const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=S.name+'.mp4'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },60000);
-        D.last={name:a.download,mb:+(b.size/1e6).toFixed(1),frames:n,log:D.log.slice()}; res(D.last); })(); } }); }); },
+        D.takes=D.takes||{}; const nm=S.name+'_'+Date.now().toString(36)+'.mp4'; D.takes[nm]=b; D.save(nm);
+        D.last={name:nm,mb:+(b.size/1e6).toFixed(1),frames:n,log:D.log.slice()}; res(D.last); })(); } }); }); },
     // camera helpers
+  save(nm){ const b=D.takes[nm]; if(!b) return null; const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nm; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },120000); return nm; },
   lerp:(a,b,k)=>a+(b-a)*k, ease:k=>k<0?0:k>1?1:k*k*(3-2*k),
   head(){ const b=F.bones(); return b.Head||b.Spine2; },
   orbit(cam,c,{r=4,h=1.5,a=0,ty=1.2,fov=40}){ cam.position.set(c.x+Math.sin(a)*r,h,c.z+Math.cos(a)*r); cam.lookAt(c.x,ty,c.z); if(cam.fov!==fov){ cam.fov=fov; cam.updateProjectionMatrix(); } },
