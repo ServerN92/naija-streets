@@ -15,7 +15,9 @@ const qs = new URLSearchParams(location.search);
 // a player a different time or weather from everyone else
 const localHost = /^(localhost|127\.0\.0\.1|\[::1\])$|\.local$/.test(location.hostname);
 const dev = localHost && qs.get('dev') === '1';
-const devHour = dev && qs.has('hour') ? parseFloat(qs.get('hour')) : null;
+let devHour = dev && qs.has('hour') ? parseFloat(qs.get('hour')) : null;
+// filming the trailers (window.__ns.film.hour, only with ?perf=1): hold the sun at one hour on this device
+export function filmHour(h) { devHour = h == null ? null : +h; }
 const devWeather = dev ? qs.get('weather') : null;
 
 // One sample: server time = Date header (1 s resolution, +0.5 s) + Age (if a CDN served a cached copy) + half the round trip.

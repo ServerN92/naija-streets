@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=90628632e0';
-import * as C2 from './char2.js?v=90628632e0';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=90628632e0';
-import { createPhone } from './phone.js?v=90628632e0';
-import { createGuide } from './guide.js?v=90628632e0';
+import * as CLOCK from './clock.js?v=b2fe0940a9';
+import * as C2 from './char2.js?v=b2fe0940a9';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b2fe0940a9';
+import { createPhone } from './phone.js?v=b2fe0940a9';
+import { createGuide } from './guide.js?v=b2fe0940a9';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=90628632e0';
-import { createHair } from './hair.js?v=90628632e0';
-import { createFaces } from './face.js?v=90628632e0';
-import { createHome } from './home.js?v=90628632e0';
-import { createFarm } from './farm.js?v=90628632e0';
-import { createBusiness } from './business.js?v=90628632e0';
-import { createOnline } from './online.js?v=90628632e0';
-import { createPolice } from './police.js?v=90628632e0';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=90628632e0';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=90628632e0';
+import { createFootball } from './football.js?v=b2fe0940a9';
+import { createHair } from './hair.js?v=b2fe0940a9';
+import { createFaces } from './face.js?v=b2fe0940a9';
+import { createHome } from './home.js?v=b2fe0940a9';
+import { createFarm } from './farm.js?v=b2fe0940a9';
+import { createBusiness } from './business.js?v=b2fe0940a9';
+import { createOnline } from './online.js?v=b2fe0940a9';
+import { createPolice } from './police.js?v=b2fe0940a9';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b2fe0940a9';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b2fe0940a9';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='90628632e0';
+const BUILD='b2fe0940a9';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3060,7 +3060,7 @@ if(Q.post){ const rtMain=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{typ
   composer=new EffectComposer(renderer,rtMain); renderPass=new RenderPass(scene,camera); composer.addPass(renderPass);
   bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.3,.55,.86); composer.addPass(bloom); bloom.enabled=Q.bloom;
   composer.addPass(new OutputPass()); composer.setPixelRatio(PR); composer.setSize(innerWidth,innerHeight); }
-function onResize(){ Q.pr=fitPR(); if(PR>Q.pr) PR=Q.pr; renderer.setPixelRatio(PR); renderer.setSize(innerWidth,innerHeight); if(composer){ composer.setPixelRatio(PR); composer.setSize(innerWidth,innerHeight); } camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+function onResize(){ if(FILM.w){ filmSize(); return; } Q.pr=fitPR(); if(PR>Q.pr) PR=Q.pr; renderer.setPixelRatio(PR); renderer.setSize(innerWidth,innerHeight); if(composer){ composer.setPixelRatio(PR); composer.setSize(innerWidth,innerHeight); } camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize',onResize); addEventListener('orientationchange',()=>setTimeout(onResize,250));
 function setScene(sc){ curScene=sc; if(renderPass) renderPass.scene=sc; }
 let usePost=true;
@@ -3532,8 +3532,9 @@ function updateHUD(dt){ if(!started) return;
 const camState={yaw:HOME0.ry,pitch:.26,zoom:1,last:-10,dist:4.3,shake:0}; camState.yaw=clearYaw(player.x,player.y,player.z,RESUME?RESUME.ry:homeNow()==='tent'?HOME0.ry+2.5:HOME0.ry);   // at your door: a clear view, not your wall
 const _t=new THREE.Vector3(), _d=new THREE.Vector3(), _c=new THREE.Vector3();
 let DEVCAM=null;   // test helper only (window.__ns.look): a fixed camera
+const FILM={ts:1,fn:null,w:0,h:0,nosave:false};   // test helper only (window.__ns.film, with ?perf=1): filming the trailers - a scripted camera, slow motion, a fixed 9:16 picture
 let HOMEX=null;   // Naija Home: furniture and arranging your house (src/home.js), made after the estates
-function updateCamera(dt){ if(mode==='foot'&&FOOT&&!DEVCAM&&FOOT.cam(dt)) return; if(HOMEX&&!DEVCAM&&HOMEX.cam(dt)) return; if(DEVCAM){ camera.position.copy(DEVCAM.p); camera.lookAt(DEVCAM.t); return; } let dist;
+function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ console.warn('film cam',e); FILM.fn=null; } return; } if(mode==='foot'&&FOOT&&!DEVCAM&&FOOT.cam(dt)) return; if(HOMEX&&!DEVCAM&&HOMEX.cam(dt)) return; if(DEVCAM){ camera.position.copy(DEVCAM.p); camera.lookAt(DEVCAM.t); return; } let dist;
   if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.1:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
     if(T0-camState.last>1.0){ const want=Math.atan2(Math.cos(v.h),-Math.sin(v.h)), k=Math.abs(drive.speed)>1?2.6:.6; camState.yaw=lerpA(camState.yaw,want,1-Math.exp(-k*dt)); camState.pitch+=(.2-camState.pitch)*(1-Math.exp(-2*dt)); } }
   else { camFollow(dt); _t.set(player.x+FIGHT.cx,player.y+(WARD.open?1.02:HL.act?HL.act.camH:CB.act&&CB.act.camH?CB.act.camH:1.55-.42*CR.w-.5*CR.pw),player.z+FIGHT.cz); dist=WARD.open?2.3:mode==='interior'?ROOM.camDist:gunOut()&&ARMS.aim?2.1:4.3; }
@@ -9573,7 +9574,7 @@ function graLoaded(k,S){ const J=S.json||{};
 /* ---- a new life (see "a new life: from under the bridge" above): saving it, your tent, the boutique, the rooming
    house, the flat for sale, the public toilet and its line, the toilet bar */
 const owns=k=>k==='rags'||LIFE.own.includes(k);
-function lifeSave(now=false){ LIFE.t=Date.now();
+function lifeSave(now=false){ if(FILM.nosave) return; LIFE.t=Date.now();
   if(started&&(mode==='walk'||mode==='drive')&&!FIGHT.dead&&!(JAIL.left>0)){ const f=mode==='drive'&&drive.v?drive.v:player; if((f.y||0)<1.5&&!swimZone(f.x,f.z)) LIFE.pos={x:Math.round(f.x*10)/10,z:Math.round(f.z*10)/10,r:Math.round((player.yaw||0)*100)/100,t:LIFE.t,st:starCount(),car:mode==='drive'&&drive.v===myCar?1:0}; }
   try{ localStorage.setItem(LIFE.u?'naija-life-u':'naija-life',JSON.stringify(LIFE)); }catch(e){}
   if(LIFE.u&&ON&&ON.signedIn&&(now||LIFE.t-(LIFE_SYNC.sent||0)>60000)){ LIFE_SYNC.sent=LIFE.t; ON.send({t:'life',d:LIFE}); } }
@@ -10942,7 +10943,9 @@ updateEnv(0,true);
 for(const k in A) A[k]=null;   // free the city building buffers (the meshes keep their own copy)
 clearInterval(progTimer);
 let warm=0, perfAcc=0, perfN=0, prCool=3, errShown=0;
-function applyPR(){ renderer.setPixelRatio(PR); renderer.setSize(innerWidth,innerHeight); if(composer){ composer.setPixelRatio(PR); composer.setSize(innerWidth,innerHeight); } }
+function applyPR(){ if(FILM.w){ filmSize(); return; } renderer.setPixelRatio(PR); renderer.setSize(innerWidth,innerHeight); if(composer){ composer.setPixelRatio(PR); composer.setSize(innerWidth,innerHeight); } }
+// filming: the picture drawn at exactly FILM.w x FILM.h (e.g. 1080x1920), shown scaled to fit the window
+function filmSize(){ const W=FILM.w, H=FILM.h; renderer.setPixelRatio(1); renderer.setSize(W,H,false); if(composer){ composer.setPixelRatio(1); composer.setSize(W,H); } const k=Math.min(innerWidth/W,innerHeight/H), c=renderer.domElement; c.style.width=Math.floor(W*k)+'px'; c.style.height=Math.floor(H*k)+'px'; camera.aspect=W/H; camera.updateProjectionMatrix(); }
 function reportErr(e){ console.error(e); if(errShown++<1&&started) toast('Small hitch. The game kept running.'); }
 function simulate(dt){
   if(started&&!busy&&!mapView.isOpen){ if(mode==='walk'){ if(MG.on) mgTick(dt); else if(CB.act) cbUpdate(dt); else updateWalk(dt,false); } else if(mode==='interior'){ if(HOMEX&&HOMEX.active()){} else if(HL.act) updateHomeAct(dt); else if(CBW.on) cbWorkTick(dt); else updateWalk(dt,true); homeTick(dt); } else if(mode==='enter') updateEnter(dt); else if(mode==='foot'){ if(FOOT) FOOT.update(dt); } else updateDrive(dt); }
@@ -10978,7 +10981,7 @@ document.querySelectorAll('#sharp button').forEach(b=>{ const on=()=>document.qu
 const perfIv=[];
 function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-lastT;
   if(raw<(FPS.cap===30?29:10.5)) return;   // phones: 30 fps (cool and steady); 60 if you choose it (120 Hz+ screens never go past ~60)
-  lastT=t; const dt=Math.min(raw/1000,.05);
+  lastT=t; const dt=Math.min(raw/1000,.05)*FILM.ts;
   if(!started&&warm>8){ warm++; stageTick(dt); return; }   // nothing to draw behind the title screen (only you on the stand)
   T0+=dt; warm++;
   try{ simulate(dt); }catch(e){ reportErr(e); }
@@ -11136,6 +11139,25 @@ if(PERF){ renderer.info.autoReset=false; const el=document.createElement('div');
     requestAnimationFrame(tick); })(performance.now());
   // test switches for profiling on a real device (only with ?perf=1)
   window.__ns={ renderer, Q, get PR(){ return PR; },
+    // filming the trailers: a scripted camera (fn(dt,camera) each frame), slow motion, the hour, no HUD, a fixed 9:16 picture, people to fight
+    film:{ cam(p,t,fov){ DEVCAM={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}; if(fov){ camera.fov=fov; camera.updateProjectionMatrix(); } },
+      fn(f){ FILM.fn=f||null; if(!f){ camera.fov=60; camera.updateProjectionMatrix(); camState.last=-10; } }, off(){ DEVCAM=null; FILM.fn=null; FILM.ts=1; camera.fov=60; camera.updateProjectionMatrix(); camState.last=-10; },
+      ts(k){ FILM.ts=k; }, hour(h){ CLOCK.filmHour(h); updateEnv(0,true); }, nosave(on){ FILM.nosave=!!on; },
+      hud(on){ document.body.classList.toggle('filming',!on); },
+      size(w,h){ FILM.w=w|0; FILM.h=h|0; if(FILM.w) filmSize(); else { const c=renderer.domElement; c.style.width=c.style.height=''; onResize(); } },
+      get P(){ return {player,peds,K,hero,vehicles,drive,mode,GANG,FIGHT,ARMS,camera,scene,THREE,camState,CASH,LIFE,BASES,CAMPP,AC,master,UB,T0,rig}; },
+      key(k,down=true){ dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key:k,bubbles:true})); },
+      give(){ for(const k of ['baton','katana','ak']) ARMS.own[k]=1; ARMS.mag=30; ARMS.ammo=600; return ARMS.own; },
+      weapon:id=>selectWeapon(id),
+      // n people who come at you with their fists (street boys; hat 'red'/'blue'/'yellow' = a cult beret, 'mask' = masked)
+      fighters(n=4,o={}){ const out=[]; for(let i=0;i<n;i++){ const q=freePed()||gangPed(); if(!q) break; const a=player.yaw+(o.a0??Math.PI*.25)+i*(o.spread??(Math.PI*2/n)), r=o.r??6, c={x:player.x+Math.sin(a)*r,z:player.z+Math.cos(a)*r}; resolveCircle(c,.34);
+          wakePed(q,o.cast||'areaboy'); Object.assign(q,{x:c.x,z:c.z,y:0,yaw:Math.atan2(player.x-c.x,player.z-c.z),state:o.wait?'walk':'fight',atk:null,atkT:mrr(.5,1.6),hp:o.hp||170,hat:o.hat||null,side:o.side||null,beaten:false,speed:0,crook:null});
+          if(o.wait){ q.after='fight'; } out.push(q); } return out; },
+      go(list){ for(const q of list) if(q&&q.state!=='off'&&q.state!=='dead'){ q.state='fight'; q.atk=null; q.atkT=mrr(.2,1.2); } },
+      // gunmen who hunt you (bandits: masked, AK)
+      gunmen(n=3,o={}){ const out=[]; for(let i=0;i<n;i++){ const a=player.yaw+(o.a0??0)+i*(o.spread??.5), r=o.r??18, q=gangWake(o.gang||'band',player.x+Math.sin(a)*r,player.z+Math.cos(a)*r,{hat:o.hat||'mask',gun:true,st:o.st||'hunt',hp:o.hp}); if(q) out.push(q); } return out; },
+      raid:()=>startRaid(), motorsDoor:()=>GRA_DOOR.motors, enterMotors:()=>enterMotors(), places:q=>PLACES.filter(p=>p.name&&p.name.toLowerCase().includes(q.toLowerCase())).map(p=>({n:p.name,x:Math.round(p.x),z:Math.round(p.z)})),
+      bones(){ const o={}; hero.cObj.traverse(b=>{ if(b.isBone&&/(Head|Hips|Spine2)$/.test(b.name)) o[b.name.replace(/^.*mixamorig:?/,'')]=b.getWorldPosition(new THREE.Vector3()); }); return o; } },
     race(i=0){ return raceStart(RACE_KINDS[i]); }, get RACE(){ return RACE; },
     get FOOT(){ return FOOT; }, fsites:()=>FOOT_SITES.map(g=>({kind:g.kind,school:g.school,x:Math.round(g.cx),z:Math.round(g.cz),ry:+g.ry.toFixed(2)})),
     // dev: plots for the new places (salons, barbers, restaurants, fashion houses), facing a road, clear of everything
