@@ -7,16 +7,16 @@ window.D=(()=>{ const F=__ns.film, P=()=>F.P, V=(x,y,z)=>new (P().THREE.Vector3)
     const mux=new M.Muxer({target:new M.ArrayBufferTarget(),video:{codec:'avc',width:D.W,height:D.H,frameRate:D.fps},fastStart:'in-memory'});
     const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>console.warn('enc',e)});
     enc.configure({codec:'avc1.640034',width:D.W,height:D.H,bitrate:S.bitrate||24e6,framerate:D.fps,latencyMode:'quality'});
-    let t=0,n=0,ei=0; const ev=(S.ev||[]).slice().sort((a,b)=>a[0]-b[0]), N=Math.round(S.dur*D.fps), warm=S.warm??6; let w=0;
+    D.log=[]; D.n=0; let t=0,n=0,ei=0; const ev=(S.ev||[]).slice().sort((a,b)=>a[0]-b[0]), N=Math.round(S.dur*D.fps), warm=S.warm??6; let w=0;
     if(S.before) await S.before(p);
     F.step(1/D.fps); F.ts(1);
     F.fn((dt,cam)=>{ const P2=P(); P2.FIGHT.hp=100; P2.FIGHT.ko=false; const sp=S.ts?S.ts(t):1; F.ts(sp); S.cam(t,cam,P2,dt); cam.updateMatrixWorld(); });
     F.post(()=>{ if(w<warm){ w++; return; } const P2=P(); while(ei<ev.length&&ev[ei][0]<=t){ try{ ev[ei][1](P2); }catch(e){ console.warn('ev',e); } ei++; }
-      const fr=new VideoFrame(gl,{timestamp:Math.round(n*1e6/D.fps),duration:Math.round(1e6/D.fps)}); enc.encode(fr,{keyFrame:n%30===0}); fr.close(); n++;
+      const fr=new VideoFrame(gl,{timestamp:Math.round(n*1e6/D.fps),duration:Math.round(1e6/D.fps)}); enc.encode(fr,{keyFrame:n%30===0}); fr.close(); n++; D.n=n;
       t+=(S.ts?S.ts(t):1)/D.fps; D.prog=n+'/'+N;
       if(n>=N){ F.post(null); F.fn(null); F.step(0); F.ts(1); (async()=>{ await enc.flush(); mux.finalize(); const b=new Blob([mux.target.buffer],{type:'video/mp4'});
         const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=S.name+'.mp4'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },60000);
-        D.last={name:a.download,mb:+(b.size/1e6).toFixed(1),frames:n}; res(D.last); })(); } }); }); },
+        D.last={name:a.download,mb:+(b.size/1e6).toFixed(1),frames:n,log:D.log.slice()}; res(D.last); })(); } }); }); },
     // camera helpers
   lerp:(a,b,k)=>a+(b-a)*k, ease:k=>k<0?0:k>1?1:k*k*(3-2*k),
   head(){ const b=F.bones(); return b.Head||b.Spine2; },
@@ -26,7 +26,8 @@ window.D=(()=>{ const F=__ns.film, P=()=>F.P, V=(x,y,z)=>new (P().THREE.Vector3)
   stop(P){ P.K.w=false; P.K.shift=false; },
   face(P,x,z){ P.player.yaw=Math.atan2(x-P.player.x,z-P.player.z); },
   nearestFoe(P,list){ let best=null,bd=1e9; for(const q of list){ if(!q||q.state==='off'||q.state==='dead'||q.state==='down'||q.state==='getup') continue; const d=Math.hypot(q.x-P.player.x,q.z-P.player.z); if(d<bd){ bd=d; best=q; } } return best; },
-  key:(k)=>{ F.key(k,true); setTimeout(()=>F.key(k,false),30); } };
+  key:(k)=>{ D.mark('key_'+k); F.key(k,true); setTimeout(()=>F.key(k,false),30); },
+  mark:(type)=>{ (D.log||(D.log=[])).push([D.n||0,type]); } };
   return D; })();
 
 export default window.D;
