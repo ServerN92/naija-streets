@@ -10,6 +10,7 @@ import { createCbn } from './cbn.js';
 import { createLove, LOVE } from './love.js';
 import { createYahoo } from './yahoo.js';
 import { createPolitics, POL } from './politics.js';
+import { createFriends } from './friends.js';
 import { lifeOk, credCap, rankOf, jobBadge } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
 
@@ -98,6 +99,9 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   const love = createLove({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m) } });
   const yahoo = createYahoo({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, byName: n => { for (const D of online.values()) if (D.user && D.user.name.toLowerCase() === String(n || '').toLowerCase()) return D; return null; } } });
   const politics = createPolitics({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
+  const friends = createFriends({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m),
+    unfriend: (a, b) => { for (const uid of [a, b]) { const C = online.get(uid); if (C && C.p && C.p.rd) { const D = byPid(C.p.rd); if (D && D.user && (D.user.id === a || D.user.id === b)) { C.p.rd = 0; C.p.ver++; } } } } } });
+  const byPid = pid => { for (const D of online.values()) if (D.p && D.user && D.p.id === pid) return D; return null; };
   const pvp = createPvp({ now, log, ctx: { online, send: (C, o) => send(C, o), spend, give, onKo: (A, D) => { park.pvpKo(A, D); law.ko(A, D); }, onHit: (A, D) => law.hit(A, D), noRob: A => law.noRob(A) } });
 
   const send = (C, o) => { if (C.ws.open) C.ws.send(JSON.stringify(o)); };
@@ -134,14 +138,15 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const life = db.lifeGet(u.id);
     if (life) { C.p.rk = rankOf(life.cr); C.p.jb = jobBadge(life); C.p.sm = life.dirt >= 1 ? 1 : 0; }
     send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, ...counts() });
-    biz.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C);
+    biz.hello(C); friends.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C);
     log('in', u.name, online.size);
   }
   function leaveWorld(C) {
     if (!C.user) return;
     flushCash(C);
-    if (online.get(C.user.id) === C) online.delete(C.user.id);
-    C.user = null; C.p = null; C.seen = null;
+    const uid = C.user.id; let gone = false;
+    if (online.get(uid) === C) { online.delete(uid); gone = true; }
+    C.user = null; if (gone) friends.bye(uid); C.p = null; C.seen = null;
   }
 
   async function register(C, m) {
@@ -234,9 +239,12 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const v = typeof m.v === 'string' && /^[a-z0-9_]{0,12}$/.test(m.v) ? m.v : '';
     const vc = typeof m.vc === 'string' && /^#[0-9a-f]{3,8}$/i.test(m.vc) ? m.vc : '';
     const q = Number.isInteger(m.q) ? m.q & 0xffff : 0;
+    // inside a building: the room and its branch (positions are then the room's own); riding in a friend's motor: their number
+    const inn = typeof m.in === 'string' && /^[A-Za-z0-9_@,.:' -]{1,48}$/.test(m.in) ? m.in : '';
+    let rd = 0; if (Number.isInteger(m.rd) && m.rd > 0 && m.rd !== P.id) { const D = byPid(m.rd); if (D && friends.are(C.user.id, D.user.id)) rd = m.rd; }
     const x = r2(m.x), y = r2(m.y), z = r2(m.z), r = r3(m.r), sp = Math.round(m.s * 10) / 10;
-    if (P.has && !P.h && P.x === x && P.y === y && P.z === z && P.r === r && P.s === sp && P.a === a && P.v === v && P.vc === vc && P.q === q) return;   // nothing new: nothing to send on
-    P.x = x; P.y = y; P.z = z; P.r = r; P.s = sp; P.a = a; P.v = v; P.vc = vc; P.q = q; P.h = 0; P.has = true; P.ver++;
+    if (P.has && !P.h && P.x === x && P.y === y && P.z === z && P.r === r && P.s === sp && P.a === a && P.v === v && P.vc === vc && P.q === q && (P.in || '') === inn && (P.rd | 0) === rd) return;   // nothing new: nothing to send on
+    P.x = x; P.y = y; P.z = z; P.r = r; P.s = sp; P.a = a; P.v = v; P.vc = vc; P.q = q; P.in = inn; P.rd = rd; P.h = 0; P.has = true; P.ver++;
   }
   function say(C, m) {
     const P = C.p, all = m.ch === 'a';
@@ -327,8 +335,9 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function yh(C, m) { C.yhLim = C.yhLim || new Bucket(6, .5); if (!C.yhLim.take()) return; if (typeof m.a === 'string') yahoo.handle(C, m); }
   function rom(C, m) { C.romLim = C.romLim || new Bucket(8, 1); if (!C.romLim.take()) return; if (typeof m.a === 'string') love.handle(C, m); }
   function cb(C, m) { C.cbLim = C.cbLim || new Bucket(8, 1); if (!C.cbLim.take()) return; if (typeof m.a === 'string') cbn.handle(C, m); }
+  function fr(C, m) { C.frLim = C.frLim || new Bucket(10, 1); if (!C.frLim.take()) return err(C, 'fr', 'Slow down small.'); if (typeof m.a === 'string') friends.handle(C, m); }
   function bk(C, m) { C.bkLim = C.bkLim || new Bucket(10, 2); if (!C.bkLim.take()) return; if (typeof m.a === 'string') bank.handle(C, m); }
-  const IN = { p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd };
+  const IN = { p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr };
   const SLOW = new Set(['hi', 'reg', 'login', 'forgot', 'reset', 'pw', 'del']);   // these wait on password hashing: one at a time
   function join(ws, ip) {
     const C = { ws, ip, user: null, p: null, seen: null, msgs: new Bucket(60, 30), bad: 0, t0: now(), busy: false };
@@ -351,7 +360,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function tick() {
     const grid = new Map(), key = (i, j) => i * 65536 + j;
     for (const C of online.values()) {
-      const P = C.p; if (!P || P.h || !P.has) continue;
+      const P = C.p; if (!P || P.h || !P.has || P.in) continue;
       const k = key(Math.floor(P.x / CELL), Math.floor(P.z / CELL)); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(P);
     }
     for (const C of online.values()) {
@@ -366,11 +375,21 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         }
         if (near.length > MAX_SEEN) { near.sort((a, b) => a[0] - b[0]); near.length = MAX_SEEN; }
       }
+      // friends: always, anywhere in Lagos (outside), or in the same building with you (strangers there stay unseen)
+      if (V.has && !V.h && C.user) {
+        const have = new Set(near.map(x => x[1]));
+        if (V.in) near = near.filter(x => x[1].in === V.in);
+        for (const fid of friends.set(C.user.id)) {
+          const D = online.get(fid), Q = D && D.p; if (!Q || !Q.has || Q.h || have.has(Q)) continue;
+          if ((Q.in || '') !== (V.in || '')) continue;
+          near.push([Math.hypot(Q.x - V.x, Q.z - V.z), Q]);
+        }
+      }
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {
         ids.add(Q.id); let s = S.get(Q.id);
         if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
-        if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q]); s.v = Q.ver; }
+        if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q, Q.rd | 0, Q.in || '']); s.v = Q.ver; }
       }
       for (const id of S.keys()) if (!ids.has(id)) { l.push(id); S.delete(id); }
       if (j.length || p.length || l.length) { const o = { t: 'w' }; if (j.length) o.j = j; if (p.length) o.p = p; if (l.length) o.l = l; send(C, o); }
@@ -383,7 +402,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     for (const C of conns) if (!C.user && t - C.t0 > 10 * 60e3) C.ws.close(1000, 'idle');
   }
   function pings() { for (const C of conns) { if (!C.ws.alive) { C.ws.close(1001, 'no answer'); continue; } C.ws.ping(); } }
-  function prune() { for (const k in L) L[k].prune(); db.pruneSessions(now() - SESSION_DAYS * 864e5); }
+  function prune() { for (const k in L) L[k].prune(); db.pruneSessions(now() - SESSION_DAYS * 864e5); friends.prune(); }
 
   let timers = [];
   return {
@@ -395,7 +414,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         setInterval(() => park.tick(), 1000), setInterval(() => park.flush(), 15000), setInterval(() => law.tick(), 2000), setInterval(() => cbn.tick(), 60e3), setInterval(() => love.tick(), LOVE.bondEvery), setInterval(() => politics.tick(), POL.tick)];
     },
     stop() { timers.forEach(clearInterval); timers = []; biz.flush(); park.flush(); for (const C of conns) { flushCash(C); C.ws.close(1012, 'server restarting'); } },
-    biz, park, pvp, law, cbn, love, yahoo, politics,
+    biz, park, pvp, law, cbn, love, yahoo, politics, friends,
     tick, slow,
     get online() { return online.size; },
     isOnline: uid => online.has(uid),

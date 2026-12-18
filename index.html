@@ -275,7 +275,7 @@ body.touchui .ward .kb{display:none}
 .fbbtns [data-k=shoot]{right:0;bottom:0;width:96px;height:96px;font-size:15px;background:rgba(220,40,30,.6)}.fbbtns [data-k=pass]{right:104px;bottom:6px;width:74px;height:74px;background:rgba(20,140,80,.6)}
 .fbbtns [data-k=sprint]{right:12px;bottom:106px;width:66px;height:66px}.fbbtns [data-k=tackle]{right:96px;bottom:92px;width:62px;height:62px;font-size:11px}.fbbtns [data-k=cam]{right:170px;bottom:128px;width:44px;height:44px;font-size:18px}
 .fbkeys{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:8px;background:rgba(8,10,14,.6);color:#e7e9ee;font:600 12px system-ui;white-space:nowrap}.fbkeys[hidden]{display:none}
-body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
+body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
 .racehud .rp b{font-size:30px;color:#ffd54a}.racehud .rp span{opacity:.7;margin-left:2px}.racehud .rt{display:flex;flex-direction:column;gap:1px;font-size:13px}.racehud .rt div:first-child{color:#ffd54a}
 .racehud .rw{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;padding:6px 14px;border-radius:8px;background:#c0281e;font-size:18px;white-space:nowrap}
 .rkset{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.rkset img{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}.rkset b{display:block;font-size:17px}.rkset small{opacity:.8}
@@ -475,6 +475,10 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 .oerr{margin:0;color:#ff9b8a;font-weight:700;font-size:14px}.ook{margin:0;color:#7ee2a0;font-weight:700;font-size:14px}
 .ome{margin:0;font-size:17px}.ome b{color:var(--danfo)}
 .onote{margin:6px 0 0;color:var(--muted);font-size:13px}
+.frrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.frrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frrow i{font-style:normal;font-size:12px;color:var(--muted)}.frrow i.on{color:#7ee2a0}.frrow button{flex:none;min-height:38px;border-radius:9px;border:none;padding:0 12px;font-weight:700;background:rgba(255,255,255,.1);color:var(--cream)}
+.frrow button.yes{background:var(--danfo);color:var(--ink)}.frhd{margin:10px 0 2px;font-size:13px;color:var(--danfo);font-weight:700}
+#frBtn{position:relative}#frBtn em{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font:700 11px/18px sans-serif;font-style:normal;text-align:center}
 .okick{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.4);font-size:14px;display:flex;flex-direction:column;gap:8px}
 .okick button{align-self:flex-start;min-height:42px;border-radius:10px;border:none;background:var(--danfo);color:var(--ink);font-weight:700;padding:0 14px}
 .onlN{font-weight:700;font-size:13px;color:#7ee2a0;text-shadow:0 1px 3px #000;white-space:nowrap}.onlN::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd17e;margin-right:5px;vertical-align:1px;box-shadow:0 0 6px #2fd17e}
@@ -516,6 +520,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
     <div class="foe" id="foe" hidden><span id="foeName">AREA BOY</span><div class="hpbar"><i id="foeFill"></i></div></div></div>
   <div class="tr">
     <div class="chip" id="clock" aria-live="off"><svg id="wIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="t" id="clockT">--:--</span><span class="w" id="clockW"></span></div>
+    <button type="button" class="iconbtn" id="frBtn" aria-label="Friends" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.6.1 4.3 1.6 4.9 4.3"/></svg><em hidden></em></button>
     <button type="button" class="iconbtn" id="chatBtn" aria-label="Chat with players" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
     <button type="button" class="iconbtn" id="phoneBtn" aria-label="Your phone" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></button>
     <button type="button" class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -749,6 +754,12 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
       <p class="ome">Signed in as <b id="olName"></b></p>
       <p class="onote">Your money is kept online while you are signed in. Talk with the chat button (Enter on a computer).</p>
       <p class="ook" id="olMsg" hidden></p>
+      <h3 id="olFrH">Friends</h3>
+      <form id="olFrForm" class="oinline" autocomplete="off"><input id="olFrIn" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Their username" aria-label="Friend's username"><button type="submit">ADD FRIEND</button></form>
+      <p class="ook" id="olFrMsg" hidden></p>
+      <div id="olFrReq"></div>
+      <div id="olFrList"></div>
+      <p class="onote">Friends always see each other in Lagos, ride together (walk to your friend's motor and press E) and see each other inside the same building.</p>
       <h3>Email for password reset</h3>
       <p class="onote" id="olMailNow"></p>
       <form id="olMailForm" class="oinline"><input id="olMail2" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" aria-label="Email"><button type="submit">SAVE</button></form>

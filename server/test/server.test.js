@@ -411,3 +411,38 @@ test('bandit convoy reward: ₦1,000,000 once, then not again so soon', async ()
   a.send({ t: 'bnd' }); assert.match((await a.next('note')).m, /processed/);
   a.close();
 });
+
+test('friends: request by username, accept, always seen far away, ride in a friend\'s motor, together inside a building', async () => {
+  const [a] = await account('Fr_Ada'), [b] = await account('Fr_Bisi'), [s] = await account('Fr_Stranger');
+  for (const c of [a, b, s]) await c.next('frme');
+  a.send({ t: 'fr', a: 'add', u: 'nobody_here' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'fr')).m, /No player/);
+  a.send({ t: 'fr', a: 'add', u: 'Fr_Ada' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'fr')).m, /na you/);
+  a.send({ t: 'fr', a: 'add', u: 'fr_bisi' }); await a.next(m => m.t === 'ok' && m.w === 'fr');
+  assert.equal((await b.next('frreq')).n, 'Fr_Ada');
+  const bl = await b.next(m => m.t === 'frme' && m.in.length); assert.deepEqual(bl.in, ['Fr_Ada']);
+  b.send({ t: 'fr', a: 'acc', u: 'Fr_Ada' }); await b.next(m => m.t === 'ok' && m.w === 'fr');
+  const al = await a.next(m => m.t === 'frme' && m.f.length); assert.equal(al.f[0].n, 'Fr_Bisi'); assert.equal(al.f[0].on, 1);
+  // far apart (1.5 km): friends still see each other, the stranger near Ada does not see Bisi
+  a.send({ t: 'p', x: 100, y: 0, z: 100, r: 0, a: 'i', s: 0, v: '', q: 0 });
+  s.send({ t: 'p', x: 110, y: 0, z: 100, r: 0, a: 'i', s: 0, v: '', q: 0 });
+  b.send({ t: 'p', x: 1600, y: 0, z: 100, r: 0, a: 'd', s: 5, v: 'sedan', vc: '', q: 0 });
+  const w = await a.next(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Fr_Bisi')); const bid = w.j.find(j => j.n === 'Fr_Bisi').i;
+  await new Promise(r => setTimeout(r, 300)); assert.ok(!s.got.some(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Fr_Bisi')), 'stranger saw a far player');
+  // Ada rides in Bisi's motor: everybody near sees her as Bisi's passenger; the stranger cannot claim a ride
+  a.send({ t: 'p', x: 1600, y: 0, z: 100, r: 0, a: 'd', s: 5, v: 'sedan', vc: '', q: 1, rd: bid });
+  const wb = await b.next(m => m.t === 'w' && m.p && m.p.some(p => p[10] === bid)); assert.ok(wb);
+  const sw = await s.next(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Fr_Ada')); const aid = sw.j.find(j => j.n === 'Fr_Ada').i;
+  s.send({ t: 'p', x: 1600, y: 0, z: 100, r: 0, a: 'd', s: 5, v: 'sedan', vc: '', q: 0, rd: bid });
+  await new Promise(r => setTimeout(r, 300));
+  // inside the same buka: friends see each other, the stranger in there sees neither
+  a.send({ t: 'p', x: 1, y: 0, z: 2, r: 0, a: 'i', s: 0, v: '', q: 0, in: 'Buka@10,20' });
+  b.send({ t: 'p', x: 2, y: 0, z: 2, r: 0, a: 'w', s: 1, v: '', q: 0, in: 'Buka@10,20' });
+  s.send({ t: 'p', x: 3, y: 0, z: 2, r: 0, a: 'i', s: 0, v: '', q: 0, in: 'Buka@10,20' });
+  await b.next(m => m.t === 'w' && m.p && m.p.some(p => p[0] === aid && p[11] === 'Buka@10,20'));
+  await s.next(m => m.t === 'w' && m.l && m.l.includes(aid));
+  await new Promise(r => setTimeout(r, 300)); s.got.length = 0; await new Promise(r => setTimeout(r, 300));
+  assert.ok(!s.got.some(m => m.t === 'w' && m.j), 'a stranger saw people in the room');
+  // unfriend
+  a.send({ t: 'fr', a: 'rm', u: 'Fr_Bisi' }); await a.next(m => m.t === 'frme' && !m.f.length);
+  for (const x of [a, b, s]) x.close();
+});
