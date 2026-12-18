@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=b2fe0940a9';
-import * as C2 from './char2.js?v=b2fe0940a9';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b2fe0940a9';
-import { createPhone } from './phone.js?v=b2fe0940a9';
-import { createGuide } from './guide.js?v=b2fe0940a9';
+import * as CLOCK from './clock.js?v=e401bac785';
+import * as C2 from './char2.js?v=e401bac785';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=e401bac785';
+import { createPhone } from './phone.js?v=e401bac785';
+import { createGuide } from './guide.js?v=e401bac785';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=b2fe0940a9';
-import { createHair } from './hair.js?v=b2fe0940a9';
-import { createFaces } from './face.js?v=b2fe0940a9';
-import { createHome } from './home.js?v=b2fe0940a9';
-import { createFarm } from './farm.js?v=b2fe0940a9';
-import { createBusiness } from './business.js?v=b2fe0940a9';
-import { createOnline } from './online.js?v=b2fe0940a9';
-import { createPolice } from './police.js?v=b2fe0940a9';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b2fe0940a9';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b2fe0940a9';
+import { createFootball } from './football.js?v=e401bac785';
+import { createHair } from './hair.js?v=e401bac785';
+import { createFaces } from './face.js?v=e401bac785';
+import { createHome } from './home.js?v=e401bac785';
+import { createFarm } from './farm.js?v=e401bac785';
+import { createBusiness } from './business.js?v=e401bac785';
+import { createOnline } from './online.js?v=e401bac785';
+import { createPolice } from './police.js?v=e401bac785';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=e401bac785';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=e401bac785';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='b2fe0940a9';
+const BUILD='e401bac785';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3532,7 +3532,7 @@ function updateHUD(dt){ if(!started) return;
 const camState={yaw:HOME0.ry,pitch:.26,zoom:1,last:-10,dist:4.3,shake:0}; camState.yaw=clearYaw(player.x,player.y,player.z,RESUME?RESUME.ry:homeNow()==='tent'?HOME0.ry+2.5:HOME0.ry);   // at your door: a clear view, not your wall
 const _t=new THREE.Vector3(), _d=new THREE.Vector3(), _c=new THREE.Vector3();
 let DEVCAM=null;   // test helper only (window.__ns.look): a fixed camera
-const FILM={ts:1,fn:null,w:0,h:0,nosave:false};   // test helper only (window.__ns.film, with ?perf=1): filming the trailers - a scripted camera, slow motion, a fixed 9:16 picture
+const FILM={ts:1,fn:null,w:0,h:0,nosave:false,step:0,post:null};   // test helper only (window.__ns.film, with ?perf=1): filming the trailers - a scripted camera, slow motion, a fixed 9:16 picture
 let HOMEX=null;   // Naija Home: furniture and arranging your house (src/home.js), made after the estates
 function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ console.warn('film cam',e); FILM.fn=null; } return; } if(mode==='foot'&&FOOT&&!DEVCAM&&FOOT.cam(dt)) return; if(HOMEX&&!DEVCAM&&HOMEX.cam(dt)) return; if(DEVCAM){ camera.position.copy(DEVCAM.p); camera.lookAt(DEVCAM.t); return; } let dist;
   if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.1:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
@@ -10981,13 +10981,13 @@ document.querySelectorAll('#sharp button').forEach(b=>{ const on=()=>document.qu
 const perfIv=[];
 function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-lastT;
   if(raw<(FPS.cap===30?29:10.5)) return;   // phones: 30 fps (cool and steady); 60 if you choose it (120 Hz+ screens never go past ~60)
-  lastT=t; const dt=Math.min(raw/1000,.05)*FILM.ts;
+  lastT=t; const dt=(FILM.step?FILM.step:Math.min(raw/1000,.05))*FILM.ts;   // (filming: a fixed step per frame, so a slow machine still films smooth 30 fps)
   if(!started&&warm>8){ warm++; stageTick(dt); return; }   // nothing to draw behind the title screen (only you on the stand)
   T0+=dt; warm++;
   try{ simulate(dt); }catch(e){ reportErr(e); }
   if(ON&&started) try{ ON.frame(dt); }catch(e){ reportErr(e); }
-  try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
-  if(started&&!ctxLost&&!document.hidden){ if(raw>250){ perfAcc=perfN=0; perfIv.length=0; return; }   // back from another app: don't count that gap
+  try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(FILM.post) try{ FILM.post(dt); }catch(e){ console.warn('film post',e); FILM.post=null; } if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
+  if(started&&!ctxLost&&!document.hidden&&!FILM.step){ if(raw>250){ perfAcc=perfN=0; perfIv.length=0; return; }   // back from another app: don't count that gap
     perfAcc+=raw; perfN++; perfIv.push(raw); if(perfN>=40){ const avg=perfAcc/perfN; perfAcc=perfN=0; prCool-=.7; tuneResolution(avg,perfIv); perfIv.length=0; } } }
 // the farm: its own module, given what it needs from the game
 // the farm's photo textures: every farm model marks each face wood / zinc / mud plaster / concrete (UV channel 0, set in
@@ -11142,7 +11142,7 @@ if(PERF){ renderer.info.autoReset=false; const el=document.createElement('div');
     // filming the trailers: a scripted camera (fn(dt,camera) each frame), slow motion, the hour, no HUD, a fixed 9:16 picture, people to fight
     film:{ cam(p,t,fov){ DEVCAM={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)}; if(fov){ camera.fov=fov; camera.updateProjectionMatrix(); } },
       fn(f){ FILM.fn=f||null; if(!f){ camera.fov=60; camera.updateProjectionMatrix(); camState.last=-10; } }, off(){ DEVCAM=null; FILM.fn=null; FILM.ts=1; camera.fov=60; camera.updateProjectionMatrix(); camState.last=-10; },
-      ts(k){ FILM.ts=k; }, hour(h){ CLOCK.filmHour(h); updateEnv(0,true); }, nosave(on){ FILM.nosave=!!on; },
+      ts(k){ FILM.ts=k; }, step(s){ FILM.step=s||0; }, post(f){ FILM.post=f||null; }, hour(h){ CLOCK.filmHour(h); updateEnv(0,true); }, nosave(on){ FILM.nosave=!!on; },
       hud(on){ document.body.classList.toggle('filming',!on); },
       size(w,h){ FILM.w=w|0; FILM.h=h|0; if(FILM.w) filmSize(); else { const c=renderer.domElement; c.style.width=c.style.height=''; onResize(); } },
       get P(){ return {player,peds,K,hero,vehicles,drive,mode,GANG,FIGHT,ARMS,camera,scene,THREE,camState,CASH,LIFE,BASES,CAMPP,AC,master,UB,T0,rig}; },
