@@ -27,6 +27,6 @@ def make(name, base, stain, seed):
     grime = np.clip(fbm(seed + 3, (6, 12), (1, .6)) * 1.5, 0, 1) * .25   # overall grime
     col *= (1 - grime[..., None])
     Image.fromarray((np.clip(col, 0, 1) ** (1 / 1.0) * 255).astype(np.uint8)).save(os.path.join(OUT, name))
-make('rag_white.png', (206, 198, 178), (120, 92, 58), 11)
+# rag_white.png (the rag singlet) now comes from singlet_tex.py: the same ribbed singlet, old and worn
 make('rag_khaki.png', (128, 112, 82), (70, 54, 36), 21)
 print('ok')

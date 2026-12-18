@@ -101,7 +101,7 @@ def o_suit(b):
 
 def o_singlet(b):
     bz = b.bust[2]
-    tank = gshell(b, [neckline(b, .11, .05, sharp=2.2), armholes(b, .115, rz=.13, dz=-.02), cut_sleeve(b, -.3), cut_above(b, b.hip[2] - .06)],
+    tank = gshell(b, [neckline(b, .09, .05, sharp=2.2), armholes(b, .13, rz=.2, dz=.09), cut_sleeve(b, -.3), cut_above(b, b.hip[2] - .06)],
                   ease_map(b, .006), min_ease=.005, exclude=HEADFEET, name='singlet')
     sh = gshell(b, [cut_below(b, b.spine[2] + .01), cut_leg(b, .92)], ease_map(b, .014, leg=.026), min_ease=.01, exclude=LOWER_EX, name='cargo')
     return [(tank, 'singlet'), (sh, 'cargo'), (waist_band(b, b.spine[2] + .01, ease=.0155, name='cargo_band'), 'cargo'), (sandals(b), 'slides')]
@@ -136,7 +136,7 @@ def o_police(b):
 
 def o_rags(b):
     bz = b.bust[2]
-    tank = gshell(b, [neckline(b, .1, .05, sharp=2.2), armholes(b, .115, rz=.13, dz=-.02), cut_sleeve(b, -.3),
+    tank = gshell(b, [neckline(b, .09, .05, sharp=2.2), armholes(b, .13, rz=.2, dz=.09), cut_sleeve(b, -.3),
                       ragged(b, b.hip[2] - .04, .035, seed=4), holes(b, 5, .008, .016, ('torso',), b.hip[2] + .02, b.bust[2] - .03, seed=5)],
                   ease_map(b, .009), min_ease=.007, exclude=HEADFEET, name='rag_top')
     sh = gshell(b, [cut_below(b, b.spine[2] + .01), cut_leg(b, .95) + .025 * np.sin(b.phi * 7 + 1.3), holes(b, 4, .01, .022, ('legL', 'legR'), b.knee + .08, b.crotch_z, seed=8)],
@@ -192,14 +192,14 @@ ROLE = {
     'shirt_w': dict(rough=.45, weave='plain', sheen=.2), 'tie': dict(rough=.35, weave='twill', sheen=.5, spec=.35),
     'jacket': dict(rough=.72, weave='twill'), 'lapel': dict(rough=.5, weave=None, sheen=.3, spec=.25),
     'button': dict(color='#1a1a1a', rough=.3, weave=None),
-    'singlet': dict(rough=.8, weave='rib'), 'cargo': dict(rough=.85, weave='twill'),
+    'singlet': dict(img='singlet_cotton.png', bump_img='singlet_rib_h.png', tile=.2, rough=.82, sheen=.25), 'cargo': dict(rough=.85, weave='twill'),
     'hoodie': dict(rough=.9, weave='fleece'), 'jog': dict(rough=.85, weave='fleece'),
     'ankara': dict(kind='print', tile=.3, rough=.55, weave='plain'), 'plain_trousers': dict(rough=.7, weave='twill'),
     'polo': dict(rough=.7, weave='knit'), 'chinos': dict(rough=.75, weave='twill'), 'belt': dict(color='#2a1a10', rough=.4, weave=None, spec=.3),
     'police': dict(color='#121419', rough=.7, weave='twill'), 'pbelt': dict(color='#0b0b0c', rough=.3, weave=None, spec=.45, coat=.5),
     'buckle': dict(color='#c8c8c8', rough=.25, metal=1., weave=None), 'beret': dict(color='#0d0e10', rough=.95, weave='fleece'),
     'slides': dict(rough=.6, weave=None), 'rag_slides': dict(color='#4a4038', rough=.95, weave=None),
-    'rag_top': dict(img='rag_white.png', tile=.35, rough=.95, weave='plain'), 'rag_shorts': dict(img='rag_khaki.png', tile=.35, rough=.95, weave='twill'),
+    'rag_top': dict(img='rag_white.png', bump_img='rag_rib_h.png', tile=.2, rough=.92, sheen=.15), 'rag_shorts': dict(img='rag_khaki.png', tile=.35, rough=.95, weave='twill'),
     'agbada': dict(rough=.5, weave='twill', sheen=.35), 'agbada_in': dict(rough=.55, weave='plain'), 'agbada_trim': dict(rough=.35, weave=None, sheen=.5, spec=.35, metal=.3),
     'ankara2': dict(kind='print', tile=.3, rough=.55, weave='plain'), 'bomber': dict(rough=.55, weave='twill', sheen=.2, spec=.2), 'bomber_band': dict(rough=.8, weave='rib'),
 }

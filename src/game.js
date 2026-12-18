@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=0f09e74fb9';
-import * as C2 from './char2.js?v=0f09e74fb9';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0f09e74fb9';
-import { createPhone } from './phone.js?v=0f09e74fb9';
-import { createGuide } from './guide.js?v=0f09e74fb9';
+import * as CLOCK from './clock.js?v=90628632e0';
+import * as C2 from './char2.js?v=90628632e0';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=90628632e0';
+import { createPhone } from './phone.js?v=90628632e0';
+import { createGuide } from './guide.js?v=90628632e0';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=0f09e74fb9';
-import { createHair } from './hair.js?v=0f09e74fb9';
-import { createFaces } from './face.js?v=0f09e74fb9';
-import { createHome } from './home.js?v=0f09e74fb9';
-import { createFarm } from './farm.js?v=0f09e74fb9';
-import { createBusiness } from './business.js?v=0f09e74fb9';
-import { createOnline } from './online.js?v=0f09e74fb9';
-import { createPolice } from './police.js?v=0f09e74fb9';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0f09e74fb9';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0f09e74fb9';
+import { createFootball } from './football.js?v=90628632e0';
+import { createHair } from './hair.js?v=90628632e0';
+import { createFaces } from './face.js?v=90628632e0';
+import { createHome } from './home.js?v=90628632e0';
+import { createFarm } from './farm.js?v=90628632e0';
+import { createBusiness } from './business.js?v=90628632e0';
+import { createOnline } from './online.js?v=90628632e0';
+import { createPolice } from './police.js?v=90628632e0';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=90628632e0';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=90628632e0';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='0f09e74fb9';
+const BUILD='90628632e0';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }

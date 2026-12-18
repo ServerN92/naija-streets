@@ -180,7 +180,8 @@ the policeman who comes with the vans (Sgt Okon, Chidi or Musa in uniform). The 
 
 Making them again: `build()` in `tools/character/men/build_men.py`, `dress_m()` in `men_cloth.py`, `export_m()` in
 `men_export.py` (all in `naija_men.blend`, after `mload.py`), then outside Blender the same `women_glb.py` and gltfpack as
-for the women. Outfit parts are named `o<i>~` with i in base 36 (0-9, then a: the eleventh).
+for the women (the current men come from `v2_fix_run.py`: the v2 build with `shoulder_lib.py`, a sloped trapezius, a
+round deltoid and smoothed shoulder weights, and the ribbed-cotton singlet from `singlet_tex.py`). Outfit parts are named `o<i>~` with i in base 36 (0-9, then a: the eleventh).
 
 ## Your profile
 The first time, you type a name and choose man or woman (and who you are). It is kept on the device and cannot be changed
