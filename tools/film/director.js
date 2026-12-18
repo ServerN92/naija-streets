@@ -10,7 +10,7 @@ window.D=(()=>{ const F=__ns.film, P=()=>F.P, V=(x,y,z)=>new (P().THREE.Vector3)
     D.log=[]; D.n=0; let t=0,n=0,ei=0; const ev=(S.ev||[]).slice().sort((a,b)=>a[0]-b[0]), N=Math.round(S.dur*D.fps), warm=S.warm??6; let w=0;
     if(S.before) await S.before(p);
     F.step(1/D.fps); F.ts(1);
-    F.fn((dt,cam)=>{ const P2=P(); P2.FIGHT.hp=100; P2.FIGHT.ko=false; const sp=S.ts?S.ts(t):1; F.ts(sp); S.cam(t,cam,P2,dt); cam.updateMatrixWorld(); });
+    F.fn((dt,cam)=>{ const P2=P(); D.guard(P2); P2.FIGHT.hp=100; P2.FIGHT.ko=false; const sp=S.ts?S.ts(t):1; F.ts(sp); S.cam(t,cam,P2,dt); cam.updateMatrixWorld(); });
     F.post(()=>{ if(w<warm){ w++; return; } const P2=P(); while(ei<ev.length&&ev[ei][0]<=t){ try{ ev[ei][1](P2); }catch(e){ console.warn('ev',e); } ei++; }
       const fr=new VideoFrame(gl,{timestamp:Math.round(n*1e6/D.fps),duration:Math.round(1e6/D.fps)}); enc.encode(fr,{keyFrame:n%30===0}); fr.close(); n++; D.n=n;
       t+=(S.ts?S.ts(t):1)/D.fps; D.prog=n+'/'+N;
@@ -18,6 +18,8 @@ window.D=(()=>{ const F=__ns.film, P=()=>F.P, V=(x,y,z)=>new (P().THREE.Vector3)
         D.takes=D.takes||{}; const nm=S.name+'_'+Date.now().toString(36)+'.mp4'; D.takes[nm]=b; D.save(nm);
         D.last={name:nm,mb:+(b.size/1e6).toFixed(1),frames:n,log:D.log.slice()}; res(D.last); })(); } }); }); },
     // camera helpers
+  // a person with no position (NaN) spreads it to everyone they bump into: take them out, and put her back where she last was
+  guard(P2){ const pl=P2.player; if(isFinite(pl.x)&&isFinite(pl.z)){ D.ok={x:pl.x,z:pl.z}; } else if(D.ok){ pl.x=D.ok.x; pl.z=D.ok.z; pl.speed=0; D.mark('nanfix'); } for(const q of P2.peds) if(q.state!=='off'&&(!isFinite(q.x)||!isFinite(q.z))){ q.state='off'; q.x=0; q.z=0; } },
   save(nm){ const b=D.takes[nm]; if(!b) return null; const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nm; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },120000); return nm; },
   lerp:(a,b,k)=>a+(b-a)*k, ease:k=>k<0?0:k>1?1:k*k*(3-2*k),
   head(){ const b=F.bones(); return b.Head||b.Spine2; },
