@@ -78,3 +78,8 @@ Known: thin striped slivers at armhole edges on the body (skin-labelled border f
 - of_derive.py: body-derived garments (trousers via height offset profile) + parametric fila cap.
 - UE: /Game/Characters/Man/Outfits/<Set>; normals flip green, two-sided, metallic 0. BP_Man slots: croptop=top, jeans=bottom, hair=cap.
 - Credits: "Agbada Cloth" by Prostudios (CC-BY) https://sketchfab.com/3d-models/659ca408ce8748819e448fe5857205f6
+
+## In-game wardrobe (Dec 18)
+- BP_Man: custom events `Dress(Top,Bottom,Cap,Inner)` and `WearOutfit(Index 0-8)` (switch with outfit asset paths). BeginPlay (locally controlled) creates /Game/UI/WBP_Wardrobe, AddToViewport(10), shows cursor, GameAndUI input.
+- WBP_Wardrobe: top-right WARDROBE button toggles a right-side panel with 9 outfit buttons + Close; each calls WearOutfit on the owning pawn. Touch-friendly.
+- Clothes components (Part_*) cast_shadow off.
