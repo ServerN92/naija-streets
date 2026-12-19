@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=e4291231c8';
-import * as C2 from './char2.js?v=e4291231c8';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=e4291231c8';
-import { createPhone } from './phone.js?v=e4291231c8';
-import { createGuide } from './guide.js?v=e4291231c8';
+import * as CLOCK from './clock.js?v=b23bc62152';
+import * as C2 from './char2.js?v=b23bc62152';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b23bc62152';
+import { createPhone } from './phone.js?v=b23bc62152';
+import { createGuide } from './guide.js?v=b23bc62152';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=e4291231c8';
-import { createHair } from './hair.js?v=e4291231c8';
-import { createFaces } from './face.js?v=e4291231c8';
-import { createHome } from './home.js?v=e4291231c8';
-import { createFarm } from './farm.js?v=e4291231c8';
-import { createBusiness } from './business.js?v=e4291231c8';
-import { createOnline } from './online.js?v=e4291231c8';
-import { createPolice } from './police.js?v=e4291231c8';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=e4291231c8';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=e4291231c8';
+import { createFootball } from './football.js?v=b23bc62152';
+import { createHair } from './hair.js?v=b23bc62152';
+import { createFaces } from './face.js?v=b23bc62152';
+import { createHome } from './home.js?v=b23bc62152';
+import { createFarm } from './farm.js?v=b23bc62152';
+import { createBusiness } from './business.js?v=b23bc62152';
+import { createOnline } from './online.js?v=b23bc62152';
+import { createPolice } from './police.js?v=b23bc62152';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b23bc62152';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b23bc62152';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='e4291231c8';
+const BUILD='b23bc62152';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -1570,7 +1570,10 @@ const SETS=[];
 function addSet(name,x,z,ry,{near=900,detailDist=170,lift,onLoad,cut}={}){ if(isTouch) near=Math.min(near,Math.max(detailDist+180,Q.draw*1.8)); if(SAFE) near=Math.min(near,Math.max(detailDist+100,240));   // phones see ~200 m: a district they cannot see is not held in memory
   const S={name,x,z,ry,near,detailDist,lift,onLoad,cut,state:0,root:new THREE.Group(),far:null,near_:null,json:null};
   S.root.position.set(x,0,z); S.root.rotation.y=ry; scene.add(S.root); SETS.push(S); return S; }
-function setsUpdate(dt){ for(const S of SETS){ const d=Math.hypot(player.x-S.x,player.z-S.z);
+// inside a building the player's numbers are the room's own (near 0,0): the town must keep streaming round the door you came in,
+// not round the middle of the map (that loaded the farm and the football pitch while you stood in a salon, and dropped your street)
+function worldAt(){ if(mode==='interior'&&ROOM&&ROOM.out){ try{ const o=ROOM.out(); if(o&&Number.isFinite(o.x)) return o; }catch(e){} } return player; }
+function setsUpdate(dt){ const W=worldAt(); if(mode==='interior') dt=0; for(const S of SETS){ const d=Math.hypot(W.x-S.x,W.z-S.z);
     if(S.state===0&&d<S.near){ S.state=1; const u=murl(S.name), ju=`assets/models/${S.name}.json`; DL.exp[u]=MANIFEST[`assets/models/${S.name}.glb`]||4e6;
       Promise.all([fetchBuf(u).then(b=>GLL.parseAsync(b,'')),MANIFEST[ju]?fetch(ju+'?v='+(AV[ju]||MANIFEST[ju])).then(r=>r.json()).catch(()=>null):Promise.resolve(null)]).then(async([g,j])=>{
         const R=await setMergeA(g.scene,{lift:S.lift,cut:S.cut}); await precompile(R.far); await precompile(R.near); S.far=R.far; S.near_=R.near; S.json=j; S.root.add(R.far,R.near); S.cols=setColliders(R.geos,S.x,S.z,S.ry); S.state=2; if(S.onLoad) S.onLoad(S); })
@@ -8457,7 +8460,7 @@ let hotelPeek=0; function hotelPrefetch(dt){ if(!MYROOM.loading&&MANIFEST['asset
    desk, beds, lamps, signs), so the game puts people, lights, words and the E spots there. */
 const INTS={}, INT_ENV={t:null};
 function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
-  I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=name==='int_cabin'; g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); I.room=sims?buildSimsRoom(name,g):buildRoom(name,g); return I.room; }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
+  I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=name==='int_cabin'; g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); const room=sims?buildSimsRoom(name,g):buildRoom(name,g); return (renderer.compileAsync?renderer.compileAsync(room.scene,camera).catch(()=>{}):Promise.resolve()).then(()=>{ I.room=room; return room; }); }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
 async function intGet(name,msg){ const I=INTS[name]; if(I&&I.room) return I.room; if(msg) toast(msg,4); busy=true; let R=null; try{ R=await intLoad(name); }catch(e){} busy=false; if(!R) toast('E no open now. Try again small time.'); return R; }
 function buildRoom(name,g){
   const S=new THREE.Scene(); S.background=new THREE.Color(0x0d0b0a);
@@ -9064,7 +9067,7 @@ doorMark(GRA_DOOR.motors.x,GRA_DOOR.motors.z,'#2fbf71','ENTER · NAIJA MOTORS');
 // the new places on the map, their doors, and the gatemen at the luxury gates (they greet you, and turn back rags)
 for(const P of LUXP){ const K=P.K;
   PLACES.push({name:P.title,sub:K.street?`Street salon · ${K.sub} · ${P.area}`:`${K.sub} · ${P.area}`,kind:K.kind,x:P.x,z:P.z});
-  DOORS.push({x:P.door.x,z:P.door.z,r:K.street?1.8:2.2,label:`Enter ${K.street?P.name:P.title}`,act:()=>enterLux(P)});
+  DOORS.push({x:P.door.x,z:P.door.z,r:K.street?1.8:2.2,label:`Enter ${K.street?P.name:P.title}`,act:()=>enterLux(P),pre:K.int});
   doorMark(P.door.x,P.door.z,K.col,`ENTER · ${K.street?P.name:K.name}`);
   if(P.guardAt) worldGroup(P.x,P.z,G=>{ const f=folk(scene,'baba',P.guardAt,['idle_baba','idle_1'],G.list); if(f) f.root.position.y=0;
     G.tick=()=>{ const d=Math.hypot(player.x-P.gateAt.x,player.z-P.gateAt.z); if(d<5&&mode==='walk'&&T0-(LUX.greet.get(P)||-99)>90){ LUX.greet.set(P,T0);
@@ -10106,6 +10109,15 @@ function guideTick(dt){ const G=GUIDE, T=guideTarget(), R=ROOM;
     for(let t=acc;t<L&&n<48;t+=.9){ const x=a.x+ux*t, z=a.z+uz*t; if(Math.hypot(x-at.x,z-at.z)<1||Math.hypot(x-player.x,z-player.z)<.8) continue; _q.setFromAxisAngle(_up,Math.atan2(ux,uz)); _p.set(x,.03,z); _s.setScalar(1+.15*Math.max(0,Math.sin(G.t*5-n*.6))); _m.compose(_p,_q,_s); G.chev.setMatrixAt(n++,_m); }
     acc=(acc-L)%.9; if(acc<0) acc+=.9; }
   G.chev.count=n; G.chev.instanceMatrix.needsUpdate=true; }
+// going in: the first time, the room had to download (1–4.5 MB) and build while you waited at the door. Now when you walk
+// near a door (35 m) its room loads quietly in the background, one at a time, shaders ready, so you step straight in.
+const PREF={t:2,busy:false};
+const PRE_FN={enterLobby:'int_hotel_lobby',enterClub:'int_club',enterPolice:'int_police',enterEFCC:'int_efcc',enterShowroom:'int_showroom',enterMotors:'int_naija_motors',
+  enterAdunni:'int_adunni',enterNaijaHome:'int_naija_home',enterEko:'int_eko_lobby',enterCBN:'int_cbn_hall'};
+function doorPre(d){ if(d.pre!==undefined) return d.pre; let m=null; try{ const k=String(d.act).match(/(enter[A-Za-z]+)\(/); m=k&&PRE_FN[k[1]]||null; }catch(e){} if(m&&!MANIFEST[`assets/models/${m}.glb`]) m=null; return d.pre=m; }
+function prefetchTick(dt){ if((PREF.t-=dt)>0||PREF.busy||busy||mode!=='walk') return; PREF.t=.8; let best=null, bd=35;
+  for(const d of DOORS){ const e=Math.hypot(player.x-d.x,player.z-d.z); if(e>=bd) continue; const n=doorPre(d); if(!n||INTS[n]&&(INTS[n].room||INTS[n].p)) continue; bd=e; best=n; }
+  if(!best) return; PREF.busy=true; intLoad(best).catch(()=>{}).finally(()=>{ PREF.busy=false; PREF.t=1.5; }); }
 const doorNear=()=>{ if(mode!=='walk') return null; let best=null, bd=1e9; for(const d of DOORS){ const e=Math.hypot(player.x-d.x,player.z-d.z); if(e<d.r&&e<bd){ bd=e; best=d; } } return best; };
 // the police station opens at once when you are caught
 setTimeout(()=>{ if(STATION.r&&STATION.r.M.marks) intLoad('int_police'); },25000);
@@ -10988,7 +11000,7 @@ function simulate(dt){
   updateEnv(dt); updateStorm(dt); if(CB.sayOn) cbSayTick(dt); if(CB.bed&&(CB.kc=(CB.kc||0)-dt)<=0){ CB.kc=1.5; if(Math.hypot(player.x-CB.bed.x,player.z-CB.bed.z)<60) cbKeepClear(); }
   if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); updatePeds(dt); updateSkaters(dt); boardTick(); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); guideTick(dt); }
   if(!started){ rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false); camState.yaw+=dt*.05; }
-  updateCamera(dt); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(FARM) FARM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); cbnUpdate(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
+  updateCamera(dt); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(FARM) FARM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); cbnUpdate(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
 // dynamic resolution: if frames run long, draw fewer pixels; if the browser itself caps at 30 fps (iOS Low Power Mode),
 // one test step down shows no gain, so the original sharpness is restored and kept
 let capped30=false, probe=null;
