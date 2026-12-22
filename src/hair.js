@@ -53,7 +53,7 @@ export function createHair(A) {
     if (!style || style === 'own') { own(root, true); root.userData.hair = null; return true; }
     root.userData.hair = style;
     const s = byId(style), per = H.J.people[pid];
-    const cap = !!(s && H.J.caps && H.J.caps[s.id]);   // a man's own cut (his 'scalp') stays under a style as its base; it goes under a new cut or a clean shave
+    const cap = !!(s && H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid]);   // a man's own cut (his 'scalp') stays under a style as its base; it goes under a new cut or a clean shave
     own(root, false, !!(s && s.none) || (!!root.userData.male && cap));
     if (s && s.none) return true;   // (a clean shave: nothing on)
     if (!s || !per) { own(root, true); root.userData.hair = null; return false; }
