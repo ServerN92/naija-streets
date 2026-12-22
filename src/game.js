@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=b23bc62152';
-import * as C2 from './char2.js?v=b23bc62152';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b23bc62152';
-import { createPhone } from './phone.js?v=b23bc62152';
-import { createGuide } from './guide.js?v=b23bc62152';
+import * as CLOCK from './clock.js?v=9240b3abed';
+import * as C2 from './char2.js?v=9240b3abed';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=9240b3abed';
+import { createPhone } from './phone.js?v=9240b3abed';
+import { createGuide } from './guide.js?v=9240b3abed';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=b23bc62152';
-import { createHair } from './hair.js?v=b23bc62152';
-import { createFaces } from './face.js?v=b23bc62152';
-import { createHome } from './home.js?v=b23bc62152';
-import { createFarm } from './farm.js?v=b23bc62152';
-import { createBusiness } from './business.js?v=b23bc62152';
-import { createOnline } from './online.js?v=b23bc62152';
-import { createPolice } from './police.js?v=b23bc62152';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b23bc62152';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b23bc62152';
+import { createFootball } from './football.js?v=9240b3abed';
+import { createHair } from './hair.js?v=9240b3abed';
+import { createFaces } from './face.js?v=9240b3abed';
+import { createHome } from './home.js?v=9240b3abed';
+import { createFarm } from './farm.js?v=9240b3abed';
+import { createBusiness } from './business.js?v=9240b3abed';
+import { createOnline } from './online.js?v=9240b3abed';
+import { createPolice } from './police.js?v=9240b3abed';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=9240b3abed';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=9240b3abed';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='b23bc62152';
+const BUILD='9240b3abed';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -508,7 +508,7 @@ let MANIFEST={}; try{ const r=await fetch('assets/manifest.json',{cache:'no-cach
 const clockSync=CLOCK.syncClock();
 // key: [file, front direction, real size (m) along x after turning, has a low-detail file]
 const MODEL_FILES={ub_base_yellow:['ub_base_yellow','h',0,1],btruck:['bt_technical','+z',0,1],bthilux:['bt_hilux','+z',0,1],btrusty:['bt_rusty','+z',0,1],fr_tree_a:['fr_tree_a','h',0,1],fr_tree_b:['fr_tree_b','h',0,1],fr_bush_a:['fr_bush_a','h',0,1],fr_bush_b:['fr_bush_b','h',0,1],fr_rock_a:['fr_rock_a','h',0,1],fr_rock_b:['fr_rock_b','h',0,1],fr_tent:['fr_tent','h',0,1],fr_fire:['fr_fire','h',0,1],fr_log:['fr_log','h',0,1],fr_post:['fr_post','h',0,1],ub_base_red:['ub_base_red','h',0,1],ub_base_blue:['ub_base_blue','h',0,1],ub_den:['ub_den','h',0,1],ub_pier:['ub_pier','h',0,1],ub_toll:['ub_toll','h',0,1],ub_barrier:['ub_barrier','h',0,1],ub_police:['ub_police','h',0,1],ub_sandbags:['ub_sandbags','h',0,1],ub_shack_zinc:['ub_shack_zinc','h',0,1],ub_shack_wood:['ub_shack_wood','h',0,1],ub_container:['ub_container','h',0,1],ub_drum:['ub_drum','h',0,1],   // Ikeja Under Bridge (tools/blender_underbridge.py)
-  danfo:['yellowvan','-x',4.8,1],keke:['three-wheeled','-x',2.75,1],bus:['citybus','+z',10.5,1],police:['police_pickup','-x',5.3,1],okada:['red_motorcycle','-x',2.05,1],sedan:['sedancar','-x',4.55,1],
+  danfo:['danfo','-x',4.8,1],keke:['three-wheeled','-x',2.75,1],bus:['citybus','+z',10.5,1],police:['police_pickup','-x',5.3,1],okada:['red_motorcycle','-x',2.05,1],sedan:['sedancar','-x',4.55,1],
   bungalow:['ns_bungalow','h',12.5,1],house:['ns_house','h',16,1],storey:['ns_storey','h',12.5,1],
   dup1:['ns_dup1','h',14.8,1],dup2:['ns_dup2','h',15.2,1],dup3:['ns_dup3','h',15.2,1],dup4:['ns_dup4','h',14.8,1],dup5:['ns_dup5','h',14.8,1],faceme:['ns_faceme','h',18.8,1],zinc:['ns_zinc','h',7.1,1],wood:['ns_wood','h',8.2,1],
   school2:['ns_school2','h',33.3,1],school1:['ns_school1','h',31.3,1],sgate:['ns_schoolgate','h',7.9,1],hospital:['ns_hospital','h',42.7,1],clinic:['ns_clinic','h',21.3,1],uni:['ns_uni','h',46.7,1],
@@ -586,6 +586,8 @@ const loadModelEntry=async([key,[file,front,size,lod]])=>{
     if(!T) T={cx:(bb.min.x+bb.max.x)/2,cz:(bb.min.z+bb.max.z)/2,y0:bb.min.y,sc:front==='tl'||!size?1:size/sz.x};   // size 0: keep the size it was built at
     if(li===0){ const mk=nodeMarks(gltf); if(mk){ out.marks={}; for(const [k,v] of Object.entries(mk)) out.marks[k]={...v,x:(v.x-T.cx)*T.sc,y:(v.y-T.y0)*T.sc,z:(v.z-T.cz)*T.sc}; } }
     geo.translate(-T.cx,-T.y0,-T.cz); if(front==='tl') geo.translate(T.cx,0,T.cz); geo.scale(T.sc,T.sc,T.sc); geo.computeBoundingBox(); geo.computeBoundingSphere(); geo.boundingBox.getSize(sz);
+    if(li===0){ let gm=null; gltf.scene.traverse(o=>{ if(o.isMesh&&o!==mesh&&o.name==='glass') gm=o; });   // see-through windows, a second small mesh in the file
+      if(gm){ const gg=floatGeo(gm.geometry.clone()); gg.applyMatrix4(gm.matrixWorld); if(front==='-x') gg.rotateY(Math.PI); else if(front==='+z') gg.rotateY(Math.PI/2); gg.translate(-T.cx,-T.y0,-T.cz); gg.scale(T.sc,T.sc,T.sc); gg.computeBoundingSphere(); out.glass=gg; } }
     const mat=mesh.material; if(mat.map){ mat.map.anisotropy=maxAniso; mat.map.colorSpace=THREE.SRGBColorSpace; }
     const bld=front==='h'; mat.side=bld&&li>0?THREE.FrontSide:THREE.DoubleSide; mat.roughness=bld?.9:(front==='tl'?.6:.55); mat.metalness=bld?0:(front==='tl'?.3:.15);
     if(li===0) Object.assign(out,{geo,mat,W:sz.x,D:sz.z,H:sz.y,cx0:T.cx,cz0:T.cz,sc0:T.sc}); else Object.assign(out,{geo1:geo,mat1:mat}); });
@@ -2658,7 +2660,7 @@ const SEATS={okada:[{x:-.12,y:.86,z:0,k:'bike',drv:1},{x:-.62,y:.92,z:0,k:'bike'
   car2:[{x:.1,y:.62,z:-.38,k:'seat',drv:1},{x:.1,y:.62,z:.38,k:'seat',p:.35},{x:-.9,y:.62,z:0,k:'seat',p:.25}],benz:[{x:.25,y:.66,z:-.4,k:'seat',drv:1},{x:.25,y:.66,z:.4,k:'seat',p:.3},{x:-1.05,y:.66,z:-.32,k:'seat',p:.35},{x:-1.05,y:.66,z:.32,k:'seat',p:.2}],
   tanker:[{x:4.45,y:1.72,z:-.5,k:'seat',drv:1},{x:4.45,y:1.72,z:.5,k:'seat',p:.3}],skate:[{x:0,y:.2,z:0,k:'stand',drv:1}],
   keke:[{x:.28,y:.72,z:0,k:'seat',drv:1},{x:-.62,y:.7,z:-.28,k:'seat',p:.6},{x:-.62,y:.7,z:.28,k:'seat',p:.45}],
-  danfo:[{x:1.3,y:1.0,z:-.44,k:'seat',drv:1},{x:1.3,y:1.0,z:.42,k:'seat',p:.6},{x:.3,y:1.0,z:-.45,k:'seat',p:.75},{x:.3,y:1.0,z:.1,k:'seat',p:.6},{x:-.6,y:1.0,z:-.45,k:'seat',p:.7},{x:-.6,y:1.0,z:.3,k:'seat',p:.6},{x:-1.5,y:1.0,z:-.2,k:'seat',p:.5},{x:.75,y:.28,z:1.02,k:'stand',p:.85,ry:-.35}],
+  danfo:[{x:1.3,y:1.0,z:-.44,k:'seat',drv:1},{x:1.3,y:1.0,z:.42,k:'seat',p:.6},{x:.3,y:1.0,z:-.45,k:'seat',p:.75},{x:.3,y:1.0,z:.1,k:'seat',p:.6},{x:-.6,y:1.0,z:-.45,k:'seat',p:.7},{x:-.6,y:1.0,z:.3,k:'seat',p:.6},{x:-1.5,y:1.0,z:-.2,k:'seat',p:.5},{x:.75,y:.39,z:.93,k:'stand',p:.85,ry:-.35}],
   bus:[{x:4.4,y:1.15,z:-.75,k:'seat',drv:1},{x:2.6,y:1.15,z:.65,k:'seat',p:.6},{x:1.2,y:1.15,z:-.65,k:'seat',p:.6},{x:-.4,y:1.15,z:.65,k:'seat',p:.6},{x:-2.2,y:1.15,z:-.65,k:'seat',p:.5},{x:-3.6,y:1.15,z:.65,k:'seat',p:.5}],
   police:[{x:.42,y:.98,z:-.42,k:'seat',drv:1},{x:.42,y:.98,z:.42,k:'seat',p:.6},{x:-1.45,y:1.02,z:-.62,k:'bed',p:.85,ry:-Math.PI/2},{x:-1.45,y:1.02,z:.62,k:'bed',p:.85,ry:Math.PI/2}],
   sedan:[{x:.1,y:.62,z:-.38,k:'seat',drv:1},{x:.1,y:.62,z:.38,k:'seat',p:.35},{x:-.85,y:.62,z:0,k:'seat',p:.25}],
@@ -2672,6 +2674,7 @@ const CROWD={c:{},seat:{},wait:[],used:[],list:[],hide:false,queue:[],busy:false
 function seatKind(seat){ return seat.k==='bike'?(seat.drv?'bike':'bikeP'):seat.k==='seat'?(seat.drv?'seat':'pass'):seat.k; }
 function seatHuman(seat,police,cast){ const root=new THREE.Group(); root.rotation.order='YXZ'; root.rotation.y=Math.PI/2+(seat.ry||0); root.position.set(seat.x,seat.y,seat.z);
   const o={root,mesh:null,k:seatKind(seat),police:!!police,cast:cast||null}; if(!crowdSeat(o)){ CROWD.wait.push(o); if(CROWD.wait.length>300) CROWD.wait.shift(); } return o; }
+const WINDOW_MAT=new THREE.MeshStandardMaterial({color:0x0b1416,roughness:.08,metalness:.2,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide});   // vehicle windows you can see through
 function makeCar(type,color,empty=false,skin=null){
   if(MODELS[type]||(skin&&MODELS[skin])){ /* (a skin can stand in for a box-built type: the EFCC Hiace on the suv) */ const mt=skin&&MODELS[skin]?skin:type, M=MODELS[mt], S=splitVehicle(mt), g=new THREE.Group(); g.rotation.order='YZX';
     const hi=new THREE.Group(), lo=new THREE.Group(); g.add(hi,lo); const mk=(geo,mat,par)=>{ const m=new THREE.Mesh(geo,mat); m.castShadow=true; m.receiveShadow=true; m.layers.set(1); par.add(m); return m; };
@@ -2682,6 +2685,7 @@ function makeCar(type,color,empty=false,skin=null){
       for(const W of S.wheels){ const piv=new THREE.Group(); piv.position.set(W.x,W.y,W.z); const spin=new THREE.Group(); piv.add(spin); const m=mk(W.geo,M.mat,spin); m.position.set(-W.x,-W.y,-W.z);
         const onBar=steerG&&W===S.fw; if(onBar){ steerG.userData.frame.add(piv); } else hi.add(piv); wheels.push({piv,spin,front:W.front,bar:onBar,r:W.r}); } }
     else mk(M.geo,M.mat,hi);
+    if(M.glass){ const w=mk(M.glass,WINDOW_MAT,hi); w.castShadow=false; w.receiveShadow=false; }
     if(M.geo1) mk(M.geo1,M.mat1,lo); lo.visible=false;
     if(type==='police'){ for(const [mat,zz] of [[polRed,.3],[polBlue,-.3]]){ const b=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),mat); b.position.set(M.W*.04,M.H+.02,zz); b.layers.set(1); g.add(b); } }
     const occ=new THREE.Group(); hi.add(occ); const seats=[]; if(!empty) for(const st of SEATS[type]||[]){ if(!st.drv&&MR()>st.p) continue; const h=seatHuman(st,type==='police'); occ.add(h.root); seats.push({st,h}); }
@@ -4595,24 +4599,25 @@ function crowdJoin(list,mixer,hips){ let n=0,ni=0; for(const R of list){ n+=R.n;
   if(list.every(R=>R.color)){ const c=new Float32Array(n*3); let k=0; for(const R of list){ c.set(R.color.array,k); k+=R.color.array.length; } J.color=new THREE.BufferAttribute(c,3); } else J.uv=list[0].uv; return J; }
 function crowdInst(g,mat){ const m=new THREE.InstancedMesh(g,mat,CROWD.cap||(CROWD.cap=peds.length+8)); m.count=0; m.visible=false; m.frustumCulled=false; m.castShadow=false; m.receiveShadow=true; m.layers.set(1); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; }
 // the parts a cast wears in its first outfit (our own people have several outfits in one file)
-function crowdParts(tpl,fit='0'){ const out=[]; fit=C2.outfitChar(+fit); tpl.traverse(o=>{ if(!o.isSkinnedMesh||!o.geometry.attributes.uv) return; let on=true;
+function crowdParts(tpl,fit='0'){ const out=[]; fit=C2.outfitChar(+fit); tpl.traverse(o=>{ if(!o.isSkinnedMesh||(!o.geometry.attributes.uv&&o.material.map)) return; let on=true;   // (plain-coloured clothes have no uv: they count too, or people go about undressed)
     for(let q=o;q&&q!==tpl;q=q.parent){ const n=q.name; let m;   // the same rules as C2.setOutfit, on the part or any group above it
       if((m=/^o([0-9a-z])~/.exec(n))){ on=m[1]===fit; break; } if((m=/^shoe([0-9a-z]*)~/.exec(n))){ on=m[1].includes(fit); break; } if((m=/^(body|hair)~([0-9a-z]*)(~|$)/.exec(n))){ on=!m[2].includes(fit); break; } if(!q.visible){ on=false; break; } }
     if(on) out.push(o); }); return out; }
 function crowdBase(sm){ const G=sm.geometry, PA=G.attributes.position, NA=G.attributes.normal, IA=G.attributes.skinIndex, WA=G.attributes.skinWeight, UA=G.attributes.uv, n=PA.count;
   const B={sm,n,F:new Float32Array(sm.skeleton.bones.length*16),P:new Float32Array(n*3),N:new Float32Array(n*3),SI:new Uint16Array(n*4),SW:new Float32Array(n*4),UV:new Float32Array(n*2),
     idx:G.index?Uint32Array.from(G.index.array):Uint32Array.from({length:n},(_,i)=>i)};
-  for(let i=0;i<n;i++){ B.P[i*3]=PA.getX(i); B.P[i*3+1]=PA.getY(i); B.P[i*3+2]=PA.getZ(i); if(NA){ B.N[i*3]=NA.getX(i); B.N[i*3+1]=NA.getY(i); B.N[i*3+2]=NA.getZ(i); } B.UV[i*2]=UA.getX(i); B.UV[i*2+1]=UA.getY(i);
+  for(let i=0;i<n;i++){ B.P[i*3]=PA.getX(i); B.P[i*3+1]=PA.getY(i); B.P[i*3+2]=PA.getZ(i); if(NA){ B.N[i*3]=NA.getX(i); B.N[i*3+1]=NA.getY(i); B.N[i*3+2]=NA.getZ(i); } if(UA){ B.UV[i*2]=UA.getX(i); B.UV[i*2+1]=UA.getY(i); }
     let ws=0; for(let k=0;k<4;k++){ B.SI[i*4+k]=IA.getComponent(i,k); ws+=(B.SW[i*4+k]=WA.getComponent(i,k)); } if(ws>0) for(let k=0;k<4;k++) B.SW[i*4+k]/=ws; }
   return B; }
 async function crowdBake(id){ const C=PEOPLE.casts[id], c=CAST[id]; if(!C||CROWD.c[id]) return; const fit=C.fit0||0; if(C.v2) C2.setOutfit(C.tpl,fit);   // (the women's body is cut for the outfit)
   const MS=await simplifier(), parts=crowdParts(C.tpl,String(fit)); if(!parts.length||(parts.length>1&&!MS)) return;
   let hips=null; C.tpl.traverse(o=>{ if(o.isBone&&!hips&&/Hips$/.test(o.name)) hips=o; });
   const mixer=new THREE.AnimationMixer(C.tpl), yieldNow=()=>new Promise(r=>setTimeout(r,0)), Bs=parts.map(crowdBase), total=Bs.reduce((a,B)=>a+B.idx.length/3,0), want=Q.npc<=8?1500:2200;
-  const list=[]; for(const B of Bs){ const mat=B.sm.material; let col=null;
+  const list=[], cols=[]; for(const B of Bs){ const mat=B.sm.material; let col=null;
     if(MS){ try{ col=mat.map?crowdColors(B,MS,mat.map):null; if(!col){ col=new Float32Array(B.n*3); for(let i=0;i<B.n;i++){ col[i*3]=1; col[i*3+1]=1; col[i*3+2]=1; } }
-        if(mat.color){ for(let i=0;i<B.n;i++){ col[i*3]*=mat.color.r; col[i*3+1]*=mat.color.g; col[i*3+2]*=mat.color.b; } } }catch(e){ console.warn('crowd colours',e); col=null; } }
-    if(!col&&Bs.length>1) return;
+        if(mat.color){ for(let i=0;i<B.n;i++){ col[i*3]*=mat.color.r; col[i*3+1]*=mat.color.g; col[i*3+2]*=mat.color.b; } }
+        const VC=mat.vertexColors&&B.sm.geometry.attributes.color; if(VC) for(let i=0;i<B.n;i++){ col[i*3]*=VC.getX(i); col[i*3+1]*=VC.getY(i); col[i*3+2]*=VC.getZ(i); } }catch(e){ console.warn('crowd colours',e); col=null; } }
+    if(!col&&Bs.length>1) return; cols.push(col);
     list.push(crowdPrep(B,MS,Math.max(60,Math.round(want*(B.idx.length/3)/total)),col)); await yieldNow(); }
   const J=crowdJoin(list,mixer,hips), mat=J.color?CROWD_MAT:parts[0].material, cl=C.clips, K={walk:[],run:null,idle:null,text:null,lie:null,tris:J.tris};
   if(cl.walk){ for(let i=0;i<CW_WALK;i++) K.walk.push(crowdInst(crowdSkin(C,J,cl.walk,cl.walk.duration*i/CW_WALK,C.off.walk),mat)); await yieldNow(); }
@@ -4621,11 +4626,13 @@ async function crowdBake(id){ const C=PEOPLE.casts[id], c=CAST[id]; if(!C||CROWD
   if(cl.text) K.text=crowdInst(crowdSkin(C,J,cl.text,cl.text.duration*.4,C.off.text),mat);
   if(cl.lie) K.lie=crowdInst(crowdSkin(C,J,cl.lie,0,C.off.lie),mat);
   if(!K.walk.length) K.walk=[K.idle];
-  // seats (seen close: the whole body and its texture), for the light casts named in SEAT_CASTS; no copies of you
+  // seats, for the casts named in SEAT_CASTS; no copies of you. A one-piece body keeps its whole shape and texture; people made of
+  // several parts (all of ours) are joined into one lighter body with their colours on its points, so a full danfo stays cheap to draw
   await yieldNow(); const kinds=Object.keys(SEAT_CASTS).filter(k=>SEAT_CASTS[k].includes(id));
-  if(kinds.length&&parts.length===1&&(c.w>0||c.cop)){ const D=C2.skeletonInfo(C.tpl), J2=crowdJoin([crowdPrep(Bs[0],null,0,null)],mixer,hips);
+  if(kinds.length&&(c.w>0||c.cop)){ const D=C2.skeletonInfo(C.tpl), one=parts.length===1, st=Q.npc<=8?2200:3600;
+    const J2=crowdJoin(one?[crowdPrep(Bs[0],null,0,null)]:Bs.map((B,i)=>crowdPrep(B,MS,Math.max(90,Math.round(st*(B.idx.length/3)/total)),cols[i])),mixer,hips), sMat=one?parts[0].material:CROWD_MAT;
     for(const key of kinds){ const k=SEAT_DIRS[key]?key:key.slice(0,-1), g=crowdSkin(C,J2,C2.poseClip(D,'crowd_'+k,[{t:0,d:SEAT_DIRS[k]}]),0,0,k==='stand'?null:{x:0,y:SEAT_HIP[k],z:0});
-      (CROWD.seat[key]||(CROWD.seat[key]=[])).push({g,mat:parts[0].material,id}); await yieldNow(); } }
+      (CROWD.seat[key]||(CROWD.seat[key]=[])).push({g,mat:sMat,id}); await yieldNow(); } }
   mixer.uncacheRoot(C.tpl); C.tpl.updateMatrixWorld(true); CROWD.c[id]=K;
   CROWD.wait=CROWD.wait.filter(o=>{ let r=o.root; while(r.parent) r=r.parent; return r===scene&&!crowdSeat(o); }); }
 function crowdQueue(id){ CROWD.queue.push(id); if(CROWD.busy) return; CROWD.busy=true;
