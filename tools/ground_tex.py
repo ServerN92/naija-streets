@@ -114,16 +114,16 @@ def laterite():
         r = rng.uniform(1.2, 3.2)
         g = rng.uniform(.55, 1.0)
         c = [v * g for v in GRAVEL[rng.integers(len(GRAVEL))]]
-        stamp(h, col, rng.uniform(0, S), rng.uniform(0, S), r, r * rng.uniform(.6, 1), rng.uniform(0, 3.14), r * .5, c)
+        stamp(h, col, rng.uniform(0, S), rng.uniform(0, S), r, r * rng.uniform(.6, 1), rng.uniform(0, 3.14), r * .26, c)
     # bigger stones, laterite nodules and broken concrete
-    for _ in range(170):
-        r = rng.uniform(4, 11)
+    for _ in range(130):          # (small ones only: the real stones and rocks stand on the ground, src/nature.js)
+        r = rng.uniform(2.8, 5.2)
         kind = rng.random()
-        c = ([118, 66, 40] if kind < .45 else [165, 158, 148] if kind < .75 else [92, 84, 76])
+        c = ([132, 78, 50] if kind < .5 else [168, 146, 122] if kind < .8 else [112, 92, 76])
         k = rng.uniform(.8, 1.15); c = [v * k for v in c]
-        stamp(h, col, rng.uniform(0, S), rng.uniform(0, S), r, r * rng.uniform(.55, .95), rng.uniform(0, 3.14), r * .55, c, rough=.12)
+        stamp(h, col, rng.uniform(0, S), rng.uniform(0, S), r, r * rng.uniform(.55, .95), rng.uniform(0, 3.14), r * .22, c, rough=.12)
     # dry grass tufts in clumps where the ground is less trodden
-    for _ in range(120):
+    for _ in range(170):
         cx, cy = rng.uniform(0, S), rng.uniform(0, S)
         if mid[int(cy), int(cx)] < .45:
             continue
@@ -133,7 +133,7 @@ def laterite():
             c = ([86, 112, 46] if green else [158, 140, 82])
             k = rng.uniform(.75, 1.15); c = [v * k for v in c]
             blade(h, col, cx + rng.normal(0, 5), cy + rng.normal(0, 5), rng.uniform(5, 13), ang, rng.uniform(1.5, 3), c, .9)
-    save(col, h, 'ground_laterite', 3.2)
+    save(col, h, 'ground_laterite', 3.0, ao=.42)
 
 
 def lawn():

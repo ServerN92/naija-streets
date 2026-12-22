@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="b5d2e17724">
+<meta name="ns-build" content="b099adcfac">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -95,7 +95,9 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .lb-fits{position:relative;display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:6px 6px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .lb-fits::-webkit-scrollbar{display:none}
 .fitb{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 12px;border-radius:14px;background:rgba(14,16,20,.68);border:2px solid rgba(255,255,255,.1);color:var(--cream);font:700 13px/1.1 var(--fb);cursor:pointer;scroll-snap-align:center;min-width:92px;text-align:left}
-.fitb i{display:block;width:34px;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.fitb i{display:block;width:62px;height:72px;margin:0 auto;border-radius:10px;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.16),rgba(255,255,255,.04));overflow:hidden}
+.fitb img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.fitb.pic img{opacity:1}
+@media (max-height:460px){.fitb{padding:5px 8px;gap:2px;min-width:78px}.fitb i{width:44px;height:50px}}
 .fitb small{font-weight:600;font-size:11.5px;color:var(--muted)}
 .fitb[aria-pressed="true"]{border-color:var(--danfo);background:rgba(242,183,5,.16)}
 .fitb.lock small{color:#f2b705}
@@ -497,6 +499,31 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
 @media (orientation:portrait) and (max-width:760px){ body.touchui .chatlog{top:calc(250px + var(--st));width:calc(100vw - 130px)} }
 @media (max-height:520px){ .chatlog{top:calc(104px + var(--st));font-size:13px} body.touchui .chatlog{top:calc(104px + var(--st))} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.stars.chase{animation:none;color:#ff4d4d}}
+/* you, at a glance: rank medal in a ring (how far to the next rank), money, health, and four rings that run down: full = fine */
+.me{display:flex;align-items:center;gap:11px;width:max-content;margin-top:5px;padding:8px 13px 8px 9px;border-radius:16px;background:linear-gradient(135deg,rgba(14,17,22,.84),rgba(14,17,22,.6));border:1px solid rgba(255,255,255,.13);box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07)}
+.me .rank{flex:none;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0d1014 0 27px,transparent 28px),conic-gradient(var(--rk,#9aa3ad) calc(var(--p,0)*1%),rgba(255,255,255,.14) 0)}
+.me .rank img{width:46px;height:46px}
+.meb{width:236px}.mrow{display:flex;align-items:center;gap:7px}
+.rkn{font:800 16px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.02em;color:var(--rk,#fff);white-space:nowrap}
+.me .cash{margin-left:auto;font:800 18px/1 'Barlow Semi Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcr{margin-top:3px;font:600 11px/1 'Barlow Semi Condensed',sans-serif;color:rgba(255,255,255,.68);font-variant-numeric:tabular-nums;white-space:nowrap}
+.me .vitals{display:block;margin-top:7px}.me .vitals[hidden]{display:none}
+.hpr{display:flex;align-items:center;gap:6px}.hpr svg{width:14px;height:14px;fill:#ff5a5f;flex:none}.hpr>b{width:22px;text-align:right;font:800 12px/1 'Barlow Semi Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.hpr .hpbar{flex:1;width:auto;height:9px;border-radius:5px;background:rgba(255,255,255,.14);border:0}.hpr .hpbar i{border-radius:5px;background:linear-gradient(90deg,#17b978,#5fe39a)}.hpr .hpbar i.low{background:linear-gradient(90deg,#c0281e,#ff6a4d)}
+.me .care{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px}
+.me .cb{--c:#3ddc84;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;column-gap:5px;align-items:center}
+.me .cb.mid{--c:#f2c230}.me .cb.low{--c:#ff8a3d}.me .cb.full{--c:#ff4d4d}
+.me .cb .g{grid-row:1/3;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0d1014 0 10.5px,transparent 11px),conic-gradient(var(--c) calc(var(--v,100)*1%),rgba(255,255,255,.16) 0)}
+.me .cb svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.me .cb b{align-self:end;font:700 8.5px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.03em;color:rgba(255,255,255,.7)}
+.me .cb u{align-self:start;margin-top:2px;text-decoration:none;font:800 11px/1 'Barlow Semi Condensed',sans-serif;font-variant-numeric:tabular-nums;color:var(--c)}
+.me .cb.full .g{animation:easeP .7s infinite alternate}
+.me .fresh{font:800 9px/1 'Barlow Semi Condensed',sans-serif;color:#0E1014;background:linear-gradient(90deg,#f2d36b,#7be0a0);border-radius:6px;padding:3px 5px;letter-spacing:.04em;white-space:nowrap}.me .fresh[hidden]{display:none}
+.vitals2{margin-top:6px}.vitals2:not(:has(>:not([hidden]))){display:none}
+.chatlog{top:calc(232px + var(--st))}
+@media (max-width:950px),(max-height:520px){.brand{display:none}.me{gap:8px;margin-top:2px;padding:5px 9px 5px 6px;border-radius:13px}.me .rank{width:46px;height:46px;background:radial-gradient(circle,#0d1014 0 19.5px,transparent 20px),conic-gradient(var(--rk,#9aa3ad) calc(var(--p,0)*1%),rgba(255,255,255,.14) 0)}.me .rank img{width:34px;height:34px}.meb{width:190px}.rkn{font-size:14px}.me .cash{font-size:15px}.mcr{font-size:10px}.me .vitals{margin-top:4px}.hpr .hpbar{height:7px}.me .care{margin-top:5px}.me .cb{column-gap:3px}.me .cb .g{width:23px;height:23px;background:radial-gradient(circle,#0d1014 0 8.5px,transparent 9px),conic-gradient(var(--c) calc(var(--v,100)*1%),rgba(255,255,255,.16) 0)}.me .cb svg{width:12px;height:12px}.me .cb b{font-size:7px}.me .cb u{font-size:10px;margin-top:1px}
+  .chatlog,body.touchui .chatlog{top:calc(176px + var(--st))}}
+@media (max-width:480px){.meb{width:150px}.me .cb b{display:none}.me .cb .g{grid-row:1/3}.me .cb u{grid-row:1/3;align-self:center;margin:0;font-size:9px}}
 </style>
 </head>
 <body>
@@ -508,14 +535,18 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
 
 <div class="hud" id="hud" hidden>
   <div class="tl"><div class="brand">NAIJA STREETS</div><div class="loc" id="loc">Lagos</div>
-    <div class="vitals" id="vitals" hidden><div class="hpbar" aria-label="Your health"><i id="hpFill"></i></div><div class="care" id="care" role="button" tabindex="-1" aria-label="Your care bars: eat, sleep, toilet and bath. Tap to see what they mean">
-      <span class="cb"><em aria-hidden="true">🍲</em><b>EAT</b><span class="hpbar ease"><i id="eatFill"></i></span></span>
-      <span class="cb"><em aria-hidden="true">😴</em><b>SLEEP</b><span class="hpbar ease"><i id="sleepFill"></i></span></span>
-      <span class="cb"><em aria-hidden="true">🚽</em><b>TOILET</b><span class="hpbar ease"><i id="easeFill"></i></span></span>
-      <span class="cb"><em aria-hidden="true">🚿</em><b>BATH</b><span class="hpbar ease"><i id="bathFill"></i></span></span>
-      <span class="fresh" id="fresh" hidden title="All four bars green: +10% work pay">✨ FRESH</span></div><span class="stars" id="stars" hidden aria-label="Police wanted level"></span></div>
+    <div class="me"><button type="button" class="rank r0" id="rank" aria-label="Your rank medal: tap to see your rank"><img alt="" src="assets/ui/rank_0.png?v=3" width="46" height="46"></button>
+      <div class="meb"><div class="mrow"><b class="rkn" id="rkn">JJC</b><span class="fresh" id="fresh" hidden title="All four rings green: +10% work pay">FRESH +10%</span><span class="cash" id="cash">₦0</span></div>
+        <div class="mcr" id="rkc"></div>
+        <div class="vitals" id="vitals" hidden><div class="hpr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.300 3.500 9.200A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.400C20.500 15.300 12 20.500 12 20.500Z"/></svg><div class="hpbar" aria-label="Your health"><i id="hpFill"></i></div><b id="hpN">100</b></div>
+          <div class="care" id="care" role="button" tabindex="-1" aria-label="Your body: eat, sleep, toilet and bath. Tap to see what they mean">
+            <span class="cb" id="eatFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-5 8H8a9 9 0 0 1-5-8Z"/><path d="M8 7c0-2 1.6-1.6 1.6-3.6M12.5 7c0-2 1.6-1.6 1.6-3.6"/></svg></span><b>EAT</b><u>100%</u></span>
+            <span class="cb" id="sleepFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 1 1 10 4.2a6.4 6.4 0 0 0 9.5 10.3Z"/><path d="M15 4h4l-4 4.4h4"/></svg></span><b>SLEEP</b><u>100%</u></span>
+            <span class="cb" id="easeFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4v8H6zM4.5 11.500h14c0 3.600-2.200 5.600-4.500 6.200l.6 3.300H8.400l.5-3.600C6.500 16.600 4.500 14.500 4.500 11.500Z"/></svg></span><b>TOILET</b><u>100%</u></span>
+            <span class="cb" id="bathFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V6.500A3 3 0 0 1 11 6M7.500 9.500a4 4 0 0 1 7.500-1.600ZM11 12.500l-.6 2M14.200 11.500l1.200 1.800M10 17.500l-.6 2M14.500 16.500l1 1.800M18.500 13l1.300 1.400"/></svg></span><b>BATH</b><u>100%</u></span>
+          </div></div></div></div>
+    <div class="vitals2"><span class="stars" id="stars" hidden aria-label="Police wanted level"></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button><span class="onlN" id="onlN" hidden></span></div>
     <div class="task" id="task" role="button" tabindex="-1" hidden><em id="taskE" aria-hidden="true">💼</em><span id="taskT"></span></div>
-    <div class="vitals2"><span class="cash" id="cash">₦0</span><button type="button" class="rank r0" id="rank" aria-label="Your rank medal: tap to see your rank"><img alt="" src="assets/ui/rank_0.png?v=3" width="40" height="40"></button><span class="onlN" id="onlN" hidden></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button></div>
     <div class="jobhud" id="job" hidden></div>
     <div class="foe" id="foe" hidden><span id="foeName">AREA BOY</span><div class="hpbar"><i id="foeFill"></i></div></div></div>
   <div class="tr">
@@ -833,7 +864,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=b5d2e17724"; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=b099adcfac"; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
