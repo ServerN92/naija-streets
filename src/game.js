@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=0ae83b4db6';
-import * as C2 from './char2.js?v=0ae83b4db6';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0ae83b4db6';
-import { createPhone } from './phone.js?v=0ae83b4db6';
-import { createGuide } from './guide.js?v=0ae83b4db6';
+import * as CLOCK from './clock.js?v=b5d2e17724';
+import * as C2 from './char2.js?v=b5d2e17724';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b5d2e17724';
+import { createPhone } from './phone.js?v=b5d2e17724';
+import { createGuide } from './guide.js?v=b5d2e17724';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=0ae83b4db6';
-import { createHair } from './hair.js?v=0ae83b4db6';
-import { createFaces } from './face.js?v=0ae83b4db6';
-import { createHome } from './home.js?v=0ae83b4db6';
-import { createFarm } from './farm.js?v=0ae83b4db6';
-import { createBusiness } from './business.js?v=0ae83b4db6';
-import { createOnline } from './online.js?v=0ae83b4db6';
-import { createPolice } from './police.js?v=0ae83b4db6';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0ae83b4db6';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0ae83b4db6';
+import { createFootball } from './football.js?v=b5d2e17724';
+import { createHair } from './hair.js?v=b5d2e17724';
+import { createFaces } from './face.js?v=b5d2e17724';
+import { createHome } from './home.js?v=b5d2e17724';
+import { createFarm } from './farm.js?v=b5d2e17724';
+import { createBusiness } from './business.js?v=b5d2e17724';
+import { createOnline } from './online.js?v=b5d2e17724';
+import { createPolice } from './police.js?v=b5d2e17724';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b5d2e17724';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b5d2e17724';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='0ae83b4db6';
+const BUILD='b5d2e17724';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -298,8 +298,8 @@ function texRoadBad(lanes){ const W=512,H=256,[c,g]=cv(W,H); g.fillStyle='#3d3d3
 function texDirt(){ const W=512,H=256,[c,g]=cv(W,H); const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,'#94603d'); gr.addColorStop(.5,'#9e6741'); gr.addColorStop(1,'#8c5a39'); g.fillStyle=gr; g.fillRect(0,0,W,H); grain(g,W,H,40);
   for(let i=0;i<70;i++){ g.fillStyle=`rgba(${ri(90,130)},${ri(50,75)},${ri(30,45)},${rr(.15,.4)})`; g.beginPath(); g.ellipse(rr(0,W),rr(0,H),rr(10,60),rr(5,24),rr(0,3),0,7); g.fill(); }
   for(const y of [56,86,170,200]){ g.fillStyle='rgba(60,34,20,.32)'; for(let x=0;x<W;x+=3) g.fillRect(x,y+Math.sin(x/37)*4+rr(-1,1),3,rr(9,15)); } // tyre ruts
-  for(let i=0;i<600;i++){ g.fillStyle=R()<.5?'rgba(210,190,160,.7)':'rgba(70,45,30,.7)'; const r=rr(1,3.2); g.fillRect(rr(0,W),rr(0,H),r,r); } // stones
-  for(const y0 of [0,H-14]) for(let x=0;x<W;x+=ri(8,30)){ g.fillStyle=`hsla(${ri(75,100)},40%,${ri(22,32)}%,.8)`; g.fillRect(x,y0+rr(0,6),rr(4,12),rr(4,9)); } // grass at edges
+  for(let i=0;i<600;i++){ g.fillStyle=R()<.5?'rgba(190,150,110,.14)':'rgba(70,45,30,.22)'; const r=rr(1,3.2); g.fillRect(rr(0,W),rr(0,H),r,r); } // stones
+  for(const y0 of [0,H-14]) for(let x=0;x<W;x+=ri(8,30)){ g.fillStyle=`hsla(${ri(75,100)},40%,${ri(22,32)}%,0)`; g.fillRect(x,y0+rr(0,6),rr(4,12),rr(4,9)); } // (was grass at the edges: stretched into green bars, so left clear; the random numbers stay, the city's layout depends on them)
   return tx(c); }
 function texPothole(water){ const S=256,[c,g]=cv(S,S); const pts=[], n=18; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, r=S*.34*rr(.72,1.12); pts.push([S/2+Math.cos(a)*r,S/2+Math.sin(a)*r*rr(.8,1)]); }
   const path=(k)=>{ g.beginPath(); pts.forEach(([x,y],i)=>{ const X=S/2+(x-S/2)*k, Y=S/2+(y-S/2)*k; i?g.lineTo(X,Y):g.moveTo(X,Y); }); g.closePath(); };
@@ -668,7 +668,9 @@ const MAPF=THREE.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )','te
 function repMap(m){ const prev=m.onBeforeCompile, key=m.customProgramCacheKey;
   m.onBeforeCompile=(sh,r)=>{ if(prev) prev.call(m,sh,r); if(!sh.fragmentShader.includes('#define texRep')) sh.fragmentShader=TEXF+sh.fragmentShader; sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',MAPF).replace('#include <normal_fragment_maps>',NRMF); };
   m.customProgramCacheKey=()=>'rep|'+(key?key.call(m):''); m.needsUpdate=true; }
-function antiTile(m,big=.19,mac=.045){ m.onBeforeCompile=sh=>{ sh.fragmentShader=TEXF+sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
+// where the open ground is green: slow waves over the map, the same sum for the picture on the ground (shader) and for the grass standing on it (SCAT)
+const greenAt=(x,z)=>Math.sin(x*.071+1.3*Math.sin(z*.043))+Math.sin(z*.083+1.7*Math.sin(x*.037))+.6*Math.sin((x+z)*.19+2.*Math.sin(z*.11));
+function antiTile(m,big=.19,mac=.045,lawn=null){ m.onBeforeCompile=sh=>{ if(lawn){ sh.uniforms.lawnMap={value:lawn}; sh.vertexShader='varying vec2 vGw;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vGw=(modelMatrix*vec4(transformed,1.)).xz;'); } sh.fragmentShader=TEXF+(lawn?'uniform sampler2D lawnMap; varying vec2 vGw;\n':'')+sh.fragmentShader.replace('#include <map_fragment>',`#ifdef USE_MAP
     vec4 sampledDiffuseColor=texRep(map,vMapUv);
     vec2 uvB=mat2(.8,-.6,.6,.8)*vMapUv*${big.toFixed(3)}+vec2(.37,.11);
     vec4 farC=texRep(map,uvB);
@@ -677,12 +679,15 @@ function antiTile(m,big=.19,mac=.045){ m.onBeforeCompile=sh=>{ sh.fragmentShader
     sampledDiffuseColor=mix(sampledDiffuseColor,farC,k*.5);
     sampledDiffuseColor.rgb*=.8+.5*smoothstep(.2,.7,macro);
     diffuseColor*=sampledDiffuseColor;
+    ${lawn?`{ float gs=sin(vGw.x*.071+1.3*sin(vGw.y*.043))+sin(vGw.y*.083+1.7*sin(vGw.x*.037))+.6*sin((vGw.x+vGw.y)*.19+2.*sin(vGw.y*.11));
+      float fine=texRep(map,vMapUv*2.3+.4).g, gk=smoothstep(.05,1.05,gs+(macro-.35)*1.6+(fine-.35)*2.2); vec3 gl=texRep(lawnMap,vGw*.21).rgb; gl=mix(gl,vec3(dot(gl,vec3(.3,.6,.1)))*vec3(1.25,1.05,.55),.35);
+      diffuseColor.rgb=mix(diffuseColor.rgb,gl*(.75+.5*macro),gk*.85); }`:''}
   #endif`).replace('#include <normal_fragment_maps>',`#ifdef USE_NORMALMAP_TANGENTSPACE
       vec3 mapN=texRep(normalMap,vNormalMapUv).xyz*2.-1.; mapN.xy*=normalScale; normal=normalize(tbn*mapN);
     #else
       #include <normal_fragment_maps>
-    #endif`); }; m.customProgramCacheKey=()=>'antitile2'+big+mac; }
-GTEX.ground.then(([c,n])=>{ if(!c) return; for(const m of [MAT.ground]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.9,.9); } m.color.copy(EARTH); m.userData.c0=m.color.clone(); antiTile(m); m.needsUpdate=true; } });
+    #endif`); }; m.customProgramCacheKey=()=>'antitile3'+big+mac+!!lawn; }
+Promise.all([GTEX.ground,GTEX.lawn]).then(([[c,n],[lw]])=>{ if(!c) return; for(const m of [MAT.ground]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.9,.9); } m.color.copy(EARTH); m.userData.c0=m.color.clone(); antiTile(m,.19,.045,lw); m.needsUpdate=true; } });
 // dirt roads keep their ruts and grassy edges, and get the real earth's grain and bumps on top
 GTEX.ground.then(([c,n])=>{ if(!c) return; const m=MAT.dirt; m.userData.detail=c; if(n){ m.normalMap=n; m.normalScale.set(.8,.8); }
   m.onBeforeCompile=sh=>{ sh.uniforms.detailMap={value:c}; sh.fragmentShader=TEXF+'uniform sampler2D detailMap;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -692,18 +697,21 @@ GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.grass]){ m
 // the roads of the Blender scene ("Naija Ground"): real asphalt on the tarred roads, red laterite gravel showing through the broken
 // streets (Poly Haven asphalt_02 and gravel_road), laid by world position so the grain never stretches along a street
 const RDTEX=(()=>{ const tl=new THREE.TextureLoader(), u=f=>{ const p=`assets/models/${f}`, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; };
+  // (edge: red dust creeping in from the roadside, by the place across the road)
   const load=f=>tl.loadAsync(u(f)).then(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; return t; }).catch(()=>null);
   return {asph:load('road_asph.jpg'),gravel:load('road_gravel.jpg'),conc:load('road_conc.jpg')}; })();
-function roadPhoto(m,tex,{sc=.33,avg=.109,k=.85,col=0,lo=.45,hi=1.7}={}){ const prev=m.onBeforeCompile;
+function roadPhoto(m,tex,{sc=.33,avg=.109,k=.85,col=0,lo=.45,hi=1.7,edge=0}={}){ const prev=m.onBeforeCompile;
   m.onBeforeCompile=sh=>{ sh.uniforms.rdMap={value:tex}; if(!sh.fragmentShader.includes('#define texRep')) sh.fragmentShader=TEXF+sh.fragmentShader;
     sh.vertexShader='varying vec2 vRdW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n  vRdW=(modelMatrix*vec4(transformed,1.)).xz;');
     sh.fragmentShader='uniform sampler2D rdMap; varying vec2 vRdW;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     { vec3 dt=texRep(rdMap,vRdW*${sc.toFixed(3)}).rgb, dt2=texRep(rdMap,vRdW*${(sc*.23).toFixed(4)}+vec2(.31,.67)).rgb; dt=mix(dt,dt2,.35);
       float dl=dot(dt,vec3(.2126,.7152,.0722))/${avg.toFixed(4)}; vec3 base=diffuseColor.rgb;
       diffuseColor.rgb=base*clamp(mix(1.,dl,${k.toFixed(2)}),${lo.toFixed(2)},${hi.toFixed(2)});
-      diffuseColor.rgb=mix(diffuseColor.rgb,dt*dot(base,vec3(.333))/${avg.toFixed(4)}*.9,${col.toFixed(2)}); }`).replace('#include <map_fragment>',MAPF).replace('#include <normal_fragment_maps>',NRMF); };
-  m.customProgramCacheKey=()=>'rdphoto2'+sc+k+col; m.needsUpdate=true; void prev; }
-RDTEX.asph.then(t=>{ if(!t) return; for(const m of [MAT.road2,MAT.road4,MAT.cross,MAT.asph]) roadPhoto(m,t,{sc:.33,avg:.109,k:.9}); });
+      diffuseColor.rgb=mix(diffuseColor.rgb,dt*dot(base,vec3(.333))/${avg.toFixed(4)}*.9,${col.toFixed(2)});${edge?`
+      float eN=texture2D(rdMap,vRdW*.041).g*3.2+texture2D(rdMap,vRdW*.17+.3).g*2.4, eD=min(vMapUv.y-floor(vMapUv.y),1.-(vMapUv.y-floor(vMapUv.y))), eK=1.-smoothstep(.0,.05+.2*eN,eD);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.235,.135,.078)*(.7+.5*dl),clamp(eK*${edge.toFixed(2)},0.,.9));`:''} }`).replace('#include <map_fragment>',MAPF).replace('#include <normal_fragment_maps>',NRMF); };
+  m.customProgramCacheKey=()=>'rdphoto3'+sc+k+col+edge; m.needsUpdate=true; void prev; }
+RDTEX.asph.then(t=>{ if(!t) return; for(const m of [MAT.road2,MAT.road4,MAT.cross,MAT.asph]) roadPhoto(m,t,{sc:.33,avg:.109,k:.9,edge:m===MAT.road2||m===MAT.road4?.8:0}); });
 RDTEX.gravel.then(t=>{ if(!t) return; for(const m of [MAT.roadBad2,MAT.roadBad4]) roadPhoto(m,t,{sc:.3,avg:.115,k:.75,col:.28}); });
 const FAC_KEYS=['glass','bronze','office','resi','oldmid','shop'];
 const TILE={glass:[12.8,28.8],bronze:[12.8,28.8],office:[12,28.8],resi:[12.8,25.6],oldmid:[12,27.2],shop:[20,4.4]};
@@ -1073,6 +1081,49 @@ const LAMPS2=[], EXPWAY_HEAD=new THREE.MeshStandardMaterial({color:0xfff4dc,emis
 /* ================= buildings ================= */
 await step('Building face-me-I-face-you houses…', 34);
 const MODELS={}; for(const r of await Promise.allSettled(modelJobs)){ if(r.status==='fulfilled'){ const [k,v]=r.value; MODELS[k]=v; } else console.warn('A 3D model could not load; using a built-in one.',r.reason); }
+/* Weather on the Blender houses, worked out in the shader from the real place of each spot (no pictures to download): plaster grain,
+   red earth splashed up the foot of the walls, rain streaks, rust and dust on the roofs, dust on the floors. Every house gets its own marks. */
+const WEARF=`
+varying vec3 vWp; varying vec3 vWn;
+float wh2(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
+float wn2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(wh2(i),wh2(i+vec2(1.,0.)),f.x),mix(wh2(i+vec2(0.,1.)),wh2(i+vec2(1.,1.)),f.x),f.y); }
+`;
+// Lagos house paint: each house picks one by its place on the map (the same near and far); more than half have the dark band at the foot of the wall
+const PAINTF=`
+varying vec3 vPaint; varying float vWall; varying float vBand;
+void housePaint(vec2 o){ vec2 q=floor(o*2.+.5); float a=fract(sin(dot(q,vec2(12.9898,78.233)))*4375.545), b=fract(a*37.17);
+  vPaint=a<.17?vec3(.66,.52,.31):a<.31?vec3(.64,.38,.14):a<.44?vec3(.27,.43,.55):a<.56?vec3(.33,.49,.33):a<.68?vec3(.62,.33,.24):a<.80?vec3(.66,.56,.27):a<.90?vec3(.62,.60,.55):vec3(.55,.36,.30); vBand=step(.42,b); }
+`;
+const PAINT_KEYS=new Set(['bungalow','storey','house','dup1','dup3','dup5','flats3','flats4','faceme']);
+function houseWear(m,painted){ if(!m||m.userData.wear) return; m.userData.wear=true;
+  m.onBeforeCompile=sh=>{ sh.vertexShader='varying vec3 vWp; varying vec3 vWn;\n'+PAINTF+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      { vec4 wq=vec4(transformed,1.); vec3 wm=normal;
+      #ifdef USE_INSTANCING
+        wq=instanceMatrix*wq; wm=mat3(instanceMatrix)*wm;
+      #endif
+      vWp=(modelMatrix*wq).xyz; vWn=mat3(modelMatrix)*wm;
+      vWall=0.; vPaint=vec3(1.); vBand=0.;
+      #if defined(USE_INSTANCING) && defined(USE_COLOR)
+        ${painted?'housePaint(instanceMatrix[3].xz); vWall=step(.34,color.g)*step(color.g,.488)*step(color.r,color.g*1.35)*step(color.g*.6,color.b);':''}
+      #endif
+      }`);
+    sh.fragmentShader=WEARF+'varying vec3 vPaint; varying float vWall; varying float vBand;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    { vec3 wn=normalize(vWn); float up=wn.y, lum=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)), paint=smoothstep(.05,.16,lum), y=vWp.y;
+      vec2 th=normalize(vec2(-wn.z,wn.x)+vec2(1e-4,0.)); float u=dot(vWp.xz,th)+dot(vWp.xz,vec2(wn.x,wn.z))*.37, px=fwidth(u)+fwidth(y), nearK=1.-smoothstep(.02,.12,px), midK=1.-smoothstep(.12,.5,px);
+      vec3 c=diffuseColor.rgb, earth=vec3(.30,.155,.085);
+      if(up<.35&&up>-.35){                                             // walls
+        float bl=wn2(vec2(u*.45,y*.6))*.6+wn2(vec2(u*1.7+9.,y*1.9))*.4, gr=wn2(vec2(u,y)*22.)*.5+wn2(vec2(u,y)*55.)*.5;
+        c=mix(c,vPaint*(c.g/.44)*(vBand>.5&&y<1.35?.42:1.),smoothstep(.5,.9,vWall)); c*=1.+(bl-.5)*.22*paint+(gr-.5)*.13*paint*nearK;
+        float st=smoothstep(.55,.95,wn2(vec2(u*3.6,y*.16+3.)))*wn2(vec2(u*.6+4.,y*.3));  c*=1.-st*.42*paint*midK;
+        float h=.22+.75*wn2(vec2(u*.9,7.))+.25*wn2(vec2(u*4.,2.)), sp=1.-smoothstep(0.,h,y-.05); c=mix(c,earth*(.65+.6*bl),sp*.62);
+      } else if(up>.35&&y>2.3){                                        // roofs
+        float a=wn2(vWp.xz*.42)*.6+wn2(vWp.xz*1.6+5.)*.4, r=smoothstep(.48,.78,a), g=wn2(vWp.xz*9.);
+        c=mix(c,c*.45+vec3(.115,.052,.026),r*.6); c*=.9+.2*g*midK+.12*(a-.5);
+      } else if(up>.35){ float d=wn2(vWp.xz*1.1)*.6+wn2(vWp.xz*5.)*.4; c=mix(c,earth*1.1,smoothstep(.3,.8,d)*.5); }   // floors and steps
+      diffuseColor.rgb=c; }`); };
+  m.customProgramCacheKey=()=>'house-wear2'+!!painted; m.needsUpdate=true; }
+const WEAR_KEYS=['bungalow','storey','house','dup1','dup2','dup3','dup4','dup5','faceme','zinc','wood','school1','school2','sgate','clinic','hospital','uni','hotel','flats3','flats4','shops1','shops2','warehouse','church','mosque','bank','station'];
+for(const k of WEAR_KEYS) if(MODELS[k]){ const pt=PAINT_KEYS.has(k); houseWear(MODELS[k].mat,pt); houseWear(MODELS[k].mat1,pt); }
 const HOUSES=!!(MODELS.bungalow&&MODELS.storey&&MODELS.house&&MODELS.station);
 const TREES={}; for(const r of await Promise.allSettled(treeJobs)) if(r.status==='fulfilled') TREES[r.value[0]]=r.value[1];
 // each tree is one picture that turns to face you and shows the side of the real tree you are looking at (one draw call per kind)
@@ -1528,10 +1579,23 @@ function farBox(M,wallHex,roofHex){ const W=M.W, D=M.D, H=M.H*.7, Y=M.H, g=new T
   for(const s of [-1,1]){ const a=[s*hw,H,s*hd], b2=[s*hw,H,-s*hd], c=[s*hw,Y,0]; for(const p of [a,b2,c]){ P.push(...p); N.push(s,0,0); C.push(wc.r,wc.g,wc.b); } }
   g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.computeBoundingSphere(); return g; }
 const FAR_MAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95});
+const FAR_PAINT=FAR_MAT.clone(); FAR_PAINT.onBeforeCompile=sh=>{ sh.vertexShader=PAINTF+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  #ifdef USE_INSTANCING
+    housePaint(instanceMatrix[3].xz); if(abs(normal.y)<.3) vColor.rgb=vPaint*.95;
+  #endif`); }; FAR_PAINT.customProgramCacheKey=()=>'far-paint';
+// a soft dark, damp edge on the ground round each house, so it sits in the earth instead of floating on it (one draw call for the whole city)
+function houseSkirts(){ const L=[], EDGE=1.5; for(const k in houseInst){ const M=MODELS[k]; for(const h of houseInst[k]) L.push([h.x,h.z,h.ry,M.W*h.sx/2,M.D*h.sz/2]); } if(!L.length) return;
+  const m=new THREE.MeshBasicMaterial({color:0x1a0d07,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  m.onBeforeCompile=sh=>{ sh.vertexShader='varying vec2 vSk; varying vec2 vSh; varying float vSd;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vSh=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[2].xyz)); vSk=position.xz*vSh; vSd=distance(cameraPosition,instanceMatrix[3].xyz);');
+    sh.fragmentShader='varying vec2 vSk; varying vec2 vSh; varying float vSd;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      { float d=length(max(abs(vSk)-(vSh-${EDGE.toFixed(2)}),0.))/${EDGE.toFixed(2)}; float k=1.-clamp(d,0.,1.); diffuseColor.a=.62*k*k*(1.-smoothstep(${(Q.draw*.45).toFixed(1)},${(Q.draw*.8).toFixed(1)},vSd)); }`); };
+  const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),m,L.length), o=new THREE.Object3D();
+  L.forEach(([x,z,ry,hw,hd],i)=>{ o.position.set(x,.02,z); o.rotation.y=ry; o.scale.set(hw+EDGE,1,hd+EDGE); o.updateMatrix(); im.setMatrixAt(i,o.matrix); }); im.frustumCulled=false; im.layers.set(1); im.renderOrder=-1; scene.add(im); }
+if(HOUSES) houseSkirts();
 if(HOUSES){ const farC={bungalow:['#ece6da','#8e3125'],storey:['#ece6da','#4b555c'],house:['#ece6da','#3e5f6f'],dup1:['#ece9e2','#8f8a84'],dup2:['#ece2cc','#4e3427'],dup3:['#e3dfd8','#4f5458'],dup4:['#e6d2ab','#b0552f'],dup5:['#ece9e2','#8f8a84'],faceme:['#d6d9c0','#9aa1a4'],zinc:['#85725f','#7b6250'],wood:['#7f6448','#8a7a6a'],school2:['#e6dcbd','#8a8f8f'],school1:['#e6dcbd','#8a8f8f'],hospital:['#e9e9e5','#8f8a84'],clinic:['#e9e9e5','#6c7a74'],uni:['#ddd5c4','#8f8a84'],flats3:['#e3dccb','#8f8a84'],flats4:['#e3dccb','#7a3a2a'],shops1:['#d9d1c0','#8e9292'],shops2:['#d9d1c0','#8f8a84'],warehouse:['#b4b8ba','#a7acae'],church:['#ebe5d8','#4d5a63'],mosque:['#ebe7dc','#2f8a5a'],bank:['#cfc8bc','#8f8a84']};   // walls and roof of the Blender houses (tools/blender_houses.py)
   for(const key in houseInst){ const M=MODELS[key], fc=farC[key]||['#ddd','#777'], lv=[{geo:M.geo,mat:M.mat,dist:Q.lod0,shadow:true}];
     if(M.geo1) lv.push({geo:M.geo1,mat:M.mat1,dist:Math.max(Q.lod0+30,Q.draw*.55),shadow:false});
-    lv.push({geo:farBox(M,fc[0],fc[1]),mat:FAR_MAT,dist:Q.draw+40,shadow:false});
+    lv.push({geo:farBox(M,fc[0],fc[1]),mat:PAINT_KEYS.has(key)?FAR_PAINT:FAR_MAT,dist:Q.draw+40,shadow:false});
     new CullSet(lv,houseInst[key].map(h=>({x:h.x,y:0,z:h.z,ry:h.ry,sx:h.sx,sy:h.sy,sz:h.sz,col:h.col})),{shadowDist:Q.shR,name:key}); } }
 /* ================= Blender sets: whole places made in the user's Blender ("Naija Ground"), exported by
    tools/blender_rooms/ng_game_export.py with their own materials (Draco + WebP). Each loads when you come near.
@@ -3822,6 +3886,12 @@ function jackOut(v){ if(v.out) return; v.out=true; const p=freePed(); fleeFrom(v
   if(p.cast==='areaboy'&&MR()<.35) p.fightAfter=true; else p.fleeAfter=true;
   setTimeout(()=>toast(p.fightAfter?'"Ehen? You wan take my motor? I go show you!"':v.type==='okada'?'"Take am! Na only okada I get o!"':v.type==='danfo'?'"Everybody come down! Run!"':mpick(['"Take am! Take am! No wahala!"','"Oga abeg, no kill me!"','"Ah! Na my daily bread o!"']),2.2),450); }
 // the player sits on okada / in keke and is seen riding
+// in a low car your legs stretch to the front like the passengers' (SEAT_DIRS.low), so the feet stay on the floor instead of under it
+function heroLowLegs(v){ const B={}; hero.hips.traverse(o=>{ if(o.isBone) B[o.name.replace(/^mixamorig:?/,'')]=o; }); const cq=v.c.hi.getWorldQuaternion(new THREE.Quaternion()), a=new THREE.Vector3(), b=new THREE.Vector3(), t=new THREE.Vector3(), q=new THREE.Quaternion(), w=new THREE.Quaternion(), D=SEAT_DIRS.low;
+  rig.root.updateMatrixWorld(true);
+  for(const s of ['Left','Right']) for(const [n,c] of [['UpLeg','Leg'],['Leg','Foot'],['Foot','ToeBase']]){ const o=B[s+n], k=B[s+c], d=D[s+n]; if(!o||!k) continue;
+    o.getWorldPosition(a); k.getWorldPosition(b); b.sub(a).normalize(); t.set(d[2],d[1],-d[0]).normalize().applyQuaternion(cq);   // the person's front is the car's +x
+    q.setFromUnitVectors(b,t); o.getWorldQuaternion(w); w.premultiply(q); o.parent.getWorldQuaternion(q); o.quaternion.copy(q.invert().multiply(w)); o.updateMatrixWorld(true); } }
 function seatHero(v,idx=0){ if(v.type==='skate'&&hero&&v.c.hi){ const a=hero.act; heroQuiet(); a.car.stop(); a.idle.setEffectiveWeight(0); hero.w.idle=0; skPoses(true);   // feet on the deck, side-on like a skater
     v.c.g.add(rig.root); rig.root.position.set(0,skDeck(),0); rig.root.rotation.set(0,0,0); rig.root.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); skPose(0); return; }
   const st=(SEATS[v.type]||[])[idx]||(SEATS[v.type]||[])[0]; if(!st||!v.c.hi){ rig.root.visible=false; return; }
@@ -3829,7 +3899,7 @@ function seatHero(v,idx=0){ if(v.type==='skate'&&hero&&v.c.hi){ const a=hero.act
     v.c.hi.add(rig.root); rig.root.position.set(0,0,0); rig.root.rotation.set(0,0,0); rig.root.updateMatrixWorld(true);
     const hp=hero.hips.getWorldPosition(new THREE.Vector3()); v.c.hi.worldToLocal(hp); const RS=HERO_RIDE[v.type]||{x:0,y:0,z:0,ry:0};
     rig.root.rotation.y=RS.ry; rig.root.updateMatrixWorld(true); const hp2=hero.hips.getWorldPosition(new THREE.Vector3()); v.c.hi.worldToLocal(hp2);
-    rig.root.position.set(st.x+RS.x-hp2.x,(st.y+RS.y)-hp2.y,st.z+RS.z-hp2.z); }
+    rig.root.position.set(st.x+RS.x-hp2.x,(st.y+RS.y)-hp2.y,st.z+RS.z-hp2.z); if(st.k==='low') heroLowLegs(v); }
   else { v.c.hi.add(rig.root); poseSeat(rig,st.k); rig.root.position.set(st.x,st.y-.86,st.z); rig.root.rotation.set(0,Math.PI/2,0); }
   rig.root.visible=true; }
 function unseatHero(){ if(rig.root.parent!==scene){ scene.add(rig.root); rig.root.rotation.set(0,0,0); } rig.root.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); skPoses(false); if(hero){ const a=hero.act; a.car.stop(); a.car.paused=false; a.idle.setEffectiveWeight(1); hero.w.idle=1; hero.w.walk=hero.w.run=0; } }
@@ -4095,16 +4165,16 @@ function updateFare(dt){ const T=FARE.trip, v=mode==='drive'&&!drive.ride?drive.
     if(T.pax.length<FARE_V[v.type]&&Math.abs(drive.speed)<1.2&&T.t<20) fareBoard(v);   // more people at the same stop
     return; }
   if(!v||!FARE_V[v.type]||v.type==='police') return;
-  if(Math.abs(drive.speed)<1.2) fareBoard(v);
+  if(Math.abs(drive.speed)<2.2) fareBoard(v);
   // someone by the road waves at you now and then
   if((FARE.hailT-=dt)<=0){ FARE.hailT=mrr(10,22); const sp=Math.abs(drive.speed); if(sp<2||sp>15) return; const fx=Math.cos(v.h), fz=-Math.sin(v.h);
-    let best=null, bd=1e9; for(const p of peds){ if(p.state!=='walk'||p.cop||p.carried||p.fareHail) continue; const dx=p.x-v.x, dz=p.z-v.z, ah=dx*fx+dz*fz, lat=Math.abs(-dx*fz+dz*fx); if(ah<18||ah>45||lat>9) continue; if(ah<bd){ bd=ah; best=p; } }
+    let best=null, bd=1e9; for(const p of peds){ if(p.state!=='walk'||p.cop||p.carried||p.fareHail) continue; const dx=p.x-v.x, dz=p.z-v.z, ah=dx*fx+dz*fz, lat=Math.abs(-dx*fz+dz*fx); if(ah<18||ah>50||lat>12) continue; if(ah<bd){ bd=ah; best=p; } }
     if(best&&!(SMELL()&&BIKE[v.type]&&MR()<.6)){ react(best,'hail',v.x,v.z,14); best.fareHail=v; best.cool=20; if(sayT<=0){ sayT=5; toast(mpick(['"Driver! Driver! Abeg stop!" Someone dey wave you.','"Owa! Owa!" A passenger dey wave you down.']),2.6); } } }
   for(const p of peds) if(p.fareHail){ if(p.fareHail!==v||p.state!=='react'){ p.fareHail=null; continue; } p.ry=Math.atan2(v.x-p.x,v.z-p.z); const dx=p.x-v.x, dz=p.z-v.z; if(dx*Math.cos(v.h)+dz*-Math.sin(v.h)<-25){ p.fareHail=null; p.timer=.3; } } }
 // stopped by people who waved you down: they walk over and get in
 function fareBoard(v){ const n=(FARE.trip?FARE.trip.pax.length:0)+peds.filter(p=>p.state==='board'&&p.fare&&p.bv===v).length; let room=FARE_V[v.type]-n; if(room<=0) return;
   for(const p of peds){ if(room<=0) break; const want=(p.state==='spot'&&p.wants&&p.spot&&p.spot.hailV===v)||(p.fareHail===v&&p.state==='react'); if(!want) continue;
-    if(Math.hypot(p.x-v.x,p.z-v.z)>9) continue; p.fareHail=null; p.state='board'; p.bv=v; p.fare=true; p.timer=7; p.speed=0; if(p.spot) p.spot.boarding=(p.spot.boarding||0)+1; room--; } }
+    const pd=Math.hypot(p.x-v.x,p.z-v.z); if(pd>15) continue; p.fareHail=null; p.state='board'; p.bv=v; p.fare=true; p.timer=Math.max(7,pd*.9); p.speed=0; if(p.spot) p.spot.boarding=(p.spot.boarding||0)+1; room--; } }
 // ---- people are solid: they step around each other instead of walking through
 const SOLID=new Set(['walk','idle','spot','react','shop','tsell','fight','flee','toll','tollchase','cop','copguard','dealer','arrest','hurt','crook','gateguard']);
 const HEAVY=new Set(['spot','shop','tsell','toll','copguard','dealer','idle','react']);   // standing still: they hardly give way
@@ -4222,8 +4292,11 @@ function iconTex(){ if(HEADS.tex) return HEADS.tex; const T={};
   T.phone=[0,1,2].map(n=>make(g=>{ g.fillStyle='#2fa65a'; g.strokeStyle='#0d3a1f'; g.lineWidth=4; g.beginPath(); g.arc(26,34,22,0,6.29); g.fill(); g.stroke();
     g.save(); g.translate(26,34); g.rotate(-.6); g.fillStyle='#fff'; g.fillRect(-4,-13,8,26); g.fillRect(-9,-15,18,7); g.fillRect(-9,8,18,7); g.restore();   // the handset
     g.strokeStyle='#fff8e8'; g.lineWidth=3.5; for(let i=0;i<=n;i++){ g.beginPath(); g.arc(30,28,26+i*7,-1.25,-.25); g.stroke(); } }));
+  T.hail=[0,1,2].map(n=>make(g=>{ const o=[0,3,6][n]; g.fillStyle='#f2b705'; g.strokeStyle='#1b1d22'; g.lineWidth=4; g.beginPath(); g.arc(32,24+o,20,.75,Math.PI-.75,true); g.lineTo(32,56+o*.8); g.closePath(); g.fill(); g.stroke();   // a yellow pin: this one wants a ride with you
+    g.fillStyle='#1b1d22'; g.font='bold 26px sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('₦',32,24+o); }));
   return HEADS.tex=T; }
-function iconKind(p){ if(!p.body||p.dc>24) return null; const a=p.state==='spot'||p.state==='react'?p.act:p.state==='idle'?p.stand:null;
+const wantsRide=p=>mode==='drive'&&drive.v&&((p.fareHail===drive.v&&p.state==='react')||(p.state==='board'&&p.fare&&p.bv===drive.v)||(p.state==='spot'&&p.wants&&p.spot&&p.spot.hailV===drive.v));
+function iconKind(p){ if(p.body&&p.dc<60&&wantsRide(p)) return 'hail'; if(!p.body||p.dc>24) return null; const a=p.state==='spot'||p.state==='react'?p.act:p.state==='idle'?p.stand:null;
   if(a==='phone') return 'phone'; if(a==='argue') return 'argue'; if(a==='talk'&&(p.state==='react'||p.spot&&p.spot.peds.length>=2)) return 'talk'; return null; }
 function updateIcons(dt){ if(mode==='interior'){ for(const s of HEADS.pool) s.visible=false; return; }
   if((HEADS.t-=dt)<=0){ HEADS.t=.25; const c=[]; for(const p of peds){ if(p.state==='off') continue; const k=iconKind(p); if(k) c.push([p.dc,p,k]); } c.sort((a,b)=>a[0]-b[0]); HEADS.list=c.slice(0,8); }
@@ -4231,7 +4304,7 @@ function updateIcons(dt){ if(mode==='interior'){ for(const s of HEADS.pool) s.vi
   for(const [,p,k] of HEADS.list){ if(!p.body||p.state==='off'||iconKind(p)!==k) continue;
     let s=HEADS.pool[i]; if(!s){ s=new THREE.Sprite(new THREE.SpriteMaterial({map:T.talk[0],transparent:true,depthWrite:false,fog:false})); s.layers.set(1); s.renderOrder=3; scene.add(s); HEADS.pool.push(s); }
     const f=Math.floor(T0*3+(p.icoOff??(p.icoOff=Math.floor(MR()*3))))%3; s.material.map=T[k][f]; const h=(CAST[p.cast]?CAST[p.cast].h:1.7)+.42+Math.sin(T0*3+i)*.03;
-    s.position.set(p.x,p.y+h,p.z); s.scale.setScalar(k==='phone'?.42:.5); s.visible=true; i++; }
+    s.position.set(p.x,p.y+h,p.z); s.scale.setScalar(k==='phone'?.42:k==='hail'?.85:.5); s.visible=true; i++; }
   for(;i<HEADS.pool.length;i++) HEADS.pool[i].visible=false; }
 
 /* ================= blood: drops that fly from a hit, and pools under the hurt and the dead ================= */
@@ -4300,7 +4373,7 @@ const SCAT=(()=>{ const CELL=3, PH=isTouch?.6:1, RAD=Math.round((Q===QUAL.low?20
     let s=(Math.imul(i,73856093)^Math.imul(j,19349663))>>>0; const rnd=()=>{ s=(Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; };
     const cx=(i+.5)*CELL, cz=(j+.5)*CELL; if(cx>SHORE_X-2||cz<-WB.z+1||scatOff(cx,cz)||(cx>WB.x&&TMB&&Math.abs(cz-TMB.z)<16)){ it={g:[],s:[]}; cache.set(key,it); return it; } const ar=areaAt(cx,cz), kind=ar?ar.k:'';
     const lawn=AREA_ACC[kind]==='lawn', yard=NO_GRASS.has(kind)||AREA_ACC[kind]==='lot';
-    const nG=yard?0:lawn?5+Math.floor(rnd()*4):kind==='school'?Math.floor(rnd()*2):(rnd()<.55?Math.floor(rnd()*4):0);   // tufts come in clumps
+    const nG=yard?0:lawn?5+Math.floor(rnd()*4):kind==='school'?Math.floor(rnd()*2):greenAt(cx,cz)>.5?3+Math.floor(rnd()*4):(rnd()<.4?Math.floor(rnd()*4):0);   // tufts come in clumps, thick on the green ground
     const nS=lawn?(rnd()<.2?1:0):yard?(rnd()<.3?1:0):Math.floor(rnd()*3);
     it={g:[],s:[]}; const ccx=cx+(rnd()-.5)*CELL*.6, ccz=cz+(rnd()-.5)*CELL*.6;
     for(let k=0;k<nG;k++){ const x=lawn?cx+(rnd()-.5)*CELL:ccx+(rnd()-.5)*1.6, z=lawn?cz+(rnd()-.5)*CELL:ccz+(rnd()-.5)*1.6; if(roadAt(x,z,.9)||inBld(x,z)||(SCAT_OFF.length&&scatOff(x,z))) continue; it.g.push(x,z,rnd()*6.28,.55+rnd()*.9); }
@@ -11014,6 +11087,27 @@ updateEnv(0,true);
 // the first seconds of play
 { const hid=[rain,stars,poolMesh,clouds].filter(o=>o&&!o.visible); for(const o of hid) o.visible=true; try{ await renderer.compileAsync(scene,camera); }catch(e){ renderer.compile(scene,camera); } for(const o of hid) o.visible=false; } try{ await renderer.compileAsync(INT.scene,camera); }catch(e){ renderer.compile(INT.scene,camera); }
 { const rt=new THREE.WebGLRenderTarget(64,64); renderer.setRenderTarget(rt); renderer.render(INT.scene,camera); renderer.setRenderTarget(null); rt.dispose(); }
+/* Things people put on their houses: a black water tank on an iron stand beside the wall, a satellite dish on the roof, AC boxes on the side
+   walls. The spots come from the house models themselves (rays find the roof and a plain piece of wall). Own random numbers, so the rest of the city stays where it was. */
+if(HOUSES) (()=>{ const rnd=mulberry32(90210), tank=[], dish=[], ac=[], rc=new THREE.Raycaster(), V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const paint=(g,hex)=>{ g=g.index?g.toNonIndexed():g; const c=new THREE.Color(hex), n=g.attributes.position.count, a=new Float32Array(n*3); for(let i=0;i<n;i++) a.set([c.r,c.g,c.b],i*3); g.setAttribute('color',new THREE.BufferAttribute(a,3)); return g; };
+  const cyl=(r0,r1,h,x,y,z,seg=12)=>new THREE.CylinderGeometry(r0,r1,h,seg).translate(x,y,z), bx=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate(x,y,z);
+  const spots={}; for(const k of ['bungalow','storey','house','dup1','dup2','dup3','dup4','dup5','flats3','flats4','faceme','shops1','shops2','clinic']){ const M=MODELS[k]; if(!M||!houseInst[k]) continue;
+    const G=M.geo1||M.geo, me=new THREE.Mesh(G,new THREE.MeshBasicMaterial({side:THREE.DoubleSide})), C=G.attributes.color, S=spots[k]={ac:[]};
+    rc.set(V(M.W*.24,M.H+5,-M.D*.2),V(0,-1,0)); let h=rc.intersectObject(me)[0]; if(h) S.dish=h.point.clone();
+    for(const sd of [-1,1]) for(const t of [-.3,-.12,.08,.25]) for(const y of [2.35,5.5]){ if(y>M.H-1.4) continue; rc.set(V(sd*(M.W/2+4),y,t*M.D),V(-sd,0,0)); h=rc.intersectObject(me)[0]; if(!h||Math.abs(h.face.normal.x)<.9) continue;
+      let ok=true; for(const [dy,dz] of [[0,0],[.35,.5],[.35,-.5],[-.35,.5],[-.35,-.5]]){ rc.set(V(sd*(M.W/2+4),y+dy,t*M.D+dz),V(-sd,0,0)); const q=rc.intersectObject(me)[0]; if(!q||Math.abs(q.point.x-h.point.x)>.03||(C&&C.getY(q.face.a)<.3)){ ok=false; break; } } if(ok) S.ac.push([h.point.x,y,t*M.D,sd]); } }
+   for(const k in spots) for(const h of houseInst[k]){ const M=MODELS[k], S=spots[k], c=Math.cos(h.ry), s=Math.sin(h.ry), W=(u,v)=>[h.x+c*u+s*v,h.z-s*u+c*v], hw=M.W*h.sx/2, hd=M.D*h.sz/2;
+    if(S.dish&&rnd()<.6){ const [x,z]=W(S.dish.x*h.sx,S.dish.z*h.sz); dish.push({x,y:S.dish.y*h.sy-.05,z,ry:2.2+rnd()*.5,sc:.9+rnd()*.35}); }   // (all dishes look to about the same place in the sky)
+    for(const a of S.ac) if(rnd()<.3){ const [x,z]=W(a[0]*h.sx,a[2]*h.sz); ac.push({x,y:a[1]*h.sy,z,ry:h.ry+(a[3]>0?0:Math.PI),sc:1}); }
+    if(rnd()<.5&&!k.startsWith('shops')){ const sd=rnd()<.5?-1:1; for(const e of [sd,-sd]){ const [x,z]=W(e*(hw+.8),-hd*.45); if(roadAt(x,z,1.6)||resolveCircle({x,z,y:0},.7)) continue; tank.push({x,y:0,z,ry:h.ry,sc:1}); addOB(x,z,.62,.62,-h.ry,3.4); break; } } }
+   const iron='#4a4038', T=[]; for(const a of [-.5,.5]) for(const b of [-.5,.5]) T.push(paint(bx(.07,2,.07,a,1,b),iron)); for(const y of [.8,1.95]) for(const a of [-.5,.5]){ T.push(paint(bx(1.07,.06,.05,0,y,a),iron)); T.push(paint(bx(.05,.06,1.07,a,y,0),iron)); }
+  T.push(paint(bx(1.15,.06,1.15,0,2.03,0),'#6b5a48'),paint(cyl(.52,.52,1.0,0,2.56,0,16),'#17181a'),paint(cyl(.2,.52,.2,0,3.16,0,16),'#1d1e20'),paint(cyl(.17,.17,.08,0,3.29,0,10),'#101112'),paint(cyl(.03,.03,2.3,.56,1.2,0,6),'#d8d6cf')); for(const y of [2.25,2.55,2.85]) T.push(paint(cyl(.545,.545,.06,0,y,0,16),'#222427'));
+  const D=[paint(cyl(.025,.03,.9,0,.45,0,6),'#8b8e90')], bowl=new THREE.SphereGeometry(.75,14,5,0,Math.PI*2,0,.62).rotateX(-1.95).translate(0,.98,-.62); D.push(paint(bowl,'#c9cbc8'),paint(cyl(.014,.014,.62,0,0,0,5).rotateX(1.15).translate(0,.95,.28),'#6e7173'),paint(bx(.08,.08,.12,0,1.12,.52),'#e8e6df'));
+  const U=[paint(bx(.32,.6,.85,.2,0,0),'#dcdad2'),paint(cyl(.23,.23,.02,0,0,0,14).rotateZ(Math.PI/2).translate(.37,0,.12),'#3a3d40'),paint(bx(.4,.04,.05,.17,-.33,.3),'#55585a'),paint(bx(.4,.04,.05,.17,-.33,-.3),'#55585a'),paint(cyl(.018,.018,1.6,.05,-1.05,-.36,5),'#e8e6df')];
+  const strip=L=>mergeGeometries(L.map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g; }));
+  const pm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6,side:THREE.DoubleSide});
+  for(const [nm,L,G,d] of [['tank',tank,T,170],['dish',dish,D,130],['acbox',ac,U,90]]) if(L.length) new CullSet([{geo:strip(G),mat:pm,dist:Math.min(d,Q.draw),shadow:nm==='tank'}],L,{shadowDist:Q.shR,name:nm}); })();
 for(const k in A) A[k]=null;   // free the city building buffers (the meshes keep their own copy)
 clearInterval(progTimer);
 let warm=0, perfAcc=0, perfN=0, prCool=3, errShown=0;
@@ -11448,12 +11542,13 @@ function stageInit(){ const cv=$('#stageCv'); if(!cv||STAGE.R) return;
 function stageCap(t,hideAfter){ const c=$('#stageCap'); c.textContent=t; c.hidden=!t; clearTimeout(stageCap.t); if(hideAfter) stageCap.t=setTimeout(()=>{ c.hidden=true; },hideAfter); }
 function stageShow(id,k){ const my=++STAGE.seq; STAGE.id=id; STAGE.k=k;
   if(!id){ stageClear(); stageCap('Pick man or woman to start'); return; }
+  if(STAGE.body&&STAGE.shown!==id){ stageClear(); }   // the last person steps down at once, so it is clear another one is coming
   if(!STAGE.body) stageCap('Getting ready…');
   loadV2(id).then(C=>{ if(my!==STAGE.seq||!STAGE.sc) return; if(!C){ stageCap('This one no load. Pick another.'); return; }
     stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); inner.position.y=STAGE_TOP;   // (fitsRow puts a new player's pick on)
     inner.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; } });
     const cl=C.clips&&C.clips[C.idle0]; if(cl){ STAGE.mx=new THREE.AnimationMixer(inner); STAGE.mx.clipAction(cl).play(); }
-    STAGE.sc.add(inner); STAGE.body=inner; stageCap('Drag to turn',2600); fitsRow(id,C); }).catch(()=>{ if(my===STAGE.seq) stageCap('This one no load. Pick another.'); }); }
+    STAGE.sc.add(inner); STAGE.body=inner; STAGE.shown=id; stageCap('Drag to turn',2600); fitsRow(id,C); }).catch(()=>{ if(my===STAGE.seq) stageCap('This one no load. Pick another.'); }); }
 // ---- the clothes strip under the stand: every outfit your person has (shoes come with each). A new player picks any one
 // to start in, free (their first set of clothes); after that the rest are bought at the boutique, but you can still try
 // them on here and see yourself turn. Someone who already plays swaps between the clothes they own.
