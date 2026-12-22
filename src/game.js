@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=fdc714ed96';
-import * as C2 from './char2.js?v=fdc714ed96';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=fdc714ed96';
-import { createPhone } from './phone.js?v=fdc714ed96';
-import { createGuide } from './guide.js?v=fdc714ed96';
+import * as CLOCK from './clock.js?v=087d0f2984';
+import * as C2 from './char2.js?v=087d0f2984';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=087d0f2984';
+import { createPhone } from './phone.js?v=087d0f2984';
+import { createGuide } from './guide.js?v=087d0f2984';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=fdc714ed96';
-import { createHair } from './hair.js?v=fdc714ed96';
-import { createFaces } from './face.js?v=fdc714ed96';
-import { createHome } from './home.js?v=fdc714ed96';
-import { createFarm } from './farm.js?v=fdc714ed96';
-import { createBusiness } from './business.js?v=fdc714ed96';
-import { createOnline } from './online.js?v=fdc714ed96';
-import { createPolice } from './police.js?v=fdc714ed96';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=fdc714ed96';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=fdc714ed96';
+import { createFootball } from './football.js?v=087d0f2984';
+import { createHair } from './hair.js?v=087d0f2984';
+import { createFaces } from './face.js?v=087d0f2984';
+import { createHome } from './home.js?v=087d0f2984';
+import { createFarm } from './farm.js?v=087d0f2984';
+import { createBusiness } from './business.js?v=087d0f2984';
+import { createOnline } from './online.js?v=087d0f2984';
+import { createPolice } from './police.js?v=087d0f2984';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=087d0f2984';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=087d0f2984';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='fdc714ed96';
+const BUILD='087d0f2984';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -536,7 +536,7 @@ function gradeHouse(geo){ const c=geo.attributes.color; if(!c) return;
 // spots a model marks in Blender (B.mark: doors, signs, seats...), saved in the node's extras by tools/glb_build.py
 function nodeMarks(gltf){ let mk=null; gltf.scene.traverse(o=>{ if(!mk&&o.userData&&o.userData.marks) mk=o.userData.marks; }); return mk; }
 const FACE_YAW={'-y':0,'+y':Math.PI,'+x':Math.PI/2,'-x':-Math.PI/2};   // Blender facing -> yaw in the game (yaw 0 looks toward +z)
-const LATE_FILES={skate:['skateboard','+z',.82,1],car2:['car_blue','+z',4.75,1],bike2:['bike_naked','+x',2.1,1],benz:['car_benz','+z',5.45,1],sbike:['bike_sport','+x',2.08,1],tanker:['tanker','+z',12,1]};   // yours first
+const LATE_FILES={skate:['skateboard','+z',.82,1],car2:['bluecar2','-x',0,1],bike2:['bike_naked','+x',2.1,1],benz:['benz2','-x',0,1],sbike:['bike_sport','+x',2.08,1],tanker:['tanker','+z',12,1]};   // yours first
 /* ================= the new vehicles made in the user's Blender from Sketchfab models (tools/blender_rooms/ng_vehicles.py):
    our own names (no real brands), class by class from tokunbo to big-man cars, plus the police van, the ambulance and the tipper.
    They load in the background after you enter; then they join the traffic, and you can buy them at the car lot and the showroom. */
@@ -551,7 +551,7 @@ const NEWV=[
   {k:'v_rangerover',n:'Ikoyi Rover',c:'SUV',price:2200000,v:[12,17],r:.38,hw:.14,s:'suv',hp:470,mix:.02},
   {k:'v_gwagon',n:'G-Boss',c:'SUV',price:3500000,v:[12,17],r:.39,hw:.14,s:'suv',hp:520,mix:.015},
   {k:'v_sclass',n:'Senator S',c:'Luxury',price:4500000,v:[13,18],r:.35,hw:.13,s:'car',hp:450,mix:.015},
-  {k:'v_rolls',n:'Royal Ghost',c:'Super-luxury',price:15000000,v:[13,18],r:.38,hw:.14,s:'car',hp:520,mix:.006},
+  {k:'v_rolls',n:'Royal Ghost',c:'Super-luxury',price:15000000,v:[13,18],r:.38,hw:.13,s:'car',hp:520,mix:.006},
   {k:'v_f40',n:'Lekki Flash',c:'Super-luxury',price:22000000,v:[15,23],r:.33,hw:.15,s:'car',hp:420,mix:.004},
   {k:'v_urus',n:'Eko Bull',c:'Super-luxury',price:18000000,v:[14,21],r:.38,hw:.15,s:'suv',hp:480,mix:.006},
   {k:'v_ambulance',n:'LASAMBUS ambulance',c:'Service',price:0,v:[11,15],r:.37,hw:.14,s:'van',hp:500,mix:.012,lights:'amb'},
@@ -560,7 +560,11 @@ const NEWV_SEATS={   // as a share of the length (x, forward) and the height (y)
   car:[[.04,.36,-.36,1],[.04,.36,.36,.35],[-.2,.36,-.36,.3],[-.2,.36,.36,.2]], suv:[[.05,.42,-.38,1],[.05,.42,.38,.35],[-.17,.43,-.38,.3],[-.17,.43,.38,.2]],
   pickup:[[.08,.45,-.38,1],[.08,.45,.38,.4],[-.1,.45,-.38,.2]], van:[[.26,.4,-.42,1],[.26,.4,.42,.4]], truck:[[.34,.52,-.5,1],[.34,.52,.5,.3]]};
 for(const N of NEWV) LATE_FILES[N.k]=[N.k,'+x',0,1];   // size 0: they come at their real size from Blender
+LATE_FILES.v_accord=['akodu2','-x',0,1]; LATE_FILES.v_v190=['vboot2','-x',0,1]; LATE_FILES.v_rolls=['ghost2','-x',0,1];   // our own cars, built by script
 LATE_FILES.policevan=['v_policevan','+x',0,1]; LATE_FILES.efccvan=['v_efccvan','+x',0,1]; LATE_FILES.policehilux=['v_policehilux','+x',0,1]; LATE_FILES.tanker=['v_tanker','+x',0,1];
+const OWN_SEATS={v_accord:[{x:0.05,y:0.46,z:-0.38,k:'low',drv:1},{x:0.05,y:0.46,z:0.38,k:'low',p:.35},{x:-0.92,y:0.46,z:-.36,k:'low',p:.3},{x:-0.92,y:0.46,z:.36,k:'low',p:.2}],
+  v_v190:[{x:0.02,y:0.46,z:-0.38,k:'low',drv:1},{x:0.02,y:0.46,z:0.38,k:'low',p:.35},{x:-0.84,y:0.46,z:-.36,k:'low',p:.3},{x:-0.84,y:0.46,z:.36,k:'low',p:.2}],
+  v_rolls:[{x:0.1,y:0.58,z:-0.38,k:'low',drv:1},{x:0.1,y:0.58,z:0.38,k:'low',p:.35},{x:-1.1,y:0.58,z:-.36,k:'low',p:.3},{x:-1.1,y:0.58,z:.36,k:'low',p:.2}]};
 const NEWV_K=Object.fromEntries(NEWV.map(N=>[N.k,N]));
 // run f(model) as soon as a late model is in (now, if it already is)
 var CB={bed:null,act:null,clips:null,job:null,ui:null};   // the carton bed (see 'the carton bed' below)
@@ -573,6 +577,7 @@ function newvReady(k){ const N=NEWV_K[k], M=MODELS[k]; if(!M||(!N&&!['policevan'
   if(k==='tanker'){ WHEEL.tanker={r:.5,hw:.2}; SEATS.tanker=[{x:M.W*.36,y:M.H*.5,z:-.5,k:'seat',drv:1},{x:M.W*.36,y:M.H*.5,z:.5,k:'seat',p:.3}]; return; }
   VT[k]={maxV:N.v,name:N.n}; WHEEL[k]={r:N.r,hw:N.hw}; HERO_RIDE[k]={x:0,y:.03,z:0,ry:0}; VHP[k]=N.hp; CHOP_PRICE[k]=Math.round(Math.max(20000,N.price*.12||60000)/1000)*1000; FARE_V[k]=N.s==='truck'?1:N.s==='van'?2:3;
   SEATS[k]=NEWV_SEATS[N.s].map(([x,y,z,p],i)=>({x:M.W*x,y:M.H*y,z,k:'seat',...(i===0?{drv:1}:{p})}));
+  if(OWN_SEATS[k]) SEATS[k]=OWN_SEATS[k];
   if(N.mix) LATE_MIX[k]=N.mix; }
 const loadModelEntry=async([key,[file,front,size,lod]])=>{
   const get=f=>fetchBuf(murl(f)).then(b=>GLL.parseAsync(b,''));
@@ -1765,7 +1770,8 @@ const LAND=(()=>{ if(!AIRPORT||!MODELS.airtoll) return null; const A=AIRPORT;
   // the parked cars are the game's own real cars (made in Blender), each solid once it has loaded and shows
   const PK=['v_corolla','v_camry','v_accord','v_v190','v_hilux','v_landcruiser','v_rangerover','v_gwagon','v_sclass','v_corolla','v_camry'], byK={};
   for(const b of bays){ if(R2()<.62&&b.i>1){ const k=PK[(R2()*PK.length)|0]; (byK[k]=byK[k]||[]).push({x:b.x,y:0,z:b.z,ry:b.h+(R2()<.5?Math.PI:0),sc:1}); } else free.push(b); }
-  for(const [k,L] of Object.entries(byK)) whenModel(k,M=>{ new CullSet(modelLevels(M,Q.lod0,Q.draw),L,{shadowDist:Q.shR,name:'air_parked_'+k}); for(const it of L) addOB(it.x,it.z,M.W/2-.1,M.D*.44,-it.ry,1.5); });
+  for(const [k,L] of Object.entries(byK)) whenModel(k,M=>{ const by={}; for(const it of L){ const c=TINT[k]?CAR_COLORS[(Math.abs(it.x*7+it.z*13)|0)%CAR_COLORS.length]:''; (by[c]=by[c]||[]).push(it); }   // our own cars: one set per colour, and their windows
+    for(const [c,I] of Object.entries(by)) new CullSet(modelLevels({...M,mat:tintMat(k,M.mat,c),mat1:tintMat(k,M.mat1,c)},Q.lod0,Q.draw),I,{shadowDist:Q.shR,name:'air_parked_'+k+c}); if(M.glass) new CullSet([{geo:M.glass,mat:WINDOW_MAT,dist:Q.lod0,shadow:false}],L,{shadowDist:0,name:'air_glass_'+k}); for(const it of L) addOB(it.x,it.z,M.W/2-.1,M.D*.44,-it.ry,1.5); });
   const zebras=['zebra_w','zebra_e'].map(n=>mk(cp,n)).filter(Boolean);
   if(cp&&bays.length){ const lots=[-1,1].map(sd=>bays.filter(b=>Math.sign(b.x-A.TX)===sd)).filter(L=>L.length).map(L=>({x0:Math.min(...L.map(b=>b.x))-1.6,x1:Math.max(...L.map(b=>b.x))+1.6,z0:Math.min(...L.map(b=>b.z))-3,z1:Math.max(...L.map(b=>b.z))+3}));
     const rect=(x0,x1,z0,z1,mat,y,tile)=>{ const g=new THREE.PlaneGeometry(x1-x0,z1-z0).rotateX(-Math.PI/2); if(tile){ const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*(x1-x0)/tile,uv.getY(i)*(z1-z0)/tile); }
@@ -2622,7 +2628,7 @@ const polRed=new THREE.MeshBasicMaterial({color:new THREE.Color(3,.15,.1)}), pol
 // ---- wheels: the models are one solid mesh, so the wheel (and bike fork/handlebar) triangles are cut out at load time
 // and put on their own pivots so they can roll and steer.  r = tyre radius, hw = half tyre width (m)
 const WHEEL={danfo:{r:.33,hw:.14},sedan:{r:.315,hw:.13},police:{r:.38,hw:.16},bus:{r:.5,hw:.18},keke:{r:.21,hw:.078,single:'front',bar:1,fix:1,fx:1.116},okada:{r:.31,hw:.06,single:'both',bike:1,bar:1,neat:1,at:[['fc',.679],['rc',-.621]]},
-  car2:{r:.33,hw:.13},benz:{r:.36,hw:.14},bike2:{r:.32,hw:.11,single:'both',bike:1,at:[['fc',.75],['rc',-.7]]},sbike:{r:.3,hw:.1,single:'both',bike:1,fix:1,low:.09}};
+  car2:{r:.34,hw:.13},benz:{r:.355,hw:.13},bike2:{r:.32,hw:.11,single:'both',bike:1,at:[['fc',.75],['rc',-.7]]},sbike:{r:.3,hw:.1,single:'both',bike:1,fix:1,low:.09}};
 const SPLIT={};
 function splitVehicle(type){ if(SPLIT[type]) return SPLIT[type]; const M=MODELS[type], cfg=WHEEL[type]; if(!cfg) return null;
   const geo=M.geo, P=geo.attributes.position, I=geo.index.array, n=P.count;
@@ -2658,7 +2664,7 @@ function splitVehicle(type){ if(SPLIT[type]) return SPLIT[type]; const M=MODELS[
 // ---- who sits where (vehicle frame: +x forward, +z right, y up).  kind: seat pose
 const SEATS={okada:[{x:-.28,y:.86,z:0,k:'bike',pose:'okaD',drv:1},{x:-.66,y:.9,z:0,k:'bike',p:.35}],
   bike2:[{x:-.12,y:.86,z:0,k:'bike',drv:1},{x:-.55,y:.92,z:0,k:'bike',p:.2}],sbike:[{x:-.18,y:.88,z:0,k:'bike',drv:1},{x:-.6,y:.98,z:0,k:'bike',p:.15}],
-  car2:[{x:.1,y:.62,z:-.38,k:'seat',drv:1},{x:.1,y:.62,z:.38,k:'seat',p:.35},{x:-.9,y:.62,z:0,k:'seat',p:.25}],benz:[{x:.25,y:.66,z:-.4,k:'seat',drv:1},{x:.25,y:.66,z:.4,k:'seat',p:.3},{x:-1.05,y:.66,z:-.32,k:'seat',p:.35},{x:-1.05,y:.66,z:.32,k:'seat',p:.2}],
+  car2:[{x:0.05,y:0.46,z:-0.38,k:'low',drv:1},{x:0.05,y:0.46,z:0.38,k:'low',p:.35},{x:-0.8,y:0.46,z:-.36,k:'low',p:.3},{x:-0.8,y:0.46,z:.36,k:'low',p:.2}],benz:[{x:0.07,y:0.50,z:-0.38,k:'low',drv:1},{x:0.07,y:0.50,z:0.38,k:'low',p:.35},{x:-1.03,y:0.50,z:-.36,k:'low',p:.3},{x:-1.03,y:0.50,z:.36,k:'low',p:.2}],
   tanker:[{x:4.45,y:1.72,z:-.5,k:'seat',drv:1},{x:4.45,y:1.72,z:.5,k:'seat',p:.3}],skate:[{x:0,y:.2,z:0,k:'stand',drv:1}],
   keke:[{x:.2,y:.82,z:0,k:'seat',drv:1},{x:-.62,y:.82,z:-.28,k:'seat',p:.6},{x:-.62,y:.82,z:.28,k:'seat',p:.45}],
   danfo:[{x:1.3,y:1.0,z:-.44,k:'seat',drv:1},{x:1.3,y:1.0,z:.42,k:'seat',p:.6},{x:.3,y:1.0,z:-.45,k:'seat',p:.75},{x:.3,y:1.0,z:.1,k:'seat',p:.6},{x:-.6,y:1.0,z:-.45,k:'seat',p:.7},{x:-.6,y:1.0,z:.3,k:'seat',p:.6},{x:-1.5,y:1.0,z:-.2,k:'seat',p:.5},{x:.75,y:.39,z:.93,k:'stand',p:.85,ry:-.35}],
@@ -2677,7 +2683,7 @@ function seatHuman(seat,police,cast){ const root=new THREE.Group(); root.rotatio
   const o={root,mesh:null,k:seatKind(seat),police:!!police,cast:cast||null}; if(!crowdSeat(o)){ CROWD.wait.push(o); if(CROWD.wait.length>300) CROWD.wait.shift(); } return o; }
 const WINDOW_MAT=new THREE.MeshStandardMaterial({color:0x0b1416,roughness:.08,metalness:.2,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide});   // vehicle windows you can see through
 // our own cars come in white: each one gets its own colour, only where the red of the roughness picture says "paint"
-const TINT={sedan:1,okada:1}, TINT_MATS=new Map();
+const TINT={sedan:1,okada:1,car2:1,benz:1,v_accord:1,v_v190:1,v_rolls:1}, TINT_MATS=new Map();
 function tintMat(t,m,color){ if(!TINT[t]||!m||!m.roughnessMap||!color) return m; const k=t+m.uuid+color; let q=TINT_MATS.get(k); if(q) return q; const c=new THREE.Color(color);
   q=m.clone(); q.onBeforeCompile=sh=>{ sh.uniforms.uTint={value:c}; sh.fragmentShader='uniform vec3 uTint;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=mix(vec3(1.),uTint,smoothstep(.3,.7,texture2D(roughnessMap,vRoughnessMapUv).r));'); };
   q.customProgramCacheKey=()=>'cartint'; TINT_MATS.set(k,q); return q; }
