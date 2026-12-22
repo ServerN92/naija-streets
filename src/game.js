@@ -13,26 +13,26 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=087d0f2984';
-import * as C2 from './char2.js?v=087d0f2984';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=087d0f2984';
-import { createPhone } from './phone.js?v=087d0f2984';
-import { createGuide } from './guide.js?v=087d0f2984';
+import * as CLOCK from './clock.js?v=0ae83b4db6';
+import * as C2 from './char2.js?v=0ae83b4db6';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0ae83b4db6';
+import { createPhone } from './phone.js?v=0ae83b4db6';
+import { createGuide } from './guide.js?v=0ae83b4db6';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=087d0f2984';
-import { createHair } from './hair.js?v=087d0f2984';
-import { createFaces } from './face.js?v=087d0f2984';
-import { createHome } from './home.js?v=087d0f2984';
-import { createFarm } from './farm.js?v=087d0f2984';
-import { createBusiness } from './business.js?v=087d0f2984';
-import { createOnline } from './online.js?v=087d0f2984';
-import { createPolice } from './police.js?v=087d0f2984';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=087d0f2984';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=087d0f2984';
+import { createFootball } from './football.js?v=0ae83b4db6';
+import { createHair } from './hair.js?v=0ae83b4db6';
+import { createFaces } from './face.js?v=0ae83b4db6';
+import { createHome } from './home.js?v=0ae83b4db6';
+import { createFarm } from './farm.js?v=0ae83b4db6';
+import { createBusiness } from './business.js?v=0ae83b4db6';
+import { createOnline } from './online.js?v=0ae83b4db6';
+import { createPolice } from './police.js?v=0ae83b4db6';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0ae83b4db6';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0ae83b4db6';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='087d0f2984';
+const BUILD='0ae83b4db6';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -622,6 +622,7 @@ const ANKP=[['#e8590c','#0b7285','#ffd43b','#2b2b2b'],['#5f3dc4','#f08c00','#e64
 const ANKC=[]; const ANK=ANKP.map(texAnkara);
 
 const facMat=(t,o={})=>new THREE.MeshStandardMaterial({map:t.map,emissiveMap:t.em,emissive:0xffffff,emissiveIntensity:0,vertexColors:true,roughness:o.rough??1,metalness:o.metal??1,roughnessMap:t.rm||null,metalnessMap:t.rm||null,...(o.extra||{})});
+const EARTH=new THREE.Color().setRGB(.94,1.08,1.22);   // takes the orange out of the earth pictures: dusty Lagos laterite
 const MAT={
   glass:facMat(T.glass,{rough:.12,metal:.85}), bronze:facMat(T.bronze,{rough:.14,metal:.85}),
   office:facMat(T.office), resi:facMat(T.resi), oldmid:facMat(T.old), shop:facMat(T.shop),
@@ -637,7 +638,7 @@ const MAT={
   cross:new THREE.MeshStandardMaterial({map:T.cross,roughness:.88,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),
   roadBad2:new THREE.MeshStandardMaterial({map:texRoadBad(2),roughness:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
   roadBad4:new THREE.MeshStandardMaterial({map:texRoadBad(4),roughness:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
-  dirt:new THREE.MeshStandardMaterial({map:texDirt(),roughness:.97,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
+  dirt:new THREE.MeshStandardMaterial({map:texDirt(),color:EARTH,roughness:.97,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
   asph:new THREE.MeshStandardMaterial({map:texAsph(),roughness:.88,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),
   ground:new THREE.MeshStandardMaterial({map:texGround(),roughness:1,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),
   sand:new THREE.MeshStandardMaterial({map:texSand(),roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
@@ -681,7 +682,7 @@ function antiTile(m,big=.19,mac=.045){ m.onBeforeCompile=sh=>{ sh.fragmentShader
     #else
       #include <normal_fragment_maps>
     #endif`); }; m.customProgramCacheKey=()=>'antitile2'+big+mac; }
-GTEX.ground.then(([c,n])=>{ if(!c) return; for(const m of [MAT.ground]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.9,.9); } m.color.setHex(0xffffff); m.userData.c0=m.color.clone(); antiTile(m); m.needsUpdate=true; } });
+GTEX.ground.then(([c,n])=>{ if(!c) return; for(const m of [MAT.ground]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.9,.9); } m.color.copy(EARTH); m.userData.c0=m.color.clone(); antiTile(m); m.needsUpdate=true; } });
 // dirt roads keep their ruts and grassy edges, and get the real earth's grain and bumps on top
 GTEX.ground.then(([c,n])=>{ if(!c) return; const m=MAT.dirt; m.userData.detail=c; if(n){ m.normalMap=n; m.normalScale.set(.8,.8); }
   m.onBeforeCompile=sh=>{ sh.uniforms.detailMap={value:c}; sh.fragmentShader=TEXF+'uniform sampler2D detailMap;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
@@ -3101,7 +3102,7 @@ function renderFrame(dt){ if(PERF) renderer.info.reset(); if(composer&&usePost) 
 /* ================= world clock: sun, sky and weather (the same for every player) ================= */
 const C3=h=>new THREE.Color(h);
 const LK={
-  day:   {turb:3.2,ray:1.25,mie:.004,mieG:.8, exp:.5,sun:C3(0xfff1dc),sunI:3.9, hs:C3(0xbfd6ff),hg:C3(0x8c7a60),hi:.62,fog:C3(0xc4ccd0),fd:.0015,win:0,  lamp:0,  sign:0,  b0:.22,b1:.45,b2:.92,env:.85,water:C3(0x0d4a5c),head:.15,tail:.3, spot:0},
+  day:   {turb:3.2,ray:1.25,mie:.004,mieG:.8, exp:.58,sun:C3(0xfff1dc),sunI:3.8, hs:C3(0xbfd6ff),hg:C3(0x8c7a60),hi:2.2,fog:C3(0xc4ccd0),fd:.0015,win:0,  lamp:0,  sign:0,  b0:.22,b1:.45,b2:.92,env:1.6,water:C3(0x0d4a5c),head:.15,tail:.3, spot:0},
   golden:{turb:9, ray:2.4,mie:.009,mieG:.86,exp:.74,sun:C3(0xffaf68),sunI:2.8, hs:C3(0xffc7a2),hg:C3(0x6a5442),hi:.8, fog:C3(0xd9a079),fd:.0018,win:.45,lamp:.8, sign:.25,b0:.32,b1:.55,b2:.86,env:1, water:C3(0x173947),head:1,  tail:1,  spot:40},
   night: {turb:2, ray:.4, mie:.002,mieG:.8, exp:1.65,sun:C3(0x9fb4ff),sunI:1.2,hs:C3(0x8a9ccb),hg:C3(0x4d453b),hi:1.9, fog:C3(0x34496c),fd:.0019,win:1.7,lamp:5,  sign:1.1,b0:.95,b1:.5, b2:.55,env:.72,water:C3(0x143444),head:3,  tail:2.2,spot:180}};   // a bright moonlit night: players should still see the city
 const RAINFOG=C3(0x6f7a84), HAZE=C3(0xc8a273), _c1=new THREE.Color(), _c2=new THREE.Color();
@@ -3198,7 +3199,8 @@ function updateEnv(dt,force=false){
   mixC(scene.fog.color,'fog',dw,nw); scene.fog.color.lerp(_c1.copy(RAINFOG).multiplyScalar(1-nw*.6),w.rain*.75).lerp(_c2.copy(HAZE).multiplyScalar(1-nw*.8),w.haze*.8);
   scene.fog.density=mixK('fd',dw,nw)*Q.fog*(1+w.rain*2.2+w.storm*1.6+w.haze*6.5);
   // sky veil: the sky and far city fade into rain grey or harmattan dust, like real bad-weather days
-  veil.material.color.copy(scene.fog.color); veil.material.opacity=Math.min(.86,w.haze*.74+w.rain*.42+w.storm*.28+Math.max(0,w.cloud-.5)*.35+nw*.5);   // at night it tints the black sky a deep moonlit blue veil.visible=veil.material.opacity>.02&&mode!=='interior'; veil.position.copy(camera.position);
+  veil.material.color.copy(scene.fog.color); veil.material.opacity=Math.min(.86,w.haze*.74+w.rain*.42+w.storm*.28+Math.max(0,w.cloud-.5)*.35+nw*.5);   // at night it tints the black sky a deep moonlit blue
+  veil.visible=veil.material.opacity>.02&&mode!=='interior'; veil.position.copy(camera.position);
   renderer.toneMappingExposure=(Math.max(mixK('exp',dw,nw),LK.night.exp*lo)*(1-w.dim*.22*(1-Math.max(nw,lo)))+ENV.flash*.35)*PIC.b;   // (and how bright the player wants it)
   WU.sunDirection.value.copy(lightDir).normalize(); mixC(WU.waterColor.value,'water',dw,nw); WU.sunColor.value.setRGB(1-nw*.55,1-nw*.5,1-nw*.3).multiplyScalar(1-w.dim*.8);
   ENV.lamp=Math.max(mixK('lamp',dw,nw), dark>.55?2.4*(dark-.55)/.45:0); ENV.win=Math.max(mixK('win',dw,nw),dark*.9); ENV.sign=Math.max(mixK('sign',dw,nw),dark*.6);
