@@ -13,29 +13,29 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=97462a15bd';
-import * as C2 from './char2.js?v=97462a15bd';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=97462a15bd';
-import { createPhone } from './phone.js?v=97462a15bd';
-import { createGuide } from './guide.js?v=97462a15bd';
+import * as CLOCK from './clock.js?v=1c96880d57';
+import * as C2 from './char2.js?v=1c96880d57';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=1c96880d57';
+import { createPhone } from './phone.js?v=1c96880d57';
+import { createGuide } from './guide.js?v=1c96880d57';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=97462a15bd';
-import { createHair } from './hair.js?v=97462a15bd';
-import { createFaces } from './face.js?v=97462a15bd';
-import { createHome } from './home.js?v=97462a15bd';
-import * as INTERIOR from './interior.js?v=97462a15bd';
-import { createFarm } from './farm.js?v=97462a15bd';
-import { createAnimals } from './animals.js?v=97462a15bd';
-import { createNature } from './nature.js?v=97462a15bd';
-import { createBusiness } from './business.js?v=97462a15bd';
-import { createOnline } from './online.js?v=97462a15bd';
-import { createPolice } from './police.js?v=97462a15bd';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=97462a15bd';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=97462a15bd';
+import { createFootball } from './football.js?v=1c96880d57';
+import { createHair } from './hair.js?v=1c96880d57';
+import { createFaces } from './face.js?v=1c96880d57';
+import { createHome } from './home.js?v=1c96880d57';
+import * as INTERIOR from './interior.js?v=1c96880d57';
+import { createFarm } from './farm.js?v=1c96880d57';
+import { createAnimals } from './animals.js?v=1c96880d57';
+import { createNature } from './nature.js?v=1c96880d57';
+import { createBusiness } from './business.js?v=1c96880d57';
+import { createOnline } from './online.js?v=1c96880d57';
+import { createPolice } from './police.js?v=1c96880d57';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=1c96880d57';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=1c96880d57';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='97462a15bd';
+const BUILD='1c96880d57';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -13272,9 +13272,9 @@ const mid=(b,smooth)=>{ const box=b.parentNode; box.scrollTo({left:b.offsetLeft-
 function stageClear(){ if(STAGE.body&&STAGE.sc) STAGE.sc.remove(STAGE.body); STAGE.body=null; if(STAGE.mx) STAGE.mx.stopAllAction(); STAGE.mx=null; const fb=$('#fits'); if(fb){ fb.hidden=true; fb.textContent=''; } }
 function stageTick(dt){ const S=STAGE; if(!S.R) return; const cv=S.R.domElement, w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return;
   const pr=S.R.getPixelRatio(); if(cv.width!==Math.round(w*pr)||cv.height!==Math.round(h*pr)) S.R.setSize(w,h,false);
-  // the stand (1.4 m across) and a person (up to 2 m) always in the picture
-  const asp=w/h, half=Math.tan(THREE.MathUtils.degToRad(S.cam.fov/2)), d=Math.max(1.13/half,.86/(half*asp));
-  S.cam.aspect=asp; S.cam.position.set(0,1.28,d); S.cam.lookAt(0,.98,0); S.cam.updateProjectionMatrix();
+  // the stand (1.4 m across) and a person (up to 2 m, standing on the .25 m high stand, with big hair) always in the picture
+  const asp=w/h, half=Math.tan(THREE.MathUtils.degToRad(S.cam.fov/2)), d=Math.max(1.28/half,.86/(half*asp));
+  S.cam.aspect=asp; S.cam.position.set(0,1.41,d); S.cam.lookAt(0,1.11,0); S.cam.updateProjectionMatrix();
   if(!S.drag){ if(S.idle>0) S.idle-=dt; else S.ry+=dt*.3; }
   if(S.body) S.body.rotation.y=S.ry; if(S.ped) S.ped.rotation.y=S.ry;
   if(S.mx) S.mx.update(dt); S.R.render(S.sc,S.cam); }
