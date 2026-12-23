@@ -13,29 +13,29 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=aec18e4725';
-import * as C2 from './char2.js?v=aec18e4725';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=aec18e4725';
-import { createPhone } from './phone.js?v=aec18e4725';
-import { createGuide } from './guide.js?v=aec18e4725';
+import * as CLOCK from './clock.js?v=47d5ada9d3';
+import * as C2 from './char2.js?v=47d5ada9d3';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=47d5ada9d3';
+import { createPhone } from './phone.js?v=47d5ada9d3';
+import { createGuide } from './guide.js?v=47d5ada9d3';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=aec18e4725';
-import { createHair } from './hair.js?v=aec18e4725';
-import { createFaces } from './face.js?v=aec18e4725';
-import { createHome } from './home.js?v=aec18e4725';
-import * as INTERIOR from './interior.js?v=aec18e4725';
-import { createFarm } from './farm.js?v=aec18e4725';
-import { createAnimals } from './animals.js?v=aec18e4725';
-import { createNature } from './nature.js?v=aec18e4725';
-import { createBusiness } from './business.js?v=aec18e4725';
-import { createOnline } from './online.js?v=aec18e4725';
-import { createPolice } from './police.js?v=aec18e4725';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=aec18e4725';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=aec18e4725';
+import { createFootball } from './football.js?v=47d5ada9d3';
+import { createHair } from './hair.js?v=47d5ada9d3';
+import { createFaces } from './face.js?v=47d5ada9d3';
+import { createHome } from './home.js?v=47d5ada9d3';
+import * as INTERIOR from './interior.js?v=47d5ada9d3';
+import { createFarm } from './farm.js?v=47d5ada9d3';
+import { createAnimals } from './animals.js?v=47d5ada9d3';
+import { createNature } from './nature.js?v=47d5ada9d3';
+import { createBusiness } from './business.js?v=47d5ada9d3';
+import { createOnline } from './online.js?v=47d5ada9d3';
+import { createPolice } from './police.js?v=47d5ada9d3';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=47d5ada9d3';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=47d5ada9d3';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='aec18e4725';
+const BUILD='47d5ada9d3';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -516,10 +516,10 @@ const MODEL_FILES={ub_base_yellow:['ub_base_yellow','h',0,1],btruck:['bt_technic
   bungalow:['ns_bungalow','h',12.5,1],house:['ns_house','h',16,1],storey:['ns_storey','h',12.5,1],
   dup1:['ns_dup1','h',14.8,1],dup2:['ns_dup2','h',15.2,1],dup3:['ns_dup3','h',15.2,1],dup4:['ns_dup4','h',14.8,1],dup5:['ns_dup5','h',14.8,1],faceme:['ns_faceme','h',18.8,1],zinc:['ns_zinc','h',7.1,1],wood:['ns_wood','h',8.2,1],
   school2:['ns_school2','h',33.3,1],school1:['ns_school1','h',31.3,1],sgate:['ns_schoolgate','h',7.9,1],hospital:['ns_hospital','h',42.7,1],clinic:['ns_clinic','h',21.3,1],uni:['ns_uni','h',46.7,1],
-  hotel:['ns_hotel','h',32.1,1],flats3:['ns_flats3','h',18.7,1],flats4:['ns_flats4','h',19.1,1],shops1:['ns_shops1','h',20.7,1],shops2:['ns_shops2','h',20.5,1],warehouse:['ns_warehouse','h',29.1,1],
+  hotel:['ns_hotel','h',32.1,1],flats3:['ns_flats3','h',18.7,1],flats4:['ns_flats4','h',19.1,1],shops1:['rs_shops1','h',0,1],shops1b:['rs_shops1b','h',0,1],shops2:['rs_shops2','h',0,1],shops2b:['rs_shops2b','h',0,1],rk0:['rs_kiosk0','h',0,1],rk1:['rs_kiosk1','h',0,1],rk2:['rs_kiosk2','h',0,1],rk3:['rs_kiosk3','h',0,1],rk4:['rs_kiosk4','h',0,1],warehouse:['ns_warehouse','h',29.1,1],
   church:['ns_church','h',15.3,1],mosque:['ns_mosque','h',24.5,1],bank:['ns_bank','h',18.9,1],
   jet:['ns_jet','h',34.4,1],tower:['ns_tower','h',18,1],hangar:['ns_hangar','h',70,1],station:['ns_police','h',0,1],efcc:['ns_efcc','h',0,1],club:['ns_club','h',0,1],carstand:['ns_carstand','h',0,1],pitch:['ns_pitch','h',0,1],flyover:['ns_flyover','h',0,1],
-  tent_dome:['ns_tent_dome','h',0,1],tent_shack:['ns_tent_shack','h',0,1],camp_kitchen:['ns_camp_kitchen','h',0,1],camp_bed:['ns_camp_bed','h',0,1],camp_line:['ns_camp_line','h',0,1],airtoll:['ns_airtoll','h',0,1],airarm:['ns_airtoll_arm','h',0,1],bansign:['ns_bansign','h',0,1],carpark:['ns_carpark','h',0,1],impound:['ns_impound','h',0,1],toilet:['ns_toilet','h',0,1],tdoor:['ns_toilet_door','h',0,1],mytent:['ns_mytent','h',0,1],boutique:['ns_boutique','h',0,1],mk_zinc:['mk_stall_zinc','h',0,1],mk_umb:['mk_stall_umbrella','h',0,1],mk_tarp:['mk_stall_tarp','h',0,1],mk_wood:['mk_stall_wood','h',0,1],mk_table:['mk_stall_table','h',0,1],mk_bola:['mk_bola','h',0,1],office:['modernoffice','h',21,1],tlight:['traffic_light','tl',0,0]};
+  tent_dome:['ns_tent_dome','h',0,1],tent_shack:['ns_tent_shack','h',0,1],camp_kitchen:['ns_camp_kitchen','h',0,1],camp_bed:['ns_camp_bed','h',0,1],camp_line:['ns_camp_line','h',0,1],airtoll:['ns_airtoll','h',0,1],airarm:['ns_airtoll_arm','h',0,1],bansign:['ns_bansign','h',0,1],carpark:['ns_carpark','h',0,1],impound:['ns_impound','h',0,1],toilet:['ns_toilet','h',0,1],tdoor:['ns_toilet_door','h',0,1],mytent:['ns_mytent','h',0,1],boutique:['ns_boutique','h',0,1],mk_zinc:['mk_stall_zinc','h',0,1],mk_umb:['mk_stall_umbrella','h',0,1],mk_tarp:['mk_stall_tarp','h',0,1],mk_wood:['mk_stall_wood','h',0,1],mk_table:['mk_stall_table','h',0,1],mk_bola:['rs_bola','h',0,1],mk_bola2:['rs_bola2','h',0,1],office:['modernoffice','h',21,1],tlight:['traffic_light','tl',0,0]};
 const AV=MANIFEST._v||{}; const murl=f=>{ const u=`assets/models/${f}.glb`, k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; };
 // the map: real Mushin (roads, buildings, markets, schools...) from OpenStreetMap
 const WORLD_URL=(()=>{ const u='assets/maps/lagos_world.json', k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; })(); DL.exp[WORLD_URL]=MANIFEST['assets/maps/lagos_world.json']||2050000;   // Mushin + Ikeja Under Bridge (tools/merge_district.py)
@@ -691,12 +691,28 @@ function antiTile(m,big=.19,mac=.045,lawn=null){ m.onBeforeCompile=sh=>{ if(lawn
     #else
       #include <normal_fragment_maps>
     #endif`); }; m.customProgramCacheKey=()=>'antitile3'+big+mac+!!lawn; }
+const NZ=(()=>{ const r=mulberry32(77), d=new Uint8Array(65536); for(let i=0;i<65536;i++) d[i]=r()*256; const t=new THREE.DataTexture(d,256,256,THREE.RedFormat); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.magFilter=t.minFilter=THREE.LinearFilter; t.needsUpdate=true; return {value:t}; })();   // smooth random patterns from one small picture: far cheaper than working them out for every dot on the screen
+const DIRTF=`uniform sampler2D detailMap; varying vec2 vDw;
+float dH(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
+uniform sampler2D uNz; float dN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }
+`;
 Promise.all([GTEX.ground,GTEX.lawn]).then(([[c,n],[lw]])=>{ if(!c) return; for(const m of [MAT.ground]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.9,.9); } m.color.copy(EARTH); m.userData.c0=m.color.clone(); antiTile(m,.19,.045,lw); m.needsUpdate=true; } });
 // dirt roads keep their ruts and grassy edges, and get the real earth's grain and bumps on top
 GTEX.ground.then(([c,n])=>{ if(!c) return; const m=MAT.dirt; m.userData.detail=c; if(n){ m.normalMap=n; m.normalScale.set(.8,.8); }
-  m.onBeforeCompile=sh=>{ sh.uniforms.detailMap={value:c}; sh.fragmentShader=TEXF+'uniform sampler2D detailMap;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-    float dl=dot(texRep(detailMap,vMapUv*vec2(1.,2.)).rgb,vec3(.2126,.7152,.0722))/.138; diffuseColor.rgb*=clamp(mix(1.,dl,.8),.55,1.45);`).replace('#include <map_fragment>',MAPF).replace('#include <normal_fragment_maps>',NRMF); };
-  m.customProgramCacheKey=()=>'dirt-detail2'; m.needsUpdate=true; });
+  m.onBeforeCompile=sh=>{ sh.uniforms.detailMap={value:c}; sh.uniforms.uNz=NZ; sh.vertexShader='varying vec2 vDw;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n  vDw=(modelMatrix*vec4(transformed,1.)).xz;');
+    sh.fragmentShader=TEXF+DIRTF+sh.fragmentShader.replace('#include <map_fragment>',`
+    float dv=vMapUv.y-floor(vMapUv.y), n0=dN(vDw*.35), n1=dN(vDw*1.3+7.), n2=dN(vDw*5.), dE=min(dv,1.-dv);
+    if(dE<.075*n1*n0*2.2-.012) discard;                                          // ragged edge, no straight line
+    vec3 g0=texRep(detailMap,vDw*.0625*vec2(1.,-1.)).rgb, g1=texRep(detailMap,mat2(.8,-.6,.6,.8)*vDw*.19).rgb, g2=texRep(detailMap,vDw*.021+.3).rgb; vec3 c0=mix(g0,g1,.55)*(.75+1.6*g2.g);
+    float w=(n0-.5)*.09, t1=abs(abs(dv-.5+w)-.21), rut=1.-smoothstep(.035,.1+.05*n1,t1), mid=1.-smoothstep(.0,.13,abs(dv-.5+w));
+    float lum=dot(c0,vec3(.3,.6,.1)); vec3 pack=mix(c0,vec3(lum)*vec3(1.42,1.02,.72),.5);                     // pressed smooth, paler
+    c0=mix(c0,pack*1.18,.55*(1.-rut)*smoothstep(.02,.14,dE)); c0=mix(c0,c0*vec3(.66,.6,.56),rut*(.45+.5*n0));      // tyre tracks, damp at the bottom
+    float gk=smoothstep(.45,.75,n1*.6+n0*.4)*(.35+.65*mid)*(1.-rut); if(length(fwidth(vDw))<.12) for(int k=0;k<2;k++){ float fs=k==0?9.:21.; vec2 q=vDw*fs+n1, qi=floor(q), qf=fract(q)-.5; float h1=dH(qi+float(k)*17.), h2=fract(h1*61.7), h3=fract(h1*147.3); float rs=.14+.24*h2, ds=length((qf-(vec2(h2,h3)-.5)*.45)*vec2(1.,1.+h3*.7)); if(h1<gk*.75){ float in1=1.-smoothstep(rs*.75,rs,ds); c0*=1.-.4*(1.-in1)*(1.-smoothstep(rs,rs*1.5,ds)); c0=mix(c0,mix(vec3(.33,.26,.2),vec3(.2,.14,.11),h3)*(1.15-.9*ds),in1); } }                          // loose gravel, most in the middle
+    c0*=1.-.38*smoothstep(.6,.78,dN(vDw*.16+3.)*.7+n1*.3);                                                       // dark damp patches
+    diffuseColor.rgb*=c0;`).replace('#include <normal_fragment_maps>',`#ifdef USE_NORMALMAP_TANGENTSPACE
+      vec3 mapN=texRep(normalMap,vDw*.0625*vec2(1.,-1.)).xyz*2.-1., mapN2=texRep(normalMap,mat2(.8,-.6,.6,.8)*vDw*.19).xyz*2.-1.; mapN.xy=(mapN.xy+mapN2.xy)*normalScale*(1.-.45*rut); vec3 nw=normalize(vec3(mapN.x,mapN.z,-mapN.y)); normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
+    #endif`); };
+  m.customProgramCacheKey=()=>'dirt-road3'; m.needsUpdate=true; });
 GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.grass]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.7,.7); } antiTile(m,.23,.05); m.needsUpdate=true; } });
 // the roads of the Blender scene ("Naija Ground"): real asphalt on the tarred roads, red laterite gravel showing through the broken
 // streets (Poly Haven asphalt_02 and gravel_road), laid by world position so the grain never stretches along a street
@@ -704,19 +720,27 @@ const RDTEX=(()=>{ const tl=new THREE.TextureLoader(), u=f=>{ const p=`assets/mo
   // (edge: red dust creeping in from the roadside, by the place across the road)
   const load=f=>tl.loadAsync(u(f)).then(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; return t; }).catch(()=>null);
   return {asph:load('road_asph.jpg'),gravel:load('road_gravel.jpg'),conc:load('road_conc.jpg')}; })();
-function roadPhoto(m,tex,{sc=.33,avg=.109,k=.85,col=0,lo=.45,hi=1.7,edge=0}={}){ const prev=m.onBeforeCompile;
+function roadPhoto(m,tex,{sc=.33,avg=.109,k=.85,col=0,lo=.45,hi=1.7,edge=0,lag=0}={}){ const prev=m.onBeforeCompile;
   m.onBeforeCompile=sh=>{ sh.uniforms.rdMap={value:tex}; if(!sh.fragmentShader.includes('#define texRep')) sh.fragmentShader=TEXF+sh.fragmentShader;
     sh.vertexShader='varying vec2 vRdW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n  vRdW=(modelMatrix*vec4(transformed,1.)).xz;');
-    sh.fragmentShader='uniform sampler2D rdMap; varying vec2 vRdW;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    sh.fragmentShader='uniform sampler2D rdMap; varying vec2 vRdW;\n'+(lag?(sh.uniforms.uNz=NZ,1)&&DIRTF.replace(/^.*\n/,'').replace(/dH/g,'rH').replace(/dN/g,'rN'):'')+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     { vec3 dt=texRep(rdMap,vRdW*${sc.toFixed(3)}).rgb, dt2=texRep(rdMap,vRdW*${(sc*.23).toFixed(4)}+vec2(.31,.67)).rgb; dt=mix(dt,dt2,.35);
       float dl=dot(dt,vec3(.2126,.7152,.0722))/${avg.toFixed(4)}; vec3 base=diffuseColor.rgb;
       diffuseColor.rgb=base*clamp(mix(1.,dl,${k.toFixed(2)}),${lo.toFixed(2)},${hi.toFixed(2)});
       diffuseColor.rgb=mix(diffuseColor.rgb,dt*dot(base,vec3(.333))/${avg.toFixed(4)}*.9,${col.toFixed(2)});${edge?`
       float eN=texture2D(rdMap,vRdW*.041).g*3.2+texture2D(rdMap,vRdW*.17+.3).g*2.4, eD=min(vMapUv.y-floor(vMapUv.y),1.-(vMapUv.y-floor(vMapUv.y))), eK=1.-smoothstep(.0,.05+.2*eN,eD);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.235,.135,.078)*(.7+.5*dl),clamp(eK*${edge.toFixed(2)},0.,.9));`:''} }`).replace('#include <map_fragment>',MAPF).replace('#include <normal_fragment_maps>',NRMF); };
-  m.customProgramCacheKey=()=>'rdphoto3'+sc+k+col+edge; m.needsUpdate=true; void prev; }
-RDTEX.asph.then(t=>{ if(!t) return; for(const m of [MAT.road2,MAT.road4,MAT.cross,MAT.asph]) roadPhoto(m,t,{sc:.33,avg:.109,k:.9,edge:m===MAT.road2||m===MAT.road4?.8:0}); });
-RDTEX.gravel.then(t=>{ if(!t) return; for(const m of [MAT.roadBad2,MAT.roadBad4]) roadPhoto(m,t,{sc:.3,avg:.115,k:.75,col:.28}); });
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.235,.135,.078)*(.7+.5*dl),clamp(eK*${edge.toFixed(2)},0.,.9));`:''}${lag?`
+      { vec3 rc=diffuseColor.rgb; float mk=smoothstep(.2,.42,dot(base,vec3(.333))), px=length(fwidth(vRdW)), nr=1.-smoothstep(.03,.12,px), a1=rN(vRdW*.11), a2=rN(vRdW*.55+9.), a3=rN(vRdW*2.3);
+      rc*=mix(vec3(1.34,1.09,.80),vec3(1.),mk*.6); rc*=.82+.42*a1;
+      vec2 pg=vRdW/vec2(7.,5.5), pi=floor(pg), pf=fract(pg); float ph=rH(pi+3.); vec2 pe=min(pf-vec2(.12,.2),vec2(.42+.4*ph,.5+.35*fract(ph*9.))-pf); float pt=step(${lag>1?'.62':'.86'},ph)*smoothstep(0.,.02,min(pe.x,pe.y)+(a3-.5)*.02);
+      rc=mix(rc,vec3(.058,.056,.054)*(.7+.5*dl),pt*.72*(1.-mk*.5)); rc*=1.-.45*step(${lag>1?'.62':'.86'},ph)*(1.-smoothstep(0.,.014,abs(min(pe.x,pe.y)+(a3-.5)*.02)))*nr;
+      float cr=smoothstep(${lag>1?'.42,.6':'.6,.74'},a1*.55+a2*.45); if(cr*nr>.01){ vec2 q=vRdW*2.6+(a3-.5)*.5, qi=floor(q), qf=fract(q); float d1=9., d2=9.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g=vec2(float(x),float(y)); float hq=rH(qi+g); vec2 o=g+vec2(hq,fract(hq*57.))-qf; float d=dot(o,o); if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
+        rc*=1.-.6*cr*nr*(1.-smoothstep(.0,.07,sqrt(d2)-sqrt(d1))); }
+      rc=mix(rc,vec3(.29,.205,.14)*(.65+.45*dl),clamp(smoothstep(.45,.85,a2*.55+rN(vRdW*.23+4.)*.45)*${lag>1?'.62':'.34'}+${lag>1?'.12':'.05'},0.,.8));
+      diffuseColor.rgb=rc; }`:''} }`).replace('#include <map_fragment>',MAPF).replace('#include <normal_fragment_maps>',NRMF); };
+  m.customProgramCacheKey=()=>'rdphoto4'+sc+k+col+edge+lag; m.needsUpdate=true; void prev; }
+RDTEX.asph.then(t=>{ if(!t) return; for(const m of [MAT.road2,MAT.road4,MAT.cross,MAT.asph]) roadPhoto(m,t,{sc:.33,avg:.109,k:.9,edge:m===MAT.road2||m===MAT.road4?.8:0,lag:1}); });
+RDTEX.gravel.then(t=>{ if(!t) return; for(const m of [MAT.roadBad2,MAT.roadBad4]) roadPhoto(m,t,{sc:.3,avg:.115,k:.75,col:.28,lag:2}); });
 const FAC_KEYS=['glass','bronze','office','resi','oldmid','shop'];
 const TILE={glass:[12.8,28.8],bronze:[12.8,28.8],office:[12,28.8],resi:[12.8,25.6],oldmid:[12,27.2],shop:[20,4.4]};
 const TINTS={glass:['#ffffff','#e2f2ff','#dcfff2','#eef0ff'],bronze:['#ffffff','#fff0dc'],office:['#ffffff','#f1ece2','#e6e1d8','#fff6e6'],
@@ -965,19 +989,46 @@ for(const e of ROADS){ const A0=nodes[e.a], B0=nodes[e.b]; if(A0.deg>=3&&B0.deg>
 for(const n of nodes){ if(n.deg<3) continue; const arms=n.ed.map(e=>{ const o=e.a===n.i?1:-1; return {e,ux:e.fx*o,uz:e.fz*o,ang:Math.atan2(e.fz*o,e.fx*o)}; }).sort((p,q)=>p.ang-q.ang);
   const pts=[]; for(const a of arms){ const Rx=-a.uz, Rz=a.ux, r=Math.min(n.r,a.e.len*.5), px=n.x+a.ux*r, pz=n.z+a.uz*r; pts.push([px-Rx*a.e.hw,pz-Rz*a.e.hw],[px+Rx*a.e.hw,pz+Rz*a.e.hw]); }
   const wide=n.ed.reduce((a,e)=>e.w>a.w?e:a,n.ed[0]), acc=wide.cond==='dirt'||n.ed.filter(e=>e.cond==='dirt').length*2>n.ed.length?A.dirt:A.asph, y=RY+.004;
-  for(let i=0;i<pts.length;i++){ const p=pts[i], q=pts[(i+1)%pts.length]; acc.tri([n.x,y,n.z],[q[0],y,q[1]],[p[0],y,p[1]],[0,1,0],[[n.x/8,-n.z/8],[q[0]/8,-q[1]/8],[p[0]/8,-p[1]/8]],WHITE); } }
+  for(let i=0;i<pts.length;i++){ const p=pts[i], q=pts[(i+1)%pts.length]; acc.tri([n.x,y,n.z],[q[0],y,q[1]],[p[0],y,p[1]],[0,1,0],acc===A.dirt?[[n.x/8,.5],[q[0]/8,.5],[p[0]/8,.5]]:[[n.x/8,-n.z/8],[q[0]/8,-q[1]/8],[p[0]/8,-p[1]/8]],WHITE); } }
 // potholes and puddles on broken streets (fewer on the big roads)
 const POTHOLES=[], PH_HASH=new Map(), PHC=8, phk=(i,j)=>i*4096+j;
 for(const e of ROADS){ if(e.cond==='good'||e.c===8) continue; const A0=nodes[e.a], B0=nodes[e.b], sa=A0.r, sb=B0.r, n=Math.floor((e.len-sa-sb)/(e.cond==='dirt'?7:10)), rx=-e.fz, rz=e.fx;
   for(let k=0;k<n;k++){ const t=rr(sa+2,e.len-sb-2), lat=rr(-e.hw+.8,e.hw-.8), x=A0.x+e.fx*t+rx*lat, z=A0.z+e.fz*t+rz*lat, big=e.cond==='dirt';
-    const p={x,z,r:big?rr(.6,1.6):rr(.35,1),water:R()<(big?.55:.3),depth:big?rr(.5,1):rr(.4,.9),ry:rr(0,6.28)}; POTHOLES.push(p);
+    const p={x,z,r:big?rr(.6,1.6):rr(.35,1),water:R()<(big?.55:.3),depth:big?rr(.5,1):rr(.4,.9),ry:rr(0,6.28)}; p.dirt=big; POTHOLES.push(p);
     const ci=Math.floor(x/PHC), cj=Math.floor(z/PHC); for(let i=ci-1;i<=ci+1;i++) for(let j=cj-1;j<=cj+1;j++){ const kk=phk(i,j); if(!PH_HASH.has(kk)) PH_HASH.set(kk,[]); PH_HASH.get(kk).push(p); } } }
 function potholeAt(x,z){ const a=PH_HASH.get(phk(Math.floor(x/PHC),Math.floor(z/PHC))); if(!a) return null; for(const p of a){ const dx=x-p.x, dz=z-p.z; if(dx*dx+dz*dz<p.r*p.r*.8) return p; } return null; }
 const PH_SETS=[];   // pothole decals; made into near-only draw sets once CullSet exists
 const PH_MAT={dry:new THREE.MeshStandardMaterial({map:texPothole(false),transparent:true,depthWrite:false,roughness:.95,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),
   wet:new THREE.MeshStandardMaterial({map:texPothole(true),transparent:true,depthWrite:false,roughness:.06,metalness:.25,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6})};
+const PHF=`
+varying vec2 vPh; varying vec3 vPv; varying float vPs; varying vec2 vPw; varying vec2 vPr;
+float ph1(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
+uniform sampler2D uNz; float phN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }
+float phR(vec2 p){ return length(p)*(1.+.0*vPs)+(phN(p*1.6+vPs)-.5)*.5+(phN(p*4.7+vPs*1.7)-.5)*.16; }\n`;
+function pothole3D(m,dirt,wet){ m.map=null; m.color.set(0xffffff);
+  m.onBeforeCompile=sh=>{ sh.uniforms.uNz=NZ; sh.vertexShader='varying vec2 vPh; varying vec3 vPv; varying float vPs; varying vec2 vPw; varying vec2 vPr;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      vPh=position.xz*1.34; { vec4 w=modelMatrix*instanceMatrix*vec4(position,1.); vPw=w.xz; vec3 V=cameraPosition-w.xyz; vec3 ax=normalize(instanceMatrix[0].xyz), az=normalize(instanceMatrix[2].xyz);
+      vPr=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[2].xyz))/1.34; vPv=vec3(dot(V,ax)/vPr.x,V.y,dot(V,az)/vPr.y); vPs=fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.071)*60.; }`);
+    sh.fragmentShader=PHF+sh.fragmentShader.replace('#include <map_fragment>',`
+    float D=${dirt?'.2':'.13'}+.06*fract(vPs*3.1), e0=${dirt?'.86':'.72'}, e1=${dirt?'.12':'.44'}; vec3 V=normalize(vPv); vec2 st=-V.xz/max(.16,V.y)*D/8.; vec2 p=vPh; float hh=0., dd=0., pd=0.;
+    for(int i=0;i<8;i++){ dd=smoothstep(e0,e1,phR(p))*8.; if(dd<=hh) break; pd=dd; p+=st; hh+=1.; }
+    if(hh>.5){ float a0=max(hh-dd,0.), b0=max(pd-hh+1.,0.); p-=st*a0/max(a0+b0,.001); }   // meet the wall exactly, no steps
+    float r0=phR(vPh), r=phR(p); vec2 wp=vPw+(p-vPh)*vPr; float fine=phN(wp*34.), mid=phN(wp*7.), big=phN(wp*1.9);
+    vec3 earth=mix(vec3(.15,.066,.034),vec3(.255,.125,.068),mid*.6+fine*.4), pc=earth; float al, rg=.96; dd=smoothstep(e0,e1,r);
+    { vec2 c=floor(wp*13.), f=fract(wp*13.)-.5; float q=ph1(c+vPs); if(q>.55){ float sz=.18+.3*fract(q*7.); float k=1.-smoothstep(sz*.75,sz,length(f+(vec2(fract(q*13.),fract(q*29.))-.5)*.4)); pc=mix(pc,mix(vec3(.27,.21,.165),vec3(.13,.095,.075),fract(q*41.))*(1.1-.5*length(f)),k*(1.-.5*dd)); } }
+    ${dirt?`pc*=1.-.5*dd; pc*=1.-.35*smoothstep(.1,.5,dd)*(1.-smoothstep(.5,.9,dd))*smoothstep(-.2,.6,dot(normalize(V.xz+1e-4),normalize(vPh+1e-4))); al=smoothstep(1.02,.74,r0+(mid-.5)*.22);`
+      :`float brk=smoothstep(.5,.74,r); vec3 tar=vec3(.105,.1,.095)*(.6+.9*fine); float wall=smoothstep(.72,.66,r)*(1.-smoothstep(.5,.44,r)); pc=mix(pc*(1.-.35*dd),tar*.42,wall*.95);
+        vec3 lip=mix(vec3(.19,.15,.115),tar*1.2,step(.52,phN(wp*17.))); pc=mix(pc,lip,brk); al=1.-smoothstep(.72,.98,r0+(fine-.5)*.2+(mid-.5)*.2);`}
+    float wl=${wet?`smoothstep(.42,.5,dd+(mid-.5)*.05)`:'0.'};
+    pc=mix(pc,pc*.42,smoothstep(.16,.42,dd)*${wet?'1.':'.25'}); pc=mix(pc,mix(vec3(.15,.095,.058),vec3(.21,.14,.09),big),wl*.92); rg=mix(rg,.05,wl);
+    diffuseColor=vec4(pc*diffuse,al*opacity);`)
+    .replace('#include <roughnessmap_fragment>','float roughnessFactor=rg;')
+    .replace('#include <normal_fragment_maps>',`{ float s0=smoothstep(e0,e1,phR(p)), e=.05; vec2 gr=vec2(smoothstep(e0,e1,phR(p+vec2(e,0.)))-s0,smoothstep(e0,e1,phR(p+vec2(0.,e)))-s0)/e*D/vPr; vec2 gg=(vec2(phN(wp*20.+vec2(.3,0.)),phN(wp*20.+vec2(0.,.3)))-phN(wp*20.))*1.1;
+      gr=clamp(gr,-1.,1.)*${dirt?'1.3':'.6'}; vec3 nw=normalize(vec3((gr.x+gg.x)*(1.-wl),1.,(gr.y+gg.y)*(1.-wl))); normal=normalize((viewMatrix*vec4(nw,0.)).xyz); }`); };
+  m.customProgramCacheKey=()=>'pothole3d'+dirt+wet; m.needsUpdate=true; return m; }
+const PH_EARTH={dry:pothole3D(PH_MAT.dry.clone(),true,false),wet:pothole3D(PH_MAT.wet.clone(),true,true)}; pothole3D(PH_MAT.dry,false,false); pothole3D(PH_MAT.wet,false,true); PH_MAT.wet.metalness=PH_EARTH.wet.metalness=0;
 { const pg=new THREE.PlaneGeometry(2,2); pg.rotateX(-Math.PI/2);
-  for(const wtr of [false,true]){ const list=POTHOLES.filter(p=>p.water===wtr).map(p=>({x:p.x,y:.05,z:p.z,ry:p.ry,sx:p.r*1.15,sz:p.r})); if(list.length) PH_SETS.push([pg,wtr?PH_MAT.wet:PH_MAT.dry,list]); } }
+  for(const dirt of [false,true]) for(const wtr of [false,true]){ const list=POTHOLES.filter(p=>p.water===wtr&&p.dirt===dirt).map(p=>({x:p.x,y:.05,z:p.z,ry:p.ry,sx:p.r*1.5,sz:p.r*1.32})), S=dirt?PH_EARTH:PH_MAT; if(list.length) PH_SETS.push([pg,wtr?S.wet:S.dry,list]); } }
 
 
 // railway: the Lagos–Ibadan line runs through Mushin (ballast, sleepers and two rails per track)
@@ -1114,7 +1165,7 @@ const MODELS={}; for(const r of await Promise.allSettled(modelJobs)){ if(r.statu
 const WEARF=`
 varying vec3 vWp; varying vec3 vWn;
 float wh2(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
-float wn2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(wh2(i),wh2(i+vec2(1.,0.)),f.x),mix(wh2(i+vec2(0.,1.)),wh2(i+vec2(1.,1.)),f.x),f.y); }
+uniform sampler2D uNz; float wn2(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }
 `;
 // Lagos house paint: each house picks one by its place on the map (the same near and far); more than half have the dark band at the foot of the wall
 const PAINTF=`
@@ -1122,9 +1173,10 @@ varying vec3 vPaint; varying float vWall; varying float vBand;
 void housePaint(vec2 o){ vec2 q=floor(o*2.+.5); float a=fract(sin(dot(q,vec2(12.9898,78.233)))*4375.545), b=fract(a*37.17);
   vPaint=a<.17?vec3(.66,.52,.31):a<.31?vec3(.64,.38,.14):a<.44?vec3(.27,.43,.55):a<.56?vec3(.33,.49,.33):a<.68?vec3(.62,.33,.24):a<.80?vec3(.66,.56,.27):a<.90?vec3(.62,.60,.55):vec3(.55,.36,.30); vBand=step(.42,b); }
 `;
+const SHOP_GLOW={value:0};   // the bulbs in the shops, set with the street signs
 const PAINT_KEYS=new Set(['bungalow','storey','house','dup1','dup3','dup5','flats3','flats4','faceme']);
-function houseWear(m,painted){ if(!m||m.userData.wear) return; m.userData.wear=true;
-  m.onBeforeCompile=sh=>{ sh.vertexShader='varying vec3 vWp; varying vec3 vWn;\n'+PAINTF+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+function houseWear(m,painted,{fac=0,shop=0}={}){ if(!m||m.userData.wear) return; m.userData.wear=true;
+  m.onBeforeCompile=sh=>{ sh.uniforms.uNz=NZ; if(shop) sh.uniforms.uShopGlow=SHOP_GLOW; sh.vertexShader='varying vec3 vWp; varying vec3 vWn;\n'+PAINTF+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       { vec4 wq=vec4(transformed,1.); vec3 wm=normal;
       #ifdef USE_INSTANCING
         wq=instanceMatrix*wq; wm=mat3(instanceMatrix)*wm;
@@ -1135,7 +1187,12 @@ function houseWear(m,painted){ if(!m||m.userData.wear) return; m.userData.wear=t
         ${painted?'housePaint(instanceMatrix[3].xz); vWall=step(.34,color.g)*step(color.g,.488)*step(color.r,color.g*1.35)*step(color.g*.6,color.b);':''}
       #endif
       }`);
-    sh.fragmentShader=WEARF+'varying vec3 vPaint; varying float vWall; varying float vBand;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    sh.fragmentShader=WEARF+'varying vec3 vPaint; varying float vWall; varying float vBand;\n'+(shop?'uniform float uShopGlow;\n':'')+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    vec2 wB=vec2(0.), wT=vec2(1.,0.); float wPic=0., wPl=1.;
+    ${shop?`
+    #ifdef USE_MAP
+      wPic=step(vMapUv.y,.6175)*step(.0005,vMapUv.y); wPl=step(vMapUv.x,.125)*step(.742,vMapUv.y)*step(vMapUv.y,.867);   // the painted pictures (shop insides, signs) keep their own colours
+    #endif`:''}
     { vec3 wn=normalize(vWn); float up=wn.y, lum=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)), paint=smoothstep(.05,.16,lum), y=vWp.y;
       vec2 th=normalize(vec2(-wn.z,wn.x)+vec2(1e-4,0.)); float u=dot(vWp.xz,th)+dot(vWp.xz,vec2(wn.x,wn.z))*.37, px=fwidth(u)+fwidth(y), nearK=1.-smoothstep(.02,.12,px), midK=1.-smoothstep(.12,.5,px);
       vec3 c=diffuseColor.rgb, earth=vec3(.30,.155,.085);
@@ -1143,15 +1200,47 @@ function houseWear(m,painted){ if(!m||m.userData.wear) return; m.userData.wear=t
         float bl=wn2(vec2(u*.45,y*.6))*.6+wn2(vec2(u*1.7+9.,y*1.9))*.4, gr=wn2(vec2(u,y)*22.)*.5+wn2(vec2(u,y)*55.)*.5;
         c=mix(c,vPaint*(c.g/.44)*(vBand>.5&&y<1.35?.42:1.),smoothstep(.5,.9,vWall)); c*=1.+(bl-.5)*.22*paint+(gr-.5)*.13*paint*nearK;
         float st=smoothstep(.55,.95,wn2(vec2(u*3.6,y*.16+3.)))*wn2(vec2(u*.6+4.,y*.3));  c*=1.-st*.42*paint*midK;
+        ${fac?'{ float l0=dot(c,vec3(.3,.6,.1)); c=mix(vec3(l0),c,.86)*vec3(.93,.87,.78); }':''}
+        float ow=wn2(vWp.xz*.035+11.), pk=paint*(1.-wPic)*wPl;                                                          // some streets are older than others
+        if(midK*pk>.01){ vec2 q=vec2(u,y);
+          float pn=wn2(q*vec2(.8,1.)+31.)*.5+wn2(q*3.1+3.)*.3+wn2(q*9.)*.2, lim=.83-.17*ow-.11*(1.-smoothstep(.2,1.6,y)), pe=smoothstep(lim,lim+.03,pn);   // paint fallen off, plaster showing
+          vec3 pl=mix(mix(c,vec3(.24,.21,.175),.7),mix(c,vec3(.29,.215,.15),.7),wn2(q*1.7+8.))*(.75+.5*gr); float bare=smoothstep(lim+.09,lim+.13,pn);
+          vec2 bq=vec2(u/.46+.5*mod(floor(y/.24),2.),y/.24), bf=abs(fract(bq)-.5); float jt=max(smoothstep(.45,.485,bf.x),smoothstep(.40,.47,bf.y)); pl=mix(pl,vec3(.21,.195,.175)*(.7+.6*gr)*(1.-.3*jt),bare);   // and the blocks under it
+          c=mix(c,pl,pe*pk*midK*.92); c*=1.-.4*pk*midK*smoothstep(lim-.03,lim,pn)*(1.-pe);
+          float tw=wn2(vec2(u*.55+5.,y*.35)); c=mix(c,c*vec3(.74,.70,.62),smoothstep(.5,.8,tw)*.55*pk);                                                           // dirt and old damp
+          c=mix(c,c*vec3(.42,.44,.38),smoothstep(.60,.85,wn2(vec2(u*1.3,y*.9+40.))*(.55+.6*ow))*.7*pk);                                                          // black mould
+          float ck=abs(wn2(q*vec2(1.3,.7)+wn2(q*5.)*.25+17.)-.5); c*=1.-.45*(1.-smoothstep(0.,.012,ck))*step(.55,wn2(q*.33+2.))*nearK*pk;                       // hairline cracks
+          if(nearK>.01){ vec2 e=vec2(.02,0.); float h0=wn2(q*7.)*.6+wn2(q*26.)*.4; wB=vec2(wn2((q+e.xy)*7.)*.6+wn2((q+e.xy)*26.)*.4-h0,wn2((q+e.yx)*7.)*.6+wn2((q+e.yx)*26.)*.4-h0)*nearK*pk*(.95+.8*pe); wT=th; } }
         float h=.22+.75*wn2(vec2(u*.9,7.))+.25*wn2(vec2(u*4.,2.)), sp=1.-smoothstep(0.,h,y-.05); c=mix(c,earth*(.65+.6*bl),sp*.62);
       } else if(up>.35&&y>2.3){                                        // roofs
         float a=wn2(vWp.xz*.42)*.6+wn2(vWp.xz*1.6+5.)*.4, r=smoothstep(.48,.78,a), g=wn2(vWp.xz*9.);
         c=mix(c,c*.45+vec3(.115,.052,.026),r*.6); c*=.9+.2*g*midK+.12*(a-.5);
       } else if(up>.35){ float d=wn2(vWp.xz*1.1)*.6+wn2(vWp.xz*5.)*.4; c=mix(c,earth*1.1,smoothstep(.3,.8,d)*.5); }   // floors and steps
-      diffuseColor.rgb=c; }`); };
-  m.customProgramCacheKey=()=>'house-wear2'+!!painted; m.needsUpdate=true; }
-const WEAR_KEYS=['bungalow','storey','house','dup1','dup2','dup3','dup4','dup5','faceme','zinc','wood','school1','school2','sgate','clinic','hospital','uni','hotel','flats3','flats4','shops1','shops2','warehouse','church','mosque','bank','station'];
+      diffuseColor.rgb=mix(c,diffuseColor.rgb*.94,wPic*.8); }`)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      normal=normalize(normal-(viewMatrix*vec4(wT.x*wB.x,wB.y,wT.y*wB.x,0.)).xyz);`)
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>'+(shop?`
+      #ifdef USE_MAP
+        totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.84,.6)*uShopGlow*step(vMapUv.y,.4219)*step(.0005,vMapUv.y)*.5;   // the bulb inside, after dark
+      #endif`:'')); };
+  m.customProgramCacheKey=()=>'house-wear4'+!!painted+fac+shop; m.needsUpdate=true; }
+const WEAR_KEYS=['bungalow','storey','house','dup1','dup2','dup3','dup4','dup5','faceme','zinc','wood','school1','school2','sgate','clinic','hospital','uni','hotel','flats3','flats4','warehouse','church','mosque','bank','station'];
 for(const k of WEAR_KEYS) if(MODELS[k]){ const pt=PAINT_KEYS.has(k); houseWear(MODELS[k].mat,pt); houseWear(MODELS[k].mat1,pt); }
+for(const k of ['resi','oldmid','office','fence','roof']) houseWear(MAT[k],false,{fac:1});   // the plain blocks and walls too
+/* the roadside shops and kiosks (Documents: tools made in Blender) share one picture sheet: 8 shop insides, 16 signs, surfaces */
+const SHOP_KEYS=['shops1','shops1b','shops2','shops2b','rk0','rk1','rk2','rk3','rk4'], SHEETS=[], SHEET=(f,cb)=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; SHEETS.push(new THREE.TextureLoader().loadAsync(k?p+'?v='+k:p).then(t=>{ t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=maxAniso; cb(t); }).catch(e=>console.warn('picture sheet',f,e))); };
+const SHOP_MAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide}); houseWear(SHOP_MAT,false,{shop:1});
+for(const k of SHOP_KEYS) if(MODELS[k]){ MODELS[k].mat=SHOP_MAT; if(MODELS[k].geo1) MODELS[k].mat1=SHOP_MAT; }
+if(MODELS.shops1){ MODELS.shops1.W=20.7; MODELS.shops1.D=10.36*20.7/20.72; } if(MODELS.shops2){ MODELS.shops2.W=20.5; MODELS.shops2.D=10.26*20.5/20.46; }   // (the plots were shared out with these sizes)
+const BOLA_MAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide}); for(const k of ['mk_bola','mk_bola2']) if(MODELS[k]){ MODELS[k].mat=BOLA_MAT; if(MODELS[k].geo1) MODELS[k].mat1=BOLA_MAT; }
+SHEET('bola_atlas.jpg',t=>{ BOLA_MAT.map=t; BOLA_MAT.needsUpdate=true; });
+SHEET('shops_atlas.jpg',t=>{ SHOP_MAT.map=t; SHOP_MAT.needsUpdate=true;
+  // the plain shops at the corner plots: the same insides, shutters and signs on their street wall
+  const im=t.image, S=Math.min(2048,Q.tex*2), H2=S/4, w=S/4, F=H2*.25, [c,g]=cv(S,H2), [e,ge]=cv(S,H2), U=[0,-1,3,5], wall=['#7a3b2c','#2f5f86','#3d6b46','#8a7a58'], cell=(i,x,y,W2,H3)=>g.drawImage(im,(i%8)*256+3,1264+Math.floor(i/8)*256+3,250,250,x,y,W2,H3); ge.fillStyle='#000'; ge.fillRect(0,0,S,H2);
+  U.forEach((p,k)=>{ const x=k*w, q=w*.07; g.fillStyle=wall[k]; g.fillRect(x,0,w,H2); g.fillStyle='rgba(0,0,0,.28)'; g.fillRect(x,H2*.02,w,F*.06); g.fillRect(x,F*.72,w,F*.05);   // (the shop's own sign hangs above)
+    if(p<0) cell(1,x+q,F,w-2*q,H2-F); else { g.drawImage(im,(p%4)*512+3,Math.floor(p/4)*432+3,506,426,x+q,F,w-2*q,H2-F); ge.globalAlpha=.62; ge.drawImage(c,x+q,F,w-2*q,H2-F,x+q,F,w-2*q,H2-F); ge.globalAlpha=1; }
+    const sh=g.createLinearGradient(0,F,0,F+H2*.16); sh.addColorStop(0,'rgba(0,0,0,.75)'); sh.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=sh; g.fillRect(x+q,F,w-2*q,H2*.16); cell(3,x,F*.86,w,F*.34); g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(x,F*1.2,w,2); });
+  for(const [tex,cn] of [[T.shop.map,c],[T.shop.em,e]]){ tex.dispose(); tex.image=cn; tex.needsUpdate=true; } });
 const HOUSES=!!(MODELS.bungalow&&MODELS.storey&&MODELS.house&&MODELS.station);
 const TREES={}; for(const r of await Promise.allSettled(treeJobs)) if(r.status==='fulfilled') TREES[r.value[0]]=r.value[1];
 // each tree is one picture that turns to face you and shows the side of the real tree you are looking at (one draw call per kind)
@@ -1490,7 +1579,9 @@ function obBuilding(b,o={}){ const hw=b.w/2, hd=b.d/2, K=bCorners(b), type=o.typ
 // a kiosk: a painted container shop with a sloping zinc roof (POS, recharge cards, pure water)
 const KIOSK_COL=['#2f7bbf','#d23c2c','#f2b705','#1f8a5c','#e8e1d4','#7a4fb0','#e46b1e'];
 const KIOSKS=[];   // (for the pure water hawkers: where to buy a bag)
-function obKiosk(b){ KIOSKS.push({x:b.cx,z:b.cz,c:b.c,s:b.s,hw:b.w/2,hd:b.d/2}); const hw=b.w/2, hd=b.d/2, K=bCorners(b), h=rr(2.4,2.9), col=new THREE.Color(pick(KIOSK_COL)); obWalls(A.fence,K,0,h,3,3,0,0,col);
+function obKiosk(b){ KIOSKS.push({x:b.cx,z:b.cz,c:b.c,s:b.s,hw:b.w/2,hd:b.d/2}); const hw=b.w/2, hd=b.d/2, K=bCorners(b), h=rr(2.4,2.9), col=new THREE.Color(pick(KIOSK_COL));
+  { const n=Math.sin(b.cx*12.9898+b.cz*78.233)*43758.5453, k='rk'+Math.floor((n-Math.floor(n))*4.999); if(MODELS[k]){ const f=FACE_DIR(b); addHouse(k,b.cx,b.cz,Math.atan2(f[0],f[1]),clamp(frontLen(b)/4.3,.72,1.35),h/2.65,clamp(depthLen(b)/3.4,.78,1.3)); addOB(b.cx,b.cz,hw,hd,b.ang,h+.4); return; } }
+  obWalls(A.fence,K,0,h,3,3,0,0,col);
   const zc=new THREE.Color('#c9b8a6'), W3=(u,y,v)=>[b.cx+b.c*u-b.s*v,y,b.cz+b.s*u+b.c*v], oh=.35;
   A.zinc.quad(W3(-hw-oh,h+.35,-hd-oh),W3(-hw-oh,h+.35,hd+oh),W3(hw+oh,h-.05,hd+oh),W3(hw+oh,h-.05,-hd-oh),[0,1,0],[[0,0],[1,0],[1,1],[0,1]],zc);
   addOB(b.cx,b.cz,hw,hd,b.ang,h+.4); }
@@ -1652,10 +1743,12 @@ function houseSkirts(){ const L=[], EDGE=1.5; for(const k in houseInst){ const M
   L.forEach(([x,z,ry,hw,hd],i)=>{ o.position.set(x,.02,z); o.rotation.y=ry; o.scale.set(hw+EDGE,1,hd+EDGE); o.updateMatrix(); im.setMatrixAt(i,o.matrix); }); im.frustumCulled=false; im.layers.set(1); im.renderOrder=-1; scene.add(im); }
 if(HOUSES) houseSkirts();
 if(HOUSES){ const farC={bungalow:['#ece6da','#8e3125'],storey:['#ece6da','#4b555c'],house:['#ece6da','#3e5f6f'],dup1:['#ece9e2','#8f8a84'],dup2:['#ece2cc','#4e3427'],dup3:['#e3dfd8','#4f5458'],dup4:['#e6d2ab','#b0552f'],dup5:['#ece9e2','#8f8a84'],faceme:['#d6d9c0','#9aa1a4'],zinc:['#85725f','#7b6250'],wood:['#7f6448','#8a7a6a'],school2:['#e6dcbd','#8a8f8f'],school1:['#e6dcbd','#8a8f8f'],hospital:['#e9e9e5','#8f8a84'],clinic:['#e9e9e5','#6c7a74'],uni:['#ddd5c4','#8f8a84'],flats3:['#e3dccb','#8f8a84'],flats4:['#e3dccb','#7a3a2a'],shops1:['#d9d1c0','#8e9292'],shops2:['#d9d1c0','#8f8a84'],warehouse:['#b4b8ba','#a7acae'],church:['#ebe5d8','#4d5a63'],mosque:['#ebe7dc','#2f8a5a'],bank:['#cfc8bc','#8f8a84']};   // walls and roof of the Blender houses (tools/blender_houses.py)
-  for(const key in houseInst){ const M=MODELS[key], fc=farC[key]||['#ddd','#777'], lv=[{geo:M.geo,mat:M.mat,dist:Q.lod0,shadow:true}];
+  const drawInst={...houseInst}; for(const k of ['shops1','shops2']) if(houseInst[k]&&MODELS[k+'b']){ const odd=h=>{ const n=Math.sin(h.x*4.1+h.z*9.7)*9127.31; return n-Math.floor(n)<.5; }; drawInst[k]=houseInst[k].filter(h=>!odd(h)); drawInst[k+'b']=houseInst[k].filter(odd); }   // two looks for each row of shops
+  for(const [k,c] of Object.entries({shops1b:farC.shops1,shops2b:farC.shops2,rk0:['#a5301e','#8b7f76'],rk1:['#2c5f94','#8b7f76'],rk2:['#8d8378','#8b7f76'],rk3:['#b98c17','#8b7f76'],rk4:['#2f6b45','#8b7f76']})) farC[k]=c;
+  for(const key in drawInst){ if(!drawInst[key].length) continue; const M=MODELS[key], fc=farC[key]||['#ddd','#777'], lv=[{geo:M.geo,mat:M.mat,dist:Q.lod0,shadow:true}];
     if(M.geo1) lv.push({geo:M.geo1,mat:M.mat1,dist:Math.max(Q.lod0+30,Q.draw*.55),shadow:false});
     lv.push({geo:farBox(M,fc[0],fc[1]),mat:PAINT_KEYS.has(key)?FAR_PAINT:FAR_MAT,dist:Q.draw+40,shadow:false});
-    new CullSet(lv,houseInst[key].map(h=>({x:h.x,y:0,z:h.z,ry:h.ry,sx:h.sx,sy:h.sy,sz:h.sz,col:h.col})),{shadowDist:Q.shR,name:key}); } }
+    new CullSet(lv,drawInst[key].map(h=>({x:h.x,y:0,z:h.z,ry:h.ry,sx:h.sx,sy:h.sy,sz:h.sz,col:h.col})),{shadowDist:Q.shR,name:key}); } }
 /* ================= Blender sets: whole places made in the user's Blender ("Naija Ground"), exported by
    tools/blender_rooms/ng_game_export.py with their own materials (Draco + WebP). Each loads when you come near.
    The meshes are merged per material (few draw calls); small things (seats, plants, bags, signs) form a "detail" layer that is
@@ -2129,7 +2222,7 @@ function walkY(x,z,y=0){ for(const fb of FOOTB){ const ox=x-fb.cx, oz=z-fb.cz; i
 /* ================= billboards =================
    Big roadside billboards (assets/models/billboard.glb) along the main roads, angled to the traffic, each with an ad of
    the city; they light up at night. One drawing for all the frames and one per ad. (If the model can't load, simple boards.) */
-const billboardMats=[];
+const billboardMats=[], ADBRD={};
 { const ADS=[texBillboard('LAGOS NO DEY CARRY LAST','Eko o ni baje · Since forever','#0f6e78','#16a06b','#ffffff'),texBillboard('NAIJA STREETS','The city is yours · Coming soon','#111111','#3a2412','#F2B705'),
     texBillboard('JOLLOF FRIDAY','Mama Put · Agege Motor Road · Open till late','#c0392b','#e8590c','#fff3bf'),texBillboard('MUSHIN NO DEY SLEEP','Ojuwoye market · Open every day','#5f3dc4','#e64980','#fff3bf'),
     texBillboard('OYA RIDE','Book am for your phone · Lagos rides, sharp sharp','#F2B705','#e8590c','#0E1014'),texBillboard('SHARP SHARP BANK','Send money, no wahala · Open your account today','#1c3d8f','#0b7285','#ffffff')];
@@ -2151,9 +2244,9 @@ const billboardMats=[];
     const K=11.5/(y1-y0), cz=(fz0+fz1)/2;   // 11.5 m tall; the board's face on the local x=0 plane, centred; base on the ground
     const geo=list=>{ const pos=[], uv=[]; for(const t of list){ for(let k=0;k<9;k+=3) pos.push((t.p[k]-fx0)*K,(t.p[k+1]-y0)*K,(t.p[k+2]-cz)*K); uv.push(...t.uv); }
       const G=new THREE.BufferGeometry(); G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); G.computeVertexNormals(); return G; };
-    const frameG=geo(tris.filter(t=>!face.includes(t))), faceG=geo(face);
+    const frameG=geo(tris.filter(t=>!face.includes(t))), faceG=geo(face); ADBRD.G=frameG; ADBRD.F=[fz0,fz1].map(v=>(v-cz)*K); ADBRD.Y=[Math.min(...face.flatMap(t=>[t.p[1],t.p[4],t.p[7]])),Math.max(...face.flatMap(t=>[t.p[1],t.p[4],t.p[7]]))].map(v=>(v-y0)*K); ADBRD.leg=[(px-fx0)*K,(pz-cz)*K]; ADBRD.sites=sites;
     if(map) map.colorSpace=THREE.SRGBColorSpace;
-    const frameM=new THREE.MeshStandardMaterial({map,roughness:.6,metalness:.35}), place=(it,M)=>{ const th=Math.atan2(it.cz,-it.cx); _q.setFromAxisAngle(_yA,th); _p.set(it.x,0,it.z); _s.set(1,1,1); M.compose(_p,_q,_s); };
+    const frameM=new THREE.MeshStandardMaterial({map,roughness:.6,metalness:.35}); ADBRD.M=frameM; const place=(it,M)=>{ const th=Math.atan2(it.cz,-it.cx); _q.setFromAxisAngle(_yA,th); _p.set(it.x,0,it.z); _s.set(1,1,1); M.compose(_p,_q,_s); };
     const fr=new THREE.InstancedMesh(frameG,frameM,sites.length); fr.castShadow=true; fr.receiveShadow=true; sites.forEach((it,i)=>{ place(it,_m); fr.setMatrixAt(i,_m); }); fr.computeBoundingSphere(); scene.add(fr);
     ADS.forEach((t,k)=>{ const its=sites.filter(it=>it.ad===k); if(!its.length) return; t.repeat.set(1/(uu1-uu0),1/(vv1-vv0)); t.offset.set(-uu0/(uu1-uu0),-vv0/(vv1-vv0));
       const m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:0,roughness:.5}); billboardMats.push(m);
@@ -3367,7 +3460,7 @@ function updateEnv(dt,force=false){
   ENV.lamp=Math.max(mixK('lamp',dw,nw), dark>.55?2.4*(dark-.55)/.45:0); ENV.win=Math.max(mixK('win',dw,nw),dark*.9); ENV.sign=Math.max(mixK('sign',dw,nw),dark*.6);
   ENV.head=Math.max(mixK('head',dw,nw),dark*2); ENV.tail=Math.max(mixK('tail',dw,nw),dark*1.6); ENV.spot=Math.max(mixK('spot',dw,nw),dark*120); ENV.night=nw>.5;
   for(const k of FAC_KEYS) MAT[k].emissiveIntensity=Math.min(1.25,ENV.win)*(k==='shop'?.38:k==='oldmid'||k==='resi'?.7:1); MAT.sign.emissiveIntensity=ENV.sign*.8;
-  fillLight.intensity=Math.max(0,(Math.max(nw,lo)*.9+w.dim*.35*(1-dw))*7); for(const m of billboardMats) m.emissiveIntensity=ENV.sign*.9;
+  fillLight.intensity=Math.max(0,(Math.max(nw,lo)*.9+w.dim*.35*(1-dw))*7); for(const m of billboardMats) m.emissiveIntensity=ENV.sign*.9; SHOP_GLOW.value=ENV.sign;
   { const lift=fillLight.intensity/7; for(const m of HERO_MATS) m.emissiveIntensity=lift*.32; HUMAN_MAT.emissiveIntensity=lift*.14; }
   lampHeadMat.emissiveIntensity=ENV.lamp; EXPWAY_HEAD.emissiveIntensity=ENV.lamp*1.4; POOLS.off=!(ENV.lamp>1);
   CM.head.emissiveIntensity=ENV.head; CM.tail.emissiveIntensity=ENV.tail; APT.doorMesh.material.emissiveIntensity=Math.min(1.2,ENV.win*.8);
@@ -4373,7 +4466,7 @@ function updateWorld(dt){ WU.time.value=(WU.time.value+dt*.6)%1000; if(WU._n){ W
     const c=_shC.set(fo.x,0,fo.z), a=Math.round(c.dot(R)/tex)*tex, b=Math.round(c.dot(U)/tex)*tex, d=c.dot(L);
     c.copy(R).multiplyScalar(a).addScaledVector(U,b).addScaledVector(L,d); sun.target.position.copy(c); sun.position.copy(c).addScaledVector(L,260); }
   aviMat.emissiveIntensity=ENV.lamp>.3?(Math.sin(T0*3)>.2?3:.3):.6;
-  PH_MAT.wet.opacity=.62+.38*ENV.wet; PH_MAT.wet.roughness=.22-.18*ENV.wet; PH_MAT.dry.color.setScalar(1-ENV.wet*.25);
+  for(const S of [PH_MAT,PH_EARTH]) S.dry.color.setScalar(1-ENV.wet*.3);
   APT.ring.material.opacity=.45+.35*Math.sin(T0*3); APT.ring.scale.setScalar(1+.08*Math.sin(T0*3)); doorMarksTick(dt); }
 const _up=new THREE.Vector3(0,1,0); const _shL=new THREE.Vector3(), _shR=new THREE.Vector3(), _shU=new THREE.Vector3(), _shC=new THREE.Vector3();
 // Low quality has no real-time sun shadows; soft dark spots under people and vehicles keep them standing on the ground
@@ -11321,6 +11414,32 @@ CLOCK.keepSynced(5);
 updateEnv(0,true);
 // every shader the town needs is built while the loading bar is still up (in the background where the browser can), not in
 // the first seconds of play
+{ const rnd=mulberry32(20261222), adM=new THREE.MeshStandardMaterial({roughness:.6,color:0xb9b4aa}), adM2=adM.clone(), P=[],U=[],P2=[],U2=[],FP=[],FN=[],FC=[], put=[];
+  const okAt=(x,z,r)=>onLand(x,z,2)&&!roadAt(x,z,r)&&!resolveCircle({x,z},r)&&railD(x,z)>6&&!EST.in(x,z,10)&&!inLuxP(x,z,3)&&!sportOff(x,z)&&!inDen(x,z)&&Math.hypot(x-HOME.cx,z-HOME.cz)>16&&!PLACES.some(p=>p.door&&Math.hypot(p.door.x-x,p.door.z-z)<4+r)&&!GATES.some(g=>Math.hypot(g.x-x,g.z-z)<4+r);
+  const face=(P,U,x,z,rx,rz,hw,y0,y1,ad,o)=>{ const nx=-rz, nz=rx, a=[x-rx*hw+nx*o,z-rz*hw+nz*o], b=[x+rx*hw+nx*o,z+rz*hw+nz*o], u0=(ad%2)/2+.002, u1=u0+.496, v0=Math.floor(ad/2)/6+.002, v1=v0+1/6-.004;   // read from the side its normal points to
+    P.push(a[0],y0,a[1],b[0],y0,b[1],b[0],y1,b[1],a[0],y0,a[1],b[0],y1,b[1],a[0],y1,a[1]); U.push(u0,v1,u1,v1,u1,v0,u0,v1,u1,v0,u0,v0); };
+  const bar=(x,z,rx,rz,hw,hd,y0,y1,c)=>{ const nx=-rz, nz=rx, q=(u,v)=>[x+rx*u+nx*v,z+rz*u+nz*v], K=[q(-hw,-hd),q(hw,-hd),q(hw,hd),q(-hw,hd)], tri=(a,b,d,n)=>{ FP.push(...a,...b,...d); for(let i=0;i<3;i++){ FN.push(...n); FC.push(...c); } };
+    for(let i=0;i<4;i++){ const a=K[i], b=K[(i+1)%4], n=[(b[1]-a[1]),0,-(b[0]-a[0])], L=Math.hypot(n[0],n[2])||1; n[0]/=L; n[2]/=L; tri([a[0],y0,a[1]],[a[0],y1,a[1]],[b[0],y1,b[1]],n); tri([a[0],y0,a[1]],[b[0],y1,b[1]],[b[0],y0,b[1]],n); }
+    const t=K.map(k=>[k[0],y1,k[1]]); tri(t[0],t[3],t[2],[0,1,0]); tri(t[0],t[2],t[1],[0,1,0]); };
+  let nAd=0; const nextAd=()=>(nAd++*5)%12, spot=(list,off,r,gap,want,tries)=>{ const out=[]; for(let i=0;i<tries&&out.length<want;i++){ const e=list[Math.floor(rnd()*list.length)]; if(!e||e.br||e.len<30) continue; const A0=nodes[e.a], t=12+rnd()*(e.len-24), sd=rnd()<.5?-1:1, o=e.hw+off, x=A0.x+e.fx*t-e.fz*o*sd, z=A0.z+e.fz*t+e.fx*o*sd; if(!okAt(x,z,r)||put.some(q=>Math.hypot(q[0]-x,q[1]-z)<gap)) continue; put.push([x,z]); out.push({x,z,e,sd}); } return out; };
+  for(const q of ADBRD.sites||[]) put.push([q.x,q.z]);
+  // big boards on the main roads
+  if(ADBRD.G){ const S=spot(ROADS.filter(e=>e.c<=4),3.4,1.4,95,46,1800), im=new THREE.InstancedMesh(ADBRD.G,ADBRD.M,Math.max(1,S.length)); im.castShadow=true; im.receiveShadow=true; const yA=new THREE.Vector3(0,1,0), [ly0,ly1]=ADBRD.Y, hw=(ADBRD.F[1]-ADBRD.F[0])/2;
+    S.forEach((q,i)=>{ const nx=q.e.fz*q.sd, nz=-q.e.fx*q.sd, tw=(rnd()<.5?-1:1)*(.55+rnd()*.3), cx=nx*Math.cos(tw)-nz*Math.sin(tw), cz=nx*Math.sin(tw)+nz*Math.cos(tw), th=Math.atan2(cz,-cx); _q.setFromAxisAngle(yA,th); _p.set(q.x,0,q.z); _s.set(1,1,1); _m.compose(_p,_q,_s); im.setMatrixAt(i,_m);
+      face(P,U,q.x,q.z,cz,-cx,hw,ly0,ly1,nextAd(),.05); const [lx,lz]=ADBRD.leg, wx=q.x+lx*Math.cos(th)+lz*Math.sin(th), wz=q.z-lx*Math.sin(th)+lz*Math.cos(th); addCol({x0:wx-.6,x1:wx+.6,z0:wz-.6,z1:wz+.6,h:12}); });
+    im.computeBoundingSphere(); scene.add(im); ADBRD.big=S.length; }
+  // small boards on two legs along the streets, printed on both sides
+  { const S=spot(ROADS.filter(e=>e.c>=3&&e.c!==8),2.1,1.35,45,260,6000), pole=[.045,.047,.05], rim=[.07,.06,.055];
+    for(const q of S){ const k=.9+rnd()*.35, hw=1.28*k, H1=2*hw*.375, y0=1.75, a=(rnd()-.5)*.5, dx=q.e.fz*Math.cos(a)-q.e.fx*Math.sin(a), dz=-q.e.fx*Math.cos(a)-q.e.fz*Math.sin(a);   // across the street, so drivers can read it
+      face(P2,U2,q.x,q.z,dx,dz,hw,y0,y0+H1,nextAd(),.045); face(P2,U2,q.x,q.z,-dx,-dz,hw,y0,y0+H1,nextAd(),.045); bar(q.x,q.z,dx,dz,hw+.05,.035,y0-.05,y0+H1+.05,rim);
+      for(const u of [-hw*.8,hw*.8]){ bar(q.x+dx*u,q.z+dz*u,dx,dz,.045,.045,0,y0,pole); const x=q.x+dx*u, z=q.z+dz*u; addCol({x0:x-.1,x1:x+.1,z0:z-.1,z1:z+.1,h:3}); } } ADBRD.small=S.map(q=>[q.x,q.z]); }
+  const mk=(P,U,m,sh)=>{ if(!P.length) return; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); if(U) g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2)); else { g.setAttribute('normal',new THREE.Float32BufferAttribute(FN,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(FC,3)); } if(U) g.computeVertexNormals(); g.computeBoundingSphere(); const o=new THREE.Mesh(g,m); o.castShadow=sh; o.receiveShadow=true; scene.add(o); };
+  mk(P,U,adM,false); mk(P2,U2,adM2,false); mk(FP,null,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.3,side:THREE.DoubleSide}),true);
+  SHEET('ads.jpg',t=>{ adM.map=adM2.map=t; adM.color.set(0xffffff); adM2.color.set(0xffffff); adM.emissiveMap=t; adM.emissive.set(0xffffff); adM.emissiveIntensity=0; adM.needsUpdate=adM2.needsUpdate=true; billboardMats.push(adM); });
+  // rubbish on the local streets: heaps by the earth roads, and drums with small heaps
+  for(const [key,want,off,r,gap] of [['mk_bola',70,3.3,2.5,110],['mk_bola2',200,2.5,1.65,48]]) if(MODELS[key]){ const S=spot(ROADS.filter(e=>(e.cond==='dirt'||e.cond==='bad')&&e.c!==8),off,r,gap,want,5000), L=S.map(q=>{ const sc=.8+rnd()*.35, ry=Math.atan2(-q.e.fz*-q.sd,q.e.fx*-q.sd)+(rnd()-.5)*.7, b=key==='mk_bola'?[2.0,1.5,1]:[1.3,1,.8]; addOB(q.x,q.z,b[0]*sc,b[1]*sc,-ry,b[2]); BOLAS.push({x:q.x,z:q.z,m:key}); return {x:q.x,y:0,z:q.z,ry,sc}; });
+    if(L.length) new CullSet(modelLevels(MODELS[key],Q.lod0*.6,Q.draw*.6),L,{shadowDist:Q.shR,name:'street '+key}); } }
+await Promise.race([Promise.all(SHEETS),new Promise(r=>setTimeout(r,5000))]);   // so nothing has to be worked out again once you play
 { const hid=[rain,stars,poolMesh,clouds].filter(o=>o&&!o.visible); for(const o of hid) o.visible=true; try{ await renderer.compileAsync(scene,camera); }catch(e){ renderer.compile(scene,camera); } for(const o of hid) o.visible=false; } try{ await renderer.compileAsync(INT.scene,camera); }catch(e){ renderer.compile(INT.scene,camera); }
 { const rt=new THREE.WebGLRenderTarget(64,64); renderer.setRenderTarget(rt); renderer.render(INT.scene,camera); renderer.setRenderTarget(null); rt.dispose(); }
 /* Things people put on their houses: a black water tank on an iron stand beside the wall, a satellite dish on the roof, AC boxes on the side
