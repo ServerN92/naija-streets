@@ -16,8 +16,12 @@ export function createHome(A) {
   const DELIVER_MS = 3 * 60e3, SHOP_MS = 5 * 60e3, MAX_ITEMS = 150, MAX_ALL = 300;
   const appPrice = it => Math.round(it.price * 1.2 / 500) * 500, delFee = it => Math.round((15000 + it.price * .08) / 500) * 500, appTotal = it => appPrice(it) + delFee(it);
   const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury' };
-  const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; return l; };
-  const r2 = v => Math.round(v * 100) / 100;
+  const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; if (!l.paint || typeof l.paint !== 'object') l.paint = {}; if (!Array.isArray(l.tok)) l.tok = []; if (!Array.isArray(l.tokb)) l.tokb = []; return l; };
+  // your store is one invisible place on the phone: what you pack in one house can come out in another (kept per house in the record, as before)
+  const stored = () => { const st = L().store, ok = new Set(A.houses().map(h => h.id)); return Object.entries(st).filter(([k]) => ok.has(k)).flatMap(([, x]) => x); };
+  const takeStored = (id, first) => { const st = L().store; for (const k of [first, ...Object.keys(st)]) { const i = (st[k] || []).indexOf(id); if (i >= 0) { st[k].splice(i, 1); if (!st[k].length) delete st[k]; return k; } } return null; };
+  const putStored = (id, house) => { const st = L().store; const k = (st[house] || []).length < 200 ? house : A.houses().map(h => h.id).find(q => (st[q] || []).length < 200); if (!k) return false; (st[k] = st[k] || []).push(id); return true; };
+  const r2 = v => Math.round(v * 100) / 100, { PAINTS, FINISHES } = A.interior, IN = A.interior.createInterior(A), RUG_Y = .018;
 
   // ---------------------------------------------------------------- the catalogue and the models
   function loadCat() {
@@ -88,7 +92,7 @@ export function createHome(A) {
   }
   async function spawn(ctx, rec) {
     const it = H.by[rec[0]]; if (!it) return null; let tpl; try { tpl = await model(it.id); } catch (e) { return null; } if (H.cur !== ctx) return null;
-    const o = tpl.clone(true); o.position.set(rec[2], it.kind === 'rug' ? .004 : 0, rec[3]); o.rotation.y = rec[4]; ctx.R.homeG.add(o);
+    const o = tpl.clone(true); o.position.set(rec[2], it.kind === 'rug' ? RUG_Y : 0, rec[3]); o.rotation.y = rec[4]; ctx.R.homeG.add(o);
     const I = { id: it.id, it, o, x: rec[2], z: rec[3], r: rec[4], fl: rec[1] }; o.traverse(m => { m.userData.home = I; }); ctx.items.push(I); restamp(ctx, DM.drag && DM.drag.I); return I;
   }
   function saveLayout(ctx) {
@@ -105,6 +109,7 @@ export function createHome(A) {
     if (R.grid && ctx.base) R.grid.grid.set(ctx.base);
     H.cur = ctx; const M = R.marks || {};
     if (ctx.kind === 'est') {
+      IN.dress(R, ctx.info, ctx.fl, L().paint[ctx.house]);
       R.label = `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down'), 1.3);
@@ -155,13 +160,13 @@ export function createHome(A) {
   function nearValid(ctx, I, x, z, r) { if (canPlace(ctx, I, x, z, r)) return { x, z }; for (let d = .25; d < 8; d += .25) for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; if (canPlace(ctx, I, px, pz, r)) return { x: px, z: pz }; } return null; }
   async function placeNew(id, at) {
     const ctx = H.cur; if (!ctx) return; const it = H.by[id]; if (!it) return; if (ctx.items.length >= MAX_ITEMS) { A.toast('The house don full! Pack something away first.'); return; }
-    const st = L().store[ctx.house] || [], i = st.indexOf(id); if (i < 0) return;
+    if (!stored().includes(id)) return;
     if (Object.values(L().deco).reduce((a, x) => a + x.length, 0) >= MAX_ALL) { A.toast(`You don put ${MAX_ALL} pieces for all your houses. Pack something away first.`, 3.5); return; }
     const probe = { it, x: 0, z: 0, r: DM.yaw + Math.PI }, r = Math.round(probe.r / (Math.PI / 4)) * (Math.PI / 4); const q = nearValid(ctx, probe, at.x, at.z, r);
     if (!q) { A.toast('No space for am here. Clear small space or try another room.', 3); return; }
-    st.splice(i, 1); const I = await spawn(ctx, [id, ctx.fl, r2(q.x), r2(q.z), r]); if (!I) { st.push(id); return; } saveLayout(ctx); select(I); DM.f = { x: q.x, z: q.z };
+    const from = takeStored(id, ctx.house); if (from == null) return; const I = await spawn(ctx, [id, ctx.fl, r2(q.x), r2(q.z), r]); if (!I) { putStored(id, from); return; } saveLayout(ctx); select(I); DM.f = { x: q.x, z: q.z };
   }
-  function packSel() { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); (L().store[ctx.house] = L().store[ctx.house] || []).push(I.id); select(null); restamp(ctx); saveLayout(ctx); A.toast(`${I.it.name} packed into your store.`, 2.4); }
+  function packSel() { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; if (!putStored(I.id, ctx.house)) { A.toast('Your store don full. Sell something for Tokunbo Market first.', 3); return; } ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); select(null); restamp(ctx); saveLayout(ctx); A.toast(`${I.it.name} packed into your store. You fit bring am out for any of your houses.`, 2.4); }
   function turnSel(d = 1) { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; const nr = I.r + d * Math.PI / 4; restamp(ctx, I); const q = nearValid(ctx, I, I.x, I.z, nr);
     if (!q || Math.hypot(q.x - I.x, q.z - I.z) > 1.2) { A.toast('E no fit turn there. Move am small first.', 2.2); restamp(ctx); return; }
     Object.assign(I, { x: q.x, z: q.z, r: nr }); I.o.position.set(q.x, I.o.position.y, q.z); I.o.rotation.y = nr; restamp(ctx); markFor(I); saveLayout(ctx); }
@@ -172,7 +177,7 @@ export function createHome(A) {
     select(null); if (opt.place) placeNew(opt.place, DM.f); else ui();
   }
   function dmEnd() {
-    const ctx = H.cur; if (!DM.on) return; DM.on = false; DM.drag = DM.pan = DM.pinch = null; DM.pts.clear(); select(null);
+    const ctx = H.cur; if (!DM.on) return; DM.on = false; DM.paint = null; DM.undo = null; DM.drag = DM.pan = DM.pinch = null; DM.pts.clear(); select(null);
     if (ctx) { ctx.R.sims = false; for (const w of ctx.R.walls || []) { w.k = 1; w.o.scale.y = 1; w.o.visible = true; } if (ctx.kind === 'flat') hideHigh(ctx, false); restamp(ctx); saveLayout(ctx);
       const P = A.player, k = DM.keep || { x: P.x, z: P.z, yaw: P.yaw }, q = ctx.R.nearFree ? ctx.R.nearFree(k.x, k.z) : k; Object.assign(P, { x: q.x, z: q.z, yaw: k.yaw, speed: 0 }); A.camState.yaw = k.yaw; }
     const rig = A.rigRoot(); if (rig) rig.visible = true; H.ui.dm.hidden = true; H.ui.arr.hidden = !ctx; document.body.classList.remove('homedm');
@@ -193,6 +198,7 @@ export function createHome(A) {
     if (!DM.on) return; e.preventDefault(); try { H.ui.pad.setPointerCapture(e.pointerId); } catch (_) {}
     DM.pts.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button });
     if (DM.pts.size === 2) { DM.drag = DM.pan = null; const [a, c] = [...DM.pts.values()]; DM.pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), ang: Math.atan2(c.y - a.y, c.x - a.x), dist: DM.dist, yaw: DM.yaw }; return; }
+    if (DM.paint) { DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false }; return; }
     const I = pickAt(e), f = floorAt(e);
     if (I && f && e.button !== 2) { select(I); restamp(H.cur, I); DM.drag = { I, ox: f.x - I.x, oz: f.z - I.z, x: I.x, z: I.z, moved: false }; return; }
     DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false };
@@ -214,8 +220,18 @@ export function createHome(A) {
     const D = DM.drag; if (D) { DM.drag = null; const ctx = H.cur, I = D.I;
       if (D.moved && !I.bad && D.nx != null) { I.x = D.nx; I.z = D.nz; saveLayout(ctx); } else if (D.moved) { I.o.position.set(I.x, I.o.position.y, I.z); A.toast('E no fit stay there. Find free floor.', 2); }
       I.bad = false; restamp(ctx); markFor(I); return; }
+    if (DM.paint) { if (DM.pan && !DM.pan.moved) paintAt(e); DM.pan = null; return; }
     if (DM.pan && !DM.pan.moved && !pickAt(e)) select(null); DM.pan = null;
   }
+  // painting: pick a colour and a finish, then tap a wall (that wall) or the floor (the whole room)
+  function paintAt(e) {
+    const ctx = H.cur, p = DM.paint; if (!ctx || !ctx.R.dress) return; floorAt(e); const h = IN.pick(ctx.R, ray); if (!h) return;
+    const all = L().paint, P = all[ctx.house] = all[ctx.house] || {}, k = `${ctx.fl}:${h.room.id}`, old = { ...P }, v = p.c + p.f, whole = !h.side || p.all;
+    if (whole) { for (const q of Object.keys(P)) if (q === k || q.startsWith(k + ':')) delete P[q]; if (p.c) P[k] = v; } else if (p.c) P[k + ':' + h.side] = v; else delete P[k + ':' + h.side];
+    if (Object.keys(P).length > 160) { all[ctx.house] = old; A.toast('Too many colours for one house. Paint whole rooms.', 3); return; }
+    DM.undo = (DM.undo || []).slice(-19); DM.undo.push([ctx.house, old]); if (!Object.keys(P).length) delete all[ctx.house]; IN.repaint(ctx.R.dress, all[ctx.house]); A.save(); ui();
+  }
+  function paintUndo() { const ctx = H.cur, u = (DM.undo || []).pop(); if (!u || !ctx || u[0] !== ctx.house) return; const all = L().paint; if (Object.keys(u[1]).length) all[u[0]] = u[1]; else delete all[u[0]]; IN.repaint(ctx.R.dress, all[u[0]]); A.save(); ui(); }
   function onWheel(e) { if (!DM.on) return; e.preventDefault(); DM.dist = Math.max(4, Math.min(16, DM.dist * (e.deltaY > 0 ? 1.1 : .91))); }
 
   // ---------------------------------------------------------------- the buttons
@@ -228,6 +244,8 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
 #homeDM .bar button.ok{background:#2fbf71;color:#08130c;border:0}#homeDM .bar button:disabled{opacity:.4}
 #homeDM .hint{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(14,16,20,.75);color:#fff;border-radius:10px;padding:6px 12px;font:600 13px system-ui,sans-serif;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #homeDM .store{display:flex;gap:8px;overflow-x:auto;max-width:94vw;padding:6px;background:rgba(14,16,20,.82);border-radius:14px}
+#homeDM .store.paint{flex-direction:column;gap:6px;align-items:center;overflow:visible}#homeDM .store.paint .fins,#homeDM .store.paint .sws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:620px}#homeDM .store.paint .fin{width:auto;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:13px}#homeDM .store.paint .fin.on{background:#F2B705;color:#0E1014}#homeDM .store.paint .sw{width:32px;height:32px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.35);font-size:16px}#homeDM .store.paint .sw.on{border-color:#F2B705;box-shadow:0 0 0 2px #F2B705}#homeDM .store.paint .pn{color:#fff;font:600 12px system-ui,sans-serif}
+@media (max-height:520px),(max-width:560px){#homeDM .store.paint .fins,#homeDM .store.paint .sws{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:min(620px,90vw);padding:2px;scrollbar-width:none}#homeDM .store.paint .fin,#homeDM .store.paint .sw{flex:0 0 auto}#homeDM .store.paint .pn{display:none}}
 #homeDM .store b{display:block;color:#b4532a;font-size:11px}#homeDM .store button{flex:0 0 auto;width:84px;background:#fff;border:0;border-radius:10px;padding:4px;font:600 11px system-ui,sans-serif;color:#111}#homeDM .store i{display:block;width:76px;height:76px;margin:0 auto 2px}`;
   { const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -240,12 +258,19 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   for (const ev of ['pointerdown', 'pointerup', 'click', 'touchstart']) for (const n of [H.ui.bar, H.ui.store]) n.addEventListener(ev, e => e.stopPropagation(), { passive: ev !== 'touchstart' });
   let storeOpen = false;
   function ui() {
-    if (!H.cur) return; const sel = DM.sel, st = L().store[H.cur.house] || [];
+    if (!H.cur) return; const sel = DM.sel, st = stored();
     H.ui.hint.textContent = sel ? `${sel.it.name}: drag to move it` : (A.touch() ? 'Drag the floor to look around · two fingers to turn and zoom · tap a piece to pick it' : 'Drag the floor to look around · right-drag to turn · wheel to zoom · click a piece to pick it');
     H.ui.bar.textContent = '';
     const b = (t, fn, cls, off) => { const x = el('button', cls || null, t); x.type = 'button'; x.disabled = !!off; x.addEventListener('click', e => { e.stopPropagation(); fn(); }); H.ui.bar.append(x); return x; };
     if (storeOpen === 'store' && !st.length) storeOpen = false;
+    if (DM.paint) { const p = DM.paint; storeOpen = false; H.ui.hint.textContent = p.c ? 'Tap a wall to paint it · tap the floor to paint the whole room · drag to look around' : 'Tap a wall or the floor to put back the first colour';
+      b(p.all ? '▣ Whole room' : '▢ One wall', () => { p.all = !p.all; ui(); }); b('↶ Undo', paintUndo, null, !(DM.undo && DM.undo.length)); b('✓ Finish painting', () => { DM.paint = null; ui(); }, 'ok');
+      const W = H.ui.store, sl = W.querySelector('.sws'), sx = sl ? sl.scrollLeft : 0; W.textContent = ''; W.hidden = false; const row = el('div', 'fins'); FINISHES.forEach((n, i) => { const x = el('button', 'fin' + (p.f === i && p.c ? ' on' : ''), n); x.type = 'button'; x.addEventListener('click', e => { e.stopPropagation(); p.f = i; if (!p.c) p.c = PAINTS[0][1]; ui(); }); row.append(x); });
+      const sw = el('div', 'sws'); for (const [n, c] of [...PAINTS, ['First colour', '']]) { const x = el('button', 'sw' + (p.c === c ? ' on' : '')); x.type = 'button'; x.title = n; x.setAttribute('aria-label', n); if (c) x.style.background = '#' + c; else x.textContent = '↺'; x.addEventListener('click', e => { e.stopPropagation(); p.c = c; ui(); }); sw.append(x); }
+      const nm = PAINTS.find(q => q[1] === p.c); W.append(row, sw, el('small', 'pn', nm ? `${nm[0]} · ${FINISHES[p.f]}` : 'First colour')); W.classList.add('paint'); sw.scrollLeft = sx; return; }
+    H.ui.store.classList.remove('paint');
     b('⟲ Turn', () => turnSel(1), null, !sel); b('📦 Pack away', packSel, null, !sel); b(`🧺 Your store (${st.length})`, () => { storeOpen = storeOpen === 'store' ? false : 'store'; ui(); }, null, !st.length);
+    if (H.cur.R.dress) b('🎨 Paint walls', () => { select(null); DM.paint = { c: PAINTS[16][1], f: 0, all: false }; ui(); });
     b('🛒 Buy more', () => { storeOpen = storeOpen === 'shop' ? false : 'shop'; ui(); }); b('✓ Done', dmEnd, 'ok');
     H.ui.store.textContent = ''; H.ui.store.hidden = !storeOpen;
     if (storeOpen === 'store') { const seen = {}; for (const id of st) seen[id] = (seen[id] || 0) + 1;
@@ -261,12 +286,13 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   // ---------------------------------------------------------------- every frame (light work)
   function tick(dt) {
     const ctx = H.cur; if (ctx && (A.room() !== ctx.R || A.mode() !== 'interior')) { if (DM.on) dmEnd(); H.cur = null; H.ui.arr.hidden = true; }
+    if (H.cur) IN.tick(H.cur.R, dt);
     if ((H.t -= dt) > 0 && !H.dirty) return; H.t = 1;
     if (!H.catP && (H.warm = (H.warm || 0) + 1) > 12) loadCat();   // the catalogue (7 KB) comes early: names for the delivery news
     const now = Date.now(), l = L();
     for (const b of l.boxes) { const key = b[0] + '|' + b[1] + '|' + b[2]; if (b[2] <= now && !H.seen.has(key)) { H.seen.add(key); if (H.seenInit) { const it = H.by[b[0]], hs = A.houses().find(h => h.id === b[1]);
           A.toast(b[3] === 'door' ? `📦 Delivery! Your ${it ? it.name.toLowerCase() : 'furniture'} don land for the door of ${hs ? hs.short : 'your house'}.` : `📦 Your ${it ? it.name.toLowerCase() : 'furniture'} from the showroom dey inside ${hs ? hs.short : 'your house'}.`, 5); } H.dirty = 1; } }
-    H.seenInit = true;
+    H.seenInit = true; tokTick();
     if (H.dirty) { H.dirty = 0; loadCat().then(() => { outsideBoxes(); if (H.cur && H.cur.fl === 0) insideBoxes(H.cur); }).catch(() => {}); }
   }
   function lifeChanged() { H.seen.clear(); H.seenInit = false; H.dirty = 1; }
@@ -290,7 +316,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
         if (!k.startsWith('slot_')) continue; const id = k.slice(5), it = H.by[id]; if (!it) continue;
         const I = { it, x: m.x, z: m.z, r: m.yaw || 0 };
         if (G && it.kind !== 'rug') stamp(G, I);
-        model(id).then(tpl => { const o = tpl.clone(true); o.position.set(I.x, it.kind === 'rug' ? .004 : 0, I.z); o.rotation.y = I.r; R.scene.add(o); }).catch(() => {});
+        model(id).then(tpl => { const o = tpl.clone(true); o.position.set(I.x, it.kind === 'rug' ? RUG_Y : 0, I.z); o.rotation.y = I.r; R.scene.add(o); }).catch(() => {});
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(it), depthWrite: false, transparent: true })); sp.scale.set(1.25, .31, 1);
         sp.position.set(I.x, (it.kind === 'rug' ? .35 : Math.min(it.h, 2.3)) + .42, I.z); sp.renderOrder = 2; R.scene.add(sp); R.nhTags.push(sp);
         const ext = (it.kind === 'rug' ? .3 : it.d / 2) + .55, p = R.nearFree(I.x + Math.sin(I.r) * ext, I.z + Math.cos(I.r) * ext);
@@ -309,6 +335,32 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
         act: () => { const r = order(id, h.id, 'shop'); if (r.ok) A.closeMenu(); } })));
   }
 
+  // ---------------------------------------------------------------- Tokunbo Market: second-hand furniture. You sell from your store (the lower the price, the
+  // faster it goes) and buy other people's pieces for about half the shop price. Selling (at most 45%) always pays less than buying (at least 50%).
+  const TOK_H = 4 * 36e5, TIERS = [['Quick sale', .25, 1.5], ['Fair price', .35, 5], ['High price', .45, 14]], WHO = ['Mama Bisi, Surulere', 'Emeka, Festac', 'Alhaji Sani, Agege', 'Sister Joy, Ikeja', 'Tunde, Yaba', 'Aunty Ronke, Gbagada', 'Chief Obi, Lekki', 'Blessing, Ajah', 'Kunle, Mushin', 'Madam Grace, Apapa'], COND = [['Very clean', .65], ['Good', .58], ['Small scratches', .5]];
+  const r500 = v => Math.max(500, Math.round(v / 500) * 500);
+  function offers() { const d = Math.floor(Date.now() / TOK_H), out = [], used = new Set(); let s = (d * 7919 + 13) % 2147483647; const R = () => (s = s * 48271 % 2147483647) / 2147483647; for (let i = 0; i < 6; i++) R();
+    while (out.length < 10 && used.size < H.cat.length) { const it = H.cat[Math.floor(R() * H.cat.length)], c = COND[Math.floor(R() * 3)], w = WHO[Math.floor(R() * WHO.length)]; if (used.has(it.id)) continue; used.add(it.id); out.push({ k: `${d}:${it.id}`, it, price: r500(it.price * c[1]), fee: r500(5000 + it.price * .02), cond: c[0], who: w }); }
+    return { list: out.filter(o => !L().tokb.includes(o.k)), next: (d + 1) * TOK_H, d }; }
+  function tokBuy(k, house) { if (!H.cat.length) return { ok: false, msg: 'The market is still opening.' }; const O = offers(), o = O.list.find(x => x.k === k), hs = A.houses().find(h => h.id === house); if (!o) return { ok: false, msg: 'Somebody don buy am already.' }; if (!hs) return { ok: false, msg: 'You need your own house first.' };
+    if (L().boxes.length >= 60) return { ok: false, msg: 'Open some of your boxes first.' }; if (!A.pay(o.price + o.fee)) return { ok: false, msg: 'Not enough money' };
+    const l = L(); l.tokb = l.tokb.filter(q => q.startsWith(O.d + ':')).concat(k); l.boxes.push([o.it.id, house, Date.now() + DELIVER_MS, 'door']); A.save(true); boxesChanged(); return { ok: true, msg: 'Bought! 📦' }; }
+  function tokSell(id, t) { const it = H.by[id], T = TIERS[t], l = L(); if (!it || !T || !stored().includes(id)) return { ok: false, msg: 'That one no dey your store.' }; if (l.tok.length >= 20) return { ok: false, msg: 'You get 20 things for sale already.' };
+    takeStored(id); l.tok.push([id, r500(it.price * T[1]), Math.round(Date.now() + T[2] * 6e4 * (.7 + Math.random() * .6))]); A.save(true); return { ok: true, msg: 'Listed! 🏷️' }; }
+  function tokBack(i, id) { const l = L(), q = l.tok[i]; if (!q || q[0] !== id || q[2] <= Date.now()) return { ok: false, msg: 'E don sell already.' }; const h = A.houses()[0]; if (!h || !putStored(id, h.id)) return { ok: false, msg: 'Your store don full.' }; l.tok.splice(i, 1); A.save(true); return { ok: true, msg: 'Back in your store' }; }
+  function tokTick() { const l = L(), now = Date.now(); if (!H.cat.length || !l.tok.some(q => q[2] <= now)) return; const done = l.tok.filter(q => q[2] <= now); l.tok = l.tok.filter(q => q[2] > now); let sum = 0; for (const q of done) { const it = H.by[q[0]]; if (it) { const n = Math.min(q[1], r500(it.price * .45)); sum += n; A.earn(n); } }
+    A.save(true); A.toast(done.length > 1 ? `🏷️ ${done.length} things sold on Tokunbo Market: ${A.naira(sum)} don enter.` : `🏷️ Your ${(H.by[done[0][0]] || { name: 'item' }).name.toLowerCase()} don sell: ${A.naira(sum)} don enter.`, 4.5); }
+  // take a piece out of any of your houses from the phone
+  function packFrom(house, i, id) { const D = L().deco[house], r = D && D[i]; if (!r || r[0] !== id) return { ok: false, msg: 'Try again.' }; const ctx = H.cur && H.cur.house === house && H.cur.fl === r[1] ? H.cur : null;
+    if (!putStored(id, house)) return { ok: false, msg: 'Your store don full.' }; D.splice(i, 1); if (!D.length) delete L().deco[house];
+    if (ctx) { const I = ctx.items.find(q => q.id === id && Math.abs(q.x - r[2]) < .03 && Math.abs(q.z - r[3]) < .03); if (I) { ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); restamp(ctx); } } A.save(true); return { ok: true, msg: 'In your store 🧺' }; }
+  function market() { if (!H.cat.length) { loadCat(); return null; } const now = Date.now(), O = offers(), css = it => px => thumbCss(it, px), n = {}; for (const id of stored()) n[id] = (n[id] || 0) + 1; const houses = A.houses();
+    return { offers: O.list.map(o => ({ k: o.k, name: o.it.name, css: css(o.it), price: o.price, fee: o.fee, shop: o.it.price, cond: o.cond, who: o.who })), next: Math.max(1, Math.round((O.next - now) / 6e4)), houses: houses.map(h => ({ id: h.id, short: h.short })),
+      store: Object.entries(n).filter(([id]) => H.by[id]).map(([id, c]) => ({ id, n: c, name: H.by[id].name, css: css(H.by[id]), tiers: TIERS.map(t => ({ name: t[0], price: r500(H.by[id].price * t[1]), mins: t[2] })) })),
+      mine: L().tok.map((q, i) => ({ i, id: q[0], name: (H.by[q[0]] || { name: q[0] }).name, css: H.by[q[0]] ? css(H.by[q[0]]) : () => '', price: q[1] })),
+      inHouse: houses.map(h => ({ id: h.id, short: h.short, items: (L().deco[h.id] || []).map((r, i) => ({ i, id: r[0], name: (H.by[r[0]] || { name: r[0] }).name, css: H.by[r[0]] ? css(H.by[r[0]]) : () => '' })) })), here: !!H.cur }; }
+  const place = id => { if (!H.cur) return { ok: false, msg: 'Enter your house first' }; if (DM.on) placeNew(id, { ...DM.f }); else dmStart({ place: id }); return { ok: true }; };
+
   // ---------------------------------------------------------------- the phone app (src/phone.js draws it)
   function app() {
     if (!H.cat.length) { loadCat(); return null; }
@@ -317,7 +369,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     return { cats: H.cats.map(k => ({ k, name: CAT_NAME[k] || k })), items: H.cat.map(it => ({ id: it.id, name: it.name, cat: it.cat, shop: it.price, app: appPrice(it), fee: delFee(it), total: appTotal(it), css: px => thumbCss(it, px), w: it.w, d: it.d })),
       houses: houses.map(h => ({ id: h.id, name: h.name, short: h.short })), boxes };
   }
-  return { tick, cam, order, enterEst, enterFlat, leave, app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
+  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
     shopItems: () => H.cat, byId: id => H.by[id], thumbCss, appPrice, delFee, appTotal,
     test: w => { const ctx = H.cur; if (w && w.place && ctx) placeNew(w.place, w.at || { ...DM.f }); if (w && w.drag && ctx) { const I = ctx.items[w.drag.i | 0]; if (I && canPlace(ctx, I, w.drag.x, w.drag.z, I.r)) { restamp(ctx, I); Object.assign(I, { x: w.drag.x, z: w.drag.z }); I.o.position.set(I.x, I.o.position.y, I.z); restamp(ctx); saveLayout(ctx); } }
       return { cur: ctx && { house: ctx.house, fl: ctx.fl, items: ctx.items.map(I => [I.id, r2(I.x), r2(I.z), r2(I.r)]), boxes: ctx.boxes.length, spots: (ctx.R.spots || []).filter(s => s.home).map(s => s.label) }, dm: DM.on, sel: DM.sel && DM.sel.id, f: DM.f, out: H.out.length, outAt: H.out[0] ? { x: r2(H.out[0].mesh.position.x), z: r2(H.out[0].mesh.position.z) } : null, cat: H.cat.length,

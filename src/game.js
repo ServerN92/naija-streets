@@ -13,28 +13,29 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=cbe58ecc54';
-import * as C2 from './char2.js?v=cbe58ecc54';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=cbe58ecc54';
-import { createPhone } from './phone.js?v=cbe58ecc54';
-import { createGuide } from './guide.js?v=cbe58ecc54';
+import * as CLOCK from './clock.js?v=c7cd64fa14';
+import * as C2 from './char2.js?v=c7cd64fa14';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=c7cd64fa14';
+import { createPhone } from './phone.js?v=c7cd64fa14';
+import { createGuide } from './guide.js?v=c7cd64fa14';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=cbe58ecc54';
-import { createHair } from './hair.js?v=cbe58ecc54';
-import { createFaces } from './face.js?v=cbe58ecc54';
-import { createHome } from './home.js?v=cbe58ecc54';
-import { createFarm } from './farm.js?v=cbe58ecc54';
-import { createAnimals } from './animals.js?v=cbe58ecc54';
-import { createNature } from './nature.js?v=cbe58ecc54';
-import { createBusiness } from './business.js?v=cbe58ecc54';
-import { createOnline } from './online.js?v=cbe58ecc54';
-import { createPolice } from './police.js?v=cbe58ecc54';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=cbe58ecc54';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=cbe58ecc54';
+import { createFootball } from './football.js?v=c7cd64fa14';
+import { createHair } from './hair.js?v=c7cd64fa14';
+import { createFaces } from './face.js?v=c7cd64fa14';
+import { createHome } from './home.js?v=c7cd64fa14';
+import * as INTERIOR from './interior.js?v=c7cd64fa14';
+import { createFarm } from './farm.js?v=c7cd64fa14';
+import { createAnimals } from './animals.js?v=c7cd64fa14';
+import { createNature } from './nature.js?v=c7cd64fa14';
+import { createBusiness } from './business.js?v=c7cd64fa14';
+import { createOnline } from './online.js?v=c7cd64fa14';
+import { createPolice } from './police.js?v=c7cd64fa14';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c7cd64fa14';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c7cd64fa14';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='cbe58ecc54';
+const BUILD='c7cd64fa14';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2533,7 +2534,7 @@ const CLOTH_PRICE={singlet:2500,tee_jeans:6000,jersey:7500,polo:9000,hoodie:1000
 // cx what each kind of deed has paid that day (each pays less the more you repeat it), cs the days-in-a-row streak, cl the last day you played
 function credClean(d){ const cx={}; if(d&&d.cx&&typeof d.cx==='object') for(const [k,v] of Object.entries(d.cx).slice(0,24)) if(/^[a-z]{2,10}$/.test(k)) cx[k]=clamp(+v||0,0,1e5);
   return {cr:clamp(Math.floor(+(d&&d.cr)||0),0,1e7),cd:clamp((d&&d.cd)|0,0,99991231),ca:clamp(+(d&&d.ca)||0,0,86400),cx,cs:clamp((d&&d.cs)|0,0,3650),cl:clamp((d&&d.cl)|0,0,99991231)}; }
-const freshLife=()=>({v:LIFE_V,cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
+const freshLife=()=>({v:LIFE_V,cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
 // where you were when you left (you carry on there if you come back soon), your points in each hustle (your rank in the job)
 const posClean=p=>p&&typeof p==='object'&&Number.isFinite(+p.x)&&Number.isFinite(+p.z)?{x:clamp(+p.x,-9e3,9e3),z:clamp(+p.z,-9e3,9e3),r:clamp(+p.r||0,-7,7),t:+p.t||0,st:clamp(p.st|0,0,5),car:p.car?1:0}:null;
 const jpClean=j=>{ const o={}; if(j&&typeof j==='object'&&!Array.isArray(j)) for(const [k,v] of Object.entries(j).slice(0,12)) if(/^[a-z_]{2,16}$/.test(k)&&Number.isFinite(+v)) o[k]=clamp(+v,0,1e6); return o; };
@@ -2541,8 +2542,8 @@ function yhClean(y){ if(!y||typeof y!=='object') return null; const n=(v,lo,hi)=
 function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.isArray(d.own)?d.own.filter(k=>typeof k==='string'&&/^[a-z_]{2,12}$/.test(k)):[]; if(!own.includes('rags')) own.unshift('rags');
   const est=Array.isArray(d.est)?[...new Set(d.est.filter(k=>typeof k==='string'&&!!EST.byId[k]))]:[], estAll=Array.isArray(d.estAll)?[...new Set(d.estAll.filter(k=>EST.list.some(E=>E.id===k)))]:[];   // estate houses (ids like A07) and whole estates you own
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
-  const {deco,store,boxes}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(isV2(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
-  return {v:LIFE_V,deco,store,boxes,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
+  const {deco,store,boxes,paint,tok,tokb}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(isV2(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
+  return {v:LIFE_V,deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
 function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.byId[k], deco={}, store={};
   if(d.deco&&typeof d.deco==='object'&&!Array.isArray(d.deco)) for(const [k,L] of Object.entries(d.deco).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue;
@@ -2550,7 +2551,9 @@ function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.b
   if(d.store&&typeof d.store==='object'&&!Array.isArray(d.store)) for(const [k,L] of Object.entries(d.store).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue; store[k]=L.filter(x=>typeof x==='string'&&FID.test(x)).slice(0,200); }
   const boxes=Array.isArray(d.boxes)?d.boxes.filter(b=>Array.isArray(b)&&typeof b[0]==='string'&&FID.test(b[0])&&typeof b[1]==='string'&&HID(b[1])&&Number.isFinite(+b[2])&&(b[3]==='door'||b[3]==='in')).slice(0,60).map(b=>[b[0],b[1],+b[2],b[3]]):[];
   let n=0; for(const k of Object.keys(deco)){ deco[k]=deco[k].slice(0,Math.max(0,300-n)); n+=deco[k].length; if(!deco[k].length) delete deco[k]; }   // 300 pieces in all your houses
-  return {deco,store,boxes}; }
+  const paint={}; if(d.paint&&typeof d.paint==='object'&&!Array.isArray(d.paint)) for(const [k,P] of Object.entries(d.paint).slice(0,60)){ if(!HID(k)||!P||typeof P!=='object') continue; const Q=Object.entries(P).filter(([a,c])=>/^[0-3]:[a-z0-9_]{1,12}(:[NSWE])?$/.test(a)&&typeof c==='string'&&/^[0-9a-f]{6}[0-5]$/.test(c)).slice(0,160); if(Q.length) paint[k]=Object.fromEntries(Q); }   // your wall colours
+  const tok=Array.isArray(d.tok)?d.tok.filter(q=>Array.isArray(q)&&typeof q[0]==='string'&&FID.test(q[0])&&Number.isFinite(q[1])&&Number.isFinite(q[2])).slice(0,20).map(q=>[q[0],clamp(Math.round(q[1]),0,2e7),Math.round(q[2])]):[], tokb=Array.isArray(d.tokb)?d.tokb.filter(q=>typeof q==='string'&&/^\d{1,8}:[a-z0-9_]{2,24}$/.test(q)).slice(0,12):[];   // Tokunbo Market: what you are selling, what you bought in this round
+  return {deco,store,boxes,paint,tok,tokb}; }
 function relClean(r){ if(!r||typeof r!=='object'||typeof r.id!=='string'||!/^[a-z]{2,12}$/.test(r.id)) return null; const ask=r.ask&&Number.isFinite(+r.ask.n)?{n:clamp(+r.ask.n,0,50000),until:+r.ask.until||0}:null; return {id:r.id,love:clamp(+r.love||0,0,100),since:r.since|0,dates:clamp(r.dates|0,0,1e5),last:+r.last||0,ask,nx:0}; }
 function relNoClean(o){ const out={}; if(o&&typeof o==='object') for(const [k,v] of Object.entries(o).slice(0,12)) if(/^[a-z]{2,12}$/.test(k)) out[k]=v|0; return out; }
 const lifeRead=k=>{ try{ return lifeClean(JSON.parse(localStorage.getItem(k)||'null')); }catch(e){ return null; } };
@@ -6612,7 +6615,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -6813,7 +6816,7 @@ function workUI(b,el,btn){ b.append(el('h3','ph-h','OYA WORK'));
    G next to someone with a weapon in your hand robs them (shop and market sellers carry more). Jobs on the phone pay too. */
 const CASH={n:5000,shown:null,drops:[],geo:null,mat:null,flashT:0,flash:0};
 try{ const c=localStorage.getItem('naija-cash'); if(c!==null&&isFinite(+c)) CASH.n=+c; }catch(e){}
-function addCash(d,j){ d=Math.round(d); if(!d) return; if(d>0) credCash(d); if(d>0&&j&&LIFE.yh) yhLegit(d); CASH.n=Math.max(0,CASH.n+d); if(PH) PH.event('cash',{d}); if(ON) ON.cash(d,j); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} CASH.flash=d>0?1:-1; CASH.flashT=1.4; }
+function addCash(d,j){ d=Math.round(d); if(!d) return; if(d>0) credCash(d); if(d>0&&j&&j!=='tok'&&LIFE.yh) yhLegit(d); CASH.n=Math.max(0,CASH.n+d); if(PH) PH.event('cash',{d}); if(ON) ON.cash(d,j); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} CASH.flash=d>0?1:-1; CASH.flashT=1.4; }
 const CASH_OF={areaboy:[300,3500],mama:[500,4500],baba:[800,6000],suit_lady:[3000,15000],lady_red:[500,5000],lady_black:[500,5000],hawker:[200,2500],schoolboy:[50,600],girl:[500,4000],police_m:[2000,9000],police_f:[2000,9000]};
 const cashOf=(c,k=1)=>{ const r=CASH_OF[c]||[300,3000]; return Math.max(50,Math.round(mrr(r[0],r[1])*k/50)*50); };
 function dropCash(x,z,amt){ if(amt<=0||mode==='interior') return;
@@ -9402,7 +9405,7 @@ function hairSit(o){ if(!hero||mode!=='interior'||HL.act) { if(o.done) o.done();
     if(!A.mid&&A.ht>=A.hd*.5){ A.mid=true; if(o.mid) o.mid(); }
     if(A.ht>=A.hd){ A.tick=null; A.hold=false; A.prompt=null; homeStop(); setTimeout(()=>{ if(o.done) o.done(); },700); } }; }
 // ---- Naija Home (src/home.js): the furniture you buy and arranging it in your house (estate mansions and your flat)
-HOMEX=createHome({ THREE, scene, camera, canvas:cvs, touch:()=>touchUI,
+HOMEX=createHome({ THREE, scene, camera, canvas:cvs, interior:INTERIOR, earn:n=>{ addCash(n,'tok'); cashHUD(); }, touch:()=>touchUI,
   glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },

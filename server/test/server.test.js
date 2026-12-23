@@ -118,6 +118,14 @@ test('money: spending works, earning is capped by time, the server number is the
   assert.equal(me2.cash, n4); d.close();
 });
 
+test('money: a second-hand sale has its own allowance, once a day, also after signing in again', async () => {
+  const [c] = await account('Tok_Seller');
+  c.send({ t: '$', d: 2000000, s: 1, j: 'tok' }); assert.equal((await c.next('$')).n, 2000000, 'a piano is paid in full');
+  c.send({ t: '$', d: 4000000, s: 2, j: 'tok' }); const n = (await c.next('$')).n; assert.ok(n >= 5e6 - 1000 && n <= 5e6 + 2000, 'the day has a limit: ' + n); c.close();
+  const d = client(); await d.open; d.send({ t: 'login', u: 'tok_seller', p: 'secret77' }); const b = await d.next('me');
+  d.send({ t: '$', d: 1000000, s: 1, j: 'tok' }); assert.ok((await d.next('$')).n < b.cash + 2000, 'signing in again gives no new allowance'); d.close();
+});
+
 test('money: a big spend (an estate house, a whole estate) counts; a big gain does not', async () => {
   const [c] = await account('Big_Spender');
   c.send({ t: '$', d: 200000, s: 1 }); const n1 = (await c.next('$')).n; assert.ok(n1 > 0);

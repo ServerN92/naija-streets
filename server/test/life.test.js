@@ -75,6 +75,16 @@ test('life: where you left off, your hustle points and the oga badge are kept, c
   assert.equal(jobBadge(d), 'okada:3'); assert.equal(jobBadge({ job: 'police', jp: {} }), ''); assert.equal(jobBadge({ job: '' }), '');
 });
 
+test('wall colours and second-hand listings in the life record are checked', () => {
+  const now = 1e12;
+  const L = lifeOk({ paint: { A07: { '0:lv': 'efe8dc0', '1:b1:N': '24463a5', '0:lv:X': 'efe8dc0', '9:lv': 'efe8dc0', '0:lv:S': '<script>', '0:st': 'EFE8DC0', '0:kt': 'efe8dc9' }, hack: { '0:lv': 'efe8dc0' }, flat: [] },
+    tok: [['sofa_grey', 100.4, now + 5], ['<b>', 1, 1], ['tv_55', 'x', 1], ['fridge', 9e9, 9e15]], tokb: ['123:sofa_grey', 'x', 5] }, now);
+  assert.deepEqual(L.paint, { A07: { '0:lv': 'efe8dc0', '1:b1:N': '24463a5' } });
+  assert.deepEqual(L.tok, [['sofa_grey', 100, now + 5], ['fridge', 2e7, now + 864e5]]);
+  assert.deepEqual(L.tokb, ['123:sofa_grey']);
+  const N = lifeOk({}); assert.deepEqual([N.paint, N.tok, N.tokb], [{}, [], []]);
+});
+
 test('furniture in the life record: placed pieces, the store and boxes are checked', () => {
   const now = 1e12;
   const L = lifeOk({ deco: { A07: [['sofa_grey', 0, 1.234, -2, 1.5708], ['<b>', 0, 1, 1, 0], ['tv_55', 1, 'x', 0, 0]], Z99: [['sofa_grey', 0, 0, 0, 0]], flat: [['rug_beige', 0, 99, 0, 0]] },

@@ -71,7 +71,16 @@ function homeOk(d, now) {
   const boxes = Array.isArray(d.boxes) ? d.boxes.filter(b => Array.isArray(b) && typeof b[0] === 'string' && FUR.test(b[0]) && typeof b[1] === 'string' && HOUSEID(b[1]) && fin(b[2]) && (b[3] === 'door' || b[3] === 'in'))
     .slice(0, 60).map(b => [b[0], b[1], Math.round(c(b[2], 0, now + DAY_MS)), b[3]]) : [];
   let n = 0; for (const k of Object.keys(deco)) { deco[k] = deco[k].slice(0, Math.max(0, 300 - n)); n += deco[k].length; if (!deco[k].length) delete deco[k]; }   // 300 pieces in all your houses
-  return { deco, store, boxes };
+  const paint = {};   // wall colours: house -> "<floor>:<room>[:side]" -> rrggbb + finish
+  if (d.paint && typeof d.paint === 'object' && !Array.isArray(d.paint)) for (const [k, P] of Object.entries(d.paint).slice(0, 60)) {
+    if (!HOUSEID(k) || !P || typeof P !== 'object' || Array.isArray(P)) continue;
+    const Q = Object.entries(P).filter(([a, v]) => /^[0-3]:[a-z0-9_]{1,12}(:[NSWE])?$/.test(a) && typeof v === 'string' && /^[0-9a-f]{6}[0-5]$/.test(v)).slice(0, 160);
+    if (Q.length) paint[k] = Object.fromEntries(Q);
+  }
+  const tok = Array.isArray(d.tok) ? d.tok.filter(q => Array.isArray(q) && typeof q[0] === 'string' && FUR.test(q[0]) && fin(q[1]) && fin(q[2])).slice(0, 20)
+    .map(q => [q[0], Math.round(c(q[1], 0, 2e7)), Math.round(c(q[2], 0, now + DAY_MS))]) : [];   // second-hand pieces you are selling: id, price, when it sells
+  const tokb = Array.isArray(d.tokb) ? d.tokb.filter(q => typeof q === 'string' && /^\d{1,8}:[a-z0-9_]{2,24}$/.test(q)).slice(0, 12) : [];   // offers you already bought in this round
+  return { deco, store, boxes, paint, tok, tokb };
 }
 function relOk(r, now) {
   if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.id !== 'string' || !/^[a-z]{2,12}$/.test(r.id)) return null;

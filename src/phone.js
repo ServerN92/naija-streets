@@ -216,6 +216,7 @@ const ICONS = {
   settings: ['linear-gradient(180deg,#a2a2a8,#6e6e75)', '#fff', SV('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')],
   hustle: ['linear-gradient(180deg,#ff9f43,#e8590c)', '#fff', SV('<rect x="3.5" y="8" width="17" height="11.5" rx="2" fill="rgba(255,255,255,.18)"/><path d="M9 8V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2V8M3.5 13h17"/><path d="M12 12v2.4" stroke-width="2.4"/>')],
   farm: ['linear-gradient(180deg,#8fd14f,#3e8e1f)', '#fff', SV('<path d="M3 20h18" stroke="#fff"/><path d="M12 20V9" stroke="#fff" stroke-width="2.2"/><path d="M12 13c-3.5 0-5.5-2.2-5.5-5.5 3.3 0 5.5 2 5.5 5.5zM12 11c0-3.6 2.2-6 6-6 0 3.8-2.4 6-6 6z" fill="#fff" stroke="none"/>')],
+  tokunbo: ['linear-gradient(180deg,#3fae6e,#14663a)', '#fff', SV('<path d="M4 11.2V5.6A1.6 1.6 0 0 1 5.6 4h5.6l8.6 8.6a1.6 1.6 0 0 1 0 2.3l-4.9 4.9a1.6 1.6 0 0 1-2.3 0z" fill="rgba(255,255,255,.18)" stroke-width="2"/><circle cx="8.3" cy="8.3" r="1.5" fill="#fff" stroke="none"/><path d="M10.6 13.8l3.6-3.6M12.8 16l3.6-3.6" stroke-width="1.6"/>')],
   home: ['linear-gradient(180deg,#d9825c,#9a4322)', '#fff', SV('<path d="M3.5 11 12 4.2l8.5 6.8" stroke-width="2.2"/><path d="M5.5 10v9.5h13V10" fill="rgba(255,255,255,.16)"/><path d="M7.6 17.6v-2.4a1.3 1.3 0 0 1 2.6 0v.4h3.6v-.4a1.3 1.3 0 0 1 2.6 0v2.4z" fill="#fff" stroke="none"/><path d="M9.4 14.6v-1.3a1 1 0 0 1 1-1h3.2a1 1 0 0 1 1 1v1.3" stroke-width="1.5"/>')],
   politics: ['linear-gradient(180deg,#1f7a3f,#0d4a24)', '#fff', SV('<path d="M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 19h18M12 3 3 8h18z" stroke="rgba(255,255,255,.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')],
   laptop: ['linear-gradient(180deg,#3a3f4b,#15171c)', '#9fe3ff', SV('<rect x="3" y="5" width="18" height="11" rx="1.5" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.9)" stroke-width="1.6"/><path d="M2 19h20" stroke="rgba(255,255,255,.9)" stroke-width="1.8" stroke-linecap="round"/><path d="M7 9l2 1.5L7 12M11 12h4" stroke="#9fe3ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')],
@@ -342,7 +343,7 @@ export function createPhone(api) {
   const bar = h('div', 'iph-bar'), barHit = btn('iph-barhit', [], () => toHome(), 'Home'); scr.append(bar, barHit);
 
   const APPS = [
-    ['hustle', 'My Hustle', () => openApp('hustle')], ['ride', 'Oya Ride', () => openApp('ride')], ['work', 'Oya Work', () => openApp('work')], ['farm', 'Oya Farm', () => openApp('farm')], ['home', 'Naija Home', () => openApp('home')], ['love', 'Love', () => openApp('love')], ['maps', 'Maps', () => { api.openMap(); }], ['photos', 'Photos', () => openApp('photos')],
+    ['hustle', 'My Hustle', () => openApp('hustle')], ['ride', 'Oya Ride', () => openApp('ride')], ['work', 'Oya Work', () => openApp('work')], ['farm', 'Oya Farm', () => openApp('farm')], ['home', 'Naija Home', () => openApp('home')], ['tokunbo', 'Tokunbo', () => openApp('tokunbo')], ['love', 'Love', () => openApp('love')], ['maps', 'Maps', () => { api.openMap(); }], ['photos', 'Photos', () => openApp('photos')],
     ['wallet', 'Bank', () => openApp('wallet')], ['weather', 'Weather', () => openApp('weather')], ['sos', 'Police', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], ['settings', 'Settings', () => openApp('settings')], ['cbn', 'CBN', () => openApp('cbn')], ['laptop', 'Laptop', () => openApp('laptop')], ['politics', 'Politics', () => openApp('politics')],
   ];
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
@@ -389,7 +390,7 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp })[k](arg); }
+  function openApp(k, arg) { R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp })[k](arg); }
 
   function rideApp() { const b = frameApp('Oya Ride'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#f2b705'; api.rideUI(); }
   function farmApp() {   // Oya Farm: your beds, animals, store, the pickup, today's prices (the farm itself is in src/farm.js)
@@ -404,7 +405,10 @@ export function createPhone(api) {
   function homeApp(arg) {
     clearTimeout(R.homeT); const d = api.home && api.home();
     if (arg && arg.item && d) return homeItem(d, arg.item);
+    if (arg && arg.tab) R.homeTab = arg.tab; const mineTab = R.homeTab === 'mine';
     const b = frameApp('Naija Home', { light: true }); R.view.querySelector('h1').style.color = '#9a4322';
+    const tb = h('div', 'hm-hs'); tb.append(btn(mineTab ? '' : 'on', ['Shop'], () => openApp('home', { tab: 'shop' })), btn(mineTab ? 'on' : '', ['My store'], () => openApp('home', { tab: 'mine' }))); b.append(tb);
+    if (mineTab) return myStore(b);
     if (!d) { b.append(h('div', 'iph-note', 'The store is opening… one moment.')); R.homeT = setTimeout(() => { if (R.open && R.app === 'home') openApp('home'); }, 900); return; }
     const N = api.naira, px = Math.round(scr.clientWidth * .3);
     b.append(h('div', 'hm-ban', h('b', null, 'Furnish your house your way'), 'Order here and we deliver the box to your door in about 3 minutes (delivery fee applies). Buy at the NAIJA HOME showroom in Ikeja GRA to pay less, no delivery fee.'));
@@ -423,6 +427,36 @@ export function createPhone(api) {
       const th = h('div', 'hm-th'), im = h('i'); im.style.cssText = it.css(px) + `;width:${px}px;height:${px}px`; th.append(im);
       g.append(btn('hm-card', [th, h('b', null, it.name), h('span', 'pr', N(it.app)), h('small', null, `+ ${N(it.fee)} delivery`)], () => openApp('home', { item: it.id }), it.name)); }
     b.append(g);
+  }
+  const tokRow = (x, sub, ...bs) => { const row = h('div', 'iph-li'), im = h('i'), tx = h('div', 'tx'), px = Math.round(scr.clientWidth * .14); im.style.cssText = x.css(px) + `;width:${px}px;height:${px}px;flex:none;border-radius:8px`; tx.append(h('b', null, x.name)); if (sub) tx.append(h('small', null, sub)); row.append(im, tx, ...bs); return row; };
+  const homeDo = (k, arg, f, ...a) => { const r = api.homeDo(f, ...a); if (r && r.msg) phToast(r.msg); setTimeout(() => { if (R.open && R.app === k) openApp(k, arg); }, 60); return r; };
+  // My store: everything you packed away (it needs no building: it lives on the phone), and what stands in your houses
+  function myStore(b) {
+    const m = api.market && api.market(); if (!m) { b.append(h('div', 'iph-note', 'One moment…')); R.homeT = setTimeout(() => { if (R.open && R.app === 'home') openApp('home'); }, 900); return; }
+    b.append(h('div', 'hm-ban', h('b', null, 'Your store'), 'What you pack away waits here, free. Bring it out in any of your houses, or sell it on Tokunbo Market.'));
+    if (!m.store.length) b.append(h('div', 'iph-note', 'Your store is empty.'));
+    else { const L = h('div', 'iph-list'); for (const x of m.store) L.append(tokRow(x, x.n > 1 ? `${x.n} pieces` : '', btn('fm-btn' + (m.here ? '' : ' off'), ['Place'], () => { const r = api.homeDo('place', x.id); if (r && r.ok) api.close ? api.close() : close(); else phToast((r && r.msg) || 'Try again'); }), btn('fm-btn', ['Sell'], () => openApp('tokunbo', { sell: x.id })))); b.append(L); if (!m.here) b.append(h('div', 'iph-note', 'Enter one of your houses to place a piece.')); }
+    for (const s of m.inHouse) { if (!s.items.length) continue; b.append(h('div', 'iph-h', `In ${s.short}`)); const L = h('div', 'iph-list'); for (const x of s.items) L.append(tokRow(x, '', btn('fm-btn', ['Take out'], () => homeDo('home', null, 'packFrom', s.id, x.i, x.id)))); b.append(L); }
+  }
+  // Tokunbo Market: second-hand furniture, much cheaper than the shop; and sell what you no longer need
+  function tokunboApp(arg) {
+    const m = api.market && api.market(), N = api.naira, again = a => openApp('tokunbo', a);
+    if (arg && arg.tab) R.tokTab = arg.tab;
+    if (m && arg && arg.sell) { const x = m.store.find(q => q.id === arg.sell); if (x) { const b = frameApp('Sell', { light: true, back: ['Market', () => again({ tab: 'sell' })] }), px = Math.round(scr.clientWidth * .5), big = h('div', 'hm-big'), im = h('i'); im.style.cssText = x.css(px) + `;width:${px}px;height:${px}px`; big.append(im);
+        b.append(big, h('div', 'hm-name', x.name), h('div', 'hm-sz', 'Pick your price. A lower price sells faster.')); const L = h('div', 'iph-list'); x.tiers.forEach((t, i) => { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, t.name), h('small', null, `Sells in about ${Math.ceil(t.mins)} min`)); row.append(tx, btn('fm-btn', [N(t.price)], () => homeDo('tokunbo', { tab: 'sell' }, 'tokSell', x.id, i))); L.append(row); }); b.append(L); return; } }
+    if (m && arg && arg.buy) { const o = m.offers.find(q => q.k === arg.buy); if (o) { const b = frameApp('Item', { light: true, back: ['Market', () => again({ tab: 'buy' })] }), px = Math.round(scr.clientWidth * .5), big = h('div', 'hm-big'), im = h('i'), tot = o.price + o.fee; im.style.cssText = o.css(px) + `;width:${px}px;height:${px}px`; big.append(im);
+        b.append(big, h('div', 'hm-name', o.name), h('div', 'hm-sz', `${o.cond} · ${o.who}`)); const rc = h('div', 'hm-rc'), row = (k, v, c) => { const r = h('div', c); r.append(h('span', null, k), h('b', null, v)); rc.append(r); }; row('New in the shop', N(o.shop)); row('Second-hand price', N(o.price)); row('Delivery', N(o.fee)); row('You pay', N(tot), 'tot'); b.append(rc);
+        if (!m.houses.length) { b.append(h('div', 'iph-note', 'You need your own house first.')); return; } if (!m.houses.some(x => x.id === R.homeHouse)) R.homeHouse = m.houses[0].id;
+        b.append(h('div', 'iph-h', 'Deliver to')); const hs = h('div', 'hm-hs'); for (const x of m.houses) hs.append(btn(x.id === R.homeHouse ? 'on' : '', [x.short], () => { R.homeHouse = x.id; again({ buy: o.k }); })); b.append(hs);
+        const poor = api.cash() < tot; b.append(btn('hm-go' + (poor ? ' off' : ''), [poor ? `You need ${N(tot)}` : `Buy · ${N(tot)}`], () => { if (poor) { phToast('Not enough money'); return; } homeDo('tokunbo', { tab: 'buy' }, 'tokBuy', o.k, R.homeHouse); })); return; } }
+    const b = frameApp('Tokunbo Market', { light: true }); R.view.querySelector('h1').style.color = '#14663a';
+    if (!m) { b.append(h('div', 'iph-note', 'The market is opening… one moment.')); clearTimeout(R.homeT); R.homeT = setTimeout(() => { if (R.open && R.app === 'tokunbo') again(); }, 900); return; }
+    const sell = R.tokTab === 'sell', tb = h('div', 'hm-hs'); tb.append(btn(sell ? '' : 'on', ['Buy'], () => again({ tab: 'buy' })), btn(sell ? 'on' : '', ['Sell'], () => again({ tab: 'sell' }))); b.append(tb);
+    if (!sell) { const ban = h('div', 'hm-ban', h('b', null, 'Second-hand, still correct'), `Used furniture for about half the shop price. New things come in ${m.next >= 60 ? Math.round(m.next / 60) + ' h' : m.next + ' min'}.`); ban.style.cssText = 'background:linear-gradient(135deg,#dff3e6,#b4e0c4);color:#123d25'; ban.firstChild.style.color = '#14663a'; b.append(ban);
+      const g = h('div', 'hm-grid'), px = Math.round(scr.clientWidth * .3); for (const o of m.offers) { const th = h('div', 'hm-th'), im = h('i'); im.style.cssText = o.css(px) + `;width:${px}px;height:${px}px`; th.append(im); g.append(btn('hm-card', [th, h('b', null, o.name), h('span', 'pr', N(o.price)), h('small', null, `${o.cond} · new ${N(o.shop)}`)], () => again({ buy: o.k }), o.name)); } b.append(g); if (!m.offers.length) b.append(h('div', 'iph-note', 'You don buy everything! Check back later.')); return; }
+    if (m.mine.length) { b.append(h('div', 'iph-h', 'For sale now')); const L = h('div', 'iph-list'); for (const x of m.mine) L.append(tokRow(x, `${N(x.price)} · waiting for a buyer`, btn('fm-btn off', ['Take back'], () => homeDo('tokunbo', { tab: 'sell' }, 'tokBack', x.i, x.id)))); b.append(L); }
+    b.append(h('div', 'iph-h', 'In your store')); if (!m.store.length) b.append(h('div', 'iph-note', 'Nothing to sell. Pack a piece away in your house first, or take one out in Naija Home → My store.'));
+    else { const L = h('div', 'iph-list'); for (const x of m.store) L.append(tokRow(x, `${x.n > 1 ? x.n + ' pieces · ' : ''}up to ${N(x.tiers[2].price)}`, btn('fm-btn', ['Sell'], () => again({ sell: x.id })))); b.append(L); }
   }
   function homeItem(d, id) {
     const it = d.items.find(x => x.id === id); if (!it) return openApp('home'); const N = api.naira;
