@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="6116a8a785">
+<meta name="ns-build" content="ce61d99ee5">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -283,6 +283,30 @@ body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJ
 .rkset{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.rkset img{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}.rkset b{display:block;font-size:17px}.rkset small{opacity:.8}
 .rkbar{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;margin:6px 0}.rkbar i{display:block;height:100%;width:0;background:var(--rk,#ffd54a);transition:width .6s}
 .big.rankup{color:#ffd54a;-webkit-text-stroke:2px #141414;text-shadow:0 5px 0 #141414,0 0 30px rgba(255,213,74,.6)}
+/* rank up: the medal ceremony */
+.rkup{position:fixed;inset:0;z-index:46;pointer-events:none;display:grid;place-items:center;font-family:'Barlow Semi Condensed',system-ui,sans-serif;color:#fff}.rkup[hidden]{display:none}
+.rku-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(6,8,12,.5) 0,rgba(6,8,12,.72) 45%,rgba(6,8,12,.2) 100%);animation:rkuFade .35s ease-out both}
+.rku-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:min(92vw,620px)}
+.rku-med{position:relative;width:min(38vh,230px);height:min(38vh,230px);display:grid;place-items:center}.rku-med>*{grid-area:1/1}
+.rku-med img{position:relative;width:86%;height:86%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.rku-med .old{animation:rkuOld .6s cubic-bezier(.6,0,.9,.4) both}.rku-med .new{animation:rkuNew .75s cubic-bezier(.2,1.5,.4,1) .52s both}
+.rku-rays{width:210%;height:210%;border-radius:50%;background:repeating-conic-gradient(var(--rc) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 66%);mask:radial-gradient(circle,#000 14%,transparent 66%);animation:rkuPop .7s ease-out .56s both,rkuTurn 26s linear infinite}
+.rku-ring{width:100%;height:100%;border-radius:50%;border:5px solid var(--rc);box-sizing:border-box;animation:rkuRing .8s ease-out .62s both}
+.rku-shine{position:relative;width:70%;height:70%;border-radius:50%;overflow:hidden}.rku-shine::after{content:'';position:absolute;inset:-20% auto -20% -60%;width:38%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:rkuShine 1s ease-in-out 1.35s both}
+.rku-tx{margin-top:-4px}.rku-k{display:inline-block;padding:3px 16px 4px;border-radius:4px;background:var(--rc);color:#0c0f13;font-weight:800;font-size:clamp(15px,2.6vh,20px);animation:rkuUp .4s ease-out .85s both}
+.rku-nm{font-family:Bungee,Impact,'Arial Black',sans-serif;font-size:clamp(40px,min(11vw,11vh),84px);line-height:1.05;margin-top:6px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.85),0 0 34px var(--rc);animation:rkuUp .5s cubic-bezier(.2,1.3,.4,1) .95s both}
+.rku-who{font-weight:600;font-size:clamp(15px,2.6vh,20px);color:#dfe4ea;text-shadow:0 1px 3px #000;animation:rkuUp .4s ease-out 1.1s both}
+.rku-op{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}.rku-op b{flex:1 0 100%;font-size:15px;font-weight:700;color:var(--rc);animation:rkuUp .4s ease-out 1.35s both}
+.rku-op span{padding:6px 12px;border-radius:8px;background:rgba(14,18,24,.9);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);font-weight:600;font-size:clamp(14px,2.3vh,17px);animation:rkuUp .35s ease-out both}
+.rku-nx{margin:14px auto 0;width:min(78vw,340px);animation:rkuUp .4s ease-out 2s both}.rku-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.rku-bar i{display:block;height:100%;width:var(--w);background:var(--rc);animation:rkuBar .9s ease-out 2.1s both}.rku-nx small{display:block;margin-top:5px;font-size:15px;color:#dfe4ea;text-shadow:0 1px 3px #000}
+.rku-cf{position:absolute;left:50%;top:40%}.rku-cf i{position:absolute;width:9px;height:14px;border-radius:2px;opacity:0;animation:rkuCf 2.1s cubic-bezier(.15,.7,.4,1) both}
+.rkup.out{opacity:0;transition:opacity .45s}
+.rkup.small{place-items:start center}.rkup.small .rku-dim{display:none}.rkup.small .rku-card{flex-direction:row;text-align:left;gap:12px;width:fit-content;max-width:94vw;margin-top:max(74px,11vh);padding:8px 16px 10px 8px;border-radius:14px;background:rgba(10,13,18,.86);border:1px solid color-mix(in srgb,var(--rc) 60%,transparent)}
+.rkup.small .rku-med{flex:none;width:92px;height:92px}.rkup.small .rku-rays{width:130%;height:130%}.rkup.small .rku-nm{font-size:clamp(24px,5vw,34px);margin-top:3px}.rkup.small .rku-k{font-size:13px;padding:1px 9px 2px}.rkup.small .rku-who,.rkup.small .rku-op b,.rkup.small .rku-nx{display:none}.rkup.small .rku-op{justify-content:flex-start;margin-top:6px;gap:5px}.rkup.small .rku-op span{font-size:13px;padding:3px 8px}.rkup.small .rku-cf{top:120px;left:calc(50% - 200px)}
+@media (max-height:520px){.rkup:not(.small) .rku-card{flex-direction:row;text-align:left;gap:20px;width:min(94vw,760px)}.rkup:not(.small) .rku-med{flex:none;width:44vh;height:44vh}.rkup:not(.small) .rku-op{justify-content:flex-start;margin-top:8px}.rkup:not(.small) .rku-nx{margin:8px 0 0}}
+@keyframes rkuFade{from{opacity:0}}@keyframes rkuOld{0%{transform:scale(.9)}35%{transform:scale(1)}100%{transform:scale(.2) rotate(-40deg);opacity:0}}@keyframes rkuNew{0%{transform:scale(2.6) rotate(14deg);opacity:0}100%{transform:none;opacity:1}}@keyframes rkuPop{from{opacity:0;scale:.2}to{opacity:.55;scale:1}}@keyframes rkuTurn{to{rotate:360deg}}
+@keyframes rkuRing{0%{transform:scale(.5);opacity:1}100%{transform:scale(2);opacity:0}}@keyframes rkuShine{to{left:130%}}@keyframes rkuUp{from{transform:translateY(16px);opacity:0}}@keyframes rkuBar{from{width:0}}@keyframes rkuCf{0%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 24vmin)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.rkup *,.rkup *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.rku-cf{display:none}}
 .sh-buy.locked{background:#3a3f48;color:#ffd54a}
 .cash{font-family:var(--fd);font-size:15px;color:#7ee2a0;text-shadow:0 1px 3px #000;transition:color .2s}.cash.up{color:#b6ffcb}.cash.down{color:#ff9b8a}
 .weap{background:rgba(12,14,18,.6);border:1px solid var(--line);border-radius:999px;color:var(--cream);font-weight:700;font-size:13px;padding:4px 10px;min-height:30px}
@@ -530,6 +554,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
 <div id="view"></div>
 <div id="fade"></div>
 <div id="big" class="big" hidden></div>
+<div id="rkUp" class="rkup" role="status" hidden></div>
 <div class="hus" id="hus" hidden><div class="hus-card" role="dialog" aria-modal="true" aria-labelledby="husH"><h2 id="husH">CHOOSE YOUR HUSTLE</h2><p id="husSub"></p><div class="hus-list" id="husList"></div><button type="button" class="hus-later" id="husLater">Choose later (MY HUSTLE on your phone)</button></div></div>
 <div class="hus" id="story" hidden><div class="hus-card story" role="dialog" aria-modal="true" aria-labelledby="stT"><h2 id="stT">NOTHING FOR YOUR NAME</h2><p id="stX"></p><div class="st-job" id="stJob"></div><div class="st-task" id="stTask"></div><button type="button" class="enter" id="stGo">OYA, LET'S GO</button></div></div>
 
@@ -864,7 +889,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=6116a8a785"; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=ce61d99ee5"; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
