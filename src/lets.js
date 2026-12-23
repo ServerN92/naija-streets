@@ -39,7 +39,7 @@ export function createLetRooms(A) {
     tileC: () => tex('tileC', 256, 256, (g, w, h, r) => tiles(g, w, h, r, 2, '#e2d6c0', '#a99b84', 10)),
     tileG: () => tex('tileG', 256, 256, (g, w, h, r) => tiles(g, w, h, r, 2, '#c9cbca', '#8c9090', 8)),
     marble: () => tex('marble', 512, 512, (g, w, h, r) => { tiles(g, w, h, r, 2, '#f1eee8', '#cfcac0', 3); for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(120,116,112,${.1 + r() * .22})`; g.lineWidth = .6 + r() * 1.8; let x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 9; k++) { x += 8 + r() * 24; y += (r() - .4) * 34; g.lineTo(x, y); } g.stroke(); } }),
-    wood: () => tex('woodf', 256, 256, (g, w, h, r) => { for (let i = 0; i < 8; i++) { const o = r() * w; for (let k = -1; k < 2; k++) { const b = 96 + r() * 26; g.fillStyle = `rgb(${b * 1.42 | 0},${b * .96 | 0},${b * .58 | 0})`; g.fillRect(o + k * w * .62, i * h / 8, w * .62 - 1.5, h / 8 - 1.5); } } noise(g, w, h, r, 300, .06); }),
+    wood: () => tex('woodf', 256, 256, (g, w, h, r) => { for (let i = 0; i < 8; i++) { const o = r() * w; for (let k = -2; k < 2; k++) { const b = 96 + r() * 26; g.fillStyle = `rgb(${b * 1.42 | 0},${b * .96 | 0},${b * .58 | 0})`; g.fillRect(o + k * w * .62, i * h / 8, w * .62 - 1.5, h / 8 - 1.5); } } noise(g, w, h, r, 300, .06); }),
     bath: () => tex('bathf', 256, 256, (g, w, h, r) => tiles(g, w, h, r, 4, '#8fa9ad', '#5f7377', 12)),
   };
   function tiles(g, w, h, r, n, c, line, v) { const q = w / n; g.fillStyle = line; g.fillRect(0, 0, w, h); const C = new THREE.Color(c); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const d = (r() - .5) * v / 255, k = C.clone(); k.r += d; k.g += d; k.b += d; g.fillStyle = '#' + k.getHexString(); g.fillRect(i * q + 1.5, j * q + 1.5, q - 3, q - 3); } noise(g, w, h, r, 160, .05); }
@@ -210,8 +210,9 @@ export function createLetRooms(A) {
   }
   // a piece of NAIJA HOME furniture (the file once, then copies that share it)
   function piece(id) { if (!FUR.has(id)) { const p = glb('fur_' + id).then(g => { g.scene.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.transparent || m.opacity < 1) { m.depthWrite = false; m.side = THREE.DoubleSide; } }); return g.scene; }); p.catch(() => FUR.delete(id)); FUR.set(id, p); } return FUR.get(id); }
-  async function build(type, v) {
-    const [K, F] = plan(type, v), root = K.done(), miss = [];
+  const build = (type, v) => assemble(...plan(type, v), type);
+  async function assemble(K, F, type) {   // (the hotel rooms in hotel.js are put together here too)
+    const root = K.done(), miss = [];
     await Promise.all(F.map(async ([id, x, z, ry]) => { try { const o = (await piece(id)).clone(); o.position.set(x, /^rug_/.test(id) ? .018 : 0, z); o.rotation.y = ry; o.name = 'FUR_' + id; root.add(o); } catch (e) { miss.push(id); } }));
     if (miss.length) console.warn('to let: furniture missing', type, miss.join(' '));
     return { scene: root };
@@ -226,5 +227,5 @@ export function createLetRooms(A) {
     K.at(0, -.35, 0, k => S.wc(k, '#d9d3c4')); K.cyl(mat('#d9d6cc'), .045, .045, 2.7, w / 2 + .1, 0, -d / 2 + .1, 8); K.cyl(mat('#2c5a8a', { roughness: .5 }), .28, .28, .85, -w / 2 - .42, 0, .1, 18); K.cyl(mat('#5d8a96', { roughness: .1 }), .26, .26, .01, -w / 2 - .42, .82, .1, 18); K.at(-w / 2 - .35, .65, 0, k => S.bucket(k, '#c23b35'));
     return K.done();
   }
-  return { build, outhouse };
+  return { build, outhouse, parts: { THREE, Kit, S, FLOORS, H, T, frame, mat, tmat, tex, tiles, noise, cloth, wallPaint, shade, pick, assemble } };
 }

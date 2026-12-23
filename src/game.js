@@ -13,30 +13,31 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=21da800cc6';
-import * as C2 from './char2.js?v=21da800cc6';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=21da800cc6';
-import { createPhone } from './phone.js?v=21da800cc6';
-import { createGuide } from './guide.js?v=21da800cc6';
+import * as CLOCK from './clock.js?v=c709c61449';
+import * as C2 from './char2.js?v=c709c61449';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=c709c61449';
+import { createPhone } from './phone.js?v=c709c61449';
+import { createGuide } from './guide.js?v=c709c61449';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=21da800cc6';
-import { createHair } from './hair.js?v=21da800cc6';
-import { createFaces } from './face.js?v=21da800cc6';
-import { createHome } from './home.js?v=21da800cc6';
-import * as INTERIOR from './interior.js?v=21da800cc6';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=21da800cc6';
-import { createFarm } from './farm.js?v=21da800cc6';
-import { createAnimals } from './animals.js?v=21da800cc6';
-import { createNature } from './nature.js?v=21da800cc6';
-import { createBusiness } from './business.js?v=21da800cc6';
-import { createOnline } from './online.js?v=21da800cc6';
-import { createPolice } from './police.js?v=21da800cc6';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=21da800cc6';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=21da800cc6';
+import { createFootball } from './football.js?v=c709c61449';
+import { createHair } from './hair.js?v=c709c61449';
+import { createFaces } from './face.js?v=c709c61449';
+import { createHome } from './home.js?v=c709c61449';
+import * as INTERIOR from './interior.js?v=c709c61449';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=c709c61449';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=c709c61449';
+import { createFarm } from './farm.js?v=c709c61449';
+import { createAnimals } from './animals.js?v=c709c61449';
+import { createNature } from './nature.js?v=c709c61449';
+import { createBusiness } from './business.js?v=c709c61449';
+import { createOnline } from './online.js?v=c709c61449';
+import { createPolice } from './police.js?v=c709c61449';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c709c61449';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c709c61449';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='21da800cc6';
+const BUILD='c709c61449';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3706,6 +3707,7 @@ function updateEnv(dt,force=false){
   veil.material.color.copy(scene.fog.color); veil.material.opacity=Math.min(.86,w.haze*.74+w.rain*.42+w.storm*.28+Math.max(0,w.cloud-.5)*.35+0);   // (at night the dome of HEAV is there)  it used to tint the black sky a deep moonlit blue
   veil.visible=veil.material.opacity>.02&&mode!=='interior'; veil.position.copy(camera.position);
   renderer.toneMappingExposure=(Math.max(mixK('exp',dw,nw),LK.night.exp*lo)*(1-w.dim*.22*(1-Math.max(nw,lo)))+ENV.flash*.35)*PIC.b;   // (and how bright the player wants it)
+  if(mode==='interior'&&ROOM&&/^(let|hot)_/.test(ROOM.name||'')) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
   WU.sunDirection.value.copy(lightDir).normalize(); mixC(WU.waterColor.value,'water',dw,nw); WU.sunColor.value.setRGB(1-nw*.55,1-nw*.5,1-nw*.3).multiplyScalar(1-w.dim*.8);
   ENV.lamp=Math.max(mixK('lamp',dw,nw), dark>.55?2.4*(dark-.55)/.45:0); ENV.win=Math.max(mixK('win',dw,nw),dark*.9); ENV.sign=Math.max(mixK('sign',dw,nw),dark*.6);
   ENV.head=Math.max(mixK('head',dw,nw),dark*2); ENV.tail=Math.max(mixK('tail',dw,nw),dark*1.6); ENV.spot=Math.max(mixK('spot',dw,nw),dark*120); ENV.night=nw>.5;
@@ -9830,12 +9832,12 @@ function buildSimsRoom(name,g){
     const sx=b.max.x-b.min.x, sz=b.max.z-b.min.z, alongX=sx>=sz; return {o,cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,h:b.max.y-b.min.y,low:b.min.y<.3,alongX,len:Math.max(sx,sz),k:1}; });
   root.updateMatrixWorld(true);
   // walking: knee-to-head things block; floors and rugs don't
-  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^let_/.test(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
+  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_/.test(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
   for(const o of solids){ const P=o.geometry.attributes.position, I=o.geometry.index, n=(I?I.count:P.count)/3, M=o.matrixWorld;
     for(let t=0;t<n;t++){ let ax=1e9,bx=-1e9,ay=1e9,by=-1e9,az=1e9,bz=-1e9;
       for(let k=0;k<3;k++){ a.fromBufferAttribute(P,I?I.getX(t*3+k):t*3+k).applyMatrix4(M); if(a.x<ax) ax=a.x; if(a.x>bx) bx=a.x; if(a.y<ay) ay=a.y; if(a.y>by) by=a.y; if(a.z<az) az=a.z; if(a.z>bz) bz=a.z; }
       if(by<.3||ay>1.7) continue; const i0=Math.max(0,Math.floor((ax-x0)/CS)), i1=Math.min(gw-1,Math.floor((bx-x0)/CS)), j0=Math.max(0,Math.floor((az-z0)/CS)), j1=Math.min(gd-1,Math.floor((bz-z0)/CS));
-      if((i1-i0+1)*(j1-j0+1)>900) continue; for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++) grid[j*gw+i]=1; } }
+      if((i1-i0+1)*(j1-j0+1)>(CS<.15?3600:900)) continue; for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++) grid[j*gw+i]=1; } }
   // the camera stops at walls: faces of the walls that reach from low down to above head height
   const tall=new Uint8Array(gw*gd); for(const w of (W.length?W:solids.map(o=>({o})))){ const o=w.o, P=o.geometry.attributes.position, I=o.geometry.index, n=(I?I.count:P.count)/3; o.updateMatrixWorld(true);
     for(let t=0;t<n;t++){ let ax=1e9,bx=-1e9,ay=1e9,by=-1e9,az=1e9,bz=-1e9; for(let k=0;k<3;k++){ a.fromBufferAttribute(P,I?I.getX(t*3+k):t*3+k).applyMatrix4(o.matrixWorld); if(a.x<ax) ax=a.x; if(a.x>bx) bx=a.x; if(a.y<ay) ay=a.y; if(a.y>by) by=a.y; if(a.z<az) az=a.z; if(a.z>bz) bz=a.z; }
@@ -9901,12 +9903,9 @@ function menuUI(){ const b=$('#menuBody'); b.textContent=''; $('#menuTitle').tex
 
 /* ---- hotels: the lobby with the receptionist, the lift, the corridor upstairs with numbered doors, and the rooms.
    Book at reception, take the lift to your floor, open your door. The booking lasts a day (saved on this phone). */
-const HTIERS=[
-  {f:1,m:'int_room_standard',name:'Standard Room',price:15000,what:'Double bed, shower, TV, AC'},
-  {f:2,m:'int_room_deluxe',name:'Deluxe Room',price:30000,what:'King bed, bathtub, minibar'},
-  {f:3,m:'int_suite_exec',name:'Executive Suite',price:55000,what:'Room and parlour, bathroom'},
-  {f:4,m:'int_suite_family',name:'Family Suite',price:80000,what:'Room, parlour, kitchen and bathroom'},
-  {f:5,m:'int_suite_presidential',name:'Presidential Suite',price:150000,what:'Top floor: grand parlour, kitchen, jacuzzi'}];
+// each hotel in Mushin has its own seven kinds of room (src/hotel.js) at its own prices; Mushin Grand keeps its two big Blender suites
+const HTIERS=[1,1.2,.8].map((k,look)=>[['std',15000],['deluxe',30000],['exec',55000],['family',80000],['royal',150000],['single',8000],['twin',12000]].map(([b,p])=>{ const K=HOTEL_KINDS[b], t={b,f:K.f,d:K.d,name:K.name,what:K.what,price:Math.round(p*k/500)*500};
+  if(!look&&b==='family') Object.assign(t,{b:'',m:'int_suite_family',what:'Room, parlour, kitchen and bathroom'}); if(!look&&b==='royal') Object.assign(t,{b:'',m:'int_suite_presidential',name:'Presidential Suite',what:'Top floor: grand parlour, kitchen, jacuzzi'}); return t; }));
 // EKO GRAND HOTEL (Ikeja GRA): five-star, made in the user's Blender. Floor 1: rooms 101-105, floor 2: suites 201-205, each its own design
 const ETIERS=[
   {m:'int_eko_r1',name:'Classic Room',price:25000,what:'King bed, rain shower, city view'},
@@ -9925,21 +9924,24 @@ const EKO={i:-1,fee:5000,door:null,back:null};
   EKO.door=at(0,24.2,0); EKO.back=at(-9,-21.6,Math.PI); }
 const HOTELS=[...(HOTEL_SITE?[{name:'Mushin Grand Hotel',col:'#6b1f2a',x:HOTEL_SITE.x,z:HOTEL_SITE.z,door:HOTEL_SITE.door}]:[]),...VENUES.hotels,
   {name:'Eko Grand Hotel',col:'#6b1f2a',x:GRA.sites.hotel.x,z:GRA.sites.hotel.z,door:EKO.door,grand:true}];
-const tiers=h=>HOTELS[h]&&HOTELS[h].grand?ETIERS:HTIERS;
+const hotLook=h=>HOTELS[h]&&HOTELS[h].grand?3:Math.max(0,HOTEL_NAMES.findIndex(n=>HOTELS[h]&&n[0]===HOTELS[h].name));
+const tiers=h=>HOTELS[h]&&HOTELS[h].grand?ETIERS:HTIERS[hotLook(h)];
 const stayTier=()=>STAY?tiers(STAY.h)[STAY.t]:null;
-HOTELS.forEach((h,i)=>{ h.i=i; if(h.grand) EKO.i=i; if(i) PLACES.push({name:h.name,sub:h.grand?'5-star hotel · Ikeja GRA · rooms from '+naira(ETIERS[0].price):'Hotel · rooms from '+naira(HTIERS[0].price),kind:'hotel',x:h.x,z:h.z}); });
+HOTELS.forEach((h,i)=>{ h.i=i; if(h.grand) EKO.i=i; if(i) PLACES.push({name:h.name,sub:h.grand?'5-star hotel · Ikeja GRA · rooms from '+naira(ETIERS[0].price):'Hotel · rooms from '+naira(Math.min(...tiers(i).map(t=>t.price))),kind:'hotel',x:h.x,z:h.z}); });
 if(HOTEL.place){ HOTEL.place.kind='hotel'; HOTEL.place.sub='Hotel · rooms and lounge bar'; }
 let STAY=null; try{ const s=JSON.parse(localStorage.getItem('naija-hotel')||'null'); if(s&&s.until>Date.now()&&HOTELS[s.h]&&tiers(s.h)[s.t]) STAY=s; }catch(e){}
 const H={cur:0,floor:1};
 const doorsOn=f=>HOTELS[H.cur]&&HOTELS[H.cur].grand?5:f===5?2:8;   // the top floor has only the two presidential suites; Eko Grand: five a floor
 const roomNo=(f,n)=>f*100+n;
-function freeDoor(h,f){ const day=Math.floor(Date.now()/864e5), n=doorsOn(f); return 1+Math.floor(Math.abs(Math.sin((h*7+f*13+day)*12.9898)*43758.5453)%1*n); }
-function hotelRows(){ const h=H.cur, G=HOTELS[h].grand; return tiers(h).map((t,ti)=>{ const mine=STAY&&STAY.h===h&&STAY.t===ti, n=G?t.n:mine?STAY.n:freeDoor(h,t.f);
+function freeDoor(h,t){ const day=Math.floor(Date.now()/864e5), n=t.d[1]-t.d[0]+1; return t.d[0]+Math.floor(Math.abs(Math.sin((h*7+t.f*13+t.d[0]*5+day)*12.9898)*43758.5453)%1*n); }
+function hotelRows(){ const h=H.cur, G=HOTELS[h].grand; return tiers(h).map((t,ti)=>[t,ti]).sort((a,b)=>a[0].price-b[0].price).map(([t,ti])=>{ const mine=STAY&&STAY.h===h&&STAY.t===ti, n=G?t.n:mine?STAY.n:freeDoor(h,t);
   return {name:`${t.name} · ${roomNo(t.f,n)}`,sub:t.what+` · floor ${t.f}`,price:mine?0:t.price,btn:mine?'Your room':naira(t.price),off:mine,rank:G&&!mine?(ti<2?4:ti<4?5:7):0,
     act:()=>{ const was=STAY; STAY={h,t:ti,n,until:Date.now()+864e5}; try{ localStorage.setItem('naija-hotel',JSON.stringify(STAY)); }catch(e){}
       closeMenu(); toast(`${was?'You don change room. ':''}Here is your key card for Room ${roomNo(t.f,n)}. Take the lift to floor ${t.f}.`,4); } }; }); }
 function hotelMenu(){ const G=HOTELS[H.cur].grand; openMenu(HOTELS[H.cur].name.toUpperCase()+' · RECEPTION',G?'Five stars · a night in Ikeja GRA':'A night in Lagos',hotelRows); toast(mpick(['"Welcome! Which room would you like?"','"Good evening sir/ma. We have rooms available."','"Welcome to our hotel. How many nights?"']),2.6); }
 async function enterLobby(i){ if(busy) return; if(HOTELS[i]&&HOTELS[i].grand) return enterEko(); const R=await intGet('int_hotel_lobby','Opening the hotel…'); if(!R) return; H.cur=i; setupLobby(R); R.label=HOTELS[i].name;
+  setSign(R.signs.sign_reception,HOTELS[i].name.toUpperCase()+'\nRECEPTION',HOTEL_NAMES[hotLook(i)][1],'#f6e3b4');
+  setSign(R.signs.sign_prices,'ROOMS & SUITES · PER NIGHT\n'+[...tiers(i)].sort((a,b)=>a.price-b.price).map(t=>`${t.name}  ${naira(t.price)}`).join('\n'),'#1d1712','#f3e3c3');
   goRoom(R,'spawn',`Welcome to ${HOTELS[i].name}.`+(STAY&&STAY.h===i?` Your room ${roomNo(stayTier().f,STAY.n)} is ready.`:' Reception is ahead.')); }
 function setupLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=3.2;
   R.fill=R=>{ folk(R.scene,'suit_lady',M.receptionist,['idle_suit','f_talk'],R.folk);
@@ -9949,33 +9951,58 @@ function setupLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(HOTELS[H.cur].door),1.8);
   R.spot(M.desk,'Talk to the receptionist',hotelMenu,1.8);
-  R.spot(M.lift,()=>STAY&&STAY.h===H.cur?`Take the lift to floor ${stayTier().f}`:'Take the lift',()=>{ if(!(STAY&&STAY.h===H.cur)){ toast('"You need a key card for the lift. Book a room at reception."',3); return; } goFloor(stayTier().f); },1.8);
+  R.spot(M.lift,()=>STAY&&STAY.h===H.cur?`Take the lift to floor ${stayTier().f}`:'Take the lift',()=>{ if(!(STAY&&STAY.h===H.cur)){ toast('"You need a key card for the lift. Book a room at reception."',3); return; } liftRide(0,stayTier().f); },1.8);
   R.spot(M.bar_door,'Go to the lounge bar',enterLounge,1.8);
-  setSign(R.signs.sign_reception,'RECEPTION','#2a1d14','#e9c46a');
-  setSign(R.signs.sign_bar,'LOUNGE BAR','#2a1d14','#e9c46a');
-  setSign(R.signs.sign_prices,'ROOMS & SUITES · PER NIGHT\n'+HTIERS.map(t=>`${t.name}  ${naira(t.price)}`).join('\n'),'#1d1712','#f3e3c3'); }
-async function goFloor(f,door){ if(busy) return; const R=await intGet('int_hotel_corridor','Going up…'); if(!R) return; H.floor=f; setupCorridor(R);
+  setSign(R.signs.sign_bar,'LOUNGE BAR','#2a1d14','#e9c46a'); }
+async function goFloor(f,door){ if(busy) return; const L=hotLook(H.cur), R=await hotGet(`corr_${L}`,k=>k.corridor(L,hotNight())); if(!R) return; H.floor=f; setupCorridor(R);
   for(let n=1;n<=8;n++) setSign(R.signs['plate_'+n],n<=doorsOn(f)?String(roomNo(f,n)):'STAFF','#b08a3e','#1b140c');
-  setSign(R.signs.sign_floor,HOTELS[H.cur].grand?`FLOOR ${f}\n${f===1?'ROOMS 101 - 105':'SUITES 201 - 205'}`:`FLOOR ${f}\n${HTIERS[f-1].name.toUpperCase()}S`,'#1d1712','#f3e3c3'); R.label=`${HOTELS[H.cur].name} · floor ${f}`;
+  setSign(R.signs.sign_floor,HOTELS[H.cur].grand?`FLOOR ${f}\n${f===1?'ROOMS 101 - 105':'SUITES 201 - 205'}`:`FLOOR ${f}\n${['ROOMS','DELUXE ROOMS','EXECUTIVE SUITES','FAMILY SUITES',L?'ROYAL SUITES':'PRESIDENTIAL'][f-1]}`,'#1d1712','#f3e3c3'); R.label=`${HOTELS[H.cur].name} · floor ${f}`;
   goRoom(R,door?backOf(R.marks['door_'+door]):'spawn',door?null:`Floor ${f}.`+(STAY&&STAY.h===H.cur&&stayTier().f===f?` Your room is ${roomNo(f,STAY.n)}.`:'')); }
 function setupCorridor(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks;
-  R.fill=R=>{ const d=M.door_6||M.door_2; if(d){ const q=R.nearFree(d.x-Math.sin(d.yaw)*1.2,d.z-Math.cos(d.yaw)*1.2); folk(R.scene,'mama',{...q,yaw:d.yaw},['idle_2','idle_1'],R.folk); } };   // housekeeping by a door
+  R.camDist=2.9; R.fill=R=>{ folk(R.scene,'mama',{x:.35,z:-9,yaw:Math.PI/2},['idle_2','idle_1'],R.folk); folk(R.scene,'suit_lady',{x:1.7,z:2.5,yaw:-1.9},['phone','f_talk','idle_suit'],R.folk); };   // the housekeeper at her trolley, a guest by the lifts
   fillRoom(R);
-  R.spot(M.lift,'Take the lift down to the lobby',()=>enterLobbyFrom('lift'),1.8);
+  for(const k of ['lift','lift_2']) R.spot(M[k],'Take the lift down to the lobby',()=>liftRide(H.floor,0),1.2);
   for(let n=1;n<=8;n++){ const m=M['door_'+n]; if(!m) continue;
     R.spot(m,()=>{ const f=H.floor; if(n>doorsOn(f)) return 'Staff only'; const mine=STAY&&STAY.h===H.cur&&stayTier().f===f&&STAY.n===n; return mine?`Open Room ${roomNo(f,n)} (your room)`:`Room ${roomNo(f,n)}`; },
       ()=>{ const f=H.floor; if(n>doorsOn(f)){ toast('Staff only. Locked.'); return; } const mine=STAY&&STAY.h===H.cur&&stayTier().f===f&&STAY.n===n;
         if(mine) openHotelRoom(); else toast(mpick(['Locked. Someone dey inside.','"Do not disturb" dey the door.','Locked. Book this room at reception.']),2.4); },1.1); } }
 async function enterLobbyFrom(at){ if(HOTELS[H.cur]&&HOTELS[H.cur].grand) return enterEko(at); const R=await intGet('int_hotel_lobby'); if(!R) return; setupLobby(R); goRoom(R,backOf(R.marks[at])); }
-async function openHotelRoom(){ if(busy||!STAY) return; const t=stayTier(), G=HOTELS[STAY.h].grand; if(G) ekoDrop(t.m); const R=await intGet(t.m,'Opening the door…'); if(!R) return; if(G) setupEkoRoom(R,t); else setupHotelRoom(R,STAY.t);
+async function openHotelRoom(){ if(busy||!STAY) return; const t=stayTier(), G=HOTELS[STAY.h].grand; if(G) ekoDrop(t.m); const L=hotLook(STAY.h), v=STAY.n%3, R=t.b?await hotGet(`${t.b}_${L}_${v}`,k=>k.room(t.b,L,v,hotNight()),'Opening the door…'):await intGet(t.m,'Opening the door…'); if(!R) return; if(G) setupEkoRoom(R,t); else if(t.b) setupHotRoom(R,t); else setupHotelRoom(R,STAY.t);
   R.label=`${HOTELS[H.cur].name} · Room ${roomNo(t.f,STAY.n)}`; goRoom(R,'spawn',mpick([`Room ${roomNo(t.f,STAY.n)}. Enjoy your stay!`,`Room ${roomNo(t.f,STAY.n)}. Na correct room be this!`])); }
-function setupHotelRoom(R,ti){ if(R.ready) return; R.ready=true; const M=R.marks, t=HTIERS[ti];
+function setupHotelRoom(R,ti){ if(R.ready) return; R.ready=true; const M=R.marks, t=tiers(STAY?STAY.h:0)[ti];
   R.spot(M.exit,'Go out to the corridor',()=>goFloor(t.f,STAY?STAY.n:1),1.4);
   R.spot(M.bed,'Sleep',()=>{ fadeSwap(()=>{ FIGHT.hp=100; careSleep(0); }); toast(mpick(['You sleep well well. Your body don strong again.','Sweet sleep in a soft bed. Health full.']),3.2); },1.4);
   if(M.tv) R.spot(M.tv,'Watch TV',()=>toast(mpick(['Super Eagles highlights dey show. Goal!','Nollywood film: the mother-in-law don enter.','Lagos traffic report: Third Mainland Bridge dey move well this evening.']),3),1.2);
   if(M.tv_bedroom) R.spot(M.tv_bedroom,'Watch TV',()=>toast('Late night news. Rain go fall tomorrow.',3),1.2);
   if(M.bar) R.spot(M.bar,'Pour yourself a drink',()=>toast('Chilled Chapman in a crystal glass. Big boy life!',3),1.3);
   if(M.piano) R.spot(M.piano,'Play the piano',()=>toast('You play small tune. E sweet!',2.5),1.3); }
+// ---- the rooms, corridors and lift made in src/hotel.js: built when you come, three are kept
+const HOTR={kit:null,cache:new Map()}, hotNight=()=>ENV.lamp>.35;
+async function hotGet(key,make,msg){ key+=hotNight()?'_n':'_d'; let R=HOTR.cache.get(key); if(R){ HOTR.cache.delete(key); HOTR.cache.set(key,R); return R; } if(busy) return null; busy=true; if(msg) toast(msg,2.5);
+  try{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); R=buildSimsRoom('hot_'+key,await make(HOTR.kit)); R.camDist=2.7; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{});
+    HOTR.cache.set(key,R); if(HOTR.cache.size>3) for(const [k,O] of HOTR.cache) if(O!==ROOM&&O!==R&&!/^lift/.test(k)){ HOTR.cache.delete(k); O.scene.traverse(o=>{ if(o.isMesh&&/^(WALL_|PIECES)/.test(o.name)) o.geometry.dispose(); if(o.isDirectionalLight&&o.shadow.map) o.shadow.map.dispose(); }); break; } }
+  catch(e){ console.warn('hotel room',key,e); R=null; } busy=false; if(!R) toast('The door no gree open. Try again small time.'); return R; }
+// the ride: you stand in the lift, the doors close, the floors pass on the little screen, ding, and you step out
+async function liftRide(from,to){ if(busy) return; const L=hotLook(H.cur), R=await hotGet(`lift_${L}`,k=>k.lift(L)); const arrive=()=>to?goFloor(to):enterLobbyFrom('lift'); if(!R) return arrive();
+  if(!R.ride){ R.ride={}; const g=n=>R.scene.getObjectByName(n); R.ride.dl=g('LIFTDOOR_l'); R.ride.dr=g('LIFTDOOR_r'); R.ride.seam=g('SEAM'); R.cam={...R.cam,z1:1.75,y0:.9,y1:2.35}; R.camHit=(t,d,q)=>q; R.camDist=1.9; }
+  const A=R.ride, up=to>from, T=clamp(Math.abs(to-from)*1.05,1.7,4.4), name=f=>f?String(f):'L', show=t=>{ if(A.txt!==t){ A.txt=t; setSign(R.signs.sign_lift,t,'#120d08','#ff9a3a'); } }, doors=k=>{ const e=k*k*(3-2*k)*.56; A.dl.position.x=-.303-e; A.dr.position.x=.303+e; };
+  A.t=-.35; A.done=false; A.bell=false; doors(1); show(`${name(from)} ${up?'▲':'▼'}`); R.label=HOTELS[H.cur].name+' · lift';
+  R.tick=dt=>{ if(A.done) return; A.t+=Math.min(dt,.1); const t=A.t, c=.9; if(t<c){ doors(1-clamp(t/c,0,1)); return; }
+    if(t<c+T){ const p=(t-c)/T, e=p*p*(3-2*p), f=from+(to-from)*e; doors(0); show(`${name(Math.round(f))} ${up?'▲':'▼'}`); A.seam.position.y=((up?1-(f*2)%1:(f*2)%1))*2.4-.1; A.seam.visible=true; return; }
+    if(!A.bell){ A.bell=true; A.seam.visible=false; show(name(to)); phoneBeep(1046,.25,.4); setTimeout(()=>phoneBeep(784,.35,.4),240); } const k=clamp((t-c-T-.25)/.8,0,1); doors(k); if(k>=1&&!busy){ A.done=true; arrive(); } };
+  goRoom(R,'spawn'); }
+// what you can do in a room: sleep, change, toilet, bath, TV, sofa, minibar, room service, piano, pool
+function hotelBath(tub){ if(busy) return; burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+(tub?30:10)); lifeSave(); }); toast(mpick(tub?['Bubble bath, hot water. You soak your body well well.','You lie down for the tub. Life good!']:['Hot shower, hotel soap. You fresh like new!','Strong water, hot. Clean towel dey wait.']),3.2); }
+const hotelEase=()=>lifeEase(mpick(['Clean hotel toilet, soft tissue. Correct.','You don ease yourself. Body light.']));
+function hotelBar(){ openMenu('MINIBAR',HOTELS[H.cur].name,[['Bottle of water',500,'Cold'],['Malt',1200,'Cold'],['Chapman',1800,'The Lagos classic'],['Small stout',2000,'Very cold']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`Cold ${n.toLowerCase()}. E enter body well.`,`You open the ${n.toLowerCase()}. Sweet!`]),2.6); }})).concat([{name:'Call the kitchen',sub:'Room service, 24 hours',price:0,btn:'Call',act:()=>{ closeMenu(); setTimeout(roomService,150); }}])); }
+function setupHotRoom(R,t){ const M=R.marks; R.spots.length=0; R.spot(M.exit,'Go out to the corridor',()=>goFloor(t.f,STAY?STAY.n:1),1.1);
+  R.spot(M.bed,'Sleep',()=>{ fadeSwap(()=>{ FIGHT.hp=100; careSleep(0); }); toast(mpick(['You sleep well well. Your body don strong again.','Sweet sleep in a soft bed. Health full.']),3.2); },1.3);
+  R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.0); R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',hotelEase,.75);
+  R.spot(M.bath,()=>LIFE.dirt<.15?`${M.bath.tub?'Bathtub':'Shower'} (you dey clean already)`:M.bath.tub?'Take a bubble bath':'Take a shower',()=>hotelBath(M.bath.tub),.8);
+  R.spot(M.tv,'Watch TV',()=>toast(mpick(['Super Eagles highlights dey show. Goal!','Nollywood film: the mother-in-law don enter.','Lagos traffic report: Third Mainland Bridge dey move well this evening.','Naija music videos. You sabi all the steps.']),3),.95);
+  if(M.sofa) R.spot(M.sofa,'Sit down',()=>{ const m=M.sofa; if(HL.act) return; homeStart({kind:'sit',x:m.x-Math.sin(m.yaw)*.62,z:m.z-Math.cos(m.yaw)*.62,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z},soft:true}); },1.25);
+  if(M.bar) R.spot(M.bar,'Open the minibar',hotelBar,1.15); if(M.desk) R.spot(M.desk,'Order room service',roomService,.95); if(M.dine) R.spot(M.dine,'Order room service',roomService,.95);
+  if(M.piano) R.spot(M.piano,'Play the piano',()=>toast('You play small tune. E sweet!',2.5),1.1); if(M.pool) R.spot(M.pool,'Play pool',()=>toast(mpick(['You pocket the black ball. Champion!','Two balls enter one time. You sabi!','The white ball enter hole. Try again.']),2.6),1.1); }
 async function enterLounge(){ if(busy) return; if(!HOTEL.ready){ toast('Opening the lounge…',4); busy=true; try{ await loadHotel(); }catch(e){} busy=false; if(!HOTEL.ready){ toast('The lounge is closed for now.'); return; } }
   addGuests(); if(!HOTEL.lobbyLink){ HOTEL.lobbyLink=true; HOTEL.spots=[{x:HOTEL.exit.x,z:HOTEL.exit.z,r:1.8,label:'Back to the hotel lobby',act:()=>enterLobbyFrom('bar_door')}]; HOTEL.exit={x:1e9,z:1e9}; }
   HOTEL.label=HOTELS[H.cur].name+' · lounge bar'; goRoom(HOTEL,{x:HOTEL.spawn.x,z:HOTEL.spawn.z,yaw:Math.PI},'The lounge is open. Music dey play.'); }
@@ -10183,7 +10210,7 @@ function setupEkoLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const 
   R.spot(M.exit,'Go back outside',()=>leaveRoom(EKO.door),1.6);
   R.spot(M.desk,'Talk to the receptionist',hotelMenu,1.8);
   R.spot(M.concierge,'Talk to the concierge',ekoConcierge,1.6);
-  const up=k=>()=>{ if(!(STAY&&STAY.h===EKO.i)){ toast(k?'Security: "Upstairs na for guests only. Book a room at reception."':'"You need a key card for the lift. Book a room at reception."',3); return; } goFloor(stayTier().f); };
+  const up=k=>()=>{ if(!(STAY&&STAY.h===EKO.i)){ toast(k?'Security: "Upstairs na for guests only. Book a room at reception."':'"You need a key card for the lift. Book a room at reception."',3); return; } if(k) goFloor(stayTier().f); else liftRide(0,stayTier().f); };
   for(const k of ['lift','lift_l','lift_r']) R.spot(M[k],()=>STAY&&STAY.h===EKO.i?`Take the lift to floor ${stayTier().f}`:'Take the lift',up(0),1.5);
   for(const k of ['stairs_l','stairs_r']) R.spot(M[k],()=>STAY&&STAY.h===EKO.i?`Walk up the grand stairs to floor ${stayTier().f}`:'Walk up the grand stairs',up(1),1.6);
   R.spot(M.wine,'Go into The Cellar (wine bar)',enterCellar,1.6);
@@ -10203,7 +10230,7 @@ function setupEkoRoom(R,t){ if(R.ready) return; R.ready=true; const M=R.marks; R
   R.spot(M.exit,'Go out to the corridor',()=>goFloor(t.f,t.n),1.1);
   R.spot(M.bed,'Sleep',()=>{ fadeSwap(()=>{ FIGHT.hp=100; careSleep(0); }); toast(mpick(['Egyptian cotton, soft pillows. You sleep like a king. Health full.','You sleep well well. Your body don strong again.']),3.2); },1.9);
   for(const k of ['tv','tv2']) if(M[k]) R.spot(M[k],'Watch TV',()=>toast(mpick(['Super Eagles highlights. Goal!','Nollywood on the big screen: the mother-in-law don enter.','Business news: the naira dey move.','Afrobeats music videos all night.']),3),1.4);
-  if(M.bath) R.spot(M.bath,t.f===1&&t.n===1?'Take a shower':'Take a bubble bath',()=>{ fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+30); }); toast(mpick(['Hot water, nice soap. You fresh like new!','Bubble bath with rose petals. Life good!']),3); },1.6);
+  if(M.bath) R.spot(M.bath,'Bathroom',()=>openMenu('BATHROOM',t.name,[{name:t.f===1&&t.n===1?'Take a shower':'Take a bubble bath',sub:LIFE.dirt<.15?'You dey clean already':'Wash all the dirt away',price:0,btn:'Go',act:()=>{ closeMenu(); hotelBath(!(t.f===1&&t.n===1)); }},{name:'Use the toilet',sub:LIFE.ease<.15?'You no need am now':'Ease yourself',price:0,btn:'Go',act:()=>{ closeMenu(); hotelEase(); }}]),1.6);
   if(M.bar) R.spot(M.bar,'Pour yourself a drink',()=>toast(mpick(['Cognac in a crystal glass. Big boy life!','Chilled champagne from the minibar. Cheers!']),3),1.4);
   if(M.piano) R.spot(M.piano,'Play the grand piano',()=>toast('You play soft music for the whole suite. E sweet!',2.6),1.4);
   if(M.sofa) R.spot(M.sofa,'Relax on the sofa',()=>toast(mpick(['Soft velvet sofa. You stretch your leg small.','You relax, scroll your phone. Peace.']),2.6),1.4);
@@ -11367,8 +11394,9 @@ function letMenu(L){ if(busy) return; const T=L.T, here=letHere(L), own=letMine(
     rows.push({name:'Buy it for good',sub:'The papers in your name. You never pay rent here again.',price:T.buy,rank:3,act:()=>{ credAdd('house',150,true,'a house of your own'); LIFE.letOwn.push(L.id); letMoveIn(L); LIFE.rent=0; LIFE.ntc=0; LIFE.rented++; lifeSave(true); lifePlaces(); closeMenu(); toast(`${L.lord}: "Congratulations! The C of O is in your name. ${T.n}, ${L.area}: na your own."`,5.5); }}); }
   openMenu(`${T.n.toUpperCase()} ${here||own?'':'TO LET'}`,`${L.lord} · ${L.area} · ${T.sub}`,rows); }
 const letLabel=L=>letHere(L)?LIFE.ntc>0?'Your house · RENT DUE':'Go in · your '+L.T.n.toLowerCase():letMine(L.id)?'Your own house · '+L.T.n:`${L.T.n} to let · ${naira(L.T.p)} a day`;
+const letKit=()=>LETR.rooms||(LETR.rooms=createLetRooms({THREE,merge:mergeGeometries,glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); }}));
 async function letRoom(L){ const key=L.t+L.v; let R=LETR.cache.get(key); if(R){ LETR.cache.delete(key); LETR.cache.set(key,R); return R; }
-  if(!LETR.rooms) LETR.rooms=createLetRooms({THREE,merge:mergeGeometries,glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); }});
+  letKit();
   R=buildSimsRoom('let_'+key,await LETR.rooms.build(L.t,L.v)); R.camDist=L.T.out?2.5:2.8; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{});
   LETR.cache.set(key,R); if(LETR.cache.size>3){ const [k,O]=[...LETR.cache][0]; if(O!==ROOM){ LETR.cache.delete(k); O.scene.traverse(o=>{ if(o.isMesh&&/^(WALL_|PIECES)/.test(o.name)) o.geometry.dispose(); if(o.isDirectionalLight&&o.shadow.map) o.shadow.map.dispose(); }); } }   // three insides are kept
   return R; }
@@ -11725,7 +11753,7 @@ const GUIDE={scene:null,key:'',path:[],t:0,re:0,
 GUIDE.arrow.scale.setScalar(.7); GUIDE.lab.scale.set(2.3,.43,1); GUIDE.lab.renderOrder=5;
 function guideTarget(){ if(mode!=='interior'||!ROOM||!ROOM.marks) return null; const R=ROOM, M=R.marks, mine=STAY&&STAY.h===H.cur;
   if(R.name==='int_hotel_lobby'||R.name==='int_eko_lobby') return mine?{m:M.lift,txt:`LIFT TO FLOOR ${stayTier().f}`}:{m:M.desk,txt:'RECEPTION · BOOK A ROOM'};
-  if(R.name==='int_hotel_corridor'){ if(mine&&stayTier().f===H.floor&&M['door_'+STAY.n]) return {m:M['door_'+STAY.n],txt:`ROOM ${roomNo(H.floor,STAY.n)} · YOUR ROOM`}; return {m:M.lift,txt:mine?`LIFT TO FLOOR ${stayTier().f}`:'LIFT TO THE LOBBY'}; }
+  if(/^hot_corr/.test(R.name)){ if(mine&&stayTier().f===H.floor&&M['door_'+STAY.n]) return {m:M['door_'+STAY.n],txt:`ROOM ${roomNo(H.floor,STAY.n)} · YOUR ROOM`}; return {m:M.lift,txt:mine?`LIFT TO FLOOR ${stayTier().f}`:'LIFT TO THE LOBBY'}; }
   return null; }
 // a walkable route over the room's floor (0.5 m cells), round the furniture
 function guidePath(R,sx,sz,tx,tz){ const B=R.bounds, C=.5, gw=Math.ceil((B.x1-B.x0)/C)+1, gd=Math.ceil((B.z1-B.z0)/C)+1; if(gw*gd>40000) return [{x:tx,z:tz}];
