@@ -357,8 +357,8 @@ export function createOnline(api) {
       const tagOn = R.d < TAG_FAR, sc = clamp(R.d / 11, 1, 5);
       if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po); R.tag.visible = vis; scene.add(R.tag); }
       R.tag.visible = tagOn; if (tagOn) { R.tag.position.set(s.x, topY, s.z); R.tag.scale.set(R.tag.userData.w * sc, R.tag.userData.h * sc, 1); }
-      // they smell (their bath bar is full): the green haze, the stink and the flies, for everybody near to see
-      { const on = !!R.sm && R.d < 45 && R.root && R.root.visible && !s.v; if (on && !R.stk && api.stink) R.stk = api.stink(); if (R.stk) R.stk.update(s.x, s.y, s.z, dt, on); }
+      // they smell (their bath bar is full): the dirt on their skin and clothes, for everybody near to see
+      { const on = !!R.sm && R.d < 45 && R.root && R.root.visible && !s.v; if (on && !R.stk && api.stink) R.stk = api.stink(); if (R.stk) R.stk.update(s.x, s.y, s.z, dt, on, R.root); }
       // the medal glows: each rank its own colour and beat; the top three send out turning rays
       if (R.glowRk !== R.rk) { if (R.glow) { R.glow.removeFromParent(); R.glow.material.dispose(); } R.glow = glowSprite(R.rk | 0); R.glowRk = R.rk; if (R.glow) scene.add(R.glow); }
       if (R.glow) { const on = tagOn && R.tag.userData.medal; R.glow.visible = on;
