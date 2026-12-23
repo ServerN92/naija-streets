@@ -13,29 +13,29 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=ce61d99ee5';
-import * as C2 from './char2.js?v=ce61d99ee5';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ce61d99ee5';
-import { createPhone } from './phone.js?v=ce61d99ee5';
-import { createGuide } from './guide.js?v=ce61d99ee5';
+import * as CLOCK from './clock.js?v=97462a15bd';
+import * as C2 from './char2.js?v=97462a15bd';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=97462a15bd';
+import { createPhone } from './phone.js?v=97462a15bd';
+import { createGuide } from './guide.js?v=97462a15bd';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=ce61d99ee5';
-import { createHair } from './hair.js?v=ce61d99ee5';
-import { createFaces } from './face.js?v=ce61d99ee5';
-import { createHome } from './home.js?v=ce61d99ee5';
-import * as INTERIOR from './interior.js?v=ce61d99ee5';
-import { createFarm } from './farm.js?v=ce61d99ee5';
-import { createAnimals } from './animals.js?v=ce61d99ee5';
-import { createNature } from './nature.js?v=ce61d99ee5';
-import { createBusiness } from './business.js?v=ce61d99ee5';
-import { createOnline } from './online.js?v=ce61d99ee5';
-import { createPolice } from './police.js?v=ce61d99ee5';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ce61d99ee5';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ce61d99ee5';
+import { createFootball } from './football.js?v=97462a15bd';
+import { createHair } from './hair.js?v=97462a15bd';
+import { createFaces } from './face.js?v=97462a15bd';
+import { createHome } from './home.js?v=97462a15bd';
+import * as INTERIOR from './interior.js?v=97462a15bd';
+import { createFarm } from './farm.js?v=97462a15bd';
+import { createAnimals } from './animals.js?v=97462a15bd';
+import { createNature } from './nature.js?v=97462a15bd';
+import { createBusiness } from './business.js?v=97462a15bd';
+import { createOnline } from './online.js?v=97462a15bd';
+import { createPolice } from './police.js?v=97462a15bd';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=97462a15bd';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=97462a15bd';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='ce61d99ee5';
+const BUILD='97462a15bd';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2772,7 +2772,12 @@ const CLOTH_PRICE={singlet:2500,tee_jeans:6000,jersey:7500,polo:9000,hoodie:1000
 // cx what each kind of deed has paid that day (each pays less the more you repeat it), cs the days-in-a-row streak, cl the last day you played
 function credClean(d){ const cx={}; if(d&&d.cx&&typeof d.cx==='object') for(const [k,v] of Object.entries(d.cx).slice(0,24)) if(/^[a-z]{2,10}$/.test(k)) cx[k]=clamp(+v||0,0,1e5);
   return {cr:clamp(Math.floor(+(d&&d.cr)||0),0,1e7),cd:clamp((d&&d.cd)|0,0,99991231),ca:clamp(+(d&&d.ca)||0,0,86400),cx,cs:clamp((d&&d.cs)|0,0,3650),cl:clamp((d&&d.cl)|0,0,99991231)}; }
-const freshLife=()=>({v:LIFE_V,cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
+/* ---- foodstuff: bought at any market stall, it goes straight to your kitchen; cook it at home (the flat, your room, an estate house) */
+const FOODS=[['rice','Rice','One derica of long grain rice',300],['beans','Beans','Oloyin, the sweet honey beans',250],['garri','Garri','Yellow garri from Ijebu',200],['yam','Yam','One tuber from Benue',450],['plantain','Plantain','Ripe one, for dodo',250],
+  ['pepper','Tomato and pepper','Tomato, rodo, tatashe and onion',200],['oil','Oil','Groundnut oil in a bottle',200],['fish','Fish','Smoked titus fish',450],['egg','Eggs','Four fresh eggs',250],['noodles','Indomie','Two packs of noodles',250]];
+const DISHES={jollof:{n:'Jollof rice',need:['rice','pepper','oil'],k:1,hp:45,c:0xd8571e},beans:{n:'Beans and dodo',need:['beans','plantain','oil'],k:1,hp:45,c:0x8a4a22},eba:{n:'Eba and fish stew',need:['garri','fish','pepper'],k:1,hp:60,c:0xe6c04a},ofada:{n:'Rice and fish stew',need:['rice','fish','pepper'],k:1,hp:55,c:0xf1ead8},yam:{n:'Yam and egg sauce',need:['yam','egg','pepper'],k:1,hp:50,c:0xf3ecd2},noodles:{n:'Indomie and egg',need:['noodles','egg'],k:.65,hp:25,c:0xe9c24f}};
+function panClean(p){ const o={}; if(!p||typeof p!=='object'||Array.isArray(p)) return {rice:1,pepper:1,oil:1,noodles:2,egg:2}; for(const [k] of FOODS){ const n=Math.max(0,Math.min(20,p[k]|0)); if(n) o[k]=n; } return o; }
+const freshLife=()=>({v:LIFE_V,pan:panClean(null),cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
 // where you were when you left (you carry on there if you come back soon), your points in each hustle (your rank in the job)
 const posClean=p=>p&&typeof p==='object'&&Number.isFinite(+p.x)&&Number.isFinite(+p.z)?{x:clamp(+p.x,-9e3,9e3),z:clamp(+p.z,-9e3,9e3),r:clamp(+p.r||0,-7,7),t:+p.t||0,st:clamp(p.st|0,0,5),car:p.car?1:0}:null;
 const jpClean=j=>{ const o={}; if(j&&typeof j==='object'&&!Array.isArray(j)) for(const [k,v] of Object.entries(j).slice(0,12)) if(/^[a-z_]{2,16}$/.test(k)&&Number.isFinite(+v)) o[k]=clamp(+v,0,1e6); return o; };
@@ -2781,7 +2786,7 @@ function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.
   const est=Array.isArray(d.est)?[...new Set(d.est.filter(k=>typeof k==='string'&&!!EST.byId[k]))]:[], estAll=Array.isArray(d.estAll)?[...new Set(d.estAll.filter(k=>EST.list.some(E=>E.id===k)))]:[];   // estate houses (ids like A07) and whole estates you own
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
   const {deco,store,boxes,paint,tok,tokb}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(isV2(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
-  return {v:LIFE_V,deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
+  return {v:LIFE_V,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
 function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.byId[k], deco={}, store={};
   if(d.deco&&typeof d.deco==='object'&&!Array.isArray(d.deco)) for(const [k,L] of Object.entries(d.deco).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue;
@@ -3427,7 +3432,7 @@ function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   const s=1-Math.exp(-10*dt), w=hero.w; w.idle+=(ti-w.idle)*s; w.walk+=(tw-w.walk)*s; w.run+=(tr-w.run)*s;
   const hd=FIGHT.stop>0?dt*.1:dt; FIGHT.stop=Math.max(0,FIGHT.stop-dt);   // hit-stop: a heavy blow freezes the moment
   { const o=hero.ov, b=FIGHT.buf; if(b&&(T0-b.t>.5)) FIGHT.buf=null; else if(b&&(!o||(o.atk&&o.t>=o.cancel*o.dur))){ FIGHT.buf=null; playerAttack(b.kind); } }   // a press made during a blow comes out as soon as it can
-  const ow=Math.max(heroOverlay(hd),climbWeight(hd)), base=(1-ow)*(1-CR.w);   // a punch, kick, jump or hit plays over the walk (and a crouch under it)
+  const ow=Math.max(heroOverlay(hd),climbWeight(hd)), base=(1-ow)*(1-CR.w)*(1-swimAnim(dt,speed));   // a punch, kick, jump or hit plays over the walk (and a crouch under it)
   if(CR.w>0&&CR.acts.idle) for(const k in CR.acts) CR.acts[k].setEffectiveWeight(CR.acts[k].getEffectiveWeight()*(1-ow));
   // fists up while a fight is on
   w.fight+=((((FIGHT.near||T0-FIGHT.lastAtk<4)&&!FIGHT.ko&&a.fight_idle&&mode==='walk')?1:0)-w.fight)*(1-Math.exp(-6*dt)); if(w.fight>.05) hero.fid=null;
@@ -3988,8 +3993,8 @@ let locTick=0, mmTick=0, lastPrompt='', routeTick=0, lastMode=''; const SPEEDO=$
 function updateHUD(dt){ if(!started) return;
   locTick-=dt; if(locTick<=0){ locTick=.3; $('#loc').textContent=locationName(); }
   clockTick-=dt; if(clockTick<=0){ clockTick=.5; updateClockHUD(); }
-  let txt=''; if(!busy){ if(rogNear()) txt=rogWord(); else if(mode==='walk'){ if(DEALER.open||MENU.open||WARD.open) txt=''; else if(BT.st==='carry'&&BT.carrier) txt='Kick to get free'; else if(KID.tied>0) txt='Work the rope loose'; else if(RWY.on||trainNear()) txt=trainWord(); else if(MG.on) txt='Come down from the gun'; else if(mgNear()) txt='Man the machine gun'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(nearBox()) txt='Take back your things'; else if(nearHostage()) txt='Untie the hostage'; else if(capoNear()) txt=`Talk to the Capo (${CULTS[capoNear().side].name})`; else if(CROOK.demand&&CROOK.demand.a.state==='crook') txt='Give them your money'; else if(gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(rideHere()) txt=rideWord(); else if(frNear()) txt=`Ride with ${frNear().n} 🤝`; else if(FARM&&FARM.near()) txt=FARM.prompt(); else if(BIZ&&BIZ.near()) txt=BIZ.prompt(); else if(UNION&&UNION.near()) txt=UNION.prompt(); else if(POLICE&&POLICE.near()) txt=POLICE.prompt(); else if(nearDealer()) txt='Talk to Oga Shege (black market)'; else if(nearChair()) txt='Talk to Chairman (black market)'; else if(nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(robNear()) txt=`The man's money · ${naira(robNear().cash)} · give it back or keep it`; else if(agbCollectNear()) txt=`Collect the danfo's ticket · ${naira(AGB_FEE/2)} for you, ${naira(AGB_FEE/2)} for ${UNION.chairName()}`; else if(nearDoor()) txt=LIFE.flat?'Enter your house':'Flat for sale · '+naira(FLAT_PRICE); else if(nearHotel()) txt='Enter Mushin Grand Hotel'; else if(asoNear()) txt=`Sell aso-ebi · ₦20,000 (${LIFE.aso} left)`; else if(hawkNear()) txt=`Sell pure water · ₦100 (${LIFE.hk} left)`; else if(begStop()) txt='Beg for money (your pocket dry)'; else if(dateNear()) txt=`💕 Your date: ${DATES[LOVE.date.kind].n} with ${myLove()?myLove().n:''}`; else if(romKissNear()) txt=`Kiss ${ROM.partner} 💋`; else if(loverNear()) txt=lovePrompt(loverNear()); else if(LIFE.hk<20&&kioskAt()&&!doorNear()) txt='Kiosk · buy a bag of pure water (₦300)'; else if(doorNear()){ const d=doorNear(); txt=typeof d.label==='function'?d.label():d.label; } else if(stationNear()>=0) txt=trainWord(); else if(ARMS.cur==='board'&&mySkate&&mySkate.carried) txt='Ride your skateboard'; else { const v=nearestVehicle(); if(v){ const nm=(VT[v.type]||{name:'car'}).name; txt=v===RIDE.v?rideWord():v.forSale?`Buy this ${v.forSale.name} · ${naira(v.forSale.price)}`:v.impounded?`Impounded ${nm} · pay at the office`:v.ai?`Take this ${nm}`:(v===myCar?'Ride your okada':v===mySkate?(touchUI?'Ride your skateboard':'Ride your skateboard  ·  G: pick it up'):v.mine?`Drive your ${nm}`:`Drive the ${nm}`); } } }
-    else if(mode==='drive'){ if(JR.on) txt=JR.st==='end'?'':'Skip the ride to the station'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(landPayNear()) txt='Pay ₦300 · airport toll'; else if(!drive.ride&&gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(!drive.ride&&nearChop()) txt='Sell this motor to the chop shop'; else if(!drive.ride&&nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(!drive.ride&&agbPayNear()) txt=agbPayWord(); else if(Math.abs(drive.speed)<3) txt=drive.ride?'Get down here':drive.v.type==='skate'?'Step off':'Get out'; } else if(mode==='interior'){ if(WARD.open||MENU.open) txt=''; else if(HL.act) txt=homePrompt(); else if(CBW.on) txt=cbWorkPrompt(); else if(roomSpot()) txt=spotLabel(roomSpot()); else if(nearExit()&&T0-enteredAt>.8) txt='Go back outside'; else if(nearWard()) txt='Change clothes'; else txt=homePrompt(); } }
+  let txt=''; EHOLD.c=null; if(!busy){ if(rogNear()) txt=rogWord(); else if(mode==='walk'){ if(DEALER.open||MENU.open||WARD.open) txt=''; else if(BT.st==='carry'&&BT.carrier) txt='Kick to get free'; else if(KID.tied>0) txt='Work the rope loose'; else if(RWY.on||trainNear()) txt=trainWord(); else if(MG.on) txt='Come down from the gun'; else if(mgNear()) txt='Man the machine gun'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(nearBox()) txt='Take back your things'; else if(nearHostage()) txt='Untie the hostage'; else if(capoNear()) txt=`Talk to the Capo (${CULTS[capoNear().side].name})`; else if(CROOK.demand&&CROOK.demand.a.state==='crook') txt='Give them your money'; else if(gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(rideHere()) txt=rideWord(); else if(frNear()) txt=`Ride with ${frNear().n} 🤝`; else if(FARM&&FARM.near()) txt=FARM.prompt(); else if(BIZ&&BIZ.near()) txt=BIZ.prompt(); else if(UNION&&UNION.near()) txt=UNION.prompt(); else if(POLICE&&POLICE.near()) txt=POLICE.prompt(); else if(nearDealer()) txt='Talk to Oga Shege (black market)'; else if(nearChair()) txt='Talk to Chairman (black market)'; else if(nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(robNear()) txt=`The man's money · ${naira(robNear().cash)} · give it back or keep it`; else if(agbCollectNear()) txt=`Collect the danfo's ticket · ${naira(AGB_FEE/2)} for you, ${naira(AGB_FEE/2)} for ${UNION.chairName()}`; else if(nearDoor()) txt=LIFE.flat?'Enter your house':'Flat for sale · '+naira(FLAT_PRICE); else if(nearHotel()) txt='Enter Mushin Grand Hotel'; else if(asoNear()) txt=`Sell aso-ebi · ₦20,000 (${LIFE.aso} left)`; else if(hawkNear()) txt=`Sell pure water · ₦100 (${LIFE.hk} left)`; else if(begStop()) txt='Beg for money (your pocket dry)'; else if(dateNear()) txt=`💕 Your date: ${DATES[LOVE.date.kind].n} with ${myLove()?myLove().n:''}`; else if(romKissNear()) txt=`Kiss ${ROM.partner} 💋`; else if(loverNear()) txt=lovePrompt(loverNear()); else if(LIFE.hk<20&&kioskAt()&&!doorNear()) txt='Kiosk · buy a bag of pure water (₦300)'; else if(!doorNear()&&stallNear()) txt=`${stallNear().m.name} · buy foodstuff`; else if(doorNear()){ const d=doorNear(); txt=typeof d.label==='function'?d.label():d.label; } else if(stationNear()>=0) txt=trainWord(); else if(ARMS.cur==='board'&&mySkate&&mySkate.carried) txt='Ride your skateboard'; else { const v=nearestVehicle(); if(v){ const nm=(VT[v.type]||{name:'car'}).name; if(v.ai&&v!==RIDE.v&&!v.forSale&&!v.impounded) EHOLD.c=v; txt=v===RIDE.v?rideWord():v.forSale?`Buy this ${v.forSale.name} · ${naira(v.forSale.price)}`:v.impounded?`Impounded ${nm} · pay at the office`:v.ai?`Take this ${nm}  ·  hold to ride`:(v===myCar?'Ride your okada':v===mySkate?(touchUI?'Ride your skateboard':'Ride your skateboard  ·  G: pick it up'):v.mine?`Drive your ${nm}`:`Drive the ${nm}`); } } }
+    else if(mode==='drive'){ if(JR.on) txt=JR.st==='end'?'':'Skip the ride to the station'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(landPayNear()) txt='Pay ₦300 · airport toll'; else if(!drive.ride&&gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(!drive.ride&&nearChop()) txt='Sell this motor to the chop shop'; else if(!drive.ride&&nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(!drive.ride&&agbPayNear()) txt=agbPayWord(); else if(drive.ride&&RIDE.v===drive.v&&RIDE.state==='riding'&&!RIDE.leg&&Math.abs(drive.speed)>=3) txt=RIDE.stop?'':'Tell am to stop'; else if(Math.abs(drive.speed)<3) txt=drive.ride?'Get down here':drive.v.type==='skate'?'Step off':'Get out'; } else if(mode==='interior'){ if(WARD.open||MENU.open) txt=''; else if(HL.act) txt=homePrompt(); else if(CBW.on) txt=cbWorkPrompt(); else if(roomSpot()) txt=spotLabel(roomSpot()); else if(nearExit()&&T0-enteredAt>.8) txt='Go back outside'; else if(nearWard()) txt='Change clothes'; else txt=homePrompt(); } }
   if(txt!==lastPrompt){ lastPrompt=txt; $('#prompt').hidden=!txt; $('#promptTxt').textContent=txt; if(touchUI&&!BL.edit) $('#tE').hidden=true; }   // (on a phone the prompt itself is the E button: one E, only when there is something to do)
   if(mode==='drive'){ if(SPEEDO.hidden) SPEEDO.hidden=false; const k=Math.round(Math.abs(drive.speed)*3.6); if(k!==SPEEDO.k){ SPEEDO.k=k; SPD.textContent=k; } } else if(!SPEEDO.hidden) SPEEDO.hidden=true;
   if(toastT>0&&!mapView.isOpen){ toastT-=dt; const t=$('#toast'); if(toastT<.4){ t.classList.add('out'); t.classList.remove('show'); } if(toastT<=0) t.hidden=true; }   // (slides back up)
@@ -4054,8 +4059,8 @@ addEventListener('keydown',e=>{ if(e.target&&e.target.tagName==='INPUT') return;
   if(k==='escape'){ if(mapView.isOpen) mapView.close(); $('#settings').hidden=true; closeWard(); closePhone(); return; }
   if(k==='m'&&!K.m){ K.m=true; if(mapView.isOpen) mapView.close(); else if(mode!=='interior') openMap(); return; }
   if(mapView.isOpen) return;
-  if(!K[k]){ if(k==='e'||k==='f') action(); else if(k==='g') carryGrab(); else if(k==='c') $('#settings').hidden=!$('#settings').hidden; else if(k==='x') crDown(); else if(k==='h'&&mode==='drive'){ horn(); hornHeard(); } else if(k==='j'){ if(ARMS.cur==='board'&&mode==='walk') boardRide(); else if(gunOut()) ARMS.trig=true; else playerAttack('punch'); } else if(k==='k'){ if(gunOut()) ARMS.aim=!ARMS.aim; else playerAttack('kick'); } else if(k==='l'||k==='q') playerDodge(); else if(k==='p') togglePhone(); else if(k>='1'&&k<='7') selectWeapon(WEAP_ORDER[+k-1]); else if(k==='tab') cycleWeapon(); else if(k==='r') reload(); else if(k==='n') radioPress(); else if(k===' '&&mode==='walk') playerJump(); } K[k]=true; });
-addEventListener('keyup',e=>{ const k=keyOf(e); K[k]=false; if(FOOT) FOOT.key(k,false); if(k==='j') ARMS.trig=false; if(k==='x') crUp(); });
+  if(!K[k]){ if(k==='e'||k==='f') actDown(); else if(k==='g') carryGrab(); else if(k==='c') $('#settings').hidden=!$('#settings').hidden; else if(k==='x') crDown(); else if(k==='h'&&mode==='drive'){ horn(); hornHeard(); } else if(k==='j'){ if(ARMS.cur==='board'&&mode==='walk') boardRide(); else if(gunOut()) ARMS.trig=true; else playerAttack('punch'); } else if(k==='k'){ if(gunOut()) ARMS.aim=!ARMS.aim; else playerAttack('kick'); } else if(k==='l'||k==='q') playerDodge(); else if(k==='p') togglePhone(); else if(k>='1'&&k<='7') selectWeapon(WEAP_ORDER[+k-1]); else if(k==='tab') cycleWeapon(); else if(k==='r') reload(); else if(k==='n') radioPress(); else if(k===' '&&mode==='walk') playerJump(); } K[k]=true; });
+addEventListener('keyup',e=>{ const k=keyOf(e); K[k]=false; if(k==='e'||k==='f') actUp(); if(FOOT) FOOT.key(k,false); if(k==='j') ARMS.trig=false; if(k==='x') crUp(); });
 addEventListener('blur',()=>{ for(const k in K) K[k]=false; joy.x=joy.y=0; });
 addEventListener('pointerdown',()=>{ if(AC&&started&&AC.state!=='running'&&!document.hidden) AC.resume(); },{passive:true});
 addEventListener('pagehide',()=>{ if(started) lifeSave(); });
@@ -4086,7 +4091,7 @@ cvs.addEventListener('wheel',e=>{ e.preventDefault(); camState.zoom=clamp(camSta
 $('#setBtn').addEventListener('click',()=>{ $('#settings').hidden=!$('#settings').hidden; if(!$('#settings').hidden) closePhone(); });
 $('#phoneBtn').addEventListener('click',()=>togglePhone()); $('#shopDone').addEventListener('click',()=>closeShop()); $('#menuDone').addEventListener('click',()=>closeMenu()); $('#weap').addEventListener('click',()=>cycleWeapon()); $('#phClose').addEventListener('click',()=>closePhone()); document.querySelectorAll('.ph-tab').forEach(t=>t.addEventListener('click',()=>{ PHONE.tab=t.dataset.tab; phoneUI(); }));
 $('#mmWrap').addEventListener('click',()=>{ if(started) openMap(); });
-$('#prompt').addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); action(); });
+$('#prompt').addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); actDown(); }); for(const ev of ['pointerup','pointercancel']) addEventListener(ev,()=>actUp());
 document.querySelectorAll('#qual button').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.q===qKey?'true':'false');
   b.addEventListener('click',()=>{ if(b.dataset.q===qKey){ toast(b.textContent+' graphics already on'); return; } try{ localStorage.setItem('naija-quality',b.dataset.q); }catch(e){} toast('Restarting with '+b.textContent.toLowerCase()+' graphics…'); setTimeout(()=>location.reload(),700); }); });
 document.querySelectorAll('#snd button').forEach(b=>b.addEventListener('click',()=>setSound(b.dataset.s==='on'))); setSound(soundOn);
@@ -4153,7 +4158,7 @@ function enableTouchUI(){ if(touchUI) return; touchUI=true; document.body.classL
     if(lp.size>=2){ p.x=e.clientX; p.y=e.clientY; const [a,b]=[...lp.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); if(pinch>10) camState.zoom=clamp(camState.zoom*pinch/d,.55,1.8); pinch=d; return; }
     look((e.clientX-p.x)*1.6,(e.clientY-p.y)*1.6); p.x=e.clientX; p.y=e.clientY; });
   const lend=e=>{ lp.delete(e.pointerId); pinch=0; }; zr.addEventListener('pointerup',lend); zr.addEventListener('pointercancel',lend);
-  $('#tE').addEventListener('pointerdown',e=>{ e.preventDefault(); action(); });
+  $('#tE').addEventListener('pointerdown',e=>{ e.preventDefault(); actDown(); });
   $('#tGrab').addEventListener('pointerdown',e=>{ e.preventDefault(); if(gunOut()) ARMS.aim=!ARMS.aim; else carryGrab(); });
   const tb=$('#tBrake'); tb.addEventListener('pointerdown',e=>{ e.preventDefault(); touchBrake=true; tb.classList.add('on'); }); for(const ev of ['pointerup','pointercancel','pointerleave']) tb.addEventListener(ev,()=>{ touchBrake=false; tb.classList.remove('on'); });
   // the pedals: held down while your thumb is on them
@@ -4208,9 +4213,9 @@ $('#rotateOk').addEventListener('click',()=>{ rotateSeen=true; checkRotate(); })
 let enteredAt=0;
 async function fadeSwap(fn){ busy=true; $('#fade').classList.add('on'); await new Promise(r=>setTimeout(r,380)); fn(); await frameWait(); $('#fade').classList.remove('on'); busy=false; }
 function action(){ if(busy||!started||CLIMB.on) return; if(MENU.open) return closeMenu(); if(rogNear()) return rogPay();
-  if(mode==='walk'){ if(CB.act) return cbPress(); if(DEALER.open) return closeShop(); if(WARD.open) return closeWard(); if(BT.st==='carry'&&BT.carrier) return btStruggle(); if(KID.tied>0) return kidStruggle(); if(RWY.on||trainNear()) return trainAction(); if(MG.on) return mgOff(); { const mv=mgNear(); if(mv) return mgOn(mv); } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(nearBox()) return takeBox(); if(nearHostage()) return freeHostage(); { const B=capoNear(); if(B) return capoMenu(B); } if(CROOK.demand&&crookPay()) return; if(gateNear()) return gatePay(); if(rideHere()) return rideEnter(); { const f=frNear(); if(f) return frRideStart(f); } if(FARM&&FARM.action()) return; if(BIZ&&BIZ.action()) return; if(UNION&&UNION.action()) return; if(POLICE&&POLICE.action()) return; if(nearDealer()) return openShop(); if(nearChair()) return openChair(); { const tg=nearToll(); if(tg) return payToll(tg); } { const rb=robNear(); if(rb) return robChoose(rb); } { const av=agbCollectNear(); if(av) return agbCollect(av); } if(nearDoor()) return LIFE.flat?enterApt():flatMenu(); if(nearHotel()) return enterLobby(0); if(asoSell()) return; if(hawkSell()) return; if(begStop()) return begStart(); if(dateNear()) return doDate(); { const RK=romKissNear(); if(RK) return romKiss(RK); } { const LV=loverNear(); if(LV) return loveAct(LV); } if(LIFE.hk<20&&kioskAt()&&!doorNear()) return kioskBuy(); { const dr=doorNear(); if(dr) return dr.act(); } if(JACK.go||(hero&&hero.ov&&hero.ov.name==='threaten')) return; if(stationNear()>=0) return void trainAction(); if(ARMS.cur==='board'&&mySkate&&mySkate.carried) return boardRide(); const v=nearestVehicle(); if(v&&v===RIDE.v){ if(RIDE.state==='waiting'||Math.abs(v.speed)<1.5) rideEnter(); return; } if(v&&v.forSale) return buyLotCar(v); if(v&&v.impounded){ toast(`Impounded. Pay ${naira(LT.fee)} at the impound office (by the gate) to collect it.`,3); return; } if(v) return v.ai?carjack(v):enterCar(v); }
+  if(mode==='walk'){ if(CB.act) return cbPress(); if(DEALER.open) return closeShop(); if(WARD.open) return closeWard(); if(BT.st==='carry'&&BT.carrier) return btStruggle(); if(KID.tied>0) return kidStruggle(); if(RWY.on||trainNear()) return trainAction(); if(MG.on) return mgOff(); { const mv=mgNear(); if(mv) return mgOn(mv); } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(nearBox()) return takeBox(); if(nearHostage()) return freeHostage(); { const B=capoNear(); if(B) return capoMenu(B); } if(CROOK.demand&&crookPay()) return; if(gateNear()) return gatePay(); if(rideHere()) return rideEnter(); { const f=frNear(); if(f) return frRideStart(f); } if(FARM&&FARM.action()) return; if(BIZ&&BIZ.action()) return; if(UNION&&UNION.action()) return; if(POLICE&&POLICE.action()) return; if(nearDealer()) return openShop(); if(nearChair()) return openChair(); { const tg=nearToll(); if(tg) return payToll(tg); } { const rb=robNear(); if(rb) return robChoose(rb); } { const av=agbCollectNear(); if(av) return agbCollect(av); } if(nearDoor()) return LIFE.flat?enterApt():flatMenu(); if(nearHotel()) return enterLobby(0); if(asoSell()) return; if(hawkSell()) return; if(begStop()) return begStart(); if(dateNear()) return doDate(); { const RK=romKissNear(); if(RK) return romKiss(RK); } { const LV=loverNear(); if(LV) return loveAct(LV); } if(LIFE.hk<20&&kioskAt()&&!doorNear()) return kioskBuy(); { const dr=doorNear(); if(dr) return dr.act(); } { const st=stallNear(); if(st) return foodMarket(st); } if(JACK.go||(hero&&hero.ov&&hero.ov.name==='threaten')) return; if(stationNear()>=0) return void trainAction(); if(ARMS.cur==='board'&&mySkate&&mySkate.carried) return boardRide(); const v=nearestVehicle(); if(v&&v===RIDE.v){ if(RIDE.state==='waiting'||Math.abs(v.speed)<1.5) rideEnter(); return; } if(v&&v.forSale) return buyLotCar(v); if(v&&v.impounded){ toast(`Impounded. Pay ${naira(LT.fee)} at the impound office (by the gate) to collect it.`,3); return; } if(v) return v.ai?carjack(v):enterCar(v); }
   else if(mode==='drive'){ if(JR.on) return jrEnd(); if(landPayNear()) return landPay(); if(BT.st==='ride'&&drive.v===BT.v){ toast('Your hands are tied in the back of the truck.',1.6); return; } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(!drive.ride&&gateNear()) return gatePay(); if(!drive.ride&&nearChop()) return chopSell(); { const tg=nearToll(); if(tg&&!drive.ride) return payToll(tg); } { const ag=!drive.ride&&agbPayNear(); if(ag) return agbPay(ag); }
-    if(!drive.ride&&(drive.v.fh||0)>1.2){ toast('You no fit come down for the flyover. Drive off am first.',2); return; } if(drive.v&&drive.v.fr){ if(Math.abs(drive.speed)<3) frRideEnd(); else toast('Tell your friend to stop first',1.8); return; } if(drive.ride){ if(Math.abs(drive.speed)<3) rideExit(true); else toast('Tell am to stop first, or skip the ride on your phone'); return; } if(Math.abs(drive.speed)<3) exitCar(); else toast('Slow down first'); }
+    if(!drive.ride&&(drive.v.fh||0)>1.2){ toast('You no fit come down for the flyover. Drive off am first.',2); return; } if(drive.v&&drive.v.fr){ if(Math.abs(drive.speed)<3) frRideEnd(); else toast('Tell your friend to stop first',1.8); return; } if(drive.ride){ if(Math.abs(drive.speed)<3) rideExit(true); else if(RIDE.v===drive.v&&RIDE.state==='riding'&&!RIDE.leg){ RIDE.stop=true; toast(RIDE.car==='danfo'?'"Owa o! Driver, I go come down here."':'"Oga driver, abeg stop, I wan come down."',2.2); } else toast('Tell am to stop first, or skip the ride on your phone'); return; } if(Math.abs(drive.speed)<3) exitCar(); else toast('Slow down first'); }
   else if(mode==='interior'){ if(MENU.open) closeMenu(); else if(WARD.open) closeWard(); else if(HL.act) homeAction(); else if(CBW.on) cbWorkStop(true); else if(roomSpot()&&T0-enteredAt>.6) roomSpot().act(); else if(nearExit()&&T0-enteredAt>.8) exitApt(); else if(nearWard()) openWard(); else homeAction(); } }
 const OPEN_RIDE={okada:1,keke:1,bike2:1,sbike:1,skate:1};
 function fleeFrom(v,n){ const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx; const far=peds.filter(p=>p.state!=='off'&&!p.spot).sort((a,b)=>Math.hypot(b.x-player.x,b.z-player.z)-Math.hypot(a.x-player.x,a.z-player.z));
@@ -4284,7 +4289,7 @@ function updateWalk(dt,inside){
   if(CLIMB.on&&!inside){ climbTick(dt); if(hero) crTick(dt,0); rig.root.position.set(player.x,player.y+CLIMB.yo+(hero?CR.yo+(CR.off.climb||0):0),player.z); rig.root.rotation.y=player.yaw; if(hero) heroAnim(dt,0); return; }   // climbing: the move carries you
   const [f,s]=inputVec(), cy=camState.yaw, fx=Math.sin(cy), fz=Math.cos(cy), rx=-Math.cos(cy), rz=Math.sin(cy);
   let mx=fx*f+rx*s, mz=fz*f+rz*s, jd=0;
-  const jg=JACK.go; if(jg&&!inside){ jg.t+=dt; const dx=jg.x-player.x, dz=jg.z-player.z; jd=Math.hypot(dx,dz); if(jd<.2||jg.t>1.6||FIGHT.ko){ JACK.go=null; jackThreaten(jg.v); jd=0; } else { mx=dx/jd; mz=dz/jd; } }   // walking up to the driver's door
+  const jg=JACK.go; if(jg&&!inside){ jg.t+=dt; const dx=jg.x-player.x, dz=jg.z-player.z; jd=Math.hypot(dx,dz); if(jd<.2||jg.t>1.6||FIGHT.ko){ JACK.go=null; if(jg.ride){ if(RIDE.v===jg.v&&!FIGHT.ko){ rideEnter(); if(mode!=='walk') return; } /* seated: this step must not put the body back on the road */ } else jackThreaten(jg.v); jd=0; } else { mx=dx/jd; mz=dz/jd; } }   // walking up to the driver's door
   const len=Math.hypot(mx,mz), jl=Math.hypot(joy.x,joy.y), run=(K.shift||touchRun||jl>.88)&&!easeFull(); let target=len>.12?(run?RUN_V:WALK_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0; if(CARRY.p) target=Math.min(target,RUN_V*.55); if(jd) target=Math.min(RUN_V*.75,jd*6);
   if(CR.on&&!CR.sp) target=Math.min(target,CR_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len));   // crouched: you creep (at the speed the move was made for)
   if(CR.pr) target=CR.pr===2?Math.min(target,PRONE_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0;   // lying down you crawl, slowly
@@ -6724,7 +6729,7 @@ function homeDirt(){ const R=INT.home, F=homeFx(); fixSpots(); for(const d of HL
     if(!R.free(x,z,.3)||!canReach(x,z,.27)||HL.dirt.some(d=>Math.hypot(d.x-x,d.z-z)<1.2)) continue; const s=.45+Math.random()*.35, m=new THREE.Mesh(new THREE.PlaneGeometry(s,s).rotateX(-Math.PI/2),F.dirtM.clone()); m.position.set(x,.012,z); m.rotation.y=Math.random()*6; F.scene.add(m); HL.dirt.push({x,z,m,k:1}); } }
 
 // ---- where you are near, and what E does there
-const HOME_LABEL={sit:'Sit down',tv:'Watch TV',dine:()=>HL.food?'Sit and eat your jollof':'Sit down',cook:()=>HL.food?'':'Cook jollof',bath:'Take a bath',bed:'Sleep',music:()=>HL.music?'Stop the music':'Play music',clean:()=>HL.broom?'Put the broom down':'Sweep the house'};
+const HOME_LABEL={sit:'Sit down',tv:'Watch TV',dine:()=>HL.food?`Sit and eat your ${DISHES[HL.food].n.toLowerCase()}`:'Sit down',cook:()=>HL.food?'':'Cook food',bath:'Take a bath',bed:'Sleep',music:()=>HL.music?'Stop the music':'Play music',clean:()=>HL.broom?'Put the broom down':'Sweep the house'};
 function homeNear(){ const R=INT.home; if(!R||ROOM!==INT||mode!=='interior'||!hero) return null; let best=null, bd=1e9;
   for(const s of R.spots){ const d=Math.hypot(player.x-s.at.x,player.z-s.at.z); if(d<s.r&&d<bd){ const L=HOME_LABEL[s.kind], t=typeof L==='function'?L():L; if(t){ best={s,label:t}; bd=d; } } }
   if(!best&&HL.music&&!HL.broom) best={s:{kind:'dance'},label:'Dance'};   // music on: dance anywhere
@@ -6829,7 +6834,7 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
   if(s.kind==='music'){ const on=!HL.music; homeMusic(on); toast(on?mpick(['Music don start! Press E anywhere to dance.','Afrobeat dey play. Shake body!']):'Music off'); return; }
   if(s.kind==='clean'){ if(HL.broom){ dropProp(HL.broom); HL.broom=null; toast('Broom don go back'); return; }
     if(!HL.dirt.length){ toast('Your house clean well well already'); return; } HL.broom=F.broom; holdProp(HL.broom,'Right',[0,.05,.02],[0,0,0]); toast(`Sweep the dirty spots: ${HL.dirt.length} to go`,3.5); return; }
-  if(s.kind==='cook'&&HL.food) return;
+  if(s.kind==='cook'){ if(HL.food) return; if(!HL.dish) return void cookMenu(k=>{ HL.dish=k; homeStart(s); }); }
   if(HL.broom){ dropProp(HL.broom); HL.broom=null; }
   heroQuiet(); if(PHONE.open) closePhone();
   if(s.kind==='sit'||s.kind==='tv'||s.kind==='dine'){ const eat=s.kind==='dine'&&HL.food;
@@ -6841,8 +6846,8 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
       A.lift=s.y+.09-m.hips.y; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=Math.max(.6,m.head.y+A.lift-.12); }
     if(s.kind==='tv'){ HL.tv=1; if(HL.fx.tv) HL.fx.tv.ch=Math.floor(Math.random()*3); }
     if(eat){ const tb=R.table, p=new THREE.Vector3(s.x+s.n.x*.42,tb?tb.max.y+.012:.78,s.z+s.n.z*.42); if(tb){ p.x=clamp(p.x,tb.min.x+.15,tb.max.x-.15); p.z=clamp(p.z,tb.min.z+.15,tb.max.z-.15); }
-      F.plate.position.copy(p); F.plate.visible=true; holdProp(F.spoon,'Right',[0,.05,.02],[1.2,0,0]); A.eatT=0; A.prompt=()=>A.eatT<10?`Eating… ${Math.round(A.eatT*10)}%`:'Stand up'; } }
-  else if(s.kind==='cook'){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; holdProp(F.spoon,'Right',[0,.05,.02],[1.4,0,0]); A.cookT=0; homeLoop('fry',true); A.prompt=()=>`Cooking jollof… ${Math.round(A.cookT/14*100)}%`; }
+      F.plate.position.copy(p); F.plate.children[1].material.color.setHex(DISHES[HL.food].c); F.plate.visible=true; holdProp(F.spoon,'Right',[0,.05,.02],[1.2,0,0]); A.eatT=0; A.prompt=()=>A.eatT<10?`Eating… ${Math.round(A.eatT*10)}%`:'Stand up'; } }
+  else if(s.kind==='cook'){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; holdProp(F.spoon,'Right',[0,.05,.02],[1.4,0,0]); A.cookT=0; homeLoop('fry',true); A.prompt=()=>`Cooking ${DISHES[HL.dish||'jollof'].n.toLowerCase()}… ${Math.round(A.cookT/14*100)}%`; }
   else if(s.kind==='bath'){ clip=C.bath; A.p1=new THREE.Vector3(s.x,s.y,s.z); A.camH=1.35; A.fade=true; A.bathT=0; A.prompt=()=>A.bathT<12?`Bathing… ${Math.round(A.bathT/12*100)}%`:'Come out'; }
   else if(s.kind==='bed'){ clip=C.sleep; const m=homeMeasure(clip,Math.min(.5,clip.duration*.3)), a=new THREE.Vector3(m.head.x-m.hips.x,0,m.head.z-m.hips.z);
     const d=s.dir, yaw=Math.atan2(d.x,d.z)-Math.atan2(a.x,a.z), cs=Math.cos(yaw), sn=Math.sin(yaw), u=[1e9,-1e9], v=[1e9,-1e9];
@@ -6868,7 +6873,7 @@ function homeStop(){ const A=HL.act; if(!A||A.leaving) return;
   A.leaving=true; A.lt=0; homeFinish(A); }
 function homeFinish(A){
   const done=()=>{ const F=HL.fx; A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
-    if(A.kind==='tv') HL.tvT=8;
+    if(A.kind==='tv') HL.tvT=8; if(A.kind==='cook') HL.dish=null;
     const R=INT.home, q=R&&!INT.free(A.at.x,A.at.z)?R.nearFree(A.at.x,A.at.z):A.at;   // never left standing inside the furniture
     Object.assign(player,{x:q.x,z:q.z,y:0,speed:0}); player.yaw=A.kind==='dance'?A.yaw:A.kind==='bed'?player.yaw:A.yaw+Math.PI*(A.kind==='bath'?0:0); rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw;
     hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); HL.act=null; camState.pitch=.22; };
@@ -6894,7 +6899,7 @@ function seatLegs(A){ const D=HL.clips&&HL.clips.info, N=n=>D&&D.nodes.get(n), h
 // ---- every frame while doing something
 function updateHomeAct(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.leaving){ hero.act.idle.setEffectiveWeight(1); hero.mixer.update(dt); return; }   // waiting to go in (the bath gets its body ready)
   A.t+=dt; const [f,s]=inputVec(); if(A.tick&&!A.leaving) A.tick(dt);
-  if(!A.leaving&&!A.hold&&A.t>.8&&(Math.abs(f)>.4||Math.abs(s)>.4)){ if(A.kind==='cook'&&A.cookT<14) toast('You left the pot. The jollof never ready.',3); homeStop(); }   // walk off and you stand up (the pot needs you to the end)
+  if(!A.leaving&&!A.hold&&A.t>.8&&(Math.abs(f)>.4||Math.abs(s)>.4)){ if(A.kind==='cook'&&A.cookT<14) toast('You left the pot. The food never ready.',3); homeStop(); }   // walk off and you stand up (the pot needs you to the end)
   const k=Math.min(1,A.t/.4), e=k*k*(3-2*k); let wa=Math.min(1,A.t/.35); if(A.leaving){ A.lt+=dt; wa=Math.max(0,1-A.lt/.3); }
   if(A.seq&&!A.leaving){ const end=A.action.time>=A.clip.duration-.04;
     if(A.seq==='in'&&end) seqTo(A,A.loopClip,'loop');
@@ -6906,11 +6911,11 @@ function updateHomeAct(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.lea
   player.x=rig.root.position.x; player.z=rig.root.position.z; player.y=0; player.speed=0;
   hero.mixer.update(dt); if(A.lift!==undefined) seatLegs(A); phoneInHand(); heroWeapon();
   // what each thing does over time
-  if(A.kind==='dine'&&HL.food&&!A.leaving){ A.eatT+=dt; if(A.eatT>=10){ HL.food=0; F.plate.visible=false; dropProp(F.spoon); FIGHT.hp=Math.min(100,FIGHT.hp+45); careEat(1); toast(mpick(['Belle don full! That jollof sweet die.','Chop finish. Body don strong again!']),3.5);
+  if(A.kind==='dine'&&HL.food&&!A.leaving){ A.eatT+=dt; if(A.eatT>=10){ const DH=DISHES[HL.food]; HL.food=0; F.plate.visible=false; dropProp(F.spoon); FIGHT.hp=Math.min(100,FIGHT.hp+DH.hp); careEat(DH.k); toast(mpick([`Belle don full! That ${DH.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.5);
       const C=homeClips(); if(C.sitIn){ const was=A.seq; seqTo(A,C.sitLoop,'loop'); if(!was) A.seq=null; } else { A.action.stop(); A.action=hero.mixer.clipAction(C.sit); A.action.reset().play(); } A.prompt=null; } }   // done eating: just sit
   if(A.kind==='cook'&&!A.leaving){ A.cookT+=dt; const R=INT.home; if(F.fire){ F.fire.visible=true; F.fire.children.forEach((m,i)=>{ m.scale.y=.7+Math.random()*.7; }); } if(F.fireL) F.fireL.intensity=1.2+Math.random()*.6;
     steamAt({x:R.pot.x,y:R.potTop,z:R.pot.z,w:.12,h:.7,s0:.12,s1:.4,a:.35},dt,.6);
-    if(A.cookT>=14){ HL.food=1; toast('Jollof don ready! Go chop am for the dining table.',4); homeStop(); } }
+    if(A.cookT>=14){ HL.food=HL.dish; cookUse(HL.dish); toast(`${DISHES[HL.food].n} don ready! Go chop am for the dining table.`,4); homeStop(); } }
   if(A.kind==='bath'&&A.faded) bathTick(A.bathB,A);
   if(A.kind==='bath'&&A.t>=1&&!A.leaving){ A.bathT+=dt; showerWater(true,dt); const R=INT.home; steamAt({x:R.shower.c.x,y:1.2,z:R.shower.c.z,w:.4,h:1.1,s0:.3,s1:.7,a:.22},dt,.35);
     if(A.bathT>=12&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
@@ -7356,19 +7361,51 @@ function bookRide(pl){ if(RIDE.state) return; if(mode!=='walk'){ toast('Book you
     v.ai=null; v.parked=false; v.x=clamp(player.x,AIRPORT.TX-130,AIRPORT.TX+130); v.z=AIRPORT.drop.z; v.y=0; v.h=0; v.speed=0; RIDE.state='waiting'; RIDE.t=0;
     v.taxi=true; rideSign(v,true); toast(`${RIDE.who} dey the taxi rank. The car with the OYA RIDE sign is on the road in front of the terminal. Press E to enter.`,3.2); phoneUI(); return; }
   v.taxi=true; v.ai.goal=g; rideSign(v,true); toast(bike?`Bike man ${RIDE.who} don accept. He dey come with the okada!`:`${RIDE.who} don accept your ride. He dey come!`,2.6); phoneUI(); if(PH) PH.event('ride',{name:pl.name,fare,who:RIDE.who,bike}); }
+/* ---- tap E and you take a motor; hold E (one second) and you ride in it as a passenger: any danfo, keke, okada, bus, tanker or private car
+   that has stopped by you. The driver asks where you are going; you pay when you come down, for the distance you rode. */
+const EHOLD={c:null,v:null,t:0,k:-1}, HOLD_S=1, HITCH={v:null};
+const backSeat=v=>!!OPEN_RIDE[v.type]&&!!(SEATS[v.type]||[])[1];
+function actDown(){ if(EHOLD.c&&mode==='walk'&&!busy&&started&&!MENU.open&&!JACK.go&&nearestVehicle()===EHOLD.c){ EHOLD.v=EHOLD.c; EHOLD.t=T0; return; } action(); }
+function actUp(){ const v=EHOLD.v; if(!v) return; EHOLD.v=null; holdBar(0); action(); }
+function holdBar(k){ k=Math.round(k*20)/20; if(k===EHOLD.k) return; EHOLD.k=k; $('#prompt').style.backgroundImage=k>0?`linear-gradient(90deg,rgba(242,183,5,.55) ${k*100}%,transparent ${k*100}%)`:''; }
+function holdTick(){ const v=EHOLD.v; if(HITCH.v){ const q=HITCH.v; if(!q.ai||!MENU.open){ HITCH.v=null; if(q.ai&&RIDE.v!==q) q.ai.wait=.4; } else q.ai.wait=Math.max(q.ai.wait||0,1); }
+  if(!v) return; if(mode!=='walk'||busy||!v.ai||FIGHT.ko||Math.hypot(v.x-player.x,v.z-player.z)>5.5){ EHOLD.v=null; holdBar(0); return; }
+  v.ai.wait=Math.max(v.ai.wait||0,.6); const k=(T0-EHOLD.t)/HOLD_S; holdBar(Math.min(1,k)); if(k>=1){ EHOLD.v=null; holdBar(0); hitchAsk(v); } }
+const hitchFare=(v,d)=>Math.max(100,Math.round(((BIKE[v.type]?200:v.type==='danfo'||v.type==='bus'?100:v.type==='keke'?150:250)+d*(v.type==='danfo'||v.type==='bus'?.12:v.type==='keke'?.18:.25))/50)*50);
+function hitchAsk(v){ if(RIDE.state){ toast('You don call another ride already. Cancel am for your phone first.',2.8); return; }
+  if(isCopVan(v)||v.type==='police'){ toast('Officer: "This one na police van, no be taxi. You wan enter? Commit crime first!"',3.2); return; }
+  if(v.raid||v.keep||v.ai.chase||/^bt/.test(v.type)||(OPEN_RIDE[v.type]&&!backSeat(v))){ toast('"I no dey carry person. Commot for road!"',2.4); return; }
+  if(starCount()>0){ toast('"Police dey find you! I no want wahala. Go!"',2.6); v.ai.wait=0; return; }
+  if(smellyNo()){ toast('"Enter my motor with this dirty body? God forbid! Go baff."',2.8); return; }
+  const f=(x,z)=>hitchFare(v,Math.hypot(x-v.x,z-v.z)), rows=[], seen=new Set(), nm=(VT[v.type]||{name:'motor'}).name, add=(p,sub)=>{ if(!p||seen.has(p.name)||/^(Your |💕|Public toilet)/u.test(p.name)&&!sub||Math.hypot(p.x-v.x,p.z-v.z)<60) return; seen.add(p.name); const c=f(p.x,p.z); rows.push({name:p.name,sub:`${sub?sub+' · ':''}${kmOf(Math.hypot(p.x-v.x,p.z-v.z))}`,btn:naira(c),off:CASH.n<c,act:()=>hitchGo(v,p,c)}); };
+  rows.push({name:'Just dey go, I go tell you where to stop',sub:'See the city. Press E when you wan come down, and pay for the distance.',btn:'Enter',act:()=>hitchGo(v,null,0)});
+  const D=mapView.dest||mapView.pin; if(D&&Number.isFinite(D.x)) add({name:D.name||'The place you marked on the map',x:D.x,z:D.z},'Your map');
+  { const h=homeSpot(); if(h) add({name:'Home',x:h.x,z:h.z},'Where you sleep'); } { let b=null, bd=1e9; for(const m of MARKETS) if(m.stalls.length&&m.cx!=null){ const d=Math.hypot(m.cx-v.x,m.cz-v.z); if(d<bd&&d>60){ bd=d; b=m; } } if(b) add({name:b.name,x:b.cx,z:b.cz},'Market'); }
+  for(const p of phPlaces('',14)){ if(rows.length>=9) break; if(Math.hypot(p.x-v.x,p.z-v.z)>120) add(p); }
+  HITCH.v=v; v.ai.wait=2; openMenu(v.type==='danfo'?'DANFO':nm.toUpperCase(),v.type==='danfo'?'Conductor: "Enter with your change o! Where you dey go?"':'Driver: "Where you dey go?"',rows); }
+function hitchPlace(v){ const L=PLACES.filter(p=>p.name&&!p.minor&&onLand(p.x,p.z)), far=L.filter(p=>{ const d=Math.hypot(p.x-v.x,p.z-v.z); return d>500&&d<2200; }), p=mpick(far.length?far:L); return {name:'anywhere',x:p.x,z:p.z}; }
+function hitchGo(v,pl,fare){ closeMenu(); HITCH.v=null; if(!v.ai||mode!=='walk'||RIDE.state) return; const p=pl||hitchPlace(v), k=kerbPoint(p.x,p.z), who=mpick(RIDE_WHO), car=v.type==='danfo'?'danfo':v.type==='keke'?'keke':v.type==='okada'?'okada':(VT[v.type]||{name:'motor'}).name;
+  Object.assign(RIDE,{v,kind:v.type==='okada'?'okada':'car',state:'waiting',dest:{...p,rx:k.x,rz:k.z},goal:goalAt(k.x,k.z),t:0,hint:true,fare,who:v.type==='danfo'?'The conductor':who,car,plate:'',street:true,fromAir:false,leg:null,legDone:false,stop:false,oc:/^(danfo|keke|sedan|suv|car2)$/.test(v.type)?ocRoll(true):null,hitch:{x:v.x,z:v.z,free:!pl}});
+  v.taxi=true; v.ai.goal=RIDE.goal; v.ai.wait=4; if(CARRY.p) carryDrop(); const d=doorOf(v,.9), c={x:2*v.x-d.x+d.hx*.7,z:2*v.z-d.z+d.hz*.7}; resolveCircle(c,.34);
+  if(Math.hypot(c.x-player.x,c.z-player.z)>5||!hero) return rideEnter(); JACK.go={x:c.x,z:c.z,v,t:0,ride:true}; }
+function hitchNext(){ const R=RIDE, p=hitchPlace(R.v), k=kerbPoint(p.x,p.z); R.dest={...p,rx:k.x,rz:k.z}; R.goal=goalAt(k.x,k.z); R.t=3; if(R.v.ai){ R.v.ai.goal=R.goal; R.v.ai.wait=0; } }
+// you came down before the end (or had no end): pay for the part you rode
+function hitchPay(v){ const H=RIDE.hitch; if(!H||RIDE.state!=='riding') return; const d=Math.hypot(v.x-H.x,v.z-H.z); if(d<25) return; let f=hitchFare(v,d); if(!H.free) f=Math.min(f,RIDE.fare); const g=Math.min(f,Math.max(0,CASH.n)); addCash(-g); cashHUD();
+  toast(g<f?`"Na only ${naira(g)} you get? You for tell me before! Go."`:`You come down and pay ${naira(g)}. "${v.type==='danfo'?'Change dey! Next time o!':'Thank you, my customer!'}"`,3.2); }
 function cancelRide(msg){ const v=RIDE.v; if(!v) return; if(RIDE.state==='riding'){ rideExit(true); return; }
-  if(v.ai){ v.ai.goal=null; v.ai.wait=0; } else v.parked=true; v.taxi=false; rideSign(v,false); Object.assign(RIDE,{v:null,state:null,dest:null,goal:null,leg:null,fromAir:false,legDone:false}); if(msg) toast(msg,2.6); if(PHONE.open) phoneUI(); }
+  if(v.ai){ v.ai.goal=null; v.ai.wait=0; } else v.parked=true; v.taxi=false; rideSign(v,false); Object.assign(RIDE,{v:null,state:null,dest:null,goal:null,leg:null,fromAir:false,legDone:false,hitch:null,stop:false}); if(msg) toast(msg,2.6); if(PHONE.open) phoneUI(); }
 const rideHere=()=>!!RIDE.v&&(RIDE.state==='waiting'||RIDE.state==='coming')&&Math.abs(RIDE.v.speed)<1.5&&Math.hypot(RIDE.v.x-player.x,RIDE.v.z-player.z)<(RIDE.street&&RIDE.car==='danfo'?6.5:4.4);
 function rideEnter(){ const v=RIDE.v, d=RIDE.dest; if(!v||(!v.ai&&!RIDE.fromAir)) return; closeWard(); RIDE.state='riding'; RIDE.t=0; RIDE.goal=goalAt(d.rx,d.rz);
   if(RIDE.fromAir){ const G=RIDE.goal; RIDE.leg={pts:airportPath(false),i:-1,cb:()=>{ v.x=AIRPORT.hand.x; v.z=AIRPORT.hand.z+4; player.x=v.x; player.z=v.z; if(!(placeCar(v,0,60)||placeCar(v,0,160))||!v.ai){ cancelRide(); return; }   /* back on the street network at the end of Agege Motor Road */ v.ai.goal=G; v.ai.wait=0; }}; }
   else { v.ai.goal=RIDE.goal; v.ai.wait=1.2; }
   if(v.ai){ v.ai.fast=true; v.ai.maxV0=v.ai.maxV0||v.ai.maxV; v.ai.maxV=Math.max(v.ai.maxV0*1.45,v.type==='okada'?15:16); }   // a Lagos driver with a passenger: fast, overtakes the slow ones
   drive.v=v; drive.ride=true; drive.speed=0; drive.steer=0; mode='drive'; carryDrop(true); player.speed=0; camState.last=-10; lastMode=null;
-  if(v.type==='okada'){ bikeBack(v,false); seatHero(v,1); rig.root.visible=true; } else rig.root.visible=false;   // on the back of the bike
-  mapView.setDest(d.x,d.z,d); toast(`Oya, we dey go ${d.name}. Sit back, relax.`,2.6); if(PHONE.open) phoneUI(); }
-function rideExit(early){ const v=RIDE.v; if(!v) return; drive.ride=false; if(mode==='drive'&&drive.v===v) exitCar(); if(v.type==='okada') bikeBack(v,true);
+  RIDE.stop=false; if(backSeat(v)){ bikeBack(v,false); seatHero(v,1); rig.root.visible=true; } else rig.root.visible=false;   // on the back of the bike, on the bench of the keke
+  if(RIDE.hitch&&!backSeat(v)&&SND) SND.play('door',{b:'sfx',gain:.7});
+  if(RIDE.hitch&&RIDE.hitch.free) toast('You enter. Relax and look the city. Press E when you wan come down.',3.2); else { mapView.setDest(d.x,d.z,d); toast(`Oya, we dey go ${d.name}. Sit back, relax.`,2.6); } if(PHONE.open) phoneUI(); }
+function rideExit(early){ const v=RIDE.v; if(!v) return; drive.ride=false; if(mode==='drive'&&drive.v===v) exitCar(); if(backSeat(v)) bikeBack(v,true); if(early) hitchPay(v);
   v.parked=!v.ai; if(v.ai){ v.ai.goal=null; v.ai.wait=2.5; v.ai.fast=false; if(v.ai.maxV0) v.ai.maxV=v.ai.maxV0; } v.taxi=false; rideSign(v,false); if(early) mapView.clearRoute();
-  Object.assign(RIDE,{v:null,state:null,dest:null,goal:null,leg:null,fromAir:false,legDone:false}); lastMode=null; if(PHONE.open) phoneUI(); }
+  Object.assign(RIDE,{v:null,state:null,dest:null,goal:null,leg:null,fromAir:false,legDone:false,hitch:null,stop:false}); lastMode=null; if(PHONE.open) phoneUI(); }
 function arriveRide(){ const d=RIDE.dest, f=Math.min(CASH.n,RIDE.fare), w=RIDE.who; rideExit(false); mapView.clearRoute(); addCash(-f); if(JOB.state) jobRoute(); toast(`You don reach ${d.name}! ${w} collect ${naira(f)}. "Thank you o, safe journey!"`,3.6); }
 function skipRide(){ const v=RIDE.v, G=RIDE.goal; if(!v||RIDE.state!=='riding') return;
   if(RIDE.dest&&RIDE.dest.airport){ if(RIDE.skipping) return; RIDE.skipping=true; fadeSwap(()=>{ RIDE.skipping=false; if(RIDE.v!==v||!RIDE.dest) return; const bike=RIDE.kind==='okada'&&LAND, P=bike?airportPath(true,true).pop():AIRPORT.drop; RIDE.leg=null; v.ai=null; v.x=P.x; v.z=P.z; v.h=bike?Math.PI/2:0; v.speed=0; player.x=v.x; player.z=v.z; camState.last=-10; RIDE.legDone=true; arriveRide(); if(bike) setTimeout(()=>toast(OKADA_STOP,4.5),3800); }); return; }
@@ -7389,6 +7426,8 @@ function updateRide(dt){ const R=RIDE, v=R.v; if(!v) return; R.t+=dt;
     else if(Math.hypot(player.x-G.x,player.z-G.z)>30){ Object.assign(G,goalAt(player.x,player.z)); } }   // you walked off: he comes to where you are now
   else if(R.state==='waiting'){ v.speed=0; if(v.ai) v.ai.wait=1; if(R.t>80) cancelRide(`${R.who} don wait tire. He don go.`); else if(Math.hypot(player.x-v.x,player.z-v.z)>60){ R.state='coming'; v.ai.wait=0; Object.assign(R.goal,goalAt(player.x,player.z)); } }
   else if(R.state==='riding'){ if(mode!=='drive'||drive.v!==v){ rideExit(true); return; } player.x=v.x; player.z=v.z;
+    if(R.stop&&v.ai){ if((v.fh||0)>1.2){ R.stop=false; toast('"For bridge? I no fit stop here. Wait make we reach down."',2.4); } else { v.ai.wait=Math.max(v.ai.wait||0,1); if(Math.abs(v.speed)<.8){ rideExit(true); return; } } }
+    if(R.hitch&&R.hitch.free&&(R.goal.near||R.t>240)){ hitchNext(); return; }
     if(R.goal.near&&Math.abs(v.speed)<.5&&R.t>2){ if(R.dest.airport&&!R.legDone){ v.ai=null; const bike=R.kind==='okada'; R.leg={pts:airportPath(true,bike),i:-1,cb:()=>{ R.legDone=true; arriveRide(); if(bike&&LAND) setTimeout(()=>toast(OKADA_STOP,4.5),3800); }}; } else arriveRide(); } else if(R.t>300) skipRide();
     else if(R.t>18&&!R.hint&&!PHONE.open){ R.hint=true; toast(`Long ride? Open your phone (${touchUI?'phone button':'P'}) to skip it.`,3); } }
   if(PHONE.open) phoneLive(); }
@@ -10509,7 +10548,7 @@ function hairSit(o){ if(!hero||mode!=='interior'||HL.act) { if(o.done) o.done();
     if(!A.mid&&A.ht>=A.hd*.5){ A.mid=true; if(o.mid) o.mid(); }
     if(A.ht>=A.hd){ A.tick=null; A.hold=false; A.prompt=null; homeStop(); setTimeout(()=>{ if(o.done) o.done(); },700); } }; }
 // ---- Naija Home (src/home.js): the furniture you buy and arranging it in your house (estate mansions and your flat)
-HOMEX=createHome({ THREE, scene, camera, canvas:cvs, interior:INTERIOR, earn:n=>{ addCash(n,'tok'); cashHUD(); }, touch:()=>touchUI,
+HOMEX=createHome({ cook:()=>cookQuick(), THREE, scene, camera, canvas:cvs, interior:INTERIOR, earn:n=>{ addCash(n,'tok'); cashHUD(); }, touch:()=>touchUI,
   glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
@@ -10894,10 +10933,30 @@ function hotelWater(S,J){
 function swimZone(x,z){ for(const Z of SWIM.zones){ const S=Z.S, c=Math.cos(S.ry), s=Math.sin(S.ry), dx=x-S.x, dz=z-S.z, lx=dx*c-dz*s, lz=dx*s+dz*c;
     if(lx>Z.x0+.35&&lx<Z.x1-.35&&lz>Z.z0+.35&&lz<Z.z1-.35) return Z; } return null; }
 // in the water: you float upright, and when you move you lie forward and swim (the body pitched round the hips)
-function swimTick(dt,Z,moving){ if(!SWIM.on){ SWIM.on=true; if(CR.on) crReset(); if(!SWIM.told){ SWIM.told=true; toast('You dey swim! Move to swim, stop to float. Walk to the edge to climb out.',4); } }
+function swimTick(dt,Z,moving){ WETP.me=1;  if(!SWIM.on){ SWIM.on=true; if(CR.on) crReset(); if(!SWIM.told){ SWIM.told=true; toast('You dey swim! Move to swim, stop to float. Walk to the edge to climb out.',4); } }
   const want=moving?1:0; SWIM.p+=(want-SWIM.p)*Math.min(1,dt*3.2);
   const y=Z.wy-1.45+SWIM.p*1.0; player.vy=0; player.y+=(Math.max(Z.fy+.05,y)-player.y)*Math.min(1,dt*(player.y>y+.4?5:8));
   SWIM.heal+=dt; if(SWIM.heal>1){ SWIM.heal=0; if(FIGHT.hp<100) FIGHT.hp=Math.min(100,FIGHT.hp+2); } }
+// the strokes: a front crawl when you move, treading water when you stop (made from where the bones point; the body is then laid forward by swimPose)
+const SW={w:0,for:null,a:{},fx:null,t:0,was:false};
+function swimActs(){ if(SW.for===hero.cObj) return true; if(SW.bad===hero.cObj) return false; try{ const D=homeInfo(), S=Math.sin, C=Math.cos, P=Math.PI, N=12, crawl=[], tread=[];
+    const arm=(sd,q)=>{ const a=q*2*P, y=C(a), z=S(a), out=z<0?.42:.14, e=z<0?-z:0, L=sd==='Left'?1:-1;   // round once: reach ahead, pull down and back under you, lift the elbow out and over
+      return {[sd+'Arm']:[L*(out+e*.35),y*.95+.05,z*.9],[sd+'ForeArm']:z<0?[L*.1,y*.7+.55*e,z*.45]:[L*(-.12*z),C(a-.35*z)*.95,S(a-.1)*.95+.05],[sd+'Hand']:z<0?[L*.05,y*.8+.3,z*.2]:[0,C(a)*.9,S(a)*.95]}; };
+    for(let i=0;i<N;i++){ const q=i/N, k=S(q*6*P)*.17, r=S(q*2*P); crawl.push({t:q*1.5,d:{...arm('Left',q),...arm('Right',(q+.5)%1),LeftUpLeg:[.05,-1,k],RightUpLeg:[-.05,-1,-k],LeftLeg:[.02,-1,k*.6-.1],RightLeg:[-.02,-1,-k*.6-.1],LeftFoot:[.04,-1,-.12],RightFoot:[-.04,-1,-.12],Spine:[r*.05,1,-.04],Spine1:[r*.05,1,-.08],Spine2:[r*.04,1,-.12],Neck:[0,1,-.35],Head:[r*.08,1,-.5]}}); }
+    for(let i=0;i<8;i++){ const a=i/8*2*P, sc=S(a)*.4; tread.push({t:i*.24,d:{LeftArm:[.85,-.42,.38+sc*.5],LeftForeArm:[.55+sc*.6,-.12,.8-sc*.3],LeftHand:[.4+sc,-.1,.8],RightArm:[-.85,-.42,.38+sc*.5],RightForeArm:[-.55-sc*.6,-.12,.8-sc*.3],RightHand:[-.4-sc,-.1,.8],LeftUpLeg:[.22,-1,.42+.3*S(a)],LeftLeg:[.05+.15*C(a),-1,-.5+.3*C(a)],RightUpLeg:[-.22,-1,.42-.3*S(a)],RightLeg:[-.05-.15*C(a),-1,-.5-.3*C(a)],Spine:[0,1,.06],Spine1:[0,1,.04],Neck:[0,1,.02],Head:[0,1,-.06]}}); }
+    SW.a={}; for(const [k,K] of [['crawl',crawl],['tread',tread]]){ const c=hero.mixer.clipAction(C2.poseClip(D,'hero_'+k,K)); c.play(); c.setEffectiveWeight(0); SW.a[k]=c; } SW.for=hero.cObj; return true; }catch(e){ console.warn('swim moves',e); SW.bad=hero.cObj; return false; } }
+function swimAnim(dt,speed){ if(!SWIM.on&&SW.w<=0) return 0; if(!swimActs()) return 0; SW.w=clamp(SW.w+(SWIM.on?dt*4:-dt*5),0,1); const A=SW.a, p=SWIM.p; A.crawl.setEffectiveWeight(SW.w*p); A.tread.setEffectiveWeight(SW.w*(1-p)); A.crawl.timeScale=.75+speed*.32; return SW.w; }
+// rings and drops on the water where you swim
+function swimFx(dt){ if(!SW.fx){ if(!SWIM.on) return; const [rc,g]=cv(64,64), [dc,h]=cv(32,32); g.strokeStyle='rgba(255,255,255,.9)'; g.lineWidth=3; g.beginPath(); g.arc(32,32,26,0,7); g.stroke(); g.strokeStyle='rgba(255,255,255,.4)'; g.lineWidth=2; g.beginPath(); g.arc(32,32,18,0,7); g.stroke(); const q=h.createRadialGradient(16,16,1,16,16,15); q.addColorStop(0,'rgba(255,255,255,1)'); q.addColorStop(1,'rgba(230,245,255,0)'); h.fillStyle=q; h.fillRect(0,0,32,32);
+    const rt=tx(rc,true,false), dt2=tx(dc,true,false), geo=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2); SW.fx={r:[],d:[]};
+    for(let i=0;i<10;i++){ const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:rt,transparent:true,depthWrite:false,opacity:0})); m.visible=false; m.renderOrder=4; scene.add(m); SW.fx.r.push({m,t:9}); }
+    for(let i=0;i<48;i++){ const m=new THREE.Sprite(new THREE.SpriteMaterial({map:dt2,transparent:true,depthWrite:false,opacity:0})); m.visible=false; m.renderOrder=5; scene.add(m); SW.fx.d.push({m,t:9,vx:0,vy:0,vz:0}); } }
+  const F=SW.fx, Z=SWIM.on?swimZone(player.x,player.z):null, ring=(x,z,s)=>{ const q=F.r.find(q=>q.t>=1); if(!q) return; q.t=0; q.s=s; q.m.position.set(x,SW.wy+.03,z); q.m.visible=true; }, drops=(x,z,n,v)=>{ for(const q of F.d){ if(n<=0) break; if(q.t<1) continue; n--; q.t=0; const a=Math.random()*6.3, u=Math.random()*v*.5; q.vx=Math.cos(a)*u; q.vz=Math.sin(a)*u; q.vy=v*(.5+Math.random()*.6); q.m.position.set(x,SW.wy+.04,z); q.m.scale.setScalar(.04+Math.random()*.06); q.m.visible=true; } };
+  if(Z){ SW.wy=Z.wy; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw); if(!SW.was){ SW.was=true; ring(player.x,player.z,3.4); drops(player.x,player.z,26,3.4); burst(.7,900,.4,2.4); }
+    if((SW.t-=dt)<=0){ const mv=SWIM.p>.4; SW.t=mv?.34:1.3; SW.side=-(SW.side||1); if(mv){ const u=.55*SWIM.p, x=player.x+fx*u+fz*.3*SW.side, z=player.z+fz*u-fx*.3*SW.side; ring(x,z,1.5); drops(x,z,6,1.9); drops(player.x-fx*.8,player.z-fz*.8,6,1.5); burst(.22,1100,.07,3); } else ring(player.x,player.z,2.1); } }
+  else SW.was=false;
+  for(const q of F.r) if(q.t<1){ q.t+=dt/1.5; const k=Math.min(1,q.t); q.m.scale.setScalar(.3+k*q.s); q.m.material.opacity=(1-k)*.55; if(k>=1) q.m.visible=false; }
+  for(const q of F.d) if(q.t<1){ q.t+=dt/1.1; q.vy-=9.8*dt; const p=q.m.position; p.x+=q.vx*dt; p.z+=q.vz*dt; p.y+=q.vy*dt; q.m.material.opacity=.85*(1-Math.min(1,q.t)); if(p.y<SW.wy||q.t>=1){ q.t=1; q.m.visible=false; } } }
 function swimPose(){ const r=rig.root; if(SWIM.p<.002&&!SWIM.on){ if(r.rotation.x){ r.rotation.x=0; } SWIM.p=0; return; }
   r.rotation.order='YXZ'; r.rotation.x=SWIM.p*1.32; const back=SWIM.p*.85; r.position.x-=Math.sin(player.yaw)*back; r.position.z-=Math.cos(player.yaw)*back; }
 function graLoaded(k,S){ const J=S.json||{};
@@ -11113,7 +11172,7 @@ function setupFaceRoom(R){ if(R.ready) return; R.ready=true; const M=R.marks; R.
   R.spot(M.exit,'Go back outside',()=>leaveRoom(ROOMLET.out),1.2);
   R.spot(M.bed,'Sleep',()=>lifeSleep('room'),1.3);
   R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.2);
-  R.spot(M.stove,'Cook indomie',()=>{ fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+20); careEat(.6); }); toast(mpick(['Indomie and egg don ready. You chop am finish!','Hot noodles on the kerosene stove. Belle don full.']),3.4); },1.2);
+  R.spot(M.stove,'Cook food',cookQuick,1.2);
   R.spot(M.yard,'Back door · toilet or bath (free for tenants)',()=>openMenu('THE COMPOUND','Behind the house: the toilet and the bathroom. Free while your rent dey run.',[
     {name:'Use the toilet',sub:LIFE.ease>=.5?'You need am':'The compound toilet · e no too clean, but e free',btn:'Go',act:()=>{ closeMenu(); lifeEase(mpick(['The compound toilet for the back. E no too clean, but e free.','You use the toilet for the backyard. Free for tenants.'])); }},
     {name:'Take a bucket bath',sub:LIFE.dirt<.15?'You dey clean already':SMELL()?'You dey smell! Baff now':'Cold water from the tank and Joy soap',btn:'Go',off:LIFE.dirt<.15,act:()=>{ closeMenu(); roomBath(); }}]),1.2);
@@ -11299,42 +11358,51 @@ function tipsTick(){ if(LIFE.tips>=1||!PH||!LIFE.seen||T0<40) return; LIFE.tips=
   PH.event('sms',{id:'mama',n:'Mama',c:'#c2185b',e:'👩🏾',x:'My pikin, Lagos no easy o. Chop, sleep, toilet and baff every day: keep the four rings green and your money go increase. If hunger catch you and no money, Mama Put dey near your tent (₦300), church and mosque dey share free food once a day, or beg for bus stop. Baff o, make people no run from you because of smell. God go help you. — Mama'}); }
 /* ---- your body: the bath and hunger.
    BATH fills over one game day of play (faster when you run or fight). At three quarters you are told; full, you smell:
-   green stink rises off you, flies circle your head, people say so and step back, fewer buy your pure water and fewer
-   passengers wave you down. A bucket bath at the public bathroom by the toilet (₦100), the shower at home, or a swim fix it.
+   dust and mud show on your skin and clothes, people say so and step back, fewer buy your pure water and fewer
+   passengers wave you down. A bucket bath at the public bathroom by the toilet (₦100), the shower at home, a swim or standing in the rain fix it.
    Hungry for too long (the EAT bar full for a minute): you faint as you walk, and every few steps again, until you eat. */
 const DIRT_S=DAY_S, SMELL=()=>LIFE.dirt>=1;
-const STK={o:null,sayT:0,mats:null};
-function stkTex(kind){ const c=document.createElement('canvas'); c.width=64; c.height=128; const g=c.getContext('2d');
-  if(kind==='line'){ g.strokeStyle='rgba(130,190,40,.95)'; g.lineWidth=7; g.lineCap='round'; g.beginPath(); for(let y=118;y>8;y-=4){ const x=32+Math.sin(y/14)*14; y===118?g.moveTo(x,y):g.lineTo(x,y); } g.stroke(); g.strokeStyle='rgba(200,240,90,.6)'; g.lineWidth=3; g.stroke(); }
-  else if(kind==='fly'){ c.width=c.height=32; g.fillStyle='rgba(20,20,20,.95)'; g.beginPath(); g.ellipse(16,17,5,4,0,0,7); g.fill(); g.fillStyle='rgba(220,230,240,.55)'; g.beginPath(); g.ellipse(10,11,5,3,-.5,0,7); g.ellipse(22,11,5,3,.5,0,7); g.fill(); }
-  else { c.width=c.height=64; const gr=g.createRadialGradient(32,32,2,32,32,31); gr.addColorStop(0,'rgba(110,170,20,.75)'); gr.addColorStop(.6,'rgba(110,170,20,.3)'); gr.addColorStop(1,'rgba(110,170,20,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64); }
-  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false}); }
-// one smelly body: a green haze, stink lines rising, flies round the head
-function makeStink(nFly=5,nLine=6){ if(!STK.mats) STK.mats={line:stkTex('line'),fly:stkTex('fly'),aura:stkTex('aura')}; const M=STK.mats, o={sp:[],fl:[],t:0};
-  o.aura=new THREE.Sprite(M.aura.clone()); o.aura.scale.set(1.5,2.3,1); o.aura.renderOrder=1; o.aura.visible=false; scene.add(o.aura);
-  for(let i=0;i<nLine;i++){ const sp=new THREE.Sprite(M.line.clone()); sp.scale.set(.34,.68,1); sp.visible=false; scene.add(sp); o.sp.push({s:sp,t:9,life:1.6,ox:0,oz:0,y:0}); }
-  for(let i=0;i<nFly;i++){ const sp=new THREE.Sprite(M.fly); sp.scale.setScalar(.15); sp.visible=false; scene.add(sp); o.fl.push({s:sp,a:Math.random()*6.3,r:.3+Math.random()*.3,h:1.45+Math.random()*.45,w:2.5+Math.random()*3,ph:Math.random()*6}); }
-  o.update=(x,y0,z,dt,on)=>{ o.aura.visible=on; for(const q of o.fl) q.s.visible=on; if(!on){ for(const q of o.sp) q.s.visible=false; return; }
-    o.aura.position.set(x,y0+1,z); o.aura.material.opacity=.8+.2*Math.sin(T0*3);
-    if((o.t-=dt)<=0){ o.t=.28; const q=o.sp.find(q=>q.t>=q.life); if(q){ q.t=0; q.ox=(Math.random()-.5)*.6; q.oz=(Math.random()-.5)*.6; q.y=y0+.9+Math.random()*.5; q.s.visible=true; } }
-    for(const q of o.sp){ if(q.t>=q.life){ q.s.visible=false; continue; } q.t+=dt; const k=q.t/q.life; q.s.position.set(x+q.ox+Math.sin(T0*4+q.ox*9)*.08,q.y+k*.9,z+q.oz); q.s.material.opacity=Math.sin(Math.PI*Math.min(1,k)); }
-    for(const q of o.fl){ q.a+=dt*q.w*(1+.4*Math.sin(T0*7+q.ph)); const r=q.r+.08*Math.sin(T0*9+q.ph); q.s.position.set(x+Math.cos(q.a)*r,y0+q.h+.12*Math.sin(T0*6+q.ph),z+Math.sin(q.a)*r); } };
-  o.remove=()=>{ scene.remove(o.aura); for(const q of o.sp) scene.remove(q.s); for(const q of o.fl) scene.remove(q.s); };
-  return o; }
-function stinkFx(dt){ const on=SMELL()&&started&&mode!=='interior'&&!(mode==='drive'&&drive.v&&!BIKE[drive.v.type]), f=mode==='drive'&&drive.v?drive.v:player;
-  if(!STK.o){ if(!on) return; STK.o=makeStink(); } STK.o.update(f.x,f.y||0,f.z,dt,on); }
+const STK={o:null,sayT:0};
+/* dirt you can see: brown dust and mud stains on the skin and the clothes, thick on the feet and legs, more of it the longer you go without a bath.
+   It is painted by the material itself, so it stays on the body as it moves; rain, a bath or a swim takes it off. */
+const GRIME_V='uniform float uGF, uGK; varying float vGh; varying vec3 vGp;\n', GRIME_F=`uniform float uGD; varying float vGh; varying vec3 vGp; float gK=0.;
+  float gh3(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+  float gn3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(gh3(i),gh3(i+vec3(1,0,0)),f.x),mix(gh3(i+vec3(0,1,0)),gh3(i+vec3(1,1,0)),f.x),f.y),mix(mix(gh3(i+vec3(0,0,1)),gh3(i+vec3(1,0,1)),f.x),mix(gh3(i+vec3(0,1,1)),gh3(i+vec3(1,1,1)),f.x),f.y),f.z); }\n`;
+// the body's own size against its bones' units: the stains are placed on the body at rest, in metres, so they stay put when it moves
+function grimeK(o){ const S=o.skeleton; if(!S) return 1; const h=S.bones.findIndex(b=>/Hips$/.test(b.name)), t=S.bones.findIndex(b=>/Head$/.test(b.name)); if(h<0||t<0) return 1; const p=i=>new THREE.Vector3().setFromMatrixPosition(S.boneInverses[i].clone().invert()), d=p(h).distanceTo(p(t)); return d>1e-6?.62/d:1; }
+function grimeMat(m,G,k){ let q=G.map.get(m); if(q) return q; q=m.clone(); q.name=m.name; q.toneOf=m.toneOf||m; q.grime=G; const old=m.onBeforeCompile, key=m.customProgramCacheKey?m.customProgramCacheKey():'';
+  q.onBeforeCompile=(sh,R)=>{ if(old) old.call(q,sh,R); sh.uniforms.uGD=G.d; sh.uniforms.uGF=G.f; sh.uniforms.uGK={value:k};
+    sh.vertexShader=GRIME_V+sh.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+      vGh=(modelMatrix*vec4(transformed,1.)).y-uGF; vGp=position*uGK;`);
+    sh.fragmentShader=GRIME_F+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      { float n=gn3(vGp*8.)*.5+gn3(vGp*21.+3.)*.3+gn3(vGp*55.)*.2, fine=gn3(vGp*150.), low=1.-smoothstep(.05,.95,vGh);
+        float a=uGD*(.5+.24*low), st=smoothstep(1.-a,1.-a+.2,n+.04);
+        gK=clamp(st*(.5+.3*fine)+uGD*(.12+.26*low)*(.6+.8*n),0.,.86); vec3 mud=mix(vec3(.085,.046,.022),vec3(.26,.155,.082),n*.6+fine*.4);
+        diffuseColor.rgb=mix(diffuseColor.rgb,mud,gK); }`)
+      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+      roughnessFactor=mix(roughnessFactor,1.,gK);`)
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+      totalEmissiveRadiance*=1.-gK*.7;`); };
+  q.customProgramCacheKey=()=>'grime|'+key+'|'+(old?old.toString().length:0); G.map.set(m,q); HERO_MATS.push(q); return q; }
+const newGrime=()=>({d:{value:0},f:{value:0},map:new Map(),t:0,root:null});
+function grimeOn(root,G){ root.traverseVisible(o=>{ if(!o.isMesh||!o.visible||!o.material||Array.isArray(o.material)) return; const m=o.material; if(m.grime===G||!m.isMeshStandardMaterial||m.dress||/eye|teeth|tongue|lash/i.test(m.name||'')||/eye|teeth|lash/i.test(o.name||'')) return; o.material=grimeMat(m,G,grimeK(o)); }); }
+function grimeSet(G,root,d,y,dt){ G.d.value=d; G.f.value=y; if(d<=0||!root) return; if(G.root!==root||(G.t-=dt)<0){ G.root=root; G.t=1; grimeOn(root,G); } }
+// another player who has not bathed (online): the same stains on their body
+function makeStink(){ const G=newGrime(); return {update:(x,y,z,dt,on,root)=>grimeSet(G,root,on?1:0,y||0,dt),remove:()=>{ for(const q of G.map.values()){ const i=HERO_MATS.indexOf(q); if(i>=0) HERO_MATS.splice(i,1); q.dispose(); } G.map.clear(); }}; }
+function stinkFx(dt){ if(!STK.o) STK.o=newGrime(); const k=clamp((LIFE.dirt-.22)/.78,0,1), y=mode==='drive'&&drive.v?drive.v.y||0:player.y||0; grimeSet(STK.o,started&&hero?hero.cObj:null,k,y,dt); }
 function hygieneTick(dt){ const busyBody=player.speed>WALK_V+.3||FIGHT.near||T0-FIGHT.lastAtk<6; if(!(HL.act&&HL.act.kind==='bath')) LIFE.dirt=Math.min(1,LIFE.dirt+dt/DIRT_S*(busyBody?1.6:1));
-  if(SWIM.on) LIFE.dirt=Math.max(0,LIFE.dirt-dt*.02);
+  if(SWIM.on) LIFE.dirt=Math.max(0,LIFE.dirt-dt*.04);
+  if((ENV.rain||0)>.08&&!underRoof()){ if(LIFE.dirt>.3) STK.rain=1; LIFE.dirt=Math.max(0,LIFE.dirt-dt*(.012+ENV.rain*.035)); if(STK.rain&&LIFE.dirt<=.001){ STK.rain=0; lifeSave(true); toast(mpick(['Rain don baff you finish! Your body clean well well.','God don baff you free of charge. All the dirty don wash comot.']),3.6); } } else if(LIFE.dirt>.3) STK.rain=0;
   if(LIFE.dirt>=.75&&!LIFE_SYNC.warnDirt){ LIFE_SYNC.warnDirt=true; toast('Your body don dey smell small. Go baff: the public bathroom by the toilet (₦100), the bathroom behind your room, or your shower for house.',5); }
   if(LIFE.dirt<.7) LIFE_SYNC.warnDirt=false;
   if(SMELL()!==!!LIFE_SYNC.smelt){ LIFE_SYNC.smelt=SMELL(); lifeSave(true); }
   if(SMELL()&&mode==='walk'&&(STK.sayT-=dt)<=0){ let near=null; for(const p of peds){ if(p.cop||p.state!=='walk'&&p.state!=='idle'&&p.state!=='spot') continue; if(Math.hypot(p.x-player.x,p.z-player.z)<2.6){ near=p; break; } }
-    if(near){ STK.sayT=9; react(near,'no',player.x,player.z,2.5); toast(mpick(['"Haba! Who dey smell like this?"','"Bros, abeg go baff! Your body dey talk."','"Ewo! Na you dey smell like dead rat?"','"Aunty/Uncle, water dey o. Use am!"','"Flies don follow you like say you be refuse dump!"']),3); } else STK.sayT=2; } }
+    if(near){ STK.sayT=9; react(near,'no',player.x,player.z,2.5); toast(mpick(['"Haba! Who dey smell like this?"','"Bros, abeg go baff! Your body dey talk."','"Ewo! Na you dey smell like dead rat?"','"Aunty/Uncle, water dey o. Use am!"','"See as mud full your body! You sleep for gutter?"']),3); } else STK.sayT=2; } }
 const smellyNo=()=>SMELL()&&MR()<.6;   // a buyer or a passenger who won't, because of the smell
 // a bucket bath at the public bathroom by the toilet
 function campBath(){ if(busy) return; if(CASH.n<100){ toast('Attendant: "Bath na ₦100. No money, no water!"',3); return; } addCash(-100); cashHUD();
   burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+5); lifeSave(); });
-  toast(mpick(['Bucket bath for ₦100: cold water and Joy soap. You dey fresh like new money!','You don baff! Flies don japa. Body clean, mind clean.']),3.6); }
+  toast(mpick(['Bucket bath for ₦100: cold water and Joy soap. You dey fresh like new money!','You don baff! The dirty don wash comot. Body clean, mind clean.']),3.6); }
 const bathLabel=()=>LIFE.dirt<.15?'Public bathroom · ₦100 (you dey clean)':SMELL()?'Public bathroom · take bath ₦100 (you dey smell!)':'Public bathroom · take bath · ₦100';
 function bathSpot(C){ const d=C.door, yaw=d.yaw!=null?d.yaw:(C.tent?C.tent.ry:0), tx=Math.cos(yaw), tz=-Math.sin(yaw);
   for(const k of [2.6,-2.6,3.4,-3.4]){ const x=d.x+tx*k, z=d.z+tz*k; if(onLand(x,z,.3)&&!resolveCircle({x,z},.35)&&!roadAt(x,z,.3)) return {x,z}; } return null; }
@@ -11350,7 +11418,7 @@ function careHelp(){ const c=$('#careCard'); if(CARE_CARD.open){ careClose(); re
     <p>🍲 <b>EAT</b> · 100% is full belly, and it goes down as you play. At 0% your health drops and you <b>faint</b> as you walk. Chop at a buka, Mama Put (₦300) or cook at home.</p>
     <p>😴 <b>SLEEP</b> · at 0% you can't run. Sleep in your tent (mosquitoes!), a room or a bed.</p>
     <p>🚽 <b>TOILET</b> · at 0% you can't run, and if you hold it too long… e go happen 🤣. Public toilet ₦50.</p>
-    <p>🚿 <b>BATH</b> · at 0% you <b>smell</b>, flies follow you, people avoid you and buy less. Bucket bath ₦100 by the toilet, free in your rented room, or your shower.</p>
+    <p>🚿 <b>BATH</b> · at 0% you <b>smell</b>, dirt show for your body, people avoid you and buy less. Bucket bath ₦100 by the toilet, free in your rented room, or your shower.</p>
     <p>✨ <b>All four green</b>: you're FRESH, +10% on your work pay.</p>
     <p>💸 <b>No money?</b> Church and mosque share free food once a day, or beg at a bus stop.</p>
     <small>Tap anywhere to close</small>`;
@@ -11358,6 +11426,20 @@ function careHelp(){ const c=$('#careCard'); if(CARE_CARD.open){ careClose(); re
   const at=CARE_CARD.at; setTimeout(()=>{ if(CARE_CARD.open&&CARE_CARD.at===at) careClose(); },12000); }   // (it goes by itself: it covers the news at the top)
 function careClose(){ const c=$('#careCard'); if(!CARE_CARD.open) return; CARE_CARD.open=false; c.classList.remove('show'); c.classList.add('out'); setTimeout(()=>{ if(!CARE_CARD.open) c.hidden=true; },380); }
 addEventListener('pointerdown',e=>{ if(CARE_CARD.open&&performance.now()-CARE_CARD.at>250&&!(e.target.closest&&e.target.closest('#care'))) careClose(); },true);   // tap anywhere (but the bars, which toggle it) to close
+// the market: foodstuff for your kitchen, and cooked food you eat there (for people who have no kitchen)
+const STN={t:-1,s:null};
+function stallNear(){ if(mode!=='walk') return null; if(T0-STN.t<.2&&T0>=STN.t) return STN.s; STN.t=T0; STN.s=null; if(ENV.hour<6||ENV.hour>21.5) return null; let bd=2.1; for(const st of STALLS){ const dx=st.x-player.x, dz=st.z-player.z; if(Math.abs(dx)>2.1||Math.abs(dz)>2.1) continue; const d=Math.hypot(dx,dz); if(d<bd){ bd=d; STN.s=st; } } return STN.s; }
+const hasKitchen=()=>homeNow()!=='tent'||LIFE.est.length>0||LIFE.estAll.length>0;
+function foodMarket(st){ const hot=[['Plate of rice and stew',500,.7,20],['Amala, ewedu and goat meat',800,1,35],['Roasted corn and coconut',200,.3,5]];
+  openMenu(st.m.name.toUpperCase(),hasKitchen()?'Seller: "Customer, buy market! My boy go carry am go your kitchen."':'You no get kitchen yet, so buy food wey dem don cook.',()=>{ const k=hasKitchen(), A=FOODS.map(([id,n,sub,p])=>{ const have=LIFE.pan[id]||0; return {name:n,sub:!k?'You need a room or a house to cook':have?`${sub} · ${have} for your kitchen`:sub,price:p,off:!k||have>=20,act:()=>{ LIFE.pan[id]=have+1; lifeSave(); burst(.08,700,.12,5); if(!STN.told){ STN.told=true; toast('The foodstuff don go your kitchen. Go house, stand by the cooker and cook.',3.8); } }}; }),
+      B=hot.map(([n,p,e,h])=>({name:n,sub:LIFE.eat<.12?'Your belly full':'Cooked, hot. You chop am here.',price:p,off:LIFE.eat<.12,act:()=>{ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${n}. Belle sweet you!`,3); belly(.15); }}));
+    return k?[...A,...B]:[...B,...A]; }); }
+// what your kitchen can make: go(dish) starts the cooking
+const canCook=k=>DISHES[k].need.every(n=>(LIFE.pan[n]||0)>0), foodName=id=>FOODS.find(f=>f[0]===id)[1];
+function cookUse(k){ for(const n of DISHES[k].need){ LIFE.pan[n]=Math.max(0,(LIFE.pan[n]||0)-1); if(!LIFE.pan[n]) delete LIFE.pan[n]; } lifeSave(true); }
+function cookMenu(go){ const L=Object.keys(DISHES).sort((a,b)=>canCook(b)-canCook(a)), any=L.some(canCook), h=FOODS.filter(([id])=>LIFE.pan[id]).map(([id,n])=>`${n} ${LIFE.pan[id]}`).join(', ');
+  openMenu('YOUR KITCHEN',any?`You get: ${h}`:h?`You get ${h}. Buy the rest for market`:'Your kitchen empty. Go market, buy foodstuff',L.map(k=>{ const D=DISHES[k], ok=canCook(k); return {name:D.n,sub:D.need.map(n=>(LIFE.pan[n]?'✓ ':'✗ ')+foodName(n)).join('   '),btn:ok?'Cook':'Missing',off:!ok,act:()=>{ closeMenu(); go(k); }}; })); }
+function cookQuick(){ cookMenu(k=>{ const D=DISHES[k]; cookUse(k); fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+D.hp); careEat(D.k); }); toast(`${D.n} don ready. You chop am finish! Belle don full.`,3.4); }); }
 function careEat(k){ LIFE.eat=Math.max(0,LIFE.eat-k); if(LIFE.eat<.75) LIFE_SYNC.warnEat=false; lifeSave(); }
 function careSleep(to){ LIFE.sleep=Math.min(LIFE.sleep,to); if(LIFE.sleep<.75) LIFE_SYNC.warnSleep=false; lifeSave(); }
 // what you wear must be yours: rags until you buy better (the police uniform goes on by itself on duty)
@@ -12122,7 +12204,7 @@ const loverNear=()=>{ if(mode!=='walk'||!LOVE.ready) return null; for(const L of
 const LOVE_LINES={win:['"Hmm, you sabi talk o. Okay, take my number."','"You funny! Oya, save my number. No dey disappear o."','"I go think am… okay, call me tonight."'],
   lose:['"Abeg, I get boyfriend."','"Na this one you wan use toast me? Try again."','"Ehn ehn, I no dey for this kind thing now."','"Abeg, comot for road."'],
   loseM:['"Abeg, I get babe."','"Na this one you wan use toast me? Try again."','"I no dey for this kind thing now."','"Abeg, comot for road."'],
-  smell:['"Ewo! Wetin dey smell? Go baff first!"','"With this smell? God forbid!"','"Flies dey follow you and you wan toast me?"'],
+  smell:['"Ewo! Wetin dey smell? Go baff first!"','"With this smell? God forbid!"','"See your body, dirty everywhere, and you wan toast me?"'],
   rags:'"With this torn cloth? Go buy better cloth first."'};
 const lovePrompt=L=>{ const R=LIFE.rel; if(R&&R.id===L.id) return `💕 ${L.n} · your ${L.g==='f'?'babe':'guy'}${LOVE.cook?' · chop the food':''}`; return `Toast ${L.n} 💬 (${L.job})${R?' · you get somebody o!':''}`; };
 function loveAct(L){ const R=LIFE.rel;
@@ -12712,7 +12794,7 @@ function simulate(dt){
   updateEnv(dt); updateStorm(dt); if(CB.sayOn) cbSayTick(dt); if(CB.bed&&(CB.kc=(CB.kc||0)-dt)<=0){ CB.kc=1.5; if(Math.hypot(player.x-CB.bed.x,player.z-CB.bed.z)<60) cbKeepClear(); }
   if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); liveTick(dt); boardTick(); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); guideTick(dt); }
   if(!started){ rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false); camState.yaw+=dt*.05; }
-  trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(FARM) FARM.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); cbnUpdate(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
+  trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(FARM) FARM.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); cbnUpdate(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
 // dynamic resolution: if frames run long, draw fewer pixels; if the browser itself caps at 30 fps (iOS Low Power Mode),
 // one test step down shows no gain, so the original sharpness is restored and kept
 let capped30=false, probe=null;
