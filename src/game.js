@@ -637,7 +637,6 @@ const MAT={
   fence:new THREE.MeshStandardMaterial({map:T.wall,vertexColors:true,roughness:.92}),
   curb:new THREE.MeshStandardMaterial({map:T.conc,roughness:.9,color:0xd8d4cc}),
   pave:new THREE.MeshStandardMaterial({map:T.pavers,roughness:.92}),
-  paveR:new THREE.MeshStandardMaterial({map:T.pavers,roughness:.92,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),   // paved streets lying on kept grass (the estates)
   plaza:new THREE.MeshStandardMaterial({map:T.plaza,roughness:.75}),
   grass:new THREE.MeshStandardMaterial({map:T.grass,roughness:1}),
   road2:new THREE.MeshStandardMaterial({map:T.road2,roughness:.88,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
@@ -716,7 +715,12 @@ GTEX.ground.then(([c,n])=>{ if(!c) return; const m=MAT.dirt; m.userData.detail=c
       vec3 mapN=texRep(normalMap,vDw*.0625*vec2(1.,-1.)).xyz*2.-1., mapN2=texRep(normalMap,mat2(.8,-.6,.6,.8)*vDw*.19).xyz*2.-1.; mapN.xy=(mapN.xy+mapN2.xy)*normalScale*(1.-.45*rut); vec3 nw=normalize(vec3(mapN.x,mapN.z,-mapN.y)); normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
     #endif`); };
   m.customProgramCacheKey=()=>'dirt-road3'; m.needsUpdate=true; });
-GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.grass]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.7,.7); } antiTile(m,.23,.05); m.needsUpdate=true; } });
+// grass here is never a clean carpet: olive and dry in places, red earth showing through (the place on the map decides where)
+function lawnWear(m){ const prev=m.onBeforeCompile, key=m.customProgramCacheKey(); m.onBeforeCompile=(sh,r)=>{ prev.call(m,sh,r); sh.uniforms.uNz=NZ; sh.vertexShader='varying vec2 vLw;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLw=(modelMatrix*vec4(transformed,1.)).xz;');
+    sh.fragmentShader='varying vec2 vLw; uniform sampler2D uNz; float lN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      { vec3 g=diffuseColor.rgb; float a=lN(vLw*.27+9.), b=lN(vLw*1.1), c=lN(vLw*4.7), d=lN(vLw*19.), e=lN(vLw*53.); g=mix(g,vec3(dot(g,vec3(.3,.6,.1)))*vec3(1.3,1.12,.55),.5);
+        diffuseColor.rgb=mix(g,vec3(.27,.135,.072)*(.6+.45*d+.35*e),.08+smoothstep(.44,.68,a*.45+b*.35+c*.2)*.8); }`); }; m.customProgramCacheKey=()=>key+'|wear1'; }
+GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.grass]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.7,.7); } antiTile(m,.23,.05); lawnWear(m); m.needsUpdate=true; } });
 // the roads of the Blender scene ("Naija Ground"): real asphalt on the tarred roads, red laterite gravel showing through the broken
 // streets (Poly Haven asphalt_02 and gravel_road), laid by world position so the grain never stretches along a street
 const RDTEX=(()=>{ const tl=new THREE.TextureLoader(), u=f=>{ const p=`assets/models/${f}`, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; };
@@ -752,11 +756,17 @@ const FAC_KEYS=['glass','bronze','office','resi','oldmid','shop'];
 const TILE={glass:[12.8,28.8],bronze:[12.8,28.8],office:[12,28.8],resi:[12.8,25.6],oldmid:[12,27.2],shop:[20,4.4]};
 const TINTS={glass:['#ffffff','#e2f2ff','#dcfff2','#eef0ff'],bronze:['#ffffff','#fff0dc'],office:['#ffffff','#f1ece2','#e6e1d8','#fff6e6'],
   resi:['#fffaf0','#ffe6d2','#e2f0ff','#e4f6e8','#f1e6ff','#ffffff','#fff1c0'],oldmid:['#f6d98b','#f2b8a8','#a9d6e5','#b8e0b0','#e9c46a','#f4a261','#ddd5c8','#c9b8e8','#e7e1d3']};
-const A={}; for(const k of [...FAC_KEYS,'roof','zinc','fence','curb','pave','paveR','plaza','grass','road2','road4','cross','sign','conc','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']) A[k]=new Acc();
-const ROAD_MATS=[MAT.road2,MAT.road4,MAT.cross,MAT.roadBad2,MAT.roadBad4,MAT.dirt,MAT.pave,MAT.paveR,MAT.plaza,MAT.curb,MAT.asph,MAT.ground,MAT.sand,MAT.lot];
-for(const m of [MAT.pave,MAT.paveR,MAT.plaza,MAT.curb,MAT.sand,MAT.lot]) repMap(m);   // (the roads, dirt, ground and lawns do it in their own shaders)
+const A={}; for(const k of [...FAC_KEYS,'roof','zinc','fence','curb','pave','plaza','grass','road2','road4','cross','sign','conc','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']) A[k]=new Acc();
+const ROAD_MATS=[MAT.road2,MAT.road4,MAT.cross,MAT.roadBad2,MAT.roadBad4,MAT.dirt,MAT.pave,MAT.plaza,MAT.curb,MAT.asph,MAT.ground,MAT.sand,MAT.lot];
+for(const m of [MAT.pave,MAT.plaza,MAT.curb,MAT.sand,MAT.lot]) repMap(m);   // (the roads, dirt, ground and lawns do it in their own shaders)
+// paving is never clean or smooth here: red dust blown over it, dark stains, worn patches (worked out from the place on the map)
+for(const m of [MAT.pave,MAT.plaza]){ const prev=m.onBeforeCompile, key=m.customProgramCacheKey(); m.onBeforeCompile=(sh,r)=>{ prev.call(m,sh,r); sh.vertexShader='varying vec2 vPvW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vPvW=(modelMatrix*vec4(transformed,1.)).xz;');
+    sh.fragmentShader=`varying vec2 vPvW; float pvH(vec2 p){ p=fract(p*vec2(.1031,.1137)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); } float pvN(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(pvH(i),pvH(i+vec2(1,0)),f.x),mix(pvH(i+vec2(0,1)),pvH(i+1.),f.x),f.y); }\n`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      { float a=pvN(vPvW*.31), b=pvN(vPvW*1.3+7.), c=pvN(vPvW*5.7+3.), d=pvN(vPvW*23.), e=pvN(vPvW*61.); float nr=1.-smoothstep(14.,40.,length(vViewPosition)); diffuseColor.rgb*=.8+.34*mix(.5,d*.6+e*.4,nr);
+        diffuseColor.rgb*=1.-.42*smoothstep(.55,.8,b*.6+c*.4); float du=smoothstep(.3,.78,a*.5+b*.3+c*.2); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.135,.072)*(.6+.35*c+.35*mix(.5,e,nr)),.18+du*.62); }`); };
+  m.customProgramCacheKey=()=>key+'|worn1'; }
 // how much shine rain gives each surface: earth and sand only get damp (never a mirror), tar and concrete a soft sheen
-const WET_K=new Map([[MAT.dirt,.3],[MAT.ground,.3],[MAT.sand,.25],[MAT.lot,.4],[MAT.pave,.4],[MAT.paveR,.4],[MAT.plaza,.45],[MAT.curb,.35]]);
+const WET_K=new Map([[MAT.dirt,.3],[MAT.ground,.3],[MAT.sand,.25],[MAT.lot,.4],[MAT.pave,.4],[MAT.plaza,.45],[MAT.curb,.35]]);
 for(const m of ROAD_MATS){ m.userData.r0=m.roughness; m.userData.c0=m.color.clone(); m.userData.k=WET_K.get(m)??.55; }
 
 /* ================= sky, sun, water ================= */
@@ -1092,7 +1102,7 @@ const LAMPS2=[], EXPWAY_HEAD=new THREE.MeshStandardMaterial({color:0xfff4dc,emis
       if(cr[0]*n[0]+cr[1]*n[1]+cr[2]*n[2]<0) acc.quad(a,d,c,b,n,[uv[0],uv[3],uv[2],uv[1]],col); else acc.quad(a,b,c,d,n,uv,col); };
     // flat: a rectangle of ground; road: a strip of street (the picture runs along it, 11 m a repeat, across its width once)
     const flat=(acc,u0,u1,v0,v1,y,s=4)=>q4(acc,P(u0,v0,y),P(u0,v1,y),P(u1,v1,y),P(u1,v0,y),[0,1,0],[[u0/s,v0/s],[u0/s,v1/s],[u1/s,v1/s],[u1/s,v0/s]]);
-    const roadU=(u0,u1,v0,v1)=>{ if(u1-u0<1) return; const L=(u1-u0)/1.7, w=(v1-v0)/1.7; q4(A.paveR,P(u0,v0,RY),P(u0,v1,RY),P(u1,v1,RY),P(u1,v0,RY),[0,1,0],[[0,0],[0,w],[L,w],[L,0]]); };
+    const roadU=(u0,u1,v0,v1)=>{ if(u1-u0<1) return; const L=(u1-u0)/11; q4(A.road2,P(u0,v0,RY),P(u0,v1,RY),P(u1,v1,RY),P(u1,v0,RY),[0,1,0],[[0,0],[0,1],[L,1],[L,0]]); };
     const roadV=(u0,u1,v0,v1)=>{ if(v1-v0<1) return; const L=(v1-v0)/11; q4(A.road2,P(u1,v0,RY),P(u0,v0,RY),P(u0,v1,RY),P(u1,v1,RY),[0,1,0],[[0,0],[0,1],[L,1],[L,0]]); };
     const box=(acc,u0,u1,v0,v1,y0,y1,col,s=2.5)=>{ const du=(u1-u0)/s, dv=(v1-v0)/s, dy=(y1-y0)/s;
       q4(acc,P(u0,v0,y1),P(u0,v1,y1),P(u1,v1,y1),P(u1,v0,y1),[0,1,0],[[0,0],[0,dv],[du,dv],[du,0]],col);
@@ -2534,7 +2544,7 @@ if(SHED_POSTS.length){ const pg=new THREE.CylinderGeometry(.07,.07,1,6); pg.tran
 await step('Painting windows and shop signs…', 66);
 const still=m=>{ m.traverse(o=>{ o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false; o.updateMatrix(); }); m.updateMatrixWorld(true); return m; };   // the city's walls, roofs and roads never move
 for(const k of [...FAC_KEYS,'roof','zinc','fence']){ const m=A[k].tiles(MAT[k]); if(m) scene.add(still(m)); }
-for(const k of ['curb','pave','paveR','plaza','grass','road2','road4','cross','sign','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']){ const m=A[k].tiles(MAT[k],false,true); if(m) scene.add(still(m)); }
+for(const k of ['curb','pave','plaza','grass','road2','road4','cross','sign','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']){ const m=A[k].tiles(MAT[k],false,true); if(m) scene.add(still(m)); }
 // street lamps on the big roads, and the overhead wires between them
 const poles=[], heads=[], pools=[], WIRES=[];
 { const wp=[]; const wire=(a,b,sag)=>{ let px=a.x,py=a.y,pz=a.z; for(let i=1;i<=8;i++){ const t=i/8, x=a.x+(b.x-a.x)*t, z=a.z+(b.z-a.z)*t, y=a.y+(b.y-a.y)*t-sag*4*t*(1-t); wp.push(px,py,pz,x,y,z); px=x; py=y; pz=z; } };
@@ -2885,16 +2895,16 @@ const ROOMLET=(()=>{ const L=houseInst.faceme, M=MODELS.faceme; if(!L||!L.length
    flats, two-bedroom flats and duplexes (src/lets.js). They are picked from the houses already standing, always the same ones
    on every phone (own random numbers). Each has a TO LET board, a landlord or agent, an inside of its own; rent by the day, or
    buy it for good (dear). One home at a time: renting another place means you move. */
-/* ---- small estates in the local areas: a walled close with one iron rolling gate, a mai-guard, one paved street and four to six
+/* ---- small estates in the local areas: a walled close with one iron rolling gate, a mai-guard, one tarred street with red dust on its edges, our natural earth round the houses, and four to six
    normal houses (bungalows, small houses, duplexes). The sites are fixed (free ground found in Dec 2026), so every phone and PC
    has the same ones. Some of the houses are to let or for sale (they join LETS). */
 const SEST=(()=>{ const O=[]; if(!HOUSES||!MODELS.bungalow||!MODELS.dup1) return O;
-  const pv=new Acc(), lw=new Acc(), fc=new Acc(), cn=new Acc(), cb=new Acc(), inst={}, cars=[], palms=[], lamps=[], WHT=new THREE.Color(1,1,1), cols=['#f4ead6','#e9d3ae','#dfe6ea','#e8c9b0','#d8e2cc','#f3f1ec','#e6d9ef'], CC=['#c0392b','#f2f2f2','#1f3b66','#2b2b2b','#7f8c8d','#8e9aa6'];
+  const pv=new Acc(), fc=new Acc(), cn=new Acc(), inst={}, cars=[], palms=[], lamps=[], WHT=new THREE.Color(1,1,1), cols=['#f4ead6','#e9d3ae','#dfe6ea','#e8c9b0','#d8e2cc','#f3f1ec','#e6d9ef'], CC=['#c0392b','#f2f2f2','#1f3b66','#2b2b2b','#7f8c8d','#8e9aa6'];
   const NAMES={bungalow:['mini','Estate bungalow',18000,22e6],house:['two','Estate family house',30000,32e6],dup:['dup','Estate duplex',60000,45e6]};
-  [['Harmony Close Estate',981.2,-1652.5,2.3885,64,72,-6,'#e8d5b5'],['Olive Court Estate',1384,-1308.3,2.0622,56,60,0,'#cfd8c4'],['Peace Villa Estate',-969.6,-980.9,2.2817,46,52,0,'#ead9c8'],['Unity Gardens Estate',944.6,551.8,-1.5897,56,60,0,'#d5dce2'],
-   ['Sunshine Close Estate',94.1,999.2,2.7572,64,72,0,'#efdca6'],['Victory Court Estate',-1360.2,518.1,3.101,64,72,0,'#e2cdb8'],['Silver Park Estate',561.9,878,-1.7597,64,72,8,'#dadada']].forEach(([name,gx,gz,ry,W,D,gu,wallC],si)=>{
+  [['Harmony Close Estate',981.2,-1652.5,2.3885,64,72,-6,'#e8d5b5'],['Olive Court Estate',1283,531.7,-2.551,46,52,0,'#cfd8c4'],['Peace Villa Estate',-969.6,-980.9,2.2817,46,52,0,'#ead9c8'],['Unity Gardens Estate',944.6,551.8,-1.5897,56,60,0,'#d5dce2'],
+   ['Sunshine Close Estate',-1583.1,847,1.4482,56,60,0,'#efdca6'],['Victory Court Estate',-1360.2,518.1,3.101,64,72,0,'#e2cdb8'],['Silver Park Estate',-29.7,692.9,1.564,46,52,0,'#dadada']].forEach(([name,gx,gz,ry,W,D,gu,wallC],si)=>{
     const nx=Math.sin(ry), nz=Math.cos(ry), fx=nz, fz=-nx, S={name,gx,gz,ry,W,D,gu,nx,nz,fx,fz,lets:[]}; O.push(S);
-    const at=S.at=(u,v)=>({x:gx+fx*u+nx*v,z:gz+fz*u+nz*v}); S.loc=(x,z)=>{ const a=x-gx, b=z-gz; return {u:a*fx+b*fz,v:a*nx+b*nz}; }; const mid=at(0,D/2); S.cx=mid.x; S.cz=mid.z; SCAT_OFF.push({x:mid.x,z:mid.z,ry,hw:W/2,hd:D/2});
+    const at=S.at=(u,v)=>({x:gx+fx*u+nx*v,z:gz+fz*u+nz*v}); S.loc=(x,z)=>{ const a=x-gx, b=z-gz; return {u:a*fx+b*fz,v:a*nx+b*nz}; }; const mid=at(0,D/2); S.cx=mid.x; S.cz=mid.z; 
     const P=(u,v,y)=>{ const q=at(u,v); return [q.x,y,q.z]; }, FN=[fx,0,fz], NN=[nx,0,nz], neg=a=>[-a[0],-a[1],-a[2]], wc=new THREE.Color(wallC), pc=wc.clone().multiplyScalar(.82), cc=wc.clone().multiplyScalar(.62);
     const q4=(acc,a,b,c,d,n,uv,col=WHT)=>{ const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]], cr=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]]; if(cr[0]*n[0]+cr[1]*n[1]+cr[2]*n[2]<0) acc.quad(a,d,c,b,n,[uv[0],uv[3],uv[2],uv[1]],col); else acc.quad(a,b,c,d,n,uv,col); };
     const flat=(acc,u0,u1,v0,v1,y,s=2)=>q4(acc,P(u0,v0,y),P(u0,v1,y),P(u1,v1,y),P(u1,v0,y),[0,1,0],[[u0/s,v0/s],[u0/s,v1/s],[u1/s,v1/s],[u1/s,v0/s]]);
@@ -2904,7 +2914,7 @@ const SEST=(()=>{ const O=[]; if(!HOUSES||!MODELS.bungalow||!MODELS.dup1) return
       q4(acc,P(u0,v0,y0),P(u0,v1,y0),P(u0,v1,y1),P(u0,v0,y1),neg(FN),[[0,0],[dv,0],[dv,dy],[0,dy]],col); q4(acc,P(u1,v0,y0),P(u1,v1,y0),P(u1,v1,y1),P(u1,v0,y1),FN,[[0,0],[dv,0],[dv,dy],[0,dy]],col); };
     const solid=(u0,u1,v0,v1,h)=>{ const c=at((u0+u1)/2,(v0+v1)/2); addOB(c.x,c.z,(u1-u0)/2,(v1-v0)/2,-ry,h); };
     // ground: the slab over the gutter, the paved street, kept grass
-    flat(lw,-W/2+.2,W/2-.2,2.6,D-.2,.014,4); box(cn,gu-4.4,gu+4.4,-2.7,2.2,0,.06,WHT); flat(pv,gu-3.5,gu+3.5,2.2,D-1.4,.045,1.7);
+    const off=(u0,u1,v0,v1)=>{ const m=at((u0+u1)/2,(v0+v1)/2); SCAT_OFF.push({x:m.x,z:m.z,ry,hw:(u1-u0)/2,hd:(v1-v0)/2}); }; off(gu-3.6,gu+3.6,-3,D-1.2); { const L=(D-3.6)/11; q4(pv,P(gu+3.6,2.2,RY),P(gu-3.6,2.2,RY),P(gu-3.6,D-1.4,RY),P(gu+3.6,D-1.4,RY),[0,1,0],[[0,0],[0,1],[L,1],[L,0]]); } box(cn,gu-4.3,gu+4.3,-2.7,2.2,0,.055,WHT,8);
     // the wall, its pillars and coping
     const HW=W/2; for(const [u0,u1,va,vb] of [[-HW,gu-4.9,2.5,2.5],[gu+4.9,HW,2.5,2.5],[-HW,-HW,2.5,D],[HW,HW,2.5,D],[-HW,HW,D,D]]){ const U=va===vb, L=U?u1-u0:vb-va, t=.16; if(U){ box(fc,u0,u1,va-t,va+t,0,2.6,wc); box(fc,u0-.04,u1+.04,va-t-.06,va+t+.06,2.6,2.71,cc); solid(u0,u1,va-t,va+t,2.8); } else { box(fc,u0-t,u0+t,va,vb,0,2.6,wc); box(fc,u0-t-.06,u0+t+.06,va-.04,vb+.04,2.6,2.71,cc); solid(u0-t,u0+t,va,vb,2.8); }
       const n=Math.max(1,Math.round(L/5)); for(let i=0;i<=n;i++){ const k=i/n, u=U?u0+L*k:u0, v=U?va:va+L*k; box(fc,u-.26,u+.26,v-.26,v+.26,0,2.95,pc); } }
@@ -2915,7 +2925,7 @@ const SEST=(()=>{ const O=[]; if(!HOUSES||!MODELS.bungalow||!MODELS.dup1) return
     const n=D>=58?3:2, slot=(D-10)/n, KS=['dup3','bungalow','dup1','house','dup4','bungalow','dup2']; let hi=0;
     for(const s of [-1,1]) for(let i=0;i<n;i++,hi++){ const k=KS[(si*2+hi*3)%KS.length], M=MODELS[k]; if(!M) continue; const av=HW-s*gu-4.7, sc=Math.min(1,(slot-1.4)/M.W,(av-3.4)/M.D), hw=M.W*sc/2, hd=M.D*sc/2, c0=at(s*(HW-1.1-hd),9+slot*(i+.5)), rh=Math.atan2(-s*fx,-s*fz), c=Math.cos(rh), sn=Math.sin(rh), h={x:c0.x,z:c0.z,ry:rh,sx:sc,sy:sc,sz:sc};
       const Wd=(a,b)=>({x:h.x+c*a+sn*b,z:h.z-sn*a+c*b}); (inst[k]||(inst[k]=[])).push({x:h.x,y:0,z:h.z,ry:rh,sx:sc,sy:sc,sz:sc,col:new THREE.Color(cols[(si*3+hi)%cols.length])}); addOB(h.x,h.z,hw-.1,hd-.1,-rh,M.H*sc);
-      const u=(LET_DOORS[k]||[0])[0]*sc, yard=av-1.1-hd*2, vc=9+slot*(i+.5), du=s*u; { const v0=vc+(-s)*0, dv=(()=>{ const q=S.loc(Wd(u,hd).x,Wd(u,hd).z); return q.v; })(), a=gu+s*3.5, b=s*(HW-1.1-hd*2); flat(pv,Math.min(a,b),Math.max(a,b),dv-1.5,dv+1.5,.04,1.7); }
+      const u=(LET_DOORS[k]||[0])[0]*sc, yard=av-1.1-hd*2; SCAT_OFF.push({x:h.x,z:h.z,ry:rh,hw:hw+.3,hd:hd+.9});
       const door=Wd(u,hd+.75), sd=u>0?-1:1, brd=Wd(u+sd*2.3,hd+2.1), man=Wd(u+sd*1.05,hd+1.6), step=Wd(u,hd+1.6);
       if((hi+si)%2===0){ const [t,nm,p,buy]=NAMES[k]||NAMES.dup; const L={id:`${t}:${Math.round(h.x)}:${Math.round(h.z)}`,t,T:{...LET_TYPES[t],n:nm,p,buy,num:0},k,h,v:(si+hi)%3,door,brd:{...brd,ry:rh},man:{...man,ry:rh},out:{...step,ry:rh},wcs:[],est:S}; S.lets.push(L); }
       else if(yard>5.6){ const q=Wd(-Math.sign(u||1)*(hw-1.3),hd+2.9); cars.push({x:q.x,y:0,z:q.z,ry:rh+Math.PI/2,sc:1,col:new THREE.Color(CC[(si+hi)%CC.length])}); addOB(q.x,q.z,2.2,.9,-(rh+Math.PI/2),1.5); } }
@@ -2923,7 +2933,7 @@ const SEST=(()=>{ const O=[]; if(!HOUSES||!MODELS.bungalow||!MODELS.dup1) return
     for(const [u,v] of [[-HW+2,D-2],[HW-2,D-2],[-HW+2,5],[HW-2,5]]){ const q=at(u,v); palms.push({x:q.x,y:0,z:q.z,ry:u,sc:.78}); addOB(q.x,q.z,.22,.22,0,7); }
     for(const [v,yaw] of [[2.24,ry+Math.PI],[2.76,ry]]){ const q=at(gu,v); signAt(scene,{x:q.x,y:4.91,z:q.z,yaw,w:8.6,h:.74},name.toUpperCase(),'#22201c','#e8c46a'); }
     { const q=at(gu+(gu>0?-1:1)*7.6,2.28); signAt(scene,{x:q.x,y:1.7,z:q.z,yaw:ry+Math.PI,w:4.2,h:.8},'VISITORS REPORT\nTO SECURITY','#b3261e','#ffffff'); } });
-  stillTiles(pv,MAT.paveR,false,true); stillTiles(lw,MAT.lawn,false,true); { const wm=new THREE.MeshStandardMaterial({map:T.conc,vertexColors:true,roughness:.85}); wm.color.setRGB(1.75,1.75,1.75); stillTiles(fc,wm,true,true); } stillTiles(cn,MAT.conc,false,true);
+  stillTiles(pv,MAT.road2,false,true); stillTiles(fc,MAT.fence,true,true); stillTiles(cn,MAT.asph,false,true);
   for(const k in inst) new CullSet(modelLevels(MODELS[k],Q.lod0,Q.draw),inst[k],{shadowDist:Q.shR,name:'sest_'+k});
   if(MODELS.sedan&&cars.length) new CullSet(modelLevels(MODELS.sedan,Q.lod0,Q.draw*.8),cars,{shadowDist:Q.shR,name:'sest_cars'});
   new CullSet([{geo:mergeList([new THREE.CylinderGeometry(.05,.07,3.5,8).translate(0,1.75,0)]),mat:new THREE.MeshStandardMaterial({color:0x26282c,metalness:.6,roughness:.45}),dist:Q.draw*.6,shadow:true}],lamps,{shadowDist:30,name:'sest_posts'}); new CullSet([{geo:mergeList([new THREE.SphereGeometry(.2,12,8).translate(0,3.65,0)]),mat:lampHeadMat,dist:Q.draw*.7,shadow:false}],lamps.map(l=>({...l})),{shadowDist:0,name:'sest_lamps'});
@@ -10492,8 +10502,22 @@ PLACES.push({name:'NAIJA MOTORS',sub:'Car showroom · Ikeja GRA · brand new and
    the gatehouse. Buy a house (₦30M to ₦100M by its type) and its gate opens for you; buy the whole estate at the office. */
 const ESTM={st:0,J:null,mat:null,styles:{},palms:[]}, EST_KINDS=['solid','gloss','metal','water','glow'];
 function estMats(){ if(ESTM.mat) return ESTM.mat; const sm=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
-  return ESTM.mat={solid:sm({roughness:.82,metalness:0}),gloss:sm({roughness:.3,metalness:.05}),metal:sm({roughness:.24,metalness:.85,envMapIntensity:1.3}),
+  return ESTM.mat={solid:estGround(sm({roughness:.82,metalness:0})),gloss:sm({roughness:.3,metalness:.05}),metal:sm({roughness:.24,metalness:.85,envMapIntensity:1.3}),
     water:sm({roughness:.04,metalness:.1,transparent:true,opacity:.66,depthWrite:false}),glow:sm({roughness:.5,emissive:0xffe2b8,emissiveIntensity:0})}; }
+// the estates' own ground is painted flat in their models: here it gets the town's grass, red earth showing through, and dust and stains on the concrete
+function estGround(m){ const U={lawnT:{value:T.grass},uNz:NZ}; GTEX.lawn.then(([c])=>{ if(c) U.lawnT.value=c; });
+  m.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,U); sh.vertexShader='varying vec4 vEg;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    { vec4 w=vec4(transformed,1.);
+    #ifdef USE_INSTANCING
+      w=instanceMatrix*w;
+    #endif
+      vEg=vec4((modelMatrix*w).xyz,normal.y); }`);
+    sh.fragmentShader=`varying vec4 vEg; uniform sampler2D lawnT, uNz; float eN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }\n`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    if(vEg.w>.95&&vEg.y<.35){ vec2 p=vEg.xz; vec3 q=diffuseColor.rgb; float gr=step(max(q.r,q.b)*1.12,q.g), a=eN(p*.27+9.), b=eN(p*1.1), c=eN(p*4.7), d=eN(p*19.), e=eN(p*53.);
+      vec3 er=vec3(.27,.135,.072)*(.6+.45*d+.35*e);
+      if(gr>.5){ vec3 g1=texture2D(lawnT,p*.21).rgb, g2=texture2D(lawnT,mat2(.8,-.6,.6,.8)*p*.057).rgb; vec3 g=mix(g1,g2,.35)*(.75+.5*a); g=mix(g,vec3(dot(g,vec3(.3,.6,.1)))*vec3(1.3,1.12,.55),.5); diffuseColor.rgb=mix(g,er,.08+smoothstep(.44,.68,a*.45+b*.35+c*.2)*.8); }
+      else if(vEg.y<.05&&q.r>.25){ q*=(.72+.4*(d*.6+e*.4))*(1.-.4*smoothstep(.55,.8,b*.6+c*.4)); diffuseColor.rgb=mix(q,er,.12+.6*smoothstep(.35,.8,a*.5+b*.3+c*.2)); } }`); };
+  m.customProgramCacheKey=()=>'estground1'; return m; }
 const _estPal=new Map();
 function estPal(tex){ if(!tex||!tex.image||tex.image===STUB) return null; if(_estPal.has(tex)) return _estPal.get(tex); let f=null;
   try{ const im=tex.image, w=im.width, h=im.height, [,g]=cv(w,h); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data, C=new THREE.Color();
@@ -11338,7 +11362,7 @@ function letMenu(L){ if(busy) return; const T=L.T, here=letHere(L), own=letMine(
   else if(own) rows.push({name:'Live here',sub:'You bought this house. Move your load back in.'+(LIFE.rent>0?' The rent you paid for the other place is lost.':''),btn:'Move in',act:()=>{ letMoveIn(L); lifeSave(true); lifePlaces(); closeMenu(); toast('You don move back to your own house.',3); }});
   else { if(here) rows.push({name:LIFE.ntc>0?'RENT DUE: pay now':'Your house',sub:LIFE.ntc>0?`Notice: ${ntcLeft()} before I throw your load out`:`Rent paid for ${rentLeft()} more`,btn:'Enter',act:()=>{ closeMenu(); enterLet(L); }});
     else rows.push({name:'Look inside first',sub:'Free. See the rooms before you pay.',btn:'View',act:()=>{ closeMenu(); enterLet(L,true); }});
-    if(!here&&roomOn()&&!letMine(LIFE.let)) rows.push({name:'You go move house',sub:'You already rent another place. If you pay here, the days left there are lost.'});
+    if(!here&&roomOn()&&!letMine(LIFE.let)) rows.push({name:'You go move house',sub:'You already rent another place. If you pay here, the days left there are lost.',btn:'Note',off:true});
     for(const r of letRows(L,'agent')) rows.push(r);
     rows.push({name:'Buy it for good',sub:'The papers in your name. You never pay rent here again.',price:T.buy,rank:3,act:()=>{ credAdd('house',150,true,'a house of your own'); LIFE.letOwn.push(L.id); letMoveIn(L); LIFE.rent=0; LIFE.ntc=0; LIFE.rented++; lifeSave(true); lifePlaces(); closeMenu(); toast(`${L.lord}: "Congratulations! The C of O is in your name. ${T.n}, ${L.area}: na your own."`,5.5); }}); }
   openMenu(`${T.n.toUpperCase()} ${here||own?'':'TO LET'}`,`${L.lord} · ${L.area} · ${T.sub}`,rows); }
