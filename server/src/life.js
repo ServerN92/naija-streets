@@ -6,6 +6,8 @@ const DAY_MS = 864e5;
 const ESTATES = /^[A-D]$/;                       // the four gated estates
 const HOUSE = /^[A-D](0[1-9]|1\d|2[0-7])$/;       // a house in one: A01..D27
 
+const LETID = k => typeof k === 'string' && /^[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k);   // a TO LET house: kind and where it stands
+
 export function lifeOk(d, now = Date.now()) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
   const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo);
@@ -17,6 +19,8 @@ export function lifeOk(d, now = Date.now()) {
   return {
     v: num(d.v, 1, 99) | 0,
     home: HOMES.has(d.home) ? d.home : 'tent',
+    let: LETID(d.let) ? d.let : '',                       // the TO LET house you live in, and the ones you bought
+    letOwn: Array.isArray(d.letOwn) ? [...new Set(d.letOwn.filter(LETID))].slice(0, 40) : [],
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
     flat: d.flat === true,

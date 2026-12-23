@@ -24,6 +24,7 @@ import { createHair } from './hair.js?v=97462a15bd';
 import { createFaces } from './face.js?v=97462a15bd';
 import { createHome } from './home.js?v=97462a15bd';
 import * as INTERIOR from './interior.js?v=97462a15bd';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=97462a15bd';
 import { createFarm } from './farm.js?v=97462a15bd';
 import { createAnimals } from './animals.js?v=97462a15bd';
 import { createNature } from './nature.js?v=97462a15bd';
@@ -636,6 +637,7 @@ const MAT={
   fence:new THREE.MeshStandardMaterial({map:T.wall,vertexColors:true,roughness:.92}),
   curb:new THREE.MeshStandardMaterial({map:T.conc,roughness:.9,color:0xd8d4cc}),
   pave:new THREE.MeshStandardMaterial({map:T.pavers,roughness:.92}),
+  paveR:new THREE.MeshStandardMaterial({map:T.pavers,roughness:.92,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),   // paved streets lying on kept grass (the estates)
   plaza:new THREE.MeshStandardMaterial({map:T.plaza,roughness:.75}),
   grass:new THREE.MeshStandardMaterial({map:T.grass,roughness:1}),
   road2:new THREE.MeshStandardMaterial({map:T.road2,roughness:.88,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
@@ -750,11 +752,11 @@ const FAC_KEYS=['glass','bronze','office','resi','oldmid','shop'];
 const TILE={glass:[12.8,28.8],bronze:[12.8,28.8],office:[12,28.8],resi:[12.8,25.6],oldmid:[12,27.2],shop:[20,4.4]};
 const TINTS={glass:['#ffffff','#e2f2ff','#dcfff2','#eef0ff'],bronze:['#ffffff','#fff0dc'],office:['#ffffff','#f1ece2','#e6e1d8','#fff6e6'],
   resi:['#fffaf0','#ffe6d2','#e2f0ff','#e4f6e8','#f1e6ff','#ffffff','#fff1c0'],oldmid:['#f6d98b','#f2b8a8','#a9d6e5','#b8e0b0','#e9c46a','#f4a261','#ddd5c8','#c9b8e8','#e7e1d3']};
-const A={}; for(const k of [...FAC_KEYS,'roof','zinc','fence','curb','pave','plaza','grass','road2','road4','cross','sign','conc','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']) A[k]=new Acc();
-const ROAD_MATS=[MAT.road2,MAT.road4,MAT.cross,MAT.roadBad2,MAT.roadBad4,MAT.dirt,MAT.pave,MAT.plaza,MAT.curb,MAT.asph,MAT.ground,MAT.sand,MAT.lot];
-for(const m of [MAT.pave,MAT.plaza,MAT.curb,MAT.sand,MAT.lot]) repMap(m);   // (the roads, dirt, ground and lawns do it in their own shaders)
+const A={}; for(const k of [...FAC_KEYS,'roof','zinc','fence','curb','pave','paveR','plaza','grass','road2','road4','cross','sign','conc','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']) A[k]=new Acc();
+const ROAD_MATS=[MAT.road2,MAT.road4,MAT.cross,MAT.roadBad2,MAT.roadBad4,MAT.dirt,MAT.pave,MAT.paveR,MAT.plaza,MAT.curb,MAT.asph,MAT.ground,MAT.sand,MAT.lot];
+for(const m of [MAT.pave,MAT.paveR,MAT.plaza,MAT.curb,MAT.sand,MAT.lot]) repMap(m);   // (the roads, dirt, ground and lawns do it in their own shaders)
 // how much shine rain gives each surface: earth and sand only get damp (never a mirror), tar and concrete a soft sheen
-const WET_K=new Map([[MAT.dirt,.3],[MAT.ground,.3],[MAT.sand,.25],[MAT.lot,.4],[MAT.pave,.4],[MAT.plaza,.45],[MAT.curb,.35]]);
+const WET_K=new Map([[MAT.dirt,.3],[MAT.ground,.3],[MAT.sand,.25],[MAT.lot,.4],[MAT.pave,.4],[MAT.paveR,.4],[MAT.plaza,.45],[MAT.curb,.35]]);
 for(const m of ROAD_MATS){ m.userData.r0=m.roughness; m.userData.c0=m.color.clone(); m.userData.k=WET_K.get(m)??.55; }
 
 /* ================= sky, sun, water ================= */
@@ -1090,7 +1092,7 @@ const LAMPS2=[], EXPWAY_HEAD=new THREE.MeshStandardMaterial({color:0xfff4dc,emis
       if(cr[0]*n[0]+cr[1]*n[1]+cr[2]*n[2]<0) acc.quad(a,d,c,b,n,[uv[0],uv[3],uv[2],uv[1]],col); else acc.quad(a,b,c,d,n,uv,col); };
     // flat: a rectangle of ground; road: a strip of street (the picture runs along it, 11 m a repeat, across its width once)
     const flat=(acc,u0,u1,v0,v1,y,s=4)=>q4(acc,P(u0,v0,y),P(u0,v1,y),P(u1,v1,y),P(u1,v0,y),[0,1,0],[[u0/s,v0/s],[u0/s,v1/s],[u1/s,v1/s],[u1/s,v0/s]]);
-    const roadU=(u0,u1,v0,v1)=>{ if(u1-u0<1) return; const L=(u1-u0)/11; q4(A.road2,P(u0,v0,RY),P(u0,v1,RY),P(u1,v1,RY),P(u1,v0,RY),[0,1,0],[[0,0],[0,1],[L,1],[L,0]]); };
+    const roadU=(u0,u1,v0,v1)=>{ if(u1-u0<1) return; const L=(u1-u0)/1.7, w=(v1-v0)/1.7; q4(A.paveR,P(u0,v0,RY),P(u0,v1,RY),P(u1,v1,RY),P(u1,v0,RY),[0,1,0],[[0,0],[0,w],[L,w],[L,0]]); };
     const roadV=(u0,u1,v0,v1)=>{ if(v1-v0<1) return; const L=(v1-v0)/11; q4(A.road2,P(u1,v0,RY),P(u0,v0,RY),P(u0,v1,RY),P(u1,v1,RY),[0,1,0],[[0,0],[0,1],[L,1],[L,0]]); };
     const box=(acc,u0,u1,v0,v1,y0,y1,col,s=2.5)=>{ const du=(u1-u0)/s, dv=(v1-v0)/s, dy=(y1-y0)/s;
       q4(acc,P(u0,v0,y1),P(u0,v1,y1),P(u1,v1,y1),P(u1,v0,y1),[0,1,0],[[0,0],[0,dv],[du,dv],[du,0]],col);
@@ -2532,7 +2534,7 @@ if(SHED_POSTS.length){ const pg=new THREE.CylinderGeometry(.07,.07,1,6); pg.tran
 await step('Painting windows and shop signs…', 66);
 const still=m=>{ m.traverse(o=>{ o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false; o.updateMatrix(); }); m.updateMatrixWorld(true); return m; };   // the city's walls, roofs and roads never move
 for(const k of [...FAC_KEYS,'roof','zinc','fence']){ const m=A[k].tiles(MAT[k]); if(m) scene.add(still(m)); }
-for(const k of ['curb','pave','plaza','grass','road2','road4','cross','sign','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']){ const m=A[k].tiles(MAT[k],false,true); if(m) scene.add(still(m)); }
+for(const k of ['curb','pave','paveR','plaza','grass','road2','road4','cross','sign','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']){ const m=A[k].tiles(MAT[k],false,true); if(m) scene.add(still(m)); }
 // street lamps on the big roads, and the overhead wires between them
 const poles=[], heads=[], pools=[], WIRES=[];
 { const wp=[]; const wire=(a,b,sag)=>{ let px=a.x,py=a.y,pz=a.z; for(let i=1;i<=8;i++){ const t=i/8, x=a.x+(b.x-a.x)*t, z=a.z+(b.z-a.z)*t, y=a.y+(b.y-a.y)*t-sag*4*t*(1-t); wp.push(px,py,pz,x,y,z); px=x; py=y; pz=z; } };
@@ -2541,6 +2543,7 @@ const poles=[], heads=[], pools=[], WIRES=[];
         if(resolveCircle({x:bx,z:bz},.35)||roadAt(bx,bz,.1)){ prev=null; continue; } const ax=e.fz*sd, az=-e.fx*sd, ry=Math.atan2(-az,ax);
         const no=inMouth(bx,bz)||railD(bx,bz)<3.2, hx=bx+ax*1.75, hz=bz+az*1.75; if(!no){ poles.push({x:bx,y:0,z:bz,ry}); heads.push({x:hx,y:7.84,z:hz,ry}); pools.push({x:hx,y:.08,z:hz,sx:15,sz:15}); addCol({x0:bx-.15,x1:bx+.15,z0:bz-.15,z1:bz+.15,h:8}); }
         const cur={x:bx,y:7.3,z:bz,no}; if(prev) { const s1=rr(.6,1.1), s2=rr(.7,1.3); if(!no&&!prev.no){ wire(prev,cur,s1); wire({x:prev.x,y:6.9,z:prev.z},{x:bx,y:6.9,z:bz},s2); } } prev=cur; } } }
+  for(const E of EST.list) for(const Y of [...EST.ROWS,EST.BACK]) for(const u of [-112,-67,-26,26,67,112]){ const b=EST.at(E,u,Y+5), h=EST.at(E,u,Y+3.25); poles.push({x:b.x,y:0,z:b.z,ry:Math.atan2(E.nz,-E.nx)}); heads.push({x:h.x,y:7.84,z:h.z,ry:Math.atan2(E.nz,-E.nx)}); pools.push({x:h.x,y:.08,z:h.z,sx:15,sz:15}); addCol({x0:b.x-.15,x1:b.x+.15,z0:b.z-.15,z1:b.z+.15,h:8}); }
   // electric poles with sagging wires along the residential streets (NEPA lines)
   const wpoles=[]; for(const e of ROADS){ if(e.c<5||e.c>7||e.len<30) continue; const A0=nodes[e.a], sd=e.way%2?1:-1; let prev=null;
     for(let t=A0.r+5;t<e.len-4;t+=rr(28,36)){ const o=e.hw+.45, x=A0.x+e.fx*t-e.fz*o*sd, z=A0.z+e.fz*t+e.fx*o*sd; if(resolveCircle({x,z},.25)||roadAt(x,z,.05)||inForest(x,z,20)){ prev=null; continue; }
@@ -2777,7 +2780,7 @@ const FOODS=[['rice','Rice','One derica of long grain rice',300],['beans','Beans
   ['pepper','Tomato and pepper','Tomato, rodo, tatashe and onion',200],['oil','Oil','Groundnut oil in a bottle',200],['fish','Fish','Smoked titus fish',450],['egg','Eggs','Four fresh eggs',250],['noodles','Indomie','Two packs of noodles',250]];
 const DISHES={jollof:{n:'Jollof rice',need:['rice','pepper','oil'],k:1,hp:45,c:0xd8571e},beans:{n:'Beans and dodo',need:['beans','plantain','oil'],k:1,hp:45,c:0x8a4a22},eba:{n:'Eba and fish stew',need:['garri','fish','pepper'],k:1,hp:60,c:0xe6c04a},ofada:{n:'Rice and fish stew',need:['rice','fish','pepper'],k:1,hp:55,c:0xf1ead8},yam:{n:'Yam and egg sauce',need:['yam','egg','pepper'],k:1,hp:50,c:0xf3ecd2},noodles:{n:'Indomie and egg',need:['noodles','egg'],k:.65,hp:25,c:0xe9c24f}};
 function panClean(p){ const o={}; if(!p||typeof p!=='object'||Array.isArray(p)) return {rice:1,pepper:1,oil:1,noodles:2,egg:2}; for(const [k] of FOODS){ const n=Math.max(0,Math.min(20,p[k]|0)); if(n) o[k]=n; } return o; }
-const freshLife=()=>({v:LIFE_V,pan:panClean(null),cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
+const freshLife=()=>({v:LIFE_V,let:'',letOwn:[],pan:panClean(null),cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
 // where you were when you left (you carry on there if you come back soon), your points in each hustle (your rank in the job)
 const posClean=p=>p&&typeof p==='object'&&Number.isFinite(+p.x)&&Number.isFinite(+p.z)?{x:clamp(+p.x,-9e3,9e3),z:clamp(+p.z,-9e3,9e3),r:clamp(+p.r||0,-7,7),t:+p.t||0,st:clamp(p.st|0,0,5),car:p.car?1:0}:null;
 const jpClean=j=>{ const o={}; if(j&&typeof j==='object'&&!Array.isArray(j)) for(const [k,v] of Object.entries(j).slice(0,12)) if(/^[a-z_]{2,16}$/.test(k)&&Number.isFinite(+v)) o[k]=clamp(+v,0,1e6); return o; };
@@ -2786,7 +2789,8 @@ function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.
   const est=Array.isArray(d.est)?[...new Set(d.est.filter(k=>typeof k==='string'&&!!EST.byId[k]))]:[], estAll=Array.isArray(d.estAll)?[...new Set(d.estAll.filter(k=>EST.list.some(E=>E.id===k)))]:[];   // estate houses (ids like A07) and whole estates you own
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
   const {deco,store,boxes,paint,tok,tokb}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(isV2(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
-  return {v:LIFE_V,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
+  const LID=k=>typeof k==='string'&&/^[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k), letOwn=Array.isArray(d.letOwn)?[...new Set(d.letOwn.filter(LID))].slice(0,40):[];   // the house you rent (or live in) from the TO LET ones, the ones you bought
+  return {v:LIFE_V,let:LID(d.let)?d.let:'',letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
 function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.byId[k], deco={}, store={};
   if(d.deco&&typeof d.deco==='object'&&!Array.isArray(d.deco)) for(const [k,L] of Object.entries(d.deco).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue;
@@ -2868,20 +2872,83 @@ function rankMenu(){ const r=myRank(), cr=LIFE.cr|0;
   openMenu('YOUR RANK · '+rankTag(r),`${cr.toLocaleString()} street cred${RANKS[r+1]?` · ${(RANKS[r+1][3]-cr).toLocaleString()} to ${rankName(r+1)}`:' · the top!'}`,[
     {name:'How to rank up',sub:'Play and move about (standing still does not count), finish your hustle tasks, earn money, buy things, come back every day. Doing the same thing again and again pays less.',btn:'OK',act:closeMenu},
     ...RANKS.map((R,i)=>({name:`${R[1]} ${rankName(i)}`,sub:`${R[3].toLocaleString()} cred · ${RANK_OPEN[i]}`,btn:i<=r?(i===r?'You':'✓'):'🔒',off:true,act:()=>{}}))]); }
-const roomOn=()=>LIFE.rent>0||LIFE.ntc>0;   // your room: rent paid, or the landlord's notice still running
-const homeNow=()=>LIFE.flat?'flat':roomOn()?'room':'tent';
+const letMine=id=>!!id&&LIFE.letOwn.includes(id);   // a house you bought from the TO LET ones: no more rent
+const roomOn=()=>LIFE.rent>0||LIFE.ntc>0||letMine(LIFE.let);   // your room: rent paid, or the landlord's notice still running
+const homeNow=()=>LIFE.let&&roomOn()?'room':LIFE.flat?'flat':roomOn()?'room':'tent';
 // the rooming house: the face-me-I-face-you nearest your tent (its landlord stands in front)
 const ROOMLET=(()=>{ const L=houseInst.faceme, M=MODELS.faceme; if(!L||!L.length||!M) return null; const o=LIFEC?LIFEC.tent:(HOME?{x:HOME.cx,z:HOME.cz}:{x:0,z:0});
   const cand=L.map(h=>{ const f=[Math.sin(h.ry),Math.cos(h.ry)], hd=M.D*h.sz/2+.7, door={x:h.x+f[0]*hd,z:h.z+f[1]*hd}; return {h,f,door,d:Math.hypot(h.x-o.x,h.z-o.z)}; })
     .filter(c=>c.d>25&&c.d<900&&!roadAt(c.door.x,c.door.z,.25)&&onLand(c.door.x,c.door.z,.5)&&!resolveCircle({x:c.door.x,z:c.door.z},.3)).sort((a,b)=>a.d-b.d);
   const c=cand[RID%Math.max(1,Math.min(8,cand.length))]; if(!c) return null; const sd=[c.f[1],-c.f[0]], w=M.W*c.h.sx/2;   // one of the 8 nearest, by this phone: women don't all share one door
   return {...c,out:{x:c.door.x,z:c.door.z,ry:c.h.ry},landlord:{x:c.door.x+sd[0]*Math.min(3,w*.4),z:c.door.z+sd[1]*Math.min(3,w*.4),ry:c.h.ry}}; })();
+/* ---- houses to let, all over the city: zinc and plank rooms (their toilet stands outside), face-me rooms, self-contains, mini
+   flats, two-bedroom flats and duplexes (src/lets.js). They are picked from the houses already standing, always the same ones
+   on every phone (own random numbers). Each has a TO LET board, a landlord or agent, an inside of its own; rent by the day, or
+   buy it for good (dear). One home at a time: renting another place means you move. */
+/* ---- small estates in the local areas: a walled close with one iron rolling gate, a mai-guard, one paved street and four to six
+   normal houses (bungalows, small houses, duplexes). The sites are fixed (free ground found in Dec 2026), so every phone and PC
+   has the same ones. Some of the houses are to let or for sale (they join LETS). */
+const SEST=(()=>{ const O=[]; if(!HOUSES||!MODELS.bungalow||!MODELS.dup1) return O;
+  const pv=new Acc(), lw=new Acc(), fc=new Acc(), cn=new Acc(), cb=new Acc(), inst={}, cars=[], palms=[], lamps=[], WHT=new THREE.Color(1,1,1), cols=['#f4ead6','#e9d3ae','#dfe6ea','#e8c9b0','#d8e2cc','#f3f1ec','#e6d9ef'], CC=['#c0392b','#f2f2f2','#1f3b66','#2b2b2b','#7f8c8d','#8e9aa6'];
+  const NAMES={bungalow:['mini','Estate bungalow',18000,22e6],house:['two','Estate family house',30000,32e6],dup:['dup','Estate duplex',60000,45e6]};
+  [['Harmony Close Estate',981.2,-1652.5,2.3885,64,72,-6,'#e8d5b5'],['Olive Court Estate',1384,-1308.3,2.0622,56,60,0,'#cfd8c4'],['Peace Villa Estate',-969.6,-980.9,2.2817,46,52,0,'#ead9c8'],['Unity Gardens Estate',944.6,551.8,-1.5897,56,60,0,'#d5dce2'],
+   ['Sunshine Close Estate',94.1,999.2,2.7572,64,72,0,'#efdca6'],['Victory Court Estate',-1360.2,518.1,3.101,64,72,0,'#e2cdb8'],['Silver Park Estate',561.9,878,-1.7597,64,72,8,'#dadada']].forEach(([name,gx,gz,ry,W,D,gu,wallC],si)=>{
+    const nx=Math.sin(ry), nz=Math.cos(ry), fx=nz, fz=-nx, S={name,gx,gz,ry,W,D,gu,nx,nz,fx,fz,lets:[]}; O.push(S);
+    const at=S.at=(u,v)=>({x:gx+fx*u+nx*v,z:gz+fz*u+nz*v}); S.loc=(x,z)=>{ const a=x-gx, b=z-gz; return {u:a*fx+b*fz,v:a*nx+b*nz}; }; const mid=at(0,D/2); S.cx=mid.x; S.cz=mid.z; SCAT_OFF.push({x:mid.x,z:mid.z,ry,hw:W/2,hd:D/2});
+    const P=(u,v,y)=>{ const q=at(u,v); return [q.x,y,q.z]; }, FN=[fx,0,fz], NN=[nx,0,nz], neg=a=>[-a[0],-a[1],-a[2]], wc=new THREE.Color(wallC), pc=wc.clone().multiplyScalar(.82), cc=wc.clone().multiplyScalar(.62);
+    const q4=(acc,a,b,c,d,n,uv,col=WHT)=>{ const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]], cr=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]]; if(cr[0]*n[0]+cr[1]*n[1]+cr[2]*n[2]<0) acc.quad(a,d,c,b,n,[uv[0],uv[3],uv[2],uv[1]],col); else acc.quad(a,b,c,d,n,uv,col); };
+    const flat=(acc,u0,u1,v0,v1,y,s=2)=>q4(acc,P(u0,v0,y),P(u0,v1,y),P(u1,v1,y),P(u1,v0,y),[0,1,0],[[u0/s,v0/s],[u0/s,v1/s],[u1/s,v1/s],[u1/s,v0/s]]);
+    const box=(acc,u0,u1,v0,v1,y0,y1,col,s=2.5)=>{ const du=(u1-u0)/s, dv=(v1-v0)/s, dy=(y1-y0)/s; q4(acc,P(u0,v0,y1),P(u0,v1,y1),P(u1,v1,y1),P(u1,v0,y1),[0,1,0],[[0,0],[0,dv],[du,dv],[du,0]],col);
+      if(y0>.5) q4(acc,P(u0,v0,y0),P(u0,v1,y0),P(u1,v1,y0),P(u1,v0,y0),[0,-1,0],[[0,0],[0,dv],[du,dv],[du,0]],col);
+      q4(acc,P(u0,v0,y0),P(u1,v0,y0),P(u1,v0,y1),P(u0,v0,y1),neg(NN),[[0,0],[du,0],[du,dy],[0,dy]],col); q4(acc,P(u0,v1,y0),P(u1,v1,y0),P(u1,v1,y1),P(u0,v1,y1),NN,[[0,0],[du,0],[du,dy],[0,dy]],col);
+      q4(acc,P(u0,v0,y0),P(u0,v1,y0),P(u0,v1,y1),P(u0,v0,y1),neg(FN),[[0,0],[dv,0],[dv,dy],[0,dy]],col); q4(acc,P(u1,v0,y0),P(u1,v1,y0),P(u1,v1,y1),P(u1,v0,y1),FN,[[0,0],[dv,0],[dv,dy],[0,dy]],col); };
+    const solid=(u0,u1,v0,v1,h)=>{ const c=at((u0+u1)/2,(v0+v1)/2); addOB(c.x,c.z,(u1-u0)/2,(v1-v0)/2,-ry,h); };
+    // ground: the slab over the gutter, the paved street, kept grass
+    flat(lw,-W/2+.2,W/2-.2,2.6,D-.2,.014,4); box(cn,gu-4.4,gu+4.4,-2.7,2.2,0,.06,WHT); flat(pv,gu-3.5,gu+3.5,2.2,D-1.4,.045,1.7);
+    // the wall, its pillars and coping
+    const HW=W/2; for(const [u0,u1,va,vb] of [[-HW,gu-4.9,2.5,2.5],[gu+4.9,HW,2.5,2.5],[-HW,-HW,2.5,D],[HW,HW,2.5,D],[-HW,HW,D,D]]){ const U=va===vb, L=U?u1-u0:vb-va, t=.16; if(U){ box(fc,u0,u1,va-t,va+t,0,2.6,wc); box(fc,u0-.04,u1+.04,va-t-.06,va+t+.06,2.6,2.71,cc); solid(u0,u1,va-t,va+t,2.8); } else { box(fc,u0-t,u0+t,va,vb,0,2.6,wc); box(fc,u0-t-.06,u0+t+.06,va-.04,vb+.04,2.6,2.71,cc); solid(u0-t,u0+t,va,vb,2.8); }
+      const n=Math.max(1,Math.round(L/5)); for(let i=0;i<=n;i++){ const k=i/n, u=U?u0+L*k:u0, v=U?va:va+L*k; box(fc,u-.26,u+.26,v-.26,v+.26,0,2.95,pc); } }
+    // the gate's two pillars and beam, the gatehouse
+    for(const s of [-1,1]){ const a=gu+s*4.5; box(fc,a-.45,a+.45,2.05,2.95,0,4.3,pc); box(fc,a-.58,a+.58,1.92,3.08,4.3,4.46,cc); solid(a-.45,a+.45,2.05,2.95,4.4); } box(fc,gu-4.95,gu+4.95,2.28,2.72,4.46,5.36,wc); box(fc,gu-5.05,gu+5.05,2.18,2.82,5.36,5.48,cc);
+    box(fc,gu-8.2,gu-5.3,4.1,6.7,0,2.6,wc); box(fc,gu-8.5,gu-5,3.8,7,2.6,2.78,cc); solid(gu-8.2,gu-5.3,4.1,6.7,2.8);
+    // the houses, facing the street
+    const n=D>=58?3:2, slot=(D-10)/n, KS=['dup3','bungalow','dup1','house','dup4','bungalow','dup2']; let hi=0;
+    for(const s of [-1,1]) for(let i=0;i<n;i++,hi++){ const k=KS[(si*2+hi*3)%KS.length], M=MODELS[k]; if(!M) continue; const av=HW-s*gu-4.7, sc=Math.min(1,(slot-1.4)/M.W,(av-3.4)/M.D), hw=M.W*sc/2, hd=M.D*sc/2, c0=at(s*(HW-1.1-hd),9+slot*(i+.5)), rh=Math.atan2(-s*fx,-s*fz), c=Math.cos(rh), sn=Math.sin(rh), h={x:c0.x,z:c0.z,ry:rh,sx:sc,sy:sc,sz:sc};
+      const Wd=(a,b)=>({x:h.x+c*a+sn*b,z:h.z-sn*a+c*b}); (inst[k]||(inst[k]=[])).push({x:h.x,y:0,z:h.z,ry:rh,sx:sc,sy:sc,sz:sc,col:new THREE.Color(cols[(si*3+hi)%cols.length])}); addOB(h.x,h.z,hw-.1,hd-.1,-rh,M.H*sc);
+      const u=(LET_DOORS[k]||[0])[0]*sc, yard=av-1.1-hd*2, vc=9+slot*(i+.5), du=s*u; { const v0=vc+(-s)*0, dv=(()=>{ const q=S.loc(Wd(u,hd).x,Wd(u,hd).z); return q.v; })(), a=gu+s*3.5, b=s*(HW-1.1-hd*2); flat(pv,Math.min(a,b),Math.max(a,b),dv-1.5,dv+1.5,.04,1.7); }
+      const door=Wd(u,hd+.75), sd=u>0?-1:1, brd=Wd(u+sd*2.3,hd+2.1), man=Wd(u+sd*1.05,hd+1.6), step=Wd(u,hd+1.6);
+      if((hi+si)%2===0){ const [t,nm,p,buy]=NAMES[k]||NAMES.dup; const L={id:`${t}:${Math.round(h.x)}:${Math.round(h.z)}`,t,T:{...LET_TYPES[t],n:nm,p,buy,num:0},k,h,v:(si+hi)%3,door,brd:{...brd,ry:rh},man:{...man,ry:rh},out:{...step,ry:rh},wcs:[],est:S}; S.lets.push(L); }
+      else if(yard>5.6){ const q=Wd(-Math.sign(u||1)*(hw-1.3),hd+2.9); cars.push({x:q.x,y:0,z:q.z,ry:rh+Math.PI/2,sc:1,col:new THREE.Color(CC[(si+hi)%CC.length])}); addOB(q.x,q.z,2.2,.9,-(rh+Math.PI/2),1.5); } }
+    for(let i=0;i<=n;i++){ const v=Math.min(D-3,9+slot*i), l=at(gu+4.1,v), q=at(gu-4.2,v); lamps.push({x:l.x,y:0,z:l.z,ry}); addOB(l.x,l.z,.1,.1,0,4); palms.push({x:q.x,y:0,z:q.z,ry:i*2.1+si,sc:.62}); addOB(q.x,q.z,.2,.2,0,6); }
+    for(const [u,v] of [[-HW+2,D-2],[HW-2,D-2],[-HW+2,5],[HW-2,5]]){ const q=at(u,v); palms.push({x:q.x,y:0,z:q.z,ry:u,sc:.78}); addOB(q.x,q.z,.22,.22,0,7); }
+    for(const [v,yaw] of [[2.24,ry+Math.PI],[2.76,ry]]){ const q=at(gu,v); signAt(scene,{x:q.x,y:4.91,z:q.z,yaw,w:8.6,h:.74},name.toUpperCase(),'#22201c','#e8c46a'); }
+    { const q=at(gu+(gu>0?-1:1)*7.6,2.28); signAt(scene,{x:q.x,y:1.7,z:q.z,yaw:ry+Math.PI,w:4.2,h:.8},'VISITORS REPORT\nTO SECURITY','#b3261e','#ffffff'); } });
+  stillTiles(pv,MAT.paveR,false,true); stillTiles(lw,MAT.lawn,false,true); { const wm=new THREE.MeshStandardMaterial({map:T.conc,vertexColors:true,roughness:.85}); wm.color.setRGB(1.75,1.75,1.75); stillTiles(fc,wm,true,true); } stillTiles(cn,MAT.conc,false,true);
+  for(const k in inst) new CullSet(modelLevels(MODELS[k],Q.lod0,Q.draw),inst[k],{shadowDist:Q.shR,name:'sest_'+k});
+  if(MODELS.sedan&&cars.length) new CullSet(modelLevels(MODELS.sedan,Q.lod0,Q.draw*.8),cars,{shadowDist:Q.shR,name:'sest_cars'});
+  new CullSet([{geo:mergeList([new THREE.CylinderGeometry(.05,.07,3.5,8).translate(0,1.75,0)]),mat:new THREE.MeshStandardMaterial({color:0x26282c,metalness:.6,roughness:.45}),dist:Q.draw*.6,shadow:true}],lamps,{shadowDist:30,name:'sest_posts'}); new CullSet([{geo:mergeList([new THREE.SphereGeometry(.2,12,8).translate(0,3.65,0)]),mat:lampHeadMat,dist:Q.draw*.7,shadow:false}],lamps.map(l=>({...l})),{shadowDist:0,name:'sest_lamps'});
+  palmLevels().then(L=>new CullSet(L,palms,{shadowDist:Q.shR,name:'sest_palms'})).catch(e=>console.warn('close palms',e));
+  return O; })();
+// the houses to let, fixed (type, house, which look, which front door): chosen once in Dec 2026, so a phone and a PC have the same ones
+const LET_TAB='zinc,zinc,-0.8,-581.8,1,-1.2|zinc,zinc,293.5,-760.4,0,-1.2|zinc,zinc,-261.7,-651.1,0,-1.2|zinc,zinc,-1417.8,1548.6,1,-1.2|zinc,zinc,465.6,1582.5,1,-1.2|zinc,zinc,-520,-187.3,1,-1.2|zinc,zinc,-3126.2,-362.3,0,-1.2|zinc,zinc,-434.2,1041.2,1,-1.2|zinc,zinc,-16.2,389.3,2,-1.2|wood,wood,297.4,-1176.9,2,0|wood,wood,1198.3,-1138.6,1,0|wood,wood,-430.9,-745.3,0,0|wood,wood,-2727.4,-590.2,2,0|wood,wood,-3453.5,1370.7,2,0|wood,wood,-3632.9,-475.9,0,0|wood,wood,971.1,1610.3,2,0|wood,wood,-128.1,1455.6,2,0|single,faceme,1224.2,-1191.9,2,6.75|single,faceme,-523,-861.5,1,-2.2|single,faceme,461.1,-331.8,2,-2.2|single,faceme,941.1,939.2,2,-8.2|single,faceme,-734.2,-33.7,1,0.8|single,faceme,-518.4,1170.2,0,-8.2|single,faceme,-2711.9,1591.5,2,6.75|single,faceme,1077.8,-460.9,2,0.8|single,faceme,68.2,-297.2,2,6.75|double,bungalow,703.7,-652.8,0,0|double,bungalow,1102.9,-589.4,0,0|double,bungalow,54.9,-758.9,0,0|double,bungalow,260.3,420.8,2,0|double,bungalow,-1232.7,1640.5,1,0|double,faceme,844.8,1608.6,0,-5.2|double,bungalow,-1969.7,1224.3,1,0|double,bungalow,-2959.7,583.8,0,0|double,bungalow,-4168.9,906.8,2,0|self,bungalow,952.3,-943.3,2,0|self,storey,-200.2,-774.3,1,0|self,flats3,294,-1606.9,1,3.6|self,bungalow,-2279.4,-1163.3,1,0|self,bungalow,-404.3,1549,2,0|self,storey,-529.6,1484.8,2,0|self,storey,1510.1,436.1,0,0|self,bungalow,-852.3,1626.1,0,0|self,storey,-445.4,-1406.4,2,0|self,storey,-440,638.2,0,0|mini,storey,409.8,-424.2,2,0|mini,storey,-455.4,-829.9,0,0|mini,storey,-522.7,-1219.8,0,0|mini,storey,1343.2,-396.7,2,0|mini,storey,1177.8,230.6,2,0|mini,storey,-423.3,887.1,1,0|mini,flats3,-245.9,-397,0,3.6|mini,storey,712,669.6,0,0|mini,storey,-778.7,-622.9,2,0|two,storey,1063.7,-1465.9,0,0|two,storey,557.7,-369.1,1,0|two,storey,998.8,-1564.1,0,0|two,flats4,654,-496.6,1,3.6|two,house,-419.9,1287.9,0,0|two,house,-2961.2,-5.4,2,0|two,storey,-3928.9,919,2,0|two,house,-3404.6,-249.3,0,0|dup,dup2,-548.7,-959.4,1,0|dup,dup3,636,-1005.1,0,-0.6|dup,dup2,575.3,-798.5,2,0|dup,dup4,-1951.3,1613.7,1,0|dup,dup3,194.2,-286.5,2,-0.6|dup,dup2,1352,-1019,1,0|dup,dup4,-1024.1,1262.9,1,0|dup,dup5,-195.4,-950.8,1,1'.split('|');
+const LETS=(()=>{ const O={list:[],by:{}}, add=L=>{ if(O.by[L.id]) return; O.list.push(L); O.by[L.id]=L; }; if(!houseInst.zinc) return O;
+  const ok=(x,z,r,pad)=>!roadAt(x,z,pad)&&onLand(x,z,.8)&&!resolveCircle({x,z},r);
+  for(const row of LET_TAB){ const [t,k,x,z,v,dx]=row.split(',').map((q,i)=>i<2?q:+q), T=LET_TYPES[t], M=MODELS[k], h=(houseInst[k]||[]).find(q=>Math.hypot(q.x-x,q.z-z)<1.2); if(!M||!h) continue;
+    const c=Math.cos(h.ry), s=Math.sin(h.ry), W=(u,w)=>({x:h.x+c*u+s*w,z:h.z-s*u+c*w}), hw=M.W*h.sx/2, hd=M.D*h.sz/2, u=dx*h.sx, door=W(u,hd+.75), sd=u>0?-1:1, brd=W(u+sd*2.1,hd+1.9), man=W(u+sd*.95,hd+1.5), step=W(u,hd+1.5);
+    const wcs=[]; if(T.wc){ const P=[[-hw-1.7,-hd*.55],[hw+1.7,-hd*.55],[-hw*.5,-hd-1.7],[hw*.5,-hd-1.7],[-hw-1.7,0],[hw+1.7,0],[-hw-2.4,-hd-.6],[hw+2.4,-hd-.6]]; for(const [a,b] of P){ const q=W(a,b), f=W(a,b+1.75); if(ok(q.x,q.z,1.2,.6)&&ok(f.x,f.z,.4,.3)) wcs.push({...q,ry:h.ry}); } if(!wcs.length) wcs.push({...W(...P[0]),ry:h.ry}); }
+    add({id:`${t}:${Math.round(h.x)}:${Math.round(h.z)}`,t,T,k,h,v,door,brd:{...brd,ry:h.ry},man:{...man,ry:h.ry},out:{...step,ry:h.ry},wcs}); }
+  for(const S of SEST) S.lets.forEach(add);
+  return O; })();
+const LETR={rooms:null,cache:new Map(),mk:null};
+const curLet=()=>LETS.by[LIFE.let]||null;
+if(LIFE.let&&!LETS.by[LIFE.let]) LIFE.let='';   // (that house is gone from the map: the rent you paid runs on at Baba Kunle's room)
 // where you are when the game starts: in front of your home
 // a house of yours in an estate made your home: inside your gate, on the drive, looking at the house
 const estOwns=id=>!!id&&!!EST.byId[id]&&(LIFE.est.includes(id)||LIFE.estAll.includes(id[0]));
 function estHomeSpot(){ const p=EST.byId[LIFE.estHome]; if(!p||!estOwns(p.id)) return null; const w=EST.pt(p,0,-2.6); return {x:w.x,z:w.z,ry:p.ry+Math.PI}; }
 function homeSpot(h=homeNow()){ if(!arguments.length){ const e=estHomeSpot(); if(e) return e; }
   if(h==='flat'||!LIFEC||!LIFEC.tentDoor) return {x:APT.step.x,z:APT.step.z,ry:APT.ry};
+  if(h==='room'&&curLet()) return {...curLet().out};
   if(h==='room'&&ROOMLET) return {...ROOMLET.out};
   const d=LIFEC.tentDoor; return {x:d.x,z:d.z,ry:LIFEC.tent.ry}; }
 const HOME0=(()=>{ const h=homeSpot(); if(homeNow()!=='tent'||!LIFEC) return h;   // at the tent, not all on one spot: a few steps round the door (other players wake up there too)
@@ -9535,7 +9602,7 @@ function updateAgb(dt){ if(mode==='interior') return; if(!AGB.posts) agbInit(); 
 const ROB={ev:null,next:150,rep:0,owed:[],greetT:60,said:0};
 try{ const o=JSON.parse(localStorage.getItem('naija-rob')||'{}'); ROB.rep=o.rep|0; ROB.owed=Array.isArray(o.owed)?o.owed.slice(0,5):[]; }catch(e){}
 const robSave=()=>{ try{ localStorage.setItem('naija-rob',JSON.stringify({rep:ROB.rep,owed:ROB.owed})); }catch(e){} };
-const robHome=()=>{ const h=homeNow(); return h==='flat'?APT.front:h==='room'&&ROOMLET?ROOMLET.door:LIFEC&&LIFEC.tent?LIFEC.tent:APT.front; };
+const robHome=()=>{ const h=homeNow(); return h==='flat'?APT.front:h==='room'&&curLet()?curLet().door:h==='room'&&ROOMLET?ROOMLET.door:LIFEC&&LIFEC.tent?LIFEC.tent:APT.front; };
 // a corner near you, in front of you: off a side street, room for five people, away from the police
 function robSpot(){ const fx=Math.sin(camState.yaw), fz=Math.cos(camState.yaw), f=mode==='drive'&&drive.v?drive.v:player;
   for(let t=0;t<40;t++){ const a=mrr(-1,1), d=mrr(50,105), c=Math.cos(a), sn=Math.sin(a), dx=fx*c-fz*sn, dz=fx*sn+fz*c, x0=f.x+dx*d, z0=f.z+dz*d;
@@ -9753,7 +9820,7 @@ function buildSimsRoom(name,g){
     const sx=b.max.x-b.min.x, sz=b.max.z-b.min.z, alongX=sx>=sz; return {o,cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,h:b.max.y-b.min.y,low:b.min.y<.3,alongX,len:Math.max(sx,sz),k:1}; });
   root.updateMatrixWorld(true);
   // walking: knee-to-head things block; floors and rugs don't
-  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
+  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^let_/.test(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
   for(const o of solids){ const P=o.geometry.attributes.position, I=o.geometry.index, n=(I?I.count:P.count)/3, M=o.matrixWorld;
     for(let t=0;t<n;t++){ let ax=1e9,bx=-1e9,ay=1e9,by=-1e9,az=1e9,bz=-1e9;
       for(let k=0;k<3;k++){ a.fromBufferAttribute(P,I?I.getX(t*3+k):t*3+k).applyMatrix4(M); if(a.x<ax) ax=a.x; if(a.x>bx) bx=a.x; if(a.y<ay) ay=a.y; if(a.y>by) by=a.y; if(a.z<az) az=a.z; if(a.z>bz) bz=a.z; }
@@ -9803,7 +9870,8 @@ function roomSpot(){ if(mode!=='interior'||!ROOM.spots||!ROOM.spots.length) retu
 const spotLabel=s=>typeof s.label==='function'?s.label():s.label;
 function goRoom(R,at,msg){ if(!R) return; if(WARD.open) closeWard(); if(ROOM===INT&&mode==='interior') homeLeave();
   fadeSwap(()=>{ const p=typeof at==='string'?R.marks[at]:at, q=R.nearFree(p.x,p.z); ROOM=R; mode='interior'; enteredAt=T0; R.scene.add(rig.root);
-    Object.assign(player,{x:q.x,z:q.z,y:0,yaw:p.yaw??0,speed:0}); Object.assign(camState,{yaw:player.yaw,pitch:.2,dist:R.camDist}); setScene(R.scene); if(R.onEnter) R.onEnter(); if(msg) toast(msg,3.2); }); }
+    Object.assign(player,{x:q.x,z:q.z,y:0,yaw:p.yaw??0,speed:0}); Object.assign(camState,{yaw:player.yaw,pitch:.2,dist:R.camDist}); if(R.camHit){ const t=new THREE.Vector3(q.x,1.4,q.z), dv=new THREE.Vector3(), at2=a=>{ const cp=Math.cos(.2); dv.set(-Math.sin(a)*cp,Math.sin(.2),-Math.cos(a)*cp); return R.camHit(t,dv,R.camDist||2.8); }; if(at2(player.yaw)<1.4){ let b=player.yaw, bd=at2(b); for(const k of [.6,-.6,1.1,-1.1,1.6,-1.6,2.1,-2.1]){ const d=at2(player.yaw+k)-Math.abs(k)*.12; if(d>bd){ bd=d; b=player.yaw+k; } } camState.yaw=b; } }
+    setScene(R.scene); if(R.onEnter) R.onEnter(); if(msg) toast(msg,3.2); }); }
 // stepping out of a door: the camera goes behind you where it has room, a little to one side if the wall is close (never inside the building)
 function clearYaw(x,y,z,ry){ const t=new THREE.Vector3(x,y+1.55,z), dv=new THREE.Vector3(); let best=ry, bd=-1;
   for(const k of [0,.75,-.75,1.15,-1.15]){ const yaw=ry+k, cp=Math.cos(.26); dv.set(-Math.sin(yaw)*cp,Math.sin(.26),-Math.cos(yaw)*cp); const d=rayDist(t,dv,4.3)-(Math.abs(k)*.4);   // straight behind wins a near tie
@@ -10448,16 +10516,19 @@ function estMerge(parts){ const M=estMats(), geos=[], mats=[]; for(const k of ES
   if(!geos.length) return null; let geo; if(geos.length>1) geo=mergeGeometries(geos,true); else { geo=geos[0]; geo.clearGroups(); geo.addGroup(0,geo.attributes.position.count,0); }
   geo.computeBoundingSphere(); return {geo,mat:mats}; }
 function estStyle(k,g0,g1){ const lite=isTouch&&Q===QUAL.low, P=estGeo(g0.scene), P1=g1?estGeo(g1.scene):null, L1=estMerge([P.GR]), L0=lite?L1:estMerge([P.GR,P.GD]), L2=P1&&estMerge([P1.GR]), GT=estMerge([P.GT]);   // (a phone on Low: the plain house up close too; the detailed one is 40-115k corners)
-  const plots=EST.plots.filter(p=>p.st===k); if(!L0||!plots.length) return; const items=()=>plots.map(p=>({x:p.x,y:0,z:p.z,ry:p.ry,sc:1,plot:p}));
+  const plots=EST.plots.filter(p=>p.st===k); if(!L0||!plots.length) return; const items=()=>plots.map(p=>({x:p.x,y:0,z:p.z,ry:p.ry,sc:1,plot:p,col:new THREE.Color(['#ffffff','#f6e7cb','#e8d2ae','#dfe5ea','#eac9b1','#d9e2cd'][(p.id.charCodeAt(0)+(+p.id.slice(1))*5)%6])}));
   const lv=[{...L0,dist:Math.min(150,Q.lod0*1.5),shadow:true},{...L1,dist:Q.draw*.8,shadow:false}]; if(L2) lv.push({...L2,dist:Q.draw*1.3,shadow:false});
   new CullSet(lv,items(),{shadowDist:Q.shR,name:'est_'+k});
   const S=ESTM.styles[k]={k,boxes:[],gboxes:[]}; setColliders(EST_KINDS.flatMap(q=>P.GR[q]||[]),0,0,0,{cs:.35,out:S.boxes});
   if(GT){ const C=new CullSet([{...GT,dist:Q.draw*.7,shadow:true}],items(),{shadowDist:Q.shR,name:'est_gt_'+k}); for(const it of C.items) it.plot.gateIt=it;
     setColliders(EST_KINDS.flatMap(q=>P.GT[q]||[]),0,0,0,{cs:.35,out:S.gboxes}); } }
-function estGateModel(g){ estGateTrim(g.scene); const P=estGeo(g.scene), L=estMerge([P.GR,P.GD,P.GT]); if(!L) return;
+function estGateModel(g){ estGateTrim(g.scene); const P=estGeo(g.scene); estGateArms(P); const L=estMerge([P.GR,P.GD,P.GT]); if(!L) return;
   new CullSet([{...L,dist:Q.draw*1.4,shadow:true}],EST.list.map(E=>{ const o=EST.at(E,0,EST.VG); return {x:o.x,y:0,z:o.z,ry:E.ry+Math.PI,sc:1}; }),{shadowDist:Q.shR,name:'est_gate'}); }
 // the gate's grass island ran ~4 m past the estate's edge into the near lane of the main road (players hit it): pull its
 // road end back to just inside the frontage (model +z points at the road; the gate stands at v = VG, so v = VG - z)
+// the barrier arms drawn shut in the model come off: moving ones stand there now (see GTS)
+function estGateArms(P){ for(const B of Object.values(P)) for(const k in B) B[k]=B[k].map(g=>{ const p=g.attributes.position, keep=[]; for(let i=0;i<p.count;i+=3){ let arm=true; for(let j=0;j<3&&arm;j++){ const x=Math.abs(p.getX(i+j)), y=p.getY(i+j), z=Math.abs(p.getZ(i+j)); arm=y>.96&&y<1.14&&x>3.5&&x<14.5&&z>8.8&&z<9.2; } if(!arm) keep.push(i,i+1,i+2); }
+  if(keep.length===p.count) return g; const q=new THREE.BufferGeometry(); for(const [n,a] of Object.entries(g.attributes)){ const s=a.itemSize, o=new Float32Array(keep.length*s); keep.forEach((v,i)=>{ for(let c=0;c<s;c++) o[i*s+c]=a.array[v*s+c]; }); q.setAttribute(n,new THREE.BufferAttribute(o,s)); } return q; }).filter(g=>g.attributes.position.count); }
 function estGateTrim(root){ const ZMAX=EST.VG-1.5, M=new THREE.Matrix4(), Mi=new THREE.Matrix4(), v=new THREE.Vector3(); root.updateMatrixWorld(true);
   root.traverse(o=>{ if(!o.isMesh) return; const P=o.geometry.attributes.position; M.copy(o.matrixWorld); Mi.copy(M).invert(); let n=0;
     for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(M); if(v.z>ZMAX&&v.y<.6&&Math.abs(v.x)<3.4){ v.z=ZMAX; v.applyMatrix4(Mi); P.setXYZ(i,v.x,v.y,v.z); n++; } }
@@ -10535,6 +10606,69 @@ for(const E of EST.list){ E.marks=[]; for(const s of [-1,1]){ const o=EST.at(E,s
     folk(scene,'suit_lady',P(27,EST.VG+11.2,E.ry),['idle_suit','f_talk'],G.list); });
   estBoards(E); }
 estOwned();
+/* ---- the estate gates: heavy iron leaves that roll away behind the pillars, and security that asks who you are.
+   A house of yours there (bought or rented): the gate opens by itself. Work inside (a delivery, a passenger): it opens too.
+   Anybody else: say you want a house and you get five minutes; stay longer and they call the police. Leaving is always free. */
+const GTS=[], GT_MAT=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.45,roughness:.5}); let GT_HUD=null;
+{ const paint=(g,c)=>{ const n=g.attributes.position.count, a=new Float32Array(n*3), k=new THREE.Color(c); for(let i=0;i<n;i++){ a[i*3]=k.r; a[i*3+1]=k.g; a[i*3+2]=k.b; } g.setAttribute('color',new THREE.BufferAttribute(a,3)); return g; }, bx=(w,h,d,x,y,z,c)=>paint(new THREE.BoxGeometry(w,h,d).translate(x,y,z),c);
+  const leaf=(L,H,c,gold)=>{ const G=[bx(L,.14,.12,0,.2,0,c),bx(L,.12,.1,0,1.25,0,c),bx(L,.12,.1,0,H-.45,0,c),bx(L-.1,.95,.035,0,.74,0,c),bx(.16,H-.1,.14,-L/2+.08,H/2,0,c),bx(.16,H-.1,.14,L/2-.08,H/2,0,c)]; const n=Math.round(L/.19); for(let i=1;i<n;i++){ const x=-L/2+L*i/n; G.push(bx(.035,H-1.5,.035,x,1.25+(H-1.5)/2,0,c)); G.push(paint(new THREE.ConeGeometry(.045,.2,4).translate(x,H-.15,0),gold)); }
+    for(let i=0,m=Math.max(2,Math.round(L/2.4));i<m;i++){ const x=-L/2+L*(i+.5)/m; for(const f of [-1,1]) G.push(paint(new THREE.TorusGeometry(.27,.028,5,18).translate(x,.74,f*.03),gold),paint(new THREE.OctahedronGeometry(.1).translate(x,.74,f*.03),gold)); G.push(paint(new THREE.CylinderGeometry(.1,.1,.07,12).rotateX(Math.PI/2).translate(x,.1,.0),'#1a1a1a')); }
+    return mergeGeometries(G.map(g=>{ const q=g.index?g.toNonIndexed():g; q.deleteAttribute('uv'); return q; })); };
+  const armG=s=>mergeGeometries([...Array(7)].map((_,i)=>{ const q=bx(1.5,.12,.12,s*(.75+i*1.5),0,0,i%2?'#f1f1ee':'#c4271d').toNonIndexed(); q.deleteAttribute('uv'); return q; })), G0=leaf(14.2,3.3,'#17181b','#b98a2c'), G1=leaf(8.3,2.7,'#1d2a24','#b98a2c');
+  const make=(o,geo,L,H,sides)=>{ const G={k:0,left:0,over:0,ban:0,asked:false,sT:0,line:0,...o}; G.leaves=sides.map(([uc,uo])=>{ const m=new THREE.Mesh(geo,GT_MAT); m.castShadow=m.receiveShadow=true; m.layers.set(1); m.rotation.y=G.ry; const c=G.at(uc,G.vg); m.position.set(c.x,.04,c.z); m.visible=false; scene.add(m); const ob=addOB(c.x,c.z,L/2,.17,-G.ry,H); return {m,uc,uo,ob,H}; });
+    // the rail on the ground
+    const us=sides.flatMap(([a,b])=>[a-L/2,a+L/2,b-L/2,b+L/2]), a=Math.min(...us), b=Math.max(...us), r=new THREE.Mesh(paint(new THREE.BoxGeometry(b-a,.05,.09),'#4a4038'),GT_MAT), q=G.at((a+b)/2,G.vg); r.position.set(q.x,.05,q.z); r.rotation.y=G.ry; r.layers.set(1); r.visible=false; scene.add(r); G.rail=r; GTS.push(G); return G; };
+  for(const E of EST.list){ const G=make({E,name:E.name,ry:E.ry,W:EST.W,D:EST.D,vg:EST.VG+1.25,gu:0,gw:14.2,at:(u,v)=>EST.at(E,u,v),loc:(x,z)=>EST.loc(E,x,z),cx:E.cx,cz:E.cz,who:'Security'},G0,14.2,3.3,[[-7.1,-21.3],[7.1,21.3]]);
+    G.arms=[[1,3.6,3],[-1,-3.6,21]].map(([s,u,v])=>{ const m=new THREE.Mesh(armG(s),GT_MAT), p=G.at(u,v); m.position.set(p.x,1.05,p.z); m.rotation.set(0,E.ry,0); m.layers.set(1); m.castShadow=true; m.visible=false; scene.add(m); return {m,s}; }); const d=G.at(0,EST.VG-6); DOORS.push({x:d.x,z:d.z,r:3.4,label:()=>gateOk(G)?'Security · "Welcome!"':'Talk to security at the gate',act:()=>gateAsk(G,true)}); }
+  for(const S of SEST){ const G=make({S,name:S.name,ry:S.ry,W:S.W,D:S.D,vg:3.12,gu:S.gu,gw:4.1,at:S.at,loc:S.loc,cx:S.cx,cz:S.cz,who:'Mai-guard'},G1,8.3,2.7,[[S.gu,S.gu+8.3]]); const g=S.at(S.gu,-2), d=S.at(S.gu-5.6,1.3);
+    PLACES.push({name:S.name,sub:`Small gated estate · ${S.lets.length} houses to let or buy`,kind:'place',x:g.x,z:g.z}); DOORS.push({x:d.x,z:d.z,r:2.6,label:()=>gateOk(G)?'Mai-guard · "Welcome!"':'Talk to the mai-guard',act:()=>gateAsk(G,true)});
+    worldGroup(d.x,d.z,q=>folk(scene,'baba',{...d,yaw:S.ry+Math.PI,y:0},['idle_baba','talk','phone'],q.list)); } }
+const gateIn=(G,p,pad=0)=>{ if(!p) return false; const q=G.loc(p.x,p.z); return Math.abs(q.u)<G.W/2+pad&&q.v>-pad&&q.v<G.D+pad; };
+function gateOk(G){ if(G.E?EST.byId&&G.E.plots.some(p=>estOwns(p.id)):G.S.lets.some(L=>letMine(L.id)||(LIFE.let===L.id&&roomOn()))) return true;
+  if(drive.ride||(POLICE&&POLICE.duty&&POLICE.duty())) return true; if(JOB.state&&(gateIn(G,JOB.drop)||gateIn(G,JOB.pick))) return true; if(FARE.trip&&gateIn(G,FARE.trip.dest)) return true;
+  return !!(OGA_PLOT&&G.E&&OGA_PLOT.E===G.E&&(YHS.st==='learn'||YHS.st==='free')); }
+function gatePass(G,to){ G.left=300; G.over=0; closeMenu(); burst(.12,1500,.05,3); toast(`${G.who} write your name for the book: "Five minutes. If time finish and you still dey inside, na police go carry you."`,5.5); if(to) mapView.setDest(to.x,to.z,{name:to.name,x:to.x,z:to.z}); }
+function gateAsk(G,again){ if(busy||MENU.open) return; if(gateOk(G)){ if(again) toast(`${G.who}: "Welcome! Gate dey open for you."`,2.6); return; } if(G.left>0){ if(again) toast(`${G.who}: "I don write your name. Enter, time dey go."`,2.6); return; }
+  if(T0<G.ban){ toast(`${G.who}: "You again? Police carry you last time. Comot for my gate!"`,3.6); return; } if(starCount()>0){ toast(`${G.who}: "Police dey find you! This gate no go open."`,3.4); return; }
+  const no=(...t)=>()=>{ closeMenu(); toast(`${G.who}: ${mpick(t)}`,4); };
+  openMenu(G.name.toUpperCase(),`${G.who}: "Good day. Who you be? Wetin carry you come?"`,[
+    {name:G.E?'"I want to buy a house."':'"I dey find house to rent or buy."',sub:'They write your name and give you five minutes to look round.',btn:'Say it',act:()=>gateAsk2(G)},
+    ...(OGA_PLOT&&G.E===OGA_PLOT.E?[{name:`"I come see somebody for house ${OGA_PLOT.id}."`,sub:'They call the house first.',btn:'Say it',act:()=>gatePass(G,{...OGA_PLOT.gate,name:'House '+OGA_PLOT.id})}]:[]),
+    {name:'"I live here."',sub:'Only if you get house for inside.',btn:'Say it',act:no('"Which number? Your name no dey my book. Gate no go open."','"I sabi everybody wey live here. I no sabi you."')},
+    {name:'"I dey visit my friend."',sub:'They go ask for the name.',btn:'Say it',act:no('"Tell your friend make e come gate come carry you."','"Nobody call me say visitor dey come. Sorry."')},
+    {name:'"Nothing. I dey pass."',sub:'',btn:'Go',act:closeMenu}]); }
+function gateAsk2(G){ const rows=[], T='Five minutes to look round, then you must leave.'; if(G.E){ const fl=p=>{ const S=ESTM.J&&ESTM.J.styles[p.st]; return S?S.floors:2; }, free=G.E.plots.filter(p=>!estOwns(p.id)&&!p.oga), one=free.filter(p=>fl(p)<2).sort((a,b)=>a.price-b.price)[0], two=free.filter(p=>fl(p)>=2&&!p.mega).sort((a,b)=>a.price-b.price)[0], big=free.filter(p=>p.mega).pop();
+    for(const [p,t] of [[one,'The bungalow mansion'],[two,'The storey mansion'],[big,'The biggest one']]) if(p) rows.push({name:t,sub:`${p.name} · house ${p.id} · ${naira(p.price)}. ${T}`,btn:'Show me',act:()=>gatePass(G,{...p.gate,name:`House ${p.id}`})}); const o=EST.at(G.E,27,EST.VG+12.4); rows.push({name:'The estate office',sub:'The agent sells every house here, or the whole estate.',btn:'Show me',act:()=>gatePass(G,{...o,name:'Estate office'})}); }
+  else for(const L of G.S.lets) rows.push({name:L.T.n,sub:`${naira(L.T.p)} a day, or ${naira(L.T.buy)} to buy. ${T}`,btn:'Show me',act:()=>gatePass(G,{...L.door,name:L.T.n})});
+  openMenu(G.name.toUpperCase(),`${G.who}: "Ah, customer! Welcome. Which one you wan see?"`,rows); }
+function gateHud(t,red){ if(!GT_HUD){ if(!t) return; GT_HUD=document.createElement('div'); GT_HUD.style.cssText='position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:12;padding:7px 14px;border-radius:9px;font:700 14px/1.2 Outfit,system-ui,sans-serif;letter-spacing:.03em;color:#fff;pointer-events:none;white-space:nowrap'; document.body.append(GT_HUD); }
+  GT_HUD.hidden=!t; if(t&&GT_HUD.textContent!==t) GT_HUD.textContent=t; if(t) GT_HUD.style.background=red?'rgba(190,30,24,.92)':'rgba(16,22,20,.8)'; }
+function gatesTick(dt){ const V=mode==='drive'&&drive.v?drive.v:null, px=V?V.x:player.x, pz=V?V.z:player.z; let hud='', red=false;
+  for(const G of GTS){ const d=Math.hypot(px-G.cx,pz-G.cz), vis=d<G.D/2+230; if(G.vis!==vis){ G.vis=vis; for(const l of G.leaves) l.m.visible=vis; G.rail.visible=vis; } if(G.arms) for(const a of G.arms) a.m.visible=vis&&ESTM.st===2; if(!vis){ G.left=G.over=0; G.asked=false; continue; }
+    const q=G.loc(px,pz), du=Math.abs(q.u-G.gu), inside=Math.abs(q.u)<G.W/2&&q.v>G.vg+.5&&q.v<G.D, gd=Math.hypot(Math.max(0,du-G.gw),q.v-G.vg), far=G.E?15:9, ok=gateOk(G), live=started&&!busy&&!FIGHT.dead&&!COPS.bust;
+    let want=0; if(du<G.gw+3){ if(q.v>G.vg&&q.v<G.vg+far+3) want=1; else if(q.v<=G.vg&&q.v>G.vg-far&&(ok||G.left>0)) want=1; else if(Math.abs(q.v-G.vg)<2.6&&G.k>.5) want=1; } if(inside&&starCount()>0) want=1;
+    if(!want&&G.k>.02){ G.line-=dt; if(G.line<=0){ G.line=.4; G.stuck=vehicles.some(v=>{ const w=G.loc(v.x,v.z); return Math.abs(w.v-G.vg)<3.2&&Math.abs(w.u-G.gu)<G.gw+1; }); } if(G.stuck) want=1; } else G.line=0;
+    const k0=G.k; G.k=clamp(G.k+(want?dt/2.6:-dt/3),0,1); if(G.k!==k0||!G.set){ G.set=1; const e=G.k*G.k*(3-2*G.k); for(const l of G.leaves){ const c=G.at(l.uc+(l.uo-l.uc)*e,G.vg); l.m.position.x=c.x; l.m.position.z=c.z; l.ob.h=G.k>.5?-1:l.H; } if(G.arms) for(const a of G.arms) a.m.rotation.set(0,G.ry,a.s*e*1.42,'YXZ');
+      if((G.sT-=dt)<=0&&gd<45){ G.sT=.16; burst(.2,140+MR()*60,.09*(1-gd/50),1.4); if(G.k===0||G.k===1) burst(.35,90,.2*(1-gd/50),3); } }
+    if(!live) continue;
+    // at the gate: they ask, once (and again when you come back)
+    if(!inside&&q.v<=G.vg&&du<G.gw+1&&q.v>G.vg-far+3&&!ok&&G.left<=0&&!G.asked&&Math.abs(V?drive.speed:player.speed)<5&&mode!=='foot'){ G.asked=true; if(V) drive.speed*=.3; gateAsk(G); }
+    if(!inside&&gd>26){ G.asked=false; if(G.over>0){ G.ban=T0+240; toast(`${G.who}: "Thank God you comot. No try am again!"`,3); } G.left=G.over=0; }
+    if(!inside){ if(G.left>0&&gd<=26) hud=`VISITOR PASS · ${fmtClock(G.left)}`; continue; }
+    if(ok){ G.left=G.over=0; continue; }
+    if(G.left<=0&&G.over<=0){ G.left=240; toast(`${G.who}: "Who be that? You no dey live here. I give you four minutes make you comot."`,4.5); }
+    if(G.over>0){ G.over-=dt; hud=`LEAVE THE ESTATE NOW · POLICE IN ${Math.max(0,Math.ceil(G.over))}`; red=true; if(G.over<=0){ if(mode==='drive') exitCar(); G.ban=T0+600; G.left=.01; const w=G.who; toast(`${w}: "Officer, na this one! Time don finish since."`,3); if(starCount()<1) addHeat(1.1); busted(); } }
+    else { const a=G.left; G.left-=dt; for(const m of [120,60,20]) if(a>m&&G.left<=m) toast(`${G.who}: "${m>60?'Two minutes':m>20?'One minute':'Twenty seconds'} remain o!"`,2.8); hud=`VISITOR PASS · ${fmtClock(Math.max(0,G.left))}`; red=G.left<30; if(G.left<=0){ G.over=40; toast(`${G.who}: "Your time don finish! I don call police. Comot now!"`,4.5); burst(.5,700,.16,1); } } }
+  gateHud(mode==='interior'?'':hud,red); }
+/* ---- the big estates' streets: speed bumps, avenue names, parked cars (the lamps stand with the town's) */
+{ const col=(g,f)=>{ const n=g.attributes.position.count, a=new Float32Array(n*3), P=g.attributes.position; for(let i=0;i<n;i++){ const c=f(P.getX(i)); a.set(c,i*3); } g.setAttribute('color',new THREE.BufferAttribute(a,3)); return g; }, bump=mergeGeometries([...Array(10)].map((_,i)=>col(new THREE.BoxGeometry(.75,.09,.55).translate(-3.375+i*.75,.045,0),()=>i%2?[.03,.03,.03]:[.85,.55,.03]))), bumps=[], cars=[], AV2=['PALM AVENUE','CROWN AVENUE','UNITY AVENUE','PALACE ROAD'], signs=AV2.map(()=>[]), CC=['#1b1c1f','#f2f2f2','#5d1620','#1f3b66','#8d9499','#c9b27a'];
+  for(const E of EST.list){ let k=E.id.charCodeAt(0); [...EST.ROWS,EST.BACK].forEach((Y,r)=>{ for(const s of [-1,1]){ const b=EST.at(E,s*19,Y); bumps.push({x:b.x,y:RY,z:b.z,ry:E.ry+Math.PI/2,sc:1}); const n=EST.at(E,s*13.6,Y-6.6); signs[r].push({x:n.x,y:0,z:n.z,ry:E.ry+Math.PI,sc:1}); addOB(n.x,n.z,.1,.1,0,2.6);
+        for(const u of r<3?[58,76]:[60]) if((k++*7)%5<3){ const w=s*u, sd=(k%2?1:-1), p=EST.at(E,w,Y+sd*2.95); cars.push({x:p.x,y:RY,z:p.z,ry:E.ry+(sd>0?Math.PI:0),sc:1,col:new THREE.Color(CC[k%CC.length])}); addOB(p.x,p.z,2.2,.9,-E.ry,1.5); } } });
+    for(const v of [62,142,262]) for(const s of [-1,1]){ const b=EST.at(E,s*8.25,v); bumps.push({x:b.x,y:RY,z:b.z,ry:E.ry,sc:1}); } }
+  new CullSet([{geo:bump,mat:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9}),dist:Q.draw*.5,shadow:false}],bumps,{shadowDist:0,name:'est_bumps'});
+  if(MODELS.sedan) new CullSet(modelLevels(MODELS.sedan,Q.lod0,Q.draw*.8),cars,{shadowDist:Q.shR,name:'est_cars'});
+  const post=new THREE.CylinderGeometry(.045,.045,2.6,8).translate(0,1.3,0), face=mergeGeometries([new THREE.PlaneGeometry(1.9,.42).translate(0,2.35,.055),new THREE.PlaneGeometry(1.9,.42).rotateY(Math.PI).translate(0,2.35,-.055)]), pm=new THREE.MeshStandardMaterial({color:0x2b2d31,metalness:.5,roughness:.5});
+  signs.forEach((L,i)=>new CullSet([{geo:mergeGeometries([post,face],true),mat:[pm,new THREE.MeshStandardMaterial({map:texSign(AV2[i],'#14502f','#ffffff',1.9,.42),roughness:.7})],dist:Math.min(130,Q.draw),shadow:true}],L,{shadowDist:30,name:'est_sign'+i})); }
 // ---- hairstyles (src/hair.js): the barbers' and the salons' styles go on your own head, and stay
 let HAIRX=null;
 // a chair's menu: the styles this place does for you, the picture and the price of each; pay, sit, and it is on you
@@ -10985,16 +11119,18 @@ function lifeApplied(){ if(HOMEX) HOMEX.lifeChanged(); RANK.last=myRank(); RANK.
 // your load out and you sleep under the bridge. (Rent and notice only run while you play.)
 const RENT_NOTICE=2*DAY_S;
 function ntcLeft(){ const d=LIFE.ntc/DAY_S, dd=Math.floor(d), hh=Math.floor((d-dd)*24); return dd?`${dd} day${dd>1?'s':''}${hh?` ${hh} h`:''}`:`${Math.max(1,hh)} hour${hh>1?'s':''}`; }
-const roomText=()=>LIFE.ntc>0?'RENT DUE · NOTICE '+ntcLeft().toUpperCase():roomOn()?'YOUR ROOM · RENT '+rentLeft().toUpperCase():'ROOM TO LET';
-const landlordSMS=x=>{ if(PH) PH.event('sms',{id:'landlord',n:'Landlord Baba Kunle',c:'#6d4c41',e:'🏠',x}); };
-function rentTick(dt){ if(LIFE.flat&&LIFE.home!=='room'){ if(LIFE.rent>0) LIFE.rent=Math.max(0,LIFE.rent-dt); return; }
+const faceOn=()=>!curLet()&&roomOn(), lordOf=()=>curLet()?curLet().lord:'Baba Kunle';
+const roomText=()=>curLet()?'ROOM TO LET':LIFE.ntc>0?'RENT DUE · NOTICE '+ntcLeft().toUpperCase():roomOn()?'YOUR ROOM · RENT '+rentLeft().toUpperCase():'ROOM TO LET';
+const landlordSMS=x=>{ if(PH) PH.event('sms',{id:'landlord',n:'Landlord '+lordOf(),c:'#6d4c41',e:'🏠',x}); };
+function rentTick(dt){ if(letMine(LIFE.let)) return; if(LIFE.flat&&LIFE.home!=='room'){ if(LIFE.rent>0) LIFE.rent=Math.max(0,LIFE.rent-dt); return; }
   if(LIFE.rent>0){ LIFE.rent=Math.max(0,LIFE.rent-dt); if(LIFE.rent===0){ LIFE.ntc=RENT_NOTICE; lifeSave(true); lifePlaces();
       toast(`Notice from your landlord: your rent don finish! Pay within ${ntcLeft()} or he go throw your load comot.`,6);
-      landlordSMS(`Good day. Your rent don expire. You get ${ntcLeft()} to pay (from ${naira(RENT_OPTS[0][1])}), or I go put your load outside. Baba Kunle.`); } return; }
+      landlordSMS(`Good day. Your rent don expire. You get ${ntcLeft()} to pay (from ${naira(curLet()?curLet().T.p:RENT_OPTS[0][1])}), or I go put your load outside. ${lordOf()}.`); } return; }
   if(LIFE.ntc>0){ const was=LIFE.ntc; LIFE.ntc=Math.max(0,LIFE.ntc-dt);
     if(was>DAY_S&&LIFE.ntc<=DAY_S){ toast('Landlord: "One day remain o! Bring my money."',4.5); landlordSMS('Reminder: one day remain for your notice. Pay your rent today.'); }
-    if(LIFE.ntc===0){ if(mode==='interior'&&ROOM&&ROOM.label&&/face-me/.test(ROOM.label)){ LIFE.ntc=1; return; }   // (he waits for you to come out)
-      LIFE.home=LIFE.flat?'flat':'tent'; lifeSave(true); lifePlaces();
+    if(LIFE.ntc===0){ if(mode==='interior'&&ROOM&&(ROOM.let===LIFE.let&&ROOM.let||ROOM.label&&/face-me/.test(ROOM.label))){ LIFE.ntc=1; return; }   // (he waits for you to come out)
+      const back=LIFE.letOwn.find(k=>LETS.by[k]); if(back||LIFE.flat){ LIFE.let=back||''; LIFE.home=back?'room':'flat'; lifeSave(true); lifePlaces(); toast('Your rent finish and the landlord lock the door. Your load don go your own house.',6); return; }
+      LIFE.let=''; LIFE.home='tent'; lifeSave(true); lifePlaces();
       toast(`The landlord don throw your load comot! Na under the bridge you go sleep now: your tent dey under the ${LIFEC?LIFEC.fo.name:'flyover'}.`,7);
       landlordSMS('I don give you notice, you no pay. Your room don go. Carry your load go.'); } } }
 function rentLeft(){ const d=LIFE.rent/DAY_S, dd=Math.floor(d), hh=Math.floor((d-dd)*24); return dd?`${dd} day${dd>1?'s':''}${hh?` ${hh} h`:''}`:`${Math.max(1,hh)} hour${hh>1?'s':''}`; }
@@ -11014,9 +11150,9 @@ if(ROOMLET) LIFE_MK.room=doorMark(ROOMLET.door.x,ROOMLET.door.z,'#2fbf71','ROOM 
 for(const m of Object.values(LIFE_MK)){ m.near=6; if(m.lab){ m.lab.scale.set(3.3,.62,1); m.lab.position.y=2.9; } m.arrow.scale.setScalar(.75); }
 function lifePlaces(){ FLAT_PLACE.name=LIFE.flat?'Your house':'Flat for sale'; FLAT_PLACE.sub=LIFE.flat?'Home':'Your old flat · '+naira(FLAT_PRICE); FLAT_SIGN.visible=!LIFE.flat;
   if(LIFE_PL.tent) LIFE_PL.tent.name=homeNow()==='tent'?'Your tent':'Your old tent';
-  if(LIFE_PL.room){ LIFE_PL.room.name=roomOn()?'Your room':'Room to let'; LIFE_PL.room.kind=roomOn()&&!LIFE.flat?'home':'place'; }
+  if(LIFE_PL.room){ LIFE_PL.room.name=faceOn()?'Your room':'Room to let'; LIFE_PL.room.kind=faceOn()&&!LIFE.flat?'home':'place'; }
   if(LIFE_MK.room) doorMarkText(LIFE_MK.room,roomText());
-  if(LIFE_MK.tent) doorMarkText(LIFE_MK.tent,homeNow()==='tent'?'YOUR TENT':'YOUR OLD TENT'); estOwned(); }
+  if(LIFE_MK.tent) doorMarkText(LIFE_MK.tent,homeNow()==='tent'?'YOUR TENT':'YOUR OLD TENT'); letPlaces(); estOwned(); }
 lifePlaces();
 // people at their posts: the toilet attendant, the boutique seller, the landlord
 const lifeSpot=(cast,at,acts)=>{ if(!at) return; SPOTS.push({type:'life',x:at.x,z:at.z,m:[{cast,acts,dx:0,dz:0,ry:at.yaw??at.ry??0}],on:false,peds:[],boarding:0,hailV:null}); };
@@ -11148,24 +11284,26 @@ function boutiqueMenu(opt={}){ const id=WARD.cur, C=isV2(id)&&V2.casts[id]; if(!
         rank:own?0:(CLOTH_RANK[o.id]||0),act:()=>{ if(!own){ LIFE.own.push(o.id); lifeSave(true); credAdd('buy',20,false); } wearFit(i);
           toast(own?'You don change.':mpick([`${o.name}! You don dey look like somebody now.`,'"E fit you well well! Go and shine."','New clothes, new life. Lagos go notice.']),3); }}; }); }); }
 // the rooming house: the landlord rents you a room by the day; once you have paid, you go in through the house
-function rentPay(d,p,via){ if(CASH.n<p) return false; const first=LIFE.rent<=0&&!LIFE.ntc; addCash(-p); cashHUD(); LIFE.rent+=d*DAY_S; LIFE.ntc=0; LIFE.rented++; if(!LIFE.flat) LIFE.home='room'; lifeSave(true); lifePlaces();
+function rentPay(d,p,via){ if(CASH.n<p) return false; if(LIFE.let){ LIFE.let=''; LIFE.rent=0; LIFE.ntc=0; } const first=LIFE.rent<=0&&!LIFE.ntc; addCash(-p); cashHUD(); LIFE.rent+=d*DAY_S; LIFE.ntc=0; LIFE.rented++; if(!LIFE.flat) LIFE.home='room'; lifeSave(true); lifePlaces();
   if(via==='phone'){ landlordSMS(`Rent received: ${naira(p)} for ${d} day${d>1?'s':''}. Your rent dey run till ${rentLeft()} from now. Thank you. Baba Kunle.`); toast(`Rent paid: ${naira(p)}. The landlord don confirm am.`,3.5); }
   else toast(first?'Landlord: "Na your room be this. No noise after ten, and pay your rent on time!"':'Landlord: "Thank you. Your rent dey run."',4.5); return true; }
-const rentRows=()=>RENT_OPTS.map(([d,p])=>({d,p,name:`${LIFE.rent>0?'Pay':'Rent the room for'} ${d} day${d>1?'s':''}${LIFE.rent>0?' more':''}`,sub:`${naira(Math.round(p/d))} a day · a mattress, a fan, the compound toilet and bathroom`}));
+const rentRows=()=>RENT_OPTS.map(([d,p])=>({d,p,name:`${LIFE.rent>0&&!LIFE.let?'Pay':'Rent the room for'} ${d} day${d>1?'s':''}${LIFE.rent>0&&!LIFE.let?' more':''}`,sub:`${naira(Math.round(p/d))} a day · a mattress, a fan, the compound toilet and bathroom`}));
 function roomMenu(){ const rows=[];   // the landlord by the gate: the rent (first time and more days); the door itself just lets you in
-  if(LIFE.ntc>0) rows.push({name:'RENT DUE: pay now',sub:`Notice: ${ntcLeft()} before I throw your load out`});
+  if(curLet()) rows.push({name:'You dey live for another house',sub:`${curLet().T.n}, ${curLet().area}. If you rent here you move out from there.`});
+  else if(LIFE.ntc>0) rows.push({name:'RENT DUE: pay now',sub:`Notice: ${ntcLeft()} before I throw your load out`});
   else if(LIFE.rent>0) rows.push({name:'Your room',sub:'Rent paid for '+rentLeft()+' more · you fit also pay for the RENT app on your phone'});
   for(const r of rentRows()) rows.push({name:r.name,sub:r.sub,price:r.p,act:()=>{ rentPay(r.d,r.p,'landlord'); }});
   openMenu(LIFE.rented?'LANDLORD BABA KUNLE':'ROOM TO LET','Landlord Baba Kunle · face-me-I-face-you',rows); }
 // the RENT app on your phone (only while you rent): days left, the notice, pay from anywhere
-function rentApp(){ if(LIFE.flat||!ROOMLET||(!roomOn()&&!LIFE.rented)) return null;
-  return {on:roomOn(),ntc:LIFE.ntc>0,left:LIFE.ntc>0?ntcLeft():roomOn()?rentLeft():'',rows:rentRows().map(r=>({name:r.name,sub:r.sub,price:r.p,off:CASH.n<r.p,act:()=>rentPay(r.d,r.p,'phone')})),cash:CASH.n}; }
+function rentApp(){ const L=curLet(), lets=letNear(), own=L&&letMine(L.id); if(L||LIFE.flat||!ROOMLET||(!roomOn()&&!LIFE.rented)){ if(!lets.length&&!L) return null;
+    return {none:!L,own,on:roomOn(),ntc:LIFE.ntc>0,left:LIFE.ntc>0?ntcLeft():roomOn()&&!own?rentLeft():'',place:L?`${L.T.n} · ${L.area}`:'',who:L?L.lord:'',rows:L&&!own?letRows(L,'phone'):[],lets,cash:CASH.n}; }
+  return {lets,who:'Baba Kunle',place:'Face-me-I-face-you, Mushin',on:roomOn(),ntc:LIFE.ntc>0,left:LIFE.ntc>0?ntcLeft():roomOn()?rentLeft():'',rows:rentRows().map(r=>({name:r.name,sub:r.sub,price:r.p,off:CASH.n<r.p,act:()=>rentPay(r.d,r.p,'phone')})),cash:CASH.n}; }
 // the flat you lost: an agent sells it, but only to somebody the landlords know (rent a room first)
 function flatMenu(){ const can=LIFE.rented>0;
   openMenu('FLAT FOR SALE','Agent: "Your old flat. Pay, and the key is yours."',[{name:'Buy the flat',sub:can?'Parlour, kitchen, bathroom, bedroom and your wardrobe. Yours for life.':'First rent a room and pay your rent. Landlords must know you before I sell you a flat.',
     price:FLAT_PRICE,off:!can,rank:can?3:0,act:()=>{ credAdd('house',200,true,'your own flat'); LIFE.flat=true; LIFE.home='flat'; lifeSave(true); lifePlaces(); closeMenu(); toast('The flat is yours! Here are your keys. Welcome home.',4.5); }}]); }
 // inside your rented room (tools/blender_life.py int_faceme)
-async function enterFaceRoom(){ if(busy||!ROOMLET) return; if(!roomOn()){ toast('Your rent don finish. Pay the landlord first.',3); return; }
+async function enterFaceRoom(){ if(busy||!ROOMLET) return; if(!faceOn()){ toast('Your rent don finish. Pay the landlord first.',3); return; }
   const R=await intGet('int_faceme','Opening your room…'); if(!R) return; setupFaceRoom(R); R.label='Your room · face-me-I-face-you';
   goRoom(R,'spawn',mpick(['Your room. Small, but na your own.','Your room. Rent paid: nobody fit drive you.'])); }
 function setupFaceRoom(R){ if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.6;
@@ -11179,11 +11317,63 @@ function setupFaceRoom(R){ if(R.ready) return; R.ready=true; const M=R.marks; R.
   if(M.radio) R.spot(M.radio,()=>MUS.home?'Turn the radio off':'Play the radio',()=>{ if(SND&&SND.SONGS.length){ MUS.home=!MUS.home; MUS.r0=null; if(!MUS.home){ SND.songStop(0,.4); toast('Radio off',1.6); } return; }
     toast(mpick(['Radio: "Na Wazobia FM be this! Traffic for Ikorodu Road heavy o."','Radio: fuji music dey play. You nod your head.','Radio: news, then Afrobeats.']),3.2); },1.1); }
 // a bucket bath in the compound bathroom behind your rented room: free while your rent is paid
-function roomBath(){ if(busy) return; if(LIFE.rent<=0){ toast('Landlord: "Pay your rent first, then you fit baff for my compound."',3.4); return; }
+function roomBath(){ if(busy) return; if(LIFE.rent<=0&&!letMine(LIFE.let)){ toast('Landlord: "Pay your rent first, then you fit baff for my compound."',3.4); return; }
   burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+5); lifeSave(); });
   toast(mpick(['Bucket bath for the backyard: cold water from the compound tank and Joy soap. You dey fresh!','You don baff! Free for tenants. Body clean, mind clean.']),3.6); }
 // ease yourself somewhere free (your room's compound toilet, your flat's bathroom)
 function lifeEase(msg){ fadeSwap(()=>{ LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); }); toast(msg,3.4); }
+
+/* ---- a TO LET house: its price list, moving in, buying, the inside (src/lets.js), the outside toilet, the board, the agent */
+const LET_LORD=[['baba','Baba Rotimi'],['suit_lady','Agent Blessing'],['mama','Mama Sikira'],['baba','Alhaji Garba'],['lady_black','Madam Ngozi'],['baba','Chief Okeke'],['suit_lady','Agent Funke'],['mama','Iya Bose']];
+LETS.list.forEach((L,i)=>{ [L.cast,L.lord]=LET_LORD[(i*3+i/8|0)%LET_LORD.length]; L.area=L.est?L.est.name:districtAt(L.door.x,L.door.z); });
+const letOpts=L=>[[1,L.T.p],[3,Math.round(L.T.p*2.7/500)*500],[7,Math.round(L.T.p*5.7/500)*500],[30,Math.round(L.T.p*21/500)*500]];
+const letHere=L=>LIFE.let===L.id&&roomOn();
+function letMoveIn(L){ if(LIFE.let!==L.id){ LIFE.rent=0; LIFE.ntc=0; } LIFE.let=L.id; LIFE.home='room'; }
+function letPay(L,d,p,via){ if(CASH.n<p) return false; const first=!letHere(L); addCash(-p); cashHUD(); letMoveIn(L); LIFE.rent+=d*DAY_S; LIFE.ntc=0; LIFE.rented++; lifeSave(true); lifePlaces(); closeMenu();
+  if(via==='phone') landlordSMS(`Rent received: ${naira(p)} for ${d} day${d>1?'s':''}. Your rent dey run till ${rentLeft()} from now. Thank you. ${L.lord}.`);
+  toast(first?`${L.lord}: "Take your key. ${L.T.n} for ${L.area}, na your house be this now!"`:`${L.lord}: "Thank you. Your rent dey run."`,4.5); return true; }
+const letRows=(L,via)=>letOpts(L).map(([d,p])=>({name:`${letHere(L)?'Pay':'Rent for'} ${d} day${d>1?'s':''}${letHere(L)?' more':''}`,sub:`${naira(Math.round(p/d))} a day`,price:p,off:CASH.n<p,act:()=>letPay(L,d,p,via)}));
+function letMenu(L){ if(busy) return; const T=L.T, here=letHere(L), own=letMine(L.id), rows=[];
+  if(own&&here) rows.push({name:'Go inside',sub:'Your own house. No rent for life.',btn:'Enter',act:()=>{ closeMenu(); enterLet(L); }});
+  else if(own) rows.push({name:'Live here',sub:'You bought this house. Move your load back in.'+(LIFE.rent>0?' The rent you paid for the other place is lost.':''),btn:'Move in',act:()=>{ letMoveIn(L); lifeSave(true); lifePlaces(); closeMenu(); toast('You don move back to your own house.',3); }});
+  else { if(here) rows.push({name:LIFE.ntc>0?'RENT DUE: pay now':'Your house',sub:LIFE.ntc>0?`Notice: ${ntcLeft()} before I throw your load out`:`Rent paid for ${rentLeft()} more`,btn:'Enter',act:()=>{ closeMenu(); enterLet(L); }});
+    else rows.push({name:'Look inside first',sub:'Free. See the rooms before you pay.',btn:'View',act:()=>{ closeMenu(); enterLet(L,true); }});
+    if(!here&&roomOn()&&!letMine(LIFE.let)) rows.push({name:'You go move house',sub:'You already rent another place. If you pay here, the days left there are lost.'});
+    for(const r of letRows(L,'agent')) rows.push(r);
+    rows.push({name:'Buy it for good',sub:'The papers in your name. You never pay rent here again.',price:T.buy,rank:3,act:()=>{ credAdd('house',150,true,'a house of your own'); LIFE.letOwn.push(L.id); letMoveIn(L); LIFE.rent=0; LIFE.ntc=0; LIFE.rented++; lifeSave(true); lifePlaces(); closeMenu(); toast(`${L.lord}: "Congratulations! The C of O is in your name. ${T.n}, ${L.area}: na your own."`,5.5); }}); }
+  openMenu(`${T.n.toUpperCase()} ${here||own?'':'TO LET'}`,`${L.lord} · ${L.area} · ${T.sub}`,rows); }
+const letLabel=L=>letHere(L)?LIFE.ntc>0?'Your house · RENT DUE':'Go in · your '+L.T.n.toLowerCase():letMine(L.id)?'Your own house · '+L.T.n:`${L.T.n} to let · ${naira(L.T.p)} a day`;
+async function letRoom(L){ const key=L.t+L.v; let R=LETR.cache.get(key); if(R){ LETR.cache.delete(key); LETR.cache.set(key,R); return R; }
+  if(!LETR.rooms) LETR.rooms=createLetRooms({THREE,merge:mergeGeometries,glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); }});
+  R=buildSimsRoom('let_'+key,await LETR.rooms.build(L.t,L.v)); R.camDist=L.T.out?2.5:2.8; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{});
+  LETR.cache.set(key,R); if(LETR.cache.size>3){ const [k,O]=[...LETR.cache][0]; if(O!==ROOM){ LETR.cache.delete(k); O.scene.traverse(o=>{ if(o.isMesh&&/^(WALL_|PIECES)/.test(o.name)) o.geometry.dispose(); if(o.isDirectionalLight&&o.shadow.map) o.shadow.map.dispose(); }); } }   // three insides are kept
+  return R; }
+async function enterLet(L,view=false){ if(busy) return; if(!view&&!letHere(L)){ letMenu(L); return; } busy=true; toast(view?'The agent dey open the door…':'Opening your door…',2.5); let R=null; try{ R=await letRoom(L); }catch(e){ console.warn('to let',L.id,e); } busy=false; if(!R){ toast('The key no gree turn. Try again small time.'); return; }
+  const M=R.marks, T=L.T; R.spots.length=0; R.let=L.id; R.label=(view?T.n+' to let · ':'Your '+T.n.toLowerCase()+' · ')+L.area; R.spot(M.exit,view?'Go back outside · talk to the agent':'Go back outside',()=>{ leaveRoom(L.out); if(view) setTimeout(()=>{ if(mode==='walk') letMenu(L); },900); },1.2);
+  if(!view){ R.spot(M.bed,'Sleep',()=>lifeSleep('room'),1.3); R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.1); if(T.kitchen) R.spot(M.stove,'Cook food',cookQuick,1.15);
+    if(M.toilet) R.spot(M.toilet,()=>LIFE.ease<.15?'Your toilet (you no need am now)':'Use your toilet',()=>lifeEase(mpick(['Your own clean toilet. No queue, no ₦50!','You don ease yourself. Body light.'])),.75);
+    if(M.bath) R.spot(M.bath,()=>LIFE.dirt<.15?'Your shower (you dey clean already)':'Take your bath',letBath,.8); }
+  if(M.sofa) R.spot(M.sofa,'Sit down',()=>{ const m=M.sofa; if(HL.act) return; homeStart({kind:'sit',x:m.x-Math.sin(m.yaw)*.62,z:m.z-Math.cos(m.yaw)*.62,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z},soft:true}); },.95);
+  if(M.tv) R.spot(M.tv,'Watch TV',()=>toast(mpick(['TV: Nollywood part 7. The wicked mother-in-law don come again!','TV: Super Eagles dey play. GOAAAL! The whole street shout.','TV: "This is the nine o\'clock news…" NEPA, no take light o.','TV: Naija music videos. You sabi all the steps.']),3.4),.9);
+  goRoom(R,'spawn',view?`${T.n}: ${T.sub}. Look round, then talk to the agent.`:mpick(['Home sweet home.','Your house. Rent paid, mind at rest.','You don reach house. Rest small.'])); }
+function letBath(){ if(busy) return; burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+5); lifeSave(); }); toast(mpick(['Warm shower for your own bathroom. You dey shine!','You don baff well well. Fresh like morning bread.']),3.4); }
+function letWc(L){ const own=letHere(L)||letMine(L.id); openMenu('OUTSIDE TOILET',`${L.T.n} · ${L.T.wc==='zinc'?'zinc':'plank'} toilet for the back`,[
+  {name:'Use the toilet',sub:own?LIFE.ease>=.5?'You need am':'Free for you':'Tenants only. The landlord dey watch.',btn:'Go',off:!own,act:()=>{ closeMenu(); lifeEase(mpick(['Outside toilet. Hold your nose, do quick!','You use the outside toilet. A lizard dey look you.'])); }},
+  {name:'Take a bucket bath',sub:own?LIFE.dirt<.15?'You dey clean already':'Water from the drum and Joy soap':'Tenants only.',btn:'Go',off:!own||LIFE.dirt<.15,act:()=>{ closeMenu(); roomBath(); }}]); }
+// the nearest one of each kind (for the RENT app): how far, how much, show me the way
+function letNear(){ const best={}; for(const L of LETS.list){ const d=Math.hypot(L.door.x-player.x,L.door.z-player.z); const k=L.T.n; if(!best[k]||d<best[k].d) best[k]={L,d}; } return Object.values(best).map(({L,d})=>({name:L.T.n,sub:`${L.area} · ${d>=1000?(d/1000).toFixed(1)+' km':Math.round(d/10)*10+' m'} · ${L.T.sub}`,p:L.T.p,mine:letHere(L)||letMine(L.id),go:()=>mapView.setDest(L.door.x,L.door.z,{name:`${L.T.n} to let · ${L.area}`,x:L.door.x,z:L.door.z})})); }
+function letPlaces(){ const c=curLet(); for(const L of LETS.list) if(L.pl){ const my=(L===c&&roomOn())||letMine(L.id); L.pl.name=my?(L===c?'Your house':'Your '+L.T.n.toLowerCase())+' · '+L.area:`${L.T.n} to let · ${L.area}`; L.pl.kind=my?'home':'place'; L.pl.minor=!my; L.pl.sub=my?L.T.n:`${naira(L.T.p)} a day · ${L.T.sub}`; }
+  const m=LETR.mk; if(m){ const on=c&&roomOn(); m.x=on?c.door.x:1e7; m.z=on?c.door.z:1e7; m.g.position.set(m.x,0,m.z); if(on) doorMarkText(m,letMine(c.id)?'YOUR HOUSE':LIFE.ntc>0?'RENT DUE · NOTICE '+ntcLeft().toUpperCase():'YOUR HOUSE · RENT '+rentLeft().toUpperCase()); } }
+if(LETS.list.length){ const K=createLetRooms({THREE,merge:mergeGeometries,glb:()=>Promise.reject()}), post=new THREE.MeshStandardMaterial({color:0x5a4330,roughness:.9}), wc={zinc:[],wood:[]};
+  LETR.mk=doorMark(1e7,1e7,'#2fbf71','YOUR HOUSE'); LETR.mk.near=6; LETR.mk.lab.scale.set(3.3,.62,1); LETR.mk.lab.position.y=2.9; LETR.mk.arrow.scale.setScalar(.75);
+  for(const L of LETS.list){ PLACES.push(L.pl={name:'',sub:'',kind:'place',minor:true,x:L.door.x,z:L.door.z}); DOORS.push({x:L.door.x,z:L.door.z,r:1.7,label:()=>letLabel(L),act:()=>letHere(L)?enterLet(L):letMenu(L)}); DOORS.push({x:L.man.x,z:L.man.z,r:1.5,label:()=>`${L.lord} · ${letHere(L)&&!letMine(L.id)?'pay rent':L.T.n+' to let'}`,act:()=>letMenu(L)});
+    lifeSpot(L.cast,{x:L.man.x,z:L.man.z,ry:L.man.ry},L.cast==='baba'?['idle_baba','talk','idle_baba','phone']:['idle_2','talk','phone']); addOB(L.brd.x,L.brd.z,.62,.08,-L.brd.ry,1.9);
+    if(L.T.wc){ const q=L.wcs.find(w=>!roadAt(w.x,w.z,.6)&&!resolveCircle({x:w.x,z:w.z},1.15))||L.wcs[0]; L.wc=q; wc[L.T.wc].push({x:q.x,y:0,z:q.z,ry:q.ry,sc:1}); addOB(q.x,q.z,.8,.85,-q.ry,2.3); const f={x:q.x+Math.sin(q.ry)*1.45,z:q.z+Math.cos(q.ry)*1.45}; DOORS.push({x:f.x,z:f.z,r:1.3,label:()=>letHere(L)||letMine(L.id)?'Your outside toilet':'Outside toilet · tenants only',act:()=>letWc(L)}); } }
+  for(const k of ['zinc','wood']) if(wc[k].length){ const g=K.outhouse(k), ms=g.children.filter(o=>o.isMesh); new CullSet([{geo:mergeGeometries(ms.map(o=>o.geometry),true),mat:ms.map(o=>o.material),dist:Math.min(170,Q.draw),shadow:true}],wc[k],{shadowDist:Q.shR,name:'let_wc_'+k}); }
+  const bx=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate(x,y,z), posts=mergeGeometries([bx(.07,1.95,.07,-.52,.97,0),bx(.07,1.95,.07,.52,.97,0),bx(1.24,.84,.03,0,1.42,0)]), face=mergeGeometries([new THREE.PlaneGeometry(1.18,.78).translate(0,1.42,.02),new THREE.PlaneGeometry(1.18,.78).rotateY(Math.PI).translate(0,1.42,-.02)]);
+  for(const [t,T] of new Map(LETS.list.map(q=>[q.T.n,q.T]))){ const L=LETS.list.filter(q=>q.T.n===t); const mt=new THREE.MeshStandardMaterial({map:texSign(`TO LET\n${T.n.toUpperCase()}\n${naira(T.p)} A DAY`,'#f3ead2','#a3201c',1.18,.78),roughness:.9});
+    new CullSet([{geo:mergeGeometries([posts,face],true),mat:[post,mt],dist:Math.min(120,Q.draw),shadow:true}],L.map(q=>({x:q.brd.x,y:0,z:q.brd.z,ry:q.brd.ry,sc:1})),{shadowDist:Q.shR,name:'let_board_'+t}); }
+  letPlaces(); }
 
 /* ---- the public toilet: one at a time. People from the camp come to use it; if somebody is inside you wait your turn
    (press E to join the line), and they wait for you. The door swings open when somebody goes in or comes out. */
@@ -11429,7 +11619,7 @@ addEventListener('pointerdown',e=>{ if(CARE_CARD.open&&performance.now()-CARE_CA
 // the market: foodstuff for your kitchen, and cooked food you eat there (for people who have no kitchen)
 const STN={t:-1,s:null};
 function stallNear(){ if(mode!=='walk') return null; if(T0-STN.t<.2&&T0>=STN.t) return STN.s; STN.t=T0; STN.s=null; if(ENV.hour<6||ENV.hour>21.5) return null; let bd=2.1; for(const st of STALLS){ const dx=st.x-player.x, dz=st.z-player.z; if(Math.abs(dx)>2.1||Math.abs(dz)>2.1) continue; const d=Math.hypot(dx,dz); if(d<bd){ bd=d; STN.s=st; } } return STN.s; }
-const hasKitchen=()=>homeNow()!=='tent'||LIFE.est.length>0||LIFE.estAll.length>0;
+const hasKitchen=()=>(homeNow()!=='tent'&&!(homeNow()==='room'&&curLet()&&!curLet().T.kitchen))||LIFE.est.length>0||LIFE.estAll.length>0;
 function foodMarket(st){ const hot=[['Plate of rice and stew',500,.7,20],['Amala, ewedu and goat meat',800,1,35],['Roasted corn and coconut',200,.3,5]];
   openMenu(st.m.name.toUpperCase(),hasKitchen()?'Seller: "Customer, buy market! My boy go carry am go your kitchen."':'You no get kitchen yet, so buy food wey dem don cook.',()=>{ const k=hasKitchen(), A=FOODS.map(([id,n,sub,p])=>{ const have=LIFE.pan[id]||0; return {name:n,sub:!k?'You need a room or a house to cook':have?`${sub} · ${have} for your kitchen`:sub,price:p,off:!k||have>=20,act:()=>{ LIFE.pan[id]=have+1; lifeSave(); burst(.08,700,.12,5); if(!STN.told){ STN.told=true; toast('The foodstuff don go your kitchen. Go house, stand by the cooker and cook.',3.8); } }}; }),
       B=hot.map(([n,p,e,h])=>({name:n,sub:LIFE.eat<.12?'Your belly full':'Cooked, hot. You chop am here.',price:p,off:LIFE.eat<.12,act:()=>{ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${n}. Belle sweet you!`,3); belly(.15); }}));
@@ -11450,8 +11640,8 @@ if(LIFEC){ const C=LIFEC;
   if(C.buy) DOORS.push({x:C.buy.x,z:C.buy.z,r:1.8,label:'Bend-down boutique · buy clothes',act:boutiqueMenu});
   if(TL.ok) DOORS.push({x:C.door.x,z:C.door.z,r:1.7,label:toiletLabel,act:toiletAct}); }
 for(const C of CAMPS){ if(!C.door) continue; const b=bathSpot(C); if(b) DOORS.push({x:b.x,z:b.z,r:1.4,label:bathLabel,act:campBath}); }
-if(ROOMLET){ DOORS.push({x:ROOMLET.door.x,z:ROOMLET.door.z,r:2.0,label:()=>LIFE.ntc>0?'Go in · RENT DUE (pay the landlord or use the RENT app)':roomOn()?'Go in · your room':'Room to let · see the landlord by the gate',act:()=>{ if(roomOn()) enterFaceRoom(); else roomMenu(); }});
-  DOORS.push({x:ROOMLET.landlord.x,z:ROOMLET.landlord.z,r:1.7,label:()=>LIFE.ntc>0?'Landlord Baba Kunle · RENT DUE, pay now':roomOn()?'Landlord Baba Kunle · pay more days':'Landlord Baba Kunle · rent a room',act:roomMenu}); }
+if(ROOMLET){ DOORS.push({x:ROOMLET.door.x,z:ROOMLET.door.z,r:2.0,label:()=>curLet()?'Room to let · see the landlord by the gate':LIFE.ntc>0?'Go in · RENT DUE (pay the landlord or use the RENT app)':roomOn()?'Go in · your room':'Room to let · see the landlord by the gate',act:()=>{ if(faceOn()) enterFaceRoom(); else roomMenu(); }});
+  DOORS.push({x:ROOMLET.landlord.x,z:ROOMLET.landlord.z,r:1.7,label:()=>LIFE.ntc>0&&!curLet()?'Landlord Baba Kunle · RENT DUE, pay now':faceOn()?'Landlord Baba Kunle · pay more days':'Landlord Baba Kunle · rent a room',act:roomMenu}); }
 // the other camps: their boutique and toilet work for you too (one in, one out: no line); the tents there are other people's
 function campToilet(){ if(busy) return; if(CASH.n<50){ toast('Attendant: "No money, no toilet! Go find ₦50."',3); return; } addCash(-50); cashHUD();
   lifeEase(mpick(['You use the public toilet (₦50). Body don free!','₦50 well spent. You don ease yourself.'])); }
@@ -12792,7 +12982,7 @@ function simulate(dt){
   if(started&&!busy&&!mapView.isOpen){ if(mode==='walk'){ if(RWY.on){} else if(MG.on) mgTick(dt); else if(CB.act) cbUpdate(dt); else updateWalk(dt,false); } else if(mode==='interior'){ if(HOMEX&&HOMEX.active()){} else if(HL.act) updateHomeAct(dt); else if(CBW.on) cbWorkTick(dt); else updateWalk(dt,true); homeTick(dt); } else if(mode==='enter') updateEnter(dt); else if(mode==='foot'){ if(FOOT) FOOT.update(dt); } else updateDrive(dt); }
   else if(mapView.isOpen&&mode==='drive'){ drive.speed=0; drive.v.speed=0; }
   updateEnv(dt); updateStorm(dt); if(CB.sayOn) cbSayTick(dt); if(CB.bed&&(CB.kc=(CB.kc||0)-dt)<=0){ CB.kc=1.5; if(Math.hypot(player.x-CB.bed.x,player.z-CB.bed.z)<60) cbKeepClear(); }
-  if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); liveTick(dt); boardTick(); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); guideTick(dt); }
+  if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); gatesTick(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); liveTick(dt); boardTick(); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); guideTick(dt); }
   if(!started){ rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false); camState.yaw+=dt*.05; }
   trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(FARM) FARM.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); cbnUpdate(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
 // dynamic resolution: if frames run long, draw fewer pixels; if the browser itself caps at 30 fps (iOS Low Power Mode),

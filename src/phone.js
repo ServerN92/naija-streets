@@ -478,12 +478,17 @@ export function createPhone(api) {
     const d = api.rent && api.rent(); const b = frameApp('Rent', { light: true }); R.view.querySelector('h1').style.color = '#9a6a08';
     if (!d) { b.append(h('div', 'iph-note', 'You no dey rent now. When you rent a room, your rent go show here.')); return; }
     const card = h('div', 'hm-ban'); card.style.background = d.ntc ? 'linear-gradient(135deg,#ffd9d2,#f5a89a)' : 'linear-gradient(135deg,#fff1c7,#f5d27a)'; card.style.color = '#3b2a05';
-    card.append(h('b', null, d.ntc ? 'RENT DUE' : d.on ? 'Rent paid' : 'Rent finished'), d.ntc ? `Landlord's notice: ${d.left} left before he throws your load out. Pay now.` : d.on ? `Your room is paid for ${d.left} more. Pay more days any time.` : 'Pay to get your room back.');
+    const letsUI = () => { if (!d.lets || !d.lets.length) return; const L2 = h('div', 'iph-list'); b.append(h('div', 'iph-h', 'Houses to let near you'), L2);
+      for (const r of d.lets) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, `${r.name} · ${api.naira(r.p)} a day`), h('small', null, r.sub)); row.append(tx, btn('fm-btn', [r.mine ? 'Yours' : 'Show me'], () => { r.go(); phToast('Your map don show the way ✅'); })); L2.append(row); }
+      b.append(h('div', 'iph-note', 'Go there and talk to the agent by the TO LET board. You fit look inside free before you pay.')); };
+    if (d.none) { b.append(h('div', 'iph-note', 'You no dey rent now. Pick a house below, or buy one for good if your money strong.')); letsUI(); return; }
+    if (d.own) { card.append(h('b', null, 'Your own house'), `${d.place}. You bought it: no rent for life.`); b.append(card); letsUI(); return; }
+    card.append(h('b', null, d.ntc ? 'RENT DUE' : d.on ? 'Rent paid' : 'Rent finished'), d.ntc ? `Landlord's notice: ${d.left} left before he throws your load out. Pay now.` : d.on ? `${d.place}: paid for ${d.left} more. Pay more days any time.` : 'Pay to get your room back.');
     b.append(card, h('div', 'iph-h', 'Pay the landlord'));
     const L = h('div', 'iph-list');
     for (const r of d.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), h('small', null, r.sub)); row.append(tx);
       row.append(btn('fm-btn' + (r.off ? ' off' : ''), [api.naira(r.price)], () => { if (r.off) { phToast('Not enough money'); return; } r.act(); phToast('Rent paid ✅'); setTimeout(() => { if (R.open && R.app === 'rent') openApp('rent'); }, 400); })); L.append(row); }
-    b.append(L, h('div', 'iph-note', `You have ${api.naira(d.cash)}. Landlord Baba Kunle · face-me-I-face-you, Mushin. Paying here is the same as paying him at the gate.`));
+    b.append(L, h('div', 'iph-note', `You have ${api.naira(d.cash)}. ${d.who} · ${d.place}. Paying here is the same as paying at the gate.`)); letsUI();
   }
   function loveApp() {   // Love: your babe (or guy), the love meter, money, gifts and dates (the game makes the rows)
     const d = api.love && api.love(); const b = frameApp('Love', { light: true }); R.view.querySelector('h1').style.color = '#d6336c';
