@@ -591,6 +591,16 @@ function newvReady(k){ const N=NEWV_K[k], M=MODELS[k]; if(!M||(!N&&!['policevan'
   SEATS[k]=NEWV_SEATS[N.s].slice(0,k==='v_f40'?2:9).map(([x,y,z,p],i)=>({x:M.W*x,y:M.H*y,z,k:N.s==='car'?'low':'seat',...(i===0?{drv:1}:{p})}));
   if(OWN_SEATS[k]) SEATS[k]=OWN_SEATS[k];
   if(N.mix) LATE_MIX[k]=N.mix; }
+// our own vehicles were built with the steering wheel leaning the wrong way (its top towards the driver): the ring and its spokes are turned over
+// about their middle when the model comes in.  [x, y, z of the middle, radius, lean it was built with, how far it comes out towards the driver with its column]
+const WHEEL_FLIP={sedan:[.55,.86,-.38,.18,.45],car2:[.55,.86,-.38,.18,.45],benz:[.61,.90,-.38,.18,.45],v_accord:[.595,.86,-.38,.18,.45],v_v190:[.565,.86,-.38,.18,.45],v_rolls:[.64,.98,-.38,.18,.45,.1],danfo:[1.595,1.19,-.42,.185,.85],bus:[4.68,1.295,-.75,.23,.55],police:[.79,1.235,-.42,.19,.5]};
+function wheelFlip(key,geo){ const W=WHEEL_FLIP[key]; if(!W||!geo.index) return; const [x,y,z,R,L,out=0]=W, P=geo.attributes.position, N=geo.attributes.normal, I=geo.index.array, c=Math.cos(L), q=Math.sin(L);
+  const on=i=>{ const a=P.getX(i)-x, b=P.getY(i)-y, d=P.getZ(i)-z; return Math.abs(a*c+b*q)<.05&&Math.hypot(a,b,d)<R+.05; }, k=i=>Math.round(P.getX(i)*4000)+','+Math.round(P.getY(i)*4000)+','+Math.round(P.getZ(i)*4000);
+  let L0=[]; const no=new Set(); for(let t=0;t<I.length;t+=3){ const n=on(I[t])+on(I[t+1])+on(I[t+2]); if(n===3) L0.push(t); else if(n) for(let j=0;j<3;j++) no.add(k(I[t+j])); }
+  for(let go=true;go;){ go=false; L0=L0.filter(t=>{ const K=[0,1,2].map(j=>k(I[t+j])); if(!K.some(e=>no.has(e))) return true; K.forEach(e=>no.add(e)); go=true; return false; }); }   // whole loose parts only: the column stays
+  const V=new Set(); for(const t of L0) for(let j=0;j<3;j++) V.add(I[t+j]); const co=Math.cos(2*L), si=-Math.sin(2*L);
+  for(const i of V){ const a=P.getX(i)-x, b=P.getY(i)-y; P.setXY(i,x+a*co-b*si,y+a*si+b*co); if(N){ const u=N.getX(i), w=N.getY(i); N.setXY(i,u*co-w*si,u*si+w*co); } }
+  if(out) for(let i=0;i<P.count;i++) if(V.has(i)||(Math.abs(P.getZ(i)-z)<.025&&P.getX(i)>x-.03&&P.getX(i)<x+.2&&P.getY(i)>y-.15&&P.getY(i)<y+.03)) P.setXY(i,P.getX(i)-out*c,P.getY(i)+out*q); }
 const loadModelEntry=async([key,[file,front,size,lod]])=>{
   const get=f=>fetchBuf(murl(f)).then(b=>GLL.parseAsync(b,''));
   const res=await Promise.allSettled((lod?[file,file+'_lod1']:[file]).map(get)); if(res[0].status!=='fulfilled') throw res[0].reason;
@@ -603,6 +613,7 @@ const loadModelEntry=async([key,[file,front,size,lod]])=>{
     if(!T) T={cx:(bb.min.x+bb.max.x)/2,cz:(bb.min.z+bb.max.z)/2,y0:bb.min.y,sc:front==='tl'||!size?1:size/sz.x};   // size 0: keep the size it was built at
     if(li===0){ const mk=nodeMarks(gltf); if(mk){ out.marks={}; for(const [k,v] of Object.entries(mk)) out.marks[k]={...v,x:(v.x-T.cx)*T.sc,y:(v.y-T.y0)*T.sc,z:(v.z-T.cz)*T.sc}; } }
     geo.translate(-T.cx,-T.y0,-T.cz); if(front==='tl') geo.translate(T.cx,0,T.cz); geo.scale(T.sc,T.sc,T.sc); geo.computeBoundingBox(); geo.computeBoundingSphere(); geo.boundingBox.getSize(sz);
+    if(li===0) wheelFlip(key,geo);
     if(li===0){ let gm=null; gltf.scene.traverse(o=>{ if(o.isMesh&&o!==mesh&&o.name==='glass') gm=o; });   // see-through windows, a second small mesh in the file
       if(gm){ const gg=floatGeo(gm.geometry.clone()); gg.applyMatrix4(gm.matrixWorld); if(front==='-x') gg.rotateY(Math.PI); else if(front==='+z') gg.rotateY(Math.PI/2); gg.translate(-T.cx,-T.y0,-T.cz); gg.scale(T.sc,T.sc,T.sc); gg.computeBoundingSphere(); out.glass=gg; } }
     const mat=mesh.material; if(mat.map){ mat.map.anisotropy=maxAniso; mat.map.colorSpace=THREE.SRGBColorSpace; }
@@ -4345,8 +4356,8 @@ function heroLowLegs(v){ const B={}; hero.hips.traverse(o=>{ if(o.isBone) B[o.na
 // bar: the middle of the right grip, the way it points outwards, its thickness (turn: it swings with the front wheel);
 // wheel: the middle, the radius, how far the top leans forward (radians). A vehicle that is not here has no wheel inside.
 const HANDLE={okada:{bar:[.222,1.113,.343],out:[-.55,0,1],r:.017,turn:1,near:.13},keke:{bar:[.665,.995,.33],out:[-.45,-.15,1],r:.021},bike2:{bar:[.478,1.042,.39],out:[-.25,-.05,1],r:.017},sbike:{bar:[.365,.823,.37],out:[-.5,-.4,1],r:.013,near:.16,max:30},
-  sedan:{wheel:[.548,.86,-.38],R:.18,lean:-.45},car2:{wheel:[.548,.86,-.38],R:.18,lean:-.45},benz:{wheel:[.607,.90,-.38],R:.18,lean:-.45},v_accord:{wheel:[.592,.86,-.38],R:.18,lean:-.45},v_v190:{wheel:[.563,.86,-.38],R:.18,lean:-.45},v_rolls:{wheel:[.638,.98,-.38],R:.18,lean:-.45},
-  danfo:{wheel:[1.657,1.24,-.44],R:.185,lean:-.85},bus:{wheel:[4.68,1.30,-.75],R:.23,lean:-.55},police:{wheel:[.79,1.24,-.42],R:.19,lean:-.5},
+  sedan:{wheel:[.548,.86,-.38],R:.18,lean:.45},car2:{wheel:[.548,.86,-.38],R:.18,lean:.45},benz:{wheel:[.607,.90,-.38],R:.18,lean:.45},v_accord:{wheel:[.592,.86,-.38],R:.18,lean:.45},v_v190:{wheel:[.563,.86,-.38],R:.18,lean:.45},v_rolls:{wheel:[.55,1.023,-.38],R:.18,lean:.45},
+  danfo:{wheel:[1.595,1.19,-.42],R:.185,lean:.85},bus:{wheel:[4.68,1.30,-.75],R:.23,lean:.55},police:{wheel:[.79,1.24,-.42],R:.19,lean:.5},
   tanker:{wheel:[2.682,1.641,-.432],R:.176,lean:.61},btruck:{wheel:[.55,1.172,-.384],R:.159,lean:.29},bthilux:{wheel:[.65,.86,-.337],R:.178,lean:.21},v_corolla:{wheel:[.585,.90,-.38],R:.189,lean:.23},v_ambulance:{wheel:[1.883,1.336,-.5],R:.15,lean:.44},v_f40:{wheel:[.393,.70,-.315],R:.155,lean:.57},v_rangerover:{wheel:[.35,1.231,-.408],R:.17,lean:.34}};
 const FIST=[[1.0,1.25,.75],[.45,.35,.5]];   // how far the finger joints and the thumb joints close
 const HANDS={v:null};   // yours; every other player online has one too (gripOn)
@@ -4696,9 +4707,10 @@ function updateTraffic(dt){ blindTick(dt); jctScan(); for(const v of vehicles) i
       else { v.x=nx; v.z=nz; v.h=nh; } }   // pulled out to pass
     if(!v.taxi&&(v.x-player.x)**2+(v.z-player.z)**2>290*290) placeCar(v,120,235); } }
 // the conductor in the door: slow or standing he waves the people in; at speed he only holds on
+function frontTurn(c,type,st){ for(const wh of c.wheels||[]) if(wh.front&&!wh.bar) wh.piv.rotation.y=st; if(c.steerG) c.steerG.userData.inner.rotation.y=st*(BIKE[type]?.75:1.15); }   // the front wheels and the handlebar
 function condWave(v,dt){ for(const q of v.c.seats) if(q.st.k==='stand'&&q.h.mesh){ const h=q.h; if(!h.fr){ if(!h.id) h.id=(CROWD.seat.stand.find(e=>e.g===h.mesh.geometry)||{}).id; if(!h.id) return; h.fr=moveFrames(h.id,'conductor'); if(!h.fr) return; h.g0=h.mesh.geometry; h.ct=Math.random(); h.go=0; }
     const slow=Math.abs(v.speed)<7.5; h.ct+=dt*.85; if(h.go<=0&&slow&&h.ct%1<.05) h.go=1; if(!slow&&h.ct%1<.05) h.go=0; h.mesh.geometry=h.go>0?h.fr.g[Math.floor((h.ct%1)*h.fr.g.length)]:h.g0; } }
-const HI_D=Q===QUAL.low?34:Q===QUAL.medium?50:70, OCC_D=Q===QUAL.low?30:Q===QUAL.medium?45:60;
+const HI_D=Q===QUAL.low?34:Q===QUAL.medium?50:70, OCC_D=Q===QUAL.low?30:Q===QUAL.medium?45:60, DRV_D=Q===QUAL.low?20:Q===QUAL.medium?30:45;
 function bumpPothole(v,fx,fz,sp,isPlayer){ if(v.phCool>0||sp<1.5) return null; const L=v.c.def.L*.32;
   for(const s of [1,-1]){ const p=potholeAt(v.x+fx*L*s,v.z+fz*L*s); if(p){ v.phCool=.32; v.bobV-=p.depth*Math.min(sp,14)*(BIKE[v.type]?.13:.085)*(isPlayer?1.6:1); v.pitchV=(v.pitchV||0)+s*p.depth*Math.min(sp,12)*.012; return p; } } return null; }
 function syncCar(v,dt){ const c=v.c, fx=Math.cos(v.h), fz=-Math.sin(v.h), d2=(v.x-camera.position.x)**2+(v.z-camera.position.z)**2, far=Q.draw+40; c.g.visible=d2<far*far&&mode!=='interior'; if(!c.g.visible) return;
@@ -4708,14 +4720,14 @@ function syncCar(v,dt){ const c=v.c, fx=Math.cos(v.h), fz=-Math.sin(v.h), d2=(v.
   v.bobV+=(-95*v.bob-10*v.bobV)*dt; v.bob+=v.bobV*dt; v.bob=clamp(v.bob,-.14,.12); v.pitchV=(v.pitchV||0)*Math.exp(-6*dt); v.pitch=(v.pitch||0)+v.pitchV*dt*8; v.pitch*=Math.exp(-5*dt);
   const gy=groundY(v.x,v.z)+(v.fh||0); v.y+=(gy-v.y)*Math.min(1,dt*10); const yA=groundY(v.x+fx*2,v.z+fz*2), yB=groundY(v.x-fx*2,v.z-fz*2);
   let w=(v.h-v.lastH); w=((w+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI; v.lastH=v.h; const om=dt>0?w/dt:0;
-  const steer=v===drive.v?drive.steer:clamp(Math.atan(om*c.def.L*.62/Math.max(sp,1.5)),-.55,.55); v.steerVis+=(steer-v.steerVis)*Math.min(1,dt*8);
+  const steer=v===drive.v&&!v.fr?drive.steer:clamp(Math.atan(om*c.def.L*.62/Math.max(sp,1.5)),-.55,.55); v.steerVis+=(steer-v.steerVis)*Math.min(1,dt*8);
   const leanT=v.type==='skate'?clamp(-Math.atan(om*sp/9.81)*.4,-.16,.16):BIKE[v.type]||v.type==='keke'?clamp(-om*sp*(BIKE[v.type]?.075:.02),-.5,.5):0; v.lean+=(leanT-v.lean)*Math.min(1,dt*5);   // a board leans less than its rider (the trucks stop it)
   c.g.position.set(v.x,v.y+v.bob-(v.wreck?.12:0)+(v.lift||0)+(v.hop||0),v.z); c.g.rotation.set(v.lean+(v.wreck?.07:0)+(v.hop>0?v.hopR*Math.min(.5,v.hop*.5):0),v.h+(v.spinY||0),Math.atan((yA-yB)/4)*.9+v.pitch+(v.wreck?.03:0)+(v.wh||0));
   const near=d2<HI_D*HI_D||v===drive.v; if(c.hi){ c.hi.visible=near||!c.lo.children.length; c.lo.visible=!c.hi.visible; }
   if(c.occ){ c.occ.visible=c.hi.visible&&d2<OCC_D*OCC_D&&!!v.ai; if(c.occ.visible&&v.type==='danfo') condWave(v,dt); }
   if(!near&&c.lo&&c.lo.children.length) return;
-  for(const wh of c.wheels){ wh.spin.rotation.z-=v.speed*dt/(wh.r||c.def.r); if(wh.front&&!wh.bar) wh.piv.rotation.y=v.steerVis; }
-  if(c.steerG) c.steerG.userData.inner.rotation.y=v.steerVis*(BIKE[v.type]?.75:1.15); if(v===HANDS.v) gripPose(HANDS,v.steerVis); }
+  for(const wh of c.wheels) wh.spin.rotation.z-=v.speed*dt/(wh.r||c.def.r); frontTurn(c,v.type,v.steerVis);
+  if(v===HANDS.v) gripPose(HANDS,v.steerVis); else if(c.occ&&c.occ.visible&&d2<DRV_D*DRV_D) driverHands(v); }
 // hit by a car: a slow knock pushes them over; a fast one lifts them off the bonnet, they turn in the air, land, bounce, roll and slide,
 // lie there holding themselves, then get up slowly. A second hard hit (or one at highway speed) kills
 function pedThrow(p,ux,uz,sp){ const k=clamp((sp-4)/15,0,1); p.tk={t:0,k,TA:.24+.42*k,H:.08+1.25*k,vx:ux*sp*(.42+.16*k),vz:uz*sp*(.42+.16*k),turn:k>.62?1:k>.3?.5:0,roll:k>.22?(MR()<.5?1:-1)*(k>.55?2:1):0,yaw:mrr(-.7,.7)*k,land:false}; p.vx=p.tk.vx; p.vz=p.tk.vz; }
@@ -5306,9 +5318,10 @@ CROWD_MAT.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#in
 const SEAT_CASTS={okaD:['areaboy','baba'],lowD:['areaboy','baba','suit_lady','lady_red'],low:['mama','lady_red','girl','schoolboy','baba','suit_lady'],bed:['areaboy'],seat:['areaboy','baba','suit_lady','mama','lady_red'],pass:['mama','lady_red','lady_black','girl','schoolboy','baba','areaboy','suit_lady'],bike:['areaboy','baba'],bikeP:['mama','lady_red','lady_black','girl','schoolboy','areaboy','baba','suit_lady'],stand:['areaboy','schoolboy'],
   seatP:['police_m','police_f'],passP:['police_m','police_f'],bedP:['police_m','police_f']};
 // one frame of a cast: the clip at time t, skinned on the CPU into one plain mesh (all its parts; same height as the real body)
-function crowdSkin(C,J,clip,t,off,hipTo){ const tpl=C.tpl, mx=J.mixer; mx.stopAllAction(); if(clip){ mx.clipAction(clip).reset().play(); mx.setTime(t); } tpl.updateMatrixWorld(true);
+function crowdSkin(C,J,clip,t,off,hipTo,pose){ const tpl=C.tpl, mx=J.mixer; mx.stopAllAction(); if(clip){ mx.clipAction(clip).reset().play(); mx.setTime(t); } tpl.updateMatrixWorld(true);
   _crS.makeScale(C.sc,C.sc,C.sc).multiply(_crT.makeTranslation(0,C.y0+(off||0),0));
   if(hipTo&&J.hips){ const h=J.hips.getWorldPosition(new THREE.Vector3()).applyMatrix4(_crS); _crS.premultiply(_crT.makeTranslation(hipTo.x-h.x,hipTo.y-h.y,hipTo.z-h.z)); }
+  const undo=pose&&pose(tpl,_crS); if(undo) tpl.updateMatrixWorld(true);
   _crS.premultiply(_crT.makeScale(1/CQ,1/CQ,1/CQ));
   const pos=new Int16Array(J.n*3), nor=new Int8Array(J.n*3), Q16=32767; let base=0;
   for(const R of J.list){ const sm=R.sm, sk=sm.skeleton, F=R.F, nb=sk.bones.length; _crM.copy(_crS).multiply(sm.matrixWorld).multiply(sm.bindMatrixInverse);
@@ -5321,7 +5334,7 @@ function crowdSkin(C,J,clip,t,off,hipTo){ const tpl=C.tpl, mx=J.mixer; mx.stopAl
       pos[o3]=Math.round(clamp(x,-1,1)*Q16); pos[o3+1]=Math.round(clamp(y,-1,1)*Q16); pos[o3+2]=Math.round(clamp(z,-1,1)*Q16);
       const l=127/(Math.hypot(nx,ny,nz)||1); nor[o3]=Math.round(nx*l); nor[o3+1]=Math.round(ny*l); nor[o3+2]=Math.round(nz*l); }
     base+=n; }
-  mx.stopAllAction(); tpl.updateMatrixWorld(true);   // back to rest at once: bodies are cloned from this template
+  if(undo) undo(); mx.stopAllAction(); tpl.updateMatrixWorld(true);   // back to rest at once: bodies are cloned from this template
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3,true)); g.setAttribute('normal',new THREE.BufferAttribute(nor,3,true)); if(J.uv) g.setAttribute('uv',J.uv); if(J.color) g.setAttribute('color',J.color); g.setIndex(J.index);
   g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.9/CQ,0),1.5/CQ); return g; }
 /* moves for the people of the street (cyclists, joggers, the conductor's arm, workouts, people on balconies...): each move is a short row of
@@ -5385,6 +5398,20 @@ function crowdBase(sm){ const G=sm.geometry, PA=G.attributes.position, NA=G.attr
   for(let i=0;i<n;i++){ B.P[i*3]=PA.getX(i); B.P[i*3+1]=PA.getY(i); B.P[i*3+2]=PA.getZ(i); if(NA){ B.N[i*3]=NA.getX(i); B.N[i*3+1]=NA.getY(i); B.N[i*3+2]=NA.getZ(i); } if(UA){ B.UV[i*2]=UA.getX(i); B.UV[i*2+1]=UA.getY(i); }
     let ws=0; for(let k=0;k<4;k++){ B.SI[i*4+k]=IA.getComponent(i,k); ws+=(B.SW[i*4+k]=WA.getComponent(i,k)); } if(ws>0) for(let k=0;k<4;k++) B.SW[i*4+k]/=ws; }
   return B; }
+function gownFloor(k,g){if(k==='seat'||k==='pass'||k==='low'||k==='lowD'){ const P=g.attributes.position, lo=(k[0]==='l'?-.24:-.58)/CQ; for(let i=0;i<P.count;i++) if(P.getY(i)<lo) P.setY(i,lo); if(P.isInterleavedBufferAttribute) P.data.needsUpdate=true; else P.needsUpdate=true; } }   // a long gown rests on the floor, not through it
+/* the drivers of the street hold their wheel or handlebar too. A driver near you gets a body made with the hands on the grips of that very
+   vehicle: made once for each cast and vehicle, then shared, so it costs nothing more to draw. A handlebar that turns has a row of them. */
+const DRVG={m:new Map(),t:-1}, DRV_STEP=.1;
+function driverHands(v){ const c=v.c, G=HANDLE[c.skin]; if(!G) return; const q=c.drv||(c.drv=(c.seats||[]).find(e=>e.st.drv)); if(!q||!q.h.mesh||!q.h.id) return; const h=q.h, i=G.turn?clamp(Math.round(v.steerVis/DRV_STEP),-6,6):0; if(h.gi===i) return;
+  const key=c.skin+'|'+h.k+'|'+h.id+'|'+i; let e=DRVG.m.get(key); if(e===undefined){ if(T0-DRVG.t<.07&&T0>=DRVG.t) return; DRVG.t=T0; try{ e=driverBake(c,q,G.turn?i*DRV_STEP:0); }catch(err){ console.warn('driver hands',err); e=null; } DRVG.m.set(key,e); }   // (never two in one frame)
+  h.gi=i; if(!e) return; h.mesh.geometry=h.cut==null?e.g:cutBelow(e,h.cut); h.root.position.x=q.st.x+e.dx; }
+function driverBake(c,q,st){ const h=q.h, B=CROWD.J[h.id], k=h.k; if(!B||!SEAT_DIRS[k]) return null; let dx=0, ok=false; const seat=new THREE.Group(), body=new THREE.Group(); seat.rotation.copy(h.root.rotation); seat.position.set(q.st.x,h.root.position.y,h.root.position.z); seat.scale.copy(h.root.scale);
+  const hi=new THREE.Group(), g=new THREE.Group(); g.add(hi); hi.add(seat); seat.add(body); body.matrixAutoUpdate=false; let steerG=null;
+  if(c.steerG){ const cp=o=>{ const n=new THREE.Group(); n.position.copy(o.position); n.quaternion.copy(o.quaternion); return n; }, S=c.steerG, i0=S.userData.inner; steerG=cp(S); const inner=cp(i0), f1=cp(i0.children[0]), f2=cp(S.userData.frame);
+    inner.rotation.set(0,st*(BIKE[c.type]?.75:1.15),0); hi.add(steerG); steerG.add(inner); inner.add(f1); f1.add(f2); steerG.userData={inner,frame:f2}; }   // (only the pivots of the bar)
+  const geo=crowdSkin(B.C,B.J,C2.poseClip(B.D,'crowd_'+k,[{t:0,d:SEAT_DIRS[k]}]),0,0,{x:0,y:SEAT_HIP[k],z:0},(tpl,M)=>{ const up=tpl.parent, H={}; body.matrix.copy(M); body.add(tpl); g.updateMatrixWorld(true);
+    ok=gripOn(H,{skin:c.skin,g,hi,steerG},tpl,seat,null,st); dx=seat.position.x-q.st.x; body.remove(tpl); if(up) up.add(tpl); return ()=>gripOff(H); });
+  if(!ok){ geo.dispose(); return null; } gownFloor(k,geo); return {g:geo,dx,id:h.id}; }
 async function crowdBake(id){ const C=PEOPLE.casts[id], c=CAST[id]; if(!C||CROWD.c[id]) return; const fit=C.fit0||0; if(C.v2) C2.setOutfit(C.tpl,fit);   // (the women's body is cut for the outfit)
   const MS=await simplifier(), parts=crowdParts(C.tpl,String(fit)); if(!parts.length||(parts.length>1&&!MS)) return;
   let hips=null; C.tpl.traverse(o=>{ if(o.isBone&&!hips&&/Hips$/.test(o.name)) hips=o; });
@@ -5407,8 +5434,7 @@ async function crowdBake(id){ const C=PEOPLE.casts[id], c=CAST[id]; if(!C||CROWD
   await yieldNow(); const kinds=Object.keys(SEAT_CASTS).filter(k=>SEAT_CASTS[k].includes(id));
   if(kinds.length&&(c.w>0||c.cop)){ const D=C2.skeletonInfo(C.tpl), one=parts.length===1, st=Q.npc<=8?2200:3600;
     const J2=crowdJoin(one?[crowdPrep(Bs[0],null,0,null)]:Bs.map((B,i)=>crowdPrep(B,MS,Math.max(90,Math.round(st*(B.idx.length/3)/total)),cols[i])),mixer,hips), sMat=one?parts[0].material:CROWD_MAT;
-    for(const key of kinds){ const k=SEAT_DIRS[key]?key:key.slice(0,-1), g=crowdSkin(C,J2,C2.poseClip(D,'crowd_'+k,[{t:0,d:SEAT_DIRS[k]}]),0,0,k==='stand'?null:{x:0,y:SEAT_HIP[k],z:0});
-      if(k==='seat'||k==='pass'||k==='low'||k==='lowD'){ const P=g.attributes.position, lo=(k[0]==='l'?-.24:-.58)/CQ; for(let i=0;i<P.count;i++) if(P.getY(i)<lo) P.setY(i,lo); if(P.isInterleavedBufferAttribute) P.data.needsUpdate=true; else P.needsUpdate=true; }   // a long gown rests on the floor, not through it
+    for(const key of kinds){ const k=SEAT_DIRS[key]?key:key.slice(0,-1), g=crowdSkin(C,J2,C2.poseClip(D,'crowd_'+k,[{t:0,d:SEAT_DIRS[k]}]),0,0,k==='stand'?null:{x:0,y:SEAT_HIP[k],z:0}); gownFloor(k,g);
       (CROWD.seat[key]||(CROWD.seat[key]=[])).push({g,mat:sMat,id}); await yieldNow(); }
     CROWD.J[id]={C,J:J2,D,mat:sMat,sex:C.v2||0}; }
   mixer.uncacheRoot(C.tpl); C.tpl.updateMatrixWorld(true); CROWD.c[id]=K;
@@ -5416,7 +5442,7 @@ async function crowdBake(id){ const C=PEOPLE.casts[id], c=CAST[id]; if(!C||CROWD
 function crowdQueue(id){ CROWD.queue.push(id); if(CROWD.busy) return; CROWD.busy=true;
   (async()=>{ while(CROWD.queue.length){ const k=CROWD.queue.shift(); try{ await crowdBake(k); }catch(e){ console.warn('crowd '+k,e); } await new Promise(r=>setTimeout(r,20)); } CROWD.busy=false; })(); }
 function crowdSeat(o){ const L=CROWD.seat[o.k+(o.police?'P':'')]; if(!L||!L.length) return false; let e=o.cast?L.find(q=>q.id===o.cast):null; if(!e) e=mpick(L);
-  const m=new THREE.Mesh(o.cut==null?e.g:cutBelow(e,o.cut),e.mat); m.scale.setScalar(CQ); m.castShadow=false; m.receiveShadow=true; m.layers.set(1); o.root.add(m); o.mesh=m; return true; }
+  const m=new THREE.Mesh(o.cut==null?e.g:cutBelow(e,o.cut),e.mat); m.scale.setScalar(CQ); m.castShadow=false; m.receiveShadow=true; m.layers.set(1); o.root.add(m); o.mesh=m; o.id=e.id; return true; }
 // the same body without what is lower than y (the points are shared, only the list of triangles is new)
 function cutBelow(e,y){ const k=Math.round(y*25), M=e.cuts||(e.cuts=new Map()); let g=M.get(k); if(g) return g; const P=e.g.attributes.position, I=e.g.index.array, lim=k/25/CQ, out=[]; for(let t=0;t<I.length;t+=3) if((P.getY(I[t])+P.getY(I[t+1])+P.getY(I[t+2]))/3>lim) out.push(I[t],I[t+1],I[t+2]);
   if(out.length===I.length) g=e.g; else { g=new THREE.BufferGeometry(); for(const n in e.g.attributes) g.setAttribute(n,e.g.attributes[n]); g.setIndex(new THREE.BufferAttribute(P.count<65536?new Uint16Array(out):new Uint32Array(out),1)); g.boundingSphere=e.g.boundingSphere; } M.set(k,g); return g; }
@@ -13298,7 +13324,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:(LIFE.hair&&LIFE.hair[id])||''}; }, hair:(o,id,h)=>{ if(HAIRX) HAIRX.apply(o,id,h||null); }, tone:(o,id,k)=>toneBody(o,id,k),
   loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
-  gripOn, gripOff, gripPose, restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
+  gripOn, gripOff, gripPose, frontTurn, restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
   myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>Q===QUAL.low?6:Q===QUAL.medium?10:16,
   getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },

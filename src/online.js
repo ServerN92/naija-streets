@@ -342,7 +342,12 @@ export function createOnline(api) {
           c.g.visible = true; c.g.position.set(s.x, s.y, s.z); c.g.rotation.set(0, s.r, 0);
           const near = R.d < 60; if (c.hi && c.lo && c.lo.children.length) { c.hi.visible = near; c.lo.visible = !near; }
           if (near) for (const wh of c.wheels || []) { wh.spin.rotation.z -= s.s * dt / (wh.r || (c.def && c.def.r) || .35); }
-          if (R.root && R.mixer) { if (!R.seat || R.seatC !== c || R.root.parent !== c.hi) seat(R, s.v, c, 0); R.root.visible = R.seat && (!c.lo || !c.lo.children.length || near); }
+          if (near && api.frontTurn && dt > 0) {   // how fast they turn tells how far the handlebar and the front wheels are turned
+            let w = c.lastR === undefined ? 0 : s.r - c.lastR; w = ((w + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; c.lastR = s.r;
+            const st = clamp(Math.atan(w / dt * ((c.def && c.def.L) || 2) * .62 / Math.max(Math.abs(s.s), 1.5)), -.55, .55) * (s.s < 0 ? -1 : 1); c.steerVis = (c.steerVis || 0) + (st - (c.steerVis || 0)) * Math.min(1, dt * 8);
+            api.frontTurn(c, s.v, c.steerVis);
+          }
+          if (R.root && R.mixer) { if (!R.seat || R.seatC !== c || R.root.parent !== c.hi) seat(R, s.v, c, 0); if (R.grip && near) api.gripPose(R.grip, c.steerVis || 0); R.root.visible = R.seat && (!c.lo || !c.lo.children.length || near); }
           topY = s.y + Math.max(1.9, ((c.def && c.def.H) || 1.5) + .45);
         }
       } else {
