@@ -86,7 +86,11 @@ export function footOffset(root, D, clip) {
 // have one body mesh that keeps a cut of itself per outfit (bodyFits); hair~<outfits> is hidden under those outfits (a gele).
 // (outfit i is one character in a part's name, 0-9 then a-z: the men have eleven)
 export const outfitChar = i => (i >= 0 && i < 36 ? i.toString(36) : '-');
+// the outfits whose clothes are in this file (some files leave out what that person never wears)
+const outfitsIn = root => { let s = ''; root.traverse(o => { const m = /^o([0-9a-z])~/.exec(o.name); if (m && !s.includes(m[1])) s += m[1]; }); return s; };
+export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(+i)); };
 export function setOutfit(root, i) {
+  const have = outfitsIn(root); if (have && +i >= 0 && !have.includes(outfitChar(+i))) i = parseInt(have[0], 36);   // never undressed: clothes that are not in the file become the first ones that are
   const s = outfitChar(+i); root.userData.outfitChar = s;
   root.traverse(o => { const n = o.name; let m;
     if ((m = /^o([0-9a-z])~/.exec(n))) o.visible = m[1] === s;
@@ -194,6 +198,8 @@ export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {})
       for (const k of ['map', 'normalMap']) if (m[k]) m[k].anisotropy = maxAniso;
       if (m.alphaTest > 0) { m.transparent = false; m.depthWrite = true; }
       m.emissive = m.map ? new THREE.Color(0xffffff) : m.color.clone(); m.emissiveMap = m.map || null; m.emissiveIntensity = 0; } });   // the game lifts dark bodies at night with a little emissive (plain cloth in its own colour)
+  root.traverse(o => { const c = o.isMesh && /_o\w~/.test(o.name + '|' + (o.material.name || '') + '|' + (o.parent ? o.parent.name : '')) && o.geometry.attributes.color; if (!c || c.soft) return; c.soft = true;   // the shade painted into the folds of clothes: half as dark, or it looks like dirt under the chest
+    for (let i = 0; i < c.count; i++) c.setXYZ(i, .5 + c.getX(i) * .5, .5 + c.getY(i) * .5, .5 + c.getZ(i) * .5); });
   root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || Array.isArray(m)) return;
     if (SKIN.test(m.name)) skinLook(m); else if (SCALP.test(m.name)) capLook(o); });
   return { root, meta, mats, info: skeletonInfo(root) };

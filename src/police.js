@@ -48,8 +48,10 @@ export function createPolice(api) {
     const o = officer(); if (o) return `Police: ${o.n} · surrender or settle`;
     return null;
   }
+  // the desk menu, from the front desk or from the counter inside the station
+  function menu() { if (!api.signedIn()) { api.openSignIn(); return true; } MENU = true; api.send({ t: 'law', a: 'info' }); refresh(true); return true; }
   function action() {
-    if (atDesk()) { if (!api.signedIn()) { api.openSignIn(); return true; } MENU = true; api.send({ t: 'law', a: 'info' }); refresh(true); return true; }
+    if (atDesk()) return menu();
     const a = arrestable(); if (a) { api.send({ t: 'law', a: 'arrest', i: a.id }); return true; }
     const o = officer(); if (o) { OFF = o; MENU = 'cop'; refresh(true); return true; }
     return false;
@@ -129,5 +131,5 @@ export function createPolice(api) {
   }
   // the minimap: the wanted players, for the police on duty
   const marks = () => duty() ? ST.wanted.filter(w => !w[6]).map(w => ({ x: w[3], z: w[4] })) : [];
-  return { on, prompt, action, near: () => atDesk() || !!arrestable() || !!officer(), update, signedOut, duty, marks, debug: () => ({ me: ST.me, wanted: ST.wanted, desk: ST.desk, cuff: ST.cuff }) };
+  return { on, prompt, action, menu, near: () => atDesk() || !!arrestable() || !!officer(), update, signedOut, duty, marks, debug: () => ({ me: ST.me, wanted: ST.wanted, desk: ST.desk, cuff: ST.cuff }) };
 }

@@ -157,7 +157,7 @@ export function createHotelRooms(P) {
 
   // ---------------------------------------------------------------- inside the lift: mirror and rail, the buttons, two doors that slide
   function lift(look) {
-    const K = new Kit(), L = HOTEL_LOOKS[look], PI = Math.PI, R = PI / 2, X = 1.15, Zd = -1.15, Zb = 1.35, h = 2.55, st = mat('#aeb2b5', { metalness: .8, roughness: .3 }), g = mat(L.gold, { metalness: .8, roughness: .25 }), pn = mat(L.wood, { roughness: .35 });
+    const K = new Kit(), L = typeof look === 'object' ? look : HOTEL_LOOKS[look], PI = Math.PI, R = PI / 2, X = 1.15, Zd = -1.15, Zb = 1.35, h = 2.55, st = mat('#aeb2b5', { metalness: .8, roughness: .3 }), g = mat(L.gold, { metalness: .8, roughness: .25 }), pn = mat(L.wood, { roughness: .35 });
     K.floor(marble(), -X, Zd - .1, X, Zb, 1.2, 0, .15); K.wall(pn, -X, Zd, -X, Zb).wall(pn, X, Zd, X, Zb).wall(st, -X, Zd, X, Zd, [[.55, 1.75, 0, 2.15]]);
     for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) K.box(tmat(linen(L.panel2), { roughness: .8 }), .02, 1.2, .7, s * (X - .085), 1.1, Zd + .45 + i * .78); K.box(g, .05, .05, 2.1, s * (X - .15), .92, .1); K.box(g, .02, .03, 2.3, s * (X - .09), 2.36, .1); }
     K.box(mat('#e8eaec', { roughness: .3 }), X * 2, .05, Zb - Zd, 0, h, (Zb + Zd) / 2); for (const x of [-.55, .55]) for (const z of [-.6, .6]) K.cyl(glow('#fff2d4', 1.7), .1, .1, .015, x, h - .02, z, 18);
@@ -169,5 +169,6 @@ export function createHotelRooms(P) {
     const seam = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .16), new THREE.MeshBasicMaterial({ color: '#ffe9bd' })); seam.name = 'SEAM'; seam.position.set(0, 0, Zd - .12); root.add(seam);
     return root;
   }
-  return { room: (kind, look, v, night) => assemble(...room(kind, look, v, night), 'hotel ' + kind), corridor: (look, night) => assemble(...corridor(look, night), 'corridor'), lift: look => ({ scene: lift(look) }) };
+  return { room: (kind, look, v, night) => assemble(...room(kind, look, v, night), 'hotel ' + kind), corridor: (look, night) => assemble(...corridor(look, night), 'corridor'), lift: look => ({ scene: lift(look) }),
+    bits: { glass, glow, marble, carpet, hang, ac, ceil, lift } };   // (the offices in work.js use these too)
 }

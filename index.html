@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="361d10f065">
+<meta name="ns-build" content="780f2507d7">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -61,7 +61,17 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .lerr{color:#ffb4a6;font-size:15px}
 .lnote{font-size:13px;color:var(--muted);margin:0}
 /* the lobby: who you are (left), you on the danfo stand under the street light (middle), how you play (right) */
-.loading.lob{display:flex;flex-direction:column;background:radial-gradient(38% 60% at 50% 8%,rgba(255,157,60,.22) 0%,transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(242,183,5,.07) 0%,transparent 70%),radial-gradient(80% 60% at 0% 0%,#0d2a22 0%,transparent 55%),var(--ink)}
+.loading.lob{display:flex;flex-direction:column;background:#0b0a12;overflow-x:hidden}
+/* the night street behind the lobby (placed by stageStreet), darker at the edges so the words stay easy to read */
+.lb-street{position:fixed;z-index:0;background:url(assets/ui/street.webp) center/100% 100% no-repeat;will-change:transform;animation:lbIn 1.1s ease-out both}
+.lb-street::before,.lb-street::after{content:'';position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none}
+.lb-street::before{left:64%;top:11%;width:17%;height:18%;background:radial-gradient(closest-side,rgba(255,40,120,.5),transparent);animation:neon 5.2s linear infinite}
+.lb-street::after{left:12%;top:9%;width:18%;height:18%;background:radial-gradient(closest-side,rgba(255,90,30,.42),transparent);animation:neon 7.1s linear infinite reverse}
+.lb-street.up{-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+@keyframes neon{0%,41%,45%,47%,100%{opacity:1}43%,46%{opacity:.15}70%{opacity:.75}}
+@keyframes lbIn{from{opacity:0;filter:brightness(2) blur(8px)}to{opacity:1;filter:none}}
+.lb-shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,7,14,.5) 0%,transparent 15%,transparent 74%,rgba(8,7,14,.8) 100%),linear-gradient(90deg,rgba(8,7,14,.62) 0%,transparent 30%,transparent 62%,rgba(8,7,14,.66) 100%)}
+.loading.lob .ld{position:relative;z-index:1}
 .loading.lob .ld{width:min(1180px,100%);margin:0 auto;gap:8px;flex:1 0 auto}
 .loading.lob .ld h1{font-size:clamp(22px,4.2vh,34px);line-height:1}
 .loading.lob .ld h1 span{display:inline}.loading.lob .ld h1 .b{margin-left:.3em}.loading.lob .ld h1 .c{display:none}
@@ -86,10 +96,9 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .pskb[aria-pressed="true"]{border-color:var(--danfo);transform:scale(1.12)}
 .pnote{color:var(--muted);font-size:13px;margin:0;max-width:34ch}
 .lb-stage{margin:0;position:relative;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
-.lb-stage::before{content:'';position:absolute;left:50%;top:-6%;width:62%;height:96%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,190,110,.20),rgba(255,190,110,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);pointer-events:none}
-.lb-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.lb-stage canvas{position:absolute;left:0;top:-13%;width:100%;height:128%;touch-action:none;cursor:grab}
 .lb-stage canvas:active{cursor:grabbing}
-.lb-stage figcaption{position:relative;color:var(--cream);font-size:13px;font-weight:600;padding:6px 12px;border-radius:12px;background:rgba(14,16,20,.6);margin-top:6px;pointer-events:none}
+.lb-stage figcaption{position:relative;color:var(--cream);font-size:13px;font-weight:600;padding:6px 12px;border-radius:12px;background:rgba(14,16,20,.78);margin-top:auto;margin-bottom:4px;pointer-events:none}
 /* the clothes strip under the stand: every outfit your person has, swipe through, tap to try it on (shoes come with each) */
 .lb-mid{display:flex;flex-direction:column;min-width:0;min-height:0}.lb-mid .lb-stage{flex:1}
 .lb-fits{position:relative;display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:6px 6px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
@@ -103,6 +112,8 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .fitb.lock small{color:#f2b705}
 .fitb.free small{color:#7ee2a0}
 .lb-go{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
+.loading.lob .pname input{background:rgba(10,9,16,.8);border-color:rgba(247,239,223,.4)}.loading.lob .pname span,.loading.lob .pnote{color:#efe6d6;text-shadow:0 1px 4px #000}
+#pwho{padding:10px 14px;border-radius:14px;background:rgba(10,9,16,.66)}#pwho small{color:#efe6d6}
 .pname{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px;font-weight:600}
 .pname input{font:inherit;font-size:18px;color:var(--cream);background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 14px;min-height:48px;width:100%;box-sizing:border-box}
 .pname input:focus{outline:2px solid var(--danfo);outline-offset:1px}
@@ -118,18 +129,18 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .go-live .stripes{position:absolute;left:0;right:0;bottom:7px;height:10px;background:linear-gradient(#17171a 0 3px,transparent 3px 7px,#17171a 7px 10px)}
 .go-live.on .dot{background:#0b6e40}
 @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(15,138,82,.55)}70%{box-shadow:0 0 0 10px rgba(15,138,82,0)}100%{box-shadow:0 0 0 0 rgba(15,138,82,0)}}
-.go-solo{width:100%;display:flex;flex-direction:column;gap:3px;text-align:left;background:transparent;color:var(--cream);border:2px solid rgba(247,239,223,.28);border-radius:14px;padding:11px 16px;cursor:pointer}
+.go-solo{width:100%;display:flex;flex-direction:column;gap:3px;text-align:left;background:rgba(14,16,20,.62);color:var(--cream);border:2px solid rgba(247,239,223,.28);border-radius:14px;padding:11px 16px;cursor:pointer}
 .go-solo:hover{border-color:rgba(247,239,223,.55)}
 .go-solo b{font-family:var(--fd);font-weight:400;font-size:18px;line-height:1.05}
 .go-solo small{font-size:13.5px;font-weight:600;color:var(--muted)}
 .go-solo.warn{border-color:var(--rust)}.go-solo.warn small{color:#ffb4a6}
 .go-hint{margin:0;min-height:1.2em;color:var(--danfo);font-size:14px;font-weight:600}
-@media (prefers-reduced-motion:reduce){.go-live .dot{animation:none}.ppc img{transition:none}}
+@media (prefers-reduced-motion:reduce){.lb-street,.lb-street::before,.lb-street::after{animation:none}.go-live .dot{animation:none}.ppc img{transition:none}}
 /* a phone held upright: you on the stand on top, the choices under, the two ways to play at the bottom */
 @media (max-aspect-ratio:4/5){
   .loading.lob .ld{gap:12px}
   .lobby,.lobby.back{grid-template-columns:1fr;align-items:start}
-  .lb-mid{order:-1}.lb-stage{height:34vh;min-height:220px}
+  .lb-mid{order:-1}.lb-stage{height:34vh;min-height:220px}.lobby.back .lb-stage{min-height:38vh}
   .ppl{grid-template-columns:repeat(6,1fr);max-width:none}
 }
 @media (max-height:520px){
@@ -830,6 +841,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
   </div>
 </div>
 <div class="loading" id="loading">
+  <div class="lb-street" id="lbStreet" hidden aria-hidden="true"></div><div class="lb-shade" id="lbShade" hidden aria-hidden="true"></div>
   <div class="ld">
     <h1><span class="a">NAIJA</span><span class="b">STREETS</span><span class="c">LAGOS · MUSHIN</span></h1>
     <p>Ride okada, jump inside danfo, dodge the potholes and run your hustle on the streets of Lagos.</p>
@@ -845,11 +857,11 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
         <div class="ppl" id="ppl" role="group" aria-label="Pick your person" hidden></div>
         <div class="pshape" id="pshape" role="group" aria-label="Body shape" hidden></div>
         <div class="pshape pskin" id="pskin" role="group" aria-label="Skin colour" hidden></div>
-        <p class="pnote">Man or woman can’t change later. Your first clothes are free: pick them under the stand.</p>
+        <p class="pnote">Man or woman can’t change later. Your first clothes are free: pick them below.</p>
       </section>
       <div class="lb-mid">
       <figure class="lb-stage" id="stage">
-        <canvas id="stageCv" aria-label="The person you picked, standing on a stand"></canvas>
+        <canvas id="stageCv" aria-label="The person you picked, standing on a Lagos street at night"></canvas>
         <figcaption id="stageCap">Pick man or woman to start</figcaption>
       </figure>
       <div class="lb-fits" id="fits" role="group" aria-label="Clothes" hidden></div>
@@ -889,7 +901,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=361d10f065"; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=780f2507d7"; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
