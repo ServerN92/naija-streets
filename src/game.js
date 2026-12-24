@@ -480,9 +480,13 @@ function dropCopy(t){ t.onUpdate=null; const im=t.image; if(!im||im===STUB) retu
   if(im instanceof HTMLCanvasElement){ im.width=im.height=0; } else if(im.close){ try{ im.close(); }catch(e){} } else if(im instanceof HTMLImageElement){ im.removeAttribute('src'); } }
 // people's packed (KTX2) pictures: the same, but only once the lobby's stand and portrait renderers are gone (they draw
 // the same people from their own copy); pictures the main renderer took during the lobby are let go when you enter
+const lobbyUp=()=>!!(PORTRAIT||STAGE.R);
+// a person's plain pictures (webp): kept the same way, or the main renderer lets go of them before the lobby has drawn them and the skin turns black on a phone
+function dropLate(t){ if(GAME_ON&&!lobbyUp()) dropCopy(t); }
+function keepForLobby(t){ if(t&&t.onUpdate===dropCopy){ t.onUpdate=dropLate; MIPS.push(new WeakRef(t)); } }
 const MIPS=[]; const EMPTY8=new Uint8Array(0);
 function dropMips(t){ if(!(GAME_ON&&!PORTRAIT&&!STAGE.R)) return; t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; }
-function sweepMips(){ if(PORTRAIT||STAGE.R) return; let k=0; for(const w of MIPS){ const t=w.deref(); if(!t||t.onUpdate!==dropMips) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture){ t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; } else MIPS[k++]=w; } MIPS.length=k; }
+function sweepMips(){ if(PORTRAIT||STAGE.R) return; let k=0; for(const w of MIPS){ const t=w.deref(); if(!t||(t.onUpdate!==dropMips&&t.onUpdate!==dropLate)) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture&&t.onUpdate===dropLate) dropCopy(t); else if(p&&p.__webglTexture){ t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; } else MIPS[k++]=w; } MIPS.length=k; }
 function capTexture(t){ if(t&&t.isCompressedTexture&&isTouch&&!t._capped&&typeof WeakRef!=='undefined'){ t._capped=true; t.onUpdate=dropMips; MIPS.push(new WeakRef(t)); return; }
   if(!t||t.isCompressedTexture||t.isCanvasTexture||t._capped) return; t._capped=true; const im=t.image; if(!im) return;
   if(isTouch&&!t.onUpdate) t.onUpdate=dropCopy;
@@ -7163,7 +7167,8 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     add('idle',fi||mv('v2_idle')); add('walk',fw||mv(P.f?'v2_fwalk':'v2_walk')); add('run',fr||mv('v2_run')); add('jump',mv(P.f?'v2_fjump':'v2_jump')); if(!P.f) add('walk2',mv('v2_swagger')); else if(fc) add('walk2',fc);
     if(P.f) for(const [a,b] of [['start_walk','f_start_walk'],['lie','f_lie'],['fight_idle','f_fight_idle']]) if(clips[b]){ clips[a]=clips[b]; off[a]=off[b]; }   // women stand, fall and fight like women
     if(!clips.idle||!clips.walk) throw new Error('moves missing for '+id);
-    tpl.updateMatrixWorld(true); for(const m of ch.mats) if(m.map) renderer.initTexture(m.map);
+    tpl.updateMatrixWorld(true); if(STAGE.R||PORTRAIT) for(const m of ch.mats) for(const k of ['map','normalMap']) keepForLobby(m[k]);
+    for(const m of ch.mats) if(m.map) renderer.initTexture(m.map);
     await precompile(tpl);
     return V2.casts[id]={tpl,clips,off,y0:0,sc:1,f:P.f,idle0:'idle',v2:true,mx:!!P.mx,shape:!!P.shape,info:D,meta:ch.meta,wv:P.f?(fw?1.61:.93):1.77,rv:P.f?(fr?4.9:4.2):4.7,w2v:P.f?.97:.92,npc:{clips:nclips,off:noff}};
   })().catch(e=>{ console.warn('person '+id+' could not load',e); delete V2.job[id]; return null; })); }
@@ -13446,33 +13451,44 @@ loadTxt.textContent='Lagos is ready.'; loadBar.style.width='100%';
 const eb=$('#enterBtn');
 // ---- the lobby (the start page): who you are on the left, you on the danfo stand in the middle (the stand from Blender:
 // tools/blender_stage.py), the two ways to play on the right. The stand has its own little renderer, gone when you enter.
-const STAGE={R:null,sc:null,cam:null,ped:null,body:null,mx:null,ry:-.45,drag:null,idle:0,id:'',k:-1,seq:0};
-const STAGE_TOP=.252;   // the concrete top of the stand: the feet go here
+/* You, on a wet Lagos street at night. The street is one picture (assets/ui/street.webp, made in Blender with the camera of STAGE.cam),
+   moved so its horizon and road meet the ones of this camera; you, your shadow and your reflection on the road are live. */
+const STAGE={R:null,sc:null,cam:null,ped:null,body:null,mx:null,ry:0,drag:null,idle:0,id:'',k:-1,seq:0,T:0,act:null,name:'',next:7,spin:0,walk:0,flash:0,off:0,came:false};
+const STAGE_MOVES={m:['hail','dance_1','phone','talk','dance_salsa'],f:['sassy','hail','dance_salsa','phone','dance_1']}, STAGE_CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function stageInit(){ const cv=$('#stageCv'); if(!cv||STAGE.R) return;
   try{ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'}); R.setPixelRatio(Math.min(devicePixelRatio||1,2)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=renderer.toneMapping; R.toneMappingExposure=1.05;
     R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
-    const sc=new THREE.Scene(), hemi=new THREE.HemisphereLight(0xc8d0ff,0x3a2a1e,1.15), key=new THREE.DirectionalLight(0xffd7a8,2.6), rim=new THREE.DirectionalLight(0x8fb2ff,1.8), fill=new THREE.DirectionalLight(0xffffff,.45);
-    key.position.set(1.1,4,2.4); key.castShadow=true; key.shadow.mapSize.set(1024,1024); Object.assign(key.shadow.camera,{left:-1.2,right:1.2,top:2.3,bottom:-.4,near:.5,far:9}); key.shadow.bias=-.0005; key.shadow.normalBias=.02;
-    rim.position.set(-1.6,2.2,-2.4); fill.position.set(-2,1,3); sc.add(hemi,key,rim,fill);
-    const sh=document.createElement('canvas'); sh.width=sh.height=128; const g=sh.getContext('2d'), gr=g.createRadialGradient(64,64,6,64,64,62); gr.addColorStop(0,'rgba(0,0,0,.6)'); gr.addColorStop(.6,'rgba(0,0,0,.22)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,128,128);
-    const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=-.004; sc.add(blob);
+    R.autoClear=false;
+    // warm bulbs in front, the pink sign on one side, cold night on the other: the edges of the person stand off the dark street
+    const sc=new THREE.Scene(), hemi=new THREE.HemisphereLight(0xa9b4e8,0x4a3020,1.25), key=new THREE.DirectionalLight(0xffd2a0,2.9), rim=new THREE.DirectionalLight(0xff4f9a,4.2), rim2=new THREE.DirectionalLight(0x5fa8ff,4.6), fill=new THREE.DirectionalLight(0xfff0e0,.7), flash=new THREE.PointLight(0xffc861,0,6);
+    key.position.set(1.3,3.6,3.2); key.castShadow=true; key.shadow.mapSize.set(1024,1024); Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:2.4,bottom:-1.2,near:.5,far:10}); key.shadow.bias=-.0006; key.shadow.normalBias=.03; key.shadow.radius=5;
+    rim.position.set(2.6,1.9,-2.3); rim2.position.set(-2.6,2.3,-2.1); fill.position.set(-1.6,1.2,4); flash.position.set(0,1.2,1.5); const low=new THREE.DirectionalLight(0xffc49a,.9); low.position.set(.3,-1.1,2.6); sc.add(hemi,key,rim,rim2,fill,flash,low); STAGE.fl=flash;   // (low: the light the wet road throws back)
+    const sh=document.createElement('canvas'); sh.width=sh.height=128; const g=sh.getContext('2d'), gr=g.createRadialGradient(64,64,4,64,64,62); gr.addColorStop(0,'rgba(0,0,0,.75)'); gr.addColorStop(.45,'rgba(0,0,0,.3)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,128,128);
+    const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.95),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.002;
+    const road=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:.45,depthWrite:false})); road.rotation.x=-Math.PI/2; road.receiveShadow=true; const gnd=new THREE.Group(); gnd.add(blob,road); sc.add(gnd); STAGE.gnd=gnd; STAGE.blob=blob;
+    // after the upside-down drawing of you: this sheet thins it out, less and less the deeper it goes
+    STAGE.fade=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{y0:{value:-.8}},vertexShader:'varying float y; void main(){ y=position.y; gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float y0; varying float y; void main(){ gl_FragColor=vec4(0.,0.,0.,.62*clamp(1.-(y0-y)*1.5,.1,1.)); }',transparent:true,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcAlphaFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.SrcAlphaFactor})); STAGE.fade.frustumCulled=false; STAGE.fsc=new THREE.Scene(); STAGE.fsc.add(STAGE.fade);
     STAGE.R=R; STAGE.sc=sc; STAGE.cam=new THREE.PerspectiveCamera(24,1,.1,30); STAGE.cam.layers.enableAll();   // (the people live on their own layers)
-    GLL.load('assets/models/stage.glb',gl=>{ if(!STAGE.sc) return; const p=gl.scene; p.traverse(o=>{ if(o.isMesh){ o.receiveShadow=true; o.castShadow=true; } }); STAGE.ped=p; STAGE.sc.add(p); },undefined,()=>{});
+addEventListener('pointermove',e=>{ STAGE.px=e.clientX/innerWidth-.5; STAGE.py=e.clientY/innerHeight-.5; },{passive:true});
     // turn it with a finger or the mouse
     cv.addEventListener('pointerdown',e=>{ STAGE.drag={x:e.clientX,ry:STAGE.ry}; try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
     cv.addEventListener('pointermove',e=>{ if(STAGE.drag) STAGE.ry=STAGE.drag.ry+(e.clientX-STAGE.drag.x)*.012; });
-    const up=()=>{ if(STAGE.drag){ STAGE.drag=null; STAGE.idle=2.5; } }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    const up=()=>{ if(STAGE.drag){ STAGE.drag=null; STAGE.idle=2.5; STAGE.ry=Math.atan2(Math.sin(STAGE.ry),Math.cos(STAGE.ry)); } }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
   }catch(e){ console.warn('stage',e); STAGE.R=null; } }
+function stagePlay(n,fade=.35,once=false){ const S=STAGE, C=S.C, k=C&&(C.clips[n]||C.clips.idle); if(!k||!S.mx) return; const a=S.mx.clipAction(k); a.reset(); a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity); a.clampWhenFinished=true; a.play(); if(S.act&&S.act!==a){ a.crossFadeFrom(S.act,fade,false); } S.act=a; S.name=C.clips[n]?n:'idle'; S.left=once?Math.min(k.duration,6.5):0; }
+function stageSpin(){ if(STAGE_CALM) return; STAGE.spin=1; STAGE.flash=1; }   // a quick turn and a flash of light: new person, new clothes
 function stageCap(t,hideAfter){ const c=$('#stageCap'); c.textContent=t; c.hidden=!t; clearTimeout(stageCap.t); if(hideAfter) stageCap.t=setTimeout(()=>{ c.hidden=true; },hideAfter); }
 function stageShow(id,k){ const my=++STAGE.seq; STAGE.id=id; STAGE.k=k;
   if(!id){ stageClear(); stageCap('Pick man or woman to start'); return; }
   if(STAGE.body&&STAGE.shown!==id){ stageClear(); }   // the last person steps down at once, so it is clear another one is coming
   if(!STAGE.body) stageCap('Getting ready…');
   loadV2(id).then(C=>{ if(my!==STAGE.seq||!STAGE.sc) return; if(!C){ stageCap('This one no load. Pick another.'); return; }
-    stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); inner.position.y=STAGE_TOP;   // (fitsRow puts a new player's pick on)
+    stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k);   // (fitsRow puts a new player's pick on)
     inner.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; } });
-    const cl=C.clips&&C.clips[C.idle0]; if(cl){ STAGE.mx=new THREE.AnimationMixer(inner); STAGE.mx.clipAction(cl).play(); }
-    STAGE.sc.add(inner); STAGE.body=inner; STAGE.shown=id; stageCap('Drag to turn',2600); fitsRow(id,C); }).catch(()=>{ if(my===STAGE.seq) stageCap('This one no load. Pick another.'); }); }
+    STAGE.C=C; STAGE.act=null; STAGE.name=''; STAGE.mx=new THREE.AnimationMixer(inner); STAGE.mi=0;
+    // the first time you come walking up the road; the next person you pick turns to you
+    if(!STAGE.came&&!STAGE_CALM&&C.clips.walk){ STAGE.came=true; STAGE.walk=4.4; stagePlay(C.clips.walk2?'walk2':'walk',0); STAGE.off=C.off[STAGE.name]||0; } else { stagePlay('idle',0); STAGE.off=C.off.idle||0; stageSpin(); } STAGE.next=5;
+    STAGE.ry=0; STAGE.sc.add(inner); STAGE.body=inner; STAGE.shown=id; stageCap('Drag to turn',2600); fitsRow(id,C); }).catch(()=>{ if(my===STAGE.seq) stageCap('This one no load. Pick another.'); }); }
 // ---- the clothes strip under the stand: every outfit your person has (shoes come with each). A new player picks any one
 // to start in, free (their first set of clothes); after that the rest are bought at the boutique, but you can still try
 // them on here and see yourself turn. Someone who already plays swaps between the clothes they own.
@@ -13481,27 +13497,28 @@ let STAGE_FIT=-1;   // a new player's chosen starting outfit (the index in their
    neck to the thighs, one outfit a frame, and is back in what they had on before the screen shows it. Kept, so it is done once. */
 const FITPIC={done:{},seq:0};
 function fitPics(id,box){ const my=++FITPIC.seq, S=STAGE, todo=[...box.children]; const put=(b,u)=>{ const im=b.querySelector('img'); im.src=u; b.classList.add('pic'); };
-  const step=()=>{ if(my!==FITPIC.seq||!S.R||!S.body||S.shown!==id) return; let b=todo.shift(); while(b&&FITPIC.done[id+b.dataset.i]){ put(b,FITPIC.done[id+b.dataset.i]); b=todo.shift(); } if(!b) return;
+  const step=()=>{ if(my!==FITPIC.seq||!S.R||!S.body||S.shown!==id) return; if(S.walk>0) return void setTimeout(step,200); let b=todo.shift(); while(b&&FITPIC.done[id+b.dataset.i]){ put(b,FITPIC.done[id+b.dataset.i]); b=todo.shift(); } if(!b) return;
     try{ const cv=S.R.domElement; if(!cv.width||!cv.height){ todo.unshift(b); return void setTimeout(step,200); }
+      const ia=S.C.clips.idle&&S.mx.clipAction(S.C.clips.idle), calm=ia&&S.act&&S.act!==ia; if(calm){ S.act.setEffectiveWeight(0); ia.reset(); ia.play(); ia.setEffectiveWeight(1); S.mx.update(0); }   // the pictures show them standing still, not in the middle of a wave
       const on=box.querySelector('[aria-pressed="true"]'), back=on?+on.dataset.i:fitOf(id), ry=S.body.rotation.y, P=new THREE.Vector3(); let nk=1.5, hp=.95;
       S.body.traverse(o=>{ if(!o.isBone) return; if(/Neck$/.test(o.name)) nk=o.getWorldPosition(P).y; else if(/Hips$/.test(o.name)) hp=o.getWorldPosition(P).y; });
-      const top=nk+.075, bot=hp-.3, h=top-bot, cam=S.cam, fv=cam.fov, ped=S.ped&&S.ped.visible; C2.setOutfit(S.body,+b.dataset.i); S.body.rotation.y=.28; if(S.ped) S.ped.visible=false;
-      const d=h/2/Math.tan(THREE.MathUtils.degToRad(fv/2)); cam.aspect=cv.width/cv.height; cam.position.set(0,(top+bot)/2,d+.1); cam.lookAt(0,(top+bot)/2,0); cam.updateProjectionMatrix(); S.R.render(S.sc,cam);
+      const top=nk+.075, bot=hp-.3, h=top-bot, cam=S.cam, fv=cam.fov, bz=S.body.position.z; C2.setOutfit(S.body,+b.dataset.i); S.body.rotation.y=.28; S.body.position.z=0; S.gnd.visible=false; S.fl.intensity=0;
+      const d=h/2/Math.tan(THREE.MathUtils.degToRad(fv/2)); cam.aspect=cv.width/cv.height; cam.position.set(0,(top+bot)/2,d+.1); cam.lookAt(0,(top+bot)/2,0); cam.updateProjectionMatrix(); S.R.clear(); S.R.render(S.sc,cam);
       const c=document.createElement('canvas'); c.width=128; c.height=148; const w=Math.min(cv.width,cv.height*128/148); c.getContext('2d').drawImage(cv,(cv.width-w)/2,0,w,cv.height,0,0,128,148);
       FITPIC.done[id+b.dataset.i]=c.toDataURL('image/webp',.85); put(b,FITPIC.done[id+b.dataset.i]);
-      C2.setOutfit(S.body,back); S.body.rotation.y=ry; if(S.ped) S.ped.visible=ped; stageTick(0);
+      C2.setOutfit(S.body,back); S.body.rotation.y=ry; S.body.position.z=bz; S.gnd.visible=true; if(calm){ ia.stop(); S.act.setEffectiveWeight(1); } stageTick(0);
     }catch(e){ console.warn('outfit picture',e); return; } requestAnimationFrame(()=>setTimeout(step,30)); };
   setTimeout(step,250); }
 function fitsRow(id,C){ const box=$('#fits'); if(!box) return; box.textContent=''; const outs=(C&&C.meta&&C.meta.outfits)||[]; if(!outs.length){ box.hidden=true; return; }
   const fresh=!PROFILE, cur=fresh?(STAGE_FIT>=0&&STAGE_FIT<outs.length&&outs[STAGE_FIT].id!=='rags'&&outs[STAGE_FIT].id!=='police'?STAGE_FIT:-1):fitOf(id);
-  const tryOn=i=>{ if(STAGE.body) C2.setOutfit(STAGE.body,i); for(const b of box.children) b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'); };
+  const tryOn=i=>{ if(STAGE.body){ C2.setOutfit(STAGE.body,i); if(STAGE.ready) stageSpin(); } for(const b of box.children) b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'); };
   let first=-1;
   outs.forEach((o,i)=>{ if(o.id==='police'||(fresh&&o.id==='rags')) return; if(first<0) first=i;
     const own=!fresh&&owns(o.id), b=document.createElement('button'); b.type='button'; b.className='fitb'; b.dataset.i=i; const sw=o.sw||['#888','#666']; b.style.setProperty('--a',sw[0]); b.style.setProperty('--b',sw[1]||sw[0]);
     const ic=document.createElement('i'), nm=document.createElement('span'), sm=document.createElement('small'), pc=document.createElement('img'); pc.alt=''; ic.appendChild(pc); nm.textContent=o.name;
     if(fresh){ sm.textContent='Free to start'; b.classList.add('free'); } else if(own){ sm.textContent=o.id==='rags'?'Your old clothes':'Yours'; } else { sm.textContent=naira(CLOTH_PRICE[o.id]||8000)+' · boutique'; b.classList.add('lock'); }
     b.append(ic,nm,sm); b.setAttribute('aria-pressed',i===cur?'true':'false');
-    b.addEventListener('click',()=>{ tryOn(i);
+    b.addEventListener('click',()=>{ STAGE.ready=true; tryOn(i); STAGE.ready=false;
       if(fresh){ STAGE_FIT=i; stageCap(`${o.name}: yours, free. Drag to turn.`,2600); }
       else if(own){ V2.fit[id]=i; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} if(hero&&hero.cObj&&WARD.cur===id) C2.setOutfit(hero.cObj,i); stageCap('You don change.',2000); }
       else stageCap(`${o.name}: ${naira(CLOTH_PRICE[o.id]||8000)} at the bend-down boutique. Just trying it on.`,3200);
@@ -13514,13 +13531,29 @@ const mid=(b,smooth)=>{ const box=b.parentNode; box.scrollTo({left:b.offsetLeft-
 function stageClear(){ if(STAGE.body&&STAGE.sc) STAGE.sc.remove(STAGE.body); STAGE.body=null; if(STAGE.mx) STAGE.mx.stopAllAction(); STAGE.mx=null; const fb=$('#fits'); if(fb){ fb.hidden=true; fb.textContent=''; } }
 function stageTick(dt){ const S=STAGE; if(!S.R) return; const cv=S.R.domElement, w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return;
   const pr=S.R.getPixelRatio(); if(cv.width!==Math.round(w*pr)||cv.height!==Math.round(h*pr)) S.R.setSize(w,h,false);
-  // the stand (1.4 m across) and a person (up to 2 m, standing on the .25 m high stand, with big hair) always in the picture
-  const asp=w/h, half=Math.tan(THREE.MathUtils.degToRad(S.cam.fov/2)), d=Math.max(1.28/half,.86/(half*asp));
-  S.cam.aspect=asp; S.cam.position.set(0,1.41,d); S.cam.lookAt(0,1.11,0); S.cam.updateProjectionMatrix();
-  if(!S.drag){ if(S.idle>0) S.idle-=dt; else S.ry+=dt*.3; }
-  if(S.body) S.body.rotation.y=S.ry; if(S.ped) S.ped.rotation.y=S.ry;
-  if(S.mx) S.mx.update(dt); S.R.render(S.sc,S.cam); }
-function stageDone(){ const S=STAGE; if(!S.R) return; stageClear(); try{ S.R.dispose(); S.R.forceContextLoss(); }catch(e){} S.R=null; S.sc=null; S.ped=null; }
+  // a person up to 2 m with big hair or a gele, and their feet on the road, always in the picture
+  const asp=w/h, half=Math.tan(THREE.MathUtils.degToRad(S.cam.fov/2)), d=Math.max(1.56/half,.62/(half*asp)), px=STAGE_CALM?0:S.px||0, py=STAGE_CALM?0:S.py||0; S.T+=dt; S.mxs=(S.mxs||0)+(px-(S.mxs||0))*Math.min(1,dt*3); S.mys=(S.mys||0)+(py-(S.mys||0))*Math.min(1,dt*3);
+  S.cam.aspect=asp; S.cam.position.set(S.mxs*.5,1.38,d); S.cam.lookAt(0,.96,0); S.cam.updateProjectionMatrix(); stageStreet(cv,w,h,.5-.21/(d*half));
+  const B=S.body, C=S.C;
+  if(B&&C){ if(S.walk>0){ S.walk=Math.max(0,S.walk-dt*(S.name==='walk2'?C.w2v||.95:C.wv||1.6)*1.15); if(!S.walk){ stagePlay('hail',.35,true); if(S.name!=='hail') stagePlay('idle'); } }
+    else if(S.left>0){ S.left-=dt; if(S.left<=.4){ S.left=0; stagePlay('idle',.45); S.next=6+Math.random()*4; } }
+    else if(!STAGE_CALM&&!S.drag&&(S.next-=dt)<0){ const L=(STAGE_MOVES[C.f?'f':'m']).filter(n=>C.clips[n]); if(L.length) stagePlay(L[S.mi++%L.length],.45,true); S.next=8; }
+    S.off+=((C.off[S.name]||0)-S.off)*Math.min(1,dt*6); if(S.spin>0) S.spin=Math.max(0,S.spin-dt*1.25);
+    if(!S.drag){ if(S.idle>0) S.idle-=dt; else S.ry+=(-.12+Math.sin(S.T*.35)*.16-S.ry)*Math.min(1,dt*2.2); }   // faces you, and comes back to face you after you turn them
+    const q=S.spin, e=q*q*(3-2*q); B.rotation.y=S.ry-e*Math.PI*2; B.position.set(0,S.off,-S.walk); S.gnd.position.z=-S.walk; }
+  S.flash=Math.max(0,S.flash-dt*1.6); S.fl.intensity=S.flash*S.flash*26; S.gnd.visible=!!B;
+  if(S.mx) S.mx.update(dt); S.R.clear();
+  if(B){ const g=S.gnd.visible; S.gnd.visible=false; const y=B.position.y; B.scale.y=-1; B.position.y=-y; S.R.shadowMap.autoUpdate=false; if(S.skOf!==B){ S.skOf=B; S.bones=new Set(); B.traverse(o=>{ if(o.isSkinnedMesh) S.bones.add(o.skeleton); }); } B.updateMatrixWorld(true); for(const k of S.bones) k.update();   // (without a shadow pass three.js would draw the mirrored body with the last picture's bones)
+    S.R.render(S.sc,S.cam); B.scale.y=1; B.position.y=y; S.gnd.visible=g; S.R.shadowMap.autoUpdate=true;
+    const v=STAGE_V.set(0,0,-S.walk).project(S.cam); S.fade.material.uniforms.y0.value=v.y; S.R.render(S.fsc,S.cam); S.R.clearDepth(); }
+  S.R.render(S.sc,S.cam); }
+const STAGE_V=new THREE.Vector3();
+// the street picture behind everything: its camera saw 34 degrees with the horizon at 42% and you in the middle, so it lies exactly under this one
+function stageStreet(cv,w,h,hz){ const S=STAGE, el=S.st||(S.st=$('#lbStreet')); if(!el) return; const r=cv.getBoundingClientRect(), k=[r.left|0,r.top|0,w,h,innerWidth,innerHeight].join();
+  if(S.sk!==k){ S.sk=k; const cx=r.left+w/2, hy=r.top+h*hz, up=innerHeight>innerWidth, H=Math.max(h*1.438,Math.max(cx,innerWidth-cx),hy/.42,up?0:(innerHeight-hy)/.58)*1.05;   // (a phone held upright: the road fades into the dark under the buttons)
+    el.classList.toggle('up',up); Object.assign(el.style,{width:2*H+'px',height:H+'px',left:cx-H+'px',top:hy-H*.42+'px'}); }
+  if(!STAGE_CALM) el.style.transform=`translate3d(${(-S.mxs*16).toFixed(1)}px,${(-S.mys*8).toFixed(1)}px,0)`; }
+function stageDone(){ const S=STAGE; if(!S.R) return; stageClear(); try{ S.R.dispose(); S.R.forceContextLoss(); }catch(e){} S.R=null; S.sc=null; S.C=null; S.bones=S.skOf=null; S.st=null; $('#lbStreet')?.remove(); }
 const goHint=t=>{ $('#goHint').textContent=t||''; };
 // a new player: keep the profile and dress them (her body arrives in a moment)
 function makeMe(){ if(PROFILE) return; eb.makeProfile(); if(WARD.cur!==savedLook()){ rig.root.visible=false; applySavedLook(); setTimeout(()=>{ rig.root.visible=true; },12000); } }
@@ -13540,8 +13573,8 @@ function goSolo(){ const why=goWhy(); if(why==='wait'){ GO_PEND=goSolo; goHint('
 $('#soloBtn').addEventListener('click',goSolo);
 // ---- profile: the first time, you choose man or woman, your person (faces, no names), skin, and your name (kept on this device; man or woman can't change later)
 { const PF=$('#prof'), PN=$('#profName'), PNF=$('#profNameF'), PW=$('#pwho'), LB=$('#lobby'); let pickG=null, pickC=null, pickK=-1;
-  $('#loading').classList.add('lob'); LB.hidden=false; stageInit();
-  const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes under the stand to change.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
+  $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit();
+  const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes to change your look.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
   const ok=()=>{ eb.disabled=!(pickG&&pickC&&PN.value.trim().length>=2); if(!eb.disabled) goHint(''); };
   if(PROFILE){ who(); stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); }
   else { PF.hidden=false; PNF.hidden=false; eb.dataset.label='ENTER LAGOS'; eb.disabled=true; stageShow('',-1);

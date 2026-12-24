@@ -194,6 +194,8 @@ export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {})
       for (const k of ['map', 'normalMap']) if (m[k]) m[k].anisotropy = maxAniso;
       if (m.alphaTest > 0) { m.transparent = false; m.depthWrite = true; }
       m.emissive = m.map ? new THREE.Color(0xffffff) : m.color.clone(); m.emissiveMap = m.map || null; m.emissiveIntensity = 0; } });   // the game lifts dark bodies at night with a little emissive (plain cloth in its own colour)
+  root.traverse(o => { const c = o.isMesh && /_o\w~/.test(o.name + '|' + (o.material.name || '') + '|' + (o.parent ? o.parent.name : '')) && o.geometry.attributes.color; if (!c || c.soft) return; c.soft = true;   // the shade painted into the folds of clothes: half as dark, or it looks like dirt under the chest
+    for (let i = 0; i < c.count; i++) c.setXYZ(i, .5 + c.getX(i) * .5, .5 + c.getY(i) * .5, .5 + c.getZ(i) * .5); });
   root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || Array.isArray(m)) return;
     if (SKIN.test(m.name)) skinLook(m); else if (SCALP.test(m.name)) capLook(o); });
   return { root, meta, mats, info: skeletonInfo(root) };
