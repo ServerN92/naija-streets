@@ -4344,35 +4344,37 @@ const HANDLE={okada:{bar:[.222,1.113,.343],out:[-.55,0,1],r:.017,turn:1,near:.13
   danfo:{wheel:[1.657,1.24,-.44],R:.185,lean:-.85},bus:{wheel:[4.68,1.30,-.75],R:.23,lean:-.55},police:{wheel:[.79,1.24,-.42],R:.19,lean:-.5},
   tanker:{wheel:[2.682,1.641,-.432],R:.176,lean:.61},btruck:{wheel:[.55,1.172,-.384],R:.159,lean:.29},bthilux:{wheel:[.65,.86,-.337],R:.178,lean:.21},v_corolla:{wheel:[.585,.90,-.38],R:.189,lean:.23},v_ambulance:{wheel:[1.883,1.336,-.5],R:.15,lean:.44},v_f40:{wheel:[.393,.70,-.315],R:.155,lean:.57},v_rangerover:{wheel:[.35,1.231,-.408],R:.17,lean:.34}};
 const FIST=[[1.0,1.25,.75],[.45,.35,.5]];   // how far the finger joints and the thumb joints close
-const HANDS={v:null,G:null,B:null,base:null,st:9,slid:0,fix:null};
+const HANDS={v:null};   // yours; every other player online has one too (gripOn)
 const setWorldQ=(b,q)=>{ b.parent.getWorldQuaternion(_iq2); b.quaternion.copy(_iq2.invert().multiply(q)); b.updateMatrixWorld(true); };
 const turnWorld=(b,ax,a)=>{ const q=b.getWorldQuaternion(new THREE.Quaternion()); setWorldQ(b,q.premultiply(_iq.setFromAxisAngle(ax,a))); };
-function handsOff(){ if(HANDS.base) for(const [b,q] of HANDS.base) b.quaternion.copy(q); HANDS.v=HANDS.G=HANDS.B=HANDS.base=null; }
-function handsOn(v){ handsOff(); const G=HANDLE[v.c.skin]||null; if(!hero||!G||!v.c.hi) return; const B={}; hero.cObj.traverse(o=>{ if(o.isBone) B[o.name.replace(/^mixamorig:?/,'')]=o; });
-  for(const n of ['Spine','Spine1','Neck','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand']) if(!B[n]) return;
-  const base=new Map(); for(const n in B) if(/^(Spine1?|Neck)$|Arm$|Hand/.test(n)) base.set(B[n],B[n].quaternion.clone()); Object.assign(HANDS,{v,G,B,base,st:9,slid:0});
+function gripOff(H){ if(H.base) for(const [b,q] of H.base) b.quaternion.copy(q); H.c=H.G=H.B=H.base=null; }
+function handsOff(){ gripOff(HANDS); HANDS.v=null; }
+function handsOn(v){ handsOff(); if(hero&&gripOn(HANDS,v.c,hero.cObj,rig.root,hero.rest,v.steerVis)) HANDS.v=v; }
+function gripOn(HD,c,body,root,rest,st){ const G=HANDLE[c.skin]||null; if(!G||!c.hi) return false; const B={}; body.traverse(o=>{ if(o.isBone) B[o.name.replace(/^mixamorig:?/,'')]=o; });
+  for(const n of ['Spine','Spine1','Neck','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand']) if(!B[n]) return false;
+  const base=new Map(); for(const n in B) if(/^(Spine1?|Neck)$|Arm$|Hand/.test(n)) base.set(B[n],B[n].quaternion.clone()); Object.assign(HD,{c,root,G,B,base,st:9,slid:0});
   const X=new THREE.Vector3(1,0,0), Z=new THREE.Vector3(0,0,-1), q=new THREE.Quaternion(), odd=!B.RightHandMiddle1;   // (the first body has one bone for all the fingers, and a right hand built a quarter turn round)
-  HANDS.fix=odd?new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2):null;
-  for(const s of ['Left','Right']) for(const f of ['Index','Middle','Ring','Pinky','Thumb']) for(let i=1;i<4;i++){ const b=B[s+'Hand'+f+i]; if(!b) continue; const r=hero.rest&&hero.rest.get(b); if(r) b.quaternion.copy(r[1]); b.quaternion.multiply(q.setFromAxisAngle(odd&&s==='Right'?Z:X,FIST[f==='Thumb'?1:0][i-1])); }
-  handsPose(); }
+  HD.fix=odd?new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2):null;
+  for(const s of ['Left','Right']) for(const f of ['Index','Middle','Ring','Pinky','Thumb']) for(let i=1;i<4;i++){ const b=B[s+'Hand'+f+i]; if(!b) continue; const r=rest&&rest.get(b); if(r) b.quaternion.copy(r[1]); b.quaternion.multiply(q.setFromAxisAngle(odd&&s==='Right'?Z:X,FIST[f==='Thumb'?1:0][i-1])); }
+  gripPose(HD,st); return true; }
 // the arms are worked out again only when the bar has turned
-function handsPose(){ const {v,G,B,base}=HANDS; if(!G||!v.c.hi) return; const st=G.turn?v.steerVis:0; if(Math.abs(st-HANDS.st)<.002) return; HANDS.st=st;
+function gripPose(HD,bar){ const {c,G,B,base}=HD; if(!G||!c.hi) return; const st=G.turn?bar||0:0; if(Math.abs(st-HD.st)<.002) return; HD.st=st;
   for(const n of ['Spine','Spine1','Neck','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand']) B[n].quaternion.copy(base.get(B[n]));
-  v.c.g.updateMatrixWorld(true); const M=v.c.hi.matrixWorld, F=G.turn&&v.c.steerG?v.c.steerG.userData.frame.matrixWorld:M, dir=(x,y,z,m=M)=>new THREE.Vector3(x,y,z).transformDirection(m), fwd=dir(1,0,0), up=dir(0,1,0), right=dir(0,0,1);
+  c.g.updateMatrixWorld(true); const M=c.hi.matrixWorld, F=G.turn&&c.steerG?c.steerG.userData.frame.matrixWorld:M, dir=(x,y,z,m=M)=>new THREE.Vector3(x,y,z).transformDirection(m), fwd=dir(1,0,0), up=dir(0,1,0), right=dir(0,0,1);
   if(st) turnWorld(B.Spine,up,st*.5);   // the shoulders follow the bar
   const L=['Left','Right'].map((n,i)=>{ const s=i?1:-1, H={n,s,up:B[n+'Arm'],lo:B[n+'ForeArm'],hand:B[n+'Hand']}; let r=.013;
     if(G.bar){ H.P=new THREE.Vector3(G.bar[0],G.bar[1],G.bar[2]*s).applyMatrix4(F); H.T=dir(-G.out[0],-G.out[1],-G.out[2]*s,F); r=G.r; }
-    else { const a=.2, c=Math.cos(a), q=Math.sin(a), ux=Math.sin(G.lean), uy=Math.cos(G.lean), [x,y,z]=G.wheel; H.P=new THREE.Vector3(x+G.R*q*ux,y+G.R*q*uy,z+G.R*c*s).applyMatrix4(M); H.T=dir(c*ux,c*uy,-q*s); }
+    else { const a=.2, k=Math.cos(a), q=Math.sin(a), ux=Math.sin(G.lean), uy=Math.cos(G.lean), [x,y,z]=G.wheel; H.P=new THREE.Vector3(x+G.R*q*ux,y+G.R*q*uy,z+G.R*k*s).applyMatrix4(M); H.T=dir(k*ux,k*uy,-q*s); }
     const mid=B[n+'HandMiddle1'], k=mid?clamp(mid.getWorldPosition(_wv).distanceTo(H.hand.getWorldPosition(_wv2))/.124,.6,1.3):1; H.g=new THREE.Vector3(0,.088*k,.02*k+r); H.X=H.T.clone().multiplyScalar(s);   // the thumb side of the hand lies along the grip
     H.len=H.up.getWorldPosition(_wv).distanceTo(H.lo.getWorldPosition(_wv2))+_wv2.distanceTo(H.hand.getWorldPosition(_wv)); return H; });
   const place=(H,al)=>{ const a=al.clone().normalize(), d=clamp(a.dot(H.X),-1,1), b=Math.asin(Math.abs(d)), x=H.X.clone();   // a wrist bends about 40 degrees: past that the fist sits a little across the grip
     if(b>.7){ const k=Math.max(.7,b-.65); x.addScaledVector(a,-d).normalize().multiplyScalar(Math.cos(k)).addScaledVector(a,Math.sign(d)*Math.sin(k)); }
     const y=a.addScaledVector(x,-a.dot(x)).normalize(), z=new THREE.Vector3().crossVectors(x,y); H.q=new THREE.Quaternion().setFromRotationMatrix(_wm.makeBasis(x,y,z)); H.W=H.g.clone().applyQuaternion(H.q).negate().add(H.P); };
   for(let i=0;i<(G.max||22);i++){ let far=0; for(const H of L){ const S=H.up.getWorldPosition(new THREE.Vector3()); place(H,H.P.clone().sub(S)); far=Math.max(far,H.W.distanceTo(S)-H.len*.975); } if(far<=0) break;   // too far for these arms: sit a little closer (bikes), then lean towards it, eyes still on the road
-    if(!HANDS.slid&&G.bar){ HANDS.slid=1; rig.root.position.x+=Math.min(far*1.1,G.near||.08); rig.root.updateMatrixWorld(true); continue; }
+    if(!HD.slid&&G.bar){ HD.slid=1; HD.root.position.x+=Math.min(far*1.1,G.near||.08); HD.root.updateMatrixWorld(true); continue; }
     turnWorld(B.Spine,right,-.014); turnWorld(B.Spine1,right,-.014); turnWorld(B.Neck,right,.02); }
   for(const H of L){ const pole=H.up.getWorldPosition(new THREE.Vector3()).addScaledVector(right,H.s*(.45+Math.max(0,-st*H.s)*1.5)).addScaledVector(up,-.6).addScaledVector(fwd,-.1);
-    for(let i=0;i<3;i++){ ik2(H.up,H.lo,H.hand,H.W,pole); place(H,H.hand.getWorldPosition(new THREE.Vector3()).sub(H.lo.getWorldPosition(_wv))); } ik2(H.up,H.lo,H.hand,H.W,pole); if(HANDS.fix&&H.s>0) H.q.multiply(HANDS.fix); setWorldQ(H.hand,H.q); } }
+    for(let i=0;i<3;i++){ ik2(H.up,H.lo,H.hand,H.W,pole); place(H,H.hand.getWorldPosition(new THREE.Vector3()).sub(H.lo.getWorldPosition(_wv))); } ik2(H.up,H.lo,H.hand,H.W,pole); if(HD.fix&&H.s>0) H.q.multiply(HD.fix); setWorldQ(H.hand,H.q); } }
 function seatHero(v,idx=0){ handsOff(); if(v.type==='skate'&&hero&&v.c.hi){ const a=hero.act; heroQuiet(); a.car.stop(); a.idle.setEffectiveWeight(0); hero.w.idle=0; skPoses(true);   // feet on the deck, side-on like a skater
     v.c.g.add(rig.root); rig.root.position.set(0,skDeck(),0); rig.root.rotation.set(0,0,0); rig.root.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); skPose(0); return; }
   const st=(SEATS[v.type]||[])[idx]||(SEATS[v.type]||[])[0]; if(!st||!v.c.hi){ rig.root.visible=false; return; }
@@ -4708,7 +4710,7 @@ function syncCar(v,dt){ const c=v.c, fx=Math.cos(v.h), fz=-Math.sin(v.h), d2=(v.
   if(c.occ){ c.occ.visible=c.hi.visible&&d2<OCC_D*OCC_D&&!!v.ai; if(c.occ.visible&&v.type==='danfo') condWave(v,dt); }
   if(!near&&c.lo&&c.lo.children.length) return;
   for(const wh of c.wheels){ wh.spin.rotation.z-=v.speed*dt/(wh.r||c.def.r); if(wh.front&&!wh.bar) wh.piv.rotation.y=v.steerVis; }
-  if(c.steerG) c.steerG.userData.inner.rotation.y=v.steerVis*(BIKE[v.type]?.75:1.15); if(v===HANDS.v) handsPose(); }
+  if(c.steerG) c.steerG.userData.inner.rotation.y=v.steerVis*(BIKE[v.type]?.75:1.15); if(v===HANDS.v) gripPose(HANDS,v.steerVis); }
 // hit by a car: a slow knock pushes them over; a fast one lifts them off the bonnet, they turn in the air, land, bounce, roll and slide,
 // lie there holding themselves, then get up slowly. A second hard hit (or one at highway speed) kills
 function pedThrow(p,ux,uz,sp){ const k=clamp((sp-4)/15,0,1); p.tk={t:0,k,TA:.24+.42*k,H:.08+1.25*k,vx:ux*sp*(.42+.16*k),vz:uz*sp*(.42+.16*k),turn:k>.62?1:k>.3?.5:0,roll:k>.22?(MR()<.5?1:-1)*(k>.55?2:1):0,yaw:mrr(-.7,.7)*k,land:false}; p.vx=p.tk.vx; p.vz=p.tk.vz; }
@@ -13235,7 +13237,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:(LIFE.hair&&LIFE.hair[id])||''}; }, hair:(o,id,h)=>{ if(HAIRX) HAIRX.apply(o,id,h||null); }, tone:(o,id,k)=>toneBody(o,id,k),
   loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
-  seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
+  gripOn, gripOff, gripPose, restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
   myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>Q===QUAL.low?6:Q===QUAL.medium?10:16,
   getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },

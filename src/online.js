@@ -170,13 +170,14 @@ export function createOnline(api) {
     try { C = await api.loadCast(id); if (C) X = await api.moves(C); } catch (e) { C = null; }
     R.loading = false;
     if (!C || !X || RS.get(R.id) !== R || R.root) return;
-    const inner = api.clone(C.tpl); api.setOutfit(inner, R.f >= 0 ? R.f : 0); if (api.tone) api.tone(inner, id, R.k); if (R.h && api.hair) api.hair(inner, id, R.h);   // their skin tone, their hair
+    const inner = api.clone(C.tpl); R.rest = api.restOf ? api.restOf(inner) : null; api.setOutfit(inner, R.f >= 0 ? R.f : 0); if (api.tone) api.tone(inner, id, R.k); if (R.h && api.hair) api.hair(inner, id, R.h);   // their skin tone, their hair
     const root = new THREE.Group(); root.rotation.order = 'YXZ'; root.add(inner); root.visible = false; scene.add(root);
     let hips = null; inner.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (!hips && o.isBone && /Hips$/.test(o.name)) hips = o; });
     Object.assign(R, { cast: C, X, root, inner, hips, mixer: new THREE.AnimationMixer(inner), acts: {}, cur: null, cn: '', q: -1 });
   }
+  function letGo(R) { if (R.grip) { api.gripOff(R.grip); R.grip = null; } }   // hands off the handlebar or the steering wheel
   function dropBody(R) {
-    if (!R.root) return; if (R.root.parent) R.root.parent.remove(R.root);
+    if (!R.root) return; letGo(R); if (R.root.parent) R.root.parent.remove(R.root);
     R.mixer.stopAllAction(); R.mixer.uncacheRoot(R.inner); R.inner.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); });
     R.root = null; R.inner = null; R.mixer = null; R.cast = null; R.seat = false;
   }
@@ -218,11 +219,11 @@ export function createOnline(api) {
     scene.add(c.g); R.car = c; R.ck = k; R.seat = false; return c;
   }
   function dropCar(R) {
-    if (!R.car) return; if (R.root && R.root.parent === R.car.hi) { scene.add(R.root); R.root.position.set(0, 0, 0); R.root.rotation.set(0, 0, 0); R.mixer.stopAllAction(); R.cur = null; R.cn = ''; }
+    if (!R.car) return; if (R.root && R.root.parent === R.car.hi) { letGo(R); scene.add(R.root); R.root.position.set(0, 0, 0); R.root.rotation.set(0, 0, 0); R.mixer.stopAllAction(); R.cur = null; R.cn = ''; }
     scene.remove(R.car.g); R.car = null; R.ck = ''; R.seat = false;
   }
   function seat(R, type, c = R.car, idx = 0) {
-    const SL = api.seats(type) || [], st = SL[idx] || SL[0], k = R.X.clips.car; R.seatC = c; R.seatI = idx;
+    const SL = api.seats(type) || [], st = SL[idx] || SL[0], k = R.X.clips.car; R.seatC = c; R.seatI = idx; letGo(R);
     if (!st || !c.hi || !R.hips || !k) { R.root.visible = false; return; }
     R.mixer.stopAllAction(); const a = R.acts.car || (R.acts.car = R.mixer.clipAction(k));   // the end of getting in = sitting
     a.reset(); a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; a.setEffectiveWeight(1); a.play(); a.time = k.duration - .02; a.paused = true; R.mixer.update(0);
@@ -233,6 +234,7 @@ export function createOnline(api) {
     const hp = R.hips.getWorldPosition(new THREE.Vector3()); c.hi.worldToLocal(hp);
     R.root.position.set(st.x + RS_.x - hp.x, st.y + RS_.y - hp.y, st.z + RS_.z - hp.z + (!SL[idx] && idx ? -.9 : 0));
     R.seat = true; R.root.visible = true;
+    if (!idx && api.gripOn) { const H = {}; if (api.gripOn(H, c, R.inner, R.root, R.rest, 0)) R.grip = H; }   // the driver holds the bar or the wheel, like you do
   }
 
   // name tags and chat bubbles: little pictures that always face you
@@ -332,6 +334,7 @@ export function createOnline(api) {
       if (host && host.c && host.c.hi && R.root && R.mixer) {
         if (R.car) dropCar(R);
         if (!R.seat || R.seatC !== host.c || R.seatI !== hi || R.root.parent !== host.c.hi) seat(R, host.type || s.v, host.c, hi);
+        if (R.grip) api.gripPose(R.grip, host.steerVis);
         R.root.visible = R.seat; topY = s.y + 2.1;
       } else if (s.v) {   // in a motor or on an okada
         const c = useCar(R, s);
@@ -344,7 +347,7 @@ export function createOnline(api) {
         }
       } else {
         if (R.car) dropCar(R);
-        if (R.root && R.root.parent !== hold) { hold.add(R.root); R.root.rotation.set(0, 0, 0); if (R.seat && R.mixer) { R.mixer.stopAllAction(); R.cur = null; R.cn = ''; } R.seat = false; R.seatC = null; }
+        if (R.root && R.root.parent !== hold) { letGo(R); hold.add(R.root); R.root.rotation.set(0, 0, 0); if (R.seat && R.mixer) { R.mixer.stopAllAction(); R.cur = null; R.cn = ''; } R.seat = false; R.seatC = null; }
         if (R.root && R.mixer) {
           R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.root.rotation.set(0, s.r, 0);
           pose(R, s, dt);
