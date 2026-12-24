@@ -13,31 +13,32 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=361d10f065';
-import * as C2 from './char2.js?v=361d10f065';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=361d10f065';
-import { createPhone } from './phone.js?v=361d10f065';
-import { createGuide } from './guide.js?v=361d10f065';
+import * as CLOCK from './clock.js?v=7291fa9e0c';
+import * as C2 from './char2.js?v=7291fa9e0c';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=7291fa9e0c';
+import { createPhone } from './phone.js?v=7291fa9e0c';
+import { createGuide } from './guide.js?v=7291fa9e0c';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=361d10f065';
-import { createHair } from './hair.js?v=361d10f065';
-import { createFaces } from './face.js?v=361d10f065';
-import { createHome } from './home.js?v=361d10f065';
-import * as INTERIOR from './interior.js?v=361d10f065';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=361d10f065';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=361d10f065';
-import { createFarm } from './farm.js?v=361d10f065';
-import { createAnimals } from './animals.js?v=361d10f065';
-import { createNature } from './nature.js?v=361d10f065';
-import { createBusiness } from './business.js?v=361d10f065';
-import { createOnline } from './online.js?v=361d10f065';
-import { createPolice } from './police.js?v=361d10f065';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=361d10f065';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=361d10f065';
+import { createFootball } from './football.js?v=7291fa9e0c';
+import { createHair } from './hair.js?v=7291fa9e0c';
+import { createFaces } from './face.js?v=7291fa9e0c';
+import { createHome } from './home.js?v=7291fa9e0c';
+import * as INTERIOR from './interior.js?v=7291fa9e0c';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=7291fa9e0c';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=7291fa9e0c';
+import { createWorkRooms } from './work.js?v=7291fa9e0c';
+import { createFarm } from './farm.js?v=7291fa9e0c';
+import { createAnimals } from './animals.js?v=7291fa9e0c';
+import { createNature } from './nature.js?v=7291fa9e0c';
+import { createBusiness } from './business.js?v=7291fa9e0c';
+import { createOnline } from './online.js?v=7291fa9e0c';
+import { createPolice } from './police.js?v=7291fa9e0c';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=7291fa9e0c';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=7291fa9e0c';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='361d10f065';
+const BUILD='7291fa9e0c';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3707,7 +3708,7 @@ function updateEnv(dt,force=false){
   veil.material.color.copy(scene.fog.color); veil.material.opacity=Math.min(.86,w.haze*.74+w.rain*.42+w.storm*.28+Math.max(0,w.cloud-.5)*.35+0);   // (at night the dome of HEAV is there)  it used to tint the black sky a deep moonlit blue
   veil.visible=veil.material.opacity>.02&&mode!=='interior'; veil.position.copy(camera.position);
   renderer.toneMappingExposure=(Math.max(mixK('exp',dw,nw),LK.night.exp*lo)*(1-w.dim*.22*(1-Math.max(nw,lo)))+ENV.flash*.35)*PIC.b;   // (and how bright the player wants it)
-  if(mode==='interior'&&ROOM&&/^(let|hot)_/.test(ROOM.name||'')) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
+  if(mode==='interior'&&ROOM&&(ROOM.day||/^(let|hot)_/.test(ROOM.name||''))) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
   WU.sunDirection.value.copy(lightDir).normalize(); mixC(WU.waterColor.value,'water',dw,nw); WU.sunColor.value.setRGB(1-nw*.55,1-nw*.5,1-nw*.3).multiplyScalar(1-w.dim*.8);
   ENV.lamp=Math.max(mixK('lamp',dw,nw), dark>.55?2.4*(dark-.55)/.45:0); ENV.win=Math.max(mixK('win',dw,nw),dark*.9); ENV.sign=Math.max(mixK('sign',dw,nw),dark*.6);
   ENV.head=Math.max(mixK('head',dw,nw),dark*2); ENV.tail=Math.max(mixK('tail',dw,nw),dark*1.6); ENV.spot=Math.max(mixK('spot',dw,nw),dark*120); ENV.night=nw>.5;
@@ -7206,7 +7207,8 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
   })().catch(e=>{ console.warn('person '+id+' could not load',e); delete V2.job[id]; return null; })); }
 const fitOf=id=>{ const sv=V2.fit[id], C=V2.casts[id], n=C?C2.outfitCount(C.meta):id in WOMEN||id in MEN?11:4, rg=C&&C.meta&&C.meta.outfits?C.meta.outfits.findIndex(o=>o.id==='rags'):(n>10?10:-1), i=sv===undefined?rg:+sv; return i>=0&&i<n?i:0; };
 // Tunde, Amaka and Ada walk the streets too, each in one of their outfits
-const fitsOf=(C,ids)=>{ const outs=(C.meta&&C.meta.outfits)||[]; return (ids||[]).map(k=>outs.findIndex(o=>o.id===k)).filter(i=>i>=0); };
+// (only outfits whose clothes are really in this person's file: Tobi's has just his school clothes)
+const fitsOf=(C,ids)=>{ const outs=(C.meta&&C.meta.outfits)||[]; return (ids||[]).map(k=>outs.findIndex(o=>o.id===k)).filter(i=>i>=0&&(!C.tpl||C2.hasOutfit(C.tpl,i))); };
 // one of the women playing one of the city's parts (the mama, the lady in red ...), in that part's outfits
 function womanPart(id){ const c=CAST[id], C=V2.casts[c.as[0]]; if(!C) return false; if(PEOPLE.casts[id]) return true; const cl=C.npc.clips, fits=fitsOf(C,c.as[1]);
   PEOPLE.casts[id]={tpl:C.tpl,clips:cl,off:C.npc.off,y0:0,sc:1,f:C.f?1:0,v2:true,fits:fits.length?fits:[0],fit0:fits[0]||0,who:c.as[0],
@@ -9808,7 +9810,10 @@ let hotelPeek=0; function hotelPrefetch(dt){ if(!MYROOM.loading&&MANIFEST['asset
    police station, car showroom). Each loads the first time you go in. The models mark where things are (doors, the
    desk, beds, lamps, signs), so the game puts people, lights, words and the E spots there. */
 const INTS={}, INT_ENV={t:null};
-function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
+// the Central Bank, the police station and the EFCC are built by src/work.js, not downloaded
+const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
+async function workLoad(name){ const R=buildSimsRoom(name,await workKit().build(name)); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
+function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; if(isWorkRoom(name)) return I.p=workLoad(name).then(R=>I.room=R).catch(e=>{ console.warn('work room',name,e); I.p=null; throw e; }); const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
   I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=name==='int_cabin'; g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); const room=sims?buildSimsRoom(name,g):buildRoom(name,g); return (renderer.compileAsync?renderer.compileAsync(room.scene,camera).catch(()=>{}):Promise.resolve()).then(()=>{ I.room=room; return room; }); }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
 async function intGet(name,msg){ const I=INTS[name]; if(I&&I.room) return I.room; if(msg) toast(msg,4); busy=true; let R=null; try{ R=await intLoad(name); }catch(e){} busy=false; if(!R) toast('E no open now. Try again small time.'); return R; }
 function buildRoom(name,g){
@@ -9869,7 +9874,7 @@ function buildSimsRoom(name,g){
     const sx=b.max.x-b.min.x, sz=b.max.z-b.min.z, alongX=sx>=sz; return {o,cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,h:b.max.y-b.min.y,low:b.min.y<.3,alongX,len:Math.max(sx,sz),k:1}; });
   root.updateMatrixWorld(true);
   // walking: knee-to-head things block; floors and rugs don't
-  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_/.test(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
+  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_/.test(name)||isWorkRoom(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
   for(const o of solids){ const P=o.geometry.attributes.position, I=o.geometry.index, n=(I?I.count:P.count)/3, M=o.matrixWorld;
     for(let t=0;t<n;t++){ let ax=1e9,bx=-1e9,ay=1e9,by=-1e9,az=1e9,bz=-1e9;
       for(let k=0;k<3;k++){ a.fromBufferAttribute(P,I?I.getX(t*3+k):t*3+k).applyMatrix4(M); if(a.x<ax) ax=a.x; if(a.x>bx) bx=a.x; if(a.y<ay) ay=a.y; if(a.y>by) by=a.y; if(a.z<az) az=a.z; if(a.z>bz) bz=a.z; }
@@ -9888,7 +9893,7 @@ function buildSimsRoom(name,g){
   const signs={}; for(const [k,m] of Object.entries(MK)) if(/^(sign|plate)_/.test(k)) signs[k]=signAt(S,m,m.text||'','#1a1410','#e9c46a',{fog:false});   // name boards and door numbers
   const lights=[]; for(const [k,m] of Object.entries(MK)){ if(!/^light_/.test(k)) continue; const L=new THREE.PointLight(new THREE.Color(m.color||'#ffe0b0'),Math.min(40,(m.power||60)*(m.kind==='AREA'?.11:.3)),m.kind==='AREA'?11:6,1.7); L.position.set(m.x,m.y-.15,m.z); S.add(L); lights.push(L); }
   const lmUrl=`assets/models/${name}_lm.jpg`;
-  if(MANIFEST[lmUrl]){ const room=root.getObjectByName('ROOM'); new THREE.TextureLoader().load(lmUrl+'?v='+(AV[lmUrl]||MANIFEST[lmUrl]),t=>{ t.flipY=false; t.channel=1; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(4,maxAniso);
+  if(MANIFEST[lmUrl]&&!isWorkRoom(name)){ const room=root.getObjectByName('ROOM'); new THREE.TextureLoader().load(lmUrl+'?v='+(AV[lmUrl]||MANIFEST[lmUrl]),t=>{ t.flipY=false; t.channel=1; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(4,maxAniso);
       root.traverse(o=>{ if(!o.isMesh||/^VIEW_/.test(o.name)||!o.geometry.attributes.uv1) return; o.material=[].concat(o.material).map(m=>{ const e=m.emissive&&m.emissiveIntensity>0&&(m.emissive.r+m.emissive.g+m.emissive.b)>.05;
         const b=new THREE.MeshBasicMaterial({map:m.map,color:e?m.emissive.clone().multiplyScalar(Math.min(1.6,m.emissiveIntensity)):m.color,vertexColors:!!o.geometry.attributes.color,lightMap:e?null:t,lightMapIntensity:LM_K*(LM_ROOM[name]||1),transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:THREE.DoubleSide});
         b.userData.std=m; return b; }); if(o.material.length===1) o.material=o.material[0]; o.castShadow=false; o.receiveShadow=false; });
@@ -10020,10 +10025,11 @@ async function hotGet(key,make,msg){ key+=hotNight()?'_n':'_d'; let R=HOTR.cache
     HOTR.cache.set(key,R); if(HOTR.cache.size>3) for(const [k,O] of HOTR.cache) if(O!==ROOM&&O!==R&&!/^lift/.test(k)){ HOTR.cache.delete(k); O.scene.traverse(o=>{ if(o.isMesh&&/^(WALL_|PIECES)/.test(o.name)) o.geometry.dispose(); if(o.isDirectionalLight&&o.shadow.map) o.shadow.map.dispose(); }); break; } }
   catch(e){ console.warn('hotel room',key,e); R=null; } busy=false; if(!R) toast('The door no gree open. Try again small time.'); return R; }
 // the ride: you stand in the lift, the doors close, the floors pass on the little screen, ding, and you step out
-async function liftRide(from,to){ if(busy) return; const L=hotLook(H.cur), R=await hotGet(`lift_${L}`,k=>k.lift(L)); const arrive=()=>to?goFloor(to):enterLobbyFrom('lift'); if(!R) return arrive();
+async function liftRide(from,to){ if(busy) return; const L=hotLook(H.cur), R=await hotGet(`lift_${L}`,k=>k.lift(L)); const arrive=()=>to?goFloor(to):enterLobbyFrom('lift'); if(!R) return arrive(); liftGo(R,from,to,HOTELS[H.cur].name+' · lift',arrive); }
+function liftGo(R,from,to,label,arrive,ground='L'){
   if(!R.ride){ R.ride={}; const g=n=>R.scene.getObjectByName(n); R.ride.dl=g('LIFTDOOR_l'); R.ride.dr=g('LIFTDOOR_r'); R.ride.seam=g('SEAM'); R.cam={...R.cam,z1:1.75,y0:.9,y1:2.35}; R.camHit=(t,d,q)=>q; R.camDist=1.9; }
-  const A=R.ride, up=to>from, T=clamp(Math.abs(to-from)*1.05,1.7,4.4), name=f=>f?String(f):'L', show=t=>{ if(A.txt!==t){ A.txt=t; setSign(R.signs.sign_lift,t,'#120d08','#ff9a3a'); } }, doors=k=>{ const e=k*k*(3-2*k)*.56; A.dl.position.x=-.303-e; A.dr.position.x=.303+e; };
-  A.t=-.35; A.done=false; A.bell=false; doors(1); show(`${name(from)} ${up?'▲':'▼'}`); R.label=HOTELS[H.cur].name+' · lift';
+  const A=R.ride, up=to>from, T=clamp(Math.abs(to-from)*1.05,1.7,4.4), name=f=>f>0?String(f):f<0?'B':ground, show=t=>{ if(A.txt!==t){ A.txt=t; setSign(R.signs.sign_lift,t,'#120d08','#ff9a3a'); } }, doors=k=>{ const e=k*k*(3-2*k)*.56; A.dl.position.x=-.303-e; A.dr.position.x=.303+e; };
+  A.t=-.35; A.done=false; A.bell=false; doors(1); show(`${name(from)} ${up?'▲':'▼'}`); R.label=label;
   R.tick=dt=>{ if(A.done) return; A.t+=Math.min(dt,.1); const t=A.t, c=.9; if(t<c){ doors(1-clamp(t/c,0,1)); return; }
     if(t<c+T){ const p=(t-c)/T, e=p*p*(3-2*p), f=from+(to-from)*e; doors(0); show(`${name(Math.round(f))} ${up?'▲':'▼'}`); A.seam.position.y=((up?1-(f*2)%1:(f*2)%1))*2.4-.1; A.seam.visible=true; return; }
     if(!A.bell){ A.bell=true; A.seam.visible=false; show(name(to)); phoneBeep(1046,.25,.4); setTimeout(()=>phoneBeep(784,.35,.4),240); } const k=clamp((t-c-T-.25)/.8,0,1); doors(k); if(k>=1&&!busy){ A.done=true; arrive(); } };
@@ -10103,9 +10109,9 @@ function cellSheet(){ const N=2048, [c,g]=cv(N,N), R=mulberry32(4477), rr=(a,b)=
   g.fillStyle='#ffffff'; g.fillRect(512,1792,256,256);
   clip(768,1792,512,256,()=>{ g.fillStyle='#8b857a'; g.fillRect(768,1792,512,256); noise(768,1792,512,256,14,.18); for(let i=0;i<22;i++) blob(768+R()*512,1792+R()*256,rr(20,90),'36,28,18',rr(.12,.34)); });
   const t=tx(c,true,false,2048); t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping; return t; }
-function buildCells(R){ if(CELLW.on) return; CELLW.on=true; const S=R.scene, room=S.getObjectByName('ROOM'); if(!room) return;
+function buildCells(R){ if(CELLW.on) return; CELLW.on=true; const S=R.scene, room=S.getObjectByName('ROOM');
   // the old wing goes: everything behind the lobby wall
-  { S.updateMatrixWorld(true); const G=room.geometry, P=G.attributes.position, I=G.index, n=I?I.count:P.count, keep=[], v=new THREE.Vector3(); for(let i=0;i<n;i+=3){ let x=0,z=0,mx=0; const q=[0,1,2].map(k=>I?I.getX(i+k):i+k); let zs=[]; for(const k of q){ v.fromBufferAttribute(P,k).applyMatrix4(room.matrixWorld); x+=v.x/3; z+=v.z/3; zs.push(v.z); } if(x>-.005&&x<10.005&&z<-3.39&&z>-8.005&&Math.max(...zs)<-3.3) continue; keep.push(...q); } G.setIndex(keep); }
+  if(room){ S.updateMatrixWorld(true); const G=room.geometry, P=G.attributes.position, I=G.index, n=I?I.count:P.count, keep=[], v=new THREE.Vector3(); for(let i=0;i<n;i+=3){ let x=0,z=0,mx=0; const q=[0,1,2].map(k=>I?I.getX(i+k):i+k); let zs=[]; for(const k of q){ v.fromBufferAttribute(P,k).applyMatrix4(room.matrixWorld); x+=v.x/3; z+=v.z/3; zs.push(v.z); } if(x>-.005&&x<10.005&&z<-3.39&&z>-8.005&&Math.max(...zs)<-3.3) continue; keep.push(...q); } G.setIndex(keep); }
   const RECT={wa:[0,0,1024,768],wb:[1024,0,1024,768],fl:[0,768,768,768],ce:[768,768,768,768],st:[1536,768,256,512],fo:[1792,768,256,512],ra:[1536,1280,256,256],nw:[1792,1280,256,256],s0:[0,1536,512,256],s1:[512,1536,512,256],s2:[1024,1536,512,256],s3:[1536,1536,512,256],an:[0,1792,256,256],to:[256,1792,256,256],pl:[512,1792,256,256],co:[768,1792,512,256]};
   const pos=[], uv=[], col=[], idx=[], H=3.4, C=new THREE.Color(), LT=[[2,3.05,-5.7,1.5,.98,.52,2.5,-9,4.4],[8,3.05,-5.7,1.5,.98,.52,2.5,5.6,19],[5,3.2,-5.2,.6,.7,.78,1.5,-9,19],[5,3.2,-6.4,.6,.7,.78,1.5,-9,19],[2,2.6,-7.7,.75,.86,1,1.5,-9,4.2],[8,2.6,-7.7,.75,.86,1,1.5,5.8,19]], sm=(a,b,x)=>{ x=clamp((x-a)/(b-a),0,1); return x*x*(3-2*x); };
   const lit=(p,n)=>{ const o=[.13,.125,.13]; for(const L of LT){ if(p[0]<L[7]||p[0]>L[8]) continue; const dx=L[0]-p[0], dy=L[1]-p[1], dz=L[2]-p[2], d=Math.hypot(dx,dy,dz)||.01, k=Math.max(0,(dx*n[0]+dy*n[1]+dz*n[2])/d*.88+.12)*L[6]/(1+d*d*.62); o[0]+=k*L[3]; o[1]+=k*L[4]; o[2]+=k*L[5]; } let a=1; const x0=p[0]<4?0:p[0]>6?6:-9, x1=p[0]<4?19:p[0]>6?10:19; if(n[1]<.5) a*=.5+.5*sm(0,.55,p[1]); if(n[1]>-.5) a*=.72+.28*sm(0,.6,H-p[1]); if(Math.abs(n[2])<.5) a*=.55+.45*sm(0,.6,Math.min(p[2]+7.9,-3.4-p[2])); if(Math.abs(n[0])<.5) a*=.55+.45*sm(0,.6,Math.min(p[0]-x0,x1-p[0])); return o.map(q=>q*a); };
@@ -10156,14 +10162,27 @@ function buildCells(R){ if(CELLW.on) return; CELLW.on=true; const S=R.scene, roo
   // the officer on the passage
   let G2=null, wait=2, to=-7.0, fl=0; const up=R.update; R.update=dt=>{ up(dt); const h=ENV.hour, day=sm(5.8,8,h)*(1-sm(17.6,19.2,h)); for(const m of sky) m.material.color.setRGB(.02+.95*day,.03+1.05*day,.07+1.15*day); for(const m of sun) m.material.opacity=.34*day; fl-=dt; const k=fl<.12&&fl>0?.72:1; if(fl<-7) fl=MR()<.5?.12:-1; mat.color.setScalar(k); for(const m of halo) m.material.opacity=.55*k;
     if(!G2&&CROWD.J.police_m){ G2=mover('police_m','walk'); G2.root.position.set(5,.012,-3.7); S.add(G2.root); } if(G2){ const r=G2.root; if(wait>0){ wait-=dt; G2.set('mstand'); G2.tick(dt,.2); const face=player.x<5?-Math.PI/2:Math.PI/2; r.rotation.y=lerpA(r.rotation.y,face,Math.min(1,dt*2)); } else { const d=to-r.position.z, s=Math.min(Math.abs(d),dt*.95); r.position.z+=Math.sign(d)*s; r.rotation.y=lerpA(r.rotation.y,d>0?0:Math.PI,Math.min(1,dt*4)); G2.set('walk'); G2.tick(dt,.72); if(Math.abs(d)<.03){ to=to<-5?-3.8:-7.0; wait=2+MR()*5; if(JAIL.left>4&&MR()<.45) toast(mpick(['Officer: "Quiet for that cell!"','Officer: "Comot hand from the bars!"','Officer: "Your people never come? Sit down there."','Officer: "Who dey make noise? I go lock una food!"']),2.6); } } } }; }
-function setupPolice(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; try{ buildCells(R); }catch(e){ console.warn('cells',e); }
-  R.fill=R=>{ folk(R.scene,'police_m',M.officer,['idle_1','phone'],R.folk); const cast=['areaboy','baba','areaboy','schoolboy','areaboy','baba'];
-    ['a1','a2','a3','b1','b2','b3'].forEach((k,i)=>{ const m=M['inmate_'+k]; if(!m||(k==='a1'&&JAIL.left>0)) return; const pose=m.pose; folk(R.scene,cast[i],pose==='lie'?{...m,yaw:(m.yaw||0)+LIE_YAW}:{...m,y:0},pose==='stand'?['argue','talk','idle_1']:pose==='lie'?['lie']:['idle_2','idle_1','talk'],R.folk); }); };   // (the one on the mat lies down: he used to stand there with his top half in the wall)
+// somebody sitting on a chair, a bench or at a desk (typing) in a place of work
+function workSit(R,id,m,type,fit){ const cl=m&&PEOPLE.casts[id]&&(type?castType(id):castSit(id)); return cl?cbnPerson(R.scene,id,{x:m.x,z:m.z,yaw:m.yaw},cl,R.folk,fit||['jeans','tee_jeans','polo','kaftan','gown','office','senator']):null; }
+function setupPolice(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.9; try{ buildCells(R); }catch(e){ console.warn('cells',e); }
+  R.fill=R=>{ folk(R.scene,'police_m',M.officer,['idle_1','phone'],R.folk); cbnGuard(R.scene,M.officer_2,R.folk,true); const cast=['areaboy','baba','areaboy','baba','areaboy','baba'], off=cbnOffice(), any=townCasts(), cops=cbnCops();
+    ['a1','a2','a3','b1','b2','b3'].forEach((k,i)=>{ const m=M['inmate_'+k]; if(!m||(k==='a1'&&JAIL.left>0)) return; const pose=m.pose; folk(R.scene,cast[i],pose==='lie'?{...m,yaw:(m.yaw||0)+LIE_YAW}:{...m,y:0},pose==='stand'?['argue','talk','idle_1']:pose==='lie'?['lie']:['idle_2','idle_1','talk'],R.folk); });   // (the one on the mat lies down: he used to stand there with his top half in the wall)
+    ['desk_1','desk_2','desk_3','dpo'].forEach((k,i)=>{ const id=cops[i%Math.max(1,cops.length)]; if(id) workSit(R,id,M[k],true,['police']); });
+    ['wait_1','wait_2','wait_3'].forEach((k,i)=>{ const id=any[(i*7+2)%Math.max(1,any.length)]; if(id) workSit(R,id,M[k]); }); const s=off.find(i=>!PEOPLE.casts[i].f); if(s) workSit(R,s,M.suspect,false,['jeans','tee_jeans','polo']); };
   fillRoom(R);
-  R.spot(M.exit,'Go back outside',()=>leaveRoom(STATION.front),1.8);
+  R.spot(M.exit,'Go back outside',()=>leaveRoom(STATION.front),1.4);
   R.spot(M.counter,()=>starCount()>0?'Turn yourself in':'Talk to the officer',()=>{ if(starCount()>0){ toast('"Na you we dey find! Enter cell."',3); FIGHT.heat=0; enterJail(); return; }
-    toast(mpick(['Officer: "Wetin you wan report? Write your statement."','Officer: "Bail is free. Na our own you go settle."','Officer: "Move from my counter if you no get case."']),3.2); },1.6);
-  setSign(R.signs.sign_counter,'CHARGE ROOM','#13306b','#ffffff'); }
+    openMenu('CHARGE ROOM','Mushin police station',()=>[
+      {name:'Police work',sub:POLICE&&POLICE.duty&&POLICE.duty()?'You are on duty: your record, close for the day':'Join the police, or go on duty (play online)',btn:'OPEN',price:0,act(){ closeMenu(); if(POLICE&&POLICE.menu) setTimeout(()=>POLICE.menu(),120); else toast('Officer: "Play online first, then come back."',3); }},
+      {name:'Report a case',sub:'"Write your statement"',btn:'REPORT',price:0,act(){ closeMenu(); toast(mpick(['Officer: "Wetin you wan report? Write your statement."','Officer: "We go look into am. Drop your number."','Officer: "Biro no dey. You carry your own?"']),3.2); }},
+      {name:'Ask about bail',sub:'"Bail is free"',btn:'ASK',price:0,act(){ closeMenu(); toast(mpick(['Officer: "Bail is free. Na our own you go settle."','Officer: "Who you wan bail? Look the cell, call the name."']),3.2); }}]); },1.5);
+  R.spot(M.wanted,'Read the wanted board',()=>toast(starCount()>0?'Your own face dey the board! Comot here sharp sharp.':mpick(['WANTED: phone thieves of Ojuelegba. You no know any of them.','WANTED: "Scorpion", one-chance driver. Reward dey.','Eight faces. One of them resemble your landlord.']),3.2),1.3);
+  R.spot(M.dpo_talk,'Talk to the DPO',()=>toast(starCount()>0?'DPO: "Officer! Hold this person!"':mpick(['DPO: "My door is open to law-abiding citizens."','DPO: "Mushin is quiet today. Let us keep it so."','DPO: "If any officer collect money from you, come and tell me."']),3.4),1.3);
+  R.spot(M.case,'Look at the case board',()=>toast(mpick(['Red string everywhere: Oshodi, a yellow bus, a man with a cap…','The detectives are close to the one-chance gang.']),3),1.3);
+  R.spot(M.question,'Listen to the questioning',()=>toast(mpick(['Suspect: "Oga, I swear, I just dey pass!"','Suspect: "Na my brother phone. I fit explain."']),3),1.1);
+  R.spot(M.exhibits,'Look at the exhibits',()=>toast('Phones, laptops, cutlasses, bags of who-knows-what. All get number.',3),1.2);
+  R.spot(M.guns,'The gun rack',()=>toast('Locked with a big padlock. The officer dey look you.',2.6),1.0);
+  for(const [k,t,bg,fg] of [['sign_counter','CHARGE ROOM','#13306b','#ffffff'],['sign_bail','BAIL\nIS FREE','#e8e3d2','#b3221c'],['sign_friend','THE POLICE IS YOUR FRIEND','#13306b','#ffd23c'],['sign_cells','CELLS','#13306b','#ffffff'],['sign_dpo','D.P.O.','#13306b','#ffd23c'],['sign_cid','DETECTIVES','#13306b','#ffffff'],['sign_exh','EXHIBITS','#7a1512','#ffffff']]) setSign(R.signs[k],t,bg,fg); }
 // ---- on board the NAIJA AIR A350 (the cabin made in Blender: first class suites 1-2-1, economy 3-3-3): from a gate door
 let PLANE_GATE=null;
 async function boardPlane(gate){ if(busy) return; const R=await intGet('int_cabin','Boarding… find your seat.'); if(!R) return; PLANE_GATE=gate; setupCabin(R); R.label='NAIJA AIR flight';
@@ -10186,18 +10205,23 @@ const efcLoad=()=>EFCC_HQ.r?intLoad('int_efcc').catch(()=>null):Promise.resolve(
 async function enterEFCC(){ if(busy) return; const R=await intGet('int_efcc','Opening the EFCC office…'); if(!R) return; setupEfcc(R); R.label='EFCC · Lagos office';
   goRoom(R,'spawn',mpick(['EFCC office. "Good afternoon. Who you come see?"','EFCC office. Everybody dey look you like suspect.'])); }
 function setupEfcc(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks;
-  R.fill=R=>{ folk(R.scene,'efcc_m',M.officer,['idle_1','phone'],R.folk); if(M.officer) folk(R.scene,'efcc_f',{...M.officer,x:M.officer.x+2.4},['idle_2','idle_1'],R.folk);
+  R.fill=R=>{ folk(R.scene,'efcc_m',M.officer,['idle_1','phone'],R.folk); if(M.officer) folk(R.scene,'efcc_f',{...M.officer,x:M.officer.x+2.0},['idle_2','idle_1'],R.folk);
+    { const off=cbnOffice(), any=townCasts(), n=off.length; if(n){ for(let i=0;i<6;i++) if(i!==4) workSit(R,off[(i*3+1)%n],M['agent_'+i],true,['office','suit']); workSit(R,off.find(i=>PEOPLE.casts[i].f)||off[0],M.head,true,['suit','office']); } if(any.length){ workSit(R,any[3%any.length],M.wait_1); workSit(R,any[8%any.length],M.wait_2); workSit(R,PEOPLE.casts.p_femi?'p_femi':any[0],M.suspect); } }
     const cast=['areaboy','p_tunde','p_emeka','areaboy','p_femi','baba'];   // the yahoo boys in the cells
     ['a1','a2','a3','b1','b2','b3'].forEach((k,i)=>{ const m=M['inmate_'+k]; if(!m||(k==='a1'&&JAIL.left>0)) return; const id=PEOPLE.casts[cast[i]]?cast[i]:'areaboy', pose=m.pose; folk(R.scene,id,pose==='lie'?{...m,yaw:(m.yaw||0)+LIE_YAW}:{...m,y:0},pose==='stand'?['argue','talk','idle_1']:pose==='lie'?['lie']:['idle_2','idle_1','talk'],R.folk); }); };
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(EFCC_HQ.front),1.8);
   R.spot(M.counter,'Talk to the officer',()=>toast(mpick(['Officer: "Wetin you come do for EFCC? You wan report somebody?"','Officer: "Source of income? Joke. Na joke. Or no be joke?"','Officer: "If you get information about yahoo boys, write am here."','Officer: "Bail? Na for Bank app you go pay am."']),3.4),1.6);
-  for(const [k,t,bg,fg] of [['sign_counter','EFCC · LAGOS','#16181b','#f2c200'],['sign_poster','SAY NO TO\nCORRUPTION','#f4f2ea','#0b5d3b'],['sign_exhibit','EXHIBITS','#f2c200','#111111'],['sign_cells','DETENTION','#16181b','#f2f2ee']])
+  R.camDist=2.9; R.spot(M.cyber,'Watch the cyber crime team',()=>toast(mpick(['Analyst: "This account collect ₦40 million from 200 people. In one week."','The big screen follows the money: Lekki, Dubai, back to Lekki.','Analyst: "Dear customer, your BVN… we don hear this one before."']),3.4),1.3);
+  R.spot(M.exhibit,'Look at the seized things',()=>toast(mpick(['Bundles of ₦1000, laptops, twelve phones, a gold chain. All counted, all labelled.','The money for this table fit buy a duplex. Officer: "Shift back small."']),3.4),1.3);
+  R.spot(M.interview,'Listen to the interview',()=>toast(mpick(['"I be content creator, sir." Officer: "Which content?"','"The money na gift from my client." Officer: "What is the client\'s name?"']),3.2),1.2);
+  R.spot(M.head_talk,'Talk to the zonal head',()=>toast(mpick(['Zonal head: "Crime does not pay. We are always watching the money."','Zonal head: "Bring evidence, not gossip."']),3.2),1.2);
+  for(const [k,t,bg,fg] of [['sign_counter','EFCC · LAGOS','#16181b','#f2c200'],['sign_poster','SAY NO TO\nCORRUPTION','#f4f2ea','#0b5d3b'],['sign_exhibit','EXHIBITS','#f2c200','#111111'],['sign_cells','DETENTION','#16181b','#f2f2ee'],['sign_cyber','CYBER CRIME SECTION','#16181b','#f2c200'],['sign_int','INTERVIEW ROOM','#16181b','#f2f2ee'],['sign_head','ZONAL HEAD','#16181b','#f2c200']])
     if(R.signs&&R.signs[k]) setSign(R.signs[k],t,bg,fg); }
 // the cell when you are caught: the left cell of the station, with the other cell across the corridor
 function policeCell(R,ef=false){ const M=R.marks, a=M.cell_a, b={x0:Math.min(a.x0,a.x1),x1:Math.max(a.x0,a.x1),z0:Math.min(-a.y0,-a.y1),z1:Math.max(-a.y0,-a.y1)};
   // the cell bounds are in Blender numbers (x, y): turn them into game x, z
-  return {scene:R.scene,marks:M,free:R.free,label:ef?'EFCC detention · Lagos':'Cell · Mushin police station',camDist:2.6,exit:{x:1e9,z:1e9},cols:[],spots:[],cam:R.cam,camHit:R.camHit,nearFree:R.nearFree,
+  return {scene:R.scene,day:R.day,marks:M,free:R.free,label:ef?'EFCC detention · Lagos':'Cell · Mushin police station',camDist:2.6,exit:{x:1e9,z:1e9},cols:[],spots:[],cam:R.cam,camHit:R.camHit,nearFree:R.nearFree,
     bounds:{x0:b.x0+.35,x1:b.x1-.35,z0:b.z0+.35,z1:b.z1-.35},out:()=>ef&&EFCC_HQ.front?EFCC_HQ.front:STATION.front,
     move(nx,nz){ nx=clamp(nx,b.x0+.35,b.x1-.35); nz=clamp(nz,b.z0+.35,b.z1-.35); R.move(nx,nz); },
     update(dt){ R.update(dt); jailTick(dt); } }; }
@@ -10934,24 +10958,52 @@ const cbnCops=f=>Object.keys(PEOPLE.casts).filter(k=>{ const C=PEOPLE.casts[k]; 
 function cbnGuard(parent,at,list,f=false,clips=['idle_1','idle_2','idle_suit']){ const ids=cbnCops(f).length?cbnCops(f):cbnCops(); if(!at) return null;
   if(!ids.length) return folk(parent,PEOPLE.casts.police_m?'police_m':townCasts()[0],at,clips,list);
   const id=ids[(MR()*ids.length)|0], C=PEOPLE.casts[id], cl=clips.map(n=>C.clips[n]).find(Boolean)||C.clips[C.idle0]; return cbnPerson(parent,id,at,cl,list,['police']); }
-const cbnOffice=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&PEOPLE.casts[k].v2&&V2.casts[PEOPLE.casts[k].who||k]&&fitsOf(V2.casts[PEOPLE.casts[k].who||k],['office','suit']).length);
+const cbnOffice=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&k!=='schoolboy'&&PEOPLE.casts[k].v2&&V2.casts[PEOPLE.casts[k].who||k]&&fitsOf(V2.casts[PEOPLE.casts[k].who||k],['office','suit']).length);
 // sitting at the desk, typing: the sitting body with the arms and head of a typing pose
 function castType(id){ const C=PEOPLE.casts[id]; if(!C) return null; if(C._type) return C._type; const s=castSit(id); if(!s) return null; if(!V2.movesDone) return s;
   try{ const D=C2.skeletonInfo(C.tpl), dur=s.duration||2, keys=[], U=(f,x=0)=>[x,1,f];
     for(let i=0,t=0;t<=dur+1e-3;i++,t+=.16){ const a=(i%2?.06:-.05)*(.7+.6*Math.random()), b=-a; keys.push({t,d:{LeftArm:[.22,-.86,.42],LeftForeArm:[-.2,-.12+a,1],LeftHand:[-.1,-.3+a*2,1],RightArm:[-.22,-.86,.42],RightForeArm:[.2,-.12+b,1],RightHand:[.1,-.3+b*2,1],Neck:U(.22),Head:U(.16,i%9===0?.08:0)}}); }
     const P=C2.poseClip(D,'npc_typearm',keys,{loop:false}), re=/(LeftArm|RightArm|LeftForeArm|RightForeArm|LeftHand|RightHand|Neck|Head)\.quaternion$/;
     return C._type=new THREE.AnimationClip('npc_type',dur,s.tracks.filter(t=>!re.test(t.name)).concat(P.tracks.filter(t=>re.test(t.name)))); }catch(e){ console.warn('type',e); return C._type=s; } }
-async function enterCBN(){ if(busy) return; if(!MANIFEST['assets/models/int_cbn_hall.glb']){ toast('Security: "The banking hall dey under renovation. Come back later."',3); return; }
-  const R=await intGet('int_cbn_hall','Security is checking you in…'); if(!R) return; setupCbnHall(R); CBN.cleared=false; CBN.in=true;
+async function enterCBN(){ if(busy) return;
+  const R=await intGet('int_cbn_hall','Security is checking you in…'); if(!R) return; setupCbnHall(R); CBN.cleared=false; CBN.pass=false; CBN.in=true;
   goRoom(R,'spawn','Central Bank of Nigeria. Every visitor passes through security.'); }
 function cbnOut(){ const e=CBN.W&&CBN.W('enter'); CBN.in=false; leaveRoom(e?{x:e.x+Math.sin(e.yaw)*-1.6,z:e.z+Math.cos(e.yaw)*-1.6,ry:e.yaw+Math.PI}:STATION.front); if(CBN.box) setTimeout(cbnGiveBack,900); }
-function cbnLift(here){ const ding=()=>{ phoneBeep(1046,.25,.4); setTimeout(()=>phoneBeep(784,.35,.4),260); }, me=CBNO.me, staff=!!(me&&me.on);
-  openMenu('LIFT','Central Bank tower · choose a floor',()=>[
-    {name:'Ground floor',sub:'Banking hall · security · reception · way out',btn:here==='hall'?'HERE':'GO',price:0,act(){ closeMenu(); if(here==='hall') return; intGet('int_cbn_hall').then(R=>{ if(!R) return; setupCbnHall(R); ding(); goRoom(R,'lift_2','Ground floor.'); }); }},
-    {name:'12th floor',sub:staff?`Banking Supervision · your unit (${me.title})`:'Staff only · apply on the CBN app on your phone',btn:here==='office'?'HERE':staff?'GO':'STAFF',price:0,off:!staff&&here!=='office',act(){ closeMenu(); if(here==='office') return;
-      if(!staff){ toast(ON&&ON.signedIn?'Lift: "Staff card please." Only CBN staff go up. Apply on the CBN app on your phone.':'Lift: "Staff card please." Sign in and apply on the CBN app on your phone.',3.4); return; }
-      if(!MANIFEST['assets/models/int_cbn_office.glb']){ toast('The lift is under maintenance.',2.4); return; }
-      intGet('int_cbn_office','Going up…').then(R=>{ if(!R) return; setupCbnOffice(R); ding(); goRoom(R,'spawn',`12th floor · Banking Supervision. Good morning, ${me.title}.`); }); }}]); }
+// the floors of the tower: who may go up (staff; or a visitor with a pass from reception)
+const CBNF=[[20,'int_cbn_gov','20th floor',"The Governor's office",1],[12,'int_cbn_office','12th floor','Banking Supervision',0],[4,'int_cbn_canteen','4th floor','Staff canteen',1],[0,'int_cbn_hall','Ground floor','Banking hall · security · reception · way out',1],[-1,'int_cbn_vault','Basement','The vault: gold and new naira',0]];
+const cbnStaff=()=>!!(CBNO.me&&CBNO.me.on);
+function cbnLift(here){ openMenu('LIFT','Central Bank tower · choose a floor',()=>CBNF.map(([f,,name,what,vis])=>{ const ok=!f||cbnStaff()||(vis&&CBN.pass);
+  return {name,sub:what+(f===12&&cbnStaff()?` · your unit (${CBNO.me.title})`:ok?'':vis?" · staff, or a visitor's pass from reception":' · staff only: apply on the CBN app'),btn:f===here?'HERE':ok?'GO':'LOCKED',price:0,off:f===here,act(){ closeMenu(); if(f===here) return;
+    if(!ok){ toast(vis?'Lift: "Card please." Ask reception for a visitor\'s pass.':ON&&ON.signedIn?'Lift: "Staff card please." Apply on the CBN app on your phone.':'Lift: "Staff card please." Sign in and apply on the CBN app on your phone.',3.4); return; } cbnRide(here,f); }}; })); }
+async function cbnRide(from,to){ if(busy) return; const R=await intGet('int_cbn_lift'), F=CBNF.find(q=>q[0]===to); intLoad(F[1]).catch(()=>{}); const arrive=()=>cbnFloor(to); if(!R) return arrive(); liftGo(R,from,to,'Central Bank · lift',arrive,'G'); }
+async function cbnFloor(f){ const F=CBNF.find(q=>q[0]===f), R=await intGet(F[1]); if(!R){ const h=INTS.int_cbn_hall&&INTS.int_cbn_hall.room; if(h) goRoom(h,backOf(h.marks.lift_2)); return; } ({int_cbn_hall:setupCbnHall,int_cbn_office:setupCbnOffice,int_cbn_canteen:setupCbnCanteen,int_cbn_vault:setupCbnVault,int_cbn_gov:setupCbnGov})[F[1]](R);
+  goRoom(R,f?'spawn':backOf(R.marks.lift_2),f===12?`12th floor · Banking Supervision. Good morning, ${(CBNO.me&&CBNO.me.title)||'sir/ma'}.`:`${F[2]}. ${F[3].split(' · ')[0]}.`); }
+const cbnLifts=(R,f)=>{ for(const k of ['lift','lift_2']) R.spot(R.marks[k],'Take the lift',()=>cbnLift(f),1.0); };
+const cbnFloorSign=(R,t)=>setSign(R.signs.sign_floor,t,'#174a33','#e9d9a4');
+// the canteen on the 4th floor
+function setupCbnCanteen(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.9; R.label='Central Bank · canteen, 4th floor';
+  R.fill=R=>{ const off=cbnOffice(), any=townCasts(), n=off.length; const w=any.find(i=>PEOPLE.casts[i].f)||any[0]; for(const k of ['cook','cook_2']) folk(R.scene,PEOPLE.casts.mama&&k==='cook'?'mama':w,M[k],['talk','f_talk','idle_1'],R.folk);
+    if(n) for(let i=0,q=0;i<32;i+=3){ if(i===6) continue; workSit(R,off[(q++*3+2)%n],M['seat_'+i],false,['office','suit']); } if(n) cbnWalker(R,off[3%n],[[-7,.8,6],[-6.2,-2.3],[.4,-2.3,8],[4,-2.3,3],[-6.2,-2.3]]); };
+  fillRoom(R); cbnLifts(R,4); cbnFloorSign(R,'4TH FLOOR · CANTEEN');
+  R.spot(M.serve,()=>LIFE.eat<.12?'Canteen (your belly full)':'Buy food',()=>openMenu('STAFF CANTEEN',cbnStaff()?'Staff price: half':'Visitors welcome',()=>[['Jollof rice and chicken',2400,.9,18],['Pounded yam and egusi',2800,1,22],['Fried rice and plantain',2200,.85,16],['Beans and dodo',1400,.75,14],['Meat pie and Malt',1200,.4,8]].map(([name,p,e,h])=>({name,sub:LIFE.eat<.12?'Your belly full':'Hot, from the tray',price:cbnStaff()?p/2:p,off:LIFE.eat<.12,act(){ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${name}. Belle don full! Back to work.`,3); }}))),1.5);
+  R.spot(M.water,'Drink water',()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+4); toast('Cold water. Correct.',2); },1);
+  { const m=M.seat_6; if(m) R.spot(m,'Sit down',()=>{ if(HL.act) return; homeStart({kind:'sit',x:m.x,z:m.z,y:.46,yaw:m.yaw,at:{x:player.x,z:player.z}}); },1.0); }
+  setSign(R.signs.sign_canteen,'STAFF CANTEEN','#174a33','#e9d9a4'); setSign(R.signs.sign_menu,"TODAY'S FOOD\nJollof and chicken\nPounded yam, egusi\nFried rice, plantain\nBeans and dodo",'#1d1712','#f3e3c3');
+  R.tick=dt=>cbnWalkTick(R,dt); }
+// the vault in the basement: look, but do not touch
+function setupCbnVault(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.7; R.label='Central Bank · vault'; let warn=0;
+  R.fill=R=>{ R.vg=cbnGuard(R.scene,M.guard_v1,R.folk,false); cbnGuard(R.scene,M.guard_v2,R.folk,true); const off=cbnOffice(); if(off.length) workSit(R,off[1%off.length],M.counter_man,true,['office','suit']); };
+  fillRoom(R); cbnLifts(R,-1); cbnFloorSign(R,'BASEMENT'); setSign(R.signs.sign_vault,'VAULT · AUTHORISED STAFF','#7a1512','#ffffff');
+  const touch=what=>()=>{ warn++; if(warn>=2){ warn=0; phoneBeep(1900,.4,.5); toast('ALARM! Guards: "We talk am! Oya, out!" They walk you back upstairs.',4); cbnRide(-1,0); return; } phoneBeep(900,.2,.4); toast(`Guard: "Look am with eye, no touch ${what}! Next time we go carry you comot."`,3.6); };
+  R.spot(M.gold,'Touch the gold',touch('the gold'),1.3); R.spot(M.cash,'Touch the new naira',touch('the money'),1.3); }
+// the Governor's floor: the assistant in front, the big office behind
+function setupCbnGov(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.8; R.label="Central Bank · Governor's office, 20th floor";
+  R.fill=R=>{ const off=cbnOffice(), w=off.find(i=>PEOPLE.casts[i].f)||off[0]; if(w) workSit(R,w,M.pa,true,['office','suit']); };
+  fillRoom(R); cbnLifts(R,20); cbnFloorSign(R,'20TH FLOOR'); setSign(R.signs.sign_gov,'THE GOVERNOR','#174a33','#e9d9a4');
+  const isGov=()=>!!(CBNO.me&&CBNO.me.isGov);
+  R.spot(M.pa_talk,"Talk to the Governor's assistant",()=>{ const g=CBNO.me&&CBNO.me.gov; toast(isGov()?`Assistant: "Welcome back, Governor. ${(CBNO.me.queue||[]).length} letters are waiting for you."`:g?`Assistant: "Governor ${g} is not on seat. You can look round, but touch nothing."`:'Assistant: "The seat is empty. Maybe one day it will be yours. Apply on the CBN app."',3.6); },1.3);
+  R.spot(M.gov_desk,()=>isGov()?'Your desk, Governor':"The Governor's desk",()=>toast(isGov()?`Your desk. ${(CBNO.me.queue||[]).length} letters to read: open the CBN app on your phone.`:mpick(['A gold pen, a green blotter, a pile of files marked SECRET.','The chair is still warm. Better no sit down there.']),3.4),1.3);
+  { const m=M.sofa; R.spot(m,'Sit down',()=>{ if(HL.act) return; homeStart({kind:'sit',x:m.x-Math.sin(m.yaw)*.62,z:m.z-Math.cos(m.yaw)*.62,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z},soft:true}); },1.1); } }
 // people who walk about inside (visitors, a guard on patrol, staff going to the printer): a path of points, a wait at some
 // [x,z,wait]; at the end they go round again (or, 'jump', start again from the first point out of sight)
 function cbnWalker(R,id,pts,{fit=['office','suit'],speed=1.15,jump=false,guard=false}={}){ const C=PEOPLE.casts[id]; if(!C||!pts.length) return null;
@@ -10971,21 +11023,24 @@ function setupCbnHall(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M
     for(const k of ['receptionist','receptionist_2']){ const id=off.filter(i=>PEOPLE.casts[i].f)[k==='receptionist'?0:1]||off[0]||'suit_lady'; const C=PEOPLE.casts[id]; if(C) cbnPerson(R.scene,id,M[k],C.clips.f_talk||C.clips.idle_suit||C.clips[C.idle0],R.folk); }
     for(const k of ['wait_1','wait_2']){ const id=any[(MR()*any.length)|0], cl=id&&castSit(id); if(cl&&M[k]) cbnPerson(R.scene,id,{...M[k]},cl,R.folk,['senator','kaftan','gown','office','suit']); }
     // people about: staff and visitors in the hall, one coming in through security, a guard walking the line of the gates
-    cbnWalker(R,pick(off,1),[[-3,-15.4,5],[-6,-8],[-12.6,-4,7],[-4,-1],[6,-1],[10.4,-5.5,6],[6,-12],[3,-15.4,5]]);
-    cbnWalker(R,pick(off,4),[[9,-15.4,8],[8,-9],[1,-6],[-6,-1],[-12.4,-2.6,6],[-7,-10],[-9,-15.4,6]],{speed:1.05});
-    cbnWalker(R,pick(any,3),[[6.6,13.2,3],[6.6,12],[2,10.4,1],[2,7.4,2.5],[2.5,5.2],[2.5,2.6],[4,-1],[10.4,-4.4,8],[3,-15.4,3]],{fit:['senator','kaftan','gown','jeans','tee_jeans','polo'],jump:true,speed:1.1});
-    const cop=cbnCops(false)[0]||cbnCops()[0]; if(cop) cbnWalker(R,cop,[[-12,1.6,3],[12,1.6,3]],{guard:true,speed:.9}); };
+    cbnWalker(R,pick(off,1),[[-2,-9.8,5],[-3.6,-6.4],[-7.4,-2.6,7],[-3.6,-.6],[3.6,-.6],[8.6,-2.3,6],[3.6,-8],[2,-9.8,5]]);
+    cbnWalker(R,pick(off,4),[[6,-9.8,8],[3.4,-7.4],[-3.4,-5.4],[-7.4,-5.4,6],[-4,-8.6],[-6,-9.8,6]],{speed:1.05});
+    cbnWalker(R,pick(any,3),[[2.2,9.6,3],[2,8.4,1],[2,6.2,2.5],[2.2,4.4],[2.2,1.4],[4,-.6],[8.8,-3.6,8],[3.4,-7.4],[2,-9.8,3]],{fit:['senator','kaftan','gown','jeans','tee_jeans','polo'],jump:true,speed:1.1});
+    const cop=cbnCops(false)[0]||cbnCops()[0]; if(cop) cbnWalker(R,cop,[[-10.6,1.4,3],[2.9,1.4,3]],{guard:true,speed:.9}); };
   fillRoom(R);
   // out: the inner glass doors (the airlock behind them is the street)
-  for(const x of [-2.6,0,2.6]) R.spot({x,z:(M.spawn?M.spawn.z:12.8)+.75},'Leave the bank',()=>cbnOut(),.45);
+  for(const x of [-2.6,0,2.6]) R.spot({x,z:M.exit.z-.1},'Leave the bank',()=>cbnOut(),.45);
   R.spot(M.xray_put,'Put your things on the X-ray belt',()=>{ phoneBeep(520,.3,.25); toast('Your bag rolls through the X-ray. The officer watches the screen…',2.4); },1.2);
   R.spot(M.reception,'Talk to reception',()=>openMenu('RECEPTION','Central Bank of Nigeria · Visitors and staff',()=>[
     {name:'"I work upstairs"',sub:'Staff: your desk is on the 12th floor',btn:'OK',price:0,act(){ closeMenu(); const me=CBNO.me; toast(!CBN.cleared?'Receptionist: "Good morning. Please pass through security first."':me&&me.on?`Receptionist: "Good morning, ${me.title}! Lifts are at the back."`:'Receptionist: "Sorry, I don\'t have you on the staff list. Apply on the CBN app."',3); }},
+    {name:'"I am a visitor"',sub:CBN.pass?'You have your pass':'A pass for the canteen and the 20th floor',btn:CBN.pass?'DONE':'GET PASS',price:0,off:!!CBN.pass,act(){ closeMenu(); if(!CBN.cleared){ toast('Receptionist: "Please pass through security first."',3); return; } CBN.pass=true; phoneBeep(1320,.1,.3); toast('Receptionist: "Here is your visitor\'s pass. The canteen is on 4, the Governor\'s office on 20."',3.6); }},
     {name:'"I want a job here"',sub:'The CBN app on your phone',btn:'ASK',price:0,act(){ closeMenu(); toast('Receptionist: "All applications go through the CBN app on your phone. Write a good letter: the Governor reads every one."',3.6); }},
     {name:'"I want to see the Governor"',sub:'Maybe…',btn:'ASK',price:0,act(){ closeMenu(); const g=CBNO.me&&CBNO.me.gov; toast(g?`Receptionist: "Governor ${g} is a very busy person. Do you have an appointment?"`:'Receptionist: "The Governor\'s seat is empty for now. The Board runs the bank."',3.4); }}]),1.6);
-  for(const k of ['lift_1','lift_2','lift_3','lift_4']) R.spot(M[k],'Take the lift',()=>{ if(!CBN.cleared){ toast('Guard: "Oga, security first!"',2); return; } cbnLift('hall'); },1.5);
+  for(const k of ['lift_1','lift_2','lift_3','lift_4']) R.spot(M[k],'Take the lift',()=>{ if(!CBN.cleared){ toast('Guard: "Oga, security first!"',2); return; } cbnLift(0); },1.2);
+  for(const [k,t] of [['museum_1','Manillas: brass money from before the pound. One small one fit buy market.'],['museum_2','Old notes: the £1 of 1959 and the first naira of 1973.'],['museum_3','Kobo coins. Your grandfather bought bread with these.']]) R.spot(M[k],'Look at the old money',()=>toast(t,3.4),.8);
+  for(const [k,t,bg,fg] of [['sign_security','SECURITY CHECK · ALL VISITORS','#7a1512','#ffffff'],['sign_bank','CENTRAL BANK OF NIGERIA','#174a33','#e9d9a4'],['sign_lifts','LIFTS · B · G · 4 · 12 · 20','#174a33','#e9d9a4'],['sign_museum','MONEY MUSEUM','#174a33','#e9d9a4'],['sign_rates','TODAY\nUS dollar  ₦1,480\nPound  ₦1,960\nEuro  ₦1,690\nCFA  ₦2.6','#0d1512','#7fe0a0']]) setSign(R.signs[k],t,bg,fg);
   // the speed gates: not past them before the detector says you are clean
-  const base=R.move.bind(R), gz=M.gates?M.gates.z-.75:4.05;
+  const base=R.move.bind(R), gz=M.gates.z-.6;
   R.move=(nx,nz)=>{ if(!CBN.cleared&&nz<gz&&player.z>=gz){ if(T0-CBN.saidT>2.5){ CBN.saidT=T0; toast('Guard: "Oga! You no fit pass the gate like that. Go through the scanner."',2.6); } return; } base(nx,nz); };
   const dets=[M.scan?{x:M.scan.x,z:M.scan.z-1.4}:null,M.scan?{x:-M.scan.x,z:M.scan.z-1.4}:null].filter(Boolean);
   const tk=R.tick; R.tick=dt=>{ if(tk) tk(dt); cbnWalkTick(R,dt); if(!CBN.cleared) for(const p of dets) if(Math.abs(player.x-p.x)<.55&&Math.abs(player.z-p.z)<.45) cbnScan('hall'); }; }
@@ -10995,13 +11050,14 @@ function setupCbnOffice(R){ fillRoom(R); if(R.ready) return; R.ready=true; const
     const man=ids.find(i=>!PEOPLE.casts[i].f)||ids[0]; if(M.manager){ const cl=castType(man); if(cl) R.boss=cbnPerson(R.scene,man,M.manager,cl,R.folk,['suit','senator']); }
     const sec=ids.find(i=>PEOPLE.casts[i].f)||ids[0], C=PEOPLE.casts[sec]; if(C&&M.secretary) cbnPerson(R.scene,sec,M.secretary,C.clips.f_talk||C.clips.idle_suit||C.clips[C.idle0],R.folk);
     // two of the staff on their feet: to the printer and the water cooler, to the meeting room and back
-    cbnWalker(R,ids[(ids.length*rnd())|0],[[200.5,1,2],[206.6,8.8,7],[200,1],[188.2,8.6,6],[196,1],[200.5,1,4]]);
-    cbnWalker(R,ids[(ids.length*rnd())|0],[[204,1,5],[192.5,1],[192.5,-6.4,9],[192.5,1],[185.6,1,4],[204,1,3]],{speed:1.05});
+    cbnWalker(R,ids[(ids.length*rnd())|0],[[1.8,.4,2],[2.6,6.2,7],[1.8,.4],[-8.2,.6],[-8.2,-5.5],[-9.9,-4.6,6],[-8.2,-5.5],[-8.2,.6],[1.8,.4,4]]);
+    cbnWalker(R,ids[(ids.length*rnd())|0],[[2.6,-.6,5],[3.6,-1.4],[5.6,-1.4,9],[3.6,-1.4],[-8.4,-.6],[-11,-.2,4],[-8.4,-.6],[2.6,-.6,3]],{speed:1.05});
     R.count=n; };
   fillRoom(R);
-  for(const k of ['lift','lift_2']) R.spot(M[k],'Take the lift',()=>cbnLift('office'),1.5);
+  cbnLifts(R,12); cbnFloorSign(R,'12TH FLOOR'); setSign(R.signs.sign_unit,'BANKING SUPERVISION','#174a33','#e9d9a4'); setSign(R.signs.sign_meet,'MEETING ROOM','#174a33','#e9d9a4'); setSign(R.signs.sign_head,'HEAD OF UNIT','#174a33','#e9d9a4');
+  R.spot(M.tea,'Make tea',()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+6); toast('Hot Lipton with plenty milk. Now you fit read reports.',2.6); },1.1); R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',()=>lifeEase('Staff toilet, clean. You don ease yourself.'),.9); R.spot(M.basin,'Wash your hands',()=>toast('Soap and water. Clean hands count clean money.',2.4),.8);
   R.spot(M.my_desk||M.my_chair,()=>CBW.on?'Stand up':CBNO.me&&CBNO.me.today?'Your desk · shift done today':'Sit at your desk · work your shift',()=>CBW.on?cbWorkStop(true):cbnShift(),1.3);
-  R.spot(M.water,'Drink water',()=>{ toast('Cold water from the dispenser. Refreshing.',2.2); if(typeof hpAdd==='function') hpAdd(8); },1.2);
+  R.spot(M.water,'Drink water',()=>{ toast('Cold water from the dispenser. Refreshing.',2.2); FIGHT.hp=Math.min(100,FIGHT.hp+4); },1.2);
   R.spot(M.printer,'Print your report',()=>{ for(let i=0;i<6;i++) setTimeout(()=>phoneBeep(240+(i%2)*40,.09,.2),i*160); toast('The copier hums and pushes out your report.',2.2); },1.3);
   R.spot(M.manager_door,()=>CBNO.me&&CBNO.me.isGov?'Your office, Governor':'Talk to the head of unit',()=>{ const me=CBNO.me; if(me&&me.isGov){ toast(`Head of unit: "Good morning, Governor! ${(me.queue||[]).length} letters are waiting for you on the CBN app."`,3.6); return; } const st=me&&me.today?'"Good work today. Your report is on my desk."':'"The examination reports are due this week. Sit down and work."'; toast('Head of unit: '+st,3.4); },1.6);
   R.spot(M.meeting,'Meeting room',()=>toast('The 2 pm meeting: "Q3 bank examinations". The chairs are still empty.',2.6),1.6);
@@ -11818,7 +11874,7 @@ function guideTick(dt){ const G=GUIDE, T=guideTarget(), R=ROOM;
 const PREF={t:2,busy:false};
 const PRE_FN={enterLobby:'int_hotel_lobby',enterClub:'int_club',enterPolice:'int_police',enterEFCC:'int_efcc',enterShowroom:'int_showroom',enterMotors:'int_naija_motors',
   enterAdunni:'int_adunni',enterNaijaHome:'int_naija_home',enterEko:'int_eko_lobby',enterCBN:'int_cbn_hall'};
-function doorPre(d){ if(d.pre!==undefined) return d.pre; let m=null; try{ const k=String(d.act).match(/(enter[A-Za-z]+)\(/); m=k&&PRE_FN[k[1]]||null; }catch(e){} if(m&&!MANIFEST[`assets/models/${m}.glb`]) m=null; return d.pre=m; }
+function doorPre(d){ if(d.pre!==undefined) return d.pre; let m=null; try{ const k=String(d.act).match(/(enter[A-Za-z]+)\(/); m=k&&PRE_FN[k[1]]||null; }catch(e){} if(m&&!isWorkRoom(m)&&!MANIFEST[`assets/models/${m}.glb`]) m=null; return d.pre=m; }
 function prefetchTick(dt){ if((PREF.t-=dt)>0||PREF.busy||busy||mode!=='walk') return; PREF.t=.8; let best=null, bd=35;
   for(const d of DOORS){ const e=Math.hypot(player.x-d.x,player.z-d.z); if(e>=bd) continue; const n=doorPre(d); if(!n||INTS[n]&&(INTS[n].room||INTS[n].p)) continue; bd=e; best=n; }
   if(!best) return; PREF.busy=true; intLoad(best).catch(()=>{}).finally(()=>{ PREF.busy=false; PREF.t=1.5; }); }

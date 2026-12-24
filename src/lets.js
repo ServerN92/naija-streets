@@ -66,11 +66,11 @@ export function createLetRooms(A) {
     lamp(x, z, power = 70, y = H - .25) { this.mark('light_' + (++this.n), x, y, z, 0, { power, color: '#ffe2b4' }); this.cyl(mat('#2a2622'), .012, .012, .22, x, y, z, 6); this.add(new THREE.SphereGeometry(.055, 12, 8), mat('#fff3d6', { emissive: '#ffd998', emissiveIntensity: 1.6 }), x, y - .03, z); return this; }
     done() { for (const [m, L] of this.by) { const q = merge(L, false); if (q) { const o = new THREE.Mesh(q, m); o.name = 'PIECES'; this.g.add(o); } } this.by.clear(); return this.g; }
     // a wall from a to b (along x or along z), with openings [from, to, foot, head] measured from a
-    wall(m, x0, z0, x1, z1, open = []) {
+    wall(m, x0, z0, x1, z1, open = []) { const HH = this.h || H;
       const X = Math.abs(x1 - x0) > Math.abs(z1 - z0), L = X ? x1 - x0 : z1 - z0, parts = []; let p = 0;
       const put = (a, b, y0, y1) => { if (b - a < .02 || y1 - y0 < .02) return; const w = b - a, g = new THREE.BoxGeometry(X ? w : T, y1 - y0, X ? T : w), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, mid = (a + b) / 2, cx = X ? x0 + mid : x0, cz = X ? z0 : z0 + mid; g.translate(cx, (y0 + y1) / 2, cz);
-        for (let i = 0; i < P.count; i++) { const side = X ? Math.abs(N.getZ(i)) > .5 : Math.abs(N.getX(i)) > .5; U.setXY(i, (side ? (X ? P.getX(i) : P.getZ(i)) : 0) / 1.45, P.getY(i) / H); } parts.push(g); };
-      for (const [a, b, y0, y1] of [...open].sort((q, r) => q[0] - r[0])) { put(p, a, 0, H); put(a, b, 0, y0); put(a, b, y1, H); p = b; } put(p, L, 0, H);
+        for (let i = 0; i < P.count; i++) { const side = X ? Math.abs(N.getZ(i)) > .5 : Math.abs(N.getX(i)) > .5; U.setXY(i, (side ? (X ? P.getX(i) : P.getZ(i)) : 0) / 1.45, P.getY(i) / HH); } parts.push(g); };
+      for (const [a, b, y0, y1] of [...open].sort((q, r) => q[0] - r[0])) { put(p, a, 0, HH); put(a, b, 0, y0); put(a, b, y1, HH); p = b; } put(p, L, 0, HH);
       const o = new THREE.Mesh(merge(parts, false), m); o.name = 'WALL_' + (++this.n); this.g.add(o); return this;
     }
     floor(t, x0, z0, x1, z1, s = 1.2, y = 0, rough = .7) { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * (x1 - x0) / s, U.getY(i) * (z1 - z0) / s); this.add(g, tmat(t, { roughness: rough }), (x0 + x1) / 2, y, (z0 + z1) / 2); return this; }

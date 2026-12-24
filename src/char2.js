@@ -86,7 +86,11 @@ export function footOffset(root, D, clip) {
 // have one body mesh that keeps a cut of itself per outfit (bodyFits); hair~<outfits> is hidden under those outfits (a gele).
 // (outfit i is one character in a part's name, 0-9 then a-z: the men have eleven)
 export const outfitChar = i => (i >= 0 && i < 36 ? i.toString(36) : '-');
+// the outfits whose clothes are in this file (some files leave out what that person never wears)
+const outfitsIn = root => { let s = ''; root.traverse(o => { const m = /^o([0-9a-z])~/.exec(o.name); if (m && !s.includes(m[1])) s += m[1]; }); return s; };
+export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(+i)); };
 export function setOutfit(root, i) {
+  const have = outfitsIn(root); if (have && +i >= 0 && !have.includes(outfitChar(+i))) i = parseInt(have[0], 36);   // never undressed: clothes that are not in the file become the first ones that are
   const s = outfitChar(+i); root.userData.outfitChar = s;
   root.traverse(o => { const n = o.name; let m;
     if ((m = /^o([0-9a-z])~/.exec(n))) o.visible = m[1] === s;
