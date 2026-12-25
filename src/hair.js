@@ -7,7 +7,7 @@
    Your hair is in the life record (hair: {pid: style}); wigs you own in wigs: [style]. */
 export function createHair(A) {
   const THREE = A.THREE, H = { J: null, P: null, glbs: new Map(), busy: false };
-  const CAT = { cut: 'Cuts', natural: 'Natural', braids: 'Braids and locs', euro: 'Other styles', wig: 'Wigs' };
+  const CAT = { cut: 'Cuts', natural: 'Natural', braids: 'Braids and locs', euro: 'Other styles', wig: 'Wigs', beard: 'Beards' };
     function load() {
     if (H.P) return H.P;
     H.P = A.json('assets/models/hair/hair.json').then(J => { H.J = J; H.by = {}; for (const s of J.styles) H.by[s.id] = s; return J; });
@@ -23,14 +23,21 @@ export function createHair(A) {
       mesh.updateMatrixWorld(true); const geo = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld); const m = mesh.material;
       m.side = THREE.DoubleSide; if (m.map) { m.map.colorSpace = THREE.SRGBColorSpace; m.map.anisotropy = 4; } if (m.transparent || m.alphaTest > 0 || (m.map && (m.map.format === THREE.RGBAFormat))) { m.transparent = false; m.alphaTest = .34; m.depthWrite = true; }
       m.roughness = Math.max(.45, m.roughness || .5); m.metalness = 0; m.emissive = m.map ? new THREE.Color(0xffffff) : m.color.clone(); m.emissiveMap = m.map || null; m.emissiveIntensity = 0;
-      return { geo, mat: m }; });
+      let paint = null; g.scene.traverse(o => { if (o.userData.paint) paint = o.userData.paint; });   // a cut painted on the skin itself: [u, v, width, height] of its place in the person's own skin picture
+      if (paint) { const t = m.map; t.offset.set(-paint[0] / paint[2], -paint[1] / paint[3]); t.repeat.set(1 / paint[2], 1 / paint[3]); }
+      return { geo, mat: m, paint }; });
     p.catch(() => H.glbs.delete(name)); H.glbs.set(name, p); return p;
   }
   const fileFor = (s, pid) => (H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid] ? `hair_${s.id}_${pid}` : s.fits && s.fits[pid] ? `hair_${s.id}` : null);
   // the person's own hair groups (and a man's cut) on or off
   function own(root, on, scalpOff) { const s = root.userData.outfitChar || '-';   // a woman's dark scalp cap stays under a style (it hides the skin between the strands); a man's cut goes
     root.traverse(o => { let m; if ((m = /^hair~([0-9a-z]*)~/.exec(o.name)) && !o.userData.hairx) { o.userData.hairOff = !on; o.visible = on && !m[1].includes(s); } else if (/^scalp/.test(o.name)) o.visible = on || !scalpOff; }); }
-  function clear(root) { const gone = []; root.traverse(o => { if (o.userData.hairx) gone.push(o); }); for (const o of gone) o.parent.remove(o); }
+  function clear(root) { const gone = []; root.traverse(o => { if (o.userData.hairx) gone.push(o); }); for (const o of gone) o.parent.remove(o);
+    let un = false; root.traverse(o => { if (o.userData.bareMat) { o.material = o.userData.bareMat; o.userData.bareMat = null; un = true; } }); if (un && A.skin) A.skin(root, null); }
+  // a cut painted on his own head: the same skin with another picture, so there is no edge anywhere and every skin tone still works
+  function paintOn(root, d) { root.traverse(o => { if (!o.isMesh || Array.isArray(o.material) || !/_head_\d+$/.test(o.material.name || '')) return; const m0 = o.material.toneOf || o.material;
+      d.on = d.on || new Map(); let m = d.on.get(m0); if (!m) { m = m0.clone(); m.map = d.mat.map; m.emissiveMap = d.mat.map; m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; d.on.set(m0, m); if (A.skin) A.skin(null, m, m0); }
+      o.userData.bareMat = m0; o.material = m; }); if (A.skin) A.skin(root, null); }
   // one hair mesh, skinned to the person's Head bone (and Spine2 below the neck for long hair)
   function bindOn(root, body, d, fit, long, neck, hairList) {
     const geo = d.geo.clone(), P = geo.attributes.position, n = P.count, k = fit.k, ax = fit.a[0], ay = fit.a[2], az = -fit.a[1];   // Blender x,y,z -> game x,z,-y
@@ -55,7 +62,7 @@ export function createHair(A) {
     const s = byId(style), per = H.J.people[pid];
     const cap = !!(s && H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid]);   // a man's own cut (his 'scalp') stays under a style as its base; it goes under a new cut or a clean shave
     own(root, false, !!(s && s.none) || (!!root.userData.male && cap));
-    if (s && s.none) return true;   // (a clean shave: nothing on)
+    if (s && s.none && !cap) return true;   // (a clean shave: nothing on, or his own bare scalp where his skin has the cut painted on)
     if (!s || !per) { own(root, true); root.userData.hair = null; return false; }
     const file = fileFor(s, pid); if (!file) { own(root, true); root.userData.hair = null; return false; }
     let d; try { d = await glb(file); } catch (e) { console.warn('hair', file, e); own(root, true); root.userData.hair = null; return false; }
@@ -63,6 +70,7 @@ export function createHair(A) {
     let body = null, hairList = ''; root.traverse(o => { if (!body && o.isSkinnedMesh && o.skeleton) body = o; const m = /^hair~([0-9a-z]*)~/.exec(o.name); if (m) hairList = m[1]; });
     if (!body) return false;
     const fit = H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid] ? { k: 1, a: [0, 0, 0] } : s.fits[pid];
+    if (d.paint) { paintOn(root, d); return true; }
     bindOn(root, body, d, fit, !!s.long, per.neck, hairList);
     // a woman with no hair of her own showing (a gele or scarf person) gets her own dark low cut under a style, so no scalp shows between the strands
     const base = H.J.caps && H.J.caps.lowcut && H.J.caps.lowcut[pid];
@@ -71,6 +79,31 @@ export function createHair(A) {
       if (b && root.userData.hair === style) bindOn(root, body, b, { k: 1, a: [0, 0, 0] }, false, per.neck, hairList); }
     return true;
   }
+  // ---- beards: made on that man's own face (hair/beard_<style>_<pid>.glb: a soft painted ground and the hairs), over a clean-shaven skin.
+  // Kept beside the hair in the life record, under pid+'beard' (so the server's record needs nothing new)
+  const beardsOf = pid => (H.J && H.J.beards && H.J.beards[pid] ? H.J.beards[pid] : []), bkey = pid => pid + 'beard', BEARD0 = { p_chidi: 'conn' }, myBeard = pid => { const b = (A.life().hair || {})[bkey(pid)] || BEARD0[pid]; return b && b !== 'none' ? b : null; };   // (he comes with his full beard; 'none' = shaved)
+  function beardGlb(name) {
+    if (H.glbs.has(name)) return H.glbs.get(name);
+    const p = A.glb('hair/' + name).then(g => { const L = []; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { if (!o.isMesh) return; const m = o.material, ground = /ground/.test(m.name), geo = o.geometry.clone().applyMatrix4(o.matrixWorld);
+        if (m.map) { m.map.colorSpace = THREE.SRGBColorSpace; m.map.anisotropy = 4; } m.metalness = 0; m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map || null; m.emissiveIntensity = 0;
+        if (ground) { m.transparent = true; m.depthWrite = false; m.alphaTest = 0; m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; m.side = THREE.FrontSide; } else { m.transparent = false; m.alphaTest = .24; m.depthWrite = true; m.side = THREE.DoubleSide; }
+        L.push({ geo, mat: m, ground }); }); return L; });
+    p.catch(() => H.glbs.delete(name)); H.glbs.set(name, p); return p;
+  }
+  async function applyBeard(root, pid, id) {
+    if (!root) return false; await load().catch(() => null); if (!H.J) return false; root.userData.beard = id || null;
+    let L = null; if (id && beardsOf(pid).some(b => b.id === id)) { try { L = await beardGlb(`beard_${id}_${pid}`); } catch (e) { console.warn('beard', id, e); } }
+    if (root.userData.beard !== (id || null)) return false;   // changed again while it loaded
+    const gone = []; let body = null; root.traverse(o => { if (o.userData.beardx) gone.push(o); else if (!body && o.isSkinnedMesh && o.skeleton) body = o; }); for (const o of gone) o.parent.remove(o); if (!L || !body) return !id;
+    const bones = body.skeleton.bones, hi = bones.findIndex(b => /Head$/.test(b.name)), ni = bones.findIndex(b => /Neck$/.test(b.name));
+    for (const d of L) { const geo = d.geo.clone(), n = geo.attributes.position.count, W = geo.attributes._headw, JI = new Uint16Array(n * 4), JW = new Float32Array(n * 4);
+      for (let i = 0; i < n; i++) { const w = W ? W.getX(i) : 1; JI[i * 4] = hi; JI[i * 4 + 1] = ni; JW[i * 4] = w; JW[i * 4 + 1] = 1 - w; }
+      geo.applyMatrix4(body.matrix.clone().invert()); geo.setAttribute('skinIndex', new THREE.BufferAttribute(JI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(JW, 4));
+      const m = new THREE.SkinnedMesh(geo, d.mat); m.name = 'beard~' + (d.ground ? 'ground' : 'hair'); m.userData.beardx = 1; m.frustumCulled = false; m.castShadow = !d.ground; m.receiveShadow = true; m.renderOrder = d.ground ? 1 : 0; m.layers.mask = body.layers.mask; body.parent.add(m); m.bind(body.skeleton, new THREE.Matrix4()); }
+    return true;
+  }
+  // everything the barber gave this person: hair and beard
+  async function dress(root, pid) { const h = myStyle(pid); if (h) await apply(root, pid, h); await applyBeard(root, pid, myBeard(pid)); }
   // ---- buying: the menu rows for a place (who: 'f' or 'm'; kinds: the categories it does; mult: the place's price factor)
   const price = (s, sex, mult) => { const i = Math.max(0, s.sex.indexOf(sex)); return Math.round(s.price[Math.min(i, s.price.length - 1)] * mult / 100) * 100; };
   function list(sex, kinds, mult = 1) {
@@ -87,6 +120,9 @@ export function createHair(A) {
       const R = rows.map(r => { const on = cur === r.id, have = r.wig && ownsWig(r.id), p = have ? 0 : r.price;
         return { name: r.name, sub: on ? 'On you now' : have ? 'Your wig · put it on' : CAT[r.cat] || r.cat, price: on ? 0 : p, btn: on ? 'Wearing' : have ? 'Wear' : A.naira(p), off: on || (!have && cash < p), rank: 0, css: r.s ? thumb(r.s, 56) : '',
           act: () => { A.closeMenu(); start(r, on ? 0 : p, sex, opt); } }; });   // (the menu takes the money before act)
+      if (sex === 'm' && kinds.includes('cut')) { const b0 = myBeard(pid), B = beardsOf(pid);   // a barber does beards too
+        if (B.length) R.unshift({ name: 'Clean shaven', sub: b0 ? 'Beards' : 'On you now', btn: b0 ? A.naira(1000) : 'Wearing', price: b0 ? 1000 : 0, off: !b0 || cash < 1000, act: () => { A.closeMenu(); start({ id: null, name: 'Clean shave', cat: 'beard', beard: 1 }, 1000, sex, opt); } },
+          ...B.map(b => { const on = b0 === b.id, p = Math.round(b.price * mult / 100) * 100; return { name: b.name, sub: on ? 'On you now' : CAT.beard, price: on ? 0 : p, btn: on ? 'Wearing' : A.naira(p), off: on || cash < p, act: () => { A.closeMenu(); start({ id: b.id, name: b.name, cat: 'beard', beard: 1 }, p, sex, opt); } }; })); }
       R.push({ name: 'My own hair back', sub: 'As you came', btn: cur ? 'Free' : 'On you', off: !cur, act: () => { A.closeMenu(); start({ id: null, name: 'your own hair', cat: 'own' }, 0, sex, opt); } });
       A.openMenu(title, note, R);
     }).catch(() => A.toast('The salon no ready. Try again small time.'));
@@ -95,11 +131,13 @@ export function createHair(A) {
     if (H.busy) return;
     H.busy = true; const pid = A.myId(), wig = r.wig; if (wig && p && !ownsWig(r.id)) { (A.life().wigs = A.life().wigs || []).push(r.id); }
     const dur = r.cat === 'wig' || r.cat === 'own' ? 6 : r.cat === 'braids' ? 14 : r.cat === 'cut' ? 9 : 10;
-    const done = () => { H.busy = false; setMine(pid, r.id); A.toast(r.id ? (wig ? `${r.name} on. ${sex === 'f' ? 'Fine girl!' : 'Fresh!'}` : `${r.name} done. ${sex === 'f' ? 'You fine pass!' : 'You look clean!'}`) : 'Your own hair, back as it was.', 3.5); if (opt.done) opt.done(r); };
-    A.sit({ dur, label: wig ? `Fitting the wig… ` : r.cat === 'cut' ? 'The barber dey work… ' : 'The stylist dey work… ', sound: r.cat === 'cut' ? 'clipper' : 'scissors', at: opt.at, yaw: opt.yaw,
-      mid: () => { setMine(pid, r.id, true); }, done });
+    const set = r.beard ? setBeard : setMine;
+    const done = () => { H.busy = false; set(pid, r.id); if (r.beard) { A.toast(`${r.name} done. You look clean!`, 3.5); if (opt.done) opt.done(r); return; } A.toast(r.id ? (wig ? `${r.name} on. ${sex === 'f' ? 'Fine girl!' : 'Fresh!'}` : `${r.name} done. ${sex === 'f' ? 'You fine pass!' : 'You look clean!'}`) : 'Your own hair, back as it was.', 3.5); if (opt.done) opt.done(r); };
+    A.sit({ dur, label: wig ? `Fitting the wig… ` : r.cat === 'cut' || r.beard ? 'The barber dey work… ' : 'The stylist dey work… ', sound: r.cat === 'cut' || r.beard ? 'clipper' : 'scissors', at: opt.at, yaw: opt.yaw,
+      mid: () => { set(pid, r.id, true); }, done });
   }
   function setMine(pid, id, quiet) { const L = A.life(); L.hair = L.hair || {}; if (id) L.hair[pid] = id; else delete L.hair[pid]; A.save(true); A.onMine(pid, id, quiet); }
+  function setBeard(pid, id, quiet) { const L = A.life(); L.hair = L.hair || {}; L.hair[bkey(pid)] = id || 'none'; A.save(true); A.onMine(pid, L.hair[pid] || null, quiet, true); }
   const put = id => load().then(() => setMine(A.myId(), id));   // a cut paid for elsewhere (a player's barbing salon): straight on
-  return { load, apply, list, menu, styles, byId, thumb, myStyle, mine: () => myStyle(A.myId()), put, cats: CAT, busy: () => H.busy };
+  return { load, apply, applyBeard, dress, beards: beardsOf, myBeard, setBeard, list, menu, styles, byId, thumb, myStyle, mine: () => myStyle(A.myId()), put, cats: CAT, busy: () => H.busy };
 }

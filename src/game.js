@@ -13,33 +13,33 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=41d0d9a880';
-import * as C2 from './char2.js?v=41d0d9a880';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=41d0d9a880';
-import { createPhone } from './phone.js?v=41d0d9a880';
-import { createGuide } from './guide.js?v=41d0d9a880';
+import * as CLOCK from './clock.js?v=e2901aabcb';
+import * as C2 from './char2.js?v=e2901aabcb';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=e2901aabcb';
+import { createPhone } from './phone.js?v=e2901aabcb';
+import { createGuide } from './guide.js?v=e2901aabcb';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=41d0d9a880';
-import { createHair } from './hair.js?v=41d0d9a880';
-import { createFaces } from './face.js?v=41d0d9a880';
-import { createHome } from './home.js?v=41d0d9a880';
-import * as INTERIOR from './interior.js?v=41d0d9a880';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=41d0d9a880';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=41d0d9a880';
-import { createWorkRooms } from './work.js?v=41d0d9a880';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=41d0d9a880';
-import { createFarm } from './farm.js?v=41d0d9a880';
-import { createAnimals } from './animals.js?v=41d0d9a880';
-import { createNature } from './nature.js?v=41d0d9a880';
-import { createBusiness } from './business.js?v=41d0d9a880';
-import { createOnline } from './online.js?v=41d0d9a880';
-import { createPolice } from './police.js?v=41d0d9a880';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=41d0d9a880';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=41d0d9a880';
+import { createFootball } from './football.js?v=e2901aabcb';
+import { createHair } from './hair.js?v=e2901aabcb';
+import { createFaces } from './face.js?v=e2901aabcb';
+import { createHome } from './home.js?v=e2901aabcb';
+import * as INTERIOR from './interior.js?v=e2901aabcb';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=e2901aabcb';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=e2901aabcb';
+import { createWorkRooms } from './work.js?v=e2901aabcb';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=e2901aabcb';
+import { createFarm } from './farm.js?v=e2901aabcb';
+import { createAnimals } from './animals.js?v=e2901aabcb';
+import { createNature } from './nature.js?v=e2901aabcb';
+import { createBusiness } from './business.js?v=e2901aabcb';
+import { createOnline } from './online.js?v=e2901aabcb';
+import { createPolice } from './police.js?v=e2901aabcb';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=e2901aabcb';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=e2901aabcb';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='41d0d9a880';
+const BUILD='e2901aabcb';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2768,6 +2768,11 @@ const ROLE_M={baba:[['p_sule',['kaftan','senator']],['p_segun',['senator','kafta
   areaboy:[['p_femi',['singlet','jersey','hoodie']],['p_chidi',['singlet','jersey']],['p_tunde',['jersey','tee_jeans','singlet','hoodie']],['p_emeka',['hoodie','tee_jeans','jersey']]],
   police_m:[['p_okon',['police']],['p_chidi',['police']],['p_musa',['police']]],
   schoolboy:[['p_tobi',['polo']]]};   // Tobi in his school shirt and trousers
+// the first men are street people now: nobody picks them any more, and whoever played one is the new Chidi, in the clothes and the haircut he had on
+const MEN_OLD=new Set(['p_tunde','p_emeka','p_dayo','p_musa','p_femi','p_segun','p_sule','p_okon']);
+try{ const l=localStorage.getItem('naija-look2'), old=MEN_OLD.has(l)?l:PROFILE&&MEN_OLD.has(PROFILE.c)?PROFILE.c:null;
+  if(old&&!isF()){ const F=JSON.parse(localStorage.getItem('naija-fit')||'null'); if(F&&F[old]!==undefined){ F.p_chidi=F[old]; for(const k of MEN_OLD) delete F[k]; localStorage.setItem('naija-fit',JSON.stringify(F)); }
+    if(MEN_OLD.has(l)) localStorage.setItem('naija-look2','p_chidi'); if(PROFILE&&MEN_OLD.has(PROFILE.c)){ PROFILE.c='p_chidi'; localStorage.setItem('naija-profile',JSON.stringify(PROFILE)); } } }catch(e){}
 const M_IN=(()=>{ let me=null; try{ me=localStorage.getItem('naija-look2'); }catch(e){} if(!(me in MEN)) me=PROFILE&&PROFILE.c in MEN?PROFILE.c:null; if(isF()) me=null;
   const want=SAFE?2:qKey==='low'?4:qKey==='high'?6:5, S=new Set(), pick={}, rnd=L=>L[(Math.random()*L.length)|0];
   for(const r in ROLE_M){ const L=ROLE_M[r].filter(([w])=>w!==me), fresh=L.filter(([w])=>!S.has(w)), here=L.filter(([w])=>S.has(w));
@@ -2816,7 +2821,7 @@ function yhClean(y){ if(!y||typeof y!=='object') return null; const n=(v,lo,hi)=
 function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.isArray(d.own)?d.own.filter(k=>typeof k==='string'&&/^[a-z_]{2,12}$/.test(k)):[]; if(!own.includes('rags')) own.unshift('rags');
   const est=Array.isArray(d.est)?[...new Set(d.est.filter(k=>typeof k==='string'&&!!EST.byId[k]))]:[], estAll=Array.isArray(d.estAll)?[...new Set(d.estAll.filter(k=>EST.list.some(E=>E.id===k)))]:[];   // estate houses (ids like A07) and whole estates you own
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
-  const {deco,store,boxes,paint,tok,tokb}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
+  const {deco,store,boxes,paint,tok,tokb}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; for(const k of MEN_OLD) if(hair[k]){ if(!hair.p_chidi) hair.p_chidi=hair[k]; delete hair[k]; } const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
   const LID=k=>typeof k==='string'&&/^[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k), letOwn=Array.isArray(d.letOwn)?[...new Set(d.letOwn.filter(LID))].slice(0,40):[];   // the house you rent (or live in) from the TO LET ones, the ones you bought
   return {v:LIFE_V,let:LID(d.let)?d.let:'',letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
@@ -6903,7 +6908,7 @@ function skinMean(map){ if(map.skinMean) return map.skinMean; let r=0,g=0,b=0,n=
     if(sr>=sg&&sg>=sb*.95&&sr-sb>.05&&sat>.15&&sat<.8&&mx>.1&&mx<.95){ r+=R; g+=G; b+=B; n++; } } }catch(e){}
   return map.skinMean=n>50?new THREE.Color(r/n,g/n,b/n):null; }
 const TONE_MATS=new Map();
-function toneBody(root,id,k){ if(!root) return;
+function toneBody(root,id,k){ if(!root) return; root.userData.tone=[id,k];
   root.traverse(o=>{ if(!o.isMesh||!o.material||Array.isArray(o.material)) return; const m0=o.material.toneOf||o.material; if(!isSkinMat(m0)) return;
     if(k<0||k>=TONES.length){ if(o.material!==m0) o.material=m0; return; }
     const key=m0.uuid+':'+k; let m=TONE_MATS.get(key);
@@ -6929,7 +6934,7 @@ async function portrait(id,k){ let C=null; try{ C=await loadV2(id); }catch(e){} 
       const sc=new THREE.Scene(); sc.background=new THREE.Color(0x77797f); const hemi=new THREE.HemisphereLight(0xfff4ea,0x3a3028,1.5), key=new THREE.DirectionalLight(0xffffff,2.4), rim=new THREE.DirectionalLight(0xbfd4ff,.8);
       key.position.set(-.6,.5,1); rim.position.set(.8,.3,-.6); sc.add(hemi,key,rim); const cam=new THREE.PerspectiveCamera(20,240/300,.05,20); cam.layers.enableAll(); PORTRAIT={R,sc,cam,cv,body:null}; }
     const P=PORTRAIT; if(P.body){ P.sc.remove(P.body); P.body=null; }
-    const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); if(HAIRX&&LIFE.hair&&LIFE.hair[id]) HAIRX.apply(inner,id,LIFE.hair[id]); P.sc.add(inner); P.body=inner;
+    const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); if(HAIRX) HAIRX.dress(inner,id); P.sc.add(inner); P.body=inner;
     const cl=C.clips&&C.clips[C.idle0]; if(cl){ const mx=new THREE.AnimationMixer(inner); mx.clipAction(cl).play(); mx.update(.4); }
     inner.updateMatrixWorld(true); let head=null; inner.traverse(o=>{ if(!head&&o.isBone&&/Head$/.test(o.name)) head=o; }); if(!head) return null;
     const hp=head.getWorldPosition(new THREE.Vector3()), q=head.getWorldQuaternion(new THREE.Quaternion()), fwd=new THREE.Vector3(0,0,1).applyQuaternion(q); fwd.y=0; if(fwd.lengthSq()<1e-4) fwd.set(0,0,1); fwd.normalize();
@@ -7198,7 +7203,7 @@ const nearWard=()=>!!hero&&mode==='interior'&&ROOM===INT&&Math.hypot(player.x-IN
    Made in Blender from MakeHuman bodies (tools/character). One file each (assets/people/p_*.glb): body, hair and four outfits on a
    Mixamo skeleton whose bones are turned like Mixamo's, so the game's moves (fighting, phone, getting up…) play on it as they are.
    Their own idle, walk, swagger, run and jump come from moves2.glb, fitted bone by bone (src/char2.js). */
-const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0})),
+const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0,npc:MEN_OLD.has(id)?1:0})),
     ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1})),{id:'p_lin',name:'Lin',f:1,mx:1,shape:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
   moves:null,job:{},casts:{},fit:{},shape:{},sw:{}};
 try{ const s=JSON.parse(localStorage.getItem('naija-fit')||'null'); if(s&&typeof s==='object') V2.fit=s; }catch(e){}
@@ -7224,7 +7229,7 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     for(const m of ch.mats) HERO_MATS.push(m);
     if(P.shape) C2.shapeBody(tpl,D,shapeAmt(id));   // her body shape
     const names=new Set(); tpl.traverse(o=>{ if(o.isBone) names.add(o.name); }); const hp=hips.position.clone(), clips={}, off={};
-    const add=(n,k)=>{ if(!k||k.tracks.length<10) return; k.name=n; clips[n]=k; off[n]=C2.footOffset(tpl,D,k); };
+    const add=(n,k)=>{ if(!k||k.tracks.length<10) return; k.name=n; clips[n]=k; off[n]=C2.footOffset(tpl,D,k); if(ch.meta.sole&&typeof off[n]==='number') off[n]+=ch.meta.sole; };   // (sole: his shoes are a little thicker than the feet the moves were set for)
     for(const n in PEOPLE.clips){ if(!P.f&&/^f_/.test(n)&&n!=='f_lie') continue; add(n,fitClip(PEOPLE.clips[n],names,hp)); }   // (men keep the lying pose and the dances, for the house)
     const nclips={...clips}, noff={...off};   // as a person on the street: the city's own walks
     if(P.f) for(const [a,b] of [['walk','f_walk'],['run','f_run'],['start_walk','f_start_walk'],['lie','f_lie'],['fight_idle','f_fight_idle']]) if(nclips[b]){ nclips[a]=nclips[b]; noff[a]=noff[b]; }
@@ -7234,6 +7239,7 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     add('idle',fi||mv('v2_idle')); add('walk',fw||mv(P.f?'v2_fwalk':'v2_walk')); add('run',fr||mv('v2_run')); add('jump',mv(P.f?'v2_fjump':'v2_jump')); if(!P.f) add('walk2',mv('v2_swagger')); else if(fc) add('walk2',fc);
     if(P.f) for(const [a,b] of [['start_walk','f_start_walk'],['lie','f_lie'],['fight_idle','f_fight_idle']]) if(clips[b]){ clips[a]=clips[b]; off[a]=off[b]; }   // women stand, fall and fight like women
     if(!clips.idle||!clips.walk) throw new Error('moves missing for '+id);
+    if(ch.meta.elbow) for(const k of ['idle_1','idle_2','idle_4','idle_baba']) if(nclips[k]){ nclips[k]=clips.idle; noff[k]=off.idle; }   // (on the street he stands the same easy way, arms clear of his legs)
     tpl.updateMatrixWorld(true); if(STAGE.R||PORTRAIT) for(const m of ch.mats) for(const k of ['map','normalMap']) keepForLobby(m[k]);
     for(const m of ch.mats) if(m.map) renderer.initTexture(m.map);
     await precompile(tpl);
@@ -7266,7 +7272,7 @@ async function wearLook(id,save=true){ if(!hero||WARD.busy) return false; const 
   if(!C){ const B=WARD.base; hero.root.add(B.body); Object.assign(hero,{cObj:B.body,mixer:B.mixer,act:B.act,hips:B.hips,hipsRest:B.hipsRest,rest:B.rest,look:null}); }
   else { const inner=SkeletonUtils.clone(C.tpl), wrap=new THREE.Group(); wrap.scale.setScalar(C.sc); inner.position.y=C.y0; wrap.add(inner); hero.root.add(wrap); WARD.body=wrap;
     let hips=null; const names=new Set(); inner.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; o.frustumCulled=false; } if(o.isBone){ names.add(o.name); if(!hips&&/Hips$/.test(o.name)) hips=o; } });
-    if(v2){ C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,toneOf()); if(HAIRX&&LIFE.hair&&LIFE.hair[id]) HAIRX.apply(inner,id,LIFE.hair[id]); }   // the outfit you chose last time, in your skin tone, your hair from the salon
+    if(v2){ C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,toneOf()); if(HAIRX) HAIRX.dress(inner,id); }   // the outfit you chose last time, in your skin tone, your hair from the salon
     else if(id!==baseLook()){ const sm=skinnedOf(inner); if(sm) sm.geometry=headless(C,L); hero.root.updateMatrixWorld(true); putHead(inner); }   // their clothes, your face
     const mixer=new THREE.AnimationMixer(inner), cl=C.clips, act={idle:mixer.clipAction(cl[C.idle0]),walk:mixer.clipAction(cl.walk),run:mixer.clipAction(cl.run||cl.walk.clone())}; if(cl.walk2) act.walk2=mixer.clipAction(cl.walk2);
     act.car=mixer.clipAction(HERO_CAR?fitClip(HERO_CAR,names,hips.position):cl[C.idle0].clone()); act.car.setLoop(THREE.LoopOnce,1); act.car.clampWhenFinished=true;
@@ -10907,11 +10913,12 @@ HOMEX=createHome({ cook:()=>cookQuick(), THREE, scene, camera, canvas:cvs, inter
   doorOut:id=>{ if(id==='flat') return {x:APT.door.x+APT.nx*1.3,z:APT.door.z+APT.nz*1.3,ry:APT.ry}; const p=EST.byId[id]; if(!p) return null; const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13];
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
   estOut:p=>{ const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13], w=EST.pt(p,d[0],d[1]+2.3); return {x:w.x,z:w.z,ry:p.ry}; } });
-HAIRX=createHair({ THREE, glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
+HAIRX=createHair({ THREE, skin:(root,m,m0)=>{ if(m){ if(m.map&&m0.map) m.map.skinMean=skinMean(m0.map); HERO_MATS.push(m); } if(root&&root.userData.tone) toneBody(root,...root.userData.tone); },   // (a haircut painted on the head keeps the night light and the skin tone)
+  glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
   naira, toast, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, openMenu, closeMenu, life:()=>LIFE, save:now=>lifeSave(now), myId:myHairId, sit:hairSit,
-  onMine:(pid,id,quiet)=>{ if(hero&&hero.cObj&&isV2(WARD.cur)&&WARD.cur===pid) HAIRX.apply(hero.cObj,pid,id); if(!quiet) credAdd('buy',10,false); if(ON&&ON.lookNow) ON.lookNow(); } });
+  onMine:(pid,id,quiet,beard)=>{ if(hero&&hero.cObj&&isV2(WARD.cur)&&WARD.cur===pid){ if(beard) HAIRX.applyBeard(hero.cObj,pid,(LIFE.hair||{})[pid+'beard']||null); else HAIRX.apply(hero.cObj,pid,id); } if(!quiet) credAdd('buy',10,false); if(ON&&ON.lookNow) ON.lookNow(); } });
 function estTick(dt){ if((EST.tk=(EST.tk||0)-dt)>0) return; EST.tk=.4; const px=mode==='drive'&&drive.v?drive.v.x:player.x, pz=mode==='drive'&&drive.v?drive.v.z:player.z;
   if(ESTM.mat) ESTM.mat.glow.emissiveIntensity=ENV.lamp*1.3;
   for(const E of EST.list){ const d=Math.hypot(px-E.cx,pz-E.cz); if(!ESTM.st&&d<1300) estLoad(); if(ESTM.st===2&&!E.cols&&d<600) estSolid(E); if(E.board) E.board.visible=d<520&&mode!=='interior'; } }
@@ -13672,7 +13679,7 @@ function stageShow(id,k){ const my=++STAGE.seq; STAGE.id=id; STAGE.k=k;
   if(STAGE.body&&STAGE.shown!==id){ stageClear(); }   // the last person steps down at once, so it is clear another one is coming
   if(!STAGE.body) stageCap('Getting ready…');
   loadV2(id).then(C=>{ if(my!==STAGE.seq||!STAGE.sc) return; if(!C){ stageCap('This one no load. Pick another.'); return; }
-    stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k);   // (fitsRow puts a new player's pick on)
+    stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); if(HAIRX) HAIRX.applyBeard(inner,id,HAIRX.myBeard(id));   // (fitsRow puts a new player's pick on)
     inner.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; } });
     STAGE.C=C; STAGE.act=null; STAGE.name=''; STAGE.mx=new THREE.AnimationMixer(inner); STAGE.mi=0;
     // the first time you come walking up the road; the next person you pick turns to you

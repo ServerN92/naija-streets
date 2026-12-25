@@ -32,7 +32,7 @@ function childOf(I, n) {
 function alignments(S, D) {
   const A = new Map();
   for (const n of D.order) { const a = new THREE.Quaternion();
-    if (S.nodes.has(n)) { const c = childOf(D, n);
+    if (S.nodes.has(n) && !(D.elbow && /Shoulder$/.test(n))) { const c = childOf(D, n);   // (a man with real shoulders keeps their own slope)
       if (c && S.nodes.has(c)) { const dd = D.wp.get(c).clone().sub(D.wp.get(n)), ds = S.wp.get(c).clone().sub(S.wp.get(n));
         if (dd.lengthSq() > 1e-10 && ds.lengthSq() > 1e-10) a.setFromUnitVectors(dd.normalize(), ds.normalize()); } }
     A.set(n, a); }
@@ -59,6 +59,19 @@ function relaxedFingers(D, CURL_ = CURL, key = 'relaxed') {
 
 // a clip made on skeleton S, rebuilt for skeleton D.  opts: {norm:true} hips positions stored as a fraction of hip height
 // (moves.glb, moves2.glb), {travel:true} keep the body's travel, {hipsH: S hip height} for raw clips
+// a man standing or walking at ease: the elbow a little behind him and the forearm a little forward, never a straight stick.
+// a, f: the upper arm's and the forearm's turns as the move has them; gives the extra turn for each
+function elbowTurn(D, side, a, f, spine, min, hang) {
+  const sg = side === 'Left' ? 1 : -1, dir = (n, c, q) => D.wp.get(c).clone().sub(D.wp.get(n)).applyQuaternion(D.wq.get(n).clone().invert()).applyQuaternion(q).normalize();
+  if (hang) f.premultiply(hang);
+  const u = dir(side + 'Arm', side + 'ForeArm', a), v = dir(side + 'ForeArm', side + 'Hand', f), b = spine.clone().multiply(D.wq.get('Spine2').clone().invert()), fw = new THREE.Vector3(0, 0, 1).applyQuaternion(b), ou = new THREE.Vector3(sg, 0, 0).applyQuaternion(b);
+  if (min < 0) return [new THREE.Quaternion().setFromUnitVectors(u, u.clone().addScaledVector(ou, .2).normalize()), new THREE.Quaternion().setFromUnitVectors(v, v.clone().addScaledVector(ou, .34).normalize())];
+  const h = Math.min(1, Math.max(0, (-u.y - .8) / .15)), fl = u.angleTo(v), need = Math.max(fl, min * Math.PI / 180 * h); if (h <= 0) return null;
+  const u2 = u.clone().addScaledVector(fw, -.17 * h).addScaledVector(ou, .05 * h).normalize(), fp = fw.clone().addScaledVector(ou, -.22); fp.addScaledVector(u2, -fp.dot(u2)).normalize();
+  const vp = v.clone().addScaledVector(u2, -v.dot(u2)), k = Math.min(fl * 180 / Math.PI / 25, 1) * (1 - .75 * h), d = (vp.lengthSq() > 1e-10 ? vp.normalize().multiplyScalar(k) : vp.set(0, 0, 0)).addScaledVector(fp, .15 + h).normalize();
+  const v2 = u2.clone().multiplyScalar(Math.cos(need)).addScaledVector(d, Math.sin(need)).normalize();
+  return [new THREE.Quaternion().setFromUnitVectors(u, u2), new THREE.Quaternion().setFromUnitVectors(v, v2)];
+}
 export function retargetClip(clip, S, D, opts = {}) {
   const A = D.align || (D.align = new WeakMap()); let al = A.get(S); if (!al) { al = alignments(S, D); A.set(S, al); }
   const tr = new Map(); let times = null, hipsPos = null;
@@ -73,14 +86,16 @@ export function retargetClip(clip, S, D, opts = {}) {
   const relax = RELAXED.test(clip.name) ? relaxedFingers(D) : OPEN.test(clip.name) ? relaxedFingers(D, STRAIGHT, 'open') : TIPS.test(clip.name) ? new Map([...relaxedFingers(D, STRAIGHT, 'open')].filter(([n]) => /3$/.test(n))) : null;   // (while talking only the fingertips are set right: they were hooked)
   // standing: the open hands hang just clear of the thighs
   const hang = /^(v2_|v3f_)idle/.test(clip.name) ? [1, -1].map(k => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), k * 3.2 * Math.PI / 180)) : null;
+  const bend = D.elbow && (/^v2_idle/.test(clip.name) ? D.elbow.idle : /^v2_(walk|swagger)/.test(clip.name) ? D.elbow.walk : /^v2_jump/.test(clip.name) ? -1 : 0);   // (-1: jumping, only the arms a little wider, clear of the thighs)
   for (let i = 0; i < nT; i++) {
-    srcW.clear(); dstW.clear();
+    srcW.clear(); dstW.clear(); let turn = null;
     for (const n of S.order) { const t = tr.get(n); if (t) { const ip = interp.get(n); if (ip) { const r = ip.evaluate(times[i]); val.set(r[0], r[1], r[2], r[3]); } else val.fromArray(t.values, i * 4); } else val.copy(S.lq.get(n));
       const p = S.parent.get(n); const w = new THREE.Quaternion().multiplyQuaternions(p ? srcW.get(p) : S.base.get(n), val); srcW.set(n, w); }
     for (const n of D.order) {
       let w; const rq = relax && relax.get(n);
       if (rq) w = new THREE.Quaternion().multiplyQuaternions(dstW.get(D.parent.get(n)), rq);
-      else if (srcW.has(n)) { w = new THREE.Quaternion().multiplyQuaternions(srcW.get(n), sInv.get(n)).multiply(al.get(n)).multiply(D.wq.get(n)); if (hang && /^(Left|Right)(Arm|ForeArm|Hand)/.test(n)) w.premultiply(hang[n[0] === 'L' ? 0 : 1]); }
+      else if (srcW.has(n)) { w = new THREE.Quaternion().multiplyQuaternions(srcW.get(n), sInv.get(n)).multiply(al.get(n)).multiply(D.wq.get(n)); if (hang && /^(Left|Right)(Arm|ForeArm|Hand)/.test(n)) w.premultiply(hang[n[0] === 'L' ? 0 : 1]);
+        if (bend) { const m = /^(Left|Right)(Arm$|ForeArm$|Hand)/.exec(n); if (m) { if (m[2] === 'Arm') turn = elbowTurn(D, m[1], w, new THREE.Quaternion().multiplyQuaternions(srcW.get(m[1] + 'ForeArm'), sInv.get(m[1] + 'ForeArm')).multiply(al.get(m[1] + 'ForeArm')).multiply(D.wq.get(m[1] + 'ForeArm')), dstW.get('Spine2'), bend, hang && hang[n[0] === 'L' ? 0 : 1]); if (turn) w.premultiply(m[2] === 'Arm' ? turn[0] : turn[1]); } } }
       else { const p = D.parent.get(n); w = new THREE.Quaternion().multiplyQuaternions(p ? dstW.get(p) : D.base.get(n), D.lq.get(n)); }
       dstW.set(n, w);
       const p = D.parent.get(n); _q.copy(p ? dstW.get(p) : D.base.get(n)).invert().multiply(w);
@@ -211,7 +226,7 @@ function jiggleSetup(root) {
 export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {}) {
   const root = gltf.scene, meta = root.userData || {}, mats = [];
   root.traverse(o => { if (/mixamorig\d+:?/.test(o.name)) o.name = o.name.replace(/mixamorig\d+:?/, 'mixamorig'); });   // some Mixamo files say mixamorig9Hips: one name for every move
-  try { root.userData.shoesFixed = fitShoes(root); } catch (e) { console.warn('shoes', e); }
+  try { root.userData.shoesFixed = meta.shoesFit ? 0 : fitShoes(root); } catch (e) { console.warn('shoes', e); }
   root.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.color_1) bodyFits(o, outfitCount(meta)); });
   try { root.userData.jiggles = jiggleSetup(root); } catch (e) { console.warn('jiggle', e); }
   root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = shadows; o.receiveShadow = true; if (layer != null) o.layers.set(layer);
@@ -224,7 +239,8 @@ export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {})
     for (let i = 0; i < c.count; i++) c.setXYZ(i, .5 + c.getX(i) * .5, .5 + c.getY(i) * .5, .5 + c.getZ(i) * .5); });
   root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || Array.isArray(m)) return;
     if (SKIN.test(m.name)) skinLook(m); else if (SCALP.test(m.name)) capLook(o); });
-  return { root, meta, mats, info: skeletonInfo(root) };
+  const info = skeletonInfo(root); info.elbow = meta.elbow || null;   // (people made with a natural arm: how far the elbow stays bent standing and walking, degrees)
+  return { root, meta, mats, info };
 }
 
 // skin that reads as skin, not plastic: light wraps softly round the form with a warm glow where it turns away (what light
