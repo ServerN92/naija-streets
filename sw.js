@@ -23,6 +23,9 @@ async function store(cache, key, res) {
 
 // no network and nothing saved: a small page instead of a blank one (a blank page is what the "black screen" complaints were)
 const offline = () => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Naija Streets</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0e13;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px"><div><h1 style="font-size:22px;margin:0 0 8px">No network o!</h1><p style="margin:0 0 18px;color:#bcc3cf">Naija Streets could not reach Lagos. Check your data or Wi-Fi.</p><button onclick="location.replace(location.pathname)" style="font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:12px;background:#2fd17e;color:#06130b">TRY AGAIN</button></div>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+// the host sometimes answers "busy" (5xx) for one file: ask again, twice, before giving the page the bad answer
+async function ask(get) { let r = await get(); for (const ms of [500, 1500]) { if (r.status < 500) break; await new Promise(k => setTimeout(k, ms)); r = await get(); } return r; }
+
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
@@ -32,7 +35,7 @@ self.addEventListener('fetch', e => {
   if (HEAVY(u)) { // cache first
     e.respondWith(caches.open(VERSION).then(async c => {
       const hit = await c.match(req); if (hit) return hit;
-      const r = await fetch(req);
+      const r = await ask(() => fetch(req.clone()));
       const type = r.headers.get('content-type') || '';
       if (r.status === 200 && !/text\/html/.test(type)) e.waitUntil(store(c, req, r.clone()));
       return r;
@@ -43,7 +46,7 @@ self.addEventListener('fetch', e => {
     const nav = req.mode === 'navigate';
     const key = nav ? u.origin + u.pathname : req.url;   // pages are stored without ?fresh= / ?dev= variations
     // (a page request is refetched by address, not by re-wrapping the navigation request: Safari is picky about that)
-    e.respondWith((nav ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(new Request(req, { cache: 'no-cache' }))).then(r => {
+    e.respondWith(ask(() => nav ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(new Request(req.clone(), { cache: 'no-cache' }))).then(r => {
       if (r.status === 200) { const cp = r.clone(); e.waitUntil(caches.open(VERSION).then(c => store(c, key, cp))); }
       return r;
     }).catch(() => caches.match(key, { ignoreSearch: nav }).then(hit => hit || caches.match(req, { ignoreSearch: true })).then(hit => hit || (nav ? offline() : Response.error()))));

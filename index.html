@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="a02ed67e76">
+<meta name="ns-build" content="ab60406918">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -890,7 +890,15 @@ var lb=document.getElementById('lobby');if(lb)lb.style.display='none'};if(docume
 window.__nsFail=function(m){if(window.__nsNoGL)return;var e=document.getElementById('loadErr');if(e){e.textContent=m;e.hidden=false}var t=document.getElementById('loadTxt');if(t)t.textContent='Something went wrong.'};
 window.addEventListener('error',function(ev){if(!window.__nsReady&&ev.message)window.__nsFail('Error: '+ev.message)});
 window.addEventListener('unhandledrejection',function(ev){if(!window.__nsReady)window.__nsFail('Error: '+((ev.reason&&ev.reason.message)||ev.reason))});
-setTimeout(function(){if(!window.__nsOK)window.__nsFail('The 3D engine is taking long to download. Check your connection; it will keep trying.')},30000);
+// a game file that did not come (the host was busy, the network dropped): wait a little, see that the site answers, load the page again, four times at most, then a button
+window.__nsSay=function(t,m,btn){if(window.__nsNoGL)return;var e=document.getElementById('loadErr'),x=document.getElementById('loadTxt');if(x)x.textContent=t;if(!e)return;e.textContent=m;e.hidden=false;
+if(btn){var b=document.createElement('button');b.type='button';b.textContent='Try again';b.style.cssText='display:block;margin-top:14px;font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit';b.onclick=function(){try{sessionStorage.removeItem('ns-again')}catch(x){}location.reload()};e.appendChild(b)}};
+window.__nsAgain=function(){var K='ns-again',n=-1;try{n=+(sessionStorage.getItem(K)||0);sessionStorage.setItem(K,String(n+1));if(sessionStorage.getItem(K)!==String(n+1))n=-1}catch(e){n=-1}
+if(n<0||n>=4){window.__nsStop=true;try{sessionStorage.removeItem(K)}catch(e){}window.__nsSay('Lagos did not load.','Some game files did not come. Check your data or Wi-Fi.',true);return}
+window.__nsStop=true;window.__nsSay('Trying again\u2026','The network missed one file. Wait small, no need to touch anything.');
+var left=20,probe=function(){fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;location.reload()}).catch(function(){if(--left>0)setTimeout(probe,3000);else window.__nsSay('No network.','Naija Streets could not reach Lagos. Check your data or Wi-Fi.',true)})};
+setTimeout(probe,[1500,3000,6000,10000][n])};
+setTimeout(function(){if(!window.__nsOK&&!window.__nsStop)window.__nsSay('Still downloading\u2026','Your network is slow, but the game is still coming.',true)},30000);
 document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
@@ -901,7 +909,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=a02ed67e76"; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=ab60406918"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
