@@ -39,6 +39,24 @@ function alignments(S, D) {
   return A;
 }
 
+// the plain standing and walking moves hold three fingers stiff and bend only the first one: a loose, natural hand instead
+const RELAXED = /^(idle_1|idle_4|idle_baba|walk)$/, CURL = { Index: [6, 14, 8], Middle: [9, 18, 10], Ring: [12, 21, 12], Pinky: [14, 23, 13] };
+// the newer walks and stands close the hand into a fist (men) or bend the fingers sideways (women): open, straight fingers instead
+const OPEN = /^((v2_|v3f_)(idle|walk|swagger)|hail$)/, TIPS = /^(f_)?(talk|bashful)/, STRAIGHT = { Index: [-3, 0, 0], Middle: [-5, 2, 1], Ring: [-3, 3, 1], Pinky: [-2, 4, 2] };
+function relaxedFingers(D, CURL_ = CURL, key = 'relaxed') {
+  if (D[key]) return D[key]; const R = D[key] = new Map(), CURL = CURL_, dir = n => D.nodes.has(n) ? D.lp.get(n).clone() : null;
+  for (const s of ['Left', 'Right']) for (const f in CURL) { const N = [1, 2, 3].map(i => s + 'Hand' + f + i); if (!N.every(n => D.nodes.has(n) && D.lp.has(n)) || !D.parent.get(N[0])) continue;
+    const a = dir(N[1]).applyQuaternion(D.wq.get(N[0])), b = dir(N[2]).applyQuaternion(D.wq.get(N[1])), ax = a.cross(b); if (ax.lengthSq() < 1e-14) continue; ax.normalize();
+    N.forEach((n, i) => R.set(n, D.lq.get(n).clone().multiply(new THREE.Quaternion().setFromAxisAngle(ax.clone().applyQuaternion(D.wq.get(n).clone().invert()), CURL[f][i] * Math.PI / 180)))); }
+  if (CURL_ === STRAIGHT) for (const s of ['Left', 'Right']) for (const i of [1, 2, 3]) { const n = s + 'HandThumb' + i; if (D.nodes.has(n) && D.lq.has(n)) R.set(n, D.lq.get(n).clone()); }
+  if (CURL_ === STRAIGHT) for (const s of ['Left', 'Right']) {   // fingers side by side, the thumb beside the hand
+    const h = D.wp.get(s + 'Hand'), P = n => D.wp.get(s + 'Hand' + n); if (!h || !['Index1', 'Middle1', 'Middle3', 'Pinky1', 'Thumb1', 'Thumb3'].every(P)) continue;
+    const d = P('Middle1').clone().sub(h).normalize(), nrm = d.clone().cross(P('Index1').clone().sub(P('Pinky1'))).normalize(), mid = P('Middle3').clone().sub(P('Middle1')), flat = v => v.addScaledVector(nrm, -v.dot(nrm)).normalize(); flat(mid);
+    for (const f of ['Index', 'Ring', 'Pinky']) { const v = flat(P(f + '3').clone().sub(P(f + '1'))), a = Math.atan2(v.clone().cross(mid).dot(nrm), v.dot(mid)); const q0 = R.get(s + 'Hand' + f + '1'); if (!q0) continue; const n = s + 'Hand' + f + '1', l = D.lq.get(n), sp = new THREE.Quaternion().setFromAxisAngle(nrm.clone().applyQuaternion(D.wq.get(n).clone().invert()), a * .6); R.set(n, l.clone().multiply(sp).multiply(l.clone().invert().multiply(q0))); }
+    const n = s + 'HandThumb1', v = P('Thumb3').clone().sub(P('Thumb1')).normalize(), want = 24 * Math.PI / 180, a = v.angleTo(d); if (R.has(n) && a > want) R.set(n, D.lq.get(n).clone().multiply(new THREE.Quaternion().setFromAxisAngle(v.cross(d).normalize().applyQuaternion(D.wq.get(n).clone().invert()), a - want))); }
+  return R;
+}
+
 // a clip made on skeleton S, rebuilt for skeleton D.  opts: {norm:true} hips positions stored as a fraction of hip height
 // (moves.glb, moves2.glb), {travel:true} keep the body's travel, {hipsH: S hip height} for raw clips
 export function retargetClip(clip, S, D, opts = {}) {
@@ -52,13 +70,17 @@ export function retargetClip(clip, S, D, opts = {}) {
   for (const n of D.order) out.set(n, new Float32Array(nT * 4));
   const interp = new Map(); for (const [n, t] of tr) interp.set(n, t.times.length === nT ? null : t.createInterpolant());
   const sInv = new Map(); for (const n of S.order) sInv.set(n, S.wq.get(n).clone().invert());
+  const relax = RELAXED.test(clip.name) ? relaxedFingers(D) : OPEN.test(clip.name) ? relaxedFingers(D, STRAIGHT, 'open') : TIPS.test(clip.name) ? new Map([...relaxedFingers(D, STRAIGHT, 'open')].filter(([n]) => /3$/.test(n))) : null;   // (while talking only the fingertips are set right: they were hooked)
+  // standing: the open hands hang just clear of the thighs
+  const hang = /^(v2_|v3f_)idle/.test(clip.name) ? [1, -1].map(k => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), k * 3.2 * Math.PI / 180)) : null;
   for (let i = 0; i < nT; i++) {
     srcW.clear(); dstW.clear();
     for (const n of S.order) { const t = tr.get(n); if (t) { const ip = interp.get(n); if (ip) { const r = ip.evaluate(times[i]); val.set(r[0], r[1], r[2], r[3]); } else val.fromArray(t.values, i * 4); } else val.copy(S.lq.get(n));
       const p = S.parent.get(n); const w = new THREE.Quaternion().multiplyQuaternions(p ? srcW.get(p) : S.base.get(n), val); srcW.set(n, w); }
     for (const n of D.order) {
-      let w;
-      if (srcW.has(n)) { w = new THREE.Quaternion().multiplyQuaternions(srcW.get(n), sInv.get(n)).multiply(al.get(n)).multiply(D.wq.get(n)); }
+      let w; const rq = relax && relax.get(n);
+      if (rq) w = new THREE.Quaternion().multiplyQuaternions(dstW.get(D.parent.get(n)), rq);
+      else if (srcW.has(n)) { w = new THREE.Quaternion().multiplyQuaternions(srcW.get(n), sInv.get(n)).multiply(al.get(n)).multiply(D.wq.get(n)); if (hang && /^(Left|Right)(Arm|ForeArm|Hand)/.test(n)) w.premultiply(hang[n[0] === 'L' ? 0 : 1]); }
       else { const p = D.parent.get(n); w = new THREE.Quaternion().multiplyQuaternions(p ? dstW.get(p) : D.base.get(n), D.lq.get(n)); }
       dstW.set(n, w);
       const p = D.parent.get(n); _q.copy(p ? dstW.get(p) : D.base.get(n)).invert().multiply(w);
