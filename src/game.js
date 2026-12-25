@@ -13,33 +13,33 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=e2901aabcb';
-import * as C2 from './char2.js?v=e2901aabcb';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=e2901aabcb';
-import { createPhone } from './phone.js?v=e2901aabcb';
-import { createGuide } from './guide.js?v=e2901aabcb';
+import * as CLOCK from './clock.js?v=e04c6498f4';
+import * as C2 from './char2.js?v=e04c6498f4';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=e04c6498f4';
+import { createPhone } from './phone.js?v=e04c6498f4';
+import { createGuide } from './guide.js?v=e04c6498f4';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=e2901aabcb';
-import { createHair } from './hair.js?v=e2901aabcb';
-import { createFaces } from './face.js?v=e2901aabcb';
-import { createHome } from './home.js?v=e2901aabcb';
-import * as INTERIOR from './interior.js?v=e2901aabcb';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=e2901aabcb';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=e2901aabcb';
-import { createWorkRooms } from './work.js?v=e2901aabcb';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=e2901aabcb';
-import { createFarm } from './farm.js?v=e2901aabcb';
-import { createAnimals } from './animals.js?v=e2901aabcb';
-import { createNature } from './nature.js?v=e2901aabcb';
-import { createBusiness } from './business.js?v=e2901aabcb';
-import { createOnline } from './online.js?v=e2901aabcb';
-import { createPolice } from './police.js?v=e2901aabcb';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=e2901aabcb';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=e2901aabcb';
+import { createFootball } from './football.js?v=e04c6498f4';
+import { createHair } from './hair.js?v=e04c6498f4';
+import { createFaces } from './face.js?v=e04c6498f4';
+import { createHome } from './home.js?v=e04c6498f4';
+import * as INTERIOR from './interior.js?v=e04c6498f4';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=e04c6498f4';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=e04c6498f4';
+import { createWorkRooms } from './work.js?v=e04c6498f4';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=e04c6498f4';
+import { createFarm } from './farm.js?v=e04c6498f4';
+import { createAnimals } from './animals.js?v=e04c6498f4';
+import { createNature } from './nature.js?v=e04c6498f4';
+import { createBusiness } from './business.js?v=e04c6498f4';
+import { createOnline } from './online.js?v=e04c6498f4';
+import { createPolice } from './police.js?v=e04c6498f4';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=e04c6498f4';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=e04c6498f4';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='e2901aabcb';
+const BUILD='e04c6498f4';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3520,7 +3520,7 @@ try{
   for(const k of ['idle','walk','run']){ act[k].play(); act[k].setEffectiveWeight(k==='idle'?1:0); }
   FACES.on(cObj,null,{look:false});
   hero={root,mixer,act,w:{idle:1,walk:0,run:0,text:0,phone:0,fight:0},ov:null,carT:0,hips:hips||cObj,cObj,hipsRest:hips?hips.position.clone():null,still:0,fid:null,rest:snapRest(cObj)};
-  scene.remove(rig.root); rig={root}; scene.add(root); WALK_V=1.7; RUN_V=4.9; { let l2=null; try{ l2=localStorage.getItem('naija-look2'); }catch(e){} if(isF()||(PROFILE&&l2!=='me')) root.visible=false; }   // you appear once your own person (Tunde, Amaka, Ada) is on
+  scene.remove(rig.root); rig={root}; scene.add(root); WALK_V=1.7; RUN_V=4.9; { let l2=null; try{ l2=localStorage.getItem('naija-look2'); }catch(e){} if(isF()||(PROFILE&&l2!=='me')) root.visible=false; cObj.visible=false; }   // (the first built-in man is never drawn, however slow the network: only your own person)   // you appear once your own person (Tunde, Amaka, Ada) is on
 }catch(e){ console.warn('Character files could not load, using the built-in model.',e); }
 function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','walk2','run','text','phone']) if(a[k]){ a[k].setEffectiveWeight(0); hero.w[k]=0; } hero.fid=null; hero.still=0;
   if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
@@ -7218,7 +7218,7 @@ const v2Of=id=>V2.list.find(p=>p.id===id);
 // who you are: the person on your profile (or the first of your kind)
 const myPerson=()=>{ const f=isF()?1:0, c=PROFILE&&PROFILE.c, p=pickable(f).find(p=>p.id===c); return p?p.id:pickable(f)[0].id; };
 const savedLook=()=>{ let id=null; try{ id=localStorage.getItem('naija-look2'); }catch(e){} const f=isF()?1:0;
-  if(isV2(id)){ const p=v2Of(id); return p&&p.f===f&&!p.npc?id:myPerson(); } const L=LOOK_LIST.find(l=>l.id===id); return L&&L.f===f?id:myPerson(); };
+  if(isV2(id)){ const p=v2Of(id); return p&&p.f===f&&!p.npc?id:myPerson(); } const L=LOOK_LIST.find(l=>l.id===id); return L&&id!=='me'&&L.f===f?id:myPerson(); };
 function v2Moves(){ return V2.moves||(V2.moves=fetchBuf(purl('moves2')).then(b=>GLL.parseAsync(b,'')).then(g=>(V2.movesDone={g,S:C2.skeletonInfo(g.scene)}))); }
 // one person, ready to wear: every move fitted, and how far each one lifts or sinks the feet
 function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); const P=v2Of(id); if(!P) return Promise.resolve(null);
@@ -7286,12 +7286,12 @@ async function wearLook(id,save=true){ if(!hero||WARD.busy) return false; const 
 function applySavedLook(){ if(!PROFILE) return; let id=savedLook();
   if(id===WARD.cur){ applyColours(); bodyReady(); return; } if(id==='me'){ applyColours(); }
   if(WARD.want===id) return; WARD.want=id; let n=0;
-  const go=()=>{ if(WARD.want!==id) return; if(id===WARD.cur){ WARD.want=null; bodyReady(); return; } if(n++>150){ WARD.want=null; bodyReady(); return; }
+  const go=()=>{ if(WARD.want!==id) return; if(id===WARD.cur){ WARD.want=null; bodyReady(); return; } if(n++===150) bodyReady(); const wait=n>150?3000:400;   // (a very slow network: you can go in, and we keep trying till your person comes)
     const v2=isV2(id), L2=v2?null:LOOK_LIST.find(l=>l.id===id);
-    if(!hero||busy||WARD.busy||mode==='drive'||mode==='enter'||hero.ov||!(v2?true:(id==='me'||PEOPLE.casts[id]||(L2&&L2.file&&PEOPLE.done)))){ setTimeout(go,400); return; }
+    if(!hero||busy||WARD.busy||mode==='drive'||mode==='enter'||hero.ov||!(v2?true:(id==='me'||PEOPLE.casts[id]||(L2&&L2.file&&PEOPLE.done)))){ setTimeout(go,wait); return; }
     wearLook(id,false).then(ok=>{ if(ok){ WARD.want=null; bodyReady(); return; }
-      if(v2&&V2.casts[id]){ setTimeout(go,400); return; }   // ready, just not this moment
-      if((v2||(L2&&L2.file))&&id!==baseLook()){ id=baseLook(); WARD.want=id; } setTimeout(go,400); }); };
+      if(v2&&V2.casts[id]){ setTimeout(go,wait); return; }   // ready, just not this moment
+      if((v2||(L2&&L2.file))&&id!==baseLook()){ id=baseLook(); WARD.want=id; } setTimeout(go,wait); }); };
   go(); }
 // a woman never shows up as the man you start with: her body has to be on first
 let GO_PEND=null;   // Lagos Live or Solo Hustle pressed while your body was still loading: go when it is ready
