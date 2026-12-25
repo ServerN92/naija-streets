@@ -36,7 +36,7 @@ export function createHair(A) {
     let un = false; root.traverse(o => { if (o.userData.bareMat) { o.material = o.userData.bareMat; o.userData.bareMat = null; un = true; } }); if (un && A.skin) A.skin(root, null); }
   // a cut painted on his own head: the same skin with another picture, so there is no edge anywhere and every skin tone still works
   function paintOn(root, d) { root.traverse(o => { if (!o.isMesh || Array.isArray(o.material) || !/_head_\d+$/.test(o.material.name || '')) return; const m0 = o.material.toneOf || o.material;
-      d.on = d.on || new Map(); let m = d.on.get(m0); if (!m) { m = m0.clone(); m.map = d.mat.map; m.emissiveMap = d.mat.map; m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; d.on.set(m0, m); if (A.skin) A.skin(null, m, m0); }
+      d.on = d.on || new Map(); let m = d.on.get(m0); if (!m) { m = m0.clone(); m.map = d.mat.map; m.emissiveMap = d.mat.map; if (d.mat.roughnessMap) m.roughnessMap = d.mat.roughnessMap; m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; d.on.set(m0, m); if (A.skin) A.skin(null, m, m0); }
       o.userData.bareMat = m0; o.material = m; }); if (A.skin) A.skin(root, null); }
   // one hair mesh, skinned to the person's Head bone (and Spine2 below the neck for long hair)
   function bindOn(root, body, d, fit, long, neck, hairList) {
@@ -103,6 +103,10 @@ export function createHair(A) {
     return true;
   }
   // everything the barber gave this person: hair and beard
+  // online: hair and beard travel as one short word, 'fade__long' (the server passes it on as a hairstyle); a word with no beard in it (an older game) is his usual beard
+  const code = pid => { const h = myStyle(pid) || ''; return pid in BEARD0 ? `${h}__${myBeard(pid) || 'none'}` : h; };
+  async function wear(root, pid, c) { const [h, b] = String(c || '').split('__'), bd = b === undefined ? BEARD0[pid] : b === 'none' ? null : b;
+    root.userData.worn = c; if (h || root.userData.hair) await apply(root, pid, h || null); if (pid in BEARD0 && root.userData.worn === c) await applyBeard(root, pid, bd || null); }
   async function dress(root, pid) { const h = myStyle(pid); if (h) await apply(root, pid, h); await applyBeard(root, pid, myBeard(pid)); }
   // ---- buying: the menu rows for a place (who: 'f' or 'm'; kinds: the categories it does; mult: the place's price factor)
   const price = (s, sex, mult) => { const i = Math.max(0, s.sex.indexOf(sex)); return Math.round(s.price[Math.min(i, s.price.length - 1)] * mult / 100) * 100; };
@@ -139,5 +143,5 @@ export function createHair(A) {
   function setMine(pid, id, quiet) { const L = A.life(); L.hair = L.hair || {}; if (id) L.hair[pid] = id; else delete L.hair[pid]; A.save(true); A.onMine(pid, id, quiet); }
   function setBeard(pid, id, quiet) { const L = A.life(); L.hair = L.hair || {}; L.hair[bkey(pid)] = id || 'none'; A.save(true); A.onMine(pid, L.hair[pid] || null, quiet, true); }
   const put = id => load().then(() => setMine(A.myId(), id));   // a cut paid for elsewhere (a player's barbing salon): straight on
-  return { load, apply, applyBeard, dress, beards: beardsOf, myBeard, setBeard, list, menu, styles, byId, thumb, myStyle, mine: () => myStyle(A.myId()), put, cats: CAT, busy: () => H.busy };
+  return { load, apply, applyBeard, dress, code, wear, beards: beardsOf, myBeard, setBeard, list, menu, styles, byId, thumb, myStyle, mine: () => myStyle(A.myId()), put, cats: CAT, busy: () => H.busy };
 }

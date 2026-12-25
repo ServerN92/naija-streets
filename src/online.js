@@ -170,7 +170,7 @@ export function createOnline(api) {
     try { C = await api.loadCast(id); if (C) X = await api.moves(C); } catch (e) { C = null; }
     R.loading = false;
     if (!C || !X || RS.get(R.id) !== R || R.root) return;
-    const inner = api.clone(C.tpl); R.rest = api.restOf ? api.restOf(inner) : null; api.setOutfit(inner, R.f >= 0 ? R.f : 0); if (api.tone) api.tone(inner, id, R.k); if (R.h && api.hair) api.hair(inner, id, R.h);   // their skin tone, their hair
+    const inner = api.clone(C.tpl); R.rest = api.restOf ? api.restOf(inner) : null; api.setOutfit(inner, R.f >= 0 ? R.f : 0); if (api.tone) api.tone(inner, id, R.k); if (api.hair) api.hair(inner, id, R.h);   // their skin tone, their hair and beard
     const root = new THREE.Group(); root.rotation.order = 'YXZ'; root.add(inner); root.visible = false; scene.add(root);
     let hips = null; inner.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (!hips && o.isBone && /Hips$/.test(o.name)) hips = o; });
     Object.assign(R, { cast: C, X, root, inner, hips, mixer: new THREE.AnimationMixer(inner), acts: {}, cur: null, cn: '', q: -1 });
