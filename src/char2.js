@@ -385,7 +385,7 @@ const _lerpRow = (T, y, c) => { if (y <= T[0][0]) return T[0][c];
   if (T.round) { for (let i = 1; i < T.length; i++) if (y <= T[i][0]) { const h = T[i][0] - T[i - 1][0], t = (y - T[i - 1][0]) / h, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * T[i - 1][c] + (t3 - 2 * t2 + t) * h * _slope(T, i - 1, c) + (3 * t2 - 2 * t3) * T[i][c] + (t3 - t2) * h * _slope(T, i, c); } return T[T.length - 1][c]; }
   for (let i = 1; i < T.length; i++) if (y <= T[i][0]) return T[i - 1][c] + (T[i][c] - T[i - 1][c]) * _sm(T[i - 1][0], T[i][0], y); return T[T.length - 1][c]; };
 // standing and walking, the hips and the chest lean back (about 19 and 13 degrees) and Spine1 between them leans forward 19: on a flat stomach that is not
-// seen, but a big belly folds there. For the big sizes the front of the trunk goes slowly from the hips over Spine to Spine2, past Spine1 (skin and cloth alike)
+// seen, but a big belly folds there. For the big sizes the front of the trunk goes slowly from the hips over Spine to Spine2, past Spine1 (skin and cloth alike, so nothing pokes through)
 function softBelly(o, g, F, b, sc, tx, ty, tz, zc, hy) {
   const SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, n = SI.count, bones = o.skeleton.bones.map(q => bname(q.name)), ch = ['Hips', 'Spine', 'Spine1', 'Spine2'].map(k => bones.indexOf(k)); if (ch.includes(-1)) return;
   const I = new Uint16Array(n * 4), W = new Float32Array(n * 4); let any = 0;
