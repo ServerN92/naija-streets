@@ -13,33 +13,33 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=5426bac455';
-import * as C2 from './char2.js?v=5426bac455';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=5426bac455';
-import { createPhone } from './phone.js?v=5426bac455';
-import { createGuide } from './guide.js?v=5426bac455';
+import * as CLOCK from './clock.js?v=f7956fe280';
+import * as C2 from './char2.js?v=f7956fe280';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=f7956fe280';
+import { createPhone } from './phone.js?v=f7956fe280';
+import { createGuide } from './guide.js?v=f7956fe280';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=5426bac455';
-import { createHair } from './hair.js?v=5426bac455';
-import { createFaces } from './face.js?v=5426bac455';
-import { createHome } from './home.js?v=5426bac455';
-import * as INTERIOR from './interior.js?v=5426bac455';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=5426bac455';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=5426bac455';
-import { createWorkRooms } from './work.js?v=5426bac455';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=5426bac455';
-import { createFarm } from './farm.js?v=5426bac455';
-import { createAnimals } from './animals.js?v=5426bac455';
-import { createNature } from './nature.js?v=5426bac455';
-import { createBusiness } from './business.js?v=5426bac455';
-import { createOnline } from './online.js?v=5426bac455';
-import { createPolice } from './police.js?v=5426bac455';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=5426bac455';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=5426bac455';
+import { createFootball } from './football.js?v=f7956fe280';
+import { createHair } from './hair.js?v=f7956fe280';
+import { createFaces } from './face.js?v=f7956fe280';
+import { createHome } from './home.js?v=f7956fe280';
+import * as INTERIOR from './interior.js?v=f7956fe280';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=f7956fe280';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=f7956fe280';
+import { createWorkRooms } from './work.js?v=f7956fe280';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=f7956fe280';
+import { createFarm } from './farm.js?v=f7956fe280';
+import { createAnimals } from './animals.js?v=f7956fe280';
+import { createNature } from './nature.js?v=f7956fe280';
+import { createBusiness } from './business.js?v=f7956fe280';
+import { createOnline } from './online.js?v=f7956fe280';
+import { createPolice } from './police.js?v=f7956fe280';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=f7956fe280';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=f7956fe280';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='5426bac455';
+const BUILD='f7956fe280';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -7608,7 +7608,7 @@ GD=createGuide({ touch:()=>touchUI, click:()=>phoneBeep(1500,.02,.12), closeSett
     foe:!$('#foe').hidden, stars:starCount(), jail:!$('#jailBox').hidden, armed:Object.keys(ARMS.own).some(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]), board:ARMS.cur==='board',
     map:mapView.isOpen, dest:!!mapView.dest, job:!!JOB.state, shop:DEALER.open, phone:PHONE.open, cam:!!(PH&&PH.cam()), phoneHome:PHONE.open&&!PH.app()&&!PH.cam(),
     farmGate:!!(FARM&&FARM.nearSettlement()&&!FARM.claimed()),
-    panel:!$('#settings').hidden||WARD.open||MENU.open||BL.edit }) });
+    panel:!$('#settings').hidden||!$('#hus').hidden||!$('#story').hidden||WARD.open||MENU.open||BL.edit }) });
 
 function togglePhone(){ if(PHONE.open) closePhone(); else openPhone(); }
 function openPhone(){ if(!started||busy||PHONE.open||mode==='interior'||mode==='enter'||(mode==='drive'&&!drive.ride)) return; loadPhone(); PHONE.open=true; closeWard(); $('#settings').hidden=true;
@@ -9900,7 +9900,7 @@ function updateBCHostage(dt){ if(!BC.hostage||!CAMP) return; const d=Math.hypot(
       if(guards) for(const g of CAMPP.men) if(g.crook&&(g.crook.st==='guard'||g.crook.st==='idle')){ if(g.wid){ g.crook.st='hunt'; g.crook.t=0; } else { g.state='fight'; g.atk=null; g.atkT=mrr(.3,.9); } } } } }
 
 // ---- once a frame
-function updateUB3(dt){ if(!UB) return; NOMOVE=JR.on||KID.tied>0||BT.st==='carry'||BT.st==='ride'||BT.st==='load'||MG.on||!!RWY.on;
+function updateUB3(dt){ if(!UB) return; NOMOVE=HUS.open||JR.on||KID.tied>0||BT.st==='carry'||BT.st==='ride'||BT.st==='load'||MG.on||!!RWY.on;
   if(CAMP&&!BTG.job&&T0>20) btGunLib(); if(BT.v&&!BT.v.gunM) btGun(BT.v);
   if(hero&&mode==='walk'){ if(BT.st==='carry'&&BT.carrier) heroHold('v4_carried'); else heroRelease('v4_carried'); if(KID.tied>0&&KID.held) heroHold('v4_tied'); else heroRelease('v4_tied'); }
   if(lawless()&&FIGHT.heat>0){ if(T0-UB3.lawSaid>120&&starCount()>0){ UB3.lawSaid=T0; toast('Police no dey enter Under Bridge. Your stars dey fade.',2.6); } FIGHT.heat=Math.max(0,FIGHT.heat-dt*.45); if(FIGHT.heat<.1) CASE.on=false; }
@@ -12946,13 +12946,40 @@ function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POL
   if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.dd=(HUS.dd||0)+dt; if(ownBiz()) HUS.bd=(HUS.bd||0)+dt;
   if((HUS.t-=dt)>0) return; HUS.t=.5; hustleCheck(); hustleHUD(); ogaTick(); dayTexts(); }
 // ---- choosing: the cards, then the story
+// what each hustle pays, what you need and how hard it is (the numbers are the game's own: fares, sachets, the park's ticket, the police reward)
+const HUS_INFO={
+  okada:{pay:'₦300 to ₦3,000 a passenger',need:'Nothing. Your okada dey ready',hard:1},
+  dispatch:{pay:'From ₦3,000 a package. Far trips pay more',need:'Nothing. Just your phone',hard:1},
+  water:{pay:'₦1,700 profit on every bag',need:'₦300 for the first bag',hard:1},
+  farmer:{pay:'₦1,500 to ₦4,700 a harvest',need:'Nothing. The farm is free',hard:2},
+  agbero:{pay:'Half of every danfo ticket',need:'₦5,000 union dues · play online',hard:2,tag:'PAY UNION FIRST'},
+  police:{pay:'Up to ₦25,000 for one arrest',need:'No stars on you · play online',hard:3,tag:'PLAY ONLINE'},
+  boss:{pay:'Customers pay you, even when you sleep',need:'₦60,000 and up · play online',hard:3,tag:'SAVE MONEY FIRST'}};
+const HUS_IMG=(id,s='')=>`assets/ui/hustle/${id}${s}.webp?v=1`;
+// the picker: the job you point at fills the screen, its card is lit in the row below; arrows, a tap or a swipe change it, the yellow button takes it
+function hustleShow(J,scroll=true){ HUS.sel=J; const I=HUS_INFO[J.id], mine=J.id===LIFE.job, r=jobRank(J.id), T=JOB_RANK[J.id];
+  const A=$('#husA'), B=$('#husB'), on=A.classList.contains('on')?A:B, off=on===A?B:A, src=HUS_IMG(J.id);
+  if(on.dataset.id!==J.id){ HUS.want=J.id; const im=new Image(); im.onload=()=>{ if(HUS.want!==J.id) return; off.style.backgroundImage=`url(${src})`; off.dataset.id=J.id; off.classList.add('on'); on.classList.remove('on'); }; im.src=src; }
+  const tag=$('#husTag'); tag.textContent=mine?'YOUR HUSTLE NOW':J.now?'START TODAY':I.tag; tag.className='hus-tag'+(mine?' me':J.now?'':' later');
+  $('#husName').textContent=J.n; $('#husDesc').textContent=J.d; $('#husPay').textContent=I.pay; $('#husNeed').textContent=I.need; $('#husHard').textContent=['','Easy','Medium','Hard'][I.hard]; $('#husHard').className='h'+I.hard;
+  const L=$('#husSteps'); L.textContent=''; for(const q of J.steps){ const li=document.createElement('li'); li.textContent=q.t; L.appendChild(li); }
+  $('#husFrom').textContent=T[r]; $('#husTop').textContent=T[T.length-1]; $('#husUp').hidden=r>=T.length-1;
+  $('#husGo').textContent=mine?'KEEP THIS HUSTLE':HUS.first||!LIFE.job?'START THIS HUSTLE':'CHANGE TO THIS HUSTLE';
+  const P=$('#husPane'); P.scrollTop=0; P.classList.remove('in'); void P.offsetWidth; P.classList.add('in');
+  for(const c of $('#husList').children){ const me=c.dataset.id===J.id; c.classList.toggle('on',me); c.setAttribute('aria-checked',me); c.tabIndex=me?0:-1; if(me&&scroll) c.parentNode.scrollTo({left:c.offsetLeft-(c.parentNode.clientWidth-c.offsetWidth)/2,behavior:'smooth'}); } }
+function hustleStep(d){ const n=JOBS.length, i=JOBS.indexOf(HUS.sel); hustleShow(JOBS[(i+d+n)%n]); }
+function hustleTake(){ const J=HUS.sel; if(!J) return; if(J.id===LIFE.job) return hustleClose(); hustlePick(J); }
+addEventListener('keydown',e=>{ if(!HUS.open||$('#hus').hidden) return; const k=e.key, d=k==='ArrowRight'||k==='d'||k==='D'?1:k==='ArrowLeft'||k==='a'||k==='A'?-1:0;
+  if(d){ hustleStep(d); $('#husList .on').focus({preventScroll:true}); } else if(k==='Enter'&&!(e.target&&e.target.id==='husLater')) hustleTake(); else if(k==='Escape'&&!HUS.first) hustleClose(); else if(k==='Tab'||k==='Enter'||k===' '&&e.target&&e.target.tagName==='BUTTON'){ e.stopImmediatePropagation(); return; }
+  e.preventDefault(); e.stopImmediatePropagation(); },true);
 function hustleOpen(first=false){ const box=$('#hus'), L=$('#husList'); HUS.open=true; HUS.first=first; L.textContent=''; NOMOVE=true; if(document.pointerLockElement) document.exitPointerLock();
-  $('#husSub').textContent=first||!LIFE.job?'Everybody starts from zero. Street jobs pay from today; the others need money or friends first. You can change later in MY HUSTLE on your phone.':'Change your hustle. Your tasks start again.';
-  for(const now of [1,0]){ const hd=document.createElement('h3'); hd.textContent=now?'START TODAY':'NEED MONEY OR FRIENDS FIRST'; L.appendChild(hd);
-    for(const J of JOBS.filter(j=>j.now===now)){ const b=document.createElement('button'); b.type='button'; b.className='husc'+(J.id===LIFE.job?' on':''); 
-      const em=document.createElement('em'); em.textContent=J.e; const tx=document.createElement('span'); const n=document.createElement('b'); n.textContent=J.n; const d=document.createElement('small'); d.textContent=J.d; tx.append(n,d); b.append(em,tx);
-      b.addEventListener('click',()=>hustlePick(J)); L.appendChild(b); } }
-  $('#husLater').hidden=!first&&!!LIFE.job; box.hidden=false; }
+  $('#husSub').textContent=first||!LIFE.job?'Everybody starts from zero. You can change it later on your phone.':'Your tasks start again when you change.';
+  for(const J of JOBS){ const b=document.createElement('button'); b.type='button'; b.className='husc'+(J.now?'':' later'); b.dataset.id=J.id; b.setAttribute('role','radio'); b.style.backgroundImage=`url(${HUS_IMG(J.id,'_s')})`;
+    const n=document.createElement('b'); n.textContent=J.n; b.append(n); if(J.id===LIFE.job){ const m=document.createElement('i'); m.textContent='YOU'; b.append(m); }
+    b.addEventListener('click',()=>hustleShow(J)); L.appendChild(b); }
+  $('#husLater').textContent=!first&&LIFE.job?'Close':'Choose later'; box.hidden=false; hustleShow(myJob()||JOBS[0]); }
+{ const q=$('#hus'); let x0=null,y0=0; q.addEventListener('pointerdown',e=>{ x0=e.target.closest('#husList,button')?null:e.clientX; y0=e.clientY; }); q.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-y0)*1.5) hustleStep(dx<0?1:-1); x0=null; });
+  $('#husGo').addEventListener('click',hustleTake); $('#husPrev').addEventListener('click',()=>hustleStep(-1)); $('#husNext').addEventListener('click',()=>hustleStep(1)); }
 function hustleClose(){ $('#hus').hidden=true; $('#story').hidden=true; HUS.open=false; NOMOVE=false; if(!touchUI&&started){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} } }
 function hustlePick(J){ $('#hus').hidden=true; const fresh=HUS.first&&!LIFE.job; LIFE.job=J.id; LIFE.tk=0; LIFE.tkn=0; HUS.duty=0; HUS.biz=0;
   if(fresh) startFresh(J);
@@ -12964,7 +12991,7 @@ function hustlePick(J){ $('#hus').hidden=true; const fresh=HUS.first&&!LIFE.job;
     :`Your new hustle: ${J.d}`;
   $('#stJob').textContent=`${J.e} ${J.n}`; $('#stTask').textContent=`First task: ${S.t}`; $('#story').hidden=false; }
 $('#stGo').addEventListener('click',()=>{ hustleClose(); const S=stepOf(); if(S) hustleGo(S); });
-$('#husLater').addEventListener('click',()=>{ hustleClose(); toast('Pick your hustle anytime: MY HUSTLE on your phone.',3.5); });
+$('#husLater').addEventListener('click',()=>{ const had=!!LIFE.job; hustleClose(); if(!had) toast('Pick your hustle anytime: MY HUSTLE on your phone.',3.5); });
 // tap the line at the top: the map shows the way there (green route) and a toast tells you how; tap again for the Hustle app
 $('#task').addEventListener('click',()=>{ if(!LIFE.job){ hustleOpen(false); return; } const S=stepOf(), G=S?null:lifeGoal(), g=S?stepPlace(S):(G&&G.go&&G.go()), how=S&&(S.how||STEP_HOW[S.ev]);
   if(g&&mode!=='interior'&&!(HUS.tapT&&T0-HUS.tapT<4)){ HUS.tapT=T0; mapView.setDest(g.x,g.z,{name:g.name||(S?S.t:G.t),x:g.x,z:g.z,work:true}); toast(`📍 ${g.name}: follow the green line on the road.${how?' '+how:''} (Tap again for My Hustle)`,how?8:4); return; }
