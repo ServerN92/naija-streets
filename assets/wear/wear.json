@@ -1,0 +1,1556 @@
+{
+"p_ada": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "ada_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "ada_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "ada_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "ada_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "ada_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "ada_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "ada_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "ada_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "ada_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "ada_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "ada_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "ada_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "ada_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "ada_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "ada_yoruba.glb"
+}
+],
+"p_amaka": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "amaka_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "amaka_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "amaka_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "amaka_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "amaka_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "amaka_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "amaka_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "amaka_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "amaka_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "amaka_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "amaka_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "amaka_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "amaka_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "amaka_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "amaka_yoruba.glb"
+}
+],
+"p_basira": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "basira_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "basira_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "basira_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "basira_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "basira_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "basira_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "basira_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "basira_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "basira_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "basira_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "basira_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "basira_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "basira_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "basira_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "basira_yoruba.glb"
+}
+],
+"p_bisi": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "bisi_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "bisi_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "bisi_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "bisi_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "bisi_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "bisi_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "bisi_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "bisi_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "bisi_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "bisi_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "bisi_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "bisi_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "bisi_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "bisi_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "bisi_yoruba.glb"
+}
+],
+"p_chidi": [
+{
+"id": "oba",
+"name": "Yoruba Kabiyesi",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "chidi_oba.glb"
+},
+{
+"id": "edochief",
+"name": "Edo chief",
+"sw": [
+"#f4f0e6",
+"#d2401c"
+],
+"file": "chidi_edochief.glb"
+},
+{
+"id": "eze",
+"name": "Igbo Eze",
+"sw": [
+"#6d0a14",
+"#dba53a"
+],
+"file": "chidi_eze.glb"
+},
+{
+"id": "sarki",
+"name": "Hausa Sarki",
+"sw": [
+"#0d6b45",
+"#e8bd58"
+],
+"file": "chidi_sarki.glb"
+},
+{
+"id": "shepherd",
+"name": "Fulani rover",
+"sw": [
+"#16255e",
+"#e6c27a"
+],
+"file": "chidi_shepherd.glb"
+},
+{
+"id": "etubom",
+"name": "Efik Etubom",
+"sw": [
+"#a3122a",
+"#f6ead0"
+],
+"file": "chidi_etubom.glb"
+},
+{
+"id": "tor",
+"name": "Tiv chief",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "chidi_tor.glb"
+},
+{
+"id": "woko",
+"name": "Kalabari chief",
+"sw": [
+"#10204f",
+"#e2b04a"
+],
+"file": "chidi_woko.glb"
+},
+{
+"id": "asante",
+"name": "Asante king",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "chidi_asante.glb"
+},
+{
+"id": "zuluw",
+"name": "Zulu warrior",
+"sw": [
+"#d9a04e",
+"#1a0d06"
+],
+"file": "chidi_zuluw.glb"
+}
+],
+"p_chioma": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "chioma_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "chioma_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "chioma_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "chioma_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "chioma_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "chioma_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "chioma_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "chioma_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "chioma_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "chioma_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "chioma_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "chioma_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "chioma_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "chioma_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "chioma_yoruba.glb"
+}
+],
+"p_funmi": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "funmi_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "funmi_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "funmi_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "funmi_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "funmi_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "funmi_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "funmi_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "funmi_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "funmi_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "funmi_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "funmi_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "funmi_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "funmi_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "funmi_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "funmi_yoruba.glb"
+}
+],
+"p_halima": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "halima_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "halima_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "halima_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "halima_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "halima_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "halima_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "halima_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "halima_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "halima_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "halima_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "halima_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "halima_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "halima_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "halima_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "halima_yoruba.glb"
+}
+],
+"p_kemi": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "kemi_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "kemi_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "kemi_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "kemi_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "kemi_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "kemi_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "kemi_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "kemi_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "kemi_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "kemi_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "kemi_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "kemi_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "kemi_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "kemi_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "kemi_yoruba.glb"
+}
+],
+"p_kola": [
+{
+"id": "oba",
+"name": "Yoruba Kabiyesi",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "kola_oba.glb"
+},
+{
+"id": "edochief",
+"name": "Edo chief",
+"sw": [
+"#f4f0e6",
+"#d2401c"
+],
+"file": "kola_edochief.glb"
+},
+{
+"id": "eze",
+"name": "Igbo Eze",
+"sw": [
+"#6d0a14",
+"#dba53a"
+],
+"file": "kola_eze.glb"
+},
+{
+"id": "sarki",
+"name": "Hausa Sarki",
+"sw": [
+"#0d6b45",
+"#e8bd58"
+],
+"file": "kola_sarki.glb"
+},
+{
+"id": "shepherd",
+"name": "Fulani rover",
+"sw": [
+"#16255e",
+"#e6c27a"
+],
+"file": "kola_shepherd.glb"
+},
+{
+"id": "etubom",
+"name": "Efik Etubom",
+"sw": [
+"#a3122a",
+"#f6ead0"
+],
+"file": "kola_etubom.glb"
+},
+{
+"id": "tor",
+"name": "Tiv chief",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "kola_tor.glb"
+},
+{
+"id": "woko",
+"name": "Kalabari chief",
+"sw": [
+"#10204f",
+"#e2b04a"
+],
+"file": "kola_woko.glb"
+},
+{
+"id": "asante",
+"name": "Asante king",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "kola_asante.glb"
+},
+{
+"id": "zuluw",
+"name": "Zulu warrior",
+"sw": [
+"#d9a04e",
+"#1a0d06"
+],
+"file": "kola_zuluw.glb"
+}
+],
+"p_nkechi": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "nkechi_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "nkechi_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "nkechi_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "nkechi_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "nkechi_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "nkechi_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "nkechi_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "nkechi_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "nkechi_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "nkechi_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "nkechi_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "nkechi_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "nkechi_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "nkechi_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "nkechi_yoruba.glb"
+}
+],
+"p_simi": [
+{
+"id": "asoebi",
+"name": "Asoebi mermaid",
+"sw": [
+"#1c3fc4",
+"#eaf1ff"
+],
+"file": "simi_asoebi.glb"
+},
+{
+"id": "asooke",
+"name": "Aso-oke bride",
+"sw": [
+"#a3134f",
+"#e9b949"
+],
+"file": "simi_asooke.glb"
+},
+{
+"id": "sequin",
+"name": "Detty December",
+"sw": [
+"#ff5fb0",
+"#7a2cff"
+],
+"file": "simi_sequin.glb"
+},
+{
+"id": "satin",
+"name": "Red carpet satin",
+"sw": [
+"#f2c04a",
+"#c17d12"
+],
+"file": "simi_satin.glb"
+},
+{
+"id": "boubou",
+"name": "Silk boubou",
+"sw": [
+"#067a86",
+"#e8b040"
+],
+"file": "simi_boubou.glb"
+},
+{
+"id": "edo",
+"name": "Edo queen",
+"sw": [
+"#7d0a1c",
+"#f06a3a"
+],
+"file": "simi_edo.glb"
+},
+{
+"id": "igbo",
+"name": "Igbo Ada",
+"sw": [
+"#a10f14",
+"#e9a92f"
+],
+"file": "simi_igbo.glb"
+},
+{
+"id": "efik",
+"name": "Efik princess",
+"sw": [
+"#e36f55",
+"#fff4e6"
+],
+"file": "simi_efik.glb"
+},
+{
+"id": "fulani",
+"name": "Fulani beauty",
+"sw": [
+"#f3ecdc",
+"#14235e"
+],
+"file": "simi_fulani.glb"
+},
+{
+"id": "tiv",
+"name": "Tiv queen",
+"sw": [
+"#0b0b0d",
+"#f4f1ea"
+],
+"file": "simi_tiv.glb"
+},
+{
+"id": "kanuri",
+"name": "Kanuri lafaya",
+"sw": [
+"#04603c",
+"#e8b545"
+],
+"file": "simi_kanuri.glb"
+},
+{
+"id": "kalabari",
+"name": "Kalabari iria",
+"sw": [
+"#5a1030",
+"#e8c9a0"
+],
+"file": "simi_kalabari.glb"
+},
+{
+"id": "kente",
+"name": "Kente queen",
+"sw": [
+"#f2b01e",
+"#0c6b34"
+],
+"file": "simi_kente.glb"
+},
+{
+"id": "zulu",
+"name": "Zulu queen",
+"sw": [
+"#101014",
+"#c4161c"
+],
+"file": "simi_zulu.glb"
+},
+{
+"id": "yoruba",
+"name": "Yoruba Olori",
+"sw": [
+"#4b1478",
+"#e2b04a"
+],
+"file": "simi_yoruba.glb"
+}
+]
+}

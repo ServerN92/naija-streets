@@ -125,9 +125,43 @@ export function footOffset(root, D, clip) {
 export const outfitChar = i => (i >= 0 && i < 36 ? i.toString(36) : '-');
 // the outfits whose clothes are in this file (some files leave out what that person never wears)
 const outfitsIn = root => { let s = ''; root.traverse(o => { const m = /^o([0-9a-z])~/.exec(o.name); if (m && !s.includes(m[1])) s += m[1]; }); return s; };
-export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(+i)); };
+export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(+i)) || !!lateFit(root, i); };
+
+// clothes that come in a file of their own (assets/wear), fetched the first time somebody puts them on, so nobody downloads clothes
+// they never see. list: { person: [{ id, name, sw, file }] }, they come after the ones in the person's own file. load(file) -> gltf
+export const WEAR = { list: {}, load: null, look: null, in: new Map() };
+const lateFit = (root, i) => { const o = root.userData.outfits && root.userData.outfits[+i]; return o && o.file ? o : null; };
+export function moreOutfits(tpl, id) { const L = WEAR.list[id], u = tpl.userData; if (!L || !u.outfits || u.outfits.some(o => o.file)) return 0; u.outfits.push(...L.map(o => ({ ...o }))); return L.length; }
+const WEAR_IN = WEAR.in;   // file -> its parts, ready (shared by every copy of her)
+async function wearParts(root, o) {
+  if (WEAR_IN.has(o.file)) return WEAR_IN.get(o.file);
+  const job = (async () => { const g = await WEAR.load(o.file), parts = [], ex = g.asset.extras || {}, bits = Uint8Array.from(atob(ex.hide || ''), c => c.charCodeAt(0));
+    g.scene.updateMatrixWorld(true); g.scene.traverse(m => { if (m.isMesh) parts.push({ name: (m.parent && m.parent !== g.scene && m.parent.name) || m.name, geo: m.geometry, mat: m.material, at: m.matrixWorld.clone() }); });
+    const mats = [...new Set(parts.map(p => p.mat))]; clothLook(mats, root.userData.aniso || 4); for (const p of parts) softShade(p.geo); if (WEAR.look) WEAR.look(mats);
+    return { parts, hide: k => (bits[k >> 3] >> (k & 7)) & 1, n: ex.n || 0, noHair: !!ex.noHair }; })();
+  WEAR_IN.set(o.file, job); job.catch(() => WEAR_IN.delete(o.file)); return job;
+}
+export async function addOutfit(root, i) {
+  const o = lateFit(root, i), s = outfitChar(+i); if (!o || !WEAR.load) return false; if (outfitsIn(root).includes(s)) return true;
+  const W = await wearParts(root, o); if (outfitsIn(root).includes(s)) return true;
+  let body = null; root.traverse(m => { if (m.isSkinnedMesh && !body && m.geometry.userData.fits) body = m; }); if (!body) return false;
+  const F = body.geometry.userData.fits, base = F.all.userData.sizeOf || F.all;   // her skin, cut for these clothes
+  const cut = f => { if (f[i]) return; const g = new THREE.BufferGeometry(), ix = f.all.index.array, keep = []; for (const k in f.all.attributes) g.setAttribute(k, f.all.attributes[k]);
+    for (let t = 0; t < ix.length; t += 3) if (!(W.hide(ix[t]) && W.hide(ix[t + 1]) && W.hide(ix[t + 2]))) keep.push(ix[t], ix[t + 1], ix[t + 2]);
+    g.setIndex(keep); g.boundingSphere = f.all.boundingSphere; g.boundingBox = f.all.boundingBox; Object.assign(g.userData, f.all.userData); f[i] = g; for (const k in f) f[k].userData.fits = f; };
+  if (base.attributes.position.count === W.n || !W.n) { cut(base.userData.fits); const M = SIZED.get(base); if (M) for (const k in M) if (M[k].userData.fits) cut(M[k].userData.fits); }
+  body.updateMatrix(); const inv = body.matrix.clone().invert(), host = body.parent.parent && body.parent !== root ? body.parent.parent : body.parent;
+  if (!W.sk) W.sk = W.parts.map(p => body.skeleton.boneInverses.map(b => b.clone().multiply(inv).multiply(p.at)));   // (from this cloth's own numbers to each bone)
+  W.parts.forEach((p, k) => { const m = new THREE.SkinnedMesh(p.geo, p.mat); m.name = 'o' + s + '~' + p.name; p.at.decompose(m.position, m.quaternion, m.scale); m.frustumCulled = false; m.castShadow = body.castShadow; m.receiveShadow = true; m.layers.mask = body.layers.mask; m.visible = false;
+    m.bind(new THREE.Skeleton(body.skeleton.bones, W.sk[k]), new THREE.Matrix4()); host.add(m); m.updateMatrixWorld(true); });
+  root.traverse(q => { const m = /^hair~([0-9a-z]*)~/.exec(q.name); if (m && W.noHair && !m[1].includes(s)) q.name = 'hair~' + m[1] + s + '~' + q.name.slice(m[0].length); });
+  return true;
+}
 export function setOutfit(root, i) {
-  const have = outfitsIn(root); if (have && +i >= 0 && !have.includes(outfitChar(+i))) i = parseInt(have[0], 36);   // never undressed: clothes that are not in the file become the first ones that are
+  const have = outfitsIn(root); let go = null; root.userData.wantFit = +i;
+  if (+i >= 0 && lateFit(root, i) && !have.includes(outfitChar(+i)) && WEAR.load) {   // it is on its way: she keeps on what she wears until it comes
+    const w = +i; go = addOutfit(root, w).then(ok => { if (ok && root.userData.wantFit === w) setOutfit(root, w); return ok; }).catch(e => { console.warn('clothes', e); return false; }); root.userData.fitJob = null; Object.defineProperty(root.userData, 'fitJob', { value: go, enumerable: false, configurable: true, writable: true });
+    if (root.userData.outfitChar && root.userData.outfitChar !== '-') return go; } if (have && +i >= 0 && !have.includes(outfitChar(+i))) i = parseInt(have[0], 36);   // never undressed: clothes that are not in the file become the first ones that are
   const s = outfitChar(+i); root.userData.outfitChar = s;
   root.traverse(o => { const n = o.name; let m;
     if ((m = /^o([0-9a-z])~/.exec(n))) o.visible = m[1] === s;
@@ -136,6 +170,7 @@ export function setOutfit(root, i) {
     else if ((m = /^hair~([0-9a-z]*)~/.exec(n))) o.visible = !m[1].includes(s) && !o.userData.hairOff;   // (hairOff: a hairstyle from the salon is on instead, src/hair.js)
     if (o.isMesh && o.geometry && o.geometry.userData.fits) { const F = o.geometry.userData.fits; o.geometry = F[String(i)] || F.all; } });
   if (BUILDS[root.userData.build]) sizeMeshes(root);   // (these clothes in this person's size)
+  return go || Promise.resolve(true);
 }
 // how many outfits a person's file has
 export const outfitCount = meta => (meta && meta.outfits && meta.outfits.length) || 4;
@@ -223,6 +258,13 @@ function jiggleSetup(root) {
   return J.length;
 }
 
+// what every cloth's paint needs in the game
+function clothLook(ms, maxAniso) { for (const m of ms) {
+  for (const k of ['map', 'normalMap']) if (m[k]) m[k].anisotropy = maxAniso;
+  if (m.alphaTest > 0) { m.transparent = false; m.depthWrite = true; }
+  m.emissive = m.map ? new THREE.Color(0xffffff) : m.color.clone(); m.emissiveMap = m.map || null; m.emissiveIntensity = 0; } }   // the game lifts dark bodies at night with a little emissive (plain cloth in its own colour)
+// the shade painted into the folds of clothes: half as dark, or it looks like dirt under the chest
+function softShade(g) { const c = g.attributes.color; if (!c || c.soft) return; c.soft = true; for (let i = 0; i < c.count; i++) c.setXYZ(i, .5 + c.getX(i) * .5, .5 + c.getY(i) * .5, .5 + c.getZ(i) * .5); }
 // the character as it comes out of the file, ready for the street
 export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {}) {
   const root = gltf.scene, meta = root.userData || {}, mats = [];
@@ -232,12 +274,8 @@ export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {})
   try { root.userData.jiggles = jiggleSetup(root); } catch (e) { console.warn('jiggle', e); }
   root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = shadows; o.receiveShadow = true; if (layer != null) o.layers.set(layer);
     const ms = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of ms) { if (mats.includes(m)) continue; mats.push(m);
-      for (const k of ['map', 'normalMap']) if (m[k]) m[k].anisotropy = maxAniso;
-      if (m.alphaTest > 0) { m.transparent = false; m.depthWrite = true; }
-      m.emissive = m.map ? new THREE.Color(0xffffff) : m.color.clone(); m.emissiveMap = m.map || null; m.emissiveIntensity = 0; } });   // the game lifts dark bodies at night with a little emissive (plain cloth in its own colour)
-  root.traverse(o => { const c = o.isMesh && /_o\w~/.test(o.name + '|' + (o.material.name || '') + '|' + (o.parent ? o.parent.name : '')) && o.geometry.attributes.color; if (!c || c.soft) return; c.soft = true;   // the shade painted into the folds of clothes: half as dark, or it looks like dirt under the chest
-    for (let i = 0; i < c.count; i++) c.setXYZ(i, .5 + c.getX(i) * .5, .5 + c.getY(i) * .5, .5 + c.getZ(i) * .5); });
+    const nw = ms.filter(m => !mats.includes(m)); mats.push(...nw); clothLook(nw, maxAniso); });
+  root.traverse(o => { if (o.isMesh && /_o\w~/.test(o.name + '|' + (o.material.name || '') + '|' + (o.parent ? o.parent.name : ''))) softShade(o.geometry); });
   root.traverse(o => { if (!o.isMesh) return; const m = o.material; if (!m || Array.isArray(m)) return;
     if (SKIN.test(m.name)) skinLook(m); else if (SCALP.test(m.name)) capLook(o); });
   const info = skeletonInfo(root); info.elbow = meta.elbow || null;   // (people made with a natural arm: how far the elbow stays bent standing and walking, degrees)

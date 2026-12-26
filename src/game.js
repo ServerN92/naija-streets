@@ -13,33 +13,33 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=9bed86cd3a';
-import * as C2 from './char2.js?v=9bed86cd3a';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=9bed86cd3a';
-import { createPhone } from './phone.js?v=9bed86cd3a';
-import { createGuide } from './guide.js?v=9bed86cd3a';
+import * as CLOCK from './clock.js?v=6bc6161686';
+import * as C2 from './char2.js?v=6bc6161686';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=6bc6161686';
+import { createPhone } from './phone.js?v=6bc6161686';
+import { createGuide } from './guide.js?v=6bc6161686';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=9bed86cd3a';
-import { createHair } from './hair.js?v=9bed86cd3a';
-import { createFaces } from './face.js?v=9bed86cd3a';
-import { createHome } from './home.js?v=9bed86cd3a';
-import * as INTERIOR from './interior.js?v=9bed86cd3a';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=9bed86cd3a';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=9bed86cd3a';
-import { createWorkRooms } from './work.js?v=9bed86cd3a';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=9bed86cd3a';
-import { createFarm } from './farm.js?v=9bed86cd3a';
-import { createAnimals } from './animals.js?v=9bed86cd3a';
-import { createNature } from './nature.js?v=9bed86cd3a';
-import { createBusiness } from './business.js?v=9bed86cd3a';
-import { createOnline } from './online.js?v=9bed86cd3a';
-import { createPolice } from './police.js?v=9bed86cd3a';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=9bed86cd3a';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=9bed86cd3a';
+import { createFootball } from './football.js?v=6bc6161686';
+import { createHair } from './hair.js?v=6bc6161686';
+import { createFaces } from './face.js?v=6bc6161686';
+import { createHome } from './home.js?v=6bc6161686';
+import * as INTERIOR from './interior.js?v=6bc6161686';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=6bc6161686';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=6bc6161686';
+import { createWorkRooms } from './work.js?v=6bc6161686';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=6bc6161686';
+import { createFarm } from './farm.js?v=6bc6161686';
+import { createAnimals } from './animals.js?v=6bc6161686';
+import { createNature } from './nature.js?v=6bc6161686';
+import { createBusiness } from './business.js?v=6bc6161686';
+import { createOnline } from './online.js?v=6bc6161686';
+import { createPolice } from './police.js?v=6bc6161686';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=6bc6161686';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=6bc6161686';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='9bed86cd3a';
+const BUILD='6bc6161686';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2798,10 +2798,10 @@ APT.step=(()=>{ for(const k of [2.8,2.2,1.6,1.2]){ const x=APT.front.x+APT.nx*k,
    time: if somebody is inside, you wait. The little toilet bar fills slowly as you play; when it is full you cannot run.
    Saved on this phone ('naija-life'); signed in, on your account (the server keeps it, server/src/life.js). */
 const LIFE_V=1, START_CASH=5000, FLAT_PRICE=650000, RENT_OPTS=[[1,3000],[3,8000],[7,17000]], EASE_S=80*60, EAT_S=60*60, SLEEP_S=CLOCK.DAY_MINUTES*60, DAY_S=CLOCK.DAY_MINUTES*60;   // the care bars fill over that much play: toilet, food, sleep   // a game day in seconds of play
-const CLOTH_PRICE={vest_jeans:5000,singlet:2500,tee_jeans:6000,jersey:7500,polo:9000,hoodie:10000,ankara:15000,kaftan:20000,senator:30000,suit:50000,
+const CLOTH_PRICE={shepherd:70000,tor:90000,zuluw:110000,etubom:140000,woko:160000,eze:180000,asante:200000,edochief:220000,sarki:230000,oba:250000,fulani:70000,tiv:80000,zulu:95000,igbo:120000,efik:140000,kalabari:160000,kanuri:170000,kente:200000,yoruba:220000,vest_jeans:5000,singlet:2500,tee_jeans:6000,jersey:7500,polo:9000,hoodie:10000,ankara:15000,kaftan:20000,senator:30000,suit:50000,
   joggers:5000,night:6000,jeans:7000,fitness:7500,bodycon:12000,club:15000,gown:18000,iro_buba:25000,office:40000,
   // the second rail (women): the street pieces are cheap, the Owambe pieces are a grind
-  shorts:9000,offsh:14000,corset:22000,twopiece:28000,jumpsuit:35000,dinner:60000,lace:80000,
+  shorts:9000,offsh:14000,corset:22000,twopiece:28000,jumpsuit:35000,dinner:60000,lace:80000, sequin:55000,satin:65000,boubou:75000,asooke:120000,asoebi:150000,edo:250000,
   // the second rail (men)
   baggy:12000,nativeset:30000,agbada:90000};
 // street cred (the rank you earn by playing): cr points, cd the day it is counting (yyyymmdd), ca active seconds counted that day,
@@ -2855,7 +2855,7 @@ const rankName=i=>(isF()&&RANKS[i][4])||RANKS[i][0];
 const rankAt=cr=>{ let i=0; while(i<RANKS.length-1&&cr>=RANKS[i+1][3]) i++; return i; };
 const myRank=()=>rankAt(LIFE.cr|0);
 const rankTag=i=>`${RANKS[i][1]} ${rankName(i)}`;
-const CLOTH_RANK={hoodie:1,polo:1,ankara:2,kaftan:2,club:2,bodycon:2,senator:3,office:3,gown:3,iro_buba:3,suit:4,offsh:1,corset:2,twopiece:2,jumpsuit:3,dinner:4,lace:4,baggy:1,nativeset:2,agbada:4};
+const CLOTH_RANK={shepherd:2,tor:3,zuluw:3,etubom:4,woko:4,eze:4,asante:4,edochief:4,sarki:4,oba:4,hoodie:1,polo:1,ankara:2,kaftan:2,club:2,bodycon:2,senator:3,office:3,gown:3,iro_buba:3,suit:4,offsh:1,corset:2,twopiece:2,jumpsuit:3,dinner:4,lace:4,sequin:2,satin:3,boubou:3,asooke:4,asoebi:4,edo:4,fulani:2,tiv:3,zulu:3,igbo:4,efik:4,kalabari:4,kanuri:4,kente:4,yoruba:4,baggy:1,nativeset:2,agbada:4};
 const carRank=price=>price<=300000?0:price<=700000?2:price<=2500000?4:price<=5000000?5:price<=15000000?7:price<=18000000?8:9;
 const RANK={act:0,acc:0,cash:0,saveT:0,pend:false,last:0};
 const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
@@ -7225,6 +7225,10 @@ const myPerson=()=>{ const f=isF()?1:0, c=PROFILE&&PROFILE.c, p=pickable(f).find
 const savedLook=()=>{ let id=null; try{ id=localStorage.getItem('naija-look2'); }catch(e){} const f=isF()?1:0;
   if(isV2(id)){ const p=v2Of(id); return p&&p.f===f&&!p.npc?id:myPerson(); } const L=LOOK_LIST.find(l=>l.id===id); return L&&id!=='me'&&L.f===f?id:myPerson(); };
 function v2Moves(){ return V2.moves||(V2.moves=fetchBuf(purl('moves2')).then(b=>GLL.parseAsync(b,'')).then(g=>(V2.movesDone={g,S:C2.skeletonInfo(g.scene)}))); }
+// clothes in files of their own (assets/wear): the list comes with the first person, each cloth when somebody puts it on
+let WEARJOB=null; const wurl=u=>{ const k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; };
+function wearList(){ return WEARJOB||(WEARJOB=(async()=>{ const v=wurl, r=await fetch(v('assets/wear/wear.json')); if(!r.ok) return false; C2.WEAR.list=await r.json();
+  C2.WEAR.load=async f=>GLL.parseAsync(await fetchBuf(v('assets/wear/'+f)),'assets/wear/'); C2.WEAR.look=ms=>{ for(const m of ms) HERO_MATS.push(m); }; return true; })().catch(()=>false)); }
 // one person, ready to wear: every move fitted, and how far each one lifts or sinks the feet
 function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); const P=v2Of(id); if(!P) return Promise.resolve(null);
   return V2.job[id]||(V2.job[id]=(async()=>{
@@ -7232,6 +7236,7 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     while(!PEOPLE.clipsIn){ if(PEOPLE.done) throw new Error('no moves'); await new Promise(r=>setTimeout(r,200)); }   // the game's moves (moves.glb) first
     const ch=C2.prepChar(g,{maxAniso:Math.min(4,maxAniso),layer:1,shadows:Q.shadows}), tpl=ch.root, D=ch.info, hips=D.nodes.get('Hips'); if(!hips) throw new Error('no hips in '+id);
     for(const m of ch.mats) HERO_MATS.push(m);
+    if(await wearList()) C2.moreOutfits(tpl,id);   // the clothes that come in files of their own
     if(P.f) C2.softSeat(tpl);
     if(P.shape){ if(C2.sizeReady(tpl,D)&&!P.f&&!P.pre) tpl.userData.build='neutral'; } else if(P.mx&&P.f) C2.shapeBody(tpl,D,.55);
     const names=new Set(); tpl.traverse(o=>{ if(o.isBone) names.add(o.name); }); const hp=hips.position.clone(), clips={}, off={};
@@ -7319,7 +7324,7 @@ function wardUI(){ const box=$('#looks'); box.textContent=''; const f=isF()?1:0,
     for(const [k,name] of shapesOf(cur)){ const b=document.createElement('button'); b.type='button'; b.className='lookb'; b.style.width='auto'; b.style.flex='1'; b.textContent=name; b.setAttribute('aria-pressed',shapeKey(cur)===k?'true':'false');
       b.addEventListener('click',()=>{ setShape(cur,k); wardUI(); }); r.appendChild(b); } box.appendChild(r); }
   if(mine&&!mx){ const C=V2.casts[cur], outs=(C&&C.meta&&C.meta.outfits)||[], fi=fitOf(cur); h('Clothes');
-    outs.forEach((o,i)=>{ if(o.id==='police'||o.id==='towel') return;   // the uniform goes on by itself on duty; the towel is not for the street
+    outs.forEach((o,i)=>{ if(o.id==='police'||o.id==='towel'||(i!==fi&&!onSale(cur,o.id))) return;   // the uniform goes on by itself on duty; the towel is not for the street
       const b=document.createElement('button'); b.type='button'; b.className='lookb'; const sw=o.sw||(V2.sw[cur]||[])[i]||['#888','#666'];
       const ic=document.createElement('i'); ic.style.background=`linear-gradient(${sw[0]} 0 55%,${sw[1]} 55% 100%)`; const sp=document.createElement('span'); sp.textContent=o.name; b.append(ic,sp);
       b.setAttribute('aria-pressed',i===fi?'true':'false');
@@ -10469,7 +10474,7 @@ function buyNmCar(s){ if(!rankGate(carRank(s.price),'This car')) return; if(CASH
   toast(`Congrats! Your ${s.name.replace(' (brand new)','')} dey wait for you outside. Press E to drive.`,4); }
 
 // ---- Adunni's Fashion House: designer clothes on the rails, the tailor sews native wear to measure
-const NATIVE=new Set(['ankara','kaftan','senator','iro_buba','gown','agbada','buba','lace','twopiece','nativeset']);   // (the tailor sews these; the boutiques sell the rest)
+const NATIVE=new Set(['ankara','kaftan','senator','iro_buba','gown','agbada','buba','lace','twopiece','nativeset','asoebi','asooke','boubou','edo','igbo','efik','fulani','tiv','kanuri','kalabari','kente','zulu','yoruba','oba','edochief','eze','sarki','shepherd','etubom','tor','woko','asante','zuluw']);   // (the tailor sews these; the boutiques sell the rest)
 async function enterNaijaHome(){ if(busy) return; const R=await intGet('int_naija_home','Opening NAIJA HOME…'); if(!R) return; setupNaijaHome(R); R.label='NAIJA HOME · Ikeja GRA';
   goRoom(R,'door','Welcome to NAIJA HOME! Walk round, check the price tags, buy what you like. E dey reach your house in 5 minutes, no delivery fee.'); }
 function setupNaijaHome(R){ if(R.ready){ fillRoom(R); return; } R.ready=true; const M=R.marks; R.camDist=3.4;
@@ -11360,7 +11365,13 @@ function graLoaded(k,S){ const J=S.json||{};
   if(k==='motors'){ const M=J.marks||{}; [['inside_1',0],['inside_2',1],['inside_3',2]].forEach(([n,i])=>{ const m=M[n]; if(!m) return; const s=NM_CARS[i]; if(!s) return; const c=makeCar(nmShape(s.type),s.color,true), w=setPt(S,m[0],m[1]); c.g.position.set(w.x,.15,w.z); c.g.rotation.set(0,carYaw(S.ry+(m[2]||0)),0); scene.add(c.g); }); } }
 /* ---- a new life (see "a new life: from under the bridge" above): saving it, your tent, the boutique, the rooming
    house, the flat for sale, the public toilet and its line, the toilet bar */
-const owns=k=>k==='rags'||LIFE.own.includes(k);
+// the women start with three plain sets; everything prettier has a price, and they go and earn it
+const FREE_W=new Set(['joggers','jeans','fitness']), FREE_M=new Set(['tee_jeans','jersey','singlet']), freeFit=(id,k)=>(id in WOMEN?FREE_W:FREE_M).has(k);
+const owns=k=>k==='rags'||LIFE.own.includes(k)||FREE_W.has(k)||FREE_M.has(k);
+// the women's clothes page stays short: three everyday ones, the ten best, and what she owns or has on. The boutiques also sell the party five. (The rest stay in the files: other people in town wear them.)
+const TOP_W=new Set(['edo','igbo','efik','fulani','tiv','kanuri','kalabari','kente','zulu','yoruba']), PARTY5=new Set(['asoebi','asooke','boubou','satin','sequin']);
+const TOP_M=new Set(['oba','edochief','eze','sarki','shepherd','etubom','tor','woko','asante','zuluw']), PARTY_M=new Set(['senator','agbada','kaftan','suit','baggy']);   // (the men's: three everyday ones are free, ten grand ones to work for, and the boutiques keep a few old favourites)
+const onSale=(id,k,shop)=>{ const w=id in WOMEN; return k==='rags'||(w?FREE_W:FREE_M).has(k)||(w?TOP_W:TOP_M).has(k)||LIFE.own.includes(k)||!!(shop&&(w?PARTY5:PARTY_M).has(k)); };
 function lifeSave(now=false){ if(FILM.nosave) return; LIFE.t=Date.now();
   if(started&&(mode==='walk'||mode==='drive')&&!FIGHT.dead&&!(JAIL.left>0)){ const f=mode==='drive'&&drive.v?drive.v:player; if((f.y||0)<1.5&&!RWY.on&&!swimZone(f.x,f.z)) LIFE.pos={x:Math.round(f.x*10)/10,z:Math.round(f.z*10)/10,r:Math.round((player.yaw||0)*100)/100,t:LIFE.t,st:starCount(),car:mode==='drive'&&drive.v===myCar?1:0}; }
   try{ localStorage.setItem(LIFE.u?'naija-life-u':'naija-life',JSON.stringify(LIFE)); }catch(e){}
@@ -11534,11 +11545,11 @@ function cbUpdate(dt){ const A=CB.act; if(!A) return;
   hero.mixer.update(dt); phoneInHand(); heroWeapon(); }
 // the bend-down boutique: your person's outfits, new ones for a price (rags you have, the police uniform comes with the job)
 function boutiqueMenu(opt={}){ const id=WARD.cur, C=isV2(id)&&V2.casts[id]; if(!C||!C.meta||!C.meta.outfits){ toast('"Come back small time, I still dey arrange the clothes."',2.5); return; }
-  const outs0=C.meta.outfits.filter(o=>o.id!=='police'&&o.id!=='towel'&&o.id!=='rags'&&(!opt.only||opt.only(o.id)));
+  const outs0=C.meta.outfits.filter(o=>o.id!=='police'&&o.id!=='towel'&&o.id!=='rags'&&onSale(id,o.id,true)&&(!opt.only||opt.only(o.id)));
   if(opt.only&&!outs0.length){ toast(opt.sewn?'Tailor: "I never get your size for native. Come back next week."':'"Nothing for your size today. Check again."',2.8); return; }
   openMenu(opt.title||'BEND-DOWN BOUTIQUE',opt.note||'Mama Bose: "Fine clothes, correct price!"',()=>{ const outs=C.meta.outfits, cur=fitOf(id);
-    return outs.map((o,i)=>({o,i})).filter(({o})=>o.id!=='police'&&o.id!=='towel'&&(!opt.only||(o.id!=='rags'&&opt.only(o.id)))).map(({o,i})=>{ const own=owns(o.id), p=Math.round((CLOTH_PRICE[o.id]||8000)*(opt.mult||1)/500)*500;
-      return {name:o.name,sub:o.id==='rags'?'Your old torn clothes':own?'Yours · wear it again':opt.sewn?'Sewn to your measure':opt.mult>1?'Designer piece':'New in the market',price:own?0:p,btn:i===cur?'Wearing':own?'Wear':naira(p),off:i===cur,
+    return outs.map((o,i)=>({o,i})).filter(({o,i})=>o.id!=='police'&&o.id!=='towel'&&(i===cur||onSale(id,o.id,true))&&(!opt.only||(o.id!=='rags'&&opt.only(o.id)))).map(({o,i})=>{ const own=owns(o.id), p=Math.round((CLOTH_PRICE[o.id]||8000)*(opt.mult||1)/500)*500;
+      return {name:o.name,sub:o.id==='rags'?'Your old torn clothes':own?'Yours · wear it again':opt.sewn?'Sewn to your measure':opt.mult>1?'Designer piece · '+naira(p):((CLOTH_RANK[o.id]||0)>myRank()?naira(p)+' · ':'')+'New in the market',price:own?0:p,btn:i===cur?'Wearing':own?'Wear':naira(p),off:i===cur,
         rank:own?0:(CLOTH_RANK[o.id]||0),act:()=>{ if(!own){ LIFE.own.push(o.id); lifeSave(true); credAdd('buy',20,false); } wearFit(i);
           toast(own?'You don change.':mpick([`${o.name}! You don dey look like somebody now.`,'"E fit you well well! Go and shine."','New clothes, new life. Lagos go notice.']),3); }}; }); }); }
 // the rooming house: the landlord rents you a room by the day; once you have paid, you go in through the house
@@ -12919,7 +12930,7 @@ const owWeek=()=>Math.floor((Date.now()+3600e3-4*864e5)/(7*864e5));
 const owColour=()=>OW.colours[owWeek()%OW.colours.length];
 const owNow=()=>{ const t=new Date(Date.now()+3600e3); return t.getUTCDay()===6&&t.getUTCHours()>=18; };   // Saturday evening, Lagos time
 const owLounge=()=>VENUES.clubs.find(c=>/owambe/i.test(c.name))||null;
-const PARTY_WEAR=new Set(['ankara','kaftan','gown','iro_buba','senator']);
+const PARTY_WEAR=new Set(['oba','edochief','eze','sarki','shepherd','etubom','tor','woko','asante','zuluw','asoebi','asooke','boubou','edo','igbo','efik','fulani','tiv','kanuri','kalabari','kente','zulu','yoruba','ankara','kaftan','gown','iro_buba','senator']);
 function inPartyWear(){ try{ const C=V2.casts[WARD.cur]; const o=C&&C.meta&&C.meta.outfits&&C.meta.outfits[fitOf(WARD.cur)]; return !!(o&&PARTY_WEAR.has(o.id)); }catch(e){ return false; } }
 // the fabric: Maison Adunni sells it to women
 function asoBuy(){ if(!isF()){ toast('Adunni: "Aso-ebi business na for the women o. Oga, buy a kaftan instead."',3.4); return; }
@@ -13699,6 +13710,7 @@ let STAGE_FIT=-1;   // a new player's chosen starting outfit (the index in their
    neck to the thighs, one outfit a frame, and is back in what they had on before the screen shows it. Kept, so it is done once. */
 const FITPIC={done:{},seq:0};
 function fitPics(id,box){ const my=++FITPIC.seq, S=STAGE, todo=[...box.children]; const put=(b,u)=>{ const im=b.querySelector('img'); im.src=u; b.classList.add('pic'); };
+  for(const b of [...todo]){ const o=S.C&&S.C.meta&&S.C.meta.outfits[+b.dataset.i]; if(o&&o.file){ put(b,wurl('assets/wear/t_'+o.file.replace('.glb','.webp'))); todo.splice(todo.indexOf(b),1); } }   // (clothes in files of their own have their picture ready)
   const step=()=>{ if(my!==FITPIC.seq||!S.R||!S.body||S.shown!==id) return; if(S.walk>0) return void setTimeout(step,200); let b=todo.shift(); while(b&&FITPIC.done[id+b.dataset.i]){ put(b,FITPIC.done[id+b.dataset.i]); b=todo.shift(); } if(!b) return;
     try{ const cv=S.R.domElement; if(!cv.width||!cv.height){ todo.unshift(b); return void setTimeout(step,200); }
       const ia=S.C.clips.idle&&S.mx.clipAction(S.C.clips.idle), calm=ia&&S.act&&S.act!==ia; if(calm){ S.act.setEffectiveWeight(0); ia.reset(); ia.play(); ia.setEffectiveWeight(1); S.mx.update(0); }   // the pictures show them standing still, not in the middle of a wave
@@ -13712,18 +13724,18 @@ function fitPics(id,box){ const my=++FITPIC.seq, S=STAGE, todo=[...box.children]
     }catch(e){ console.warn('outfit picture',e); return; } requestAnimationFrame(()=>setTimeout(step,30)); };
   setTimeout(step,250); }
 function fitsRow(id,C){ const box=$('#fits'); if(!box) return; box.textContent=''; const outs=(C&&C.meta&&C.meta.outfits)||[]; if(!outs.length){ box.hidden=true; return; }
-  const fresh=!PROFILE, cur=fresh?(STAGE_FIT>=0&&STAGE_FIT<outs.length&&outs[STAGE_FIT].id!=='rags'&&outs[STAGE_FIT].id!=='police'?STAGE_FIT:-1):fitOf(id);
+  const fresh=!PROFILE, cur=fresh?(STAGE_FIT>=0&&STAGE_FIT<outs.length&&freeFit(id,outs[STAGE_FIT].id)&&outs[STAGE_FIT].id!=='rags'&&outs[STAGE_FIT].id!=='police'?STAGE_FIT:-1):fitOf(id);
   const tryOn=i=>{ if(STAGE.body){ C2.setOutfit(STAGE.body,i); if(STAGE.ready) stageSpin(); } for(const b of box.children) b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'); };
-  let first=-1;
-  outs.forEach((o,i)=>{ if(o.id==='police'||o.id==='towel'||(fresh&&o.id==='rags')) return; if(first<0) first=i;
+  let first=-1; const cost=o=>CLOTH_PRICE[o.id]||8000, row=outs.map((o,i)=>[o,i]); { const have=o=>o.id==='rags'?0:fresh?freeFit(id,o.id):owns(o.id); row.sort((a,b)=>(have(b[0])?1:0)-(have(a[0])?1:0)||(have(a[0])?a[1]-b[1]:cost(b[0])-cost(a[0]))); }   // (what is hers first, then the dream clothes, dearest first)
+  row.forEach(([o,i])=>{ if(o.id==='police'||o.id==='towel'||(fresh&&o.id==='rags')||(i!==cur&&!onSale(id,o.id))) return; const free=fresh&&freeFit(id,o.id); if(first<0&&(free||!fresh)) first=i;
     const own=!fresh&&owns(o.id), b=document.createElement('button'); b.type='button'; b.className='fitb'; b.dataset.i=i; const sw=o.sw||['#888','#666']; b.style.setProperty('--a',sw[0]); b.style.setProperty('--b',sw[1]||sw[0]);
     const ic=document.createElement('i'), nm=document.createElement('span'), sm=document.createElement('small'), pc=document.createElement('img'); pc.alt=''; ic.appendChild(pc); nm.textContent=o.name;
-    if(fresh){ sm.textContent='Free to start'; b.classList.add('free'); } else if(own){ sm.textContent=o.id==='rags'?'Your old clothes':'Yours'; } else { sm.textContent=naira(CLOTH_PRICE[o.id]||8000)+' · boutique'; b.classList.add('lock'); }
+    if(free){ sm.textContent='Free to start'; b.classList.add('free'); } else if(own){ sm.textContent=o.id==='rags'?'Your old clothes':'Yours'; } else { sm.textContent='🔒 '+naira(cost(o)); b.classList.add('lock'); }
     b.append(ic,nm,sm); b.setAttribute('aria-pressed',i===cur?'true':'false');
     b.addEventListener('click',()=>{ STAGE.ready=true; tryOn(i); STAGE.ready=false;
-      if(fresh){ STAGE_FIT=i; stageCap(`${o.name}: yours, free. Drag to turn.`,2600); }
+      if(free){ STAGE_FIT=i; stageCap(`${o.name}: yours, free. Drag to turn.`,2600); }
       else if(own){ V2.fit[id]=i; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} if(hero&&hero.cObj&&WARD.cur===id) C2.setOutfit(hero.cObj,i); stageCap('You don change.',2000); }
-      else stageCap(`${o.name}: ${naira(CLOTH_PRICE[o.id]||8000)} at the bend-down boutique. Just trying it on.`,3200);
+      else stageCap(`${o.name}: ${naira(CLOTH_PRICE[o.id]||8000)} at the bend-down boutique. `+(fresh?'Go and make your money, then come for it!':'Just trying it on.'),3200);
       mid(b,true); });
     box.appendChild(b); });
   box.hidden=false;
@@ -13797,7 +13809,7 @@ const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','
     for(const b of document.querySelectorAll('.pgb')) b.addEventListener('click',()=>{ if(pickG===b.dataset.g) return; pickG=b.dataset.g; pickC=null; for(const c of document.querySelectorAll('.pgb')) c.setAttribute('aria-pressed',c===b?'true':'false'); people(); ok(); });
     PN.addEventListener('input',ok); PN.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') goLive(); }); }
   eb.makeProfile=()=>{ if(PROFILE) return; eb.fresh=true; PROFILE={name:PN.value.trim().slice(0,16),g:pickG,c:pickC,k:pickK,camp:CAMP_I,t:Date.now()}; try{ localStorage.setItem('naija-profile',JSON.stringify(PROFILE)); }catch(e){} who(); loverPlaces();
-    { const C=V2.casts[pickC], o=C&&C.meta&&C.meta.outfits&&C.meta.outfits[STAGE_FIT]; if(o&&o.id!=='police'&&o.id!=='rags'){ if(!LIFE.own.includes(o.id)) LIFE.own.push(o.id); V2.fit[pickC]=STAGE_FIT; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} lifeSave(true); } }   // the first clothes, picked on the stand, are free
+    { const C=V2.casts[pickC], o=C&&C.meta&&C.meta.outfits&&C.meta.outfits[STAGE_FIT]; if(o&&o.id!=='police'&&o.id!=='rags'&&freeFit(pickC,o.id)){ if(!LIFE.own.includes(o.id)) LIFE.own.push(o.id); V2.fit[pickC]=STAGE_FIT; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} lifeSave(true); } }   // the first clothes, picked on the stand, are free
     if(FACE_BEARDS[pickC]) lifeSave(true);
     if(CAST[pickC]) CAST[pickC].w=0;   // no copies of you on the street
   }; }

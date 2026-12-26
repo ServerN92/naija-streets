@@ -3,7 +3,7 @@ under "_v", a short content hash used as its cache key, so a changed file always
 import json, os, hashlib
 root = os.path.join(os.path.dirname(__file__), '..')
 out, ver = {}, {}
-for d in ['assets/models', 'assets/models/hair', 'assets/characters', 'assets/people', 'assets/maps', 'assets/sounds']:
+for d in ['assets/models', 'assets/models/hair', 'assets/characters', 'assets/people', 'assets/wear', 'assets/maps', 'assets/sounds']:
     if not os.path.isdir(os.path.join(root, d)): continue
     for f in sorted(os.listdir(os.path.join(root, d))):
         if f.endswith('.md'): continue

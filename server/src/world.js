@@ -112,7 +112,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function parseLook(s) { try { const o = typeof s === 'string' ? JSON.parse(s) : s; if (!o || typeof o !== 'object') return null; return lookOk(o); } catch (e) { return null; } }
   function lookOk(o) {
     if (!o || typeof o !== 'object') return null;
-    const c = LOOK_IDS.test(o.c) ? o.c : null, f = Number.isInteger(o.f) && o.f >= -1 && o.f < 16 ? o.f : 0, g = o.g === 'f' ? 'f' : 'm';
+    const c = LOOK_IDS.test(o.c) ? o.c : null, f = Number.isInteger(o.f) && o.f >= -1 && o.f < 36 ? o.f : 0, g = o.g === 'f' ? 'f' : 'm';
     const k = Number.isInteger(o.k) && o.k >= 0 && o.k < 7 ? o.k : -1;   // skin tone (-1: the person's own)
     const h = typeof o.h === 'string' && /^[a-z0-9_]{2,24}$/.test(o.h) ? o.h : '';   // a hairstyle from the salon
     const z = typeof o.z === 'string' && /^[a-z]{2,10}$/.test(o.z) ? o.z : '';   // body type ('' = as made)
