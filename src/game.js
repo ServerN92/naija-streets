@@ -31,6 +31,7 @@ import { createClubRoom, clubShow, GBEDU } from './club.js?v=f7956fe280';
 import { createFarm } from './farm.js?v=f7956fe280';
 import { createAnimals } from './animals.js?v=f7956fe280';
 import { createNature } from './nature.js?v=f7956fe280';
+import { createWetBridge } from './wet.js?v=f7956fe280';
 import { createBusiness } from './business.js?v=f7956fe280';
 import { createOnline } from './online.js?v=f7956fe280';
 import { createPolice } from './police.js?v=f7956fe280';
@@ -3645,7 +3646,8 @@ function sanity(){ let bad=0;
   for(const q of peds){ if(q.state==='off') continue; if(fin(q)){ q.__ok=[q.x,q.y||0,q.z]; continue; } const k=q.__ok; if(k){ q.x=k[0]; q.y=k[1]; q.z=k[2]; q.speed=0; } else { q.state='off'; q.x=0; q.z=0; q.y=0; } bad++; }
   const c=camState; if(!Number.isFinite(c.yaw)) c.yaw=0; if(c.pitch!==undefined&&!Number.isFinite(c.pitch)) c.pitch=.3;
   if(bad&&SAN.warn<5){ SAN.warn++; console.warn('sanity: put back',bad,'thing(s) that went NaN'); } }
-function renderFrame(dt){ if(PERF) renderer.info.reset(); if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
+let WETB=null;   // the shining wet road of the Third Mainland Bridge (src/wet.js)
+function renderFrame(dt){ if(PERF) renderer.info.reset(); if(WETB) try{ WETB.frame(dt||0,curScene===scene&&mode!=='interior'); }catch(e){ console.warn('wet bridge off',e); WETB.frame(0,false); WETB=null; } if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
 
 /* ================= world clock: sun, sky and weather (the same for every player) ================= */
 const C3=h=>new THREE.Color(h);
@@ -3777,6 +3779,7 @@ const rain=(()=>{ const G=new THREE.Group(); G.visible=false; scene.add(G);
   const crown=new THREE.Mesh(sgeo,wm); crown.frustumCulled=false; G.add(crown);
   G.userData={drops,curtain,curtain2,cm,cm2,ct,ct2,spl};
   return G; })();
+if(TMB) WETB=createWetBridge({THREE,scene,camera,renderer,TMB,RY,ENV,vehicles,hide:[rain],level:Q===QUAL.high?2:Q===QUAL.medium?1:0,touch:isTouch});
 function updateEnv(dt,force=false){
   const t=CLOCK.now(), h=CLOCK.gameHour(t), sa=CLOCK.sunAngles(h,t), w=CLOCK.weatherAt(t), e=sa.elev;
   ENV.hour=h; ENV.elev=e; ENV.w=w; ENV.label=w.label; ENV.icon=w.icon; ENV.rain=w.rain; ENV.cloud=w.cloud; ENV.haze=w.haze; ENV.dim=w.dim; ENV.storm=w.storm;
