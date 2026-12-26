@@ -13,7 +13,8 @@ const SEND_MS = 100, DELAY = .2;           // our position ten times a second; t
 const TAG_FAR = 80, CHAT_MAX = 40;
 const TS = matchMedia && matchMedia('(pointer:coarse)').matches ? 1.2 : 1;   // names a little bigger on phones
 const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl']);
-const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault' };
+const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault',
+  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', d1: 'on_dance0', d2: 'on_dance1', d3: 'on_dance2', s1: 'on_crawl', s2: 'on_tread' };   // the on_ moves are made the first time somebody does them (api.extra)
 const FALLBACK = { jump3: 'jump', jump_run: 'jump', cr_idle: 'idle', cr_walk: 'walk', cr_slide: 'run', prone_idle: 'lie', prone_fwd: 'lie', vault: 'jump', fight_idle: 'idle', text: 'idle', hit_head: 'idle', punch: 'idle', kick: 'idle', lie: 'idle', walk2: 'walk', run: 'walk' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const $ = s => document.querySelector(s);
@@ -66,10 +67,11 @@ export function createOnline(api) {
     switch (m.t) {
       case 'guest': S.st = 'guest'; if (m.n != null) S.n = m.n; cnt(m); if (m.m && saved) { save(null); api.toast(m.m, 3); } ui(); break;
       case 'me': signedIn(m); break;
+      case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
       case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); for (const R of RS.values()) R.retagNow = true; frUI(); break;
       case 'frreq': api.toast(`👥 ${m.n} wants to be your friend. Tap the friends button to accept.`, 4); break;
-      case 'err': if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showErr(m.w, m.m); break;
-      case 'ok': if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
+      case 'err': if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showErr(m.w, m.m); break;
+      case 'ok': if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
       case 'pk': case 'pkme': case 'pkd': case 'pkt': case 'pkf': api.park && api.park(m); break;
@@ -80,6 +82,7 @@ export function createOnline(api) {
       case 'polme': api.pol && api.pol(m); break;
       case 'yhme': case 'yhgrad': case 'yhcash': case 'yhcaught': case 'yhbail': case 'yhdrop': api.yahoo && api.yahoo(m); break;
       case 'note': api.toast(m.m, 4); break;
+      case 'vs': case 'vsin': case 'vsout': case 'vsknock': case 'vsno': case 'vsparty': case 'vslook': api.visit && api.visit(m); break;
       case 'oga': api.toast(`Your oga ${m.n} collect ₦${(+m.c || 0).toLocaleString('en-NG')} settlement from your work. Rise, and you go be oga too.`, 3.6); if (api.ogaNews) api.ogaNews(m, false); break;
       case 'ogaget': api.toast(`👑 ${m.n} bring you ₦${(+m.c || 0).toLocaleString('en-NG')} settlement.`, 3.2); if (api.ogaNews) api.ogaNews(m, true); break;
       case 'tok': if (saved) save({ ...saved, tok: m.tok }); break;
@@ -134,8 +137,8 @@ export function createOnline(api) {
     const L = S.last;
     if (st.h) { if (!L || !L.h) { send({ t: 'p', h: 1 }); S.last = { h: 1, t: now }; S.lastSend = now; } return; }
     const o = { t: 'p', x: Math.round(st.x * 100) / 100, y: Math.round(st.y * 100) / 100, z: Math.round(st.z * 100) / 100, r: Math.round(st.r * 1000) / 1000, a: st.a, s: Math.round(Math.abs(st.s) * 10) / 10 * Math.sign(st.s || 0), v: st.v || '', vc: st.vc || '', q: st.q | 0 };
-    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd;
-    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd) return;
+    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1;
+    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm) return;
     send(o); o.t = now; S.last = o; S.lastSend = now;
   }
 
@@ -148,9 +151,9 @@ export function createOnline(api) {
   }
   function joined(j) {
     let R = RS.get(j.i);
-    if (!R) { R = { id: j.i, n: j.n, c: j.c, f: j.f | 0, k: Number.isInteger(j.k) ? j.k : -1, h: j.h || '', z: j.z || '', g: j.g, b: j.b || '', w: j.w | 0, rk: j.rk | 0, jb: j.jb || '', sm: j.sm | 0, pt: j.pt || '', po: j.po || '', buf: [], root: null, cast: null, mixer: null, acts: {}, cur: null, cn: '', q: -1, d: 1e9, oy: 0, acc: 0, car: null, ck: '', seat: false, tag: null, bub: null, bubT: 0, slot: RS.size }; RS.set(j.i, R); R.tag = tagSprite(j.n, R.w, R.b, R.rk, R.jb, R.pt, R.po); scene.add(R.tag); }
+    if (!R) { R = { id: j.i, n: j.n, c: j.c, f: j.f | 0, k: Number.isInteger(j.k) ? j.k : -1, h: j.h || '', z: j.z || '', g: j.g, b: j.b || '', w: j.w | 0, rk: j.rk | 0, jb: j.jb || '', sm: j.sm | 0, pt: j.pt || '', po: j.po || '', buf: [], root: null, cast: null, mixer: null, acts: {}, cur: null, cn: '', q: -1, d: 1e9, oy: 0, acc: 0, car: null, ck: '', seat: false, tag: null, bub: null, bubT: 0, slot: RS.size }; RS.set(j.i, R); R.tag = tagSprite(j.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); scene.add(R.tag); }
     else { const k = Number.isInteger(j.k) ? j.k : -1, changed = R.c !== j.c || R.f !== (j.f | 0) || R.k !== k || R.z !== (j.z || ''), retag = R.w !== (j.w | 0) || R.b !== (j.b || '') || R.rk !== (j.rk | 0) || R.jb !== (j.jb || '') || R.pt !== (j.pt || '') || R.po !== (j.po || ''); R.rk = j.rk | 0; R.jb = j.jb || ''; R.pt = j.pt || ''; R.po = j.po || ''; R.sm = j.sm | 0; R.n = j.n; R.c = j.c; R.f = j.f | 0; R.k = k; R.z = j.z || ''; R.g = j.g; R.b = j.b || ''; R.w = j.w | 0; const nh = j.h || ''; if (changed) dropBody(R); else if (nh !== R.h && R.inner && api.hair) { R.h = nh; api.hair(R.inner, R.c, nh); } R.h = nh;
-      if (retag && R.tag) { const vis = R.tag.visible, pos = R.tag.position.clone(); R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po); R.tag.position.copy(pos); R.tag.visible = vis; scene.add(R.tag); } }
+      if (retag && R.tag) { const vis = R.tag.visible, pos = R.tag.position.clone(); R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); R.tag.position.copy(pos); R.tag.visible = vis; scene.add(R.tag); } }
     if (!R.root) makeBody(R);
   }
   function heardPos(R, p, now) {
@@ -183,6 +186,7 @@ export function createOnline(api) {
   }
   function play(R, name, ts, again) {
     const X = R.X; let n = name;
+    if (n.startsWith('on_') && !X.clips[n] && api.extra) { const L = X.late || (X.late = {}); if (!L[n]) L[n] = Promise.resolve(api.extra(R.cast, X, n)).catch(e => console.warn('online move', n, e)); }
     for (let k = 0; k < 3 && !X.clips[n]; k++) n = FALLBACK[n] || 'idle';
     const k = X.clips[n]; if (!k) return;
     let a = R.acts[n]; if (!a) { a = R.acts[n] = R.mixer.clipAction(k); }
@@ -233,6 +237,7 @@ export function createOnline(api) {
     const RS_ = api.ride(type) || { x: 0, y: 0, z: 0, ry: 0 }; R.root.rotation.y = RS_.ry; R.root.updateMatrixWorld(true);
     const hp = R.hips.getWorldPosition(new THREE.Vector3()); c.hi.worldToLocal(hp);
     R.root.position.set(st.x + RS_.x - hp.x, st.y + RS_.y - hp.y, st.z + RS_.z - hp.z + (!SL[idx] && idx ? -.9 : 0));
+    if (st.k === 'low' && api.lowLegs) { R.root.updateMatrixWorld(true); api.lowLegs(c, R.hips); }   // a low car: the legs go forward, not through the floor
     R.seat = true; R.root.visible = true;
     if (!idx && api.gripOn) { const H = {}; if (api.gripOn(H, c, R.inner, R.root, R.rest, 0)) R.grip = H; }   // the driver holds the bar or the wheel, like you do
   }
@@ -261,21 +266,22 @@ export function createOnline(api) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOWT[P[4] || 0], color: new THREE.Color(P[0]), blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, fog: false, toneMapped: false }));
     sp.renderOrder = 998; sp.visible = false; sp.userData.P = P; sp.userData.ph = Math.random() * 6.3; return sp;
   }
-  // the name over a player: a dot (yellow; blue for the police on duty, green for a park chairman), their stars when wanted, then their rank medal
-  function tagSprite(name0, stars = 0, badge = '', rk = 0, jb = '', pt = '', po = '') {   // pt: they have a partner (a pink heart after the name); po: a political title in front
-    const name = po ? `${po} ${name0}` : name0;   // one small pill: dot, name, (oga title), stars, and the rank medal inside it
-    const cv = document.createElement('canvas'), g = cv.getContext('2d'), fs = 40, st = stars > 0 ? ' ' + '★'.repeat(Math.min(5, stars)) : '', H = 60, med = MEDAL[rk | 0], hasM = !!(med && med.complete && med.naturalWidth), MS = hasM ? 50 : 0;
-    const jt = jb && api.jobLabel ? api.jobLabel(jb) : '';   // an oga's title (👑 Okada oga) after the name
-    g.font = `700 ${fs}px ${FONT}`; const tw0 = Math.ceil(g.measureText(name).width); g.font = `700 ${fs * .62}px ${FONT}`; const jw = jt ? Math.ceil(g.measureText(' ' + jt).width) : 0; g.font = `700 ${fs}px ${FONT}`;
-    const hw = pt ? 34 : 0, tw = tw0 + jw + hw, sw = st ? Math.ceil(g.measureText(st).width) : 0, mx0 = 29 + tw + sw + 6, pw = hasM ? mx0 + MS + 6 : 29 + tw + sw + 14, w = pw + 2; cv.width = w; cv.height = H;
-    g.font = `700 ${fs}px ${FONT}`; g.fillStyle = stars > 0 ? 'rgba(70,10,10,.8)' : 'rgba(12,14,18,.72)'; rr(g, 2, 4, pw - 2, 52, 16); g.fill();
-    g.fillStyle = badge === 'p' ? '#4c7dff' : badge === 'c' ? '#1d9a56' : isFr(name0) ? '#3ddc84' : '#F2B705'; g.beginPath(); g.arc(17, 30, 6, 0, 6.3); g.fill();
-    g.fillStyle = '#F7EFDF'; g.textBaseline = 'middle'; g.fillText(name, 29, 32);
-    if (jt) { g.font = `700 ${fs * .62}px ${FONT}`; g.fillStyle = '#F2B705'; g.fillText(' ' + jt, 29 + tw0, 33); g.font = `700 ${fs}px ${FONT}`; }
-    if (pt) heart(g, 29 + tw0 + jw + 17, 31, 13);
-    if (st) { g.fillStyle = '#ff4a3a'; g.fillText(st, 29 + tw, 32); }
-    if (hasM) g.drawImage(med, mx0, 5, MS, MS);
-    const sp = spriteOf(cv, .4 * TS * H / 60); sp.userData.medal = hasM; sp.userData.mx = (mx0 + MS / 2) / w; sp.userData.ms = Math.max(MS, 1) / H; return sp;
+  // the name over a player: the big rank medal, the name beside it, and under it the rank's own title in its own colour
+  // (then an oga's job title). The edge says who they are: bright green a friend, blue the police on duty, green a park chairman, red wanted.
+  function tagSprite(name0, stars = 0, badge = '', rk = 0, jb = '', pt = '', po = '', gd = 'm') {   // pt: they have a partner (a pink heart); po: a political title in front
+    const name = po ? `${po} ${name0}` : name0, cv = document.createElement('canvas'), g = cv.getContext('2d'), K = 1.5, H = 92, med = MEDAL[rk | 0], hasM = !!(med && med.complete && med.naturalWidth), MS = hasM ? 88 : 0;
+    const [rn, rc] = api.rankInfo ? api.rankInfo(rk | 0, gd) : ['', '#F2B705'], jt = jb && api.jobLabel ? api.jobLabel(jb) : '', st = stars > 0 ? '★'.repeat(Math.min(5, stars)) : '', fr = isFr(name0);
+    const F1 = `800 40px ${FONT}`, F2 = `800 22px ${FONT}`; g.font = F1; const nw = Math.ceil(g.measureText(name).width), sw = st ? Math.ceil(g.measureText(st).width * .8) + 8 : 0, hw = pt ? 34 : 0;
+    g.font = F2; const T2 = rn.toUpperCase(), r1 = Math.ceil(g.measureText(T2).width + T2.length * 1.2), r2 = jt ? Math.ceil(g.measureText('  ' + jt).width) : 0, tx = MS ? MS - 6 : 16, w = Math.ceil(tx + 10 + Math.max(nw + hw + sw, r1 + r2) + 20);
+    cv.width = Math.ceil(w * K); cv.height = Math.ceil(H * K); g.scale(K, K);
+    const x0 = MS ? MS * .45 : 2, bg = g.createLinearGradient(x0, 0, w, 0), red = stars > 0; bg.addColorStop(0, red ? 'rgba(88,10,10,.9)' : 'rgba(10,12,17,.86)'); bg.addColorStop(1, red ? 'rgba(88,10,10,.62)' : 'rgba(10,12,17,.5)');
+    g.fillStyle = bg; rr(g, x0, 12, w - x0 - 3, 68, 20); g.fill();
+    const edge = red ? '#ff4a3a' : badge === 'p' ? '#4c7dff' : badge === 'c' ? '#1d9a56' : fr ? '#3ddc84' : rc; g.lineWidth = fr || badge || red ? 4 : 2; g.globalAlpha = fr || badge || red ? 1 : .55; g.strokeStyle = edge; g.stroke(); g.globalAlpha = 1;
+    if (hasM) g.drawImage(med, 0, (H - MS) / 2, MS, MS);
+    g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; let x = tx + 10; const tt = (t, x, y, f, c, lw) => { g.font = f; g.lineWidth = lw; g.strokeStyle = 'rgba(0,0,0,.75)'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); };
+    tt(name, x, 48, F1, '#FFFFFF', 5); x += nw; if (pt) { heart(g, x + 19, 34, 13); x += hw; } if (st) tt(st, x + 6, 46, `800 32px ${FONT}`, '#ffb020', 4);
+    x = tx + 10; g.font = F2; for (const ch of T2) { tt(ch, x, 71, F2, rc, 4); x += g.measureText(ch).width + 1.2; } if (jt) tt('  ' + jt, x, 71, F2, '#F7EFDF', 4);
+    const sp = spriteOf(cv, .58 * TS); sp.userData.medal = hasM; sp.userData.mx = MS / 2 / w; sp.userData.ms = Math.max(MS, 1) / H; return sp;
   }
   function bubbleSprite(text) {
     const cv = document.createElement('canvas'), g = cv.getContext('2d'), fs = 36, pad = 18, maxW = 520;
@@ -302,13 +308,17 @@ export function createOnline(api) {
     for (let i = b.length - 1; i > 0; i--) {
       const A = b[i - 1], B = b[i];
       if (t >= A.t) {
-        if (t >= B.t) { const k = Math.min(t - B.t, .25) / Math.max(.05, B.t - A.t); return { ...B, x: B.x + (B.x - A.x) * k, z: B.z + (B.z - A.z) * k, y: B.y + (B.y - A.y) * k }; }   // a little ahead while the next one is late
+        if (t >= B.t) { if (Math.abs(B.s) < .1) return B; const k = Math.min(2, Math.min(t - B.t, .25) / Math.max(.05, B.t - A.t)); return { ...B, x: B.x + (B.x - A.x) * k, z: B.z + (B.z - A.z) * k, y: B.y + (B.y - A.y) * k }; }   // a little ahead while the next one is late
         const k = (t - A.t) / Math.max(1e-3, B.t - A.t); let dr = B.r - A.r; dr = ((dr + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
         return { ...(k < .5 ? A : B), x: A.x + (B.x - A.x) * k, y: A.y + (B.y - A.y) * k, z: A.z + (B.z - A.z) * k, r: A.r + dr * k, s: A.s + (B.s - A.s) * k };
       }
     }
     return b[0];
   }
+  // who sits where: everybody riding with the same driver, in the order of their numbers, gets the next free seat (the same on every screen)
+  const seatsFor = type => (api.seats(type) || []).map((q, i) => ({ q, i })).filter(o => o.i && !o.q.drv && o.q.k !== 'stand' && o.q.k !== 'bed').map(o => o.i);
+  const ridersOf = id => { const L = []; for (const R of RS.values()) if (R.s && R.s.rd === id) L.push(R.id); if (S.me && api.ridingWith && api.ridingWith() === id) L.push(S.me.id); return L.sort((a, b) => a - b); };
+  function seatOf(host, id, type) { const F = seatsFor(type), L = ridersOf(host); let k = L.indexOf(id); if (k < 0) k = L.filter(x => x < id).length; return k < F.length ? F[k] : -1; }
   function frame(dt) {
     const now = performance.now();
     if (S.me && api.started()) { sendTick(now); if ((lookT += dt) > 1) { lookT = 0; lookTick(); } }
@@ -322,20 +332,22 @@ export function createOnline(api) {
     list.sort((a, b) => a.d - b.d);
     list.forEach((R, i) => {
       const s = R.s, fr = isFr(R.n), here = !!s && (s.in || '') === myRoom && (!inside || !!s.in);
-      const show = here && (fr ? R.d < 900 : (!inside && nb < maxB && R.d < 170)); if (show && !fr) nb++;   // friends: always drawn (and inside the same building)
+      const show = here && (fr ? R.d < 900 : (nb < maxB && R.d < 170)); if (show && !fr) nb++;   // friends: always drawn (and inside the same building)
       if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = false; if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
       for (const o of [R.tag, R.glow, R.bub]) put(o);
-      let topY = s.y + 2.05;
+      let topY = s.y + 2.05, up = 0;
       // a passenger: in their friend's motor (another player's, mine, or the one I ride in with them)
-      let host = null, hi = 0;
+      let host = null, hi = 0, full = false;
       if (riding === R.id && api.friendCarObj && api.friendCarObj()) { host = api.friendCarObj(); hi = 0; }
-      else if (s.rd && s.rd === myId && api.myCar && api.myCar()) { host = api.myCar(); hi = 1; }
-      else if (s.rd && RS.get(s.rd) && RS.get(s.rd).car) { const D = RS.get(s.rd); host = { c: D.car, type: D.s && D.s.v }; hi = 1; }
+      else if (s.rd && s.rd === myId && api.myCar && api.myCar()) { host = api.myCar(); hi = seatOf(myId, R.id, host.type); }
+      else if (s.rd && RS.get(s.rd) && RS.get(s.rd).car) { const D = RS.get(s.rd); host = { c: D.car, type: D.s && D.s.v }; hi = seatOf(s.rd, R.id, host.type); }
+      else if (s.rd && s.rd === riding && api.friendCarObj && api.friendCarObj()) { host = api.friendCarObj(); hi = seatOf(s.rd, R.id, host.type); }   // another friend, in the motor I ride in too
+      if (hi < 0) { hi = 0; full = true; }
       if (host && host.c && host.c.hi && R.root && R.mixer) {
         if (R.car) dropCar(R);
         if (!R.seat || R.seatC !== host.c || R.seatI !== hi || R.root.parent !== host.c.hi) seat(R, host.type || s.v, host.c, hi);
         if (R.grip) api.gripPose(R.grip, host.steerVis);
-        R.root.visible = R.seat; topY = s.y + 2.1;
+        R.root.visible = R.seat && !full; topY = s.y + 2.1; if (hi) up = 1 + Math.max(0, ridersOf(s.rd).filter(id => id !== myId).indexOf(R.id));   // the names of people in one motor stand on top of each other
       } else if (s.v) {   // in a motor or on an okada
         const c = useCar(R, s);
         if (c) {
@@ -354,17 +366,17 @@ export function createOnline(api) {
         if (R.car) dropCar(R);
         if (R.root && R.root.parent !== hold) { letGo(R); hold.add(R.root); R.root.rotation.set(0, 0, 0); if (R.seat && R.mixer) { R.mixer.stopAllAction(); R.cur = null; R.cn = ''; } R.seat = false; R.seatC = null; }
         if (R.root && R.mixer) {
-          R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.root.rotation.set(0, s.r, 0);
+          R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.lean = (R.lean || 0) + ((s.a === 's1' ? 1.32 : 0) - (R.lean || 0)) * Math.min(1, dt * 5); if (Math.abs(R.lean) < .01) R.lean = 0; R.root.rotation.set(R.lean, s.r, 0);   // a swimmer lies forward on the water
           pose(R, s, dt);
-          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl') topY = s.y + 1.55;
+          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea') topY = s.y + 1.55; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
         }
       }
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
       if (R.mixer) { R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { R.mixer.update(R.acc); R.acc = 0; } }
       // the name, the same size on screen near or far
-      const tagOn = R.d < TAG_FAR, sc = clamp(R.d / 11, 1, 5);
-      if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po); R.tag.visible = vis; scene.add(R.tag); }
-      R.tag.visible = tagOn; if (tagOn) { R.tag.position.set(s.x, topY, s.z); R.tag.scale.set(R.tag.userData.w * sc, R.tag.userData.h * sc, 1); }
+      const tagOn = R.d < TAG_FAR, sc = clamp(R.d / 11, .34, 5);
+      if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); R.tag.visible = vis; scene.add(R.tag); }
+      R.tag.visible = tagOn; if (tagOn) { if (up) topY += up * R.tag.userData.h * sc * 1.02; R.tag.position.set(s.x, topY, s.z); R.tag.scale.set(R.tag.userData.w * sc, R.tag.userData.h * sc, 1); }
       // they smell (their bath bar is full): the dirt on their skin and clothes, for everybody near to see
       { const on = !!R.sm && R.d < 45 && R.root && R.root.visible && !s.v; if (on && !R.stk && api.stink) R.stk = api.stink(); if (R.stk) R.stk.update(s.x, s.y, s.z, dt, on, R.root); }
       // the medal glows: each rank its own colour and beat; the top three send out turning rays
@@ -492,7 +504,7 @@ export function createOnline(api) {
     for (const n of FRS.out) rq.append(frRow(n, 'request sent', false, [['CANCEL', '', () => send({ t: 'fr', a: 'cancel', u: n })]]));
     if (FRS.f.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = `Your friends (${FRS.f.length})`; ls.append(h); }
     for (const f of FRS.f) {
-      const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'inside ' + R.s.in.split('@')[0] : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : 'online';
+      const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : f.h ? 'at home: you fit visit' : 'online';
       ls.append(frRow(f.n, where, !!f.on, [['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
     }
     if (!FRS.f.length && !FRS.in.length && !FRS.out.length) { const p = document.createElement('p'); p.className = 'onote'; p.textContent = 'No friends yet. Type your friend\'s username above.'; ls.append(p); }
@@ -555,10 +567,15 @@ export function createOnline(api) {
   return {
     frame, cash, openPanel, openChat, send, lookNow: lookTick, openFriends,
     // a friend's motor right by you, stopped or slow (to ride with them), and where it is now while you ride
-    friendCar: (x, z) => { let best = null, bd = 1e9; for (const R of RS.values()) { const s = R.s; if (!s || !isFr(R.n) || !s.v || s.rd || s.in || s.v === 'skate' || Math.abs(s.s) > 3) continue;
+    friendCar: (x, z) => { let best = null, bd = 1e9; for (const R of RS.values()) { const s = R.s; if (!s || !isFr(R.n) || !s.v || s.rd || s.in || s.v === 'skate' || Math.abs(s.s) > 3 || ridersOf(R.id).length >= seatsFor(s.v).length) continue;
       const W = R.car && R.car.def ? R.car.def.W / 2 + 2.2 : 3.6, d = Math.hypot(s.x - x, s.z - z); if (d < Math.max(W, 3.2) + 1 && d < bd) { bd = d; best = { id: R.id, n: R.n, type: s.v, vc: s.vc, x: s.x, y: s.y, z: s.z, h: s.r }; } } return best; },
     friendPose: id => { const R = RS.get(id); if (!R || !R.s || !R.s.v || R.s.in || !isFr(R.n)) return null; return R.s; },
-    isFriend: isFr,
+    isFriend: isFr, get myId() { return S.me ? S.me.id : 0; },
+    mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
+    friendHomes: key => (S.me ? FRS.f.filter(f => f.on && f.h && f.h === `${key}@${f.n}`).map(f => f.n) : []),   // the friends who are home in that house now
+    friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h })) : []),
+    inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
+    friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },
     hit: (id, k) => send({ t: 'hit', i: id, k }),

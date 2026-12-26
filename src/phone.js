@@ -390,7 +390,7 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp })[k](arg); }
 
   function rideApp() { const b = frameApp('Oya Ride'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#f2b705'; api.rideUI(); }
   function farmApp() {   // Oya Farm: your beds, animals, store, the pickup, today's prices (the farm itself is in src/farm.js)
@@ -601,6 +601,19 @@ export function createPhone(api) {
     return el;
   }
   function findPost(id) { return R.feed.find(p => p.id === id) || S.mine.find(p => p.id === id); }
+  // Parties: a player opens their house to everybody; invitations from friends; and (at home) opening your own
+  function partyPage(b) {
+    const P = api.party && api.party(), s = P && P.st(); if (!s || !s.on) { b.append(h('div', 'iph-note', 'Play online to see house parties and visit your friends.'), btn('iph-btn', ['Play online'], () => api.openOnline())); return; }
+    const row = (e, t, sub, acts) => { const r = h('div', 'gx-around'), d = h('div'); d.style.flex = '1'; d.append(h('b', null, t), h('small', null, sub)); r.append(h('i', null, e), d); for (const [l, f, c] of acts) { const q = btn('', [l], f); q.style.cssText = `padding:2.2cqw 3.2cqw;border-radius:3cqw;font-weight:700;font-size:3.4cqw;color:#fff!important;background:${c || '#0a84ff'};min-height:9cqw`; r.append(q); } b.append(r); }, hd = t => { const p = h('div', 'iph-note', t); p.style.cssText = 'font-weight:800;opacity:.95;text-align:left;margin:3cqw 0 1.6cqw'; b.append(p); }, adr = p => p.l + (p.e ? ' · ' + p.e : ''), again = () => setTimeout(() => { if (R.open && R.app === 'gist' && R.gistTab === 'party') openApp('gist'); }, 700);
+    const mine = s.pt.find(p => p.n === s.me);
+    if (mine) { hd('Your party'); row('🎉', mine.ti, `${adr(mine)} · ${mine.c} inside · ${Math.max(1, Math.round(mine.till / 60))} min left`, [['Close', () => { P.end(); again(); }, '#ff3b30']]); }
+    else if (s.here) { hd('Open your house to everybody'); const i = h('input', 'iph-in'); i.placeholder = 'Name your party (Owambe, Birthday…)'; i.maxLength = 40; i.addEventListener('keydown', e => e.stopPropagation()); b.append(i, btn('iph-btn', ['🎉 Post an open party'], () => { P.open(i.value.trim()); again(); }), h('div', 'iph-note', `Everybody will see ${adr(s.here)}. Security will let them in for one hour. You can send anybody out.`)); }
+    else b.append(h('div', 'iph-note', s.houses.length ? 'Want to throw a party? Go inside your house and open this page.' : 'Get your own house first, then you can throw a party.'));
+    if (s.guests.length) { hd('In your house now'); for (const n of s.guests) row('🙋🏾', n, 'inside', [['Send out', () => { P.kick(n); again(); }, '#6b7077']]); }
+    const pt = s.pt.filter(p => p.n !== s.me); hd('Parties now'); if (!pt.length) b.append(h('div', 'iph-note', 'No party now. Check back later.')); for (const p of pt) row('🎉', p.ti, `${p.n} · ${adr(p)} · ${p.c} inside`, [['Go', () => { P.way(p); phToast('The map don show the way ✓'); }]]);
+    if (s.inv.length) { hd('Friends who invite you'); for (const p of s.inv) row('🏠', p.n, `${adr(p)}${p.hm ? ' · at home now' : ' · not home yet'}`, [['Go', () => { P.way(p); phToast('The map don show the way ✓'); }]]); }
+    if (s.houses.length) { const F = s.friends.filter(f => f.on); hd('Invite a friend to your house'); if (!F.length) b.append(h('div', 'iph-note', 'No friend is online now.')); for (const f of F) { const on = s.sent.includes(f.n); row('👤', f.n, on ? 'invited: security has their name' : 'online', [[on ? 'Cancel' : 'Invite', () => { on ? P.uninvite(f.n) : P.invite(f.n); again(); }, on ? '#6b7077' : '#1f9d57']]); } }
+  }
   function gistApp(arg = {}) {
     seedFeed(); R.badge.gist = 0; setBadges();
     if (arg.post) { const p = findPost(arg.post); const b = frameApp('Post', { back: ['Gist', () => openApp('gist')] }); if (!p) return; b.append(postEl(p, true));
@@ -610,9 +623,10 @@ export function createPhone(api) {
       b.append(chips, inp); return; }
     if (arg.compose) return compose(arg.compose);
     const b = frameApp('Gist', { right: btn('iph-act', ['＋'], () => compose(), 'New post') });
-    const seg = h('div', 'iph-seg'); seg.dataset.g = 'gisttabs'; [['feed', 'For you'], ['around', 'Around you'], ['me', 'My profile']].forEach(([k, l]) => seg.append(btn(R.gistTab === k ? 'on' : '', [l], () => { R.gistTab = k; openApp('gist'); })));
+    const seg = h('div', 'iph-seg'); seg.dataset.g = 'gisttabs'; [['feed', 'For you'], ['around', 'Around you'], ['party', '🎉 Parties'], ['me', 'My profile']].forEach(([k, l]) => seg.append(btn(R.gistTab === k ? 'on' : '', [l], () => { R.gistTab = k; openApp('gist'); })));
     b.append(seg);
     if (R.gistTab === 'feed') feedAll().slice(0, 40).forEach(p => b.append(postEl(p)));
+    else if (R.gistTab === 'party') partyPage(b);
     else if (R.gistTab === 'around') { const L = api.around(); b.append(h('div', 'iph-note', `Wetin dey happen near ${api.where()}`)); if (!L.length) b.append(h('div', 'iph-note', 'Everywhere calm for now. Check back small time.'));
       for (const a of L) { const r = h('div', 'gx-around'), t = h('div'); t.append(h('b', null, a.text), h('small', null, a.sub || '')); r.append(h('i', null, a.icon || '📍'), t); b.append(r); } }
     else { const me = meP(), top = h('div', 'gx-around'); top.append(av(me, '16cqw')); const t = h('div'); t.append(h('b', null, me.n), h('small', null, `${S.followers} followers · ${S.mine.length} posts`)); top.append(t); b.append(top);
@@ -872,6 +886,8 @@ export function createPhone(api) {
     if (kind === 'cash') { const t = { d: d.d, t: Date.now(), w: d.why || api.where() }; S.tx.unshift(t); if (S.tx.length > 40) S.tx.length = 40; save(); cashQ += d.d; cashW = t.w; clearTimeout(cashT);
       cashT = setTimeout(() => { if (Math.abs(cashQ) >= 100) bkAlert(null, `${cashQ > 0 ? 'Credit' : 'Debit'} Alert! Acct: ••${BK.me ? BK.me.acct.slice(-4) : '4521'}\nAmt: ${api.naira(Math.abs(cashQ))}\nDesc: ${cashW}\nBal: ${api.naira(api.cash())}`); cashQ = 0; }, 2500); if (R.app === 'wallet' && (BK.view === 'home' || !BK.me)) openApp('wallet'); refreshHome(); return; }
     if (kind === 'bank') { bankMsg(d); return; }
+    if (kind === 'partyup') { if (R.open && R.app === 'gist' && R.gistTab === 'party' && !(document.activeElement && document.activeElement.classList.contains('iph-in'))) openApp('gist'); return; }
+    if (kind === 'party') { R.badge.gist = (R.badge.gist || 0) + 1; setBadges(); return; }
     if (kind === 'loveup') { if (R.open && R.app === 'love') openApp('love'); return; }
     if (kind === 'polup') { if (R.open && R.app === 'politics') openApp('politics'); return; }
     if (kind === 'photo') { S.photos.unshift({ id: 'ph' + Date.now().toString(36), t: Date.now(), src: d.src, where: 'Flex Card' }); if (S.photos.length > 24) S.photos.length = 24; save(); return; }   // the Love app changed from outside (a player answered)

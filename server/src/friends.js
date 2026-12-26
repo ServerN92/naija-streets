@@ -2,6 +2,7 @@
 // - you always see each other in Lagos, near or far (no flicker at the edge of sight, never cut by the 30-nearest limit)
 // - you can ride in your friend's motor (the passenger sits in it for everybody to see)
 // - you see each other inside the same building (the same branch), where strangers stay unseen
+// - when they are home in their own house you can come in to visit
 // A request waits up to 7 days. Either one can end the friendship. At most 100 friends, 30 requests waiting.
 export const FR = { max: 100, pendMax: 30, pendDays: 7, askCd: 10e3 };
 
@@ -33,12 +34,13 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
   const online = uid => { const C = ctx.online.get(uid); return C && C.user ? C : null; };
   function list(C) {
     const uid = C.user.id, t = since();
-    const f = S.of.all(uid).map(r => { const D = online(r.id); return { n: r.name, on: D ? 1 : 0, i: D && D.p ? D.p.id : 0 }; });
+    const f = S.of.all(uid).map(r => { const D = online(r.id); return { n: r.name, on: D ? 1 : 0, i: D && D.p ? D.p.id : 0, h: (D && D.p && D.p.hm) || '' }; });
     ctx.send(C, { t: 'frme', f, in: S.reqIn.all(uid, t).map(r => r.name), out: S.reqOut.all(uid, t).map(r => r.name) });
   }
   const refresh = uid => { const C = online(uid); if (C) list(C); };
   function hello(C) { cache.delete(C.user.id); list(C); for (const id of set(C.user.id)) refresh(id); }   // your friends see you come online
   function bye(uid) { const s = cache.get(uid); cache.delete(uid); if (s) for (const id of s) refresh(id); }
+  function home(C) { for (const id of set(C.user.id)) { const D = online(id); if (D) ctx.send(D, { t: 'frhm', n: C.user.name, h: C.p.hm || '' }); } }   // they are home, or they went out
   function handle(C, m) {
     const uid = C.user.id, who = typeof m.u === 'string' ? m.u.trim().slice(0, 32) : '';
     if (m.a === 'list') return list(C);
@@ -53,7 +55,7 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
       const had = S.reqHas.get(uid, u.id); if (had && now() - had.t < FR.askCd) return ctx.err(C, 'fr', 'Wait small before you ask again.');
       if (S.reqN.get(u.id, since()).n >= FR.pendMax) return ctx.err(C, 'fr', `${u.name} has too many friend requests waiting.`);
       S.reqPut.run(uid, u.id, now());
-      ctx.ok(C, 'fr', `Friend request sent to ${u.name}. When they accept, you fit ride together and enter buildings together.`);
+      ctx.ok(C, 'fr', `Friend request sent to ${u.name}. When they accept, you fit ride together, enter buildings together and visit each other's house.`);
       const D = online(u.id); if (D) { ctx.send(D, { t: 'frreq', n: C.user.name }); list(D); }
       list(C); log('friend ask', C.user.name, u.name); return;
     }
@@ -75,5 +77,5 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
     if (ctx.friended) ctx.friended(uid, u.id);
     log('friends', C.user.name, u.name);
   }
-  return { handle, hello, bye, are, set, prune: () => S.reqOld.run(since()) };
+  return { handle, hello, bye, home, are, set, prune: () => S.reqOld.run(since()) };
 }

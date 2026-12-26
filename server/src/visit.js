@@ -1,0 +1,88 @@
+// Visits and house parties:
+// - a player invites a friend to their house: the friend's name goes in the security's book, so the estate gate opens for them
+// - a friend who comes without a word asks at the gate; security calls the owner, who says yes (that is an invitation) or no
+// - an open party: posted on the phone for everybody, with the address; anybody may pass the gate and come in until it ends
+// - a visitor sees the owner's own furniture and wall colours (read from the owner's saved life, never changed by the visitor)
+// Everything here is kept in memory only: it ends when the owner goes offline.
+export const VS = { invMin: 45, invMax: 20, partyMin: 60, partyMax: 24, awayMs: 3 * 60e3, knockCd: 15e3, partyCd: 60e3, listMax: 30 };
+const KEY = /^(flat|face|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/;
+export const roomBase = r => String(r || '').replace(/:f\d(?=@|$)/, '');   // every floor of a house is the same house
+
+export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
+  const H = new Map(), knocks = new Map(), lastP = new Map();   // owner id -> {inv: Map(guest id -> {n, h, exp}), pt}
+  const of = uid => { let o = H.get(uid); if (!o) H.set(uid, o = { inv: new Map(), pt: null }); return o; };
+  const online = uid => { const C = ctx.online.get(uid); return C && C.user && C.p ? C : null; };
+  const txt = (s, n) => (ctx.clean(String(s || '')) || '').slice(0, n);
+  function houseOk(C, h) {   // the house must be one they really have
+    if (!h || typeof h !== 'object' || typeof h.k !== 'string' || !KEY.test(h.k)) return null;
+    if (![h.x, h.z].every(v => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 20000)) return null;
+    const L = ctx.life(C.user.id) || {}, has = (a, v) => Array.isArray(a) && a.includes(v), id = h.k.slice(4);
+    if (h.k.startsWith('est:') && !has(L.est, id) && !has(L.estAll, id[0])) return null;
+    if (h.k === 'flat' && !L.flat) return null;
+    return { k: h.k, x: Math.round(h.x), z: Math.round(h.z), l: txt(h.l, 60) || 'Their house', e: txt(h.e, 40) };
+  }
+  const home = (C, k) => !!C.p && roomBase(C.p.hm) === `${k}@${C.user.name}`;
+  const guests = pt => { let n = 0; for (const D of ctx.online.values()) if (D.p && roomBase(D.p.in) === pt.room) n++; return n; };
+  const parties = () => { const t = now(), L = []; for (const [uid, o] of H) if (o.pt && o.pt.till > t) { const C = online(uid); if (C) L.push({ n: C.user.name, ...o.pt.h, ti: o.pt.ti, c: guests(o.pt), till: Math.round((o.pt.till - t) / 1000), hm: home(C, o.pt.h.k) ? 1 : 0, out: o.pt.out, uid }); } return L.sort((a, b) => b.c - a.c).slice(0, VS.listMax); };
+  function push(C, P = parties()) {
+    if (!C || !C.user) return; const uid = C.user.id, t = now(), inv = [];
+    for (const [hid, o] of H) { const q = o.inv.get(uid); if (!q) continue; if (q.exp <= t) { o.inv.delete(uid); continue; } const D = online(hid); if (D) inv.push({ n: D.user.name, ...q.h, hm: home(D, q.h.k) ? 1 : 0 }); }
+    const me = H.get(uid);
+    ctx.send(C, { t: 'vs', inv, sent: me ? [...me.inv.values()].filter(q => q.exp > t).map(q => q.n) : [], pt: P.filter(p => !p.out.has(uid)).map(({ out, uid: _, ...p }) => p), my: me && me.pt ? me.pt.h.k : '' });
+  }
+  const pushAll = () => { const P = parties(); for (const C of ctx.online.values()) push(C, P); };
+  // may this player see inside, and be seen inside, that house?
+  const invited = (host, gid) => { const o = H.get(host), q = o && o.inv.get(gid); return q && q.exp > now() ? q.h.k : ''; };
+  function mayLook(host, gid, k) {
+    const o = H.get(host); if (o && o.pt && o.pt.till > now() && o.pt.h.k === k) return !o.pt.out.has(gid);
+    if (!ctx.are(host, gid)) return false; return !k.startsWith('est:') || invited(host, gid) === k;
+  }
+  // two strangers see each other only inside a house where a party is on
+  function partyRoom(room) { const b = roomBase(room); if (!b) return null; for (const o of H.values()) if (o.pt && o.pt.till > now() && o.pt.room === b) return o.pt; return null; }
+  function endParty(uid, why) { const o = H.get(uid); if (!o || !o.pt) return; const pt = o.pt, C = online(uid); o.pt = null;
+    for (const D of ctx.online.values()) if (D.p && D.user.id !== uid && roomBase(D.p.in) === pt.room && !ctx.are(uid, D.user.id)) ctx.send(D, { t: 'note', m: `The party for ${C ? C.user.name : 'the'} house don end. Thank you for coming!` });
+    if (C && why) ctx.send(C, { t: 'note', m: why }); pushAll(); }
+  function handle(C, m) {
+    const uid = C.user.id, name = typeof m.u === 'string' ? m.u.trim().slice(0, 32) : '', u = name ? ctx.user(name) : null, D = u ? online(u.id) : null, bad = s => ctx.err(C, 'vs', s);
+    if (m.a === 'list') return push(C);
+    if (m.a === 'inv') {
+      if (!u || !ctx.are(uid, u.id)) return bad('You fit invite only your friends.'); if (!D) return bad(`${u.name} is offline.`);
+      const h = houseOk(C, m.h); if (!h) return bad('You need your own house first.');
+      const o = of(uid); if (o.inv.size >= VS.invMax && !o.inv.has(u.id)) return bad('Too many invitations. Cancel one first.');
+      o.inv.set(u.id, { n: u.name, h, exp: now() + VS.invMin * 60e3 }); if (o.pt) o.pt.out.delete(u.id);
+      ctx.ok(C, 'vs', `${u.name} is invited. Their name dey for the security book.`); ctx.send(D, { t: 'vsin', n: C.user.name, ...h }); push(C); push(D); log('invite', C.user.name, u.name, h.k); return;
+    }
+    if (m.a === 'un') { const o = H.get(uid); if (u && o && o.inv.delete(u.id)) { push(C); if (D) { ctx.send(D, { t: 'vsout', n: C.user.name }); push(D); } } return; }
+    if (m.a === 'knock') {   // at the gate: security calls the owner
+      if (!u || !ctx.are(uid, u.id)) return bad('Security: "I no sabi that person as your friend."'); if (!D) return bad(`Security: "${u.name} no dey pick call. Try again later."`);
+      const k = uid + ':' + u.id; if (now() - (knocks.get(k) || 0) < VS.knockCd) return bad('Security don call already. Wait small.'); knocks.set(k, now());
+      ctx.send(D, { t: 'vsknock', n: C.user.name, e: txt(m.e, 40) }); return ctx.ok(C, 'vs', `Security dey call ${u.name}…`);
+    }
+    if (m.a === 'no') { if (D && ctx.are(uid, u.id) && knocks.has(u.id + ':' + uid)) { knocks.delete(u.id + ':' + uid); ctx.send(D, { t: 'vsno', n: C.user.name }); } return; }
+    if (m.a === 'party') {
+      const h = houseOk(C, m.h); if (!h) return bad('You need your own house first.'); if (!home(C, h.k)) return bad('Enter your house first, then open the party.');
+      const o = of(uid); if (o.pt) return bad('Your party don start already.'); if (now() - (lastP.get(uid) || -1e12) < VS.partyCd) return bad('Rest small before the next party.');
+      lastP.set(uid, now()); o.pt = { h, room: `${h.k}@${C.user.name}`, ti: txt(m.ti, 40) || 'House party', till: now() + VS.partyMin * 60e3, away: 0, out: new Set() };
+      const say = JSON.stringify({ t: 'vsparty', n: C.user.name, ti: o.pt.ti, l: h.l, e: h.e }); for (const Q of ctx.online.values()) if (Q !== C && Q.p) Q.ws.send(say);
+      ctx.ok(C, 'vs', 'Your party is open! Everybody don see the address for Gist.'); pushAll(); log('party', C.user.name, h.k); return;
+    }
+    if (m.a === 'end') return endParty(uid, 'You close the party.');
+    if (m.a === 'kick') { const o = H.get(uid); if (!u || !D || !o || u.id === uid || roomBase(D.p.in) !== roomBase(C.p.hm) || !C.p.hm) return; if (o.pt) o.pt.out.add(u.id); o.inv.delete(u.id); ctx.send(D, { t: 'vsout', n: C.user.name, now: 1 }); push(C); push(D); return; }
+    if (m.a === 'look') {   // the owner's furniture and paint, for a visitor who may be there
+      if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !D || !home(D, m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
+      const id = m.k === 'flat' ? 'flat' : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
+      ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {} });
+    }
+  }
+  function tick() {   // every 5 s
+    let ch = false; const t = now();
+    for (const [uid, o] of [...H]) { const C = online(uid); if (!C) { bye(uid); continue; }
+      for (const [g, q] of o.inv) if (q.exp <= t) { o.inv.delete(g); push(online(g)); ch = true; }
+      if (o.pt) { if (o.pt.till <= t) endParty(uid, 'One hour don pass: your party don end.'); else if (home(C, o.pt.h.k)) o.pt.away = 0; else if (!o.pt.away) o.pt.away = t; else if (t - o.pt.away > VS.awayMs) endParty(uid, 'You leave your house too long: the party don end.'); if (o.pt) { const c = guests(o.pt); if (c !== o.pt.c) { o.pt.c = c; ch = true; } } } }
+    if (ch) pushAll(); if (knocks.size > 500) for (const [k, v] of knocks) if (t - v > 10 * 60e3) knocks.delete(k);
+  }
+  function bye(uid) { const o = H.get(uid); if (!o) return; const had = o.pt; H.delete(uid); for (const g of o.inv.keys()) push(online(g)); if (had) pushAll(); }
+  function moved(C) { const o = H.get(C.user.id); if (!o) return; if (o.pt) pushAll(); else for (const g of o.inv.keys()) push(online(g)); }   // the owner came home or went out: their guests hear it
+  function unfriend(a, b) { for (const [x, y] of [[a, b], [b, a]]) { const o = H.get(x); if (o && o.inv.delete(y)) { push(online(x)); push(online(y)); } } }
+  return { handle, hello: C => push(C), bye, tick, moved, unfriend, partyRoom, roomBase };
+}

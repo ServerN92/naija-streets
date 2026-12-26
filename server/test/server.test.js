@@ -451,7 +451,45 @@ test('friends: request by username, accept, always seen far away, ride in a frie
   await s.next(m => m.t === 'w' && m.l && m.l.includes(aid));
   await new Promise(r => setTimeout(r, 300)); s.got.length = 0; await new Promise(r => setTimeout(r, 300));
   assert.ok(!s.got.some(m => m.t === 'w' && m.j), 'a stranger saw people in the room');
+  // Ada is home in her own house: Bisi hears it (and the stranger does not); she goes out: Bisi hears that too
+  s.got.length = 0; a.send({ t: 'p', x: 1, y: 0, z: 1, r: 0, a: 'si', s: 0, v: '', q: 0, in: 'let:h12', hm: 1 });
+  const hm = await b.next('frhm'); assert.equal(hm.n, 'Fr_Ada'); assert.equal(hm.h, 'let:h12');
+  b.send({ t: 'fr', a: 'list' }); assert.equal((await b.next(m => m.t === 'frme' && m.f.length && m.f[0].h)).f[0].h, 'let:h12');
+  await new Promise(r => setTimeout(r, 1100)); a.send({ t: 'p', x: 5, y: 0, z: 5, r: 0, a: 'i', s: 0, v: '', q: 0 });
+  assert.equal((await b.next(m => m.t === 'frhm' && !m.h)).n, 'Fr_Ada'); assert.ok(!s.got.some(m => m.t === 'frhm'), 'a stranger heard who is home');
   // unfriend
   a.send({ t: 'fr', a: 'rm', u: 'Fr_Bisi' }); await a.next(m => m.t === 'frme' && !m.f.length);
+  for (const x of [a, b, s]) x.close();
+});
+
+test('visits: invite a friend, knock at the gate, the owner\'s furniture, an open party for strangers, sent out', async () => {
+  const [a] = await account('Vs_Ada'), [b] = await account('Vs_Bisi'), [s] = await account('Vs_Stranger');
+  const wait = ms => new Promise(r => setTimeout(r, ms)), H = { k: 'est:A05', x: 240, z: -900, l: 'Glass Modern, house A05', e: 'Pearl Haven Estate' };
+  const at = (c, x, inn, hm) => c.send({ t: 'p', x, y: 0, z: 1, r: 0, a: 'i', s: 0, v: '', q: 0, ...(inn ? { in: inn } : {}), ...(hm ? { hm: 1 } : {}) });
+  a.send({ t: 'fr', a: 'add', u: 'Vs_Bisi' }); await b.next('frreq'); b.send({ t: 'fr', a: 'acc', u: 'Vs_Ada' }); await a.next(m => m.t === 'frme' && m.f.length);
+  // no house yet: no invitation; strangers are never invited
+  a.send({ t: 'vs', a: 'inv', u: 'Vs_Bisi', h: H }); assert.match((await a.next(m => m.t === 'err' && m.w === 'vs')).m, /own house/);
+  a.send({ t: 'life', d: { v: 1, home: 'tent', est: ['A05'], deco: { A05: [['sofa_x', 0, 1, 2, 0]] }, paint: { A05: { '0:living': 'aabbcc1' } } } }); await wait(150);
+  a.send({ t: 'vs', a: 'inv', u: 'Vs_Stranger', h: H }); assert.match((await a.next(m => m.t === 'err' && m.w === 'vs')).m, /only your friends/);
+  // Bisi knocks, Ada hears it and invites
+  b.send({ t: 'vs', a: 'knock', u: 'Vs_Ada', e: 'Pearl Haven Estate' }); assert.equal((await a.next('vsknock')).n, 'Vs_Bisi');
+  s.send({ t: 'vs', a: 'knock', u: 'Vs_Ada', e: 'x' }); assert.match((await s.next(m => m.t === 'err' && m.w === 'vs')).m, /no sabi/);
+  a.send({ t: 'vs', a: 'inv', u: 'Vs_Bisi', h: H }); assert.equal((await b.next('vsin')).k, 'est:A05');
+  assert.equal((await b.next(m => m.t === 'vs' && m.inv.length)).inv[0].n, 'Vs_Ada');
+  // the furniture: only while Ada is home, only for the invited
+  b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); assert.equal((await b.next('vslook')).no, 1);
+  at(a, 1, 'est:A05:f0@Vs_Ada', 1); assert.equal((await b.next(m => m.t === 'frhm' && m.h)).h, 'est:A05@Vs_Ada'); await b.next(m => m.t === 'vs' && m.inv.length && m.inv[0].hm === 1);
+  b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); const lk = await b.next(m => m.t === 'vslook' && !m.no); assert.equal(lk.deco[0][0], 'sofa_x'); assert.equal(lk.paint['0:living'], 'aabbcc1');
+  s.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); assert.equal((await s.next('vslook')).no, 1);
+  // before the party a stranger in the room sees nobody; at the party they do
+  at(s, 3, 'est:A05:f0@Vs_Ada'); await wait(350); assert.ok(!s.got.some(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Vs_Ada')), 'a stranger saw into the house');
+  a.send({ t: 'vs', a: 'party', h: H, ti: 'Owambe' }); assert.equal((await s.next('vsparty')).ti, 'Owambe'); assert.equal((await s.next(m => m.t === 'vs' && m.pt.length)).pt[0].k, 'est:A05');
+  await s.next(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Vs_Ada'));
+  s.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); assert.equal((await s.next(m => m.t === 'vslook' && !m.no)).deco.length, 1);
+  // sent out: gone from their eyes, and the party is off their list
+  s.got.length = 0; a.send({ t: 'vs', a: 'kick', u: 'Vs_Stranger' }); await s.next('vsout'); assert.equal((await s.next('vs')).pt.length, 0); await s.next(m => m.t === 'w' && m.l && m.l.length);
+  a.send({ t: 'vs', a: 'end' }); await b.next(m => m.t === 'vs' && !m.pt.length);
+  // no more friends: no more invitation
+  a.send({ t: 'fr', a: 'rm', u: 'Vs_Bisi' }); await b.next(m => m.t === 'vs' && !m.inv.length);
   for (const x of [a, b, s]) x.close();
 });
