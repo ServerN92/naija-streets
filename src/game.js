@@ -13,33 +13,33 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=3bb19b0c27';
-import * as C2 from './char2.js?v=3bb19b0c27';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=3bb19b0c27';
-import { createPhone } from './phone.js?v=3bb19b0c27';
-import { createGuide } from './guide.js?v=3bb19b0c27';
+import * as CLOCK from './clock.js?v=4721c8bd3f';
+import * as C2 from './char2.js?v=4721c8bd3f';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=4721c8bd3f';
+import { createPhone } from './phone.js?v=4721c8bd3f';
+import { createGuide } from './guide.js?v=4721c8bd3f';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=3bb19b0c27';
-import { createHair } from './hair.js?v=3bb19b0c27';
-import { createFaces } from './face.js?v=3bb19b0c27';
-import { createHome } from './home.js?v=3bb19b0c27';
-import * as INTERIOR from './interior.js?v=3bb19b0c27';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=3bb19b0c27';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=3bb19b0c27';
-import { createWorkRooms } from './work.js?v=3bb19b0c27';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=3bb19b0c27';
-import { createFarm } from './farm.js?v=3bb19b0c27';
-import { createAnimals } from './animals.js?v=3bb19b0c27';
-import { createNature } from './nature.js?v=3bb19b0c27';
-import { createBusiness } from './business.js?v=3bb19b0c27';
-import { createOnline } from './online.js?v=3bb19b0c27';
-import { createPolice } from './police.js?v=3bb19b0c27';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=3bb19b0c27';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=3bb19b0c27';
+import { createFootball } from './football.js?v=4721c8bd3f';
+import { createHair } from './hair.js?v=4721c8bd3f';
+import { createFaces } from './face.js?v=4721c8bd3f';
+import { createHome } from './home.js?v=4721c8bd3f';
+import * as INTERIOR from './interior.js?v=4721c8bd3f';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=4721c8bd3f';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=4721c8bd3f';
+import { createWorkRooms } from './work.js?v=4721c8bd3f';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=4721c8bd3f';
+import { createFarm } from './farm.js?v=4721c8bd3f';
+import { createAnimals } from './animals.js?v=4721c8bd3f';
+import { createNature } from './nature.js?v=4721c8bd3f';
+import { createBusiness } from './business.js?v=4721c8bd3f';
+import { createOnline } from './online.js?v=4721c8bd3f';
+import { createPolice } from './police.js?v=4721c8bd3f';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=4721c8bd3f';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=4721c8bd3f';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='3bb19b0c27';
+const BUILD='4721c8bd3f';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -7204,7 +7204,7 @@ const nearWard=()=>!!hero&&mode==='interior'&&ROOM===INT&&Math.hypot(player.x-IN
    Made in Blender from MakeHuman bodies (tools/character). One file each (assets/people/p_*.glb): body, hair and four outfits on a
    Mixamo skeleton whose bones are turned like Mixamo's, so the game's moves (fighting, phone, getting up…) play on it as they are.
    Their own idle, walk, swagger, run and jump come from moves2.glb, fitted bone by bone (src/char2.js). */
-const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0,npc:MEN_OLD.has(id)?1:0,...(id==='p_chidi'?{shape:1}:{})})),
+const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0,npc:MEN_OLD.has(id)?1:0,...(id==='p_chidi'?{shape:1}:id==='p_kola'?{shape:1,pre:'k_'}:{})})),
     ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1,shape:1})),{id:'p_lin',name:'Lin',f:1,mx:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
   moves:null,job:{},casts:{},fit:{},shape:{},sw:{}};
 try{ const s=JSON.parse(localStorage.getItem('naija-fit')||'null'); if(s&&typeof s==='object') V2.fit=s; }catch(e){}
@@ -7213,7 +7213,7 @@ try{ const s=JSON.parse(localStorage.getItem('naija-shape')||'null'); if(s&&type
 const SIZES=[['slim','Slim'],['neutral','Normal'],['muscular','Muscular'],['big','Big'],['fat','Fat']], WSIZES=[['slim','Slim'],['neutral','Normal'],['curvy','Curvy'],['thick','Thick'],['big','Big']];
 const shapesOf=id=>(v2Of(id)||{}).f?WSIZES:SIZES, shapeOk=(id,k)=>!!(v2Of(id)||{}).shape&&shapesOf(id).some(x=>x[0]===k), shapeKey=id=>shapeOk(id,V2.shape[id])?V2.shape[id]:'neutral';
 // a copy of somebody in a size (yours, when none is given). Before the rest pose is read, and before hair and beard go on
-function sizeBody(o,id,k=shapeKey(id)){ return shapeOk(id,k)?C2.setSize(o,v2Of(id).f?(k==='neutral'?null:'w_'+k):k):false; }
+function sizeBody(o,id,k=shapeKey(id)){ const p=v2Of(id)||{}, pre=p.f?'w_':p.pre||''; return shapeOk(id,k)?C2.setSize(o,pre&&k==='neutral'?null:pre+k):false; }
 function setShape(id,k){ V2.shape[id]=k; try{ localStorage.setItem('naija-shape',JSON.stringify(V2.shape)); }catch(e){}
   if(hero&&hero.cObj&&hero.look&&hero.look.v2===id){ sizeBody(hero.cObj,id); if(hero.rest) for(const [b,r] of hero.rest) if(/(Arm|UpLeg)$/.test(b.name)&&!/ForeArm$/.test(b.name)) r[0].copy(b.position); if(HAIRX) HAIRX.wear(hero.cObj,id,HAIRX.code(id)); }
   if(ON&&ON.lookNow) ON.lookNow(); }
@@ -7233,7 +7233,7 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     const ch=C2.prepChar(g,{maxAniso:Math.min(4,maxAniso),layer:1,shadows:Q.shadows}), tpl=ch.root, D=ch.info, hips=D.nodes.get('Hips'); if(!hips) throw new Error('no hips in '+id);
     for(const m of ch.mats) HERO_MATS.push(m);
     if(P.f) C2.softSeat(tpl);
-    if(P.shape){ if(C2.sizeReady(tpl,D)&&!P.f) tpl.userData.build='neutral'; } else if(P.mx&&P.f) C2.shapeBody(tpl,D,.55);
+    if(P.shape){ if(C2.sizeReady(tpl,D)&&!P.f&&!P.pre) tpl.userData.build='neutral'; } else if(P.mx&&P.f) C2.shapeBody(tpl,D,.55);
     const names=new Set(); tpl.traverse(o=>{ if(o.isBone) names.add(o.name); }); const hp=hips.position.clone(), clips={}, off={};
     const add=(n,k)=>{ if(!k||k.tracks.length<10) return; k.name=n; clips[n]=k; off[n]=C2.footOffset(tpl,D,k); if(ch.meta.sole&&typeof off[n]==='number') off[n]+=ch.meta.sole; };   // (sole: his shoes are a little thicker than the feet the moves were set for)
     for(const n in PEOPLE.clips){ if(!P.f&&/^f_/.test(n)&&n!=='f_lie') continue; add(n,fitClip(PEOPLE.clips[n],names,hp)); }   // (men keep the lying pose and the dances, for the house)
