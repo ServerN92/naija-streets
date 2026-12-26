@@ -13,33 +13,33 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=ab60406918';
-import * as C2 from './char2.js?v=ab60406918';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ab60406918';
-import { createPhone } from './phone.js?v=ab60406918';
-import { createGuide } from './guide.js?v=ab60406918';
+import * as CLOCK from './clock.js?v=3bb19b0c27';
+import * as C2 from './char2.js?v=3bb19b0c27';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=3bb19b0c27';
+import { createPhone } from './phone.js?v=3bb19b0c27';
+import { createGuide } from './guide.js?v=3bb19b0c27';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=ab60406918';
-import { createHair } from './hair.js?v=ab60406918';
-import { createFaces } from './face.js?v=ab60406918';
-import { createHome } from './home.js?v=ab60406918';
-import * as INTERIOR from './interior.js?v=ab60406918';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=ab60406918';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=ab60406918';
-import { createWorkRooms } from './work.js?v=ab60406918';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=ab60406918';
-import { createFarm } from './farm.js?v=ab60406918';
-import { createAnimals } from './animals.js?v=ab60406918';
-import { createNature } from './nature.js?v=ab60406918';
-import { createBusiness } from './business.js?v=ab60406918';
-import { createOnline } from './online.js?v=ab60406918';
-import { createPolice } from './police.js?v=ab60406918';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ab60406918';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ab60406918';
+import { createFootball } from './football.js?v=3bb19b0c27';
+import { createHair } from './hair.js?v=3bb19b0c27';
+import { createFaces } from './face.js?v=3bb19b0c27';
+import { createHome } from './home.js?v=3bb19b0c27';
+import * as INTERIOR from './interior.js?v=3bb19b0c27';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=3bb19b0c27';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=3bb19b0c27';
+import { createWorkRooms } from './work.js?v=3bb19b0c27';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=3bb19b0c27';
+import { createFarm } from './farm.js?v=3bb19b0c27';
+import { createAnimals } from './animals.js?v=3bb19b0c27';
+import { createNature } from './nature.js?v=3bb19b0c27';
+import { createBusiness } from './business.js?v=3bb19b0c27';
+import { createOnline } from './online.js?v=3bb19b0c27';
+import { createPolice } from './police.js?v=3bb19b0c27';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=3bb19b0c27';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=3bb19b0c27';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='ab60406918';
+const BUILD='3bb19b0c27';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -6909,10 +6909,11 @@ function skinMean(map){ if(map.skinMean) return map.skinMean; let r=0,g=0,b=0,n=
   return map.skinMean=n>50?new THREE.Color(r/n,g/n,b/n):null; }
 const TONE_MATS=new Map();
 function toneBody(root,id,k){ if(!root) return; root.userData.tone=[id,k];
+  let bm=null; root.traverse(o=>{ const m=o.isMesh&&o.material&&!Array.isArray(o.material)&&(o.material.toneOf||o.material); if(m&&m.map&&/_body_\d+$/.test(m.name||'')) bm=m.map; });   // (the face is measured by the body's skin: its own picture has hair in it, which made faces lighter than necks)
   root.traverse(o=>{ if(!o.isMesh||!o.material||Array.isArray(o.material)) return; const m0=o.material.toneOf||o.material; if(!isSkinMat(m0)) return;
     if(k<0||k>=TONES.length){ if(o.material!==m0) o.material=m0; return; }
     const key=m0.uuid+':'+k; let m=TONE_MATS.get(key);
-    if(!m){ const want=toneTex(k), have=(m0.map&&skinMean(m0.map))||new THREE.Color(SKIN_OF[id]||'#473224'), hl=Math.max(.002,.2126*have.r+.7152*have.g+.0722*have.b);
+    if(!m){ const want=toneTex(k), have=(bm&&skinMean(bm))||(m0.map&&skinMean(m0.map))||new THREE.Color(SKIN_OF[id]||'#473224'), hl=Math.max(.002,.2126*have.r+.7152*have.g+.0722*have.b);
       // the picture's brightness carries the detail, coloured by the new tone; only a little of its own colour shifts come along
       // (so stubble and shadows stay brown, not green, on light skin; lips stay a touch redder)
       const U={tTone:{value:want},tBaseN:{value:new THREE.Vector3(have.r/hl,have.g/hl,have.b/hl)},tBaseL:{value:hl}};
@@ -6934,7 +6935,7 @@ async function portrait(id,k){ let C=null; try{ C=await loadV2(id); }catch(e){} 
       const sc=new THREE.Scene(); sc.background=new THREE.Color(0x77797f); const hemi=new THREE.HemisphereLight(0xfff4ea,0x3a3028,1.5), key=new THREE.DirectionalLight(0xffffff,2.4), rim=new THREE.DirectionalLight(0xbfd4ff,.8);
       key.position.set(-.6,.5,1); rim.position.set(.8,.3,-.6); sc.add(hemi,key,rim); const cam=new THREE.PerspectiveCamera(20,240/300,.05,20); cam.layers.enableAll(); PORTRAIT={R,sc,cam,cv,body:null}; }
     const P=PORTRAIT; if(P.body){ P.sc.remove(P.body); P.body=null; }
-    const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); if(HAIRX) HAIRX.dress(inner,id); P.sc.add(inner); P.body=inner;
+    const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); sizeBody(inner,id); toneBody(inner,id,k); if(HAIRX) HAIRX.dress(inner,id); P.sc.add(inner); P.body=inner;
     const cl=C.clips&&C.clips[C.idle0]; if(cl){ const mx=new THREE.AnimationMixer(inner); mx.clipAction(cl).play(); mx.update(.4); }
     inner.updateMatrixWorld(true); let head=null; inner.traverse(o=>{ if(!head&&o.isBone&&/Head$/.test(o.name)) head=o; }); if(!head) return null;
     const hp=head.getWorldPosition(new THREE.Vector3()), q=head.getWorldQuaternion(new THREE.Quaternion()), fwd=new THREE.Vector3(0,0,1).applyQuaternion(q); fwd.y=0; if(fwd.lengthSq()<1e-4) fwd.set(0,0,1); fwd.normalize();
@@ -7203,15 +7204,19 @@ const nearWard=()=>!!hero&&mode==='interior'&&ROOM===INT&&Math.hypot(player.x-IN
    Made in Blender from MakeHuman bodies (tools/character). One file each (assets/people/p_*.glb): body, hair and four outfits on a
    Mixamo skeleton whose bones are turned like Mixamo's, so the game's moves (fighting, phone, getting up…) play on it as they are.
    Their own idle, walk, swagger, run and jump come from moves2.glb, fitted bone by bone (src/char2.js). */
-const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0,npc:MEN_OLD.has(id)?1:0})),
-    ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1})),{id:'p_lin',name:'Lin',f:1,mx:1,shape:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
+const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0,npc:MEN_OLD.has(id)?1:0,...(id==='p_chidi'?{shape:1}:{})})),
+    ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1,shape:1})),{id:'p_lin',name:'Lin',f:1,mx:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
   moves:null,job:{},casts:{},fit:{},shape:{},sw:{}};
 try{ const s=JSON.parse(localStorage.getItem('naija-fit')||'null'); if(s&&typeof s==='object') V2.fit=s; }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem('naija-shape')||'null'); if(s&&typeof s==='object') V2.shape=s; }catch(e){}
-// a woman's body shape (Mixamo women): slim as she comes, curvy or thick
-const SHAPES=[['slim','Slim',0],['curvy','Curvy',.55],['thick','Thick',1]];
-const shapeAmt=id=>(SHAPES.find(x=>x[0]===(V2.shape[id]||'curvy'))||SHAPES[1])[2];
-function setShape(id,k){ V2.shape[id]=k; try{ localStorage.setItem('naija-shape',JSON.stringify(V2.shape)); }catch(e){} const C=V2.casts[id]; if(C&&C.shape) C2.shapeBody(C.tpl,C.info,shapeAmt(id)); }
+// body types: a woman's Normal is the body as it was made; his Normal (a filled stomach) and every other one is made from the same file (char2.js BUILDS). Kept per person on this device
+const SIZES=[['slim','Slim'],['neutral','Normal'],['muscular','Muscular'],['big','Big'],['fat','Fat']], WSIZES=[['slim','Slim'],['neutral','Normal'],['curvy','Curvy'],['thick','Thick'],['big','Big']];
+const shapesOf=id=>(v2Of(id)||{}).f?WSIZES:SIZES, shapeOk=(id,k)=>!!(v2Of(id)||{}).shape&&shapesOf(id).some(x=>x[0]===k), shapeKey=id=>shapeOk(id,V2.shape[id])?V2.shape[id]:'neutral';
+// a copy of somebody in a size (yours, when none is given). Before the rest pose is read, and before hair and beard go on
+function sizeBody(o,id,k=shapeKey(id)){ return shapeOk(id,k)?C2.setSize(o,v2Of(id).f?(k==='neutral'?null:'w_'+k):k):false; }
+function setShape(id,k){ V2.shape[id]=k; try{ localStorage.setItem('naija-shape',JSON.stringify(V2.shape)); }catch(e){}
+  if(hero&&hero.cObj&&hero.look&&hero.look.v2===id){ sizeBody(hero.cObj,id); if(hero.rest) for(const [b,r] of hero.rest) if(/(Arm|UpLeg)$/.test(b.name)&&!/ForeArm$/.test(b.name)) r[0].copy(b.position); if(HAIRX) HAIRX.wear(hero.cObj,id,HAIRX.code(id)); }
+  if(ON&&ON.lookNow) ON.lookNow(); }
 const pickable=f=>V2.list.filter(p=>p.f===f&&!p.npc);
 const isV2=id=>typeof id==='string'&&id.startsWith('p_');
 const v2Of=id=>V2.list.find(p=>p.id===id);
@@ -7227,7 +7232,8 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     while(!PEOPLE.clipsIn){ if(PEOPLE.done) throw new Error('no moves'); await new Promise(r=>setTimeout(r,200)); }   // the game's moves (moves.glb) first
     const ch=C2.prepChar(g,{maxAniso:Math.min(4,maxAniso),layer:1,shadows:Q.shadows}), tpl=ch.root, D=ch.info, hips=D.nodes.get('Hips'); if(!hips) throw new Error('no hips in '+id);
     for(const m of ch.mats) HERO_MATS.push(m);
-    if(P.shape) C2.shapeBody(tpl,D,shapeAmt(id));   // her body shape
+    if(P.f) C2.softSeat(tpl);
+    if(P.shape){ if(C2.sizeReady(tpl,D)&&!P.f) tpl.userData.build='neutral'; } else if(P.mx&&P.f) C2.shapeBody(tpl,D,.55);
     const names=new Set(); tpl.traverse(o=>{ if(o.isBone) names.add(o.name); }); const hp=hips.position.clone(), clips={}, off={};
     const add=(n,k)=>{ if(!k||k.tracks.length<10) return; k.name=n; clips[n]=k; off[n]=C2.footOffset(tpl,D,k); if(ch.meta.sole&&typeof off[n]==='number') off[n]+=ch.meta.sole; };   // (sole: his shoes are a little thicker than the feet the moves were set for)
     for(const n in PEOPLE.clips){ if(!P.f&&/^f_/.test(n)&&n!=='f_lie') continue; add(n,fitClip(PEOPLE.clips[n],names,hp)); }   // (men keep the lying pose and the dances, for the house)
@@ -7272,7 +7278,7 @@ async function wearLook(id,save=true){ if(!hero||WARD.busy) return false; const 
   if(!C){ const B=WARD.base; hero.root.add(B.body); Object.assign(hero,{cObj:B.body,mixer:B.mixer,act:B.act,hips:B.hips,hipsRest:B.hipsRest,rest:B.rest,look:null}); }
   else { const inner=SkeletonUtils.clone(C.tpl), wrap=new THREE.Group(); wrap.scale.setScalar(C.sc); inner.position.y=C.y0; wrap.add(inner); hero.root.add(wrap); WARD.body=wrap;
     let hips=null; const names=new Set(); inner.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; o.frustumCulled=false; } if(o.isBone){ names.add(o.name); if(!hips&&/Hips$/.test(o.name)) hips=o; } });
-    if(v2){ C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,toneOf()); if(HAIRX) HAIRX.dress(inner,id); }   // the outfit you chose last time, in your skin tone, your hair from the salon
+    if(v2){ C2.setOutfit(inner,fitOf(id)); sizeBody(inner,id); toneBody(inner,id,toneOf()); if(HAIRX) HAIRX.dress(inner,id); }   // the outfit you chose last time, in your skin tone, your hair from the salon
     else if(id!==baseLook()){ const sm=skinnedOf(inner); if(sm) sm.geometry=headless(C,L); hero.root.updateMatrixWorld(true); putHead(inner); }   // their clothes, your face
     const mixer=new THREE.AnimationMixer(inner), cl=C.clips, act={idle:mixer.clipAction(cl[C.idle0]),walk:mixer.clipAction(cl.walk),run:mixer.clipAction(cl.run||cl.walk.clone())}; if(cl.walk2) act.walk2=mixer.clipAction(cl.walk2);
     act.car=mixer.clipAction(HERO_CAR?fitClip(HERO_CAR,names,hips.position):cl[C.idle0].clone()); act.car.setLoop(THREE.LoopOnce,1); act.car.clampWhenFinished=true;
@@ -7310,7 +7316,7 @@ function wardUI(){ const box=$('#looks'); box.textContent=''; const f=isF()?1:0,
   const P0=v2Of(cur), mx=!!(P0&&P0.mx);
   if(mine&&!mx){ h('Skin'); const r=document.createElement('div'); r.className='pshape pskin'; toneRow(r,toneOf(),cur,k=>{ setTone(k); wardUI(); }); box.appendChild(r); }
   if(mine&&P0.shape){ h('Body shape'); const r=document.createElement('div'); r.className='swatches';
-    for(const [k,name] of SHAPES){ const b=document.createElement('button'); b.type='button'; b.className='lookb'; b.style.width='auto'; b.style.flex='1'; b.textContent=name; b.setAttribute('aria-pressed',(V2.shape[cur]||'curvy')===k?'true':'false');
+    for(const [k,name] of shapesOf(cur)){ const b=document.createElement('button'); b.type='button'; b.className='lookb'; b.style.width='auto'; b.style.flex='1'; b.textContent=name; b.setAttribute('aria-pressed',shapeKey(cur)===k?'true':'false');
       b.addEventListener('click',()=>{ setShape(cur,k); wardUI(); }); r.appendChild(b); } box.appendChild(r); }
   if(mine&&!mx){ const C=V2.casts[cur], outs=(C&&C.meta&&C.meta.outfits)||[], fi=fitOf(cur); h('Clothes');
     outs.forEach((o,i)=>{ if(o.id==='police'||o.id==='towel') return;   // the uniform goes on by itself on duty; the towel is not for the street
@@ -10913,7 +10919,7 @@ HOMEX=createHome({ cook:()=>cookQuick(), THREE, scene, camera, canvas:cvs, inter
   doorOut:id=>{ if(id==='flat') return {x:APT.door.x+APT.nx*1.3,z:APT.door.z+APT.nz*1.3,ry:APT.ry}; const p=EST.byId[id]; if(!p) return null; const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13];
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
   estOut:p=>{ const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13], w=EST.pt(p,d[0],d[1]+2.3); return {x:w.x,z:w.z,ry:p.ry}; } });
-HAIRX=createHair({ THREE, skin:(root,m,m0)=>{ if(m){ if(m.map&&m0.map) m.map.skinMean=skinMean(m0.map); HERO_MATS.push(m); } if(root&&root.userData.tone) toneBody(root,...root.userData.tone); },   // (a haircut painted on the head keeps the night light and the skin tone)
+HAIRX=createHair({ THREE, shaped:(root,m,body)=>{ const u=root.userData; if(u.build&&u.manJ) C2.shapeManMesh(m,u.manJ,u.build,body.matrix); }, skin:(root,m,m0)=>{ if(m){ if(m.map&&m0.map) m.map.skinMean=skinMean(m0.map); HERO_MATS.push(m); } if(root&&root.userData.tone) toneBody(root,...root.userData.tone); },   // (a haircut painted on the head keeps the night light and the skin tone)
   glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
@@ -10968,7 +10974,7 @@ if(RACE_POS&&MANIFEST['assets/models/set_raceway.glb']){
 let FOOT=null; const FOOTM={fov:0};
 async function footballer(id,kit,o={}){ const C=await loadV2(id); if(!C) return null;
   const inner=SkeletonUtils.clone(C.tpl); let fi=-1; inner.traverse(x=>{ const m=/^o([0-9a-z])~jersey/.exec(x.name); if(m&&fi<0) fi=parseInt(m[1],36); });
-  const kitOn=fi>=0; if(fi<0) fi=o.me?fitOf(id):0; C2.setOutfit(inner,fi); toneBody(inner,id,o.me?toneOf():(Math.random()*Math.min(4,TONES.length))|0);
+  const kitOn=fi>=0; if(fi<0) fi=o.me?fitOf(id):0; C2.setOutfit(inner,fi); if(o.me) sizeBody(inner,id); toneBody(inner,id,o.me?toneOf():(Math.random()*Math.min(4,TONES.length))|0);
   const ch=fi.toString(36); if(kitOn) inner.traverse(x=>{ if(!x.isMesh) return; const n=(x.parent&&x.parent.name)||x.name; if(!n.startsWith('o'+ch+'~')) return; const top=/jersey|shirt/.test(n), bot=/shorts/.test(n); if(top||bot) x.material=kitMat(x.material,top?kit[0]:kit[1]); });
   inner.traverse(x=>{ if(x.isMesh){ x.castShadow=true; x.frustumCulled=false; } });
   const root=new THREE.Group(); root.add(inner); scene.add(root); const mixer=new THREE.AnimationMixer(inner);
@@ -13396,7 +13402,7 @@ function onlineWalk(){
   return {x:player.x,y:player.y+(hero?CR.yo:0),z:player.z,r:player.yaw,a,s:sp,v:'',q:ONME.q}; }
 try{ ON=createOnline({ THREE, scene, camera,
   started:()=>started, inside:()=>mode==='interior', me:onlineMe, profile:()=>PROFILE,
-  look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:HAIRX?HAIRX.code(id):(LIFE.hair&&LIFE.hair[id])||''}; }, hair:(o,id,h)=>{ if(HAIRX) HAIRX.wear(o,id,h); }, tone:(o,id,k)=>toneBody(o,id,k),
+  look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:HAIRX?HAIRX.code(id):(LIFE.hair&&LIFE.hair[id])||'',z:shapeKey(id)==='neutral'?'':shapeKey(id)}; }, size:(o,id,z)=>sizeBody(o,id,z||'neutral'), hair:(o,id,h)=>{ if(HAIRX) HAIRX.wear(o,id,h); }, tone:(o,id,k)=>toneBody(o,id,k),
   loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
   gripOn, gripOff, gripPose, frontTurn, restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
@@ -13679,7 +13685,7 @@ function stageShow(id,k){ const my=++STAGE.seq; STAGE.id=id; STAGE.k=k;
   if(STAGE.body&&STAGE.shown!==id){ stageClear(); }   // the last person steps down at once, so it is clear another one is coming
   if(!STAGE.body) stageCap('Getting ready…');
   loadV2(id).then(C=>{ if(my!==STAGE.seq||!STAGE.sc) return; if(!C){ stageCap('This one no load. Pick another.'); return; }
-    stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); toneBody(inner,id,k); if(HAIRX) HAIRX.applyBeard(inner,id,HAIRX.myBeard(id));   // (fitsRow puts a new player's pick on)
+    stageClear(); const inner=SkeletonUtils.clone(C.tpl); C2.setOutfit(inner,fitOf(id)); sizeBody(inner,id); toneBody(inner,id,k); if(HAIRX) HAIRX.applyBeard(inner,id,HAIRX.myBeard(id));   // (fitsRow puts a new player's pick on)
     inner.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; } });
     STAGE.C=C; STAGE.act=null; STAGE.name=''; STAGE.mx=new THREE.AnimationMixer(inner); STAGE.mi=0;
     // the first time you come walking up the road; the next person you pick turns to you
@@ -13768,6 +13774,8 @@ function goSolo(){ const why=goWhy(); if(why==='wait'){ GO_PEND=goSolo; goHint('
   eb.click(); }
 $('#soloBtn').addEventListener('click',goSolo);
 // ---- profile: the first time, you choose man or woman, your person (faces, no names), skin, and your name (kept on this device; man or woman can't change later)
+// a man comes with a choice of beards: each one is a face to pick
+const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','none']}, FACE_BEARD_N={conn:'full beard',full:'normal beard',long:'long full beard',small:'small jaw beard',moustache:'moustache only',stubble:'low stubble',none:'clean shaven'};
 { const PF=$('#prof'), PN=$('#profName'), PNF=$('#profNameF'), PW=$('#pwho'), LB=$('#lobby'); let pickG=null, pickC=null, pickK=-1;
   $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit();
   const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes to change your look.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
@@ -13775,20 +13783,22 @@ $('#soloBtn').addEventListener('click',goSolo);
   if(PROFILE){ who(); stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); }
   else { PF.hidden=false; PNF.hidden=false; eb.dataset.label='ENTER LAGOS'; eb.disabled=true; stageShow('',-1);
     const PL=$('#ppl'), PS=$('#pshape'), PK=$('#pskin');
-    const shapes=P=>{ PS.textContent=''; PS.hidden=!P.shape; if(!P.shape) return; const l=document.createElement('span'); l.textContent='Body'; PS.appendChild(l);
-      for(const [k,name] of SHAPES){ const b=document.createElement('button'); b.type='button'; b.className='psb'; b.textContent=name; b.setAttribute('aria-pressed',(V2.shape[P.id]||'curvy')===k?'true':'false');
+    const shapes=P=>{ PS.textContent=''; PS.hidden=!P.shape; if(!P.shape) return; const l=document.createElement('span'); l.textContent='Body type'; PS.appendChild(l);
+      for(const [k,name] of shapesOf(P.id)){ const b=document.createElement('button'); b.type='button'; b.className='psb'; b.textContent=name; b.setAttribute('aria-pressed',shapeKey(P.id)===k?'true':'false');
         b.addEventListener('click',()=>{ setShape(P.id,k); for(const c of PS.querySelectorAll('button')) c.setAttribute('aria-pressed',c===b?'true':'false'); stageShow(P.id,pickK); }); PS.appendChild(b); } };
     const skins=P=>{ PK.hidden=false; toneRow(PK,pickK,P.id,k=>{ pickK=k; stageShow(pickC,pickK); }); };
     const pick=(P,b)=>{ if(pickC!==P.id) STAGE_FIT=-1; pickC=P.id; for(const c of PL.children) c.setAttribute('aria-pressed',c===b?'true':'false'); shapes(P); skins(P); ok(); stageShow(P.id,pickK); };
     const people=()=>{ PL.textContent=''; PS.hidden=true; PK.hidden=true; let i=0, first=null;
-      for(const P of pickable(pickG==='f'?1:0)){ const b=document.createElement('button'); b.type='button'; b.className='ppc'; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label',`${pickG==='f'?'Woman':'Man'} ${++i}`);
-        const im=document.createElement('img'); im.src=`assets/people/face_${P.id.slice(2)}.jpg`; im.alt=''; b.append(im);
-        b.addEventListener('click',()=>pick(P,b)); PL.appendChild(b); if(!first) first=[P,b]; }
-      PL.hidden=false; if(first) pick(...first); };
+      for(const P of pickable(pickG==='f'?1:0)) for(const bd of FACE_BEARDS[P.id]||['']){ const b=document.createElement('button'); b.type='button'; b.className='ppc'; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label',`${pickG==='f'?'Woman':'Man'} ${++i}${bd?', '+FACE_BEARD_N[bd]:''}`);
+        const im=document.createElement('img'); im.src=`assets/people/face_${P.id.slice(2)}${bd?'_'+bd:''}.jpg`; im.alt=''; b.append(im);
+        const go=()=>{ if(bd) (LIFE.hair=LIFE.hair||{})[P.id+'beard']=bd; pick(P,b); };   // (the beard is kept where the barber keeps it, so he can change it later)
+        b.addEventListener('click',go); PL.appendChild(b); if(!first) first=go; }
+      PL.hidden=false; if(first) first(); };
     for(const b of document.querySelectorAll('.pgb')) b.addEventListener('click',()=>{ if(pickG===b.dataset.g) return; pickG=b.dataset.g; pickC=null; for(const c of document.querySelectorAll('.pgb')) c.setAttribute('aria-pressed',c===b?'true':'false'); people(); ok(); });
     PN.addEventListener('input',ok); PN.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') goLive(); }); }
   eb.makeProfile=()=>{ if(PROFILE) return; eb.fresh=true; PROFILE={name:PN.value.trim().slice(0,16),g:pickG,c:pickC,k:pickK,camp:CAMP_I,t:Date.now()}; try{ localStorage.setItem('naija-profile',JSON.stringify(PROFILE)); }catch(e){} who(); loverPlaces();
     { const C=V2.casts[pickC], o=C&&C.meta&&C.meta.outfits&&C.meta.outfits[STAGE_FIT]; if(o&&o.id!=='police'&&o.id!=='rags'){ if(!LIFE.own.includes(o.id)) LIFE.own.push(o.id); V2.fit[pickC]=STAGE_FIT; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} lifeSave(true); } }   // the first clothes, picked on the stand, are free
+    if(FACE_BEARDS[pickC]) lifeSave(true);
     if(CAST[pickC]) CAST[pickC].w=0;   // no copies of you on the street
   }; }
 if(PROFILE&&WARD.cur!==savedLook()){ eb.dataset.wait=1; eb.disabled=true; eb.dataset.label='ENTER LAGOS'; eb.textContent='GETTING READY…'; setTimeout(()=>{ if(eb.dataset.wait) bodyReady(); },25000); }   // never stuck on a slow connection

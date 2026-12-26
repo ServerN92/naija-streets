@@ -50,6 +50,7 @@ export function createHair(A) {
     geo.setAttribute('skinIndex', new THREE.BufferAttribute(JI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(JW, 4)); geo.computeBoundingSphere();
     const mesh = new THREE.SkinnedMesh(geo, d.mat); mesh.name = `hair~${hairList}~x`; mesh.userData.hairx = 1; mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = true; mesh.layers.mask = body.layers.mask;
     body.parent.add(mesh); mesh.bind(body.skeleton, new THREE.Matrix4());   // the hair is in the person's own rest frame (metres), the frame the skin's bind matrices expect; the body itself is quantized and carries its own bind
+    if (long && A.shaped) A.shaped(root, mesh, body);   // (long hair lies on her back: it follows her size)
     mesh.visible = !(hairList && root.userData.outfitChar && hairList.includes(root.userData.outfitChar));
     return mesh;
   }
@@ -99,7 +100,7 @@ export function createHair(A) {
     for (const d of L) { const geo = d.geo.clone(), n = geo.attributes.position.count, W = geo.attributes._headw, JI = new Uint16Array(n * 4), JW = new Float32Array(n * 4);
       for (let i = 0; i < n; i++) { const w = W ? W.getX(i) : 1; JI[i * 4] = hi; JI[i * 4 + 1] = ni; JW[i * 4] = w; JW[i * 4 + 1] = 1 - w; }
       geo.applyMatrix4(body.matrix.clone().invert()); geo.setAttribute('skinIndex', new THREE.BufferAttribute(JI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(JW, 4));
-      const m = new THREE.SkinnedMesh(geo, d.mat); m.name = 'beard~' + (d.ground ? 'ground' : 'hair'); m.userData.beardx = 1; m.frustumCulled = false; m.castShadow = !d.ground; m.receiveShadow = true; m.renderOrder = d.ground ? 1 : 0; m.layers.mask = body.layers.mask; body.parent.add(m); m.bind(body.skeleton, new THREE.Matrix4()); }
+      const m = new THREE.SkinnedMesh(geo, d.mat); m.name = 'beard~' + (d.ground ? 'ground' : 'hair'); m.userData.beardx = 1; m.frustumCulled = false; m.castShadow = !d.ground; m.receiveShadow = true; m.renderOrder = d.ground ? 1 : 0; m.layers.mask = body.layers.mask; body.parent.add(m); m.bind(body.skeleton, new THREE.Matrix4()); if (A.shaped) A.shaped(root, m, body); }
     return true;
   }
   // everything the barber gave this person: hair and beard

@@ -135,6 +135,7 @@ export function setOutfit(root, i) {
     else if ((m = /^body~([0-9a-z]*)$/.exec(n))) o.visible = !m[1].includes(s);
     else if ((m = /^hair~([0-9a-z]*)~/.exec(n))) o.visible = !m[1].includes(s) && !o.userData.hairOff;   // (hairOff: a hairstyle from the salon is on instead, src/hair.js)
     if (o.isMesh && o.geometry && o.geometry.userData.fits) { const F = o.geometry.userData.fits; o.geometry = F[String(i)] || F.all; } });
+  if (BUILDS[root.userData.build]) sizeMeshes(root);   // (these clothes in this person's size)
 }
 // how many outfits a person's file has
 export const outfitCount = meta => (meta && meta.outfits && meta.outfits.length) || 4;
@@ -288,6 +289,25 @@ function capLook(o) {
 // body shape for a woman: 0 slim (as she comes) .. 1 thick. Bust forward, hips wider, a fuller bottom and thighs. Works on the
 // rest pose (T-pose) and moves the clothes with the body, so they stay on top. The geometry is shared by every copy of her.
 const _sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// women's trousers: the cloth between the legs faces the ground, gets no light and showed as a black patch. Its light is taken from the front (or back) instead
+export function softSeat(root) {
+  const seen = new Set();
+  root.traverse(o => {
+    if (!o.isMesh || !o.material || !/~(joggers|jeans|leggings|jumpsuit)/.test(o.material.name || '')) return;
+    const g = o.geometry, p = g.attributes.position, n = g.attributes.normal; if (!n || seen.has(n)) return; seen.add(n);
+    const e = o.matrix.elements, z0 = e[14], v = [];
+    let top = -9; for (let i = 0; i < p.count; i++) { const y = p.getY(i) * e[5] + e[13], x = Math.abs(p.getX(i) * e[0] + e[12]); if (x < .012 && n.getY(i) < -.8) v.push(y); top = Math.max(top, y); }
+    if (!v.length) return; v.sort((a, b) => a - b); const c = v[v.length >> 1];   // how high the crotch is
+    for (let i = 0; i < p.count; i++) {
+      const ny = n.getY(i); if (ny > -.05) continue;
+      const x = Math.abs(p.getX(i) * e[0] + e[12]), y = p.getY(i) * e[5] + e[13]; if (x > .15 || Math.abs(y - c) > .16) continue;
+      const w = (1 - x / .15) ** .5 * Math.min(1, (.16 - Math.abs(y - c)) / .06), nx = n.getX(i); let nz = n.getZ(i);
+      if (Math.abs(nz) < .5) nz += (p.getZ(i) * e[10] + z0 > -.01 ? 1 : -1) * .7 * w;
+      const Y = ny * (1 - .92 * w), l = Math.hypot(nx, Y, nz) || 1; n.setXYZ(i, nx / l, Y / l, nz / l);
+    }
+    n.needsUpdate = true;
+  });
+}
 export function shapeBody(root, D, k = 1) {
   const J = n => D.wp.get(n), H = J('Hips'), S1 = J('Spine1'), S2 = J('Spine2'), N = J('Neck'), UL = J('LeftUpLeg'), LL = J('LeftLeg'), SH = J('LeftShoulder');
   if (!H || !S2 || !UL || !LL || !N) return false;
@@ -321,6 +341,107 @@ export function shapeBody(root, D, k = 1) {
     Q.needsUpdate = true; g.computeBoundingSphere(); });
   return true;
 }
+
+// a man's size: one file, every size made here from it, with all his clothes on. Works like shapeBody above, but each part follows
+// the bones that move it: limbs grow round their own bone, the trunk by height, the lower face a little. Metres on his own rest pose.
+// arm/leg: how much thicker at [top, middle, joint, lower middle, end]; trunk rows: [height, wider, front, back]; out: arms and legs stand further apart
+export const BUILDS = {
+  // (as he comes, his back curves in at the waist and the stomach caved in under the chest: normal fills it, so the front comes down almost straight)
+  neutral: { arm: [0, 0, 0, 0, 0], leg: [0, 0, 0, 0, 0], neck: 0, face: 0, chin: 0, out: [.004, 0],
+    trunk: [[.95, 0, 0, 0], [1.04, .004, .014, 0], [1.12, .012, .028, 0], [1.2, .018, .050, .004], [1.28, .016, .050, .006], [1.37, .004, .014, .002], [1.45, 0, -.014, 0], [1.58, 0, 0, 0]] },
+  slim: { arm: [-.012, -.013, -.006, -.008, -.002], leg: [-.016, -.018, -.007, -.010, -.002], neck: -.007, face: -.004, chin: 0, out: [-.012, 0],
+    trunk: [[.95, -.014, -.008, -.012], [1.04, -.010, .004, -.010], [1.12, -.001, .020, -.008], [1.2, .004, .044, -.003], [1.28, .001, .042, -.002], [1.37, -.012, .000, -.008], [1.45, -.016, -.022, -.010], [1.58, -.006, -.004, -.004]] },
+  muscular: { arm: [.020, .021, .006, .013, .002], leg: [.016, .022, .005, .014, .002], neck: .012, face: .001, chin: 0, out: [.020, .008],
+    trunk: [[.95, .006, .004, .014], [1.04, .006, .014, .006], [1.12, .012, .028, .004], [1.2, .020, .054, .008], [1.28, .024, .056, .012], [1.37, .027, .028, .016], [1.46, .030, .014, .018], [1.58, .014, .008, .016]], pec: .007 },
+  big: { arm: [.020, .022, .014, .014, .004], leg: [.026, .028, .013, .016, .004], neck: .015, face: .006, chin: .004, out: [.030, .014],
+    trunk: [[.92, .026, .024, .024], [1.02, .038, .046, .020], [1.12, .050, .058, .018], [1.23, .056, .078, .018], [1.34, .042, .050, .020], [1.46, .028, .026, .020], [1.58, .010, .008, .012]] },
+  fat: { arm: [.016, .030, .024, .018, .005], leg: [.044, .044, .022, .020, .006], neck: .020, face: .014, chin: .014, out: [.040, .022],
+    trunk: [[.88, .034, .034, .036], [.97, .058, .092, .038], [1.06, .078, .128, .034], [1.15, .092, .158, .032], [1.25, .096, .188, .032], [1.35, .066, .126, .032], [1.47, .030, .046, .028], [1.58, .008, .008, .014]] },
+  // the women (heights are theirs: hips .92, neck 1.41). bust and seat: how much fuller in front and behind
+  w_slim: { f: 1, arm: [-.006, -.007, -.003, -.004, -.001], leg: [-.012, -.013, -.005, -.006, -.001], neck: -.003, face: -.002, chin: 0, out: [-.006, -.002], bust: -.008, seat: -.010,
+    trunk: [[.80, -.012, -.004, -.008], [.90, -.012, -.005, -.010], [1.0, -.010, -.008, -.004], [1.08, -.008, -.008, -.003], [1.2, -.006, -.004, -.003], [1.35, -.005, -.002, -.002]] },
+  w_curvy: { f: 1, arm: [.002, .003, .002, .002, 0], leg: [.016, .014, .005, .006, .001], neck: 0, face: .001, chin: 0, out: [.008, .004], bust: .016, seat: .006,
+    trunk: [[.80, .022, .002, .003], [.88, .026, .003, .003], [.98, .008, .002, .002], [1.06, -.004, -.003, 0], [1.2, .002, 0, 0], [1.35, 0, 0, 0]] },
+  w_thick: { f: 1, arm: [.008, .011, .007, .006, .001], leg: [.032, .030, .012, .013, .002], neck: .003, face: .004, chin: .001, out: [.020, .010], bust: .024, seat: .008,
+    trunk: [[.80, .042, .012, .008], [.88, .046, .016, .008], [.98, .028, .018, .010], [1.06, .012, .014, .006], [1.2, .012, .006, .008], [1.35, .005, .002, .004]] },
+  w_big: { f: 1, arm: [.018, .028, .018, .014, .003], leg: [.044, .044, .020, .019, .004], neck: .012, face: .010, chin: .008, out: [.040, .018], bust: .024, seat: .004,
+    trunk: [[.78, .050, .040, .018], [.87, .064, .064, .018], [.97, .062, .082, .026], [1.06, .056, .076, .024], [1.16, .044, .046, .024], [1.27, .028, .016, .020], [1.36, .010, .004, .010]] },
+};
+const LIMBS = [['LeftArm', 'LeftForeArm', 'LeftHand', 'arm'], ['RightArm', 'RightForeArm', 'RightHand', 'arm'], ['LeftUpLeg', 'LeftLeg', 'LeftFoot', 'leg'], ['RightUpLeg', 'RightLeg', 'RightFoot', 'leg']];
+const TRIM = /~(placket|btn|n1|hemline|rib|lapels|tie|flapL|cordL|pouch|collar|pocket|belt|buckle|star|tagp|zip|efcc_\w+)$/;   // small pieces that lie on a cloth
+const _lerpRow = (T, y, c) => { if (y <= T[0][0]) return T[0][c]; for (let i = 1; i < T.length; i++) if (y <= T[i][0]) return T[i - 1][c] + (T[i][c] - T[i - 1][c]) * _sm(T[i - 1][0], T[i][0], y); return T[T.length - 1][c]; };
+// moves one mesh (his body, a cloth or a beard) to the size; J: his joints at rest, {name: [x, y, z]}
+export function shapeManMesh(o, J, kind, mat) {
+  const F = o.geometry && o.geometry.userData.fits, g = F ? F.all : o.geometry, B = BUILDS[kind], P = g && g.attributes.position, N = g && g.attributes.normal, SI = g && g.attributes.skinIndex, SW = g && g.attributes.skinWeight;
+  if (!P || !SI || !SW || !o.skeleton) return false;
+  if (!g.userData.manBase) {
+    // (done at load for every size, normal too: swapping the packed positions after he has been drawn once breaks him up on the start screen)
+    const n = P.count, b = new Float32Array(n * 3), nb = N ? new Float32Array(n * 3) : null;
+    for (let i = 0; i < n; i++) { b[i * 3] = P.getX(i); b[i * 3 + 1] = P.getY(i); b[i * 3 + 2] = P.getZ(i); if (nb) { nb[i * 3] = N.getX(i); nb[i * 3 + 1] = N.getY(i); nb[i * 3 + 2] = N.getZ(i); } }
+    g.userData.manBase = { b, nb }; g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(b), 3)); if (nb) g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(nb), 3)); if (F) for (const k in F) { F[k].setAttribute('position', g.attributes.position); if (nb) F[k].setAttribute('normal', g.attributes.normal); }   // (his skin has one cut per outfit: all of them must point at the new body)
+  }
+  const { b, nb } = g.userData.manBase, Q = g.attributes.position, M = g.attributes.normal, n = Q.count;
+  if (!B) { Q.array.set(b); Q.needsUpdate = true; if (nb) { M.array.set(nb); M.needsUpdate = true; } g.computeBoundingSphere(); if (F) for (const k in F) F[k].boundingSphere = g.boundingSphere; return true; }
+  const part = o.skeleton.bones.map(q => { const s = bname(q.name); for (let l = 0; l < 4; l++) { if (s === LIMBS[l][0]) return l * 2; if (s === LIMBS[l][1]) return l * 2 + 1; } return /^(Hips|Spine\d?|LeftShoulder|RightShoulder)$/.test(s) ? 8 : s === 'Neck' ? 9 : s === 'Head' ? 10 : 11; });
+  const seg = []; for (const [a, c, e, k] of LIMBS) for (const [u, w, lo] of [[a, c, 0], [c, e, 1]]) { const A = J[u], C = J[w], d = [C[0] - A[0], C[1] - A[1], C[2] - A[2]], L = Math.hypot(...d); seg.push({ A, d: d.map(x => x / L), L, T: B[k], lo, rho: k === 'arm' ? (lo ? .04 : .055) : (lo ? .055 : .085) }); }
+  const zc = y => y < J.Spine1[1] ? J.Hips[2] + (J.Spine1[2] - J.Hips[2]) * _sm(J.Hips[1], J.Spine1[1], y) : J.Spine1[2] + (.0 - J.Spine1[2]) * _sm(J.Spine1[1], J.Neck[1], y);
+  const lift = TRIM.test(o.name) || (o.parent && TRIM.test(o.parent.name)) ? Math.max(0, _lerpRow(B.trunk, 1.2, 2)) * .055 : 0, vest = /singlet/.test(o.name + (o.parent ? o.parent.name : '')) ? { slim: .007, muscular: -.0065, big: -.0075, fat: -.0065 }[kind] || 0 : 0, belt = !B.f && /jeans/.test(o.name + (o.parent ? o.parent.name : '')) ? Math.max(0, _lerpRow(B.trunk, 1.2, 2)) * .12 : 0;   // on a round belly they sit a little further out, or the cloth swallows them
+  const w = new Float64Array(12), r = [0, 0, 0], cl = (v, m) => Math.max(-1, Math.min(1, v / m));
+  const move = (x, y, z) => { let dx = 0, dy = 0, dz = 0;
+    for (let k = 0; k < 8; k++) { if (w[k] < .004) continue; const S = seg[k], px = x - S.A[0], py = y - S.A[1], pz = z - S.A[2], t0 = px * S.d[0] + py * S.d[1] + pz * S.d[2], t = Math.min(1, Math.max(0, t0 / S.L));
+      const qx = px - S.d[0] * t0, qy = py - S.d[1] * t0, qz = pz - S.d[2] * t0, R = Math.hypot(qx, qy, qz) + 1e-9, i = S.lo * 2, a = t < .5 ? S.T[i] + (S.T[i + 1] - S.T[i]) * _sm(0, .45, t) : S.T[i + 1] + (S.T[i + 2] - S.T[i + 1]) * _sm(.5, 1, t);
+      const f = w[k] * a * Math.min(1, R / S.rho) / R; dx += qx * f; dy += qy * f; dz += qz * f; }
+    if (w[8] > .004) { const T = B.trunk, u = cl(x, B.f ? .1 : .115), v = z - zc(y), fr = _sm(-.05, .055, v), side = Math.max(0, 1 - (x / .24) ** 2);
+      dx += w[8] * _lerpRow(T, y, 1) * u; dz += w[8] * (fr * _lerpRow(T, y, 2) * side - (1 - _sm(-.09, .03, v)) * _lerpRow(T, y, 3) * Math.sqrt(side));
+      if (vest) { dz += w[8] * vest * fr * _sm(1.3, 1.42, y) * (vest < 0 ? 1 - .75 * _sm(1.44, 1.5, y) : 1); }   // (the vest's neckline stays just on the chest when he bends: not under it, not standing off it)
+      if (belt) { const R = Math.hypot(x, v) + 1e-9, q = w[8] * belt * _sm(1.08, 1.13, y); dx -= q * x / R; dz -= q * v / R; }   // (the top of the jeans stays under the vest)
+      if (lift) { const R = Math.hypot(x, v) + 1e-9; dx += w[8] * lift * x / R; dz += w[8] * lift * v / R; }
+      if (B.pec) dz += w[8] * B.pec * fr * Math.exp(-(((y - 1.45) / .06) ** 2) - ((Math.abs(x) - .085) / .06) ** 2); }
+    if (B.f) { const a = 1 - Math.min(1, w[0] + w[1] + w[2] + w[3] + w[9] + w[10] + w[11]), ax = Math.abs(x);
+      if (a > .004) { dz += a * B.bust * Math.exp(-(((y - J.Spine2[1] + .02) / .072) ** 2) - ((ax - .087) / .072) ** 2) * _sm(.025, .09, z);
+        dz -= a * B.seat * Math.exp(-(((y - J.Hips[1] + .043) / .097) ** 2) - ((ax - .072) / .082) ** 2) * _sm(J.Hips[2] - .02, J.Hips[2] - .09, z); } }
+    if (w[9] > .004) { const v = z - J.Neck[2], R = Math.hypot(x, v) + 1e-9, f = w[9] * B.neck * Math.min(1, R / .05) / R; dx += x * f; dz += v * f; }
+    if (w[10] > .004) { const h = y - J.Head[1], lowf = (1 - _sm(.055, .1, h)) * _sm(-.1, 0, h), nk = 1 - _sm(-.02, .03, h), v = z - J.Head[2];
+      dx += w[10] * (B.face * lowf * cl(x, .055) + B.neck * nk * .6 * cl(x, .05)); dy -= w[10] * B.chin * (1 - _sm(.0, .035, h)) * _sm(.02, .07, v) * .6; dz += w[10] * B.chin * (1 - _sm(-.01, .03, h)) * _sm(.0, .06, v) * .5; }
+    r[0] = x + dx; r[1] = y + dy; r[2] = z + dz; };
+  if (!mat) o.updateMatrix(); const e = (mat || o.matrix).elements, sc = Math.hypot(e[0], e[1], e[2]), tx = e[12], ty = e[13], tz = e[14], eps = .003;   // (packed files: the mesh carries one scale and a shift)
+  for (let i = 0; i < n; i++) {
+    w.fill(0); for (let k = 0; k < 4; k++) w[part[SI.getComponent(i, k)]] += SW.getComponent(i, k);
+    const x = b[i * 3] * sc + tx, y = b[i * 3 + 1] * sc + ty, z = b[i * 3 + 2] * sc + tz;
+    const wt = _sm(J.Hips[1] - .06, J.Hips[1] + .03, y); if (wt) for (let k = 4; k < 8; k++) { w[8] += w[k] * wt; w[k] *= 1 - wt; }   // (at the belt, trousers and shirt move as one)
+    const wc = (B.f ? (1 - _sm(.1, .15, Math.abs(x))) * _sm(1.1, 1.17, y) : (1 - _sm(.14, .2, Math.abs(x))) * _sm(1.25, 1.33, y)) * (1 - _sm(J.Neck[1] - .05, J.Neck[1], y)); if (wc) { for (const k of [0, 2, 9]) { w[8] += w[k] * wc; w[k] *= 1 - wc; } }   // (and on the chest, skin and vest)
+    move(x, y, z); const X = r[0], Y = r[1], Z = r[2]; Q.array[i * 3] = (X - tx) / sc; Q.array[i * 3 + 1] = (Y - ty) / sc; Q.array[i * 3 + 2] = (Z - tz) / sc;
+    if (nb) { const a = nb[i * 3], c = nb[i * 3 + 1], d = nb[i * 3 + 2]; let ux, uy, uz; if (Math.abs(a) < .8) { ux = 0; uy = d; uz = -c; } else { ux = -d; uy = 0; uz = a; } const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul; const vx = c * uz - d * uy, vy = d * ux - a * uz, vz = a * uy - c * ux;
+      move(x + ux * eps, y + uy * eps, z + uz * eps); const p0 = r[0] - X, p1 = r[1] - Y, p2 = r[2] - Z; move(x + vx * eps, y + vy * eps, z + vz * eps); const q0 = r[0] - X, q1 = r[1] - Y, q2 = r[2] - Z;
+      const n0 = p1 * q2 - p2 * q1, n1 = p2 * q0 - p0 * q2, n2 = p0 * q1 - p1 * q0, l = Math.hypot(n0, n1, n2) || 1; M.array[i * 3] = n0 / l; M.array[i * 3 + 1] = n1 / l; M.array[i * 3 + 2] = n2 / l; } }
+  Q.needsUpdate = true; if (nb) M.needsUpdate = true; g.computeBoundingSphere(); if (F) for (const k in F) F[k].boundingSphere = g.boundingSphere; return true;
+}
+// Everybody of one kind shares one set of meshes (the street people, other players, you): those are never touched. A size gets meshes of its
+// own, made once from the shared ones the first time somebody wears that cloth in that size, and used again by the next one of that size.
+export function sizeReady(tpl, D) {   // at load, on the resting body: where the joints are, and how the arms and legs stand apart. (clones carry it along)
+  const J = {}; for (const [k, v] of D.wp) J[k] = [v.x, v.y, v.z]; if (!J.LeftArm || !J.LeftLeg || !J.Spine1 || !J.Spine2 || !J.Neck || !J.Head) return false;
+  const S = {}; tpl.updateMatrixWorld(true); tpl.traverse(b => { const k = b.isBone && bname(b.name); if (/^(Left|Right)(Arm|UpLeg)$/.test(k || '') && !S[k]) { const q = b.parent.getWorldQuaternion(new THREE.Quaternion()).invert(), s = b.parent.getWorldScale(new THREE.Vector3()).x, v = new THREE.Vector3(k[0] === 'L' ? 1 : -1, 0, 0).applyQuaternion(q).divideScalar(s); S[k] = [b.position.toArray(), v.toArray()]; } });
+  tpl.userData.manJ = J; tpl.userData.manS = S; return true;
+}
+const SIZED = new WeakMap();   // shared mesh -> { size: its own mesh }
+function sizedGeo(o, base, J, kind) {
+  let M = SIZED.get(base); if (!M) SIZED.set(base, M = {}); if (M[kind]) return M[kind];
+  const shell = g => { const n = new THREE.BufferGeometry(); n.setIndex(g.index); for (const k in g.attributes) n.setAttribute(k, g.attributes[k]); for (const r of g.groups) n.addGroup(r.start, r.count, r.materialIndex); return n; };
+  const F = base.userData.fits, n = shell(base); let N = null; if (F) { N = { all: n }; for (const k in F) if (k !== 'all') N[k] = shell(F[k]); for (const k in N) N[k].userData.fits = N; }
+  for (const g of N ? Object.values(N) : [n]) g.userData.sizeOf = base;
+  const was = o.geometry; o.geometry = n; const ok = shapeManMesh(o, J, kind); o.geometry = was; delete n.userData.manBase;
+  return M[kind] = ok ? n : base;
+}
+function sizeMeshes(root) { const J = root.userData.manJ, B = BUILDS[root.userData.build]; if (!J) return;
+  root.traverse(o => { if (!o.isSkinnedMesh || o.userData.beardx || o.userData.hairx) return; const nm = o.name + '|' + (o.parent ? o.parent.name : ''); if (/eyes/.test(nm)) return;
+    if (/(^|\|)(o[0-9a-z]~|shoe)/.test(nm)) { let on = true; for (let p = o; p && p !== root; p = p.parent) if (!p.visible) on = false; if (!on && B) return; }   // clothes that are not on wait until they are
+    const g = o.geometry, F = g.userData.fits, base = g.userData.sizeOf || (F ? F.all : g), want = B ? sizedGeo(o, base, J, root.userData.build) : base;
+    if (F) { const k = Object.keys(F).find(k => F[k] === g) || 'all', W = want.userData.fits; o.geometry = (W && W[k]) || want; } else o.geometry = want; });
+}
+// one person (a copy) in a size; anything that is not in BUILDS is the body as it was made
+export function setSize(root, kind) { if (!root.userData.manJ) return false; manStance(root, kind); sizeMeshes(root); return true; }
+export function manStance(root, kind) { const S = root.userData.manS, B = BUILDS[kind]; root.userData.build = B ? kind : null; if (!S) return;
+  root.traverse(b => { const k = b.isBone && bname(b.name), s = k && S[k]; if (!s) return; const d = B ? B.out[/Arm/.test(k) ? 0 : 1] : 0; b.position.set(s[0][0] + s[1][0] * d, s[0][1] + s[1][1] * d, s[0][2] + s[1][2] * d); }); }
 
 // a pose made from where the bones point, in the body's own space (+Z forward, +Y up, +X the body's left), so it fits
 // any Mixamo skeleton whatever its rest pose (T or A). keys: [{t, d:{Bone:[x,y,z], ...}}]; bones without a direction keep
