@@ -11399,7 +11399,7 @@ if(typeof FOOT_SITES!=='undefined'&&(FOOT_SITES.length||BIG_SITES.length)){
   FOOT=createFootball({THREE,scene,camera,C2,ac:()=>AC,out:()=>master,toast,naira,openMenu,closeMenu,addCash:n=>{ addCash(n); cashHUD(); },cred:(p,why)=>credAdd('foot',p,false,why),
     touch:()=>touchUI,input:()=>inputVec(),meId:()=>isV2(WARD.cur)?WARD.cur:myPerson(),myName:()=>(PROFILE&&PROFILE.name)||'You',footballer,
     folk:(cast,at,clips)=>folk(scene,cast,at,clips,null),folkDo,folkGone:f=>{ if(f&&f.root) scene.remove(f.root); },
-    setPlayer:(w)=>{ player.x=w.x; player.z=w.z; },enter:footMode});
+    setPlayer:(w)=>{ player.x=w.x; player.z=w.z; if(mode==='foot'&&rig.root.visible) rig.root.visible=false; },enter:footMode});
   const used={};
   FOOT_SITES.forEach(g=>{ const Z=PITCH_SZ[g.kind], c=Math.cos(g.ry), s=Math.sin(g.ry), x=g.cx-Z.lz0*s, z=g.cz-Z.lz0*c;
     const sc=g.school?SCHOOLS.find(q=>q.a===g.area):null, n=(used[g.kind]=(used[g.kind]||0)+1);
