@@ -499,3 +499,21 @@ test('visits: invite a friend, knock at the gate, the owner\'s furniture, an ope
   a.send({ t: 'fr', a: 'rm', u: 'Vs_Bisi' }); await b.next(m => m.t === 'vs' && !m.inv.length);
   for (const x of [a, b, s]) x.close();
 });
+
+test('rooms: in a full club strangers stop at the number, a friend is still seen; chat and blows stay in the room', async () => {
+  const N = 8, CLUB = 'Club Test_ab12@50,60', L = (await Promise.all(Array.from({ length: N }, (_, i) => account('Rm_' + i)))).map(x => x[0]);
+  const at = (c, i, pb, room = CLUB) => c.send({ t: 'p', x: i * .5, y: 0, z: 1, r: 0, a: 'i', s: 0, v: '', q: 0, in: room, pb });
+  const names = c => { const s = new Map(); for (const m of c.got) if (m.t === 'w') { for (const j of m.j || []) s.set(j.i, j.n); for (const i of m.l || []) s.delete(i); } return [...s.values()].sort(); };
+  // the first and the last are friends
+  L[0].send({ t: 'fr', a: 'add', u: 'Rm_7' }); await L[7].next('frreq'); L[7].send({ t: 'fr', a: 'acc', u: 'Rm_0' }); await L[7].next(m => m.t === 'ok' && m.w === 'fr');
+  for (let i = 0; i < N; i++) { at(L[i], i, 4); await new Promise(r => setTimeout(r, 130)); }
+  await new Promise(r => setTimeout(r, 400));
+  assert.deepEqual(names(L[1]), ['Rm_0', 'Rm_2', 'Rm_3'], 'the first copy');
+  assert.ok(names(L[0]).includes('Rm_7'), 'the friend from the other copy'); assert.equal(names(L[0]).length, 3);
+  assert.ok(names(L[7]).includes('Rm_0')); assert.ok(!names(L[4]).includes('Rm_1'));
+  // near chat: those who see you hear you, the others in the club do not, and nobody in another building
+  at(L[6], 6, 4, 'Bank_zz@1,1'); await new Promise(r => setTimeout(r, 400)); for (const c of L) c.got.length = 0;
+  L[1].send({ t: 'say', m: 'how una dey', ch: 'n' }); await new Promise(r => setTimeout(r, 300));
+  const heard = L.map((c, i) => (c.got.some(m => m.t === 'say') ? i : -1)).filter(i => i >= 0); assert.ok(heard.includes(1) && heard.includes(2)); assert.ok(!heard.includes(4) && !heard.includes(6), 'heard: ' + heard);
+  for (const c of L) c.close();
+});

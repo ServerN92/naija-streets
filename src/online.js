@@ -36,6 +36,7 @@ export function createOnline(api) {
   const RS = new Map();   // the other players, by their number on the server
   // friends (the server keeps the list): names in lower case, requests to you and from you
   const FRS = { f: [], in: [], out: [], names: new Set() };
+  const has = (L, n) => L.some(x => String(x).toLowerCase() === String(n).toLowerCase());
   const isFr = n => !!n && FRS.names.has(String(n).toLowerCase());
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
   const save = o => { saved = o; try { if (o) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (e) { /* private mode */ } };
@@ -137,8 +138,8 @@ export function createOnline(api) {
     const L = S.last;
     if (st.h) { if (!L || !L.h) { send({ t: 'p', h: 1 }); S.last = { h: 1, t: now }; S.lastSend = now; } return; }
     const o = { t: 'p', x: Math.round(st.x * 100) / 100, y: Math.round(st.y * 100) / 100, z: Math.round(st.z * 100) / 100, r: Math.round(st.r * 1000) / 1000, a: st.a, s: Math.round(Math.abs(st.s) * 10) / 10 * Math.sign(st.s || 0), v: st.v || '', vc: st.vc || '', q: st.q | 0 };
-    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1;
-    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm) return;
+    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1; if (st.pb) o.pb = st.pb;
+    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm && L.pb === o.pb) return;
     send(o); o.t = now; S.last = o; S.lastSend = now;
   }
 
@@ -333,6 +334,7 @@ export function createOnline(api) {
     list.forEach((R, i) => {
       const s = R.s, fr = isFr(R.n), here = !!s && (s.in || '') === myRoom && (!inside || !!s.in);
       const show = here && (fr ? R.d < 900 : (nb < maxB && R.d < 170)); if (show && !fr) nb++;   // friends: always drawn (and inside the same building)
+      R.here = show && inside;
       if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = false; if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
       for (const o of [R.tag, R.glow, R.bub]) put(o);
       let topY = s.y + 2.05, up = 0;
@@ -374,7 +376,7 @@ export function createOnline(api) {
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
       if (R.mixer) { R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { R.mixer.update(R.acc); R.acc = 0; } }
       // the name, the same size on screen near or far
-      const tagOn = R.d < TAG_FAR, sc = clamp(R.d / 11, .34, 5);
+      const tagOn = R.d < TAG_FAR && (fr || !inside || (nb <= 5 && R.d < 9)), sc = clamp(R.d / 11, .34, 5);   // in a full room: your friends' names and the nearest few
       if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); R.tag.visible = vis; scene.add(R.tag); }
       R.tag.visible = tagOn; if (tagOn) { if (up) topY += up * R.tag.userData.h * sc * 1.02; R.tag.position.set(s.x, topY, s.z); R.tag.scale.set(R.tag.userData.w * sc, R.tag.userData.h * sc, 1); }
       // they smell (their bath bar is full): the dirt on their skin and clothes, for everybody near to see
@@ -507,6 +509,9 @@ export function createOnline(api) {
       const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : f.h ? 'at home: you fit visit' : 'online';
       ls.append(frRow(f.n, where, !!f.on, [['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
     }
+    const rk = api.roomKey ? api.roomKey() : '', near = [...RS.values()].filter(R => R.s && !isFr(R.n) && !has(FRS.out, R.n) && !has(FRS.in, R.n) && (rk ? R.s.in === rk : !R.s.in && R.d < 40)).sort((a, b) => a.d - b.d).slice(0, 30);
+    if (near.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = rk ? `New people in here (${near.length})` : `New people near you (${near.length})`; rq.append(h); }
+    for (const R of near) rq.append(frRow(R.n, rk ? 'in here with you' : `${Math.round(R.d)} m away`, true, [['ADD', 'yes', () => send({ t: 'fr', a: 'add', u: R.n })]]));
     if (!FRS.f.length && !FRS.in.length && !FRS.out.length) { const p = document.createElement('p'); p.className = 'onote'; p.textContent = 'No friends yet. Type your friend\'s username above.'; ls.append(p); }
   }
   function openFriends() { openPanel(); setTimeout(() => { const h = $('#olFrH'); if (h) h.scrollIntoView({ block: 'start' }); const i = $('#olFrIn'); if (i && !FRS.in.length) i.focus(); }, 60); }
@@ -575,6 +580,8 @@ export function createOnline(api) {
     friendHomes: key => (S.me ? FRS.f.filter(f => f.on && f.h && f.h === `${key}@${f.n}`).map(f => f.n) : []),   // the friends who are home in that house now
     friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
+    shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
+    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea') && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },

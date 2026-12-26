@@ -12,6 +12,7 @@ import { createYahoo } from './yahoo.js';
 import { createPolitics, POL } from './politics.js';
 import { createFriends } from './friends.js';
 import { createVisits, roomBase } from './visit.js';
+import { createRooms, pubOf } from './rooms.js';
 import { lifeOk, credCap, rankOf, jobBadge } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
 
@@ -103,6 +104,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   const friends = createFriends({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m),
     unfriend: (a, b) => { visits.unfriend(a, b); for (const uid of [a, b]) { const C = online.get(uid); if (C && C.p && C.p.rd) { const D = byPid(C.p.rd); if (D && D.user && (D.user.id === a || D.user.id === b)) { C.p.rd = 0; C.p.ver++; } } } } } });
   const visits = createVisits({ now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), are: (a, b) => friends.are(a, b), user: n => db.user(n), life: uid => db.lifeGet(uid), clean: cleanChat } });
+  const rooms = createRooms({ mayBeIn: visits.mayBeIn });   // who sees who inside a building
   const byPid = pid => { for (const D of online.values()) if (D.p && D.user && D.p.id === pid) return D; return null; };
   const pvp = createPvp({ now, log, ctx: { online, send: (C, o) => send(C, o), spend, give, onKo: (A, D) => { park.pvpKo(A, D); law.ko(A, D); }, onHit: (A, D) => law.hit(A, D), noRob: A => law.noRob(A) } });
 
@@ -244,12 +246,13 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const q = Number.isInteger(m.q) ? m.q & 0xffff : 0;
     // inside a building: the room and its branch (positions are then the room's own); riding in a friend's motor: their number
     const inn = typeof m.in === 'string' && /^[A-Za-z0-9_@,.:' -]{1,48}$/.test(m.in) ? m.in : '';
+    const pb = inn ? pubOf(m.pb) : 0;   // a public place, made for this many people
     let rd = 0; if (Number.isInteger(m.rd) && m.rd > 0 && m.rd !== P.id) { const D = byPid(m.rd); if (D && friends.are(C.user.id, D.user.id)) rd = m.rd; }
     // at home in their own house: their friends hear it, so they can come in (told at most once a second)
     const hm = m.hm === 1 ? roomBase(inn) : ''; if (hm !== (P.hm || '') && now() - (P.hmT || 0) > 1000) { P.hm = hm; P.hmT = now(); friends.home(C); visits.moved(C); }
     const x = r2(m.x), y = r2(m.y), z = r2(m.z), r = r3(m.r), sp = Math.round(m.s * 10) / 10;
-    if (P.has && !P.h && P.x === x && P.y === y && P.z === z && P.r === r && P.s === sp && P.a === a && P.v === v && P.vc === vc && P.q === q && (P.in || '') === inn && (P.rd | 0) === rd) return;   // nothing new: nothing to send on
-    P.x = x; P.y = y; P.z = z; P.r = r; P.s = sp; P.a = a; P.v = v; P.vc = vc; P.q = q; P.in = inn; P.rd = rd; P.h = 0; P.has = true; P.ver++;
+    if (P.has && !P.h && P.x === x && P.y === y && P.z === z && P.r === r && P.s === sp && P.a === a && P.v === v && P.vc === vc && P.q === q && (P.in || '') === inn && (P.rd | 0) === rd && (P.pb | 0) === pb) return;   // nothing new: nothing to send on
+    P.x = x; P.y = y; P.z = z; P.r = r; P.s = sp; P.a = a; P.v = v; P.vc = vc; P.q = q; P.in = inn; P.pb = pb; P.rd = rd; P.h = 0; P.has = true; P.ver++;
   }
   function say(C, m) {
     const P = C.p, all = m.ch === 'a';
@@ -259,7 +262,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const out = JSON.stringify({ t: 'say', i: P.id, n: P.name, m: text, ch: all ? 'a' : 'n' });
     for (const D of online.values()) {
       if (!D.p) continue;
-      if (all || D === C || (P.has && D.p.has && Math.hypot(D.p.x - P.x, D.p.z - P.z) <= NEAR_CHAT)) D.ws.send(out);
+      if (all || D === C || (P.has && D.p.has && (P.in || '') === (D.p.in || '') && (!P.in || (D.seen && D.seen.has(P.id))) && Math.hypot(D.p.x - P.x, D.p.z - P.z) <= NEAR_CHAT)) D.ws.send(out);   // in a building: only those who see you there
     }
   }
   // the oga of the area: a player of your hustle who is an oga (rank 4 and up) within 600 m takes a part of what your
@@ -372,11 +375,12 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
       const P = C.p; if (!P || P.h || !P.has || P.in) continue;
       const k = key(Math.floor(P.x / CELL), Math.floor(P.z / CELL)); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(P);
     }
+    const copies = rooms.sort(online.values(), friends.are);
     for (const C of online.values()) {
       const V = C.p; if (!V || !C.ws.open) continue;
       if (C.ws.backlog > 64 * 1024) continue;          // a slow line: skip a beat
       let near = [];
-      if (V.has && !V.h) {
+      if (V.has && !V.h && !V.in) {
         const ci = Math.floor(V.x / CELL), cj = Math.floor(V.z / CELL);
         for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
           const a = grid.get(key(i, j)); if (!a) continue;
@@ -384,17 +388,16 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         }
         if (near.length > MAX_SEEN) { near.sort((a, b) => a[0] - b[0]); near.length = MAX_SEEN; }
       }
-      // friends: always, anywhere in Lagos (outside), or in the same building with you (strangers there stay unseen)
+      // friends: always, anywhere in Lagos (outside), or in the same building with you; in a building the space left goes to others (rooms.js)
       if (V.has && !V.h && C.user) {
         const have = new Set(near.map(x => x[1]));
-        if (V.in) near = near.filter(x => x[1].in === V.in);
         for (const fid of friends.set(C.user.id)) {
           const D = online.get(fid), Q = D && D.p; if (!Q || !Q.has || Q.h || have.has(Q)) continue;
           if ((Q.in || '') !== (V.in || '')) continue;
-          near.push([Math.hypot(Q.x - V.x, Q.z - V.z), Q]);
+          near.push([Math.hypot(Q.x - V.x, Q.z - V.z), Q]); have.add(Q);
         }
-        const pt = V.in && visits.partyRoom(V.in);   // an open party: everybody inside sees everybody, friends or not (never the ones the owner sent out)
-        if (pt && !pt.out.has(C.user.id)) { const got = new Set(near.map(x => x[1])); for (const D of online.values()) { const Q = D.p; if (near.length >= MAX_SEEN) break; if (!Q || Q === V || !Q.has || Q.h || got.has(Q) || Q.in !== V.in || pt.out.has(D.user.id)) continue; near.push([Math.hypot(Q.x - V.x, Q.z - V.z), Q]); } }
+        const G = V.in && copies.get(V);
+        if (G) for (const D of G.list) { if (near.length >= G.cap - 1) break; const Q = D.p; if (Q === V || have.has(Q)) continue; near.push([Math.hypot(Q.x - V.x, Q.z - V.z), Q]); }
       }
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {

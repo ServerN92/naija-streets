@@ -13,36 +13,36 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=9d930fcd5e';
-import * as C2 from './char2.js?v=9d930fcd5e';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=9d930fcd5e';
-import { createPhone } from './phone.js?v=9d930fcd5e';
-import { createGuide } from './guide.js?v=9d930fcd5e';
+import * as CLOCK from './clock.js?v=ce715615d2';
+import * as C2 from './char2.js?v=ce715615d2';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ce715615d2';
+import { createPhone } from './phone.js?v=ce715615d2';
+import { createGuide } from './guide.js?v=ce715615d2';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=9d930fcd5e';
-import { createHair } from './hair.js?v=9d930fcd5e';
-import { createFaces } from './face.js?v=9d930fcd5e';
-import { createHome } from './home.js?v=9d930fcd5e';
-import * as INTERIOR from './interior.js?v=9d930fcd5e';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=9d930fcd5e';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=9d930fcd5e';
-import { createWorkRooms } from './work.js?v=9d930fcd5e';
-import { createHomeRooms } from './homes.js?v=9d930fcd5e';
-import { createLounge, LOUNGE } from './lounge.js?v=9d930fcd5e';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=9d930fcd5e';
-import { createFarm } from './farm.js?v=9d930fcd5e';
-import { createAnimals } from './animals.js?v=9d930fcd5e';
-import { createNature } from './nature.js?v=9d930fcd5e';
-import { createBusiness } from './business.js?v=9d930fcd5e';
-import { createOnline } from './online.js?v=9d930fcd5e';
-import { createPolice } from './police.js?v=9d930fcd5e';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=9d930fcd5e';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=9d930fcd5e';
+import { createFootball } from './football.js?v=ce715615d2';
+import { createHair } from './hair.js?v=ce715615d2';
+import { createFaces } from './face.js?v=ce715615d2';
+import { createHome } from './home.js?v=ce715615d2';
+import * as INTERIOR from './interior.js?v=ce715615d2';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=ce715615d2';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=ce715615d2';
+import { createWorkRooms } from './work.js?v=ce715615d2';
+import { createHomeRooms } from './homes.js?v=ce715615d2';
+import { createLounge, LOUNGE } from './lounge.js?v=ce715615d2';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=ce715615d2';
+import { createFarm } from './farm.js?v=ce715615d2';
+import { createAnimals } from './animals.js?v=ce715615d2';
+import { createNature } from './nature.js?v=ce715615d2';
+import { createBusiness } from './business.js?v=ce715615d2';
+import { createOnline } from './online.js?v=ce715615d2';
+import { createPolice } from './police.js?v=ce715615d2';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ce715615d2';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ce715615d2';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='9d930fcd5e';
-import { createWetBridge } from './wet.js?v=9d930fcd5e';
+const BUILD='ce715615d2';
+import { createWetBridge } from './wet.js?v=ce715615d2';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -10502,7 +10502,7 @@ async function enterLounge(){ if(busy) return; const wait=v2Moves().catch(()=>{}
 function setupLounge(R){ R.isClub=true; R.music=['highlife','afrobeat']; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene, B=LOUNGE.bar; R.camDist=3.2; R.out=()=>HOTELS[H.cur].door; S.background=new THREE.Color(0x0b0806); S.environmentIntensity=.42;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=1.15; o.color.set('#ffe6c4'); } else if(o.isDirectionalLight){ o.intensity=.45; o.color.set('#ffdcae'); o.position.set(3,14,4); } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#24483a'); }
   setSign(R.signs.sign_exit,'HOTEL LOBBY','#14251e','#e9c46a');
-  R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(gbWait(R,W,Mn)||!V2.movesDone){ R.filled=false; return; } const lite=Q.npc<14, L=R.folk, w=i=>W[i%W.length], m=i=>Mn[i%Mn.length], cl=(id,...n)=>{ const C=PEOPLE.casts[id]; return n.map(q=>C.clips[q]).find(Boolean)||C.clips[C.idle0]; }, put=(id,k,clip,fit,y)=>M[k]&&clip?cbnPerson(S,id,{x:M[k].x,y:y||0,z:M[k].z,yaw:M[k].yaw},clip,L,fit):null;
+  R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(gbWait(R,W,Mn)||!V2.movesDone){ R.filled=false; return; } const lite=Q.npc<14, L=R.folk, w=i=>W[i%W.length], m=i=>Mn[i%Mn.length], cl=(id,...n)=>{ const C=PEOPLE.casts[id]; return n.map(q=>C.clips[q]).find(Boolean)||C.clips[C.idle0]; }, put=(id,k,clip,fit,y)=>M[k]&&clip?guestOf(cbnPerson(S,id,{x:M[k].x,y:y||0,z:M[k].z,yaw:M[k].yaw},clip,L,fit),k):null;
     { const f=put(m(2),'barman',cl(m(2),'idle_1'),['suit','senator']); if(f){ const C=f.C, wk=C.clips.walk||C.clips.walk2, id=C.clips.idle_1||C.clips[C.idle0]; f.mixer.stopAllAction(); const A={idle:f.mixer.clipAction(id),walk:wk&&f.mixer.clipAction(wk),talk:C.clips.talk&&f.mixer.clipAction(C.clips.talk)}; for(const k in A) if(A[k]){ A[k].play(); A[k].setEffectiveWeight(k==='idle'?1:0); } LG.bar={f,A,now:'idle',job:null,t:0}; } }
     put(w(1),'barman_2',cl(w(1),'f_talk','idle_1'),['office']); put(w(0),'singer',cl(w(0),'f_talk','talk'),['gown','dinner'],.38); put(m(1),'keys',castDance(m(1),1),['ankara','nativeset'],.38); if(!lite) put(m(3),'drummer',castDance(m(3),2),['ankara','nativeset'],.38);
     put(m(0),'host',cl(m(0),'idle_1'),['suit']); for(let i=0;i<(lite?2:4);i++){ const id=i%2?m(i+1):w(i+2); put(id,'dance_'+(i+1),castDance(id,i),i%2?GB_MW:GB_FW,.012); }
@@ -10510,7 +10510,7 @@ function setupLounge(R){ R.isClub=true; R.music=['highlife','afrobeat']; fillRoo
   fillRoom(R);
   R.spot(M.exit,'Back to the hotel lobby',()=>enterLobbyFrom('bar_door'),1.6);
   for(const k of ['bar','bar_2']) R.spot(M[k],'Order from the barman',loungeBar,1.0);
-  const sit=(m,up)=>{ if(HL.act||!m) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,up:up||0,yaw:m.yaw,at:{x:player.x,z:player.z}}); }, seat=(k,d,r=.75,up=0)=>{ const m=M[k]; if(m) R.spot({x:m.x+Math.sin(m.yaw)*d,z:m.z+Math.cos(m.yaw)*d},'Sit down',()=>sit(m,up),r); };
+  const sit=(m,up)=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,up:up||0,yaw:m.yaw,at:{x:player.x,z:player.z}}); }, seat=(k,d,r=.75,up=0)=>{ const m=M[k]; if(m) R.spot({x:m.x+Math.sin(m.yaw)*d,z:m.z+Math.cos(m.yaw)*d},'Sit down',()=>sit(m,up),r); };
   for(const k of ['booth_3','booth_4','sofa_1','sofa_2']) seat(k,.62); for(const k of ['tub_2','tub_3','round_1','round_2','round_4','round_6','round_8']) seat(k,-.62); for(const k of ['stool_2','stool_5']) seat(k,-.42,.6,.27);
   R.spot(M.dance,'Dance',clubDance,2.7); R.spot(M.song,'Ask the band for a song',()=>gbSong({who:'Singer',title:'THE BAND',note:'Tip the band and they play it now',list:['highlife','afrobeat','afrobeats'],price:2000}),1.0);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); }   /* the staff come as soon as the townspeople have loaded */
@@ -10579,7 +10579,7 @@ async function enterGbedu(c){ if(busy||!gbCheck()) return; const wait=v2Moves().
 function setupGbedu(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene; R.camDist=3.2; S.background=new THREE.Color(0x050407); S.environmentIntensity=.3;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=1.8; o.color.set('#e2d2ff'); } else if(o.isDirectionalLight){ o.intensity=.3; o.castShadow=false; } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#0c0a10'); }
   const show=GB.show=clubShow(THREE,R); setSign(R.signs.sign_wc,'TOILETS','#12060d','#ffc94a');
-  R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(gbWait(R,W,Mn)){ R.filled=false; return; } const lite=Q.npc<14, L=R.folk, w=i=>W[i%W.length], m=i=>Mn[i%Mn.length], put=(id,k,clip,fit,y)=>M[k]&&clip?cbnPerson(R.scene,id,{x:M[k].x,y:y||0,z:M[k].z,yaw:M[k].yaw},clip,L,fit):null, cl=(id,...n)=>{ const C=PEOPLE.casts[id]; return n.map(q=>C.clips[q]).find(Boolean)||C.clips[C.idle0]; };
+  R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(gbWait(R,W,Mn)){ R.filled=false; return; } const lite=Q.npc<14, L=R.folk, w=i=>W[i%W.length], m=i=>Mn[i%Mn.length], put=(id,k,clip,fit,y)=>M[k]&&clip?guestOf(cbnPerson(R.scene,id,{x:M[k].x,y:y||0,z:M[k].z,yaw:M[k].yaw},clip,L,fit),k):null, cl=(id,...n)=>{ const C=PEOPLE.casts[id]; return n.map(q=>C.clips[q]).find(Boolean)||C.clips[C.idle0]; };
     for(let i=0;i<(lite?5:8);i++){ const id=i%2?m(i>>1):w(i>>1); put(id,'dance_'+(i+1),castDance(id,i),i%2?GB_MW:GB_FW,.02); }
     put(m(1),'dj',castDance(m(1),2),['jersey','hoodie','tee_jeans'],.6); put(m(2),'hype',cl(m(2),'hail','talk'),['ankara','nativeset'],.6); put(w(3),'bartender',cl(w(3),'f_talk','idle_1'),['office']); put(m(3),'bartender_2',cl(m(3),'idle_1'),['suit','polo']);
     put(m(0),'guard',cl(m(0),'idle_1'),['suit']); put(m(2),'guard_vip',cl(m(2),'idle_1'),['suit']); if(!lite) put(w(0),'cloak',cl(w(0),'f_talk','idle_1'),['office']);
@@ -10592,7 +10592,7 @@ function setupGbedu(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready=
   for(const k of ['bar','bar_2']) R.spot(M[k],'Buy a drink',()=>gbBar(),1.35); R.spot(M.chop,'Buy suya or small chops',gbChop,1.0);
   R.spot(M.song,'Ask the DJ for a song',gbSong,1.25); R.spot(M.dance,'Dance',gbDance,3.4); R.spot(M.spray,'Spray money 💸',gbSpray,1.1);
   R.spot(M.vip,()=>gbVip()?'Your VIP table is ready, go in':`Get a VIP table (${naira(GB.table)})`,gbTable,1.0); R.spot(M.order,'Order bottles to your table',gbBottles,.95);
-  const sit=m=>{ if(HL.act||!m) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z}}); }; R.spot({x:M.my_table.x-.75,z:M.my_table.z},'Sit at your table',()=>sit(M.my_table),1.45);
+  const sit=m=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z}}); }; R.spot({x:M.my_table.x-.75,z:M.my_table.z},'Sit at your table',()=>sit(M.my_table),1.45);
   R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦15,000)',()=>{ if(CASH.n<15000){ toast('"Shisha na ₦15,000."',2.4); return; } addCash(-15000); cashHUD(); toast(mpick(['Mint and apple. The smoke dey make shape for air.','You cough small. Everybody laugh.']),2.8); },1.5);
   R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',()=>lifeEase('Ah! Now you fit dance well.'),.9); R.spot(M.basin,'Wash your hands',()=>toast('Clean hands. You look yourself for mirror: correct!',2.4),1.0);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt); cbnWalkTick(R,dt); if(GB.sparkT>0&&(GB.sparkT-=dt)<=0) gbSparkOff(); }; }
@@ -13796,7 +13796,7 @@ function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-last
   T0+=dt; warm++;
   try{ simulate(dt); }catch(e){ reportErr(e); }
   if(ON&&started) try{ ON.frame(dt); }catch(e){ reportErr(e); }
-  try{ frTick(); visitTick(dt); sanity(); }catch(e){}
+  try{ frTick(); visitTick(dt); crowdTick(dt); sanity(); }catch(e){}
   try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(FILM.post) try{ FILM.post(dt); }catch(e){ console.warn('film post',e); FILM.post=null; } if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
   if(started&&!ctxLost&&!document.hidden&&!FILM.step){ if(raw>250){ perfAcc=perfN=0; perfIv.length=0; return; }   // back from another app: don't count that gap
     perfAcc+=raw; perfN++; perfIv.push(raw); if(perfN>=40){ const avg=perfAcc/perfN; perfAcc=perfN=0; prCool-=.7; tuneResolution(avg,perfIv); perfIv.length=0; } } }
@@ -13902,6 +13902,20 @@ function frTick(){ const v=FRIDE.v; if(!v) return; if(drive.v!==v||mode!=='drive
   v.x=P.x; v.z=P.z; v.y=P.y||0; v.h=P.r; v.speed=P.s||0; if(v.frType!==P.v){ frRideEnd(true); return; }
   const st=ON.mySeat(v.fr,v.type); if(st!==v.mySeat){ v.mySeat=st; seatHero(v,st); } }   // somebody before you came down: you shift
 // the building you are in, the same word on every phone: a house by its number, any other room by its name and its place
+// ---- public places: how many real people one room holds before new ones get their own copy of it (server/src/rooms.js).
+// From the walking space (Club Gbedu 346 m2, a hotel lobby 402 m2, the lounge 186 m2) and what a phone can draw (one person is 60-100 thousand triangles)
+const PUB_ROOM={int_gbedu:30,int_hotel_lobby:30,int_eko_lobby:30,int_lounge:24,int_club:24,int_eko_velvet:24,int_cbn_hall:24,int_eko_cellar:16,int_showroom:16,int_naija_motors:16,int_naija_home:16,int_adunni:12,int_maison_adunni:12,int_blessing_salon:12,int_kings_court:12,int_iroko_room:12,int_glow_luxe:12};
+// when real players come in, the game's own guests make room for them (never the staff), so the place stays full but not too crowded
+const CRWD={t:0,v:new THREE.Vector3(),f:new THREE.Frustum(),m:new THREE.Matrix4()}, crowdMax=()=>Q===QUAL.low?16:Q===QUAL.medium?26:36;
+const isGuest=k=>/^(dance|booth|tub|round|stool|stand|seat|smoke|couch)_/.test(k);
+function crowdTick(dt){ if((CRWD.t-=dt)>0||mode!=='interior'||!ON||!ON.signedIn) return; CRWD.t=.5; const L=ROOM.folk; if(!L||!PUB_ROOM[ROOM.name]) return; const G=L.filter(f=>f.guest); if(!G.length) return;
+  const real=ON.shownHere(), keep=Math.max(0,Math.min(G.length,crowdMax()-(L.length-G.length)-real)), on=G.filter(f=>!f.away).length; if(on===keep) return;
+  camera.updateMatrixWorld(); CRWD.f.setFromProjectionMatrix(CRWD.m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  const seen=f=>{ CRWD.v.copy(f.root.position); CRWD.v.y+=1; return CRWD.f.containsPoint(CRWD.v); };   /* they go and come only while you look somewhere else */
+  if(on>keep){ let n=on-keep; for(let i=G.length-1;i>=0&&n>0;i--) if(!G[i].away&&!seen(G[i])){ G[i].away=true; G[i].root.visible=false; n--; } }
+  else { let n=keep-on; for(const f of G) if(n>0&&f.away&&!seen(f)){ f.away=false; f.root.visible=true; n--; } } }
+const guestOf=(f,k)=>{ if(f&&isGuest(k)) f.guest=true; return f; };
+function seatTaken(m){ if(!ON||!ON.signedIn||!ON.someoneAt(m.x,m.z,.45)) return false; toast('Somebody dey sit there already.',2); return true; }
 function roomKey(){ try{ const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
   const o=ROOM.out&&ROOM.out(), n=String(ROOM.name||''), l=String(ROOM.label||n||'room'); let h=7; for(const c of n+'|'+l) h=(h*31+c.charCodeAt(0))>>>0;
   return l.replace(/[^A-Za-z0-9_ .:'-]/g,'').replace(/ +/g,' ').slice(0,26)+'_'+h.toString(36).slice(-4)+'@'+(o?Math.round(o.x)+','+Math.round(o.z):'0,0'); }catch(e){ return 'room@0,0'; } }
@@ -13978,7 +13992,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   if(!c) return; X.off[name]=0; X.clips[name]=c; }
 function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
   if(mode==='drive'&&drive.v){ const v=drive.v; return {x:v.x,y:v.y,z:v.z,r:v.h,a:'d',s:drive.ride?v.speed:drive.speed,v:v.type,vc:typeof v.color==='string'?v.color:'',q:ONME.q,...(v.fr?{rd:v.fr}:{})}; }
-  if(mode==='interior') return {...onlineWalk(),in:roomKey(),...(homeHere()?{hm:1}:{})};   // inside: friends in the same building see you
+  if(mode==='interior') return {...onlineWalk(),in:roomKey(),...(PUB_ROOM[ROOM.name]?{pb:PUB_ROOM[ROOM.name]}:{}),...(homeHere()?{hm:1}:{})};   // inside: friends in the same building see you
   return onlineWalk(); }
 function onlineWalk(){
   { const H=HL.act, r=rig.root, at=a=>({x:r.position.x,y:r.position.y,z:r.position.z,r:r.rotation.y,a,s:0,v:'',q:ONME.q}), C=HL.clips, dn=c=>'d'+(Math.max(0,C&&C.dance?C.dance.indexOf(c):0)%3+1);   // busy at home, on a chair, on the dance floor or in the water
@@ -14005,7 +14019,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, extra:onlineExtra, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
-  myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>Q===QUAL.low?6:Q===QUAL.medium?10:16,
+  myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>mode==='interior'?(Q===QUAL.low?8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
   visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },

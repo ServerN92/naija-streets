@@ -43,6 +43,13 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
   }
   // two strangers see each other only inside a house where a party is on
   function partyRoom(room) { const b = roomBase(room); if (!b) return null; for (const o of H.values()) if (o.pt && o.pt.till > now() && o.pt.room === b) return o.pt; return null; }
+  // may this player be among the people of that house? null: not a house; false: no; else the kind of house (est, flat, let, face)
+  const ids = new Map();   // the owner's name -> their number
+  function mayBeIn(room, uid) {
+    const b = roomBase(room), i = b.indexOf('@'), k = b.slice(0, i); if (i < 0 || !KEY.test(k)) return null;
+    const nm = b.slice(i + 1); let host = ids.get(nm); if (host === undefined) { const u = ctx.user(nm); if (ids.size > 5000) ids.clear(); ids.set(nm, host = u ? u.id : 0); }
+    if (!host) return false; return host === uid || mayLook(host, uid, k) ? k.split(':')[0] : false;
+  }
   function endParty(uid, why) { const o = H.get(uid); if (!o || !o.pt) return; const pt = o.pt, C = online(uid); o.pt = null;
     for (const D of ctx.online.values()) if (D.p && D.user.id !== uid && roomBase(D.p.in) === pt.room && !ctx.are(uid, D.user.id)) ctx.send(D, { t: 'note', m: `The party for ${C ? C.user.name : 'the'} house don end. Thank you for coming!` });
     if (C && why) ctx.send(C, { t: 'note', m: why }); pushAll(); }
@@ -90,5 +97,5 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
   function drop(uid) { const o = H.get(uid); if (!o) return; const had = o.pt; H.delete(uid); for (const g of o.inv.keys()) push(online(g)); if (had) pushAll(); }
   function moved(C) { const o = H.get(C.user.id); if (!o) return; if (o.pt) pushAll(); else for (const g of o.inv.keys()) push(online(g)); }   // the owner came home or went out: their guests hear it
   function unfriend(a, b) { for (const [x, y] of [[a, b], [b, a]]) { const o = H.get(x); if (o && o.inv.delete(y)) { push(online(x)); push(online(y)); } } }
-  return { handle, hello, bye, tick, moved, unfriend, partyRoom, roomBase };
+  return { handle, hello, bye, tick, moved, unfriend, partyRoom, mayBeIn, roomBase };
 }

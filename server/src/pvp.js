@@ -33,6 +33,7 @@ export function createPvp({ now = () => Date.now(), rand = Math.random, log = ()
     const S = st(C); if (t - S.hitT < PVP.gap || S.ko > t) return;
     const D = byId(m.i); if (!D || D === C || !D.user) return; const B = D.p, T = st(D);
     if (!A.has || A.h || A.v || !B.has || B.h || B.v) return;
+    if ((A.in || '') !== (B.in || '') || (A.in && !(C.seen && C.seen.has(B.id)))) return;   // never through the walls of a building
     if (T.ko > t) return;
     if (T.guard > t) return no(C, B.id, T.fresh ? `${B.name} just came online. Leave am small.` : `${B.name} don fall already. Leave am.`);
     const dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz);
