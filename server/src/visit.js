@@ -3,8 +3,9 @@
 // - a friend who comes without a word asks at the gate; security calls the owner, who says yes (that is an invitation) or no
 // - an open party: posted on the phone for everybody, with the address; anybody may pass the gate and come in until it ends
 // - a visitor sees the owner's own furniture and wall colours (read from the owner's saved life, never changed by the visitor)
-// Everything here is kept in memory only: it ends when the owner goes offline.
-export const VS = { invMin: 45, invMax: 20, partyMin: 60, partyMax: 24, awayMs: 3 * 60e3, knockCd: 15e3, partyCd: 60e3, listMax: 30 };
+// Everything here is kept in memory only. When the owner's line goes (a refresh, a bad network) the house waits for them:
+// three minutes to come back, then two more to be inside again; after that it is over.
+export const VS = { invMin: 45, invMax: 20, partyMin: 60, partyMax: 24, awayMs: 3 * 60e3, backMs: 3 * 60e3, holdMs: 2 * 60e3, knockCd: 15e3, partyCd: 60e3, listMax: 30 };
 const KEY = /^(flat|face|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/;
 export const roomBase = r => String(r || '').replace(/:f\d(?=@|$)/, '');   // every floor of a house is the same house
 
@@ -22,11 +23,14 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     return { k: h.k, x: Math.round(h.x), z: Math.round(h.z), l: txt(h.l, 60) || 'Their house', e: txt(h.e, 40) };
   }
   const home = (C, k) => !!C.p && roomBase(C.p.hm) === `${k}@${C.user.name}`;
+  // the owner is home, or was home when their line went and is on the way back
+  const back = o => o.off && now() - o.off < VS.backMs;
+  const there = (uid, o, k) => { const C = online(uid); return (!!C && home(C, k)) || (!!o && o.hk === k && (C ? (o.hold || 0) > now() : !!back(o))); };
   const guests = pt => { let n = 0; for (const D of ctx.online.values()) if (D.p && roomBase(D.p.in) === pt.room) n++; return n; };
-  const parties = () => { const t = now(), L = []; for (const [uid, o] of H) if (o.pt && o.pt.till > t) { const C = online(uid); if (C) L.push({ n: C.user.name, ...o.pt.h, ti: o.pt.ti, c: guests(o.pt), till: Math.round((o.pt.till - t) / 1000), hm: home(C, o.pt.h.k) ? 1 : 0, out: o.pt.out, uid }); } return L.sort((a, b) => b.c - a.c).slice(0, VS.listMax); };
+  const parties = () => { const t = now(), L = []; for (const [uid, o] of H) if (o.pt && o.pt.till > t) { const C = online(uid); if (C || back(o)) L.push({ n: C ? C.user.name : o.nm, ...o.pt.h, ti: o.pt.ti, c: guests(o.pt), till: Math.round((o.pt.till - t) / 1000), hm: there(uid, o, o.pt.h.k) ? 1 : 0, out: o.pt.out, uid }); } return L.sort((a, b) => b.c - a.c).slice(0, VS.listMax); };
   function push(C, P = parties()) {
     if (!C || !C.user) return; const uid = C.user.id, t = now(), inv = [];
-    for (const [hid, o] of H) { const q = o.inv.get(uid); if (!q) continue; if (q.exp <= t) { o.inv.delete(uid); continue; } const D = online(hid); if (D) inv.push({ n: D.user.name, ...q.h, hm: home(D, q.h.k) ? 1 : 0 }); }
+    for (const [hid, o] of H) { const q = o.inv.get(uid); if (!q) continue; if (q.exp <= t) { o.inv.delete(uid); continue; } const D = online(hid); if (D || back(o)) inv.push({ n: D ? D.user.name : o.nm, ...q.h, hm: there(hid, o, q.h.k) ? 1 : 0 }); }
     const me = H.get(uid);
     ctx.send(C, { t: 'vs', inv, sent: me ? [...me.inv.values()].filter(q => q.exp > t).map(q => q.n) : [], pt: P.filter(p => !p.out.has(uid)).map(({ out, uid: _, ...p }) => p), my: me && me.pt ? me.pt.h.k : '' });
   }
@@ -69,20 +73,22 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (m.a === 'end') return endParty(uid, 'You close the party.');
     if (m.a === 'kick') { const o = H.get(uid); if (!u || !D || !o || u.id === uid || roomBase(D.p.in) !== roomBase(C.p.hm) || !C.p.hm) return; if (o.pt) o.pt.out.add(u.id); o.inv.delete(u.id); ctx.send(D, { t: 'vsout', n: C.user.name, now: 1 }); push(C); push(D); return; }
     if (m.a === 'look') {   // the owner's furniture and paint, for a visitor who may be there
-      if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !D || !home(D, m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
+      if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
       const id = m.k === 'flat' ? 'flat' : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
       ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {} });
     }
   }
   function tick() {   // every 5 s
     let ch = false; const t = now();
-    for (const [uid, o] of [...H]) { const C = online(uid); if (!C) { bye(uid); continue; }
+    for (const [uid, o] of [...H]) { const C = online(uid); if (!C) { if (!back(o)) { drop(uid); continue; } } else if (o.hold && (o.hold <= t || home(C, o.hk))) { o.hold = 0; ch = true; }
       for (const [g, q] of o.inv) if (q.exp <= t) { o.inv.delete(g); push(online(g)); ch = true; }
-      if (o.pt) { if (o.pt.till <= t) endParty(uid, 'One hour don pass: your party don end.'); else if (home(C, o.pt.h.k)) o.pt.away = 0; else if (!o.pt.away) o.pt.away = t; else if (t - o.pt.away > VS.awayMs) endParty(uid, 'You leave your house too long: the party don end.'); if (o.pt) { const c = guests(o.pt); if (c !== o.pt.c) { o.pt.c = c; ch = true; } } } }
+      if (o.pt) { if (o.pt.till <= t) endParty(uid, 'One hour don pass: your party don end.'); else if (there(uid, o, o.pt.h.k)) o.pt.away = 0; else if (!o.pt.away) o.pt.away = t; else if (t - o.pt.away > VS.awayMs) endParty(uid, 'You leave your house too long: the party don end.'); if (o.pt) { const c = guests(o.pt); if (c !== o.pt.c) { o.pt.c = c; ch = true; } } } }
     if (ch) pushAll(); if (knocks.size > 500) for (const [k, v] of knocks) if (t - v > 10 * 60e3) knocks.delete(k);
   }
-  function bye(uid) { const o = H.get(uid); if (!o) return; const had = o.pt; H.delete(uid); for (const g of o.inv.keys()) push(online(g)); if (had) pushAll(); }
+  function bye(uid, nm, hm) { const o = H.get(uid); if (!o) return; if (!nm) return drop(uid); o.off = now(); o.nm = nm; if (!o.hold || o.hold <= now()) o.hk = hm ? roomBase(hm).slice(0, -nm.length - 1) : ''; }
+  function hello(C) { const o = H.get(C.user.id); if (o && o.off) { o.off = 0; o.hold = o.hk ? now() + VS.holdMs : 0; } push(C); }
+  function drop(uid) { const o = H.get(uid); if (!o) return; const had = o.pt; H.delete(uid); for (const g of o.inv.keys()) push(online(g)); if (had) pushAll(); }
   function moved(C) { const o = H.get(C.user.id); if (!o) return; if (o.pt) pushAll(); else for (const g of o.inv.keys()) push(online(g)); }   // the owner came home or went out: their guests hear it
   function unfriend(a, b) { for (const [x, y] of [[a, b], [b, a]]) { const o = H.get(x); if (o && o.inv.delete(y)) { push(online(x)); push(online(y)); } } }
-  return { handle, hello: C => push(C), bye, tick, moved, unfriend, partyRoom, roomBase };
+  return { handle, hello, bye, tick, moved, unfriend, partyRoom, roomBase };
 }

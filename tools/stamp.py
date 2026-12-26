@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = {'index.html': ROOT / 'index.html', 'game': ROOT / 'src' / 'game.js'}
 PATTERNS = {
     'index.html': [r'(<meta name="ns-build" content=")([^"]*)(")', r'(src/game\.js\?v=)([^"]*)(")'],
-    'game': [r"(const BUILD=')([^']*)(')", r"(\./clock\.js\?v=)([^']*)(')", r"(\./mapview\.js\?v=)([^']*)(')", r"(\./char2\.js\?v=)([^']*)(')", r"(\./skater\.js\?v=)([^']*)(')", r"(\./phone\.js\?v=)([^']*)(')", r"(\./guide\.js\?v=)([^']*)(')", r"(\./farm\.js\?v=)([^']*)(')", r"(\./animals\.js\?v=)([^']*)(')", r"(\./nature\.js\?v=)([^']*)(')", r"(\./wet\.js\?v=)([^']*)(')", r"(\./online\.js\?v=)([^']*)(')", r"(\./business\.js\?v=)([^']*)(')", r"(\./park\.js\?v=)([^']*)(')", r"(\./police\.js\?v=)([^']*)(')", r"(\./football\.js\?v=)([^']*)(')", r"(\./home\.js\?v=)([^']*)(')", r"(\./interior\.js\?v=)([^']*)(')", r"(\./lets\.js\?v=)([^']*)(')", r"(\./hotel\.js\?v=)([^']*)(')", r"(\./work\.js\?v=)([^']*)(')", r"(\./club\.js\?v=)([^']*)(')", r"(\./hair\.js\?v=)([^']*)(')", r"(\./face\.js\?v=)([^']*)(')"],
+    'game': [r"(const BUILD=')([^']*)(')", r"(\./clock\.js\?v=)([^']*)(')", r"(\./mapview\.js\?v=)([^']*)(')", r"(\./char2\.js\?v=)([^']*)(')", r"(\./skater\.js\?v=)([^']*)(')", r"(\./phone\.js\?v=)([^']*)(')", r"(\./guide\.js\?v=)([^']*)(')", r"(\./farm\.js\?v=)([^']*)(')", r"(\./animals\.js\?v=)([^']*)(')", r"(\./nature\.js\?v=)([^']*)(')", r"(\./online\.js\?v=)([^']*)(')", r"(\./business\.js\?v=)([^']*)(')", r"(\./park\.js\?v=)([^']*)(')", r"(\./police\.js\?v=)([^']*)(')", r"(\./football\.js\?v=)([^']*)(')", r"(\./home\.js\?v=)([^']*)(')", r"(\./interior\.js\?v=)([^']*)(')", r"(\./lets\.js\?v=)([^']*)(')", r"(\./hotel\.js\?v=)([^']*)(')", r"(\./work\.js\?v=)([^']*)(')", r"(\./homes\.js\?v=)([^']*)(')", r"(\./club\.js\?v=)([^']*)(')", r"(\./wet\.js\?v=)([^']*)(')", r"(\./homelife\.js\?v=)([^']*)(')", r"(\./lounge\.js\?v=)([^']*)(')", r"(\./hair\.js\?v=)([^']*)(')", r"(\./face\.js\?v=)([^']*)(')"],
 }
 
 def neutral(text, key):
@@ -26,7 +26,7 @@ def neutral(text, key):
 h = hashlib.sha1()
 for key, f in FILES.items():
     h.update(neutral(f.read_text(), key).encode())
-for extra in ['src/clock.js', 'src/mapview.js', 'src/char2.js', 'src/skater.js', 'src/phone.js', 'src/guide.js', 'src/farm.js', 'src/animals.js', 'src/nature.js', 'src/wet.js', 'src/homelife.js', 'src/online.js', 'src/business.js', 'src/park.js', 'src/police.js', 'src/football.js', 'src/home.js', 'src/interior.js', 'src/lets.js', 'src/hotel.js', 'src/work.js', 'src/club.js', 'src/hair.js', 'src/face.js']:
+for extra in ['src/clock.js', 'src/mapview.js', 'src/char2.js', 'src/skater.js', 'src/phone.js', 'src/guide.js', 'src/farm.js', 'src/animals.js', 'src/nature.js', 'src/online.js', 'src/business.js', 'src/park.js', 'src/police.js', 'src/football.js', 'src/home.js', 'src/interior.js', 'src/lets.js', 'src/hotel.js', 'src/work.js', 'src/homes.js', 'src/club.js', 'src/lounge.js', 'src/wet.js', 'src/homelife.js', 'src/hair.js', 'src/face.js']:
     h.update((ROOT / extra).read_bytes())
 build = h.hexdigest()[:10]
 

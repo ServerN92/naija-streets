@@ -463,7 +463,7 @@ test('friends: request by username, accept, always seen far away, ride in a frie
 });
 
 test('visits: invite a friend, knock at the gate, the owner\'s furniture, an open party for strangers, sent out', async () => {
-  const [a] = await account('Vs_Ada'), [b] = await account('Vs_Bisi'), [s] = await account('Vs_Stranger');
+  let [a, aMe] = await account('Vs_Ada'); const [b] = await account('Vs_Bisi'), [s] = await account('Vs_Stranger');
   const wait = ms => new Promise(r => setTimeout(r, ms)), H = { k: 'est:A05', x: 240, z: -900, l: 'Glass Modern, house A05', e: 'Pearl Haven Estate' };
   const at = (c, x, inn, hm) => c.send({ t: 'p', x, y: 0, z: 1, r: 0, a: 'i', s: 0, v: '', q: 0, ...(inn ? { in: inn } : {}), ...(hm ? { hm: 1 } : {}) });
   a.send({ t: 'fr', a: 'add', u: 'Vs_Bisi' }); await b.next('frreq'); b.send({ t: 'fr', a: 'acc', u: 'Vs_Ada' }); await a.next(m => m.t === 'frme' && m.f.length);
@@ -489,6 +489,12 @@ test('visits: invite a friend, knock at the gate, the owner\'s furniture, an ope
   // sent out: gone from their eyes, and the party is off their list
   s.got.length = 0; a.send({ t: 'vs', a: 'kick', u: 'Vs_Stranger' }); await s.next('vsout'); assert.equal((await s.next('vs')).pt.length, 0); await s.next(m => m.t === 'w' && m.l && m.l.length);
   a.send({ t: 'vs', a: 'end' }); await b.next(m => m.t === 'vs' && !m.pt.length);
+  // Ada refreshes the page in the house: her guest keeps the invitation and still sees the house, before and after she is back
+  a.send({ t: 'vs', a: 'inv', u: 'Vs_Bisi', h: H }); await b.next(m => m.t === 'vs' && m.inv.length && m.inv[0].hm === 1);
+  const life = { v: 1, home: 'tent', est: ['A05'], pos: { x: 1, z: 2, r: 0, t: 5, st: 0, car: 0, hp: 60, in: { k: 'est:A05:f1', n: '', x: 2.5, z: -3, r: 1 } } }; a.send({ t: 'life', d: life }); await wait(150);
+  a.close(); await b.next(m => m.t === 'frme' && m.f.some(f => f.n === 'Vs_Ada' && !f.on)); b.got.length = 0; b.send({ t: 'vs', a: 'list' }); const w1 = await b.next('vs'); assert.equal(w1.inv.length, 1); assert.equal(w1.inv[0].hm, 1);
+  const a2 = client(); await a2.open; a2.send({ t: 'hi', v: 1, tok: aMe.tok }); const me2 = await a2.next('me'); assert.deepEqual(me2.life.pos.in, life.pos.in); assert.equal(me2.life.pos.hp, 60);
+  b.got.length = 0; b.send({ t: 'vs', a: 'list' }); assert.equal((await b.next('vs')).inv[0].hm, 1); b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); await b.next(m => m.t === 'vslook' && !m.no); a = a2;
   // no more friends: no more invitation
   a.send({ t: 'fr', a: 'rm', u: 'Vs_Bisi' }); await b.next(m => m.t === 'vs' && !m.inv.length);
   for (const x of [a, b, s]) x.close();
