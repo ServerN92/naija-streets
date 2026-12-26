@@ -138,9 +138,9 @@ export function createFootball(api) {
     g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let k = 0; k < 14; k++) { g.beginPath(); g.moveTo(Math.random() * 512, Math.random() * 256); g.lineTo(Math.random() * 512, Math.random() * 256); g.stroke(); }
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; })();
   const ballGeo = new THREE.SphereGeometry(BR, 18, 12), ballMat = new THREE.MeshStandardMaterial({ map: ballTex, roughness: .45 });
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xffd54a, transparent: true, opacity: .85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60, toneMapped: false }), ring = new THREE.Mesh(new THREE.RingGeometry(.42, .55, 32).rotateX(-Math.PI / 2), ringMat);
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xffd54a, transparent: true, opacity: .85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -500, toneMapped: false }), ring = new THREE.Mesh(new THREE.RingGeometry(.42, .55, 32).rotateX(-Math.PI / 2), ringMat);
   const arrow = new THREE.Mesh(new THREE.ConeGeometry(.16, .3, 3).rotateX(Math.PI), ringMat); ring.renderOrder = 2; ring.visible = arrow.visible = false; scene.add(ring, arrow);
-  const aimMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 }), aimRing = new THREE.Mesh(new THREE.RingGeometry(.36, .44, 28).rotateX(-Math.PI / 2), aimMat); aimRing.visible = false; scene.add(aimRing);   // the man your pass will find
+  const aimMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -500 }), aimRing = new THREE.Mesh(new THREE.RingGeometry(.36, .44, 28).rotateX(-Math.PI / 2), aimMat); aimRing.visible = false; scene.add(aimRing);   // the man your pass will find
   const trailN = 14, trailPos = new Float32Array(trailN * 3), trailGeo = new THREE.BufferGeometry(); trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPos, 3));
   const trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: .7, toneMapped: false })); trail.frustumCulled = false; trail.visible = false; scene.add(trail);
   const newBall = () => { const m = new THREE.Mesh(ballGeo, ballMat); m.castShadow = true; m.layers.enableAll(); scene.add(m); return m; };
@@ -189,9 +189,10 @@ export function createFootball(api) {
     const S = PI.S, K = PI.K; let netMap = null;
     for (const g of [S.far, S.near_]) if (g) g.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) { const n = m.name || ''; if (/ST_Pitch/.test(n)) groundLook(m, PI.K, true, S); else if (/PT_SandGround|PT_CageCourt/.test(n)) groundLook(m, PI.K, false, S); if (/PT_Net/.test(n)) { netMap = netMap || m.map; m.visible = false; } if (/ChainNear|FencePostNear/.test(n)) (PI.nearFence || (PI.nearFence = [])).push(o);
         // the playing surface over any lawn or ground of the town (they are pulled forward a little)
-        if (/PT_CageCourt|PT_SandGround|PT_Apron|ST_Pitch|ST_Apron/.test(n)) { const top = /Court|ST_Pitch/.test(n); m.polygonOffset = true; m.polygonOffsetFactor = top ? -5 : -3; m.polygonOffsetUnits = top ? -10 : -6; } } });
+        if (/PT_CageCourt|PT_SandGround|PT_Apron|ST_Pitch|ST_Apron/.test(n)) { const top = /Court|ST_Pitch/.test(n); m.polygonOffset = true; const big = PI.kind === 'stadium'; m.polygonOffsetFactor = big ? (top ? -.8 : -.4) : top ? -1.5 : -1; m.polygonOffsetUnits = big ? (top ? -40 : -20) : top ? -400 : -260;   // a small pull only: in the stadium a big one hid feet and the foot of the posts; the street pitches lie right on the town's ground and need it
+          } } });
     for (const s of [-1, 1]) PI.nets.push(makeNet(S, K, s, netMap));
-    if (PI.kind === 'stadium') stadiumDress(PI);
+    if (PI.kind === 'stadium') { stadiumDress(PI); dress(PI); }
     PI.ready = true;
   }
   // ---------------------------------------------------------------- the stadium: the big screen, the name on the roof and over the gate
@@ -231,15 +232,11 @@ export function createFootball(api) {
         : `#include <map_fragment>
         { vec2 p=vFb.xz; float mid=texture2D(fbGrain,p*.13).r, fin=texture2D(fbGrain,p*1.1).g, dot_=texture2D(fbGrain,p*2.7).b; diffuseColor.rgb*=(.84+.3*mid)*(.76+.4*fin+.12*dot_); }`); };
     const key = m.customProgramCacheKey ? m.customProgramCacheKey() : ''; m.customProgramCacheKey = () => key + 'fbg' + (stadium ? 1 : 0) + K.hx; m.needsUpdate = true; }
-  // corner flags, two benches on the far side, a giant flag in each end stand
-  function dress(PI) { const K = PI.K, S = PI.S, g = new THREE.Group(), mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .8 }), W = mat('#f4f4f0'), box = (w, h, d, x, y, z, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
-    PI.flags = []; const red = new THREE.MeshStandardMaterial({ color: '#e53935', roughness: .7, side: THREE.DoubleSide }); for (const a of [-1, 1]) for (const b of [-1, 1]) { const po = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.5, 6), W); po.position.set(a * K.hx, .75, b * K.hz); g.add(po); const fl = new THREE.Mesh(new THREE.PlaneGeometry(.46, .32, 4, 1).translate(.23, 0, 0), red); fl.position.set(a * K.hx, 1.33, b * K.hz); g.add(fl); PI.flags.push(fl); }
-    if (PI.kind === 'stadium') { const roof = new THREE.MeshStandardMaterial({ color: '#cfe9ff', roughness: .15, metalness: .1, transparent: true, opacity: .55, side: THREE.DoubleSide }), frame = mat('#0d6b2b'), seats = [mat('#0f9d58'), mat('#c62828')];
-      for (const [k, u] of [[0, -13], [1, 13]]) { const z = -K.hz - 2.9; box(8.2, .12, 1.5, u, .06, z, mat('#6b6f73')); box(8.2, 1.9, .08, u, 1, z - .72, frame); for (const e of [-1, 1]) box(.08, 1.9, 1.4, u + e * 4.1, 1, z, frame); const r = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 8.2, 10, 1, true, 0, Math.PI * .5).rotateZ(Math.PI / 2), roof); r.position.set(u, .5, z - .72); g.add(r); for (let i = 0; i < 9; i++) { box(.52, .08, .46, u - 3.4 + i * .85, .5, z - .25, seats[k]); box(.52, .55, .07, u - 3.4 + i * .85, .8, z - .5, seats[k]); } }
-      const c = document.createElement('canvas'); c.width = 768; c.height = 384; const q = c.getContext('2d'); q.fillStyle = '#0a8a48'; q.fillRect(0, 0, 768, 384); q.fillStyle = '#f7f7f4'; q.fillRect(256, 0, 256, 384); q.fillStyle = '#0a5f33'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '900 92px Impact, Arial Black, sans-serif'; q.fillText('UP', 384, 140); q.fillText('NAIJA', 384, 245); for (let x = 0; x < 768; x += 6) { q.fillStyle = `rgba(0,0,0,${(.07 + .07 * Math.sin(x * .05) + .04 * Math.sin(x * .13)).toFixed(3)})`; q.fillRect(x, 0, 6, 384); }
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const fm = new THREE.MeshStandardMaterial({ map: t, roughness: .9, side: THREE.DoubleSide }), len = 8.2, tilt = Math.atan2(.45, .8);
-      for (const e of [-1, 1]) { const o = new THREE.Mesh(new THREE.PlaneGeometry(16.4, len), fm); const h = new THREE.Group(); o.rotation.x = -(Math.PI / 2 - tilt); h.add(o); h.position.set(e * 63.4, 5.57 + .62, 0); h.rotation.y = -e * Math.PI / 2; g.add(h); } }
-    S.root.add(g); PI.dress = g; }
+  // a giant flag spread over the crowd in each end stand
+  function dress(PI) { const g = new THREE.Group(), c = document.createElement('canvas'); c.width = 768; c.height = 384; const q = c.getContext('2d'); q.fillStyle = '#0a8a48'; q.fillRect(0, 0, 768, 384); q.fillStyle = '#f7f7f4'; q.fillRect(256, 0, 256, 384); q.fillStyle = '#0a5f33'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '900 92px Impact, Arial Black, sans-serif'; q.fillText('UP', 384, 140); q.fillText('NAIJA', 384, 245); for (let x = 0; x < 768; x += 6) { q.fillStyle = `rgba(0,0,0,${(.07 + .07 * Math.sin(x * .05) + .04 * Math.sin(x * .13)).toFixed(3)})`; q.fillRect(x, 0, 6, 384); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.MeshStandardMaterial({ map: t, roughness: .9, side: THREE.DoubleSide }), tilt = Math.atan2(.45, .8);
+    for (const e of [-1, 1]) { const o = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), m), h = new THREE.Group(); o.rotation.x = -(Math.PI / 2 - tilt); h.add(o); h.position.set(e * 63.2, 6.35, e * 15); h.rotation.y = -e * Math.PI / 2; g.add(h); }
+    PI.S.root.add(g); }
   // the people in the stands, painted here: sitting, and up with their arms in the air
   function crowdArt(up) { const W = 2048, H = 256, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647, pick = a => a[(r() * a.length) | 0];
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#4c5a54'); bg.addColorStop(1, '#2a332f'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
@@ -287,7 +284,7 @@ export function createFootball(api) {
         P0.push(pu, py, pv); const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), H = Math.hypot(d[0] - a[0], d[1] - a[1], d[2] - a[2]); uv.push(x * L * 2, y * H * 2); }
       for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const k = base + j * (nu + 1) + i; idx.push(k, k + 1, k + nu + 2, k, k + nu + 2, k + nu + 1); } }
     const pos = new Float32Array(P0); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({ map: map || null, color: map ? 0xffffff : 0xeeeeee, alphaTest: .5, transparent: false, side: THREE.DoubleSide, roughness: .8, opacity: map ? 1 : .4 });
+    const mat = new THREE.MeshStandardMaterial({ map: map || null, color: map ? 0xffffff : 0xeeeeee, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .8, emissive: 0x555555, opacity: map ? 1 : .4 });   // blended, so the net does not vanish far away
     if (map) { map.wrapS = map.wrapT = THREE.RepeatWrapping; map.needsUpdate = true; } else mat.transparent = true;
     const m = new THREE.Mesh(geo, mat); m.position.set(S.x, 0, S.z); m.rotation.y = S.ry; m.frustumCulled = false; scene.add(m);
     const rest = Float32Array.from(P0), vel = new Float32Array(P0.length);
@@ -490,7 +487,7 @@ export function createFootball(api) {
   function faceTo(p, u, v, dt) { p.face += angD(p.face, Math.atan2(v - p.v, u - p.u)) * Math.min(1, dt * 8); }
   const paceOf = () => FB.M.K.pace || 1;   // the big pitch: everybody a little quicker
   // a close match: they ease off when you are losing, and wake up when you are winning
-  const heat = () => clamp((FB.M.K.n === 11 ? 1 : .8) + (FB.M.score[0] - FB.M.score[1]) * .2, .5, 1.6);
+  const heat = () => clamp((FB.M.K.n === 11 ? .72 : .8) + (FB.M.score[0] - FB.M.score[1]) * .2, .5, 1.6);
   const spdOf = (p, sprint) => (sprint ? 6.7 : 4.4) * paceOf() * (p.me ? 1 : (.92 + p.skill * .08));
   function controlBall(p) { const M = FB.M, B = M.B; B.own = p; B.vu = B.vv = B.vy = 0; B.last = p; B.lastT = p.team; B.y = BR; B.inGoal = 0; p.touch = 0; p.safe = .55; p.think = Math.max(p.think || 0, .15); M.passTo = null; if (p.team === 0 && !p.gk) setCtl(p);
     if (p.team !== (M.poss == null ? -1 : M.poss)) { M.poss = p.team; } M.shotBy = null; }
@@ -560,6 +557,7 @@ export function createFootball(api) {
     for (let t = 0; t < 2; t++) { let a = null, b = null, ad = 1e9, bd = 1e9;
       for (const p of M.P) { if (p.team !== t || p.gk || p.me || p.down > 0) continue; const d = B.own ? Math.hypot(p.u - B.u, p.v - B.v) / 6 : meet(p, 6).t + Math.hypot(p.u - B.u, p.v - B.v) * .01;
         if (d < ad) { b = a; bd = ad; a = p; ad = d; } else if (d < bd) { b = p; bd = d; } }
+      if (!t && a && M.me.down <= 0) { const me = M.me, dm = B.own ? Math.hypot(me.u - B.u, me.v - B.v) / 6 : meet(me, 6).t + Math.hypot(me.u - B.u, me.v - B.v) * .01; if (dm < ad + (M.K.n === 11 ? -.12 : .3)) { b = a; a = null; } }   // your man is there: the others cover, they do not crowd you
       M.ch[t] = a; M.sc[t] = b; } }
   // the others: where to stand, who goes to the ball, what to do with it
   function aiTick(p, dt) { const M = FB.M, B = M.B, K = M.K, gs = goalSide(p.team), own = B.own;
@@ -639,7 +637,7 @@ export function createFootball(api) {
     for (let k = 0; k < n; k++) step(h);
     for (const p of M.P) { animTick(p, sdt); place(p); }
     for (const net of M.PI.nets) netTick(net, sdt);
-    placeBall(sdt); marks(sdt); fansTick(sdt); crowdTick(sdt); if (M.PI.flags) M.PI.flags.forEach((f, i) => { f.rotation.y = .5 + Math.sin(M.t * 3.1 + i) * .35; }); record(sdt); hud(); api.setPlayer(toW(M.S, M.me.u, M.me.v), yawW(M.S, M.me.face)); }
+    placeBall(sdt); marks(sdt); fansTick(sdt); crowdTick(sdt); record(sdt); hud(); api.setPlayer(toW(M.S, M.me.u, M.me.v), yawW(M.S, M.me.face)); }
   function step(dt) { const M = FB.M, K = M.K, B = M.B; M.t += dt;
     for (const p of M.P) { if (p.cool > 0) p.cool -= dt; if (p.tackleCool > 0) p.tackleCool -= dt; if (p.kickAt) { p.kickAt.t -= dt; if (p.kickAt.t <= 0) { const f = p.kickAt.fn; p.kickAt = null; f(); } } }
     if (M.phase === 'intro') { if (M.pt > 4.2) { M.phase = 'kickoff'; M.pt = 0; say('KICK OFF', 1.4, true); sWhistle(1); } idleAll(dt); return; }
