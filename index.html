@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="5c4f1e3212">
+<meta name="ns-build" content="9d930fcd5e">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -266,6 +266,13 @@ body.touchui .ward .kb{display:none}
 .fbsb .t{display:flex;align-items:center;gap:6px;padding:6px 10px;background:linear-gradient(#20242c,#12151a)}.fbsb .t i{width:6px;align-self:stretch;margin:-6px 0;border-radius:0}
 .fbsb #fbSc{padding:6px 12px;background:linear-gradient(#ffd54a,#e9a900);color:#111;font-size:17px;min-width:56px;text-align:center}
 .fbsb em{font-style:normal;padding:6px 10px;background:#0b0d10;color:#7dffb0;font-variant-numeric:tabular-nums}
+.fbnm{position:absolute;transform:translate(-50%,-100%);color:#fff;font-weight:800;font-size:12px;text-shadow:0 1px 3px #000,0 0 2px #000;white-space:nowrap;pointer-events:none}
+.fbrad{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 34px);width:150px;height:95px;opacity:.9;pointer-events:none}
+.fbkeys b{display:inline-block;padding:0 6px;margin:0 3px 0 9px;border-radius:4px;background:#ffd54a;color:#111;font-weight:900}
+#fbUI.def .fbbtns [data-k=shoot]{background:rgba(30,90,210,.65)}#fbUI.def .fbbtns [data-k=pass]{background:rgba(120,90,20,.65)}
+@media(pointer:coarse){.fbrad{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:120px;height:76px}}
+@media(orientation:portrait) and (pointer:coarse){.fbrad{bottom:240px}}
+.fbpt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#ffd54a;font-weight:900;font-size:11px;letter-spacing:.06em;text-shadow:0 1px 3px #000}.fbpt[hidden]{display:none}.fbpt i{width:0;height:0;border:9px solid transparent;border-top-width:0;border-bottom:15px solid #ffd54a;filter:drop-shadow(0 1px 2px #000)}
 .fbstam{position:absolute;top:calc(env(safe-area-inset-top,0px) + 46px);left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden}.fbstam i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#20d27a,#b6ff5c)}
 .fbpow{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);width:min(260px,46vw);height:12px;border-radius:7px;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.8);overflow:hidden}.fbpow[hidden]{display:none}
 .fbpow i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe066,#ff9a1f)}.fbpow.hot i{background:linear-gradient(90deg,#ff9a1f,#ff2a1f)}
@@ -287,9 +294,10 @@ body.touchui .ward .kb{display:none}
 .fbbtns button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;position:absolute;pointer-events:auto;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(10,12,16,.55);color:#fff;font:900 12px var(--fd,system-ui);letter-spacing:.04em;touch-action:none;-webkit-user-select:none;user-select:none}
 .fbbtns button.on{background:rgba(255,213,74,.85);color:#111}
 .fbbtns [data-k=shoot]{right:0;bottom:0;width:96px;height:96px;font-size:15px;background:rgba(220,40,30,.6)}.fbbtns [data-k=pass]{right:104px;bottom:6px;width:74px;height:74px;background:rgba(20,140,80,.6)}
-.fbbtns [data-k=sprint]{right:12px;bottom:106px;width:66px;height:66px}.fbbtns [data-k=tackle]{right:96px;bottom:92px;width:62px;height:62px;font-size:11px}.fbbtns [data-k=cam]{right:170px;bottom:128px;width:44px;height:44px;font-size:18px}
+.fbbtns [data-k=sprint]{right:12px;bottom:106px;width:66px;height:66px}.fbbtns [data-k=tackle]{right:96px;bottom:92px;width:70px;height:70px;font-size:10.5px}.fbbtns [data-k=cam]{right:170px;bottom:128px;width:44px;height:44px;font-size:18px}
 .fbkeys{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:8px;background:rgba(8,10,14,.6);color:#e7e9ee;font:600 12px system-ui;white-space:nowrap}.fbkeys[hidden]{display:none}
-body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
+body.fbon .toast{top:calc(54px + var(--st))}
+body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
 .racehud .rp b{font-size:30px;color:#ffd54a}.racehud .rp span{opacity:.7;margin-left:2px}.racehud .rt{display:flex;flex-direction:column;gap:1px;font-size:13px}.racehud .rt div:first-child{color:#ffd54a}
 .racehud .rw{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;padding:6px 14px;border-radius:8px;background:#c0281e;font-size:18px;white-space:nowrap}
 .rkset{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.rkset img{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}.rkset b{display:block;font-size:17px}.rkset small{opacity:.8}
@@ -937,7 +945,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=5c4f1e3212"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=9d930fcd5e"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

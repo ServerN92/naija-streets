@@ -13,35 +13,36 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=5c4f1e3212';
-import * as C2 from './char2.js?v=5c4f1e3212';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=5c4f1e3212';
-import { createPhone } from './phone.js?v=5c4f1e3212';
-import { createGuide } from './guide.js?v=5c4f1e3212';
+import * as CLOCK from './clock.js?v=9d930fcd5e';
+import * as C2 from './char2.js?v=9d930fcd5e';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=9d930fcd5e';
+import { createPhone } from './phone.js?v=9d930fcd5e';
+import { createGuide } from './guide.js?v=9d930fcd5e';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=5c4f1e3212';
-import { createHair } from './hair.js?v=5c4f1e3212';
-import { createFaces } from './face.js?v=5c4f1e3212';
-import { createHome } from './home.js?v=5c4f1e3212';
-import * as INTERIOR from './interior.js?v=5c4f1e3212';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=5c4f1e3212';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=5c4f1e3212';
-import { createWorkRooms } from './work.js?v=5c4f1e3212';
-import { createHomeRooms } from './homes.js?v=5c4f1e3212';
-import { createLounge, LOUNGE } from './lounge.js?v=5c4f1e3212';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=5c4f1e3212';
-import { createFarm } from './farm.js?v=5c4f1e3212';
-import { createAnimals } from './animals.js?v=5c4f1e3212';
-import { createNature } from './nature.js?v=5c4f1e3212';
-import { createBusiness } from './business.js?v=5c4f1e3212';
-import { createOnline } from './online.js?v=5c4f1e3212';
-import { createPolice } from './police.js?v=5c4f1e3212';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=5c4f1e3212';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=5c4f1e3212';
+import { createFootball } from './football.js?v=9d930fcd5e';
+import { createHair } from './hair.js?v=9d930fcd5e';
+import { createFaces } from './face.js?v=9d930fcd5e';
+import { createHome } from './home.js?v=9d930fcd5e';
+import * as INTERIOR from './interior.js?v=9d930fcd5e';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=9d930fcd5e';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=9d930fcd5e';
+import { createWorkRooms } from './work.js?v=9d930fcd5e';
+import { createHomeRooms } from './homes.js?v=9d930fcd5e';
+import { createLounge, LOUNGE } from './lounge.js?v=9d930fcd5e';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=9d930fcd5e';
+import { createFarm } from './farm.js?v=9d930fcd5e';
+import { createAnimals } from './animals.js?v=9d930fcd5e';
+import { createNature } from './nature.js?v=9d930fcd5e';
+import { createBusiness } from './business.js?v=9d930fcd5e';
+import { createOnline } from './online.js?v=9d930fcd5e';
+import { createPolice } from './police.js?v=9d930fcd5e';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=9d930fcd5e';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=9d930fcd5e';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='5c4f1e3212';
+const BUILD='9d930fcd5e';
+import { createWetBridge } from './wet.js?v=9d930fcd5e';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3659,7 +3660,8 @@ function sanity(){ let bad=0;
   for(const q of peds){ if(q.state==='off') continue; if(fin(q)){ q.__ok=[q.x,q.y||0,q.z]; continue; } const k=q.__ok; if(k){ q.x=k[0]; q.y=k[1]; q.z=k[2]; q.speed=0; } else { q.state='off'; q.x=0; q.z=0; q.y=0; } bad++; }
   const c=camState; if(!Number.isFinite(c.yaw)) c.yaw=0; if(c.pitch!==undefined&&!Number.isFinite(c.pitch)) c.pitch=.3;
   if(bad&&SAN.warn<5){ SAN.warn++; console.warn('sanity: put back',bad,'thing(s) that went NaN'); } }
-function renderFrame(dt){ if(PERF) renderer.info.reset(); if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
+let WETB=null;   // the shining wet road of the Third Mainland Bridge (src/wet.js)
+function renderFrame(dt){ if(PERF) renderer.info.reset(); if(WETB) try{ WETB.frame(dt||0,curScene===scene&&mode!=='interior'); }catch(e){ console.warn('wet bridge off',e); WETB.frame(0,false); WETB=null; } if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
 
 /* ================= world clock: sun, sky and weather (the same for every player) ================= */
 const C3=h=>new THREE.Color(h);
@@ -3791,6 +3793,7 @@ const rain=(()=>{ const G=new THREE.Group(); G.visible=false; scene.add(G);
   const crown=new THREE.Mesh(sgeo,wm); crown.frustumCulled=false; G.add(crown);
   G.userData={drops,curtain,curtain2,cm,cm2,ct,ct2,spl};
   return G; })();
+if(TMB) WETB=createWetBridge({THREE,scene,camera,renderer,TMB,RY,ENV,vehicles,hide:[rain],level:Q===QUAL.high?2:Q===QUAL.medium?1:0,touch:isTouch});
 function updateEnv(dt,force=false){
   const t=CLOCK.now(), h=CLOCK.gameHour(t), sa=CLOCK.sunAngles(h,t), w=CLOCK.weatherAt(t), e=sa.elev;
   ENV.hour=h; ENV.elev=e; ENV.w=w; ENV.label=w.label; ENV.icon=w.icon; ENV.rain=w.rain; ENV.cloud=w.cloud; ENV.haze=w.haze; ENV.dim=w.dim; ENV.storm=w.storm;
@@ -11427,7 +11430,7 @@ if(typeof FOOT_SITES!=='undefined'&&(FOOT_SITES.length||BIG_SITES.length)){
   FOOT=createFootball({THREE,scene,camera,C2,ac:()=>AC,out:()=>master,toast,naira,openMenu,closeMenu,addCash:n=>{ addCash(n); cashHUD(); },cred:(p,why)=>credAdd('foot',p,false,why),
     touch:()=>touchUI,input:()=>inputVec(),meId:()=>isV2(WARD.cur)?WARD.cur:myPerson(),myName:()=>(PROFILE&&PROFILE.name)||'You',footballer,
     folk:(cast,at,clips)=>folk(scene,cast,at,clips,null),folkDo,folkGone:f=>{ if(f&&f.root) scene.remove(f.root); },
-    setPlayer:(w)=>{ player.x=w.x; player.z=w.z; },enter:footMode});
+    setPlayer:(w)=>{ player.x=w.x; player.z=w.z; if(mode==='foot'&&rig.root.visible) rig.root.visible=false; },enter:footMode});
   const used={};
   FOOT_SITES.forEach(g=>{ const Z=PITCH_SZ[g.kind], c=Math.cos(g.ry), s=Math.sin(g.ry), x=g.cx-Z.lz0*s, z=g.cz-Z.lz0*c;
     const sc=g.school?SCHOOLS.find(q=>q.a===g.area):null, n=(used[g.kind]=(used[g.kind]||0)+1);
