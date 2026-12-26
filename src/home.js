@@ -12,7 +12,7 @@
    lib/int_export.py: empty, kitchen and bathrooms fitted; stairs go up and down floors). */
 export function createHome(A) {
   const { THREE } = A;
-  const H = { cat: [], by: {}, cats: [], atlas: null, catP: null, int: null, intP: null, mdl: new Map(), boxP: null, cur: null, out: [], seen: new Set(), t: 0, dirty: 0 };
+  const H = { cat: [], by: {}, cats: [], atlas: null, catP: null, int: null, intP: null, mdl: new Map(), tpl: new Map(), boxP: null, cur: null, out: [], seen: new Set(), t: 0, dirty: 0 };
   const DELIVER_MS = 3 * 60e3, SHOP_MS = 5 * 60e3, MAX_ITEMS = 150, MAX_ALL = 300;
   const appPrice = it => Math.round(it.price * 1.2 / 500) * 500, delFee = it => Math.round((15000 + it.price * .08) / 500) * 500, appTotal = it => appPrice(it) + delFee(it);
   const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury' };
@@ -79,7 +79,7 @@ export function createHome(A) {
   function stamp(G, I) { const it = I.it, c = Math.cos(I.r), s = Math.sin(I.r), hw = it.w / 2 - .06, hd = it.d / 2 - .06, ex = Math.abs(c * hw) + Math.abs(s * hd), ez = Math.abs(s * hw) + Math.abs(c * hd);
     const i0 = Math.max(0, Math.floor((I.x - ex - G.x0) / G.CS)), i1 = Math.min(G.gw - 1, Math.floor((I.x + ex - G.x0) / G.CS)), j0 = Math.max(0, Math.floor((I.z - ez - G.z0) / G.CS)), j1 = Math.min(G.gd - 1, Math.floor((I.z + ez - G.z0) / G.CS));
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = G.x0 + (i + .5) * G.CS - I.x, dz = G.z0 + (j + .5) * G.CS - I.z, lx = dx * c - dz * s, lz = dx * s + dz * c; if (Math.abs(lx) <= hw && Math.abs(lz) <= hd) G.grid[j * G.gw + i] = 1; } }
-  function restamp(ctx, skip = null) { const G = ctx.R.grid; if (!G || !ctx.base) return; G.grid.set(ctx.base); for (const I of ctx.items) if (I !== skip && I.it.kind !== 'rug') stamp(G, I); }
+  function restamp(ctx, skip = null) { const G = ctx.R.grid; if (!G || !ctx.base) return; G.grid.set(ctx.base); for (const I of ctx.items) if (I !== skip && I.it.kind !== 'rug') stamp(G, I); ctx.acts = 0; }
   const inRect = (I, x, z, pad = 0) => { const c = Math.cos(I.r), s = Math.sin(I.r), dx = x - I.x, dz = z - I.z; return Math.abs(dx * c - dz * s) < I.it.w / 2 - .04 + pad && Math.abs(dx * s + dz * c) < I.it.d / 2 - .04 + pad; };
   function canPlace(ctx, I, x, z, r) {
     const it = I.it, c = Math.cos(r), s = Math.sin(r), hw = it.w / 2 - .05, hd = it.d / 2 - .05, nu = Math.max(1, Math.ceil(hw * 2 / .2)), nv = Math.max(1, Math.ceil(hd * 2 / .2)), G = ctx.R.grid;
@@ -91,17 +91,47 @@ export function createHome(A) {
     return true;
   }
   async function spawn(ctx, rec) {
-    const it = H.by[rec[0]]; if (!it) return null; let tpl; try { tpl = await model(it.id); } catch (e) { return null; } if (H.cur !== ctx) return null;
+    const it = H.by[rec[0]]; if (!it) return null; let tpl; try { tpl = await model(it.id); } catch (e) { return null; } if (H.cur !== ctx) return null; H.tpl.set(it.id, tpl);
     const o = tpl.clone(true); o.position.set(rec[2], it.kind === 'rug' ? RUG_Y : 0, rec[3]); o.rotation.y = rec[4]; ctx.R.homeG.add(o);
     const I = { id: it.id, it, o, x: rec[2], z: rec[3], r: rec[4], fl: rec[1] }; o.traverse(m => { m.userData.home = I; }); ctx.items.push(I); restamp(ctx, DM.drag && DM.drag.I); return I;
   }
+  // where you can sit on a piece: found once per model by looking straight down on it (seat height, 38 to 58 cm); the backrest is the
+  // highest side, and you face away from it. A bed: the top of the mattress.
+  const SEATS = new Map(), _rc = new THREE.Raycaster(), _dn = new THREE.Vector3(0, -1, 0);
+  function seatsOf(it, tpl) {
+    if (SEATS.has(it.id)) return SEATS.get(it.id); const out = []; SEATS.set(it.id, out); tpl.updateMatrixWorld(true);
+    const inv = tpl.matrixWorld.clone().invert(), topAt = (x, z) => { _rc.set(new THREE.Vector3(x, 2.4, z).applyMatrix4(tpl.matrixWorld), _dn); const h = _rc.intersectObject(tpl, true)[0]; return h ? h.point.clone().applyMatrix4(inv).y : 0; };
+    if (it.use === 'sleep') { const ys = []; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) ys.push(topAt(i * it.w * .12, j * it.d * .12)); ys.sort((a, b) => a - b); out.push({ bed: 1, x: 0, z: 0, y: ys[12] }); return out; }
+    const C = .1, nx = Math.max(1, Math.round(it.w / C)), nz = Math.max(1, Math.round(it.d / C)), Y = []; const cx = i => (i + .5) * it.w / nx - it.w / 2, cz = j => (j + .5) * it.d / nz - it.d / 2;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) Y.push(topAt(cx(i), cz(j)));
+    const at = (i, j) => (i < 0 || j < 0 || i >= nx || j >= nz ? 0 : Y[j * nx + i]), ok = (i, j) => { const y = at(i, j); return y > .36 && y < .6; }, seen = new Set();
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { if (seen.has(j * nx + i) || !ok(i, j)) continue; const q = [[i, j]]; seen.add(j * nx + i);
+      for (let k = 0; k < q.length; k++) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = q[k][0] + a, v = q[k][1] + b, id = v * nx + u; if (u >= 0 && v >= 0 && u < nx && v < nz && !seen.has(id) && ok(u, v)) { seen.add(id); q.push([u, v]); } }
+      if (q.length < 7) continue; const i0 = Math.min(...q.map(c => c[0])), i1 = Math.max(...q.map(c => c[0])), j0 = Math.min(...q.map(c => c[1])), j1 = Math.max(...q.map(c => c[1])), W = (i1 - i0 + 1) * it.w / nx, D = (j1 - j0 + 1) * it.d / nz; if (Math.min(W, D) < .24) continue;
+      const side = f => { let s = 0, n = 0; for (const c of q) for (let r = 1; r <= 3; r++) { const [a, b] = f(c, r); if (q.some(k => k[0] === a && k[1] === b)) continue; s = Math.max(s, at(a, b)); n++; } return n ? s : 0; };
+      const sd = [[0, 1, side(([a, b], r) => [a, b - r])], [0, -1, side(([a, b], r) => [a, b + r])], [1, 0, side(([a, b], r) => [a - r, b])], [-1, 0, side(([a, b], r) => [a + r, b])]]; let best = sd[0]; for (const s of sd) if (s[2] > best[2] + .06) best = s;   // the side with the backrest (behind you)
+      const [fx, fz] = best, along = fz ? W : D, k = Math.max(1, Math.min(3, Math.round(along / .72))), xm = (cx(i0) + cx(i1)) / 2, zm = (cz(j0) + cz(j1)) / 2, dp = fz ? D : W, b = Math.max(-dp / 2 + .17, -.3);
+      const ys = q.map(c => at(c[0], c[1])).sort((a, b) => a - b), y = ys[Math.floor(ys.length * .6)];
+      for (let n = 0; n < k; n++) { const u = ((n + .5) / k - .5) * along; out.push({ x: xm + (fz ? u : fx * b), z: zm + (fz ? fz * b : u), y, fx, fz, n: q.length }); } }
+    return out;
+  }
+  function actSpots(ctx) {   // sit on the chairs and sofas, sleep on the beds you put down (visitors only sit)
+    ctx.acts = 1; const R = ctx.R; R.spots = (R.spots || []).filter(s => !s.act2); if (!A.doAct) return;
+    for (const I of ctx.items) { const u = I.it.use; if (!u || (u === 'tv' && I.id !== 'gaming_setup') || (u === 'sleep' && ctx.host)) continue; const c = Math.cos(I.r), s = Math.sin(I.r), W = (x, z) => ({ x: I.x + x * c + z * s, z: I.z - x * s + z * c });
+      for (const S of seatsOf(I.it, H.tpl.get(I.id) || I.o)) { const p = W(S.x, S.z);
+        if (S.bed) { const h = W(0, -1), dir = { x: h.x - I.x, z: h.z - I.z }, sides = [W(I.it.w / 2 + .42, 0), W(-I.it.w / 2 - .42, 0), W(0, I.it.d / 2 + .42)], at = sides.find(q => !R.free || R.free(q.x, q.z)) || (R.nearFree ? R.nearFree(sides[0].x, sides[0].z) : sides[0]);
+          for (const q of sides) if (!R.free || R.free(q.x, q.z)) { const sp = addSpot(ctx, q, 'Sleep', () => A.doAct({ kind: 'bed', x: p.x, z: p.z, y: S.y, dir, len: I.it.d - .16, at: q }), 1); if (sp) sp.act2 = 1; } void at; continue; }
+        const f = { x: S.fx * c + S.fz * s, z: -S.fx * s + S.fz * c }, fr = { x: p.x + f.x * .62, z: p.z + f.z * .62 }, open = !R.free || R.free(fr.x, fr.z), at = open ? fr : R.nearFree ? R.nearFree(p.x - f.x * .5, p.z - f.z * .5) : fr;
+        const sp = addSpot(ctx, at, 'Sit down', () => A.doAct({ kind: 'sit', x: p.x, z: p.z, y: S.y, yaw: Math.atan2(f.x, f.z), at, soft: open }), .8); if (sp) sp.act2 = 1; } }
+  }
   function saveLayout(ctx) {
+    if (ctx.host) return;
     const l = L(), keep = (l.deco[ctx.house] || []).filter(r => r[1] !== ctx.fl);
     l.deco[ctx.house] = keep.concat(ctx.items.map(I => [I.id, ctx.fl, r2(I.x), r2(I.z), Math.round(I.r * 1000) / 1000])).slice(0, MAX_ITEMS); A.save(true);
   }
   function addSpot(ctx, at, label, act, r = 1.4) { if (!at) return null; const s = { x: at.x, z: at.z, r, label, act, home: true }; ctx.R.spots = ctx.R.spots || []; ctx.R.spots.push(s); return s; }
   function prep(R, ctx) {
-    if (!R.homeInit) { R.homeInit = true; R.homeG = new THREE.Group(); R.scene.add(R.homeG); if (ctx.kind === 'est') { R.scene.background = new THREE.Color(0xc9dcea); R.camDist = 3.0; } }
+    if (!R.homeInit) { R.homeInit = true; R.homeG = new THREE.Group(); R.scene.add(R.homeG); if (ctx.kind === 'est') { R.scene.background = new THREE.Color(0xc9dcea); R.camDist = 3.0; const b = R.cam; if (b) R.cam = { ...b, x0: b.x0 + .55, x1: b.x1 - .55, z0: b.z0 + .55, z1: b.z1 - .55 }; }   /* the camera stays in front of the curtains */ }
     if (R.grid && !R.homeBase) R.homeBase = R.grid.grid.slice();
     for (const o of [...R.homeG.children]) R.homeG.remove(o);
     R.spots = (R.spots || []).filter(s => !s.home);
@@ -109,16 +139,16 @@ export function createHome(A) {
     if (R.grid && ctx.base) R.grid.grid.set(ctx.base);
     H.cur = ctx; const M = R.marks || {};
     if (ctx.kind === 'est') {
-      IN.dress(R, ctx.info, ctx.fl, L().paint[ctx.house]);
+      IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]);
       R.label = `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
-      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook) { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
-      if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down'), 1.3);
-      if (M.down) addSpot(ctx, M.down, 'Go downstairs', () => enterEst(ctx.p, ctx.fl - 1, 'up'), 1.3);
+      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host) { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
+      if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
+      if (M.down) addSpot(ctx, M.down, 'Go downstairs', () => enterEst(ctx.p, ctx.fl - 1, 'up', ctx.host), 1.3);
     }
-    for (const rec of (L().deco[ctx.house] || [])) if (rec[1] === ctx.fl) spawn(ctx, rec);
-    if (ctx.fl === 0) insideBoxes(ctx);
-    H.ui.arr.hidden = false;
+    for (const rec of (ctx.host ? ctx.host.deco : L().deco[ctx.house] || [])) if (rec[1] === ctx.fl) spawn(ctx, rec);   // a visitor sees the owner's things, never their own
+    if (ctx.fl === 0 && !ctx.host) insideBoxes(ctx);
+    H.ui.arr.hidden = !!R.visit;   // a visitor does not move the host's furniture
   }
   // boxes waiting inside: in front of the door, one beside the other
   function insideBoxes(ctx) {
@@ -136,16 +166,19 @@ export function createHome(A) {
     ctx.R.homeG.remove(B.mesh); const si = ctx.R.spots.indexOf(B.spot); if (si >= 0) ctx.R.spots.splice(si, 1); ctx.boxes.splice(ctx.boxes.indexOf(B), 1);
     A.toast('You open the box. Now put am where you want!', 3); dmStart({ place: id, at: { x: B.x, z: B.z } });
   }
-  async function enterEst(p, fl = 0, at = null) {
+  // the owner moved something while you are there: put their house in order again
+  function hostSet(d) { const c = H.cur; if (!c || !c.host || A.room() !== c.R || c.host.n !== d.n) return; const k = JSON.stringify([d.deco, d.paint]); if (k === c.host.key) return; c.host.deco = d.deco; c.host.paint = d.paint; c.host.key = k; prep(c.R, c); }
+  async function enterEst(p, fl = 0, at = null, host = null) {
     if (A.busy()) return; await Promise.all([loadCat(), loadInt()]).catch(() => {}); const info = H.int && H.int[p.st];
     if (!info) { A.toast('Your house no open now. Try again small time.'); return; }
     const R = await A.intGet(`int_est_${p.st}_${fl}`, fl ? null : 'Opening your house…'); if (!R) return;
     if (DM.on) dmEnd(); const hs = A.houses().find(h => h.id === p.id);
-    const ctx = { kind: 'est', house: p.id, p, st: p.st, fl, info, name: hs ? hs.short : 'Your house' };
+    const ctx = { kind: 'est', house: p.id, p, st: p.st, fl, info, name: host ? `${host.n}'s house (${p.id})` : hs ? hs.short : 'Your house', host };
+    R.visit = host ? host.n : '';
     R.onEnter = () => { R.onEnter = null; prep(R, ctx); };   // (goRoom calls it once the room is yours, under the fade)
-    A.goRoom(R, at || 'door', fl === 0 && !at ? (L().boxes.some(b => b[1] === p.id && b[3] === 'in' && ready(b)) ? 'Welcome home! Your furniture box dey wait for you.' : 'Welcome home!') : null);
+    A.goRoom(R, at || 'door', fl === 0 && !at ? (host ? `Welcome to ${host.n}'s house. Feel at home!` : L().boxes.some(b => b[1] === p.id && b[3] === 'in' && ready(b)) ? 'Welcome home! Your furniture box dey wait for you.' : 'Welcome home!') : null);
   }
-  function enterFlat(R) { Promise.all([loadCat()]).then(() => { if (A.room() !== R) return; if (!R.grid) return; prep(R, { kind: 'flat', house: 'flat', fl: 0, info: null, name: 'Your flat' }); }).catch(() => {}); }
+  function enterFlat(R, host = null) { Promise.all([loadCat()]).then(() => { if (A.room() !== R) return; if (!R.grid) return; prep(R, { kind: 'flat', house: 'flat', fl: 0, info: null, name: 'Your flat', host }); }).catch(() => {}); }
   function leave() { const ctx = H.cur; if (!ctx) return; if (DM.on) dmEnd(); const o = ctx.kind === 'est' ? A.estOut(ctx.p) : null; H.cur = null; H.ui.arr.hidden = true; if (o) A.leaveRoom(o); }
 
   // ---------------------------------------------------------------- design mode
@@ -181,7 +214,7 @@ export function createHome(A) {
     const ctx = H.cur; if (!DM.on) return; DM.on = false; DM.paint = null; DM.undo = null; DM.drag = DM.pan = DM.pinch = null; DM.pts.clear(); select(null);
     if (ctx) { ctx.R.sims = false; for (const w of ctx.R.walls || []) { w.k = 1; w.o.scale.y = 1; w.o.visible = true; } if (ctx.kind === 'flat') hideHigh(ctx, false); restamp(ctx); saveLayout(ctx);
       const P = A.player, k = DM.keep || { x: P.x, z: P.z, yaw: P.yaw }, q = ctx.R.nearFree ? ctx.R.nearFree(k.x, k.z) : k; Object.assign(P, { x: q.x, z: q.z, yaw: k.yaw, speed: 0 }); A.camState.yaw = k.yaw; }
-    const rig = A.rigRoot(); if (rig) rig.visible = true; H.ui.dm.hidden = true; H.ui.arr.hidden = !ctx; document.body.classList.remove('homedm');
+    const rig = A.rigRoot(); if (rig) rig.visible = true; H.ui.dm.hidden = true; H.ui.arr.hidden = !ctx || !!ctx.R.visit; document.body.classList.remove('homedm');
   }
   // the flat has a ceiling and lamps: hidden while you arrange (you look in from above)
   function hideHigh(ctx, on) { if (on) { ctx.hid = []; ctx.R.scene.traverse(o => { if (!o.isMesh || ctx.R.homeG === o.parent || o.userData.home) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); if (bb.min.y > 2.2 && o.visible) { o.visible = false; ctx.hid.push(o); } }); }
@@ -286,6 +319,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
 
   // ---------------------------------------------------------------- every frame (light work)
   function tick(dt) {
+    if (H.cur && !H.cur.acts && !DM.on && H.cur.R && A.room() === H.cur.R) { try { actSpots(H.cur); } catch (e) { H.cur.acts = 1; console.warn('seats', e); } }
     const ctx = H.cur; if (ctx && (A.room() !== ctx.R || A.mode() !== 'interior')) { if (DM.on) dmEnd(); H.cur = null; H.ui.arr.hidden = true; }
     if (H.cur) IN.tick(H.cur.R, dt);
     if ((H.t -= dt) > 0 && !H.dirty) return; H.t = 1;
@@ -370,7 +404,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     return { cats: H.cats.map(k => ({ k, name: CAT_NAME[k] || k })), items: H.cat.map(it => ({ id: it.id, name: it.name, cat: it.cat, shop: it.price, app: appPrice(it), fee: delFee(it), total: appTotal(it), css: px => thumbCss(it, px), w: it.w, d: it.d })),
       houses: houses.map(h => ({ id: h.id, name: h.name, short: h.short })), boxes };
   }
-  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
+  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
     shopItems: () => H.cat, byId: id => H.by[id], thumbCss, appPrice, delFee, appTotal,
     test: w => { const ctx = H.cur; if (w && w.place && ctx) placeNew(w.place, w.at || { ...DM.f }); if (w && w.drag && ctx) { const I = ctx.items[w.drag.i | 0]; if (I && canPlace(ctx, I, w.drag.x, w.drag.z, I.r)) { restamp(ctx, I); Object.assign(I, { x: w.drag.x, z: w.drag.z }); I.o.position.set(I.x, I.o.position.y, I.z); restamp(ctx); saveLayout(ctx); } }
       return { cur: ctx && { house: ctx.house, fl: ctx.fl, items: ctx.items.map(I => [I.id, r2(I.x), r2(I.z), r2(I.r)]), boxes: ctx.boxes.length, spots: (ctx.R.spots || []).filter(s => s.home).map(s => s.label) }, dm: DM.on, sel: DM.sel && DM.sel.id, f: DM.f, out: H.out.length, outAt: H.out[0] ? { x: r2(H.out[0].mesh.position.x), z: r2(H.out[0].mesh.position.z) } : null, cat: H.cat.length,
