@@ -79,7 +79,8 @@ export function createFarm(api) {
   // the settlement gate where the driveway leaves the road, and the farm office beside it
   const kd = Math.hypot(K.x - YC.x, K.z - YC.z);
   const hwR = api.roadHalf(K.x, K.z), SG = W(0, kd - hwR - 2.2), OFFICE = W(-10, kd - hwR - 11.5), OFFICE_RY = ry;
-  const MARKET = api.market();
+  const MARKET = api.market(), MARKET2 = api.market2 ? api.market2() : null, PBUY = [MARKET, MARKET2].filter(Boolean);   // two places buy farm produce
+  const nearBuyer = () => { const p = api.player(); let b = MARKET, bd = 1e9; for (const m of PBUY) { const d = Math.hypot(m.x - p.x, m.z - p.z); if (d < bd) { bd = d; b = m; } } return b; };
 
   // ---------------------------------------------------------------- models
   const M = {}; let ready = false, loading = false, built = false, loadLeft = () => -1;
@@ -158,7 +159,7 @@ export function createFarm(api) {
     mesh('office', OFFICE.x, OFFICE.z, OFFICE_RY); api.addOB(OFFICE.x, OFFICE.z, 1.8, 1.4, -OFFICE_RY, 3);
     { const o = W(-10, kd - hwR - 11.5 + 2.3); api.spot('baba', o.x, o.z, ry, ['talk', 'idle_baba', 'phone']); }
     // the market buyer in town
-    if (MARKET) { mesh('produce', MARKET.x, MARKET.z, MARKET.ry || 0); label('FARM PRODUCE BUYER', 'WE BUY FROM FARMERS', 2.4, .55, MARKET.x, 2.2, MARKET.z, (MARKET.ry || 0), true, '#ffe9a8', '#5a2a0a');
+    for (const MARKET of PBUY) { mesh('produce', MARKET.x, MARKET.z, MARKET.ry || 0); label('FARM PRODUCE BUYER', 'WE BUY FROM FARMERS', 2.4, .55, MARKET.x, 2.2, MARKET.z, (MARKET.ry || 0), true, '#ffe9a8', '#5a2a0a');
       api.spot('mama', MARKET.x + Math.sin((MARKET.ry || 0) + 1.6) * 1.4, MARKET.z + Math.cos((MARKET.ry || 0) + 1.6) * 1.4, MARKET.ry || 0, ['talk', 'argue', 'idle_2']); }
     scenery();
     // the pen's grass tiles
@@ -430,10 +431,10 @@ export function createFarm(api) {
   function sellGate() { const load = { ...S.store }, v = Math.round(valueOf(load) * GATE_RATE); if (!v) { api.toast('Your store is empty.'); return; } S.store = {}; save(); api.addCash(v); S.earned += v; if (api.ev) api.ev('farm_sell'); api.toast(`The middleman paid ${naira(v)} for ${list(load)}. (Cheap, but quick.)`, 3.2); }
   function takeCarry() { if (S.carry) { api.toast('You are already carrying goods. Sell them at the market first.'); return; } if (!stored()) { api.toast('Your store is empty.'); return; }
     const load = {}; let n = 0; for (const k of Object.keys(S.store)) { const t = Math.min(S.store[k], CARRY_CAP - n); if (t > 0) { load[k] = t; S.store[k] -= t; n += t; } }
-    S.carry = load; save(); if (MARKET) api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer', sub: MARKET.name || 'Market' });
+    S.carry = load; save(); const MARKET = nearBuyer(); if (MARKET) api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer', sub: MARKET.name || 'Market' });
     api.toast(`🧺 You carry ${list(load)}. Take am to the produce buyer at ${MARKET ? MARKET.name || 'the market' : 'the market'} (GPS on).`, 3.4); hud(); }
   function sellCarry() { const load = S.carry; if (!load) return; const v = valueOf(load); S.carry = null; save(); api.addCash(v); S.earned += v; if (api.ev) api.ev('farm_sell'); hud(); api.clearGps && api.clearGps();
-    api.toast(`🧺 The buyer paid you ${naira(v)} for ${list(load)}. Full price!`, 3); api.gist('market', { place: MARKET && MARKET.name || 'the market' }); }
+    api.toast(`🧺 The buyer paid you ${naira(v)} for ${list(load)}. Full price!`, 3); api.gist('market', { place: (nearBuyer() || {}).name || 'the market' }); }
   function hireHand() { if (handOn()) { api.toast('Your farmhand is already working.'); return; } if (api.cash() < HAND_PAY) { api.toast(`A farmhand costs ${naira(HAND_PAY)} a day.`); return; }
     api.addCash(-HAND_PAY); S.hand = now() + api.dayMs(); save(); handSpot(); if (built && nearYard()) { const w = W(0, 5.5); pop(w.x, 2.3, w.z, '👨🏾‍🌾', 'MUSA HIRED', GCOL.buy); } api.toast('👨🏾‍🌾 Musa the farmhand starts work: he waters, harvests, milks and collects eggs till tomorrow.', 3.4); }
   const handOn = () => S.hand > now();
@@ -488,7 +489,7 @@ export function createFarm(api) {
     const room2 = LORRY_CAP - loaded(); if (room2 <= 0) { api.toast(`Your lorry is full (${LORRY_CAP}). Drive am go market!`); return; }
     const moved = {}; let n = 0; for (const k of Object.keys(S.store)) { const t = Math.min(S.store[k], room2 - n); if (t > 0) { moved[k] = t; S.store[k] -= t; S.lorry.load[k] = (S.lorry.load[k] || 0) + t; n += t; } }
     save(); flush(); cratesShow(); if (lorry) { const r = lorryRear(); pop(r.x, 2.4, r.z, '📦', `+${n} ON LORRY`, GCOL.buy); }
-    if (MARKET) api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer', sub: MARKET.name || 'Market' });
+    const MARKET = nearBuyer(); if (MARKET) api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer', sub: MARKET.name || 'Market' });
     api.toast(`📦 You packed ${list(moved)} into your lorry (${loaded()}/${LORRY_CAP}). Drive to the produce buyer at ${MARKET && MARKET.name || 'the market'} (GPS on).`, 3.6); api.guide && api.guide('farm_lorry'); }
   function sellLorry() { const load = S.lorry.load, v = valueOf(load); if (!v) return; const what = list(load); S.lorry.load = {}; save(); flush(); cratesShow(); api.addCash(v); S.earned += v; if (api.ev) api.ev('farm_sell'); api.clearGps && api.clearGps();
     api.toast(`🚚 The buyer bought your whole lorry load: ${what}. ${naira(v)} for you, full price!`, 3.6); api.gist('market', { place: MARKET && MARKET.name || 'the market' }); }
@@ -530,8 +531,8 @@ export function createFarm(api) {
   function findHere() {
     const p = api.player(); here = null; if (!built) return;
     if (!api.walking() || WORK) return;
-    if (MARKET && loaded() && near(p, MARKET.x, MARKET.z, 8) && lorryNear(MARKET, 40)) { here = { t: `Sell your lorry load to the buyer (${naira(valueOf(S.lorry.load))})`, act: sellLorry }; return; }
-    if (MARKET && S.carry && near(p, MARKET.x, MARKET.z, 6)) { here = { t: `Sell your farm produce (${naira(valueOf(S.carry))})`, act: sellCarry }; return; }
+    for (const MARKET of PBUY) if (loaded() && near(p, MARKET.x, MARKET.z, 8) && lorryNear(MARKET, 40)) { here = { t: `Sell your lorry load to the buyer (${naira(valueOf(S.lorry.load))})`, act: sellLorry }; return; }
+    for (const MARKET of PBUY) if (S.carry && near(p, MARKET.x, MARKET.z, 6)) { here = { t: `Sell your farm produce (${naira(valueOf(S.carry))})`, act: sellCarry }; return; }
     if (S.got && lorry && api.lorryAlive(lorry) && Math.hypot(lorry.x - YC.x, lorry.z - YC.z) < kd + 25) { const r = lorryRear();
       if (near(p, r.x, r.z, 2.4)) { here = { t: stored() ? `Pack your produce onto the lorry (${Math.min(stored(), LORRY_CAP - loaded())}) · lorry ${loaded()}/${LORRY_CAP}` : `Your lorry · ${loaded() ? list(S.lorry.load) : 'empty'}`, act: () => stored() && loaded() < LORRY_CAP ? work('pack', r.x, r.z, packLorry) : stored() ? packLorry() : api.toast(loaded() ? 'Drive your lorry to the produce buyer and sell the load.' : 'Pick milk and eggs, harvest crops, then pack them onto the lorry here.', 2.6) }; return; } }
     { const h = npcHere(p); if (h) { here = h; return; } }

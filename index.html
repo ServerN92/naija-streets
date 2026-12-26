@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="6bc6161686">
+<meta name="ns-build" content="5426bac455">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -322,6 +322,10 @@ body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJ
 .sh-buy.locked{background:#3a3f48;color:#ffd54a}
 .cash{font-family:var(--fd);font-size:15px;color:#7ee2a0;text-shadow:0 1px 3px #000;transition:color .2s}.cash.up{color:#b6ffcb}.cash.down{color:#ff9b8a}
 .weap{background:rgba(12,14,18,.6);border:1px solid var(--line);border-radius:999px;color:var(--cream);font-weight:700;font-size:13px;padding:4px 10px;min-height:30px}
+.hvig{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(120,0,0,.35) 75%,rgba(90,0,0,.85) 100%)}
+.hitm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:3;opacity:0;color:#fff;background:linear-gradient(45deg,transparent 46%,currentColor 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,currentColor 46% 54%,transparent 54%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px);filter:drop-shadow(0 0 1px #000)}
+.hitm.on{opacity:1}.hitm.head{color:#ffd54a}.hitm.kill{color:#ff2b1c;scale:1.35}
+.harc{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;pointer-events:none;z-index:3;border-radius:50%;background:conic-gradient(from -24deg,transparent 0,rgba(225,20,10,.95) 24deg,transparent 48deg);-webkit-mask:radial-gradient(circle,transparent 98px,#000 100px 113px,transparent 115px);mask:radial-gradient(circle,transparent 98px,#000 100px 113px,transparent 115px)}
 .xhair{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:3;background:radial-gradient(circle,#fff 0 2px,transparent 3px),linear-gradient(#fff,#fff) center/2px 7px no-repeat,linear-gradient(90deg,#fff,#fff) center/7px 2px no-repeat;opacity:.85;filter:drop-shadow(0 0 2px #000)}
 .shop{right:auto;left:calc(18px + var(--sl));width:min(330px,calc(100vw - 36px));z-index:6}
 .sh-row i.sh-ic{flex:none;width:52px;height:52px;border-radius:10px;background-color:#2a2622;order:-1}
@@ -610,6 +614,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
   <div class="lookhint" id="lookhint" hidden>Click the city to look around with your mouse</div>
   <div id="phone" hidden role="dialog" aria-label="Your phone"><button type="button" id="phClose" aria-label="Put the phone away">✕</button></div>
   <div class="xhair" id="xhair" hidden></div>
+  <div class="hvig" id="hvig" aria-hidden="true"></div><div class="hitm" id="hitm" aria-hidden="true"></div><div class="harc" hidden></div><div class="harc" hidden></div><div class="harc" hidden></div>
   <div class="panel shop" id="shop" hidden role="dialog" aria-label="Black market">
     <h2>OGA SHEGE · BLACK MARKET</h2>
     <p class="note" style="margin:0" id="shopCash"></p>
@@ -910,7 +915,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=6bc6161686"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=5426bac455"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
