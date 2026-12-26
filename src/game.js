@@ -13,34 +13,34 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=e7eee6451a';
-import * as C2 from './char2.js?v=e7eee6451a';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=e7eee6451a';
-import { createPhone } from './phone.js?v=e7eee6451a';
-import { createGuide } from './guide.js?v=e7eee6451a';
+import * as CLOCK from './clock.js?v=52dec54696';
+import * as C2 from './char2.js?v=52dec54696';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=52dec54696';
+import { createPhone } from './phone.js?v=52dec54696';
+import { createGuide } from './guide.js?v=52dec54696';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=e7eee6451a';
-import { createHair } from './hair.js?v=e7eee6451a';
-import { createFaces } from './face.js?v=e7eee6451a';
-import { createHome } from './home.js?v=e7eee6451a';
-import * as INTERIOR from './interior.js?v=e7eee6451a';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=e7eee6451a';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=e7eee6451a';
-import { createWorkRooms } from './work.js?v=e7eee6451a';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=e7eee6451a';
-import { createFarm } from './farm.js?v=e7eee6451a';
-import { createAnimals } from './animals.js?v=e7eee6451a';
-import { createNature } from './nature.js?v=e7eee6451a';
-import { createWetBridge } from './wet.js?v=e7eee6451a';
-import { createBusiness } from './business.js?v=e7eee6451a';
-import { createOnline } from './online.js?v=e7eee6451a';
-import { createPolice } from './police.js?v=e7eee6451a';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=e7eee6451a';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=e7eee6451a';
+import { createFootball } from './football.js?v=52dec54696';
+import { createHair } from './hair.js?v=52dec54696';
+import { createFaces } from './face.js?v=52dec54696';
+import { createHome } from './home.js?v=52dec54696';
+import * as INTERIOR from './interior.js?v=52dec54696';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=52dec54696';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=52dec54696';
+import { createWorkRooms } from './work.js?v=52dec54696';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=52dec54696';
+import { createFarm } from './farm.js?v=52dec54696';
+import { createAnimals } from './animals.js?v=52dec54696';
+import { createNature } from './nature.js?v=52dec54696';
+import { createWetBridge } from './wet.js?v=52dec54696';
+import { createBusiness } from './business.js?v=52dec54696';
+import { createOnline } from './online.js?v=52dec54696';
+import { createPolice } from './police.js?v=52dec54696';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=52dec54696';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=52dec54696';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='e7eee6451a';
+const BUILD='52dec54696';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
