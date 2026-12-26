@@ -100,10 +100,16 @@ function relOk(r, now) {
   return { id: r.id, love: Math.round(c(r.love, 0, 100) * 10) / 10, since: c(r.since, 0, 1e8) | 0, dates: c(r.dates, 0, 1e5) | 0, last: Math.round(c(r.last, 0, now + 6e4)), ask };
 }
 function relNoOk(o) { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 12)) if (/^[a-z]{2,12}$/.test(k) && Number.isFinite(+v)) out[k] = (+v) | 0; return out; }
+// the house you were inside when you left, and whose (the game checks again that you may go in)
+function inOk(q) {
+  if (!q || typeof q !== 'object' || typeof q.k !== 'string' || !/^(flat|face|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null;
+  const c = (v, m) => Math.round(Math.min(m, Math.max(-m, +v || 0)) * 100) / 100;
+  return { k: q.k, n: typeof q.n === 'string' && /^[\w .'-]{1,32}$/.test(q.n) ? q.n : '', x: c(q.x, 99), z: c(q.z, 99), r: c(q.r, 7) };
+}
 function posOk(p, now) {
   if (!p || typeof p !== 'object' || Array.isArray(p) || !Number.isFinite(p.x) || !Number.isFinite(p.z)) return null;
   const c = (v, lo, hi) => Math.min(hi, Math.max(lo, +v || 0));
-  return { x: Math.round(c(p.x, -9000, 9000) * 10) / 10, z: Math.round(c(p.z, -9000, 9000) * 10) / 10, r: Math.round(c(p.r, -7, 7) * 100) / 100, t: Math.round(c(p.t, 0, now + 60000)), st: c(p.st, 0, 5) | 0, car: p.car ? 1 : 0 };
+  return { x: Math.round(c(p.x, -9000, 9000) * 10) / 10, z: Math.round(c(p.z, -9000, 9000) * 10) / 10, r: Math.round(c(p.r, -7, 7) * 100) / 100, t: Math.round(c(p.t, 0, now + 60000)), st: c(p.st, 0, 5) | 0, car: p.car ? 1 : 0, hp: c(p.hp || 100, 1, 100) | 0, in: inOk(p.in) };
 }
 function jpOk(j) {
   const o = {}; if (!j || typeof j !== 'object' || Array.isArray(j)) return o;

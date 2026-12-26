@@ -147,9 +147,9 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function leaveWorld(C) {
     if (!C.user) return;
     flushCash(C);
-    const uid = C.user.id; let gone = false;
+    const uid = C.user.id, nm = C.user.name, hm = (C.p && C.p.hm) || ''; let gone = false;
     if (online.get(uid) === C) { online.delete(uid); gone = true; }
-    C.user = null; if (gone) { friends.bye(uid); visits.bye(uid); } C.p = null; C.seen = null;
+    C.user = null; if (gone) { friends.bye(uid); visits.bye(uid, nm, hm); } C.p = null; C.seen = null;
   }
 
   async function register(C, m) {

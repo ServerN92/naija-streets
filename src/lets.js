@@ -227,5 +227,5 @@ export function createLetRooms(A) {
     K.at(0, -.35, 0, k => S.wc(k, '#d9d3c4')); K.cyl(mat('#d9d6cc'), .045, .045, 2.7, w / 2 + .1, 0, -d / 2 + .1, 8); K.cyl(mat('#2c5a8a', { roughness: .5 }), .28, .28, .85, -w / 2 - .42, 0, .1, 18); K.cyl(mat('#5d8a96', { roughness: .1 }), .26, .26, .01, -w / 2 - .42, .82, .1, 18); K.at(-w / 2 - .35, .65, 0, k => S.bucket(k, '#c23b35'));
     return K.done();
   }
-  return { build, outhouse, parts: { THREE, Kit, S, FLOORS, H, T, frame, mat, tmat, tex, tiles, noise, cloth, wallPaint, shade, pick, assemble } };
+  return { build, outhouse, parts: { THREE, Kit, S, FLOORS, H, T, frame, mat, tmat, tex, tiles, noise, cloth, wallPaint, shade, pick, assemble, piece } };
 }
