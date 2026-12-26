@@ -13,36 +13,37 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=ce715615d2';
-import * as C2 from './char2.js?v=ce715615d2';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ce715615d2';
-import { createPhone } from './phone.js?v=ce715615d2';
-import { createGuide } from './guide.js?v=ce715615d2';
+import * as CLOCK from './clock.js?v=b7e5e28fb7';
+import * as C2 from './char2.js?v=b7e5e28fb7';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b7e5e28fb7';
+import { createPhone } from './phone.js?v=b7e5e28fb7';
+import { createGuide } from './guide.js?v=b7e5e28fb7';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=ce715615d2';
-import { createHair } from './hair.js?v=ce715615d2';
-import { createFaces } from './face.js?v=ce715615d2';
-import { createHome } from './home.js?v=ce715615d2';
-import * as INTERIOR from './interior.js?v=ce715615d2';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=ce715615d2';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=ce715615d2';
-import { createWorkRooms } from './work.js?v=ce715615d2';
-import { createHomeRooms } from './homes.js?v=ce715615d2';
-import { createLounge, LOUNGE } from './lounge.js?v=ce715615d2';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=ce715615d2';
-import { createFarm } from './farm.js?v=ce715615d2';
-import { createAnimals } from './animals.js?v=ce715615d2';
-import { createNature } from './nature.js?v=ce715615d2';
-import { createBusiness } from './business.js?v=ce715615d2';
-import { createOnline } from './online.js?v=ce715615d2';
-import { createPolice } from './police.js?v=ce715615d2';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ce715615d2';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ce715615d2';
+import { createFootball } from './football.js?v=b7e5e28fb7';
+import { createHair } from './hair.js?v=b7e5e28fb7';
+import { createFaces } from './face.js?v=b7e5e28fb7';
+import { createHome } from './home.js?v=b7e5e28fb7';
+import * as INTERIOR from './interior.js?v=b7e5e28fb7';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=b7e5e28fb7';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=b7e5e28fb7';
+import { createWorkRooms } from './work.js?v=b7e5e28fb7';
+import { createHomeRooms } from './homes.js?v=b7e5e28fb7';
+import { createLounge, LOUNGE } from './lounge.js?v=b7e5e28fb7';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=b7e5e28fb7';
+import { createFarm } from './farm.js?v=b7e5e28fb7';
+import { createAnimals } from './animals.js?v=b7e5e28fb7';
+import { createNature } from './nature.js?v=b7e5e28fb7';
+import { createBusiness } from './business.js?v=b7e5e28fb7';
+import { createOnline } from './online.js?v=b7e5e28fb7';
+import { createPolice } from './police.js?v=b7e5e28fb7';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b7e5e28fb7';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b7e5e28fb7';
+import { createHomeLife } from './homelife.js?v=b7e5e28fb7';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='ce715615d2';
-import { createWetBridge } from './wet.js?v=ce715615d2';
+const BUILD='b7e5e28fb7';
+import { createWetBridge } from './wet.js?v=b7e5e28fb7';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -4202,9 +4203,10 @@ function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ cons
   if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.1:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
     if(T0-camState.last>1.0){ const want=Math.atan2(Math.cos(v.h),-Math.sin(v.h)), k=Math.abs(drive.speed)>1?2.6:.6; camState.yaw=lerpA(camState.yaw,want,1-Math.exp(-k*dt)); camState.pitch+=(.2-camState.pitch)*(1-Math.exp(-2*dt)); } }
   else { camFollow(dt); _t.set(player.x+FIGHT.cx,player.y+(WARD.open?1.02:HL.act?HL.act.camH:CB.act&&CB.act.camH?CB.act.camH:1.55-.42*CR.w-.5*CR.pw),player.z+FIGHT.cz); dist=WARD.open?2.3:mode==='interior'?ROOM.camDist:gunOut()&&ARMS.aim?2.1:4.3; }
+  const look=mode==='interior'&&!WARD.open&&HL.act&&!HL.act.leaving&&HL.act.look; if(look){ _t.copy(look); dist=HL.act.camD; }   // cooking and sleeping are seen from their best side
   const sims=mode==='interior'&&ROOM.sims&&!WARD.open; if(sims){ _t.y=player.y+.9; camState.pitch=clamp(camState.pitch,.55,1.2); }   // the Sims view: high, looking down; the walls in the way drop
   dist*=camState.zoom; const cp=Math.cos(camState.pitch); _d.set(-Math.sin(camState.yaw)*cp,Math.sin(camState.pitch),-Math.cos(camState.yaw)*cp);
-  if(mode!=='drive'&&!sims){ let side=gunOut()&&ARMS.aim?.6:.35;   // over the shoulder; with the wardrobe open, you stand in the clear part of the screen
+  if(mode!=='drive'&&!sims&&!look){ let side=gunOut()&&ARMS.aim?.6:.35;   // over the shoulder; with the wardrobe open, you stand in the clear part of the screen
     if(WARD.open) side=-(WARD.px/2)/(innerWidth/2)*Math.tan(camera.fov*Math.PI/360)*camera.aspect*camState.dist;
     _t.x+=-Math.cos(camState.yaw)*side; _t.z+=Math.sin(camState.yaw)*side; }
   let d=dist; if(mode!=='interior'){ d=Math.max(.7,Math.min(d,rayDist(_t,_d,dist)-.3)); } else if(ROOM.camHit) d=Math.max(.35,Math.min(d,ROOM.camHit(_t,_d,dist)-.2));
@@ -6908,6 +6910,8 @@ const LOOK_LIST=[
    dining table, the shower, the bed, the soundbar and the bucket. Walk up and press E. Moving again (or E) stands you up.
    Moves: the real Mixamo ones when they are in moves2.glb (v2_sit, v2_eat…), else poses made in code (src/char2.js POSES). */
 const HL={act:null,music:null,tv:0,tvT:0,food:0,broom:null,dirt:[],fx:null,clips:null,clipsFor:null,danceI:0};
+// hands that really reach the pot, the plate and the bed (src/homelife.js)
+let HLF=null; const HLIFE=()=>HLF||(HLF=createHomeLife({THREE,C2,body:()=>({obj:hero.cObj,rest:hero.rest,root:rig.root}),info:()=>homeClips().info,room:()=>ROOM.scene||INT.scene,free:(x,z)=>{ const f=ROOM.free||INT.free; return f?!!f(x,z):true; }}));
 function homeSpots(H){ const {named,boxOf,facing,free,nearFree,parts}=H, V=THREE.Vector3, out={spots:[],free,nearFree};
   // feel the furniture: how high the cushion is under you, and where the backrest is behind you
   const ray=new THREE.Raycaster(), side=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}), near=(x,z,r)=>(parts||[]).filter(p=>p.bb.min.x<x+r&&p.bb.max.x>x-r&&p.bb.min.z<z+r&&p.bb.max.z>z-r&&!/^(Floor|Rug|Ceiling|Wall)/i.test(p.name)).map(p=>p.mesh||(p.mesh=new THREE.Mesh(p.geo,side)));
@@ -6937,7 +6941,7 @@ function homeSpots(H){ const {named,boxOf,facing,free,nearFree,parts}=H, V=THREE
   // the cooker and its pot
   const ck=bb(/^Cooker_(Top|Body)$/); if(ok(ck)){ const f=facing(ck), c=f.c, q=nearFree(c.x+f.n.x*(f.d+.36),c.z+f.n.z*(f.d+.36));
     out.spots.push({kind:'cook',x:q.x,z:q.z,y:0,yaw:Math.atan2(-f.n.x,-f.n.z),at:q,r:.75});
-    const pot=bb(/^Pot_Jollof$/); out.pot=ok(pot)?ctr(pot):new V(c.x,ck.max.y+.1,c.z); out.potTop=ok(pot)?pot.max.y:ck.max.y+.15; out.burnY=bb(/^Cooker_Top$/).max.y||ck.max.y; }
+    const pot=bb(/^Pot_Jollof$/); out.pot=ok(pot)?ctr(pot):new V(c.x,ck.max.y+.1,c.z); out.potTop=ok(pot)?pot.max.y:ck.max.y+.15; out.potR=ok(pot)?Math.max(size(pot).x,size(pot).z)/2:.12; out.burnY=bb(/^Cooker_Top$/).max.y||ck.max.y; }
   // the shower: you stand in the middle, facing out through the glass
   const sm=bb(/^Shower_Metal$/), sh=ok(sm)?sm:bb(/^Shower_(Tray|Screen)$/); if(ok(sh)){ const c=ctr(sh), scr=bb(/^Shower_Screen$/); let n=facing(sh).n.clone();
     if(ok(scr)){ const d=ctr(scr).sub(c); d.y=0; n=Math.abs(d.x)>Math.abs(d.z)?new V(Math.sign(d.x),0,0):new V(0,0,Math.sign(d.z)); }
@@ -7210,7 +7214,7 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
   if(s.kind==='music'){ const on=!HL.music; homeMusic(on); toast(on?mpick(['Music don start! Press E anywhere to dance.','Afrobeat dey play. Shake body!']):'Music off'); return; }
   if(s.kind==='clean'){ if(HL.broom){ dropProp(HL.broom); HL.broom=null; toast('Broom don go back'); return; }
     if(!HL.dirt.length){ toast('Your house clean well well already'); return; } HL.broom=F.broom; holdProp(HL.broom,'Right',[0,.05,.02],[0,0,0]); toast(`Sweep the dirty spots: ${HL.dirt.length} to go`,3.5); return; }
-  if(s.kind==='cook'){ if(HL.food) return; if(!HL.dish) return void cookMenu(k=>{ HL.dish=k; homeStart(s); }); }
+  if(s.kind==='cook'&&s.live) HL.dish=s.live; else if(s.kind==='cook'){ if(HL.food) return; if(!HL.dish) return void cookMenu(k=>{ HL.dish=k; homeStart(s); }); }
   if(HL.broom){ dropProp(HL.broom); HL.broom=null; }
   if(s.kind==='bed'&&C.sleep.name!=='home_sleep'&&!s.tried){ s.tried=1; moves5().then(M=>{ C.sleep=sleepClip(M,C.info)||C.sleep; }).catch(()=>{}).then(()=>{ if(!HL.act&&mode==='interior') homeStart(s); s.tried=0; }); return; }   // the sleep move comes in the first time
   heroQuiet(); if(PHONE.open) closePhone();
@@ -7223,36 +7227,36 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
       A.lift=s.y+.09-m.hips.y; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=Math.max(.6,m.head.y+A.lift-.12); }
     if(s.kind==='tv'){ HL.tv=1; if(HL.fx.tv) HL.fx.tv.ch=Math.floor(Math.random()*3); }
     if(eat){ const tb=R.table, p=new THREE.Vector3(s.x+s.n.x*.42,tb?tb.max.y+.012:.78,s.z+s.n.z*.42); if(tb){ p.x=clamp(p.x,tb.min.x+.15,tb.max.x-.15); p.z=clamp(p.z,tb.min.z+.15,tb.max.z-.15); }
-      F.plate.position.copy(p); F.plate.children[1].material.color.setHex(DISHES[HL.food].c); F.plate.visible=true; holdProp(F.spoon,'Right',[0,.05,.02],[1.2,0,0]); A.eatT=0; A.prompt=()=>A.eatT<10?`Eating… ${Math.round(A.eatT*10)}%`:'Stand up'; } }
-  else if(s.kind==='cook'){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; holdProp(F.spoon,'Right',[0,.05,.02],[1.4,0,0]); A.cookT=0; homeLoop('fry',true); A.prompt=()=>`Cooking ${DISHES[HL.dish||'jollof'].n.toLowerCase()}… ${Math.round(A.cookT/14*100)}%`; }
+      HLIFE().eat(A,{dish:HL.food,at:p,T:10}); A.eatT=0; A.prompt=()=>A.eatT<10?`Eating… ${Math.round(A.eatT*10)}%`:'Stand up'; } }
+  else if(s.kind==='cook'){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; { const d=HL.dish||'jollof', W=s.W, r=W?.13:clamp(R.potR+.012,.12,.17), y=W?W.y+.045:R.burnY+.018; HLIFE().cook(A,W?{x:W.x,y,z:W.z,r,h:.15,dish:d,ring:true,table:W.table,burn:W.y+.008}:{x:R.pot.x,y,z:R.pot.z,r,h:R.potTop+.02-y,dish:d,burn:R.burnY}); } A.cookT=0; homeLoop('fry',true); A.prompt=()=>`Cooking ${DISHES[HL.dish||'jollof'].n.toLowerCase()}… ${Math.round(A.cookT/14*100)}%`; }
   else if(s.kind==='bath'){ clip=C.bath; A.p1=new THREE.Vector3(s.x,s.y,s.z); A.camH=1.35; A.fade=true; A.bathT=0; A.prompt=()=>A.bathT<12?`Bathing… ${Math.round(A.bathT/12*100)}%`:'Come out'; }
   else if(s.kind==='bed'){ clip=C.sleep; const m=homeMeasure(clip,Math.min(.5,clip.duration*.3)), a=new THREE.Vector3(m.head.x-m.hips.x,0,m.head.z-m.hips.z);
     const d=s.dir, yaw=Math.atan2(d.x,d.z)-Math.atan2(a.x,a.z), cs=Math.cos(yaw), sn=Math.sin(yaw), u=[1e9,-1e9], v=[1e9,-1e9];
     for(const q of m.pts){ const x=q.x*cs+q.z*sn, z=-q.x*sn+q.z*cs, au=x*d.x+z*d.z, av=x*d.z-z*d.x; u[0]=Math.min(u[0],au); u[1]=Math.max(u[1],au); v[0]=Math.min(v[0],av); v[1]=Math.max(v[1],av); }
     const hx=m.head.x*cs+m.head.z*sn, hz=-m.head.x*sn+m.head.z*cs, hu=hx*d.x+hz*d.z, L=(s.len||2)/2;
     let ou=L-.3-hu; ou=Math.max(ou,-L+.04-u[0]); const ov=-(v[0]+v[1])/2;   // head on the pillow, feet on the bed, body in the middle
-    A.yaw=yaw; A.p1=new THREE.Vector3(s.x+d.x*ou+d.z*ov,s.y-(clip.name==='home_sleep'?m.hips.y-.1:m.lo-.06),s.z+d.z*ou-d.x*ov); A.camH=s.y+.35; A.fade=true; A.sleepT=0; A.prompt=()=>A.sleepT<4?'Sleeping… Zzz':'Get up'; }
+    A.net={r:yaw}; const np=new THREE.Vector3(s.x+d.x*ou+d.z*ov,s.y-(clip.name==='home_sleep'?m.hips.y-.1:m.lo-.06),s.z+d.z*ou-d.x*ov); Object.assign(A.net,{x:np.x,y:np.y,z:np.z}); A.p0=new THREE.Vector3(player.x,player.y,player.z); A.y0=player.yaw; clip=C.sit; HLIFE().bed(A,s); A.p1=A.p0.clone(); A.yaw=HLIFE().S.yo; A.camH=s.y+.45; A.sleepT=0; A.prompt=()=>{ const Z=HLIFE().S; return !Z||Z.ph==='go'||Z.ph==='in'?'Going to bed…':Z.ph==='up'||Z.ph==='done'?'Waking up…':A.sleepT<4?'Sleeping… Zzz':'Wake up'; }; }
   else if(s.kind==='dance'){ const list=C.dance; if(!list.length){ toast('No dance moves yet'); return; } clip=list[HL.danceI++%list.length]; A.p1=new THREE.Vector3(player.x,0,player.z); A.yaw=player.yaw; A.camH=1.3; A.at={x:player.x,z:player.z}; A.danceT=0; }
   if(!clip) return;
   A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.action.setEffectiveWeight(0); A.clip=clip; if(A.seq){ A.action.setLoop(THREE.LoopOnce,1); A.action.clampWhenFinished=true; }
   A.p0=new THREE.Vector3(player.x,player.y,player.z); A.y0=player.yaw; HL.act=A;
   const CAMY={tv:.95,cook:.75,bath:Math.PI,bed:Math.PI+.9,dance:Math.PI+.3};   // where the camera looks from: beside you to the TV and the pot, in front for the rest
-  const front=()=>{ camState.yaw=A.yaw+(CAMY[s.kind]!==undefined?CAMY[s.kind]:Math.PI+.55); camState.pitch=s.kind==='bed'?.55:s.kind==='cook'?.32:.18; camState.last=T0; };
+  const front=()=>{ camState.yaw=A.yaw+(CAMY[s.kind]!==undefined?CAMY[s.kind]:Math.PI+.55); camState.pitch=s.kind==='bed'?.55:s.kind==='cook'?.32:.18; if(A.look){ camState.yaw=A.camYaw; camState.pitch=A.camPitch; } camState.last=T0; };
   if(A.fade){ const go=()=>fadeSwap(()=>{ if(HL.act!==A) return; A.t=1; A.faded=true; rig.root.position.copy(A.p1); rig.root.rotation.y=A.yaw; A.action.setEffectiveWeight(1); for(const k of ['idle','walk','walk2','run']) if(hero.act[k]) hero.act[k].setEffectiveWeight(0); front();
       if(s.kind==='bath'){ homeLoop('shower',true); bathUndress(A.bathB,true); } });
     if(s.kind==='bath'){ const pr=A.prompt; A.prompt=()=>'Getting ready…'; bathBody().then(B=>{ if(HL.act!==A) return; A.bathB=B; A.prompt=pr; go(); }).catch(e=>{ console.warn('bath',e); A.prompt=pr; go(); }); } else go(); }
   else front(); }
 function seqTo(A,clip,seq){ if(A.prev) A.prev.stop(); A.prev=A.action; A.xf=0; A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.clip=clip; A.seq=seq; A.xs=0;
   if(seq!=='loop'){ A.action.setLoop(THREE.LoopOnce,1); A.action.clampWhenFinished=true; } else A.action.setLoop(THREE.LoopRepeat,Infinity); }
-function homeStop(){ const A=HL.act; if(!A||A.leaving) return;
+function homeStop(){ const A=HL.act; if(!A||A.leaving) return; if(A.ask&&A.ask()) return;   // in bed: sit up first
   if(A.seq==='in'&&A.action.time<.45){ A.seq=null; A.p1=rig.root.position.clone().setY(0); A.at={x:A.p0.x,z:A.p0.z}; A.leaving=true; A.lt=0; homeFinish(A); return; }   // changed your mind straight away: just stay standing
   if(A.seq){ if(A.seq!=='out'){ const C=homeClips(); dropProp(HL.fx.spoon); if(!HL.food) HL.fx.plate.visible=false; seqTo(A,C.sitOut,'out'); } return; }   // stand up first; you are free when it ends
   A.leaving=true; A.lt=0; homeFinish(A); }
 function homeFinish(A){
-  const done=()=>{ const F=HL.fx; A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
+  const done=()=>{ const F=HL.fx; if(A.chop) A.chop(); HLIFE().end(); A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
     if(A.kind==='tv') HL.tvT=8; if(A.kind==='cook') HL.dish=null;
     const R=ROOM===INT?INT.home:ROOM, q=R&&R.nearFree&&!(ROOM.free||INT.free)(A.at.x,A.at.z)?R.nearFree(A.at.x,A.at.z):A.at;   // never left standing inside the furniture
-    Object.assign(player,{x:q.x,z:q.z,y:0,speed:0}); player.yaw=A.kind==='dance'?A.yaw:A.kind==='bed'?player.yaw:A.yaw+Math.PI*(A.kind==='bath'?0:0); rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw;
+    Object.assign(player,{x:q.x,z:q.z,y:0,speed:0}); player.yaw=A.kind==='dance'?A.yaw:A.kind==='bed'?rig.root.rotation.y:A.yaw+Math.PI*(A.kind==='bath'?0:0); rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw;
     hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); HL.act=null; camState.pitch=.22; };
   if(A.fade) fadeSwap(done); else A.doneSoon=done; }
 
@@ -7283,22 +7287,25 @@ function updateHomeAct(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.lea
   if(A.seq&&!A.leaving){ const end=A.action.time>=A.clip.duration-.04;
     if(A.seq==='in'&&end) seqTo(A,A.loopClip,'loop');
     else if(A.seq==='out'&&end){ A.at={x:rig.root.position.x,z:rig.root.position.z}; A.leaving=true; A.lt=0; homeFinish(A); } }   // stood up: you are where you got up
-  if(A.leaving&&!A.fade&&!A.seq){ rig.root.position.lerpVectors(A.p1,new THREE.Vector3(A.at.x,0,A.at.z),Math.min(1,A.lt/.3)); } else if(!A.fade||A.t<1){ rig.root.position.lerpVectors(A.p0,A.p1,e); } else rig.root.position.copy(A.p1);
-  rig.root.rotation.y=A.fade?A.yaw:lerpA(A.y0,A.yaw,e);
-  for(const n of ['idle','walk','walk2','run','text','phone','fight_idle']){ const a=hero.act[n]; if(a) a.setEffectiveWeight(n==='idle'?1-wa:0); }
+  if(A.own){} else if(A.leaving&&!A.fade&&!A.seq){ rig.root.position.lerpVectors(A.p1,new THREE.Vector3(A.at.x,0,A.at.z),Math.min(1,A.lt/.3)); } else if(!A.fade||A.t<1){ rig.root.position.lerpVectors(A.p0,A.p1,e); } else rig.root.position.copy(A.p1);
+  if(!A.own) rig.root.rotation.y=A.fade?A.yaw:lerpA(A.y0,A.yaw,e); else wa=0;
+  for(const n of ['idle','walk','walk2','run','text','phone','fight_idle']){ const a=hero.act[n]; if(a) a.setEffectiveWeight(n==='idle'?(A.own?1-(A.walk||0):1-wa):n==='walk'&&A.own?A.walk||0:0); }
   if(A.prev){ A.xf+=dt/(A.xs||.25); if(A.xf>=1){ A.prev.stop(); A.prev=null; } else A.prev.setEffectiveWeight(wa*(1-A.xf)); } A.action.setEffectiveWeight(wa*(A.prev?Math.min(1,A.xf):1));
   player.x=rig.root.position.x; player.z=rig.root.position.z; player.y=0; player.speed=0;
-  hero.mixer.update(dt); if(A.lift!==undefined) seatLegs(A); phoneInHand(); heroWeapon();
+  hero.mixer.update(dt); if(A.lift!==undefined) seatLegs(A); if(A.post) A.post(dt); phoneInHand(); heroWeapon();
   // what each thing does over time
-  if(A.kind==='dine'&&HL.food&&!A.leaving){ A.eatT+=dt; if(A.eatT>=10){ const DH=DISHES[HL.food]; HL.food=0; F.plate.visible=false; dropProp(F.spoon); FIGHT.hp=Math.min(100,FIGHT.hp+DH.hp); careEat(DH.k); toast(mpick([`Belle don full! That ${DH.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.5);
+  if(A.kind==='dine'&&HL.food&&!A.leaving){ A.eatT+=dt; if(A.eatT>=10){ const DH=DISHES[HL.food]; HL.food=0; if(HLIFE().S) HLIFE().S.off=true; FIGHT.hp=Math.min(100,FIGHT.hp+DH.hp); careEat(DH.k); toast(mpick([`Belle don full! That ${DH.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.5);
       const C=homeClips(); if(C.sitIn){ const was=A.seq; seqTo(A,C.sitLoop,'loop'); if(!was) A.seq=null; } else { A.action.stop(); A.action=hero.mixer.clipAction(C.sit); A.action.reset().play(); } A.prompt=null; } }   // done eating: just sit
-  if(A.kind==='cook'&&!A.leaving){ A.cookT+=dt; const R=INT.home; if(F.fire){ F.fire.visible=true; F.fire.children.forEach((m,i)=>{ m.scale.y=.7+Math.random()*.7; }); } if(F.fireL) F.fireL.intensity=1.2+Math.random()*.6;
-    steamAt({x:R.pot.x,y:R.potTop,z:R.pot.z,w:.12,h:.7,s0:.12,s1:.4,a:.35},dt,.6);
-    if(A.cookT>=14){ HL.food=HL.dish; cookUse(HL.dish); toast(`${DISHES[HL.food].n} don ready! Go chop am for the dining table.`,4); homeStop(); } }
+  if(A.kind==='cook'&&!A.leaving){ A.cookT+=dt;
+    if(A.cookT>=14&&!A.s.live){ HL.food=HL.dish; cookUse(HL.dish); toast(`${DISHES[HL.food].n} don ready! Go chop am for the dining table.`,4); homeStop(); }
+    else if(A.cookT>=14&&!A.chop&&!A.ate){ const k=A.s.live, D=DISHES[k]; cookUse(k); homeLoop('fry',false); HLIFE().eat(A,{dish:k,T:9,keep:true}); toast(`${D.n} don ready! Chop am hot hot.`,2.6); A.prompt=()=>`Eating… ${Math.min(100,Math.round((A.cookT-14)/9*100))}%`;   // no dining table here: you eat standing
+      A.chop=()=>{ A.chop=null; A.ate=1; FIGHT.hp=Math.min(100,FIGHT.hp+D.hp); careEat(D.k); toast(mpick([`Belle don full! That ${D.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.2); }; }
+    else if(A.cookT>=23&&A.chop) homeStop(); }
   if(A.kind==='bath'&&A.faded) bathTick(A.bathB,A);
   if(A.kind==='bath'&&A.t>=1&&!A.leaving){ A.bathT+=dt; showerWater(true,dt); const R=INT.home; steamAt({x:R.shower.c.x,y:1.2,z:R.shower.c.z,w:.4,h:1.1,s0:.3,s1:.7,a:.22},dt,.35);
     if(A.bathT>=12&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
-  if(A.kind==='bed'&&A.t>=1&&!A.leaving){ A.sleepT+=dt; if(A.sleepT>=4&&!A.told){ A.told=1; FIGHT.hp=100; careSleep(0); toast('You sleep well. Body don rest!',3.5); } }
+  if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='done'){ A.leaving=true; A.lt=0; homeFinish(A); }
+  if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='sleep'){ A.sleepT+=dt; if(A.sleepT>=4&&!A.told){ A.told=1; FIGHT.hp=100; careSleep(0); toast('You sleep well. Body don rest!',3.5); } }
   if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), next=C.dance[HL.danceI++%C.dance.length]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); na.reset().play(); A.action.crossFadeTo(na,.5,false); A.action=na; A.clip=next; } A.danceT=0; } }
   if(A.leaving&&!A.fade&&A.lt>=.3&&A.doneSoon){ const d=A.doneSoon; A.doneSoon=null; d(); } }
 // every frame inside: the TV, the speaker lights, sweeping the dirt
@@ -7317,7 +7324,7 @@ function homeTick(dt){ if(ROOM!==INT||!INT.home) return; const F=homeFx(); HL.lt
   else HL.sweepW=Math.max(0,(HL.sweepW||0)-dt*4);
   if(HL.sweepA){ HL.sweepA.setEffectiveWeight(HL.sweepW); if(HL.sweepW<=0&&!HL.broom){ HL.sweepA.stop(); HL.sweepA=null; } } }
 // leaving the house: everything off
-function homeLeave(){ if(HL.act){ const A=HL.act; A.action.stop(); if(A.prev) A.prev.stop(); if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } HL.act=null; hero.act.idle.setEffectiveWeight(1); } homeMusic(false); homeLoop('tv',false); homeLoop('fry',false); homeLoop('shower',false); HL.tv=0; HL.tvT=0;
+function homeLeave(){ if(HL.act){ const A=HL.act; if(A.chop) A.chop(); HLIFE().end(); A.action.stop(); if(A.prev) A.prev.stop(); if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } HL.act=null; hero.act.idle.setEffectiveWeight(1); } homeMusic(false); homeLoop('tv',false); homeLoop('fry',false); homeLoop('shower',false); HL.tv=0; HL.tvT=0;
   if(HL.broom){ dropProp(HL.broom); HL.broom=null; } if(HL.sweepA){ HL.sweepA.stop(); HL.sweepA=null; } const F=HL.fx; if(F){ dropProp(F.spoon); F.plate.visible=false; showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; } }
 
 const WARD={open:false,cur:'me',busy:false,base:null,body:null,px:0};
@@ -12017,7 +12024,7 @@ function setupFaceRoom(R){ if(R.ready) return; R.ready=true; const M=R.marks; R.
   R.spot(M.exit,'Go back outside',()=>leaveRoom(ROOMLET.out),1.2);
   R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1,sure:1}),1.3);
   R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.2);
-  R.spot(M.stove,'Cook food',cookQuick,1.2);
+  R.spot(M.stove,'Cook food',()=>cookQuick(M.stove),1.2);
   R.spot(M.yard,'Back door · toilet or bath (free for tenants)',()=>openMenu('THE COMPOUND','Behind the house: the toilet and the bathroom. Free while your rent dey run.',[
     {name:'Use the toilet',sub:LIFE.ease>=.5?'You need am':'The compound toilet · e no too clean, but e free',btn:'Go',act:()=>{ closeMenu(); lifeEase(mpick(['The compound toilet for the back. E no too clean, but e free.','You use the toilet for the backyard. Free for tenants.'])); }},
     {name:'Take a bucket bath',sub:LIFE.dirt<.15?'You dey clean already':SMELL()?'You dey smell! Baff now':'Cold water from the tank and Joy soap',btn:'Go',off:LIFE.dirt<.15,act:()=>{ closeMenu(); roomBath(); }}]),1.2);
@@ -12059,7 +12066,7 @@ async function letRoom(L){ const key=L.t+L.v; let R=LETR.cache.get(key); if(R){ 
   return R; }
 async function enterLet(L,view=false,visit=''){ if(busy) return; if(!view&&!visit&&!letHere(L)){ letMenu(L); return; } busy=true; toast(view?'The agent dey open the door…':visit?`${visit} dey open the door for you…`:'Opening your door…',2.5); let R=null; try{ R=await letRoom(L); }catch(e){ console.warn('to let',L.id,e); } busy=false; if(!R){ toast('The key no gree turn. Try again small time.'); return; }
   const M=R.marks, T=L.T; R.spots.length=0; R.let=L.id; R.visit=visit; R.label=(view||visit?T.n+(visit?' · ':' to let · '):'Your '+T.n.toLowerCase()+' · ')+L.area; R.spot(M.exit,view?'Go back outside · talk to the agent':'Go back outside',()=>{ leaveRoom(L.out); if(view) setTimeout(()=>{ if(mode==='walk') letMenu(L); },900); },1.2);
-  if(!view&&!visit){ R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1}),1.3); R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.1); if(T.kitchen) R.spot(M.stove,'Cook food',cookQuick,1.15);
+  if(!view&&!visit){ R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1}),1.3); R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.1); if(T.kitchen) R.spot(M.stove,'Cook food',()=>cookQuick(M.stove),1.15);
     if(M.toilet) R.spot(M.toilet,()=>LIFE.ease<.15?'Your toilet (you no need am now)':'Use your toilet',()=>lifeEase(mpick(['Your own clean toilet. No queue, no ₦50!','You don ease yourself. Body light.'])),.75);
     if(M.bath) R.spot(M.bath,()=>LIFE.dirt<.15?'Your shower (you dey clean already)':'Take your bath',letBath,.8); }
   if(M.sofa) R.spot(M.sofa,'Sit down',()=>{ const m=M.sofa; if(HL.act) return; doAct(sofaSit(ROOM,m)); },.95);
@@ -12380,7 +12387,9 @@ const canCook=k=>DISHES[k].need.every(n=>(LIFE.pan[n]||0)>0), foodName=id=>FOODS
 function cookUse(k){ for(const n of DISHES[k].need){ LIFE.pan[n]=Math.max(0,(LIFE.pan[n]||0)-1); if(!LIFE.pan[n]) delete LIFE.pan[n]; } lifeSave(true); }
 function cookMenu(go){ const L=Object.keys(DISHES).sort((a,b)=>canCook(b)-canCook(a)), any=L.some(canCook), h=FOODS.filter(([id])=>LIFE.pan[id]).map(([id,n])=>`${n} ${LIFE.pan[id]}`).join(', ');
   openMenu('YOUR KITCHEN',any?`You get: ${h}`:h?`You get ${h}. Buy the rest for market`:'Your kitchen empty. Go market, buy foodstuff',L.map(k=>{ const D=DISHES[k], ok=canCook(k); return {name:D.n,sub:D.need.map(n=>(LIFE.pan[n]?'✓ ':'✗ ')+foodName(n)).join('   '),btn:ok?'Cook':'Missing',off:!ok,act:()=>{ closeMenu(); go(k); }}; })); }
-function cookQuick(){ cookMenu(k=>{ const D=DISHES[k]; cookUse(k); fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+D.hp); careEat(D.k); }); toast(`${D.n} don ready. You chop am finish! Belle don full.`,3.4); }); }
+function cookQuick(m){ if(HL.act||busy) return; cookMenu(k=>{ if(mode!=='interior'||HL.act) return; const at={x:player.x,z:player.z}, yw=m&&m.yaw!=null?m.yaw:null, sx=yw==null?at.x:m.x, sz=yw==null?at.z:m.z;
+  let W=HLIFE().worktop(sx,sz,yw,rig.root); if(!W){ const a=yw==null?player.yaw:yw; W={x:sx+Math.sin(a)*.62,z:sz+Math.cos(a)*.62,y:.8,yaw:a,table:true}; }   // no kitchen top here: a small table with a gas ring
+  doAct({kind:'cook',live:k,W,x:sx,z:sz,yaw:W.yaw,at}); }); }
 function careEat(k){ LIFE.eat=Math.max(0,LIFE.eat-k); if(LIFE.eat<.75) LIFE_SYNC.warnEat=false; lifeSave(); }
 function careSleep(to){ LIFE.sleep=Math.min(LIFE.sleep,to); if(LIFE.sleep<.75) LIFE_SYNC.warnSleep=false; lifeSave(); }
 // what you wear must be yours: rags until you buy better (the police uniform goes on by itself on duty)
@@ -13996,7 +14005,7 @@ function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
   return onlineWalk(); }
 function onlineWalk(){
   { const H=HL.act, r=rig.root, at=a=>({x:r.position.x,y:r.position.y,z:r.position.z,r:r.rotation.y,a,s:0,v:'',q:ONME.q}), C=HL.clips, dn=c=>'d'+(Math.max(0,C&&C.dance?C.dance.indexOf(c):0)%3+1);   // busy at home, on a chair, on the dance floor or in the water
-    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:'ba',bed:'bd'}[H.kind]; if(k&&(!H.fade||H.faded)) return at(k); }
+    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return at(k); }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y}; }
   const sp=player.speed; let a='i';
