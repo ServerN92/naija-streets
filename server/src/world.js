@@ -102,7 +102,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the police: stars, the force, arrests
   const law = createLaw({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, spend, badge, worked: C => work.did(C, 'police') } });
   // the banks: an account number for everyone, transfers between players
-  const bank = createBank({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, clean: cleanChat } });
+  const bank = createBank({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, clean: cleanChat, friends: uid => friends.list(uid),   // (friends and rich are made further down)
+    tier: C => { rich.look(C); return C.rich ? tierOf(C.rich.worth) : 0; } } });
   // the Central Bank: applications, the Governor, shifts and ranks
   const cbn = createCbn({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, clean: cleanChat,
     stars: uid => { const C = online.get(uid); return C && C.user ? law.stars(C) : 0; }, edu: uid => { const L = school.certs(uid); return L.includes('business') || L.includes('law') ? SCH.cbn : 1; } } });

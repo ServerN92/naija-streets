@@ -77,5 +77,5 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
     if (ctx.friended) ctx.friended(uid, u.id);
     log('friends', C.user.name, u.name);
   }
-  return { handle, hello, bye, home, are, set, prune: () => S.reqOld.run(since()) };
+  return { list: uid => S.of.all(uid), handle, hello, bye, home, are, set, prune: () => S.reqOld.run(since()) };
 }

@@ -155,6 +155,8 @@ const CSS = `
 .bk-banks button.on{color:#fff;border-color:#fff}
 .bk-name{font-size:3.6cqw;font-weight:700;margin:-1cqw 1cqw 2.4cqw;min-height:4.4cqw}
 .bk-name.ok{color:#30d158}.bk-name.bad{color:#ff6b5e}
+.bk-lim{background:rgba(255,214,120,.12);border:1px solid rgba(255,214,120,.35);border-radius:4cqw;padding:3cqw 3.6cqw;margin:0 0 3cqw}.bk-lim b{display:block;font-size:3.9cqw;color:#ffd678}.bk-lim small{display:block;font-size:3.3cqw;opacity:.8;margin-top:.6cqw}
+.bk-find{display:flex;gap:2cqw;align-items:stretch}.bk-find .iph-in{flex:1;min-width:0}.bk-find .iph-btn{width:auto;margin:0 0 2.4cqw;padding:0 5cqw}.bk-p{width:100%;text-align:left}.bk-chg{font-size:3.5cqw;font-weight:700;color:#0a84ff;padding:4.5cqw 3cqw;margin:-2cqw -1cqw}
 .bk-fee{font-size:3.4cqw;opacity:.7;margin:0 1cqw 2cqw}
 .bk-rc{background:rgba(255,255,255,.07);border-radius:4cqw;padding:4cqw;margin:0 0 3cqw}
 .bk-rc div{display:flex;justify-content:space-between;gap:3cqw;font-size:3.6cqw;padding:1.2cqw 0;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -868,13 +870,15 @@ export function createPhone(api) {
       seen[m.me.acct] = BK.hist.reduce((a, x) => Math.max(a, x.id), last || 0); save();
       if (R.app === 'wallet') openApp('wallet'); refreshHome(); return; }
     if (m.t === 'bkname') { const f = BK.f; if (!f || f.acct !== m.acct || f.bank !== m.bank) return; f.name = m.name; f.self = !!m.me; f.nmsg = m.name ? '' : m.m || 'Account not found.'; f.asking = false; if (R.app === 'wallet' && BK.view === 'send') openApp('wallet'); return; }
-    if (m.t === 'bksent') { const x = m.tx; if (x && !BK.hist.some(y => y.id === x.id)) BK.hist.unshift(x); BK.rc = x; BK.f = null; BK.view = 'done';
+    if (m.t === 'bkwho') { BK.who = m; if (BK.rules && m.lim) Object.assign(BK.rules, m.lim, m.lim.up ? {} : { up: 0 }); if (R.app === 'wallet' && BK.view === 'send' && !typing()) openApp('wallet'); return; }
+    if (m.t === 'bkfind') { const f = BK.f; if (!f || f.find !== m.q) return; f.looking = false; f.fmsg = m.me ? 'That is you!' : m.r ? '' : `No player called “${m.q}”. Type the full name.`; if (m.r && !m.me) pickTo(m.r); if (R.app === 'wallet' && BK.view === 'send') openApp('wallet'); return; }
+    if (m.t === 'bksent') { const x = m.tx; if (BK.rules && m.lim) Object.assign(BK.rules, m.lim); if (x && !BK.hist.some(y => y.id === x.id)) BK.hist.unshift(x); BK.rc = x; BK.f = null; BK.view = 'done';
       if (x && !m.again) { bkAlert(x, `Debit Alert!\nAcct: ••${BK.me ? BK.me.acct.slice(-4) : ''}\nAmt: ${api.naira(-x.d)}${x.fee ? `\nFee: ${api.naira(x.fee)}` : ''}\nTo: ${x.who} (${bankOf(x.bank).name})${x.note ? `\nDesc: ${x.note}` : ''}\nBal: ${api.naira(api.cash())}`); S.bkSeen = S.bkSeen || {}; }
       if (R.app === 'wallet') openApp('wallet'); refreshHome(); return; }
     if (m.t === 'bktx') { const x = m.tx; if (!x || BK.hist.some(y => y.id === x.id)) return; BK.hist.unshift(x); if (BK.me) { (S.bkSeen = S.bkSeen || {})[BK.me.acct] = Math.max(S.bkSeen[BK.me.acct] || 0, x.id); save(); }
       setTimeout(() => bkAlert(x, `Credit Alert!\nAcct: ••${BK.me ? BK.me.acct.slice(-4) : ''}\nAmt: ${api.naira(x.d)}\nFrom: ${x.who} (${bankOf(x.bank).name})${x.note ? `\nDesc: ${x.note}` : ''}\nBal: ${api.naira(api.cash())}`), 300);
       if (R.app === 'wallet' && BK.view === 'home') openApp('wallet'); refreshHome(); return; }
-    if (m.t === 'err') { if (BK.f) { BK.f.err = m.m; BK.f.busy = false; BK.f.asking = false; if (BK.view === 'confirm') BK.view = 'send'; } if (R.app === 'wallet') openApp('wallet'); else api.toast(m.m, 3); return; }
+    if (m.t === 'err') { if (BK.f) { BK.f.err = m.m; BK.f.busy = false; BK.f.asking = false; BK.f.looking = false; if (BK.view === 'confirm') BK.view = 'send'; } if (R.app === 'wallet') openApp('wallet'); else api.toast(m.m, 3); return; }
   }
   function walletApp() {
     const online = api.online && api.online();
@@ -888,14 +892,14 @@ export function createPhone(api) {
     if (BK.view === 'done' && BK.rc) { const x = BK.rc, b = frameApp('Transfer', { back: ['Bank', () => { BK.view = 'home'; BK.rc = null; openApp('wallet'); }] });
       b.append(h('div', 'bk-ok', '✅'), h('div', 'bk-big', api.naira(-x.d)), h('div', 'iph-note', 'Transfer successful'));
       b.append(rcRows([['To', x.who], ['Bank', bankOf(x.bank).name], ['Account', acctFmt(x.acct)], ['Fee', x.fee ? api.naira(x.fee) : 'Free (same bank)'], ['Narration', x.note], ['Ref', 'TRF' + String(x.id).padStart(8, '0')], ['Time', new Date(x.t).toLocaleString('en-NG', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })]]));
-      b.append(btn('iph-btn', ['Done'], () => { BK.view = 'home'; BK.rc = null; openApp('wallet'); }), btn('iph-btn gray', ['Send again'], () => { BK.f = { acct: x.acct, bank: x.bank, name: x.who, n: '', note: '' }; BK.view = 'send'; openApp('wallet'); })); return; }
+      b.append(btn('iph-btn', ['Done'], () => { BK.view = 'home'; BK.rc = null; openApp('wallet'); }), btn('iph-btn gray', ['Send again'], () => toSend({ acct: x.acct, bank: x.bank, name: x.who, n: '', note: '' }))); return; }
     if (BK.view === 'receive') { const b = frameApp('Receive money', { back: ['Bank', () => { BK.view = 'home'; openApp('wallet'); }] });
       b.append(h('div', 'iph-note', 'Give these to the person who wants to send you money:'), rcRows([['Account name', me.name], ['Account number', acctFmt(me.acct)], ['Bank', bk.name]]));
       b.append(btn('iph-btn', ['Copy my details'], () => copy(`${me.name}\n${me.acct}\n${bk.name}`, 'Your details don copy ✓'))); return; }
     const b = frameApp('Bank'), card = h('div', 'wx-card'); card.style.background = `linear-gradient(135deg,${bk.c},${bk.c2})`;
     const ac = h('div', 'bk-acct', acctFmt(me.acct)); ac.append(btn('', ['Copy'], () => copy(me.acct, 'Account number don copy ✓'), 'Copy account number'));
     card.append(h('div', 'bk-top', bk.name, h('i', null, 'Savings')), h('div', 'ph-big', api.naira(api.cash())), h('small', null, me.name + ' · Available balance'), ac); b.append(card);
-    const row = h('div', 'bk-row'); row.append(btn('iph-btn', ['↗ Send money'], () => { BK.f = { acct: '', bank: '', name: null, n: '', note: '' }; BK.view = 'send'; openApp('wallet'); }), btn('iph-btn gray', ['↙ Receive'], () => { BK.view = 'receive'; openApp('wallet'); })); b.append(row);
+    const row = h('div', 'bk-row'); row.append(btn('iph-btn', ['↗ Send money'], () => toSend()), btn('iph-btn gray', ['↙ Receive'], () => { BK.view = 'receive'; openApp('wallet'); })); b.append(row);
     loanRows(b);
     b.append(h('div', 'iph-h', 'EFCC bail')); b.append(h('div', 'iph-note', 'A friend in EFCC custody? Bail is ₦5,000,000, paid here to the EFCC. Type their player name.'));
     { const row = h('div', 'bk-row'), inp = h('input'); inp.placeholder = 'Player name'; inp.maxLength = 16; inp.className = 'iph-in'; inp.style.flex = '1.4'; inp.addEventListener('keydown', e => e.stopPropagation()); row.append(inp, btn('iph-btn gray', ['Pay bail'], () => { const n = inp.value.trim(); if (n.length < 3) { phToast('Type the player name.'); return; } if (confirm(`Pay ₦5,000,000 bail for ${n}?`)) api.yahooBail && api.yahooBail(n); })); b.append(row); }
@@ -917,6 +921,23 @@ export function createPhone(api) {
     for (const t of S.tx.slice(0, 30)) { const r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, t.d > 0 ? 'Credit' : 'Debit'), h('small', null, t.w || '')); const amt = h('span', 'rt', (t.d > 0 ? '+' : '−') + api.naira(Math.abs(t.d))); amt.style.opacity = 1; amt.style.color = t.d > 0 ? '#30d158' : '#ff6b5e'; r.append(h('div', 'iph-av', t.d > 0 ? '⬇' : '⬆'), tx, amt); r.firstChild.style.background = t.d > 0 ? '#14532d' : '#4a1d1a'; L.append(r); }
     if (L.children.length) b.append(L); }
   function copy(text, msg) { try { navigator.clipboard.writeText(text).then(() => phToast(msg), () => phToast(text)); } catch (e) { phToast(text); } }
+  const typing = () => { const a = document.activeElement; return !!(a && a.tagName === 'INPUT' && a.value && R.view && R.view.contains(a)); };
+  const short = n => { const [d, u] = n >= 1e12 ? [1e12, 'T'] : n >= 1e9 ? [1e9, 'B'] : n >= 1e6 ? [1e6, 'M'] : n >= 1e3 ? [1e3, 'K'] : [1, '']; return '₦' + (Math.floor(n / d * 10) / 10) + u; };
+  function pickTo(p) { Object.assign(BK.f, { acct: p.acct, bank: p.bank, name: p.n, self: false, asking: false, nmsg: '', fmsg: '', err: '', byNo: false }); }
+  function toSend(f) { BK.f = f || { acct: '', bank: '', name: null, n: '', note: '' }; BK.view = 'send'; api.bankSend && api.bankSend({ a: 'who' }); openApp('wallet'); }
+  // who gets it: the players near you, your friends, the ones you paid before, a name, or the old way with the account number
+  function pickView(b, f) {
+    const W = BK.who || { near: [], fr: [] }, seen = new Set();
+    const list = (t, L, sub) => { L = L.filter(p => !seen.has(p.acct)); if (!L.length) return; b.append(h('div', 'iph-h', t)); const d = h('div', 'iph-list'); for (const p of L) { seen.add(p.acct); const x = btn('iph-li bk-p', [h('div', 'iph-av', p.n[0].toUpperCase()), h('div', 'tx', h('b', null, p.n), h('small', null, sub(p))), h('span', 'rt', 'Send ›')], () => { pickTo(p); openApp('wallet'); }, 'Send money to ' + p.n); x.firstChild.style.background = bankOf(p.bank).c; d.append(x); } b.append(d); };
+    b.append(h('div', 'iph-h', 'Player name')); const row = h('div', 'bk-find'), i = h('input', 'iph-in'); i.placeholder = 'Type their full name'; i.maxLength = 24; i.value = f.find || ''; i.autocomplete = 'off'; i.spellcheck = false; i.setAttribute('aria-label', 'Player name');
+    const go = () => { const v = i.value.trim(); if (v.length < 2 || f.looking) return; f.find = v; f.fmsg = ''; f.looking = true; i.blur(); if (!api.bankSend({ a: 'who', n: v })) { f.looking = false; f.fmsg = 'No network. Check that you are online.'; } setTimeout(() => { if (BK.f === f && f.looking) { f.looking = false; f.fmsg = 'No answer. Try again.'; if (R.app === 'wallet') openApp('wallet'); } }, 8000); openApp('wallet'); };
+    i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') go(); }); i.addEventListener('input', () => { f.find = i.value; }); row.append(i, btn('iph-btn', [f.looking ? '…' : 'Find'], go)); b.append(row);
+    if (f.fmsg) b.append(h('div', 'bk-err', f.fmsg));
+    list('Near you', W.near, () => 'Close to you now'); const ben = []; for (const x of BK.hist) if (x.d < 0 && x.acct && !ben.some(y => y.acct === x.acct)) ben.push({ n: x.who, acct: x.acct, bank: x.bank });
+    list('Your friends', W.fr, p => p.on ? 'Online now' : 'Offline. They get it when they come back'); list('Sent before', ben.slice(0, 6), p => bankOf(p.bank).name);
+    if (!seen.size) b.append(h('div', 'iph-note', 'Nobody near you now. Stand close to a player, or type their name.'));
+    b.append(btn('iph-btn gray', ['Use an account number'], () => { f.byNo = true; openApp('wallet'); }));
+  }
   function sendView(confirm) {
     const f = BK.f || (BK.f = { acct: '', bank: '', name: null, n: '', note: '' }), me = BK.me;
     const n = parseInt(String(f.n).replace(/\D/g, ''), 10) || 0, fee = f.bank ? feeOf(n, f.bank === me.bank) : 0;
@@ -928,9 +949,11 @@ export function createPhone(api) {
         setTimeout(() => { if (BK.f === f && f.busy) { f.busy = false; f.err = 'No answer from the bank. Check your history before you send again.'; if (R.app === 'wallet') openApp('wallet'); } }, 9000); }),
         btn('iph-btn gray', ['Cancel'], () => { BK.view = 'home'; BK.f = null; openApp('wallet'); })); return; }
     const b = frameApp('Send money', { back: ['Bank', () => { BK.view = 'home'; BK.f = null; openApp('wallet'); }] });
-    // people you sent to before
-    const ben = []; for (const x of BK.hist) if (x.d < 0 && x.acct && !ben.some(y => y.acct === x.acct)) ben.push(x);
-    if (ben.length) { b.append(h('div', 'iph-h', 'Send again')); const ch = h('div', 'iph-chips'); ben.slice(0, 6).forEach(x => ch.append(btn('', [x.who], () => { f.acct = x.acct; f.bank = x.bank; f.name = x.who; f.nmsg = ''; f.err = ''; openApp('wallet'); }))); b.append(ch); }
+    const Lm = BK.rules || {}; if (Lm.most) { const d = h('div', 'bk-lim'); d.append(h('b', null, `${Lm.title}: up to ${short(Lm.most)} at a time`), h('small', null, `${short(Lm.left)} left to send today${Lm.up ? ` · ${Lm.upTitle}: up to ${short(Lm.up)}` : ''}`)); b.append(d); }
+    if (!f.name && !f.byNo) return pickView(b, f);
+    if (f.name && !f.byNo) { const d = h('div', 'iph-list'), x = h('div', 'iph-li'); x.append(h('div', 'iph-av', f.name[0].toUpperCase()), h('div', 'tx', h('b', null, f.name), h('small', null, `${bankOf(f.bank).name} · ${acctFmt(f.acct)}`)), btn('bk-chg', ['Change'], () => { Object.assign(f, { name: null, acct: '', bank: '', err: '' }); openApp('wallet'); })); x.firstChild.style.background = bankOf(f.bank).c; d.append(x); b.append(h('div', 'iph-h', 'Send to'), d, h('div', 'iph-h', 'Amount')); }
+    else b.append(btn('bk-chg', ['‹ Pick a player instead'], () => { Object.assign(f, { byNo: false, name: null, acct: '', bank: '', err: '' }); openApp('wallet'); }));
+    if (f.byNo) {
     b.append(h('div', 'iph-h', 'Account number'));
     const ai = h('input', 'iph-in'); ai.inputMode = 'numeric'; ai.maxLength = 10; ai.placeholder = '10 digits'; ai.value = f.acct; ai.autocomplete = 'off';
     const nm = h('div', 'bk-name' + (f.name ? ' ok' : f.nmsg ? ' bad' : ''), f.asking ? 'Checking…' : f.name ? '✓ ' + f.name + (f.self ? ' (you)' : '') : f.nmsg || '');
@@ -938,18 +961,18 @@ export function createPhone(api) {
     ai.addEventListener('keydown', e => e.stopPropagation()); ai.addEventListener('input', () => { const v = ai.value.replace(/\D/g, '').slice(0, 10); if (v !== ai.value) ai.value = v; if (v !== f.acct) { f.acct = v; f.err = ''; ask(); } });
     b.append(ai, h('div', 'iph-h', 'Bank'));
     const bs = h('div', 'bk-banks'); for (const k of Object.keys(BK.banks).length ? Object.keys(BK.banks) : Object.keys(BANKS0)) { const B = bankOf(k), x = btn(f.bank === k ? 'on' : '', [B.name], () => { if (f.bank === k) return; f.bank = k; f.err = ''; ask(); openApp('wallet'); }); if (f.bank === k) x.style.background = B.c; bs.append(x); }
-    b.append(bs, nm, h('div', 'iph-h', 'Amount'));
+    b.append(bs, nm, h('div', 'iph-h', 'Amount')); }
     const mi = h('input', 'iph-in'); mi.inputMode = 'numeric'; mi.placeholder = '₦ how much'; mi.value = n ? n.toLocaleString('en-NG') : ''; mi.addEventListener('keydown', e => e.stopPropagation());
     const feeL = h('div', 'bk-fee', f.bank ? (fee ? `Fee ${api.naira(fee)} (another bank)` : 'No fee (same bank)') : 'Same bank: no fee. Another bank: ₦100 to ₦500.');
     mi.addEventListener('input', () => { const v = parseInt(mi.value.replace(/\D/g, ''), 10) || 0; f.n = v ? String(v) : ''; f.err = ''; const fe = f.bank ? feeOf(v, f.bank === me.bank) : 0; feeL.textContent = f.bank ? (fe ? `Fee ${api.naira(fe)} (another bank)` : 'No fee (same bank)') : feeL.textContent; });
     mi.addEventListener('change', () => { const v = parseInt(mi.value.replace(/\D/g, ''), 10) || 0; mi.value = v ? v.toLocaleString('en-NG') : ''; });
-    const qk = h('div', 'iph-chips'); [10000, 50000, 100000, 1000000].forEach(v => qk.append(btn('', [api.naira(v)], () => { f.n = String(v); f.err = ''; openApp('wallet'); })));
+    const M0 = Lm.most || 1e6, qk = h('div', 'iph-chips'); [M0 / 100, M0 / 20, M0 / 10, M0 / 2, M0].forEach(v => qk.append(btn('', [short(v)], () => { f.n = String(v); f.err = ''; openApp('wallet'); })));
     b.append(mi, qk, feeL, h('div', 'iph-h', 'Narration (optional)'));
     const ni = h('input', 'iph-in'); ni.maxLength = 40; ni.placeholder = 'e.g. for food'; ni.value = f.note || ''; ni.addEventListener('keydown', e => e.stopPropagation()); ni.addEventListener('input', () => { f.note = ni.value; });
     b.append(ni);
     if (f.err) b.append(h('div', 'bk-err', f.err));
-    b.append(btn('iph-btn', ['Continue'], () => { const v = parseInt(String(f.n).replace(/\D/g, ''), 10) || 0, Rl = BK.rules || { least: 100, most: 200000 };
-      const e = f.acct.length !== 10 ? 'Put the 10-digit account number.' : !f.bank ? 'Pick their bank.' : f.asking ? 'Wait, checking the account…' : !f.name ? (f.nmsg || 'Account not found.') : f.self ? 'That one is your own account.' : v < Rl.least || v > Rl.most ? `Send between ${api.naira(Rl.least)} and ${api.naira(Rl.most)}.` : v + feeOf(v, f.bank === me.bank) > api.cash() ? 'Insufficient funds.' : '';
+    b.append(btn('iph-btn', ['Continue'], () => { const v = parseInt(String(f.n).replace(/\D/g, ''), 10) || 0, Rl = BK.rules || { least: 100, most: 1e6, left: 1e6 };
+      const e = f.acct.length !== 10 ? 'Put the 10-digit account number.' : !f.bank ? 'Pick their bank.' : f.asking ? 'Wait, checking the account…' : !f.name ? (f.nmsg || 'Account not found.') : f.self ? 'That one is your own account.' : v < Rl.least || v > Rl.most ? `Send between ${api.naira(Rl.least)} and ${api.naira(Rl.most)} at a time.` : v > Rl.left ? `You can send ${api.naira(Rl.left)} more today.` : v + feeOf(v, f.bank === me.bank) > api.cash() ? 'Insufficient funds.' : '';
       if (e) { f.err = e; openApp('wallet'); return; } f.n = String(v); f.q = null; BK.view = 'confirm'; openApp('wallet'); }));
   }
   function weatherApp() { const b = frameApp('Weather'); R.view.style.background = 'linear-gradient(180deg,#3a7bd5,#1c3f7a)'; const w = h('div', 'wt'); w.append(h('div', 'c', 'Mushin, Lagos'), h('div', 't', temp() + '°'), h('div', 'c', `${wxIcon()} ${api.weather()}`), h('small', null, `${api.clock()} · Feels like ${temp() + 3}°`));
