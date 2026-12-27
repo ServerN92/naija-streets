@@ -47,6 +47,12 @@ const CSS = `
 .iph-w .ph-big{font-size:11cqw;font-weight:300;line-height:1}
 .iph-w .mid{font-size:4cqw;font-weight:600}
 .iph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4.4cqw 0;justify-items:center}
+.iph-groups{display:flex;flex-wrap:wrap;gap:3cqw}.iph-grp{flex:1 1 100%;box-sizing:border-box;background:rgba(18,20,32,.42);border-radius:5cqw;padding:2.8cqw 1cqw 3.4cqw}.iph-grp.half{flex:1 1 40%}.iph-grp.half .iph-grid{grid-template-columns:repeat(2,1fr)}.iph-gt{font-size:max(9.5px,3.5cqw);font-weight:700;margin:0 0 2.6cqw 3cqw;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.iph-ask{display:flex;align-items:center;gap:2.4cqw;width:100%;box-sizing:border-box;margin:3.4cqw 0;padding:2.4cqw 3.4cqw;border-radius:4cqw;background:rgba(255,255,255,.9);color:#15171c;font-size:max(10px,3.7cqw);font-weight:700;text-align:left}.iph-ask b{display:grid;place-items:center;width:6cqw;height:6cqw;border-radius:50%;background:#0a84ff;color:#fff;font-size:4cqw;flex:none}
+.sv-chips{display:flex;gap:1.8cqw;overflow-x:auto;margin:0 -4cqw 3.4cqw;padding:0 4cqw;scrollbar-width:none;touch-action:pan-x}.sv-chips::-webkit-scrollbar{display:none}.sv-chips button{flex:none;padding:2cqw 3.2cqw;border-radius:9cqw;background:#fff;color:#15171c;font-size:max(10px,3.5cqw);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}.sv-chips button.on{background:#0f8f86;color:#fff}
+.sv-av{width:11.5cqw;height:11.5cqw;border-radius:50%;flex:none;display:grid;place-items:center;font-size:6cqw;background:#dff3f1;position:relative}.sv-av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}.sv-av.live::after{content:'';position:absolute;right:0;bottom:0;width:2.8cqw;height:2.8cqw;border-radius:50%;background:#22c55e;border:.6cqw solid #fff}
+.sv-li .tx small{white-space:normal;line-height:1.25;opacity:.7}.sv-li .tx b{white-space:normal;line-height:1.15}.sv-btn{flex:none;min-width:17cqw;min-height:9cqw;padding:1.6cqw 2.8cqw;border-radius:3cqw;background:#0f8f86;color:#fff;font-size:max(10px,3.5cqw);font-weight:800}.sv-btn.off{background:#d9dce1;color:#6b7077}.sv-btn.gray{background:#eceef1;color:#b3261e}
+.sv-bar{height:1.7cqw;border-radius:2cqw;background:#e3e6ea;overflow:hidden;margin-top:1.3cqw}.sv-bar i{display:block;height:100%;border-radius:2cqw}.sv-form{padding:3cqw 3.4cqw}.sv-pr{display:flex;align-items:center;justify-content:space-between;gap:2cqw;margin:0 0 3cqw}.sv-pr button{width:11cqw;height:9cqw;border-radius:3cqw;background:#eceef1;color:#15171c;font-size:5cqw;font-weight:800}.sv-pr b{font-size:max(12px,5cqw)}
 .iph-ic{display:flex;flex-direction:column;align-items:center;gap:1.3cqw;width:19cqw;position:relative}
 .iph-ic span{font-size:max(8.5px,2.95cqw);font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
 .iph-ico{width:15cqw;height:15cqw;border-radius:3.7cqw;display:grid;place-items:center;box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.28);position:relative;overflow:hidden}
@@ -203,6 +209,7 @@ body.ph-cam #mmWrap,body.ph-cam #phoneBtn,body.ph-cam #touch .tbtns{visibility:h
 /* ---- icons (simple glyphs drawn here) */
 const SV = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS = {
+  services: ['linear-gradient(180deg,#1fc7b8,#0c7f77)', '#fff', SV('<circle cx="8" cy="7.2" r="3.4" fill="#fff" stroke="none"/><path d="M1.8 20c0-4.4 2.6-7 6.2-7s6.2 2.6 6.2 7z" fill="#fff" stroke="none"/><path d="M19.6 3v9" stroke="#ffe08a" stroke-width="1.9" stroke-linecap="round"/><path d="M17.2 12h4.8l1 7.6h-6.8z" fill="#ffe08a" stroke="none"/>')],
   school: ['linear-gradient(180deg,#ffb84d,#e0701a)', '#fff', SV('<path d="M12 5 1.5 10 12 15l10.5-5z" fill="#fff"/><path d="M6 13v4c2 2 10 2 12 0v-4l-6 3z" fill="#fff" opacity=".85"/><path d="M21 11v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')],
   cars: ['linear-gradient(180deg,#3aa0ff,#0b4fa8)', '#fff', SV('<path d="M3 16v-3.2l2-.8 2-4.5A2 2 0 0 1 8.8 6h6.4A2 2 0 0 1 17 7.5l2 4.5 2 .8V16z" fill="#fff" stroke="#fff"/><circle cx="7.5" cy="16.5" r="2.2" fill="#0b4fa8"/><circle cx="16.5" cy="16.5" r="2.2" fill="#0b4fa8"/>')],
   rich: ['linear-gradient(180deg,#3a2a08,#120c02)', '#ffd54a', SV('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 10.5H4.8z" fill="#ffd54a" stroke="#ffd54a"/>')],
@@ -345,10 +352,16 @@ export function createPhone(api) {
   const home = h('div', 'iph-home'); scr.append(home);
   const bar = h('div', 'iph-bar'), barHit = btn('iph-barhit', [], () => toHome(), 'Home'); scr.append(bar, barHit);
 
-  const APPS = [
-    ['hustle', 'My Hustle', () => openApp('hustle')], ['ride', 'Oya Ride', () => openApp('ride')], ['work', 'Oya Work', () => openApp('work')], ['farm', 'Oya Farm', () => openApp('farm')], ['home', 'Naija Home', () => openApp('home')], ['tokunbo', 'Tokunbo', () => openApp('tokunbo')], ['love', 'Love', () => openApp('love')], ['maps', 'Maps', () => { api.openMap(); }], ['photos', 'Photos', () => openApp('photos')],
-    ['wallet', 'Bank', () => openApp('wallet')], ['cars', 'My Cars', () => openApp('cars')], ['school', 'School', () => openApp('school')], ['rich', 'Rich List', () => openApp('rich', 1)], ['weather', 'Weather', () => openApp('weather')], ['sos', 'Police', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], ['settings', 'Settings', () => openApp('settings')], ['cbn', 'CBN', () => openApp('cbn')], ['laptop', 'Laptop', () => openApp('laptop')], ['politics', 'Politics', () => openApp('politics')],
-  ];
+  // every app: its name and, in plain words, what it is for. They stand in groups on the home screen
+  const go = k => () => openApp(k), A1 = {
+    hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], school: ['School', 'Learn a course, get a certificate, earn more'], laptop: ['Laptop', 'Online street story. Risky money!'],
+    wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'Apply to work at the Central Bank'],
+    home: ['Furniture', 'Buy furniture and see what is in your store'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
+    maps: ['Map', 'Every place in Lagos, and the way to it', () => { api.openMap(); }], ride: ['Taxi', 'Oya Ride: book a car or okada'], weather: ['Weather', 'Rain or sun today'],
+    love: ['Love', 'Find a date, your partner, your wedding'], photos: ['Photos', 'The pictures you snapped'], politics: ['Politics', 'Join a party, vote, run for office'],
+    sos: ['Police', 'Call 112 for help', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], settings: ['Settings', 'Your name and wallpaper'],
+  }, GROUPS = [['Work and earn', ['hustle', 'services', 'work', 'farm', 'school', 'laptop', 'cbn']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
+  const appOf = k => [k, A1[k][0], A1[k][2] || go(k)], shown = k => k !== 'rent' || (api.rent && api.rent());
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
   const badges = {};
   function appIcon([k, label, fn]) { const b = btn('iph-ic', [icon(k), h('span', null, label)], e => { const r = b.getBoundingClientRect(), s = scr.getBoundingClientRect(); R.origin = `${r.left - s.left + r.width / 2}px ${r.top - s.top + r.height / 3}px`; api.click && api.click(); fn(); }, label); b.dataset.g = k;
@@ -362,8 +375,9 @@ export function createPhone(api) {
     const w2 = btn('iph-w', [], () => openApp('wallet'), 'Wallet'); widC = h('div', 'mid'); widWi = h('small'); widC.style.fontSize = '6.4cqw'; widB = h('small', null, 'Wallet'); w2.append(widB, widC, widWi);
     w2s = () => { const b = BK.me && bankOf(BK.me.bank); w2.style.background = b ? `linear-gradient(135deg,${b.c}cc,${b.c2}cc)` : 'linear-gradient(135deg,rgba(15,155,88,.75),rgba(11,94,60,.75))'; }; w2s();
     wid.append(w1, w2); scr.append(wid);
-    const grid = h('div', 'iph-grid'); grid.dataset.g = 'apps'; APPS.forEach(a => grid.append(appIcon(a))); if (api.rent && api.rent()) grid.append(appIcon(['rent', 'Rent', () => openApp('rent')])); scr.append(grid);
-    const dots = h('div', 'iph-dots'); dots.append(h('i', 'on')); scr.append(dots); home.append(scr);
+    const all = h('div', 'iph-groups'), help = btn('iph-ask', [h('b', null, '?'), h('span', null, 'What is each app for?')], () => openApp('allapps'), 'What is each app for?'); scr.append(help);
+    for (const [t, L] of GROUPS) { const K = L.filter(shown), g = h('div', 'iph-grp' + (K.length < 3 ? ' half' : '')), grid = h('div', 'iph-grid'); if (!all.firstChild) g.dataset.g = 'apps'; K.forEach(k => grid.append(appIcon(appOf(k)))); g.append(h('div', 'iph-gt', t), grid); all.append(g); } scr.append(all);
+    home.append(scr);
     const dock = h('div', 'iph-dock'); dock.dataset.g = 'dock'; DOCK.forEach(a => dock.append(appIcon(a))); home.append(dock);
     refreshHome(); setBadges();
   }
@@ -393,7 +407,25 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, school: schoolApp })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, school: schoolApp, services: servicesApp, allapps: allApps })[k](arg); }
+
+  // what each app is for: tap one to open it
+  function allApps() { const b = frameApp('Your apps', { light: true });
+    for (const [t, L] of GROUPS) { b.append(h('div', 'iph-h', t)); const G = h('div', 'iph-list'); for (const k of L.filter(shown)) { const ic = icon(k), tx = h('div', 'tx'); tx.append(h('b', null, A1[k][0]), h('small', null, A1[k][1])); const r = btn('iph-li sv-li', [ic, tx], appOf(k)[2], A1[k][0]); ic.style.cssText += ';width:11.5cqw;height:11.5cqw;flex:none'; G.append(r); } b.append(G); }
+    b.append(h('div', 'iph-h', 'At the bottom')); const G = h('div', 'iph-list'); for (const [k, n, x] of [['phone', 'Phone', 'Call people and the police'], ['msg', 'Messages', 'Your texts and bank alerts'], ['gist', 'Gist', 'What people post, and house parties'], ['camera', 'Camera', 'Snap photos and selfies']]) { const ic = icon(k), tx = h('div', 'tx'); tx.append(h('b', null, n), h('small', null, x)); ic.style.cssText += ';width:11.5cqw;height:11.5cqw;flex:none'; G.append(btn('iph-li sv-li', [ic, tx], () => DOCK.find(d => d[0] === k)[2](), n)); } b.append(G); }
+  // Services: hire somebody, or find work (the game makes the rows: src/services.js)
+  function servicesApp(arg) { if (arg === undefined && !R.svIn) { R.svIn = 1; api.servicesOpen(); setTimeout(() => { R.svIn = 0; }, 4000); } R.svT = R.svT || 'hire'; const d = api.services(R.svT, R.svK), b = frameApp('Services', { light: true }); R.view.querySelector('h1').style.color = '#0f8f86';
+    const again = () => { if (R.open && R.app === 'services') servicesApp(0); }, seg = h('div', 'iph-seg'); for (const [k, n] of [['hire', 'Hire somebody'], ['work', 'Find work']]) seg.append(btn(R.svT === k ? 'on' : '', [n], () => { R.svT = k; again(); })); b.append(seg);
+    const rows = L => { const G = h('div', 'iph-list'); for (const r of L) { const row = h('div', 'iph-li sv-li'), av = h('div', 'sv-av' + (r.live ? ' live' : '')), tx = h('div', 'tx'); if (r.img) { const im = h('img'); im.alt = ''; im.src = r.img; av.append(im); } else av.textContent = r.e || ''; tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null);
+      if (r.bar != null) { const q = h('div', 'sv-bar'), f = h('i'); f.style.width = Math.max(3, r.bar) + '%'; f.style.background = r.bar > 70 ? '#22a55b' : r.bar > 35 ? '#e0a100' : '#d6402b'; q.append(f); tx.append(q); } row.append(av, tx);
+      if (r.btn) row.append(btn('sv-btn' + (r.off ? ' off' : r.gray ? ' gray' : ''), [r.btn], () => { if (r.off) return; r.act(); setTimeout(again, 80); }, `${r.btn}: ${r.name}`)); G.append(row); } b.append(G); };
+    for (const s of d.top) { b.append(h('div', 'iph-h', s.h)); rows(s.rows); }
+    if (d.kinds) { const c = h('div', 'sv-chips'); c.addEventListener('scroll', () => { R.svX = c.scrollLeft; }); for (const [k, e, n] of d.kinds) c.append(btn(k === d.kind ? 'on' : '', [`${e} ${n}`], () => { R.svK = k; again(); })); b.append(c); c.scrollLeft = R.svX || 0; }
+    for (const s of d.secs) { if (s.h) b.append(h('div', 'iph-h', s.h)); if (s.rows) rows(s.rows);
+      if (s.form) { const f = s.form, G = h('div', 'iph-list sv-form'); if (!f.on) { const c = h('div', 'sv-chips'); c.style.margin = '0 -3.4cqw 3cqw'; for (const [k, e, n] of f.kinds) { const q = btn(k === f.k ? 'on' : '', [`${e} ${n}`], () => { f.pick(k); again(); }); q.style.background = k === f.k ? '' : '#eceef1'; c.append(q); }
+          const P = [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1e6, 2e6, 5e6, 1e7, 2e7], i = Math.max(0, P.findIndex(v => v >= f.p)), pr = h('div', 'sv-pr'); pr.append(btn('', ['−'], () => { f.price(P[Math.max(0, i - 1)]); again(); }, 'Lower price'), h('b', null, api.naira(P[i])), btn('', ['+'], () => { f.price(P[Math.min(P.length - 1, i + 1)]); again(); }, 'Higher price')); G.append(c, pr); }
+        const g = btn('iph-btn', [f.on ? 'Take me off the list' : 'I am available'], () => { f.go(); setTimeout(again, 80); }); g.style.background = f.on ? '#b3261e' : '#0f8f86'; g.style.width = '100%'; G.append(g); b.append(G); }
+      if (s.note) b.append(h('div', 'iph-note', s.note)); } }
 
   // my cars: where each one stands, the way to it, send it home, or have a driver bring it
   function carsApp() {
@@ -422,9 +454,9 @@ export function createPhone(api) {
       tx.append(h('b', null, r.n + (r.me ? ' (you)' : '')), t); const w = h('span', 'rt', sh(r.w)); w.style.opacity = 1; w.style.fontWeight = 700; if (r.me) row.style.background = 'rgba(255,213,74,.16)'; row.append(av, tx, w); L.append(row); });
     b.append(L); if (d.place && !d.list.some(r => r.me)) b.append(h('div', 'iph-note', `You are number ${d.place} in Lagos.`));
   }
-  function rideApp() { const b = frameApp('Oya Ride'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#f2b705'; api.rideUI(); }
+  function rideApp() { const b = frameApp('Taxi'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#f2b705'; api.rideUI(); }
   function farmApp() {   // Oya Farm: your beds, animals, store, the pickup, today's prices (the farm itself is in src/farm.js)
-    const d = api.farm && api.farm(); const b = frameApp('Oya Farm', { light: true }); R.view.querySelector('h1').style.color = '#2e7d1f';
+    const d = api.farm && api.farm(); const b = frameApp('My Farm', { light: true }); R.view.querySelector('h1').style.color = '#2e7d1f';
     if (!d) { b.append(h('div', 'iph-note', 'The farm is still loading. Try again small time.')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
       for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#d0451b'; row.append(tx);
@@ -436,7 +468,7 @@ export function createPhone(api) {
     clearTimeout(R.homeT); const d = api.home && api.home();
     if (arg && arg.item && d) return homeItem(d, arg.item);
     if (arg && arg.tab) R.homeTab = arg.tab; const mineTab = R.homeTab === 'mine';
-    const b = frameApp('Naija Home', { light: true }); R.view.querySelector('h1').style.color = '#9a4322';
+    const b = frameApp('Furniture', { light: true }); R.view.querySelector('h1').style.color = '#9a4322';
     const tb = h('div', 'hm-hs'); tb.append(btn(mineTab ? '' : 'on', ['Shop'], () => openApp('home', { tab: 'shop' })), btn(mineTab ? 'on' : '', ['My store'], () => openApp('home', { tab: 'mine' }))); b.append(tb);
     if (mineTab) return myStore(b);
     if (!d) { b.append(h('div', 'iph-note', 'The store is opening… one moment.')); R.homeT = setTimeout(() => { if (R.open && R.app === 'home') openApp('home'); }, 900); return; }
@@ -479,7 +511,7 @@ export function createPhone(api) {
         if (!m.houses.length) { b.append(h('div', 'iph-note', 'You need your own house first.')); return; } if (!m.houses.some(x => x.id === R.homeHouse)) R.homeHouse = m.houses[0].id;
         b.append(h('div', 'iph-h', 'Deliver to')); const hs = h('div', 'hm-hs'); for (const x of m.houses) hs.append(btn(x.id === R.homeHouse ? 'on' : '', [x.short], () => { R.homeHouse = x.id; again({ buy: o.k }); })); b.append(hs);
         const poor = api.cash() < tot; b.append(btn('hm-go' + (poor ? ' off' : ''), [poor ? `You need ${N(tot)}` : `Buy · ${N(tot)}`], () => { if (poor) { phToast('Not enough money'); return; } homeDo('tokunbo', { tab: 'buy' }, 'tokBuy', o.k, R.homeHouse); })); return; } }
-    const b = frameApp('Tokunbo Market', { light: true }); R.view.querySelector('h1').style.color = '#14663a';
+    const b = frameApp('Used Goods', { light: true }); R.view.querySelector('h1').style.color = '#14663a';
     if (!m) { b.append(h('div', 'iph-note', 'The market is opening… one moment.')); clearTimeout(R.homeT); R.homeT = setTimeout(() => { if (R.open && R.app === 'tokunbo') again(); }, 900); return; }
     const sell = R.tokTab === 'sell', tb = h('div', 'hm-hs'); tb.append(btn(sell ? '' : 'on', ['Buy'], () => again({ tab: 'buy' })), btn(sell ? 'on' : '', ['Sell'], () => again({ tab: 'sell' }))); b.append(tb);
     if (!sell) { const ban = h('div', 'hm-ban', h('b', null, 'Second-hand, still correct'), `Used furniture for about half the shop price. New things come in ${m.next >= 60 ? Math.round(m.next / 60) + ' h' : m.next + ' min'}.`); ban.style.cssText = 'background:linear-gradient(135deg,#dff3e6,#b4e0c4);color:#123d25'; ban.firstChild.style.color = '#14663a'; b.append(ban);
@@ -549,7 +581,7 @@ export function createPhone(api) {
         L.append(row); }
       b.append(L); } }
   function hustleApp() {   // My Hustle: the job you picked and its tasks (the game makes the rows)
-    const d = api.hustle && api.hustle(); const b = frameApp('My Hustle', { light: true }); R.view.querySelector('h1').style.color = '#e8590c';
+    const d = api.hustle && api.hustle(); const b = frameApp('My Job', { light: true }); R.view.querySelector('h1').style.color = '#e8590c';
     if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
       for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#e8590c'; row.append(tx);
@@ -559,7 +591,7 @@ export function createPhone(api) {
   // ---------------------------------------------------------------- CBN: the Central Bank (apply, your position and pay, the Governor's desk)
   R.cbnDraft = R.cbnDraft || { letter: '', msg: {} };
   function cbnApp() {
-    const b = frameApp('CBN', { light: true }); R.view.querySelector('h1').style.color = '#0b5d3b';
+    const b = frameApp('CBN Job', { light: true }); R.view.querySelector('h1').style.color = '#0b5d3b';
     const d = api.cbn ? api.cbn() : null, N = api.naira, ago2 = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
     if (!d || !d.signed) { b.append(h('div', 'cb-hero', null), h('div', 'iph-note', 'The Central Bank of Nigeria hires online players only. Sign in to apply for the best-paid job in Lagos.'));
       b.firstChild.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'Clerk to Governor · up to ₦10,000,000 a shift'));
@@ -605,7 +637,7 @@ export function createPhone(api) {
     if ((m.staff || []).length) { b.append(h('div', 'iph-h', 'The staff')); const SL = h('div', 'iph-list'); for (const s2 of m.staff) { const r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, (s2.on ? '🟢 ' : '') + s2.n), h('small', null, `${m.ranks[s2.r][0]} · ${s2.s} shifts`)); r.append(tx); SL.append(r); } b.append(SL); }
     if (m.on && !m.isGov) { const r = h('div', 'cb-row'); r.append(btn('fm-btn off', ['Resign'], () => { if (R.cbnSure) { api.cbnSend({ a: 'resign' }); R.cbnSure = 0; } else { R.cbnSure = 1; phToast('Tap again to resign'); setTimeout(() => { R.cbnSure = 0; }, 3000); } })); b.append(r); }
   }
-  function workApp() { const b = frameApp('Oya Work'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#1fcf8a'; api.workUI(); }
+  function workApp() { const b = frameApp('Deliveries'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#1fcf8a'; api.workUI(); }
 
   // ---------------------------------------------------------------- Gist: the Lagos social feed
   const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => {
@@ -829,7 +861,7 @@ export function createPhone(api) {
       const b = frameApp('Bank'), card = h('div', 'wx-card'); card.append(h('div', 'bk-top', 'Wallet', h('i', null, 'cash')), h('div', 'ph-big', api.naira(api.cash())), h('small', null, 'The money you carry')); b.append(card);
       if (online) { b.append(h('div', 'iph-note', 'Opening your bank account…')); if (!BK.want) { BK.want = true; api.bankSend && api.bankSend({ a: 'me' }); setTimeout(() => { BK.want = false; }, 5000); } }
       else { b.append(h('div', 'iph-note', 'Sign in online to get your own bank account: a bank, a 10-digit account number, and send money to other players.')); if (api.openOnline) b.append(btn('iph-btn', ['Go online'], () => api.openOnline())); }
-      b.append(btn('iph-btn gray', ['💼 Find work (Oya Work)'], () => openApp('work'))); localTx(b); return; }
+      b.append(btn('iph-btn gray', ['💼 Find deliveries'], () => openApp('work'))); localTx(b); return; }
     const me = BK.me, bk = bankOf(me.bank);
     if (BK.view === 'send' || BK.view === 'confirm') return sendView(BK.view === 'confirm');
     if (BK.view === 'done' && BK.rc) { const x = BK.rc, b = frameApp('Transfer', { back: ['Bank', () => { BK.view = 'home'; BK.rc = null; openApp('wallet'); }] });
@@ -927,6 +959,7 @@ export function createPhone(api) {
     if (kind === 'polup') { if (R.open && R.app === 'politics') openApp('politics'); return; }
     if (kind === 'photo') { S.photos.unshift({ id: 'ph' + Date.now().toString(36), t: Date.now(), src: d.src, where: 'Flex Card' }); if (S.photos.length > 24) S.photos.length = 24; save(); return; }   // the Love app changed from outside (a player answered)
     if (kind === 'school') { if (R.open && R.app === 'school') openApp('school'); return; }
+    if (kind === 'services') { if (R.open && R.app === 'services') servicesApp(0); return; }
     if (kind === 'cbn') { if (R.open && R.app === 'cbn') openApp('cbn'); return; }
     if (kind === 'sms') { sms(d.id, d.n, d.c, d.e, d.x); return; }
     if (kind === 'ride') { sms('oyaride', 'Oya Ride', '#f2b705', '🚕', `Your ${d.bike ? 'okada' : 'car'} to ${d.name} don book. Driver: ${d.who}. Fare: ${api.naira(d.fare)}, pay cash. Safe journey!`); return; }

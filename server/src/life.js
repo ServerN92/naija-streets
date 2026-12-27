@@ -38,6 +38,7 @@ export function lifeOk(d, now = Date.now()) {
     estAll,                                               // whole estates bought
     estHome,                                              // the estate house you live in ('' = none)
     pool: poolOk(d.pool),                                 // the swimming pool style built at each estate house
+    hc: hcOk(d.hc, now),                                  // when each floor of your houses was last cleaned (seconds)
     ...homeOk(d, now),                                    // your furniture: placed per house, kept in your store, boxes on the way
     ...panOk(d),                                          // the foodstuff in your kitchen
     ...hairOk(d),                                         // your hair from the salon (per person you play) and the wigs you own
@@ -70,6 +71,8 @@ function hairOk(d) {
   const wigs = Array.isArray(d.wigs) ? [...new Set(d.wigs.filter(x => typeof x === 'string' && ID.test(x)))].slice(0, 40) : [];
   return { hair, wigs };
 }
+const FLOORKEY = /^(flat|face|est:[A-Z]\d{2}(:f[1-3])?|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5})$/;
+function hcOk(o, now) { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 160)) if (FLOORKEY.test(k) && Number.isInteger(v) && v > 0 && v <= now / 1000 + 90) r[k] = v; return r; }
 function poolOk(o) { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 108)) if (HOUSE.test(k) && Number.isInteger(v) && v >= 0 && v <= 4) r[k] = v; return r; }
 function homeOk(d, now) {
   const fin = v => typeof v === 'number' && Number.isFinite(v), c = (v, lo, hi) => Math.min(hi, Math.max(lo, v));

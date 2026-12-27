@@ -195,7 +195,7 @@ export function createBusiness(api) {
     }
     if (VIEW === 'farm') {
       const L = MKT.l.filter(l => R.produce && R.produce[l.c]);
-      if (!L.length) return [back(), { name: 'No farmer is selling right now', sub: 'Farmers sell from the Oya Farm app on their phone. Check again later.', btn: '…', off: true, act() {} }];
+      if (!L.length) return [back(), { name: 'No farmer is selling right now', sub: 'Farmers sell from the My Farm app on their phone. Check again later.', btn: '…', off: true, act() {} }];
       return [back(), ...L.slice(0, 9).map(l => ({ name: `${EM[l.c] || ''} ${l.q} ${R.produce[l.c].n.toLowerCase()} · ${l.s}'s farm`, sub: `${naira(l.p)} each · for ${Object.keys(R.dishCrop).filter(k => R.dishCrop[k] === l.c).map(k => items[k].n.split(' ')[0]).join(', ')}`, btn: naira(l.p * l.q), off: cash < l.p * l.q, act() { send('produce', { lid: l.id, n: l.q }); } }))];
     }
     if (VIEW === 'price') return [back(), ...keys.map(k => { const base = items[k].p, cur = M.pr[k]; const i = STEPS.findIndex(s => Math.round(base * s / 50) * 50 >= cur); const nx = STEPS[(i + 1) % STEPS.length];
