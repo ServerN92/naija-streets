@@ -103,7 +103,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     stars: uid => { const C = online.get(uid); return C && C.user ? law.stars(C) : 0; }, edu: uid => { const L = school.certs(uid); return L.includes('business') || L.includes('law') ? SCH.cbn : 1; } } });
   const love = createLove({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m) } });
   // school: courses, certificates, a day of professional work
-  const school = createSchool({ db, now, log, ctx: { send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give } });
+  const school = createSchool({ db, now, log, ctx: { send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
   const yahoo = createYahoo({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, byName: n => { for (const D of online.values()) if (D.user && D.user.name.toLowerCase() === String(n || '').toLowerCase()) return D; return null; } } });
   const politics = createPolitics({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
   // how rich each player is, the money titles, the rich list
@@ -412,7 +412,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {
         ids.add(Q.id); let s = S.get(Q.id);
-        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0 }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
+        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
         if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q, Q.rd | 0, Q.in || '']); s.v = Q.ver; }
       }
       for (const id of S.keys()) if (!ids.has(id)) { l.push(id); S.delete(id); }

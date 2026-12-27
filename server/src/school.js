@@ -20,6 +20,9 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   function me(C, d = get(C.user.id)) {
     const t = now(), D = dayKey(t); ctx.send(C, { t: 'schme', m: { c: d.c, n: d.n, today: d.day === D ? 1 : 0, worked: d.wday === D ? 1 : 0, boost: SCH.boost, list: LIST,
       certs: Object.keys(d.certs).filter(has).map(id => { const n = d.work[id] || 0, L = level(n); return { id, t: d.certs[id], n, title: COURSES[id].titles[L], pay: payOf(id, n, SCH.ask), next: SCH.steps[L + 1] || 0 }; }) } }); }
+  // the graduate sign everybody sees by the name: the best title they hold, and how many certificates
+  const sign = d => { const L = Object.keys(d.certs).filter(has); if (!L.length) return ''; const b = L.reduce((a, k) => { const v = level(d.work[k] || 0), w = level(d.work[a] || 0); return v > w || (v === w && COURSES[k].pay > COURSES[a].pay) ? k : a; }); return `${COURSES[b].titles[level(d.work[b] || 0)]}|${L.length}`; };
+  function wear(C, d) { if (!C.p) return; const e = sign(d); if ((C.p.ed || '') !== e) { C.p.ed = e; C.p.lv++; C.p.ver++; } }
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // one sitting: a lesson or a day of work (kept with the connection: leave and it is gone)
   function sit(C, kind, k) { C.sch = { kind, k, t: now(), qs: shuffle(COURSES[k].q.map((_, i) => i)).slice(0, SCH.ask), i: -1, right: 0, o: null }; ctx.send(C, { t: 'schsit', kind, k, ms: kind === 'class' ? SCH.classMs : SCH.workMs }); }
@@ -30,11 +33,11 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       if (d.c !== s.k || d.day === D) return me(C, d);
       if (s.right < SCH.pass) { C.schNo = t; me(C, d); return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 0, right: s.right, of: SCH.ask }); }
       d.day = D; d.n++; const done = d.n >= COURSES[s.k].days; if (done) { d.certs[s.k] = t; d.c = ''; d.n = 0; log('school grad', C.user.name, s.k); }
-      put(uid, d); me(C, d); return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 1, right: s.right, of: SCH.ask, done: done ? 1 : 0, left: done ? 0 : COURSES[s.k].days - d.n });
+      put(uid, d); me(C, d); if (done) { wear(C, d); if (ctx.broadcast) ctx.broadcast({ t: 'schnew', n: C.user.name, c: COURSES[s.k].n }); } return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 1, right: s.right, of: SCH.ask, done: done ? 1 : 0, left: done ? 0 : COURSES[s.k].days - d.n });
     }
     if (!d.certs[s.k] || d.wday === D) return me(C, d);
     const n = d.work[s.k] || 0, pay = payOf(s.k, n, s.right), up = level(n + 1) > level(n) ? COURSES[s.k].titles[level(n + 1)] : '';
-    d.wday = D; d.work[s.k] = n + 1; put(uid, d); ctx.give(C, pay, 'work ' + s.k); log('school work', C.user.name, s.k, pay); me(C, d);
+    d.wday = D; d.work[s.k] = n + 1; put(uid, d); ctx.give(C, pay, 'work ' + s.k); log('school work', C.user.name, s.k, pay); me(C, d); wear(C, d);
     ctx.send(C, { t: 'schend', kind: 'work', k: s.k, ok: 1, right: s.right, of: SCH.ask, pay, up });
   }
   function handle(C, m) {
@@ -69,5 +72,5 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       case 'up': C.sch = null;
     }
   }
-  return { hello: C => me(C), handle, get, certs: uid => Object.keys(get(uid).certs) };
+  return { hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, certs: uid => Object.keys(get(uid).certs) };
 }

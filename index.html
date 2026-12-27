@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="3933755741">
+<meta name="ns-build" content="3bd0f0c35b">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -336,6 +336,23 @@ body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.
 .harc{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;pointer-events:none;z-index:3;border-radius:50%;background:conic-gradient(from -24deg,transparent 0,rgba(225,20,10,.95) 24deg,transparent 48deg);-webkit-mask:radial-gradient(circle,transparent 98px,#000 100px 113px,transparent 115px);mask:radial-gradient(circle,transparent 98px,#000 100px 113px,transparent 115px)}
 .xhair{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:3;background:radial-gradient(circle,#fff 0 2px,transparent 3px),linear-gradient(#fff,#fff) center/2px 7px no-repeat,linear-gradient(90deg,#fff,#fff) center/7px 2px no-repeat;opacity:.85;filter:drop-shadow(0 0 2px #000)}
 .shop{right:auto;left:calc(18px + var(--sl));width:min(330px,calc(100vw - 36px));z-index:6}
+.cst{position:fixed;inset:0;z-index:40;touch-action:none;cursor:grab;color:#fff;font-family:'Barlow Semi Condensed',system-ui,sans-serif;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(18px + var(--st)) calc(20px + var(--sr)) calc(16px + var(--sb,0px)) calc(20px + var(--sr))}.cst[hidden]{display:none}.cst:active{cursor:grabbing}
+.cst-on .hud>*:not(.toast),.cst-on #touch{visibility:hidden!important}.cst-on .toast{z-index:50;top:calc(118px + var(--st))}.cst-on .hud{z-index:41}
+.cst-t{pointer-events:none;padding-right:60px}.cst-t h2{margin:0;font:400 clamp(24px,4.6vw,46px)/1 var(--fd);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}.cst-t p{margin:7px 0 0;font-size:clamp(14px,1.7vw,18px);font-weight:600;color:#c3c9d2}
+.cst-x{position:absolute;right:calc(16px + var(--sr));top:calc(14px + var(--st));width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,16,.6);color:#fff;font-size:19px}
+.cst-b{display:grid;grid-template-columns:1fr auto;gap:10px 26px;align-items:end;max-width:1080px;width:100%;margin:0 auto}.cst-c b{display:block;font-size:19px;font-weight:800;margin-bottom:9px}.cst-sw{display:flex;flex-wrap:wrap;gap:9px}
+.cst-sw button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.34);background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.62),rgba(255,255,255,0) 42%),var(--c);transition:transform .15s}.cst-sw button[aria-pressed=true]{border-color:#ffd54a;box-shadow:0 0 0 3px #15171b,0 0 0 6px #ffd54a;transform:scale(1.06)}
+.cst-p{text-align:right}.cst-p strong{display:block;font-size:clamp(24px,3.6vw,38px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.cst-p small{display:block;margin:5px 0 10px;font-size:14px;color:#aab1bb}.cst-a{display:flex;gap:10px;justify-content:flex-end}.cst-a button{min-height:50px;border-radius:12px;border:none;padding:0 20px;font:800 17px/1 'Barlow Semi Condensed',sans-serif}#cstBuy{background:var(--danfo);color:var(--ink)}#cstBuy:disabled{background:#33373e;color:#c3c9d2}#cstBack{background:rgba(255,255,255,.14);color:#fff}#cstBack[hidden]{display:none}
+@media (max-width:700px) and (orientation:portrait){.cst-b{grid-template-columns:1fr}.cst-p{text-align:left}.cst-a button{flex:1}}
+@media (max-height:440px){.cst-on .toast{top:calc(12px + var(--st));left:auto;right:calc(74px + var(--sr));transform:none;max-width:44vw;font-size:13px}.cst{padding-top:calc(10px + var(--st));padding-bottom:10px}.cst-sw{gap:7px}.cst-sw button{width:40px;height:40px}.cst-c b{font-size:16px;margin-bottom:5px}.cst-p small{margin:2px 0 6px}.cst-a button{min-height:44px}}
+.grad{position:fixed;inset:0;z-index:62;overflow:auto;background:radial-gradient(circle at 50% 30%,#1d4a7a,#0c1a30 62%,#070d18);color:#fff;font-family:'Barlow Semi Condensed',system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(230px,1fr);gap:16px 34px;align-content:center;align-items:center;padding:calc(18px + var(--st)) calc(4vw + var(--sr)) 18px}.grad[hidden]{display:none}
+.grad canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.grad h2{grid-column:1/-1;margin:0;text-align:center;font:400 clamp(22px,4.4vw,52px)/1.05 var(--fd);color:#ffd54a;text-shadow:0 3px 0 rgba(0,0,0,.5)}
+.grad img{width:100%;max-height:68vh;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}.grad.new img{animation:gradIn .9s cubic-bezier(.2,1.2,.4,1) both}@keyframes gradIn{from{transform:translateY(40px) rotate(-4deg) scale(.7);opacity:0}}
+.grad ul{list-style:none;margin:0 0 18px;padding:0}.grad li{padding:11px 0;border-top:1px solid rgba(255,255,255,.2)}.grad li b{display:block;font-size:clamp(19px,2.2vw,27px);font-weight:800;line-height:1.1}.grad li span{color:#c5d2e4;font-size:16px}
+.grad-a{display:flex;flex-wrap:wrap;gap:10px}.grad-a button{flex:1;min-height:50px;border:none;border-radius:12px;padding:0 16px;font:800 17px/1 'Barlow Semi Condensed',sans-serif;white-space:nowrap}#gradOk{background:var(--danfo);color:var(--ink)}#gradSave{background:rgba(255,255,255,.16);color:#fff}
+@media (orientation:portrait){.grad{grid-template-columns:1fr}.grad img{max-height:52vh}}@media (max-height:440px){.grad{gap:8px 22px;padding-top:10px;padding-bottom:10px}.grad h2{font-size:22px}.grad img{max-height:80vh}.grad li{padding:5px 0}.grad li b{font-size:18px}.grad li span{font-size:14px}.grad ul{margin-bottom:8px}.grad-a button{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.grad.new img{animation:none}}
+.sh-row i.sh-ic.th{width:84px;height:52px;background:#15171b}.sh-row i.th~.sh-buy{min-width:max-content;flex:none;padding:0 8px;font-size:13px}
 .sh-row i.sh-ic{flex:none;width:52px;height:52px;border-radius:10px;background-color:#2a2622;order:-1}
 .sh-row{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:6px 10px;margin:8px 0 0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px}
 .sh-row b{display:block;font-size:15px}.sh-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
@@ -590,6 +607,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
 .me .rank{flex:none;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#0d1014 0 27px,transparent 28px),conic-gradient(var(--rk,#9aa3ad) calc(var(--p,0)*1%),rgba(255,255,255,.14) 0)}
 .me .rank img{width:46px;height:46px}
 .meb{width:236px}.mrow{display:flex;align-items:center;gap:7px}
+.rkn.edu::before{content:'🎓 '}
 .rkn{font:800 16px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.02em;color:var(--rk,#fff);white-space:nowrap}
 .me .cash{margin-left:auto;font:800 18px/1 'Barlow Semi Condensed',system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mcr{margin-top:3px;font:600 11px/1 'Barlow Semi Condensed',sans-serif;color:rgba(255,255,255,.68);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -632,6 +650,9 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
 <div id="fade"></div>
 <div id="big" class="big" hidden></div>
 <div id="rkUp" class="rkup" role="status" hidden></div>
+<div class="cst" id="cst" role="dialog" aria-modal="true" aria-labelledby="cstName" hidden><div class="cst-t"><h2 id="cstName"></h2><p id="cstSub"></p></div><button type="button" class="cst-x" id="cstX" aria-label="Close">✕</button>
+<div class="cst-b"><div class="cst-c"><b id="cstCol" aria-live="polite"></b><div class="cst-sw" id="cstSw" role="group" aria-label="Colours"></div></div><div class="cst-p"><strong id="cstPrice"></strong><small id="cstCash"></small><div class="cst-a"><button type="button" id="cstBack">OTHER CARS</button><button type="button" id="cstBuy"></button></div></div></div></div>
+<div class="grad" id="grad" role="dialog" aria-modal="true" aria-labelledby="gradH" hidden><canvas id="gradFx" aria-hidden="true"></canvas><h2 id="gradH"></h2><img id="gradPic" alt=""><div><ul id="gradGain"></ul><div class="grad-a"><button type="button" id="gradOk">CONTINUE</button><button type="button" id="gradSave">SAVE PICTURE</button></div></div></div>
 <div class="husp" id="hus" role="dialog" aria-modal="true" aria-labelledby="husH" hidden><div class="hus-bg" id="husA"></div><div class="hus-bg" id="husB"></div><div class="hus-sh"></div>
 <header class="hus-top"><h2 id="husH">CHOOSE YOUR HUSTLE</h2><p id="husSub"></p></header>
 <section class="hus-pane" id="husPane" aria-live="polite"><span class="hus-tag" id="husTag"></span><h3 id="husName"></h3><p class="hus-d" id="husDesc"></p>
@@ -984,7 +1005,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=3933755741"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=3bd0f0c35b"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
