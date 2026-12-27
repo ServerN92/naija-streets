@@ -2067,10 +2067,22 @@ const townCasts=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&k
 function setPerson(id,at,clip,list){ const C=PEOPLE.casts[id]; if(!C||!clip) return null; const inner=cloneCast(C), root=new THREE.Group(); root.scale.setScalar(C.sc); root.add(inner); inner.position.y=C.y0;
   root.position.set(at.x,at.y||0,at.z); root.rotation.y=at.yaw||0; scene.add(root); const mixer=new THREE.AnimationMixer(inner), a=mixer.clipAction(clip); a.play(); a.time=Math.random()*clip.duration;
   root.traverse(o=>{ if(o.isMesh){ o.castShadow=Q.shadows; o.layers.set(1); } }); const f={root,mixer,clip:clip.name,nm:clip.name,cast:id}; FACES.on(inner,f); list.push(f); return f; }
-function airportFolk(dt,d){ const S=this&&this.seats?this:SETS.find(q=>q.name==='set_airport'); if(!S||!S.seats) return;
+// the airport's glass doors: two leaves that slide apart when somebody comes near, and the scanners that look at you
+function airDoors(S,D){ S.doors=[]; const gm=new THREE.MeshStandardMaterial({color:0x9fc4c8,transparent:true,opacity:.32,roughness:.05,metalness:.1,depthWrite:false}), fm=new THREE.MeshStandardMaterial({color:0xd9dcde,roughness:.35,metalness:.5}), grn=new THREE.MeshStandardMaterial({color:0x0b7a4a,roughness:.4});
+  for(const [x,z,w,h] of D){ const lw=w/2, A=[]; for(const sd of [-1,1]){ const g=new THREE.Group(), b=(sx,sy,px,py,m,t=.07)=>{ const q=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,t),m); q.position.set(px,py,0); q.castShadow=m!==gm; q.layers.set(1); g.add(q); };
+      b(lw-.1,h-.2,0,h/2,gm,.03); b(.09,h,-lw/2+.05,h/2,fm); b(.09,h,lw/2-.05,h/2,fm); b(lw,.12,0,.08,fm); b(lw,.1,0,h-.05,fm); b(lw-.2,.16,0,1.15,grn,.035);
+      const p=setPt(S,x+sd*lw/2,z); g.position.set(p.x,0,p.z); g.rotation.y=S.ry; scene.add(g); A.push({g,x:x+sd*lw/2,sd,lw,z}); }
+    S.doors.push({...setPt(S,x,z),lx:x,z0:z,A,o:0}); } }
+function airDoorsTick(S,dt,d){ if(!S.doors) return; const near=d<S.near&&mode!=='interior'; for(const D of S.doors){ const vis=near&&Math.hypot(player.x-D.x,player.z-D.z)<Q.draw*1.2; for(const L of D.A) L.g.visible=vis; if(!vis) continue;
+    let want=mode==='walk'&&Math.hypot(player.x-D.x,player.z-D.z)<5.2?1:0; if(!want) for(const q of peds) if(q.state!=='pool'&&Math.abs(q.x-D.x)<3.5&&Math.abs(q.z-D.z)<3.5){ want=1; break; }
+    const o=D.o; D.o=clamp(o+(want?1:-1)*dt*1.5,0,1); if(o===D.o) continue; const e=D.o*D.o*(3-2*D.o); for(const L of D.A){ const p=setPt(S,L.x+L.sd*e*L.lw*.92,L.z); L.g.position.x=p.x; L.g.position.z=p.z; } }
+  // walking through a scanner arch, from the check-in side
+  const lz=player.z-S.z, pz=S.scanZ; S.scanZ=lz; if(mode==='walk'&&pz!==undefined&&pz>=0&&lz<0&&pz-lz<2){ const a=(S.scan||[]).find(a=>Math.abs(player.x-S.x-a[0])<.85); if(a&&!(T0-(S.scanT||-99)<25)){ S.scanT=T0; toast(mpick(['Officer: "Pocket, belt, phone, all for inside the tray. Oya pass."','Beep! Officer: "Na your belt. No wahala, pass."','Officer: "You carry water? Drink am finish before you pass."','Officer: "Clear. Safe journey, boss."']),3.2); } } }
+function airportFolk(dt,d){ const S=this&&this.seats?this:SETS.find(q=>q.name==='set_airport2'); if(!S||!S.seats) return;
   if(d<S.detailDist&&!S.peopleIn&&PEOPLE.n){ const ids=townCasts(); if(!ids.length) return; S.peopleIn=true; const R=mulberry32(77), seats=S.seats.slice(); const nSit=Q.npc>=24?44:Q.npc>=14?30:18;
     for(let i=0;i<nSit&&seats.length;i++){ const k=(R()*seats.length)|0, st=seats.splice(k,1)[0], id=ids[(R()*ids.length)|0], clip=castSit(id); if(!clip) continue; setPerson(id,{x:st.x,y:0,z:st.z,yaw:st.yaw},clip,S.folk); }
-    for(let i=0;i<10;i++){ const id=ids[(R()*ids.length)|0], C=PEOPLE.casts[id], nm=C.idle0, gx=[-70,0,70][i%3], w=setPt(S,gx+19+R()*5,-35-R()*3.5); setPerson(id,{x:w.x,y:0,z:w.z,yaw:S.ry+Math.PI},C.clips[nm],S.folk); } }
+    const cops=ids.length&&PEOPLE.casts.police_m?['police_m']:ids; let k=0;   // the staff at their desks, the officers at the scanners, people checking in
+    for(const [x,z,yaw,what] of S.staff||[]){ if(Q.npc<14&&k++%2) continue; const id=what==='guard'?cops[0]:ids[(R()*ids.length)|0], C=PEOPLE.casts[id], w=setPt(S,x,z); if(C&&C.clips[C.idle0]) setPerson(id,{x:w.x,y:0,z:w.z,yaw:S.ry+yaw},C.clips[C.idle0],S.folk); } }
   else if(d>S.detailDist+60&&S.peopleIn){ for(const f of S.folk){ scene.remove(f.root); f.mixer.stopAllAction(); } S.folk.length=0; S.peopleIn=false; }
   if(S.peopleIn){ if(FOLK_FAR){ S.on=true; S.list=S.folk; folkFar(S); } for(const f of S.folk) if(!f.far) f.mixer.update(dt); } }
 // ---- Murtala Muhammed International Airport, north of Mushin where Agege Motor Road leads (toward Ikeja).
@@ -2124,7 +2136,7 @@ const AIRPORT=(()=>{ if(!MODELS.jet) return null;
       if(F.handLx!==undefined&&hand&&Math.abs(hand.x-TX-F.handLx)<1) for(const m of oldLink) m.visible=false;   // the set has the link road too
       else if(oldLink[1]){ const m=oldLink[1], L=Math.abs(hand.x-TX), s=Math.sign(hand.x-TX); m.scale.x=(L-12)/L; m.position.x=TX+s*(12+L)/2; }   // else it starts at the sidewalk
       S.far.traverse(o=>{ if(!o.isMesh) return; const m=o.material, n=m.name||'';
-        if(/^AR_(Paint|Grate|Soil)/.test(n)){ m.polygonOffset=true; m.polygonOffsetFactor=n==='AR_GrateSlot'?-4:-2; m.polygonOffsetUnits=n==='AR_GrateSlot'?-4:-2; }
+        { const k=n==='AR_GrateSlot'?-7:/^AR_(Paint|Grate|Soil)/.test(n)?-5:/^AR_(Lane|Asphalt)/.test(n)?-3:0; if(k){ m.polygonOffset=true; m.polygonOffsetFactor=m.polygonOffsetUnits=k; } }   // the airfield's grass lies under the drop-off road: the road wins
         if(n==='AR_LampGlow') S.glow=m; if(n==='AR_Lane'||n==='AR_Asphalt'){ o.castShadow=false; } });
       S.tick=()=>{ if(S.glow) S.glow.emissiveIntensity=ENV.lamp>0?4:0; };
       for(const [cx,cz,hx,hz] of (J.median||[])) addOB(TX+cx,TZ+cz,hx,hz,0,.35).car=true;   // the raised median stops cars (not people)
@@ -2141,11 +2153,16 @@ const AIRPORT=(()=>{ if(!MODELS.jet) return null;
   const one=(k,x,z,ry=0,sc=1,col)=>{ const M=MODELS[k]; if(!M) return null; new CullSet(modelLevels(M,Q.lod0*2.5,Q.draw*2.4),[{x,y:0,z,ry,sc,...(col?{col}:{})}],{shadowDist:Q.shR,name:'air_'+k}); return M; };
   // the terminal made in Blender (glass hall under a wave roof, check-in, shops, cafe, departures board, gate lounges, jet bridges)
   // and three NAIJA AIR A350s at the gates; your people sit in the lounges. Board a plane at a gate door.
-  const AS=addSet('set_airport',TX,TZ,0,{near:1100,detailDist:isTouch?110:190,lift:Object.assign(/^(AP_JetBridges|AP_GroundVehicles)/,{dy:.2})}); AS.root.position.y=-.2; planeModel();   // the hall floor stands 20 cm up in Blender: it sits on the ground here
+  const AS=addSet('set_airport2',TX,TZ,0,{near:1100,detailDist:isTouch?110:190}); planeModel();   // tools/blender_airport2.py
   AS.onLoad=S=>{ const J=S.json||{};
+    { const OFF={AP2_Asph:-3,AP2_Pave:-5,AP2_Floor:-6,AP2_Carpet:-8,AP2_Paint:-9}; S.glow=null;   // floors and paint lie a few cm over the grass and the apron: they win
+      for(const g of [S.far,S.near_]) g.traverse(o=>{ if(!o.isMesh) return; const m=o.material, k=OFF[m.name]; if(k){ m.polygonOffset=true; m.polygonOffsetFactor=k; m.polygonOffsetUnits=k; } if(k||/^AP2_(Txt|Light)/.test(m.name)) o.castShadow=false; if(m.name==='AP2_Light') S.glow=m; }); }
+    airDoors(S,J.doors||[]);
+    { const P=(J.trees||[]).filter((q,i)=>i%2===0||!isTouch).map(([x,z],i)=>({x:TX+x,y:.2,z:TZ+z,ry:i*2.39,sc:.72+((i*37)%30)/100})); for(const x of [-84,-60,-36,-12,12,36,60,84]) P.push({x:TX+x+4,y:.05,z:TZ+44.6,ry:x,sc:.62}); palmLevels().then(L=>{ new CullSet(L,P,{shadowDist:Q.shR,name:'cp_palms'}); for(const p of P) addOB(p.x,p.z,.24,.24,0,8); }).catch(e=>console.warn('air palms',e)); }
     planeModel().then(()=>{ for(const [gx,gz] of (J.gates||[[-70,-86],[0,-86],[70,-86]])){ const p=planeCopy(), w=setPt(S,gx,gz); p.position.set(w.x,0,w.z); p.rotation.y=S.ry; scene.add(p); addOB(w.x,w.z,3,32,-S.ry,9); } }).catch(()=>{});
-    for(const [gx] of (J.gates||[])){ const w=setPt(S,gx+10.5,-38.6); DOORS.push({x:w.x,z:w.z,r:2.2,label:'Board the NAIJA AIR flight',act:()=>boardPlane(w)}); }
-    S.seats=(J.seats||[]).map(([x,z,y,yaw])=>({...setPt(S,x,z),y:y-.2,yaw:yaw+S.ry})); S.folk=[]; S.tick=(dt,d)=>airportFolk.call(S,dt,d); };
+    (J.gates||[]).forEach(([,,cx,cz],i)=>{ const w=setPt(S,cx,cz+1.3); DOORS.push({x:w.x,z:w.z,r:2,label:`Gate A${i+1} · board the NAIJA AIR flight`,act:()=>boardPlane(w)}); });
+    S.seats=(J.seats||[]).map(([x,z,y,yaw])=>({...setPt(S,x,z),y,yaw:yaw+S.ry})); S.staff=J.people||[]; S.scan=J.scan||[]; S.folk=[]; S.tick=(dt,d)=>{ airportFolk.call(S,dt,d); airDoorsTick(S,dt,d); if(S.glow) S.glow.emissiveIntensity=ENV.lamp>0?5:1.6; }; };
+
   one('tower',TX+300,TZ-40,0,1); addOB(TX+300,TZ-40,9,7,0,62);
   one('hangar',TX-460,TZ-110,0,1); one('hangar',TX-540,TZ-110,0,1); addOB(TX-500,TZ-110,75,30,0,20);
   if(MODELS.sedan&&!MODELS.carpark){ const items=[], C=['#c0392b','#f2f2f2','#1f3b66','#2b2b2b','#7f8c8d','#d4ac0d','#8e9aa6']; let k=0;   // (the Blender car park below has its own)
@@ -2154,8 +2171,7 @@ const AIRPORT=(()=>{ if(!MODELS.jet) return null;
   // runway edge lights (they glow at night)
   const LN=Math.floor(RL/60)*2, lights=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,.35,.5),new THREE.MeshStandardMaterial({color:0xfff2c0,emissive:0xffe08a,emissiveIntensity:0}),LN); let li=0; const _m4=new THREE.Matrix4();
   for(let x=-RL/2+10;x<RL/2&&li<LN;x+=60) for(const sz of [-1,1]){ _m4.makeTranslation(TX+x,.18,RZ+sz*24); lights.setMatrixAt(li++,_m4); } lights.count=li; scene.add(lights);
-  // name on the terminal, and on the map
-  const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('MURTALA MUHAMMED INTERNATIONAL AIRPORT','#16A06B','#ffffff',2000,170),fog:false})); lab.scale.set(26,2.2,1); lab.position.set(TX,26,TZ+26); lab.layers.set(1); scene.add(lab);
+  // its name on the map
   PLACES.push({name:'Murtala Muhammed International Airport',sub:'Airport · Ikeja',kind:'place',x:TX,z:TZ+40,airport:true});
   // one airliner landing from the east and taxiing in, another taking off to the east
   let fly=MODELS.jet?new THREE.Mesh(MODELS.jet.geo,MODELS.jet.mat):null; if(fly){ fly.castShadow=true; fly.rotation.order='YXZ'; fly.visible=false; fly.frustumCulled=false; scene.add(fly); }
@@ -2180,10 +2196,8 @@ const LAND=(()=>{ if(!AIRPORT||!MODELS.airtoll) return null; const A=AIRPORT;
   const box=(P,bx0,bx1,by0,by1,h)=>{ if(!P) return; const c=bw(P,(bx0+bx1)/2,(by0+by1)/2); addOB(c.x,c.z,Math.abs(bx1-bx0)/2,Math.abs(by1-by0)/2,-P.ry,h); };
   const mk=(P,n)=>P&&P.M.marks&&P.M.marks[n]?{k:n,...markAt(P,n)}:null;
   const signs=(P,col)=>{ if(!P) return; for(const n of Object.keys(P.M.marks||{})) if(/^sign_/.test(n)){ const m=mk(P,n), [bg,fg]=col(n); signAt(scene,m,m.text,bg,fg,{fog:false}); } };
-  const TPZ=A.TZ+64+125, toll=at('airtoll',A.TX,TPZ,0); put(toll);
+  const TPZ=A.TZ+64+125, toll=at('airtoll',A.TX,TPZ,0); if(toll) SCAT_OFF.push({x:A.TX,z:TPZ,ry:0,hw:30,hd:26});   // its lanes and arms; the gate itself is in set_airport2
   for(const [x0,x1] of [[-9.8,-8.6],[-5,-3.8],[-.6,.6],[4,5.2],[8.6,9.8]]) box(toll,x0,x1,-9,6.5,1);   // the islands (and the booths and columns on them)
-  box(toll,12.8,15.6,-5,-1.4,2.9); box(toll,11.9,12.2,-9.2,-3,1);
-  signs(toll,n=>n==='sign_toll'||n==='sign_back'?['#0f5c3d','#ffffff']:n==='sign_sec'?['#f2f2ee','#1d3f73']:n==='sign_walk'?['#1f6fb0','#ffffff']:['#1d1d1f',/EXIT/.test(toll.M.marks[n].text)?'#ffffff':'#7CFC00']);
   // the barrier arms: their own piece on a pivot, lifted when the lane is paid for
   const lanes=[['arm_a','pay_a',.6,4.0],['arm_b','pay_b',5.2,8.6]].map(([am,pm,x0,x1])=>{ const a=mk(toll,am), p=mk(toll,pm), w0=bw(toll,x0,0), w1=bw(toll,x1,0), L={x0:Math.min(w0.x,w1.x),x1:Math.max(w0.x,w1.x),pay:p,paidT:-99,brokeT:-99,open:0,g:null,pivot:null};
     const AM=MODELS.airarm; if(a&&AM){ const g=new THREE.Group(), pv=new THREE.Group(), m=new THREE.Mesh(AM.geo,AM.mat); m.position.set(AM.cx0||0,-.12,AM.cz0||0); m.castShadow=true; pv.add(m); g.add(pv); g.position.set(a.x,a.y||1,a.z); g.rotation.y=toll.ry; scene.add(g); L.g=g; L.pivot=pv; }
@@ -2194,42 +2208,17 @@ const LAND=(()=>{ if(!AIRPORT||!MODELS.airtoll) return null; const A=AIRPORT;
   // the car park
   // the car park: its layout (bays, signs, crossings) comes from the Blender model's marks, but it is drawn here like the rest of
   // the town: photo asphalt lots with painted bays, photo grass verges, palms like the airport road's, real cars in the bays
-  const cp=at('carpark',A.TX,A.TZ+83,0); if(cp) SCAT_OFF.push({x:cp.x,z:cp.z,ry:cp.ry,hw:cp.M.W/2,hd:cp.M.D/2});
-  signs(cp,n=>['#1f5fb8','#ffffff']);
-  if(cp) for(const n of Object.keys(cp.M.marks||{})){ if(!/^sign_/.test(n)) continue; const m=mk(cp,n), h=m.h||.8, w=m.w||1, top=m.y-h/2;   // posts under the boards
-    for(const ox of (w>2?[-w*.38,w*.38]:[0])){ const yaw=m.yaw||0, px=m.x+Math.cos(yaw)*ox-Math.sin(yaw)*.06, pz=m.z-Math.sin(yaw)*ox-Math.cos(yaw)*.06;
-      const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,top+.05,8),MAT.conc||new THREE.MeshStandardMaterial({color:0x9a9a9a})); pole.position.set(px,top/2,pz); pole.castShadow=true; scene.add(pole); } }
-  const bays=[];
-  if(cp) for(const n of Object.keys(cp.M.marks||{})){ if(!/^row_/.test(n)) continue; const m=mk(cp,n), st=R(cp.ry,m.dx||2.6,0);
-    for(let i=0;i<(m.n|0);i++) bays.push({x:m.x+st.x*i,z:m.z+st.z*i,yaw:m.yaw,h:m.yaw-Math.PI/2,row:n,i}); }
+  const cp=at('carpark',A.TX,A.TZ+83,0); SCAT_OFF.push({x:A.TX,z:A.TZ+60,ry:0,hw:110,hd:64});
+  // six straight rows a side (the same numbers as tools/blender_airport2.py): every car stands nose in
+  const bays=[]; for(const sd of [-1,1]) [[69.55,-1],[81.8,1],[87,-1],[99.2,1],[104.4,-1],[116.6,1]].forEach(([z,nose],r)=>{ for(let i=0;i<24;i++) bays.push({x:A.TX+sd*(18.35+i*2.7),z:A.TZ+z,yaw:nose>0?0:Math.PI,h:(nose>0?0:Math.PI)-Math.PI/2,row:r,i}); });
   // other people's cars in most bays (solid); the rest are free for you
   const R2=mulberry32(4242), C=['#c0392b','#f2f2f2','#1f3b66','#2b2b2b','#7f8c8d','#d4ac0d','#8e9aa6','#2f5d3a','#5a2a2a'], items=[], free=[];
   // the parked cars are the game's own real cars (made in Blender), each solid once it has loaded and shows
   const PK=['v_corolla','v_camry','v_accord','v_v190','v_hilux','v_landcruiser','v_rangerover','v_gwagon','v_sclass','v_corolla','v_camry'], byK={};
-  for(const b of bays){ if(R2()<.62&&b.i>1){ const k=PK[(R2()*PK.length)|0]; (byK[k]=byK[k]||[]).push({x:b.x,y:0,z:b.z,ry:b.h+(R2()<.5?Math.PI:0),sc:1}); } else free.push(b); }
+  for(const b of bays){ if(R2()<.56&&b.i>0){ const k=PK[(R2()*PK.length)|0]; (byK[k]=byK[k]||[]).push({x:b.x,y:0,z:b.z,ry:b.h+(R2()<.12?Math.PI:0)+(R2()-.5)*.03,sc:1}); } else free.push(b); }
   for(const [k,L] of Object.entries(byK)) whenModel(k,M=>{ const by={}; for(const it of L){ const CL=LUXC[k]||CAR_COLORS, c=TINT[k]||PAINTKEY[k]?CL[(Math.abs(it.x*7+it.z*13)|0)%CL.length]:''; (by[c]=by[c]||[]).push(it); }   // our own cars: one set per colour, and their windows
     for(const [c,I] of Object.entries(by)) new CullSet(modelLevels({...M,mat:tintMat(k,M.mat,c),mat1:tintMat(k,M.mat1,c)},Q.lod0,Q.draw),I,{shadowDist:Q.shR,name:'air_parked_'+k+c}); if(M.glass) new CullSet([{geo:M.glass,mat:WINDOW_MAT,dist:Q.lod0,shadow:false}],L,{shadowDist:0,name:'air_glass_'+k}); for(const it of L) addOB(it.x,it.z,M.W/2-.1,M.D*.44,-it.ry,1.5); });
-  const zebras=['zebra_w','zebra_e'].map(n=>mk(cp,n)).filter(Boolean);
-  if(cp&&bays.length){ const lots=[-1,1].map(sd=>bays.filter(b=>Math.sign(b.x-A.TX)===sd)).filter(L=>L.length).map(L=>({x0:Math.min(...L.map(b=>b.x))-1.6,x1:Math.max(...L.map(b=>b.x))+1.6,z0:Math.min(...L.map(b=>b.z))-3,z1:Math.max(...L.map(b=>b.z))+3}));
-    const rect=(x0,x1,z0,z1,mat,y,tile)=>{ const g=new THREE.PlaneGeometry(x1-x0,z1-z0).rotateX(-Math.PI/2); if(tile){ const uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*(x1-x0)/tile,uv.getY(i)*(z1-z0)/tile); }
-      const m=new THREE.Mesh(g,mat); m.position.set((x0+x1)/2,y,(z0+z1)/2); m.receiveShadow=true; scene.add(m); return m; };
-    const gz0=Math.max(cp.z-cp.M.D/2,A.TZ+64.5), gz1=cp.z+cp.M.D/2, W2=cp.M.W/2;
-    for(const sd of [-1,1]){ const xa=A.TX+sd*12.2, xb=A.TX+sd*W2; rect(Math.min(xa,xb),Math.max(xa,xb),gz0,gz1,MAT.lawn,.012,8); }   // grass verges all round
-    const asM=new THREE.MeshStandardMaterial({color:0x5d5f63,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}); RDTEX.asph.then(t=>{ if(t){ roadPhoto(asM,t); asM.needsUpdate=true; } });
-    const kM=new THREE.MeshStandardMaterial({color:0xc9c4b8,roughness:.85});
-    for(const L of lots){ rect(L.x0,L.x1,L.z0,L.z1,asM,.02);
-      for(const [x0,x1,z0,z1] of [[L.x0-.2,L.x1+.2,L.z0-.2,L.z0],[L.x0-.2,L.x1+.2,L.z1,L.z1+.2],[L.x0-.2,L.x0,L.z0,L.z1],[L.x1,L.x1+.2,L.z0,L.z1]]){ const k=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,.14,z1-z0),kM); k.position.set((x0+x1)/2,.07,(z0+z1)/2); k.receiveShadow=true; scene.add(k); } }   // a low kerb round each lot
-    // the painted bays: a white line between every two bays, and the line across their ends
-    const lines=[]; const seen=new Set(); for(const b of bays) for(const sx of [-1.3,1.3]){ const x=b.x+sx, key=Math.round(x*10)+'|'+Math.round(b.z*10); if(seen.has(key)) continue; seen.add(key); lines.push([x,b.z,.11,4.8]); }
-    for(const n of Object.keys(cp.M.marks||{})){ if(!/^row_/.test(n)) continue; const rb=bays.filter(b=>b.row===n); if(!rb.length) continue; const xa=Math.min(...rb.map(b=>b.x))-1.3, xb=Math.max(...rb.map(b=>b.x))+1.3, f=FACE_YAW[cp.M.marks[n].face]||0, zEnd=rb[0].z-Math.cos(f)*2.4;
-      lines.push([(xa+xb)/2,zEnd,xb-xa,.11]); }
-    const lm=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0xf0efe9,roughness:.7,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),lines.length); const M4=new THREE.Matrix4();
-    lines.forEach(([x,z,w,d],i)=>{ M4.makeScale(w,1,d); M4.setPosition(x,.03,z); lm.setMatrixAt(i,M4); }); lm.receiveShadow=true; scene.add(lm);
-    // palms: down the verge by the approach road, at the far ends, and along the back
-    const P=[]; for(const sd of [-1,1]){ for(let z=gz0+5;z<gz1-3;z+=9) P.push({x:A.TX+sd*12.9,z}); for(let z=gz0+6;z<gz1-3;z+=11) P.push({x:A.TX+sd*(W2-5),z});
-      for(let x=24;x<W2-8;x+=15) P.push({x:A.TX+sd*x,z:gz1-2.2}); }
-    const sgn=Object.keys(cp.M.marks||{}).filter(n=>/^sign_/.test(n)).map(n=>mk(cp,n)); const PP=P.filter(p=>!sgn.some(m=>Math.hypot(m.x-p.x,m.z-p.z)<3)&&!lots.some(L=>p.x>L.x0-.6&&p.x<L.x1+.6&&p.z>L.z0-.6&&p.z<L.z1+.6)).map((p,i)=>({x:p.x,y:.01,z:p.z,ry:i*2.39,sc:.85+((i*37)%30)/100}));
-    palmLevels().then(L=>{ if(PP.length){ new CullSet(L,PP,{shadowDist:Q.shR,name:'cp_palms'}); for(const p of PP) addOB(p.x,p.z,.24,.24,0,8); } }).catch(e=>console.warn('cp palms',e)); }
+  const zebras=[-48,0,48].map(x=>({x:A.TX+x,y:.05,z:A.TZ+56,yaw:0}));
   // the impound yard by the toll: zinc fence all round, the office by the gate
   const im=at('impound',A.TX+31,TPZ+30,-Math.PI/2); put(im);   // its gate faces the driveway off the airport road
   if(im){ for(const [x0,x1,y0,y1] of [[-12,-3.6,-8.1,-7.9],[3.6,12,-8.1,-7.9],[-12,12,7.9,8.1],[-12.1,-11.9,-8,8],[11.9,12.1,-8,8]]) box(im,x0,x1,y0,y1,2.4); box(im,4.8,10,-11.6,-8.3,2.9);
@@ -2238,7 +2227,7 @@ const LAND=(()=>{ if(!AIRPORT||!MODELS.airtoll) return null; const A=AIRPORT;
   PLACES.push({name:'Airport toll gate',sub:'Cars ₦1,500 · no okada, no keke',kind:'place',x:A.TX,z:TPZ});
   if(cp) PLACES.push({name:'Airport car park',sub:'Free parking · walk to the terminal',kind:'place',x:A.TX,z:A.TZ+83});
   if(im) PLACES.push({name:'Airport impound yard',sub:'Seized okadas and kekes',kind:'place',x:im.x,z:im.z,minor:true});
-  return {toll,TPZ,line,lanes,cp,bays,free,zebras,im,slots,office:mk(im,'office'),out:mk(im,'out'),guards:[mk(toll,'guard_1'),mk(toll,'guard_2')].filter(Boolean),walkIn:mk(toll,'walk_in')}; })();
+  return {toll,TPZ,line,lanes,cp,bays,free,zebras,im,slots,office:mk(im,'office'),out:mk(im,'out'),guards:[[0,199.4,0],[10.7,186,0],[-17.5,191.2,0],[21.2,194.6,0],[-6.8,181,Math.PI]].map(([x,z,yaw])=>({x:A.TX+x,y:0,z:A.TZ+z,yaw})),walkIn:mk(toll,'walk_in')}; })();
 // ---- the Blender town sets on their cleared sites: trees and crops from the scene's own lists, people of the town in the market
 const SET_TREE={palm:'tree_palm',tree:'tree_oak_big',leafy:'tree_oak',island_tree_02_LOD0:'tree_oak_big'};
 const SET_CROP={maize:'maize_3',cassava:'cassava_3',yam:'yam_3',pepper:'pepper_3',tomato:'tomato_3',gnut:'pepper_2',okra:'tomato_2',banana:'plantain',plantain:'plantain'};
@@ -10542,7 +10531,7 @@ function buildSimsRoom(name,g){
     const sx=b.max.x-b.min.x, sz=b.max.z-b.min.z, alongX=sx>=sz; return {o,cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,h:b.max.y-b.min.y,low:b.min.y<.3,alongX,len:Math.max(sx,sz),k:1}; });
   root.updateMatrixWorld(true);
   // walking: knee-to-head things block; floors and rugs don't
-  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_|^int_faceme$/.test(name)||isWorkRoom(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
+  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_|^int_(faceme|cabin)$/.test(name)||isWorkRoom(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
   for(const o of solids){ const P=o.geometry.attributes.position, I=o.geometry.index, n=(I?I.count:P.count)/3, M=o.matrixWorld;
     for(let t=0;t<n;t++){ let ax=1e9,bx=-1e9,ay=1e9,by=-1e9,az=1e9,bz=-1e9;
       for(let k=0;k<3;k++){ a.fromBufferAttribute(P,I?I.getX(t*3+k):t*3+k).applyMatrix4(M); if(a.x<ax) ax=a.x; if(a.x>bx) bx=a.x; if(a.y<ay) ay=a.y; if(a.y>by) by=a.y; if(a.z<az) az=a.z; if(a.z>bz) bz=a.z; }
@@ -10949,12 +10938,17 @@ function setupCabin(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
   const [c,g]=cv(512,256), gr=g.createLinearGradient(0,0,0,256); gr.addColorStop(0,'#3d6fb8'); gr.addColorStop(.45,'#9cc4ec'); gr.addColorStop(.52,'#f4f6fa'); gr.addColorStop(1,'#d9dde6'); g.fillStyle=gr; g.fillRect(0,0,512,256);
   for(let i=0;i<260;i++){ const x=Math.random()*512, y=134+Math.random()*120, r=6+Math.random()*26; g.fillStyle=`rgba(255,255,255,${.25+Math.random()*.5})`; g.beginPath(); g.arc(x,y,r,0,6.283); g.fill(); }
   const sky=new THREE.CanvasTexture(c); sky.mapping=THREE.EquirectangularReflectionMapping; sky.colorSpace=THREE.SRGBColorSpace; R.scene.background=sky;
-  for(let k=0;k<6;k++){ const L=new THREE.PointLight(0xfff1dc,9,9,1.6); L.position.set(-2-k*4.2,2.2,0); R.scene.add(L); }
+  for(let k=0;k<5;k++){ const L=new THREE.PointLight(0xffe6c4,4,9,1.5); L.position.set(-1.6-k*5.8,2.3,k%2?1.5:-1.5); R.scene.add(L); }
+  Object.assign(R.cam,{y0:.5,y1:2.0,z0:-2.0,z1:2.0,x0:-26.2,x1:-.4}); R.camDist=2.1;   // under the ceiling, between the bins
   R.fill=R=>{ const ids=townCasts(), rnd=mulberry32(707); const seats=Object.keys(M).filter(k=>/^seat_/.test(k));
     for(const k of seats){ const m=M[k]; if(rnd()>(m.cls==='first'?.6:.55)) continue; const id=ids[(rnd()*ids.length)|0], clip=castSit(id); if(clip) setPerson(id,{x:m.x,y:0,z:m.z,yaw:m.yaw},clip,R.folk); }
     for(const f of R.folk){ R.scene.add(f.root); }
-    if(M.crew) folk(R.scene,'suit_lady',M.crew,['idle_suit','f_talk'],R.folk); };
+    for(const k of ['crew','crew2']) if(M[k]) folk(R.scene,'suit_lady',M[k],['idle_suit','f_talk'],R.folk);
+    R.taken=new Set(R.folk.map(f=>f.root.position.x.toFixed(1)+','+f.root.position.z.toFixed(1))); };
   fillRoom(R);
+  // your seat: every first class seat nobody has, and in economy the free seat nearest each aisle
+  { const isFree=m=>!R.taken||!R.taken.has(m.x.toFixed(1)+','+m.z.toFixed(1)), sit=(m,ax)=>{ if(HL.act) return; doAct({kind:'sit',x:m.x,z:m.z,y:m.cls==='first'?.49:.47,yaw:m.yaw,at:{x:player.x,z:player.z}}); toast(mpick(['"Good day, this is your captain. Welcome on board NAIJA AIR."','"Fasten your seat belt, abeg. We go soon move."','"Something to drink? We get zobo, malt and water."']),3.4); };
+    for(const m of Object.keys(M).filter(k=>/^seat_/.test(k)).map(k=>M[k])){ const f=m.cls==='first', ax=(m.z>0?1:-1)*(f?1.55:1.19); if(!f&&Math.abs(m.z-ax)>.62&&Math.abs(Math.abs(m.z)-.46)>.05) continue; R.spot({x:m.x+(f?.35:.05),z:ax},f?'Sit down (first class)':'Sit down',()=>{ if(!isFree(m)){ toast('Somebody is in this seat. Try another one.',2); return; } sit(m); },f?.75:.42); } }
   R.spot(M.exit,'Leave the plane',()=>leaveRoom(PLANE_GATE?{x:PLANE_GATE.x,z:PLANE_GATE.z+1.5,ry:0}:STATION.front),1.6); }
 /* ---- the EFCC office (tools/blender_efcc.py): reception, the interview room, the exhibits table (seized cash, laptops,
    phones) and their own cells. Caught by the EFCC, this is where you wait. */
@@ -12752,7 +12746,7 @@ function landLane(x,z){ if(!LAND) return null; for(const L of LAND.lanes) if(x>L
 function landPayNear(){ if(!LAND||mode!=='drive'||drive.ride||!drive.v||BANNED[drive.v.type]) return null; const v=drive.v, L=landLane(v.x,v.z);
   return L&&L.pay&&!(T0<L.paidT)&&Math.hypot(v.x-L.pay.x,v.z-L.pay.z)<5&&Math.abs(drive.speed)<3?L:null; }
 function landPay(){ const L=landPayNear(); if(!L) return; if(CASH.n<1500){ toast('Toll man: "₦1,500 o! No money, no entry. Turn back."',2.8); return; }
-  addCash(-1500); cashHUD(); L.paidT=T0+10; toast(mpick(['Toll man: "₦300. Thank you, safe journey!"','You pay ₦300. The arm goes up.']),2.4); }
+  addCash(-1500); cashHUD(); L.paidT=T0+10; toast(mpick(['Toll man: "₦1,500. Thank you, safe journey!"','You pay ₦1,500. The arm goes up.']),2.4); }
 // a seized okada or keke goes into the yard behind the zinc fence
 function landSeize(v){ const s=LAND.slots.find(sl=>!LT.held.some(h=>h.slot===sl)); if(mode==='drive'&&drive.v===v) exitCar();
   if(s){ const ry=s.yaw; Object.assign(v,{x:s.x,z:s.z,h:Math.atan2(-Math.cos(ry),Math.sin(ry)),speed:0,parked:true,ai:null,impounded:true,keep:1}); LT.held.push({v,slot:s}); }
