@@ -976,6 +976,84 @@ def lorry(detail=True, seed=125):
     return B.finish()
 
 
+def store(detail=True, seed=131):
+    """The warehouse: wide open front, plank walls on a concrete base, two rows of strong shelves round the walls. No roof (fm_store_roof)."""
+    B = MB('fm_store' + ('' if detail else '_lod1'), detail, seed); R = B.R
+    W, D, H = 9.0, 6.4, 3.1
+    B.box(T(0, 0, 0), W + .3, D + .3, .035, C['conc'], .14)
+    B.box(T(0, -D / 2 - .5, 0), 5.6, .8, .02, C['conc_d'], .14)
+    for sx in (-1, 1):
+        for y in (-D / 2 + .08, 0, D / 2 - .08): B.box(T(sx * (W / 2 - .07), y, .03), .17, .17, H - .03, C['wood_d'], .12)
+        B.box(T(sx * 2.75, -D / 2 + .08, .03), .19, .19, H - .03, C['wood_d'], .12)          # the posts of the wide front
+        planks(B, sx * 2.85, sx * W / 2, -D / 2 + .06, .5, H, C['plank'] if sx < 0 else tuple(v * .94 for v in C['plank'])); B.box(T(sx * (2.85 + (W / 2 - 2.85) / 2), -D / 2 + .06, .03), W / 2 - 2.85, .14, .47, C['conc'], .1)
+        B.box(T(sx * (W / 2 - .05), 0, .03), .14, D, .47, C['conc'], .1); planks(B, -D / 2, D / 2, sx * (W / 2 - .05), .5, H, C['plank'], axis='y')
+        n = 12 if detail else 1
+        for i in range(n):   # gables
+            y0 = -D / 2 + D * i / n; y1 = -D / 2 + D * (i + 1) / n; z0 = H + 1.35 * (1 - abs(y0) / (D / 2)); z1 = H + 1.35 * (1 - abs(y1) / (D / 2)); c = tuple(v * R.uniform(.85, 1.1) for v in C['plank']); x = sx * (W / 2 - .05)
+            q = [Vector((x, y0, H)), Vector((x, y1, H)), Vector((x, y1, z1)), Vector((x, y0, z0))]; B.cls = 1
+            B.poly(q if sx > 0 else q[::-1], [B.shade(c, p, .12) for p in q]); B.poly(q[::-1] if sx > 0 else q, [tuple(v * .6 for v in c)] * 4)
+    B.box(T(0, D / 2 - .05, .03), W, .14, .47, C['conc'], .1); planks(B, -W / 2, W / 2, D / 2 - .05, .5, H, C['plank'])
+    B.box(T(0, -D / 2 + .08, H - .22), W, .16, .2, C['wood_d'], .12)                                 # the beam over the front
+    planks(B, -W / 2, W / 2, -D / 2 + .1, H - .02, H + .1, C['plank'])
+    # shelves: along the back and the left wall, low deck and a shelf at 1.05 m; the right wall keeps the scale and the table
+    def deck(x0, x1, y0, y1, z, n):
+        along = (x1 - x0) > (y1 - y0)
+        for i in range(n if detail else 1):
+            k = n if detail else 1
+            if along: B.box(T((x0 + x1) / 2, y0 + (y1 - y0) * (i + .5) / k, z), x1 - x0, (y1 - y0) / k - .015, .04, tuple(v * R.uniform(.85, 1.1) for v in C['wood_l']), .14)
+            else: B.box(T(x0 + (x1 - x0) * (i + .5) / k, (y0 + y1) / 2, z), (x1 - x0) / k - .015, y1 - y0, .04, tuple(v * R.uniform(.85, 1.1) for v in C['wood_l']), .14)
+    for z in (.14, 1.05):
+        deck(-W / 2 + .12, W / 2 - .12, D / 2 - .88, D / 2 - .14, z, 5); deck(-W / 2 + .12, -W / 2 + .86, -D / 2 + .7, D / 2 - .92, z, 5)
+    for x in (-3.6, -2.2, -.75, .75, 2.2, 3.7): B.box(T(x, D / 2 - .86, .03), .08, .08, 1.1, C['wood_d'], .12); B.box(T(x, D / 2 - .5, .08), .07, .74, .06, C['wood_d'], .1); B.box(T(x, D / 2 - .5, .99), .07, .74, .06, C['wood_d'], .1)
+    for y in (-2.45, -1.2, .1, 1.35): B.box(T(-W / 2 + .84, y, .03), .08, .08, 1.1, C['wood_d'], .12); B.box(T(-W / 2 + .5, y, .08), .74, .07, .06, C['wood_d'], .1); B.box(T(-W / 2 + .5, y, .99), .74, .07, .06, C['wood_d'], .1)
+    if detail:
+        M = T(3.75, -.1, .03); B.box(M, .62, .55, .1, C['steel'], .1); B.box(M @ T(.22, 0, .1), .07, .07, 1.0, C['steel'], .1); B.cyl(M @ T(.2, 0, 1.25, 0, math.pi / 2), .19, .19, .07, C['egg'], 18)   # the scale
+        M = T(3.75, -1.85, .03); B.box(M @ T(0, 0, .72), .8, 1.3, .05, C['wood_l'], .14)                 # a table with a note book
+        for sx in (-1, 1):
+            for sy in (-1, 1): B.box(M @ T(sx * .33, sy * .57, 0), .07, .07, .72, C['wood_d'], .1)
+        B.box(M @ T(-.05, .15, .77, .3), .24, .32, .025, C['green'], .1)
+        for i in range(5): sack(B, 3.7 - (i % 2) * .5, 1.75 - (i // 2) * .52, .62, C['sack'] if i % 2 else C['sack2'], R.uniform(-.4, .4))
+        for i in range(40): x, y = R.uniform(-3.4, 3.4), R.uniform(-2.8, 2.1); B.leaf((x, y, .04), R.uniform(0, 6.28), .03, R.uniform(.08, .2), .008, C['hay'], droop=.05, seg=1, shape='blade', both=False)
+    return B.finish()
+
+
+def store_roof(detail=True, seed=132):
+    """The warehouse's zinc roof with its beams: taken off while you are inside, so you see what you do."""
+    B = MB('fm_store_roof' + ('' if detail else '_lod1'), detail, seed); W, D, H = 9.0, 6.4, 3.1
+    gable_roof(B, -W / 2 - .5, W / 2 + .5, H + 1.42, H + .04, D / 2, .55, seed, .5)
+    for x in (-3, 0, 3):
+        B.box(T(x, 0, H - .05), .1, D - .2, .14, C['wood_d'], .12); B.box(T(x, 0, H + .08), .1, .1, 1.2, C['wood_d'], .12)
+    return B.finish()
+
+
+def nest(detail=True, seed=133):
+    """Four laying boxes on legs, straw inside, a little zinc roof. Front toward -Y."""
+    B = MB('fm_nest' + ('' if detail else '_lod1'), detail, seed); R = B.R; W, D = 2.0, .5
+    for sx in (-1, 1):
+        for sy in (-1, 1): B.box(T(sx * (W / 2 - .04), sy * (D / 2 - .04), 0), .07, .07, .42, C['wood_d'], .12)
+    B.box(T(0, 0, .4), W, D, .035, C['wood_l'], .14); B.box(T(0, D / 2 - .015, .43), W, .03, .5, C['plank'], .14)
+    for i in range(5): B.box(T(-W / 2 + .015 + i * (W - .03) / 4, 0, .43), .03, D, .5, tuple(v * R.uniform(.85, 1.1) for v in C['plank']), .14)
+    B.box(T(0, -D / 2 + .015, .43), W, .03, .11, C['wood_l'], .14)
+    col = C['hay']
+    for i in range(4):
+        x = -W / 2 + (i + .5) * W / 4
+        B.sphere(T(x, 0, .45, s=(1.05, 1, .3)), .2, col, seg=10, rings=5, var=.25)
+        if detail:
+            for k in range(26): a = R.uniform(0, 6.28); B.leaf((x + math.cos(a) * .1, math.sin(a) * .1, .48), a + R.uniform(-.8, .8), R.uniform(.05, .5), R.uniform(.09, .17), .006, tuple(v * R.uniform(.8, 1.2) for v in col), droop=.3, seg=1, shape='blade', both=False)
+    corrugated(B, -W / 2 - .12, W / 2 + .12, -D / 2 - .16, D / 2 + .08, .96, 1.08, seed, .4)
+    return B.finish()
+
+
+def trough(detail=True, seed=134):
+    """The cows' water trough: a long concrete basin, wet dark inside (the game lays the water in it)."""
+    B = MB('fm_trough' + ('' if detail else '_lod1'), detail, seed); W, D, H = 1.9, .62, .46
+    for sx in (-1, 1): B.box(T(sx * .6, 0, 0), .16, D, .12, C['conc_d'], .16)
+    B.box(T(0, 0, .1), W, D, .08, C['conc'], .16)
+    for sy in (-1, 1): B.box(T(0, sy * (D / 2 - .035), .16), W, .07, H - .16, C['conc'], .16)
+    for sx in (-1, 1): B.box(T(sx * (W / 2 - .035), 0, .16), .07, D, H - .16, C['conc'], .16)
+    return B.finish()
+
+
 # ================================================================ the animals (rigged, animated)
 def make_arm(name, bones):
     """bones: list of (name, parent, head, tail)."""
@@ -1219,7 +1297,8 @@ if not globals().get('LIB'):   # LIB = True: only load the helpers (tools/blende
             for s in (1, 2, 3): STATIC.append(('fm_%s_%d' % (crop, s), (lambda f, st: (lambda d: f(st, d)))(fn, s)))
         STATIC += [('fm_palm', palm), ('fm_plantain', plantain), ('fm_grass', grass), ('fm_scarecrow', scarecrow), ('fm_tools', tools), ('fm_produce', produce), ('fm_truck', truck)]
         STATIC += [('fm_turf', lambda d: turf(d, 'full')), ('fm_turf_low', lambda d: turf(d, 'low')), ('fm_turf_bare', lambda d: turf(d, 'bare')), ('fm_turf_wet', lambda d: turf(d, 'wet')),
-                   ('fm_milk', milkjar), ('fm_egg', egg), ('fm_grain', grain), ('fm_crate', crate), ('fm_lorry', lorry)]
+                   ('fm_milk', milkjar), ('fm_egg', egg), ('fm_grain', grain), ('fm_crate', crate), ('fm_lorry', lorry),
+                   ('fm_store', store), ('fm_store_roof', store_roof), ('fm_nest', nest), ('fm_trough', trough)]
         made = {}
         for name, fn in STATIC:
             if not want(name): continue

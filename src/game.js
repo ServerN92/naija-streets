@@ -13,37 +13,38 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=b7e5e28fb7';
-import * as C2 from './char2.js?v=b7e5e28fb7';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b7e5e28fb7';
-import { createPhone } from './phone.js?v=b7e5e28fb7';
-import { createGuide } from './guide.js?v=b7e5e28fb7';
+import * as CLOCK from './clock.js?v=44323ba8e4';
+import * as C2 from './char2.js?v=44323ba8e4';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=44323ba8e4';
+import { createPhone } from './phone.js?v=44323ba8e4';
+import { createGuide } from './guide.js?v=44323ba8e4';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=b7e5e28fb7';
-import { createHair } from './hair.js?v=b7e5e28fb7';
-import { createFaces } from './face.js?v=b7e5e28fb7';
-import { createHome } from './home.js?v=b7e5e28fb7';
-import * as INTERIOR from './interior.js?v=b7e5e28fb7';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=b7e5e28fb7';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=b7e5e28fb7';
-import { createWorkRooms } from './work.js?v=b7e5e28fb7';
-import { createHomeRooms } from './homes.js?v=b7e5e28fb7';
-import { createLounge, LOUNGE } from './lounge.js?v=b7e5e28fb7';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=b7e5e28fb7';
-import { createFarm } from './farm.js?v=b7e5e28fb7';
-import { createAnimals } from './animals.js?v=b7e5e28fb7';
-import { createNature } from './nature.js?v=b7e5e28fb7';
-import { createBusiness } from './business.js?v=b7e5e28fb7';
-import { createOnline } from './online.js?v=b7e5e28fb7';
-import { createPolice } from './police.js?v=b7e5e28fb7';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b7e5e28fb7';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b7e5e28fb7';
-import { createHomeLife } from './homelife.js?v=b7e5e28fb7';
+import { createFootball } from './football.js?v=44323ba8e4';
+import { createHair } from './hair.js?v=44323ba8e4';
+import { createFaces } from './face.js?v=44323ba8e4';
+import { createHome } from './home.js?v=44323ba8e4';
+import * as INTERIOR from './interior.js?v=44323ba8e4';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=44323ba8e4';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=44323ba8e4';
+import { createWorkRooms } from './work.js?v=44323ba8e4';
+import { createHomeRooms } from './homes.js?v=44323ba8e4';
+import { createLounge, LOUNGE } from './lounge.js?v=44323ba8e4';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=44323ba8e4';
+import { createFarm } from './farm.js?v=44323ba8e4';
+import { createCrops } from './farmcrops.js?v=44323ba8e4'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=44323ba8e4'; import { createFarmBody } from './farmbody.js?v=44323ba8e4';
+import { createAnimals } from './animals.js?v=44323ba8e4';
+import { createNature } from './nature.js?v=44323ba8e4';
+import { createBusiness } from './business.js?v=44323ba8e4';
+import { createOnline } from './online.js?v=44323ba8e4';
+import { createPolice } from './police.js?v=44323ba8e4';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=44323ba8e4';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=44323ba8e4';
+import { createHomeLife } from './homelife.js?v=44323ba8e4';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='b7e5e28fb7';
-import { createWetBridge } from './wet.js?v=b7e5e28fb7';
+const BUILD='44323ba8e4';
+import { createWetBridge } from './wet.js?v=44323ba8e4';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -4426,7 +4427,7 @@ function enterCar(v){ if(SND&&v&&!BIKE[v.type]&&v.type!=='skate'&&v.type!=='keke
     const a=hero.act; heroQuiet(); a.car.reset(); a.car.paused=false; a.car.timeScale=1.7; a.car.setEffectiveWeight(1); a.car.play(); hero.carT=0; mode='enter'; return; }
   mode='drive'; rig.root.visible=false; }
 /* ---- carjack: you walk to the driver's door, threaten, and the driver climbs out with hands up and runs (an area boy may fight you for it) */
-const JACK={go:null};
+const JACK={go:null}; const FWALK={go:null,st:'',slow:false};   // farm work walks you to the next plant, shelf or lorry (src/farm.js); push the stick and it stops
 const doorOf=(v,out)=>{ const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx, o=OPEN_RIDE[v.type], ow=v.c.def.W/2+(o?.75:out), fw=o?0:.35; return {x:v.x+lx*ow+hx*fw,z:v.z+lz*ow+hz*fw,lx,lz,hx,hz}; };
 function carjack(v){ if(mode!=='walk'||FIGHT.ko||(hero&&hero.ov&&hero.ov.lock)) return; if(CARRY.p) carryDrop();
   if(!hero||!hero.act.threaten){ v.ai=null; v.speed=0; v.jacked=true; jackOut(v); return enterCar(v); }   // no threatening move yet: the driver just runs
@@ -4521,7 +4522,8 @@ function updateWalk(dt,inside){
   const [f,s]=inputVec(), cy=camState.yaw, fx=Math.sin(cy), fz=Math.cos(cy), rx=-Math.cos(cy), rz=Math.sin(cy);
   let mx=fx*f+rx*s, mz=fz*f+rz*s, jd=0;
   const jg=JACK.go; if(jg&&!inside){ jg.t+=dt; const dx=jg.x-player.x, dz=jg.z-player.z; jd=Math.hypot(dx,dz); if(jd<.2||jg.t>1.6||FIGHT.ko){ JACK.go=null; if(jg.ride){ if(RIDE.v===jg.v&&!FIGHT.ko){ rideEnter(); if(mode!=='walk') return; } /* seated: this step must not put the body back on the road */ } else jackThreaten(jg.v); jd=0; } else { mx=dx/jd; mz=dz/jd; } }   // walking up to the driver's door
-  const len=Math.hypot(mx,mz), jl=Math.hypot(joy.x,joy.y), run=(K.shift||touchRun||jl>.88)&&!easeFull(); let target=len>.12?(run?RUN_V:WALK_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0; if(CARRY.p) target=Math.min(target,RUN_V*.55); if(jd) target=Math.min(RUN_V*.75,jd*6);
+  const fg=FWALK.go; if(fg&&!inside){ if(Math.hypot(f,s)>.35||FIGHT.ko){ FWALK.go=null; FWALK.st='cut'; } else { fg.t+=dt; const dx=fg.x-player.x, dz=fg.z-player.z, e=Math.hypot(dx,dz); if(e<.14||fg.t>fg.max){ FWALK.go=null; FWALK.st=e<.4?'done':'late'; } else { mx=dx/e; mz=dz/e; fg.d=e; } } }
+  const len=Math.hypot(mx,mz), jl=Math.hypot(joy.x,joy.y), run=(K.shift||touchRun||jl>.88)&&!easeFull(); let target=len>.12?(run?RUN_V:WALK_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0; if(CARRY.p) target=Math.min(target,RUN_V*.55); if(jd) target=Math.min(RUN_V*.75,jd*6); if(FWALK.go&&!inside) target=Math.min(FWALK.go.sp,Math.max(.45,FWALK.go.d*4)); else if(FWALK.slow&&!inside) target=Math.min(target,RUN_V*.62);
   if(CR.on&&!CR.sp) target=Math.min(target,CR_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len));   // crouched: you creep (at the speed the move was made for)
   if(CR.pr) target=CR.pr===2?Math.min(target,PRONE_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0;   // lying down you crawl, slowly
   if(CR.sp){ target=crSlide(dt,run,len,mx,mz); player.speed=target; }
@@ -13766,7 +13768,7 @@ function applyPR(){ if(FILM.w){ filmSize(); return; } renderer.setPixelRatio(PR)
 // filming: the picture drawn at exactly FILM.w x FILM.h (e.g. 1080x1920), shown scaled to fit the window
 function filmSize(){ const W=FILM.w, H=FILM.h; renderer.setPixelRatio(1); renderer.setSize(W,H,false); if(composer){ composer.setPixelRatio(1); composer.setSize(W,H); } const k=Math.min(innerWidth/W,innerHeight/H), c=renderer.domElement; c.style.width=Math.floor(W*k)+'px'; c.style.height=Math.floor(H*k)+'px'; camera.aspect=W/H; camera.updateProjectionMatrix(); }
 function reportErr(e){ console.error(e); if(errShown++<1&&started) toast('Small hitch. The game kept running.'); }
-function simulate(dt){
+function simulate(dt){ if(FARM&&FARM.pre) FARM.pre();   // the farmer's steered hands go back before the next move is played
   if(started&&!busy&&!mapView.isOpen){ if(mode==='walk'){ if(RWY.on){} else if(MG.on) mgTick(dt); else if(CB.act) cbUpdate(dt); else updateWalk(dt,false); } else if(mode==='interior'){ if(HOMEX&&HOMEX.active()){} else if(HL.act) updateHomeAct(dt); else if(CBW.on) cbWorkTick(dt); else updateWalk(dt,true); homeTick(dt); } else if(mode==='enter') updateEnter(dt); else if(mode==='foot'){ if(FOOT) FOOT.update(dt); } else updateDrive(dt); }
   else if(mapView.isOpen&&mode==='drive'){ drive.speed=0; drive.v.speed=0; }
   updateEnv(dt); updateStorm(dt); if(CB.sayOn) cbSayTick(dt); if(CB.bed&&(CB.kc=(CB.kc||0)-dt)<=0){ CB.kc=1.5; if(Math.hypot(player.x-CB.bed.x,player.z-CB.bed.z)<60) cbKeepClear(); }
@@ -13848,7 +13850,23 @@ const farmSpots=[];
 // several yards in the settlement: each new farmer gets one (by this phone), so farmers are not all in one yard; a farm you already have stays put
 const FARM_YARDS=[{x:1350,z:-1550},{x:1335,z:-1450},{x:1385,z:-1360},{x:1575,z:-1400}];
 { let S={}; try{ S=JSON.parse(localStorage.getItem('naija-farm'))||{}; }catch(e){} let i=S.slot; if(!(i>=0&&i<FARM_YARDS.length)){ i=S.got?0:RID%FARM_YARDS.length; S.slot=i; try{ localStorage.setItem('naija-farm',JSON.stringify(S)); }catch(e){} } FARMZ.yard=FARM_YARDS[i]; }
-FARM=createFarm({ ev:(k,n)=>JOBEV(k,n), jobMul:()=>jobMul('farmer'), THREE, scene, zone:FARMZ, Q, CullSet, addOB, naira, dirtMat:MAT.dirt, clone:o=>SkeletonUtils.clone(o),
+const farmMe={o:null,D:null};
+FARM=createFarm({ crops:createCrops, kit:createKit, bodyMoves:createFarmBody, UNIT:FARM_UNIT, low:qKey==="low", lite:qKey!=="high", url:p=>{ const k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
+  // the farmer's body and walk
+  body:()=>{ if(!hero||mode!=='walk') return null; if(farmMe.o!==hero.cObj){ farmMe.o=hero.cObj; farmMe.D=homeInfo(); } return {obj:hero.cObj,D:farmMe.D,rest:hero.rest,yaw:player.yaw,y:player.y}; },
+  walkTo:(x,z,sp,max)=>{ FWALK.go={x,z,sp,t:0,max:max||9,d:9}; FWALK.st=''; }, walkState:()=>FWALK.go?'':FWALK.st, walkStop:()=>{ FWALK.go=null; FWALK.st=''; }, push:()=>{ const [a,b]=inputVec(); return Math.hypot(a,b); },
+  yaw:()=>player.yaw, camYaw:()=>camState.yaw, turn:(y,dt)=>{ player.yaw=lerpA(player.yaw,y,1-Math.exp(-9*dt)); }, carrying:on=>{ FWALK.slow=on; },
+  hands:on=>{ if(on){ if(ARMS.cur!=='fists'){ farmMe.arm=ARMS.cur; ARMS.cur='fists'; ARMS.aim=false; ARMS.trig=false; weapHUD(); } } else if(farmMe.arm){ if(ARMS.cur==='fists'&&ARMS.own[farmMe.arm]) ARMS.cur=farmMe.arm; farmMe.arm=null; weapHUD(); } },   // both hands free for the work; your weapon comes back after
+  noWild:(x,z,ry,hw,hd)=>SCAT_OFF.push({x,z,ry,hw,hd}),
+  view:(y,dt)=>{ if(T0-camState.last<2.5) return; const k=1-Math.exp(-1.6*dt); camState.yaw=lerpA(camState.yaw,y,k); camState.pitch+=(.3-camState.pitch)*k; },
+  // the workers: real people from the street's pool
+  man:(cast,x,z)=>gangWake('vic',x,z,{cast,st:'str',hp:100}), manOk:q=>q.state==='crook'&&!!q.crook&&q.crook.k==='vic', manOut:q=>{ if(q.state==='crook') gangOut(q); }, manAct:(q,a)=>{ q.speed=0; q.act=null; },
+  manGo:(q,x,z,sp,dt,raw)=>{ const dx=x-q.x, dz=z-q.z, e=Math.hypot(dx,dz); if(e<(raw?.05:.3)){ if(!raw) q.speed=0; return true; } copMove(q,dx,dz,raw?Math.min(sp,e*6):sp,dt); if(!raw) q.yaw=lerpA(q.yaw,Math.atan2(dx,dz),Math.min(1,dt*7)); return false; },
+  manBody:q=>{ const b=q.body; if(!b||!b.root.visible) return null; let I=b.farm; if(!I){ const C=PEOPLE.casts[b.id], T={}; if(!C) return null; C.tpl.traverse(o=>{ if(o.isBone) T[o.name]=o; }); const r=b.root, k=r.position.clone(), kr=r.rotation.clone(), ky=b.inner.position.y, rest=new Map(), now=[]; r.position.set(0,0,0); r.rotation.set(0,0,0); b.inner.position.y=0;   // his bones measured once, standing in the rest pose
+    b.inner.traverse(o=>{ if(o.isBone&&T[o.name]){ now.push([o,o.position.clone(),o.quaternion.clone()]); o.position.copy(T[o.name].position); o.quaternion.copy(T[o.name].quaternion); rest.set(o,[o.position.clone(),o.quaternion.clone()]); } }); r.updateMatrixWorld(true); I=b.farm={D:C2.skeletonInfo(b.inner),rest}; for(const [o,p,q] of now){ o.position.copy(p); o.quaternion.copy(q); } r.position.copy(k); r.rotation.copy(kr); b.inner.position.y=ky; r.updateMatrixWorld(true); }
+    return {obj:b.inner,D:I.D,rest:I.rest,yaw:q.yaw,y:q.y,x:q.x,z:q.z}; },
+  far2:(v,d)=>Math.hypot(v.x-player.x,v.z-player.z)>d,
+  ev:(k,n)=>JOBEV(k,n), jobMul:()=>jobMul('farmer'), THREE, scene, zone:FARMZ, Q, CullSet, addOB, naira, dirtMat:MAT.dirt, clone:o=>SkeletonUtils.clone(o),
   glb:farmGlb, skinned:name=>fetchBuf(murl(name)).then(b=>GLL.parseAsync(b,'')), registerTruck:farmTruckType,
   started:()=>started&&!busy, player:()=>mode==='drive'&&drive.v?{x:drive.v.x,z:drive.v.z}:{x:player.x,z:player.z}, playerName:()=>PROFILE&&PROFILE.name||'',
   teleport:(x,z,yaw)=>{ player.x=x; player.z=z; if(yaw!=null){ player.yaw=yaw; camState.yaw=yaw; } camState.last=-10; },
