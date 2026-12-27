@@ -4,15 +4,15 @@
 // - real players say "I'm available" with a service and a price. Somebody hires them: the money leaves the employer at once and is
 //   held here (in the database, so a restart loses nothing), and goes to the worker when the work is finished. If it is called off
 //   or nobody finishes it, the money goes back.
-export const SV = { spotMs: 1500, dayMax: 8, takeMs: 40 * 60e3, askMs: 90e3, dealMs: 30 * 60e3, okMs: 3 * 60e3, min: 1000, max: 20e6, listMax: 40, spotsMax: 16 };
+export const SV = { spotMs: 1500, dayMax: 8, takeMs: 40 * 60e3, askMs: 90e3, dealMs: 30 * 60e3, okMs: 3 * 60e3, min: 100000, max: 50e6, p0: 500000, listMax: 40, spotsMax: 16 };
 export const SV_KINDS = ['clean', 'cook', 'laundry', 'driver', 'mechanic', 'security', 'barber', 'photo'];
 // n: spots to clean, need: jobs finished before, day: how many of this kind a day
 export const SV_JOBS = {
-  room: { pay: 15000, n: 4, need: 0, day: 8, h: /^let:(zinc|wood|single):/ },
-  flat: { pay: 60000, n: 6, need: 2, day: 6, h: /^let:(double|self|mini|two):/ },
-  dup: { pay: 200000, n: 8, need: 5, day: 4, h: /^let:dup:/ },
-  est: { pay: 800000, n: 10, need: 10, day: 2, h: /^est:/ },
-  oga: { pay: 2500000, n: 14, need: 20, day: 1, h: /^est:/ },
+  room: { pay: 50000, n: 4, need: 0, day: 8, h: /^let:(zinc|wood|single):/ },
+  flat: { pay: 250000, n: 6, need: 2, day: 6, h: /^let:(double|self|mini|two):/ },
+  dup: { pay: 1000000, n: 8, need: 5, day: 4, h: /^let:dup:/ },
+  est: { pay: 5000000, n: 10, need: 10, day: 2, h: /^est:/ },
+  oga: { pay: 20000000, n: 14, need: 20, day: 1, h: /^est:/ },
 };
 const KEY = /^(flat|face|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/, base = r => String(r || '').replace(/:f\d(?=@|$)/, '');
 const dayKey = t => new Date(t + 36e5).toISOString().slice(0, 10), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), N = n => '₦' + n.toLocaleString('en-NG');
@@ -24,7 +24,8 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
   const S = { get: raw.prepare('SELECT data FROM svc WHERE uid=?'), put: raw.prepare('INSERT INTO svc(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data'),
     hold: raw.prepare('INSERT INTO svc_hold(src,n,t) VALUES(?,?,?)'), free: raw.prepare('DELETE FROM svc_hold WHERE id=?'), held: raw.prepare('SELECT id,src,n FROM svc_hold') };
   for (const r of S.held.all()) { S.free.run(r.id); ctx.credit(r.src, r.n, 'service refund'); }   // the server started again: money still held goes back
-  const get = uid => { let d = null; try { const r = S.get.get(uid); d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } d = { n: 0, w: 0, day: '', c: {}, on: 0, k: 'clean', p: 20000, ...(d || {}) }; const D = dayKey(now()); if (d.day !== D) { d.day = D; d.c = {}; } return d; };
+  const get = uid => { let d = null; try { const r = S.get.get(uid); d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } d = { n: 0, w: 0, day: '', c: {}, on: 0, k: 'clean', p: SV.p0, ...(d || {}) }; d.p = Math.max(SV.min, d.p); const D = dayKey(now()); if (d.day !== D) { d.day = D; d.c = {}; } return d; };
+  const edu = uid => ctx.edu ? ctx.edu(uid) : 1, payFor = (uid, k) => Math.round(SV_JOBS[k].pay * edu(uid));   // graduates earn more
   const put = (uid, d) => S.put.run(uid, JSON.stringify(d));
   const J = new Map();   // worker -> the job from the game they are on
   const D = new Map(); let nid = 1;   // deals between players: id -> {id, e, w (user ids), en, wn, k, p, st: ask|on|fin, t, hold, h, spots, left}
@@ -34,10 +35,10 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
   const open = d => SV.dayMax - Object.values(d.c).reduce((a, b) => a + b, 0);
   function me(C) {
     const uid = C.user.id, d = get(uid), all = open(d), L = [];
-    for (const [id, Q] of ctx.online) { if (id === uid || !Q.user || L.length >= SV.listMax) continue; const q = Q.svc || (Q.svc = get(id)); if (q.on && !dealOf(id, 'w')) L.push({ n: Q.user.name, k: q.k, p: q.p, w: q.w }); }
+    for (const [id, Q] of ctx.online) { if (id === uid || !Q.user || L.length >= SV.listMax) continue; const q = Q.svc || (Q.svc = get(id)); if (q.on && !dealOf(id, 'w')) L.push({ n: Q.user.name, k: q.k, p: q.p, w: q.w, g: edu(id) > 1 ? 1 : 0 }); }
     const j = J.get(uid);
-    ctx.send(C, { t: 'svme', on: d.on, k: d.k, p: d.p, n: d.n, w: d.w, all, list: L, job: j ? { k: j.k, h: j.h, left: j.left, em: j.em } : null, boss: view(dealOf(uid, 'e'), uid), work: view(dealOf(uid, 'w'), uid),
-      jobs: Object.entries(SV_JOBS).map(([k, q]) => ({ k, pay: q.pay, n: q.n, need: q.need, day: Math.max(0, Math.min(all, q.day - (d.c[k] || 0))) })) });
+    ctx.send(C, { t: 'svme', on: d.on, k: d.k, p: d.p, n: d.n, w: d.w, all, edu: edu(uid), list: L, job: j ? { k: j.k, h: j.h, left: j.left, em: j.em } : null, boss: view(dealOf(uid, 'e'), uid), work: view(dealOf(uid, 'w'), uid),
+      jobs: Object.entries(SV_JOBS).map(([k, q]) => ({ k, pay: payFor(uid, k), n: q.n, need: q.need, day: Math.max(0, Math.min(all, q.day - (d.c[k] || 0))) })) });
   }
   const both = d => { for (const u of [d.e, d.w]) { const C = on(u); if (C) me(C); } };
   const tell = (uid, m) => { const C = on(uid); if (C) ctx.send(C, { t: 'note', m }); };
@@ -62,13 +63,13 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
         if (!own(SV_JOBS, m.k)) return; const q = SV_JOBS[m.k]; if (typeof m.h !== 'string' || !KEY.test(m.h) || !q.h.test(m.h)) return;
         if (J.has(uid)) return err('Finish the job you have first.'); if (d.n < q.need) return err(`Finish ${q.need - d.n} more job${q.need - d.n > 1 ? 's' : ''} first. Then rich people go trust you.`);
         if (open(d) < 1 || (d.c[m.k] || 0) >= q.day) return err('No more of this work today. Come back tomorrow.');
-        const em = String(m.em || '').replace(/[^\w .'-]/g, '').slice(0, 24) || 'Employer'; J.set(uid, { k: m.k, h: m.h, em, left: q.n, t, last: 0 }); ctx.send(C, { t: 'svjob', k: m.k, h: m.h, em, n: q.n, pay: q.pay }); return me(C);
+        const em = String(m.em || '').replace(/[^\w .'-]/g, '').slice(0, 24) || 'Employer'; J.set(uid, { k: m.k, h: m.h, em, left: q.n, t, last: 0 }); ctx.send(C, { t: 'svjob', k: m.k, h: m.h, em, n: q.n, pay: payFor(uid, m.k) }); return me(C);
       }
       case 'drop': if (J.delete(uid)) me(C); return;
       case 'sp': {   // one spot is clean
         const j = J.get(uid); if (!j || t - j.last < SV.spotMs || !inHouse(C, j.h, j.em)) return; j.last = t; if (--j.left > 0) return ctx.send(C, { t: 'svleft', left: j.left });
-        J.delete(uid); const q = SV_JOBS[j.k]; d.n++; d.c[j.k] = (d.c[j.k] || 0) + 1; put(uid, d); C.svc = d; ctx.give(C, q.pay, 'cleaning ' + j.k); log('cleaning', C.user.name, j.k, q.pay);
-        const up = Object.entries(SV_JOBS).find(([, x]) => x.need && x.need === d.n); ctx.send(C, { t: 'svpaid', k: j.k, pay: q.pay, n: d.n, up: up ? up[0] : '' }); return me(C);
+        J.delete(uid); const pay = payFor(uid, j.k); d.n++; d.c[j.k] = (d.c[j.k] || 0) + 1; put(uid, d); C.svc = d; ctx.give(C, pay, 'cleaning ' + j.k); log('cleaning', C.user.name, j.k, pay);
+        const up = Object.entries(SV_JOBS).find(([, x]) => x.need && x.need === d.n); ctx.send(C, { t: 'svpaid', k: j.k, pay, n: d.n, up: up ? up[0] : '' }); return me(C);
       }
       // ---- one player hires another
       case 'hire': {

@@ -20,8 +20,8 @@ export const LUX = {
     ['dresser', 3.6, -9.3, 0], ['dresser', 7.4, -9.3, 0], ['loveseat', 3.1, -3.4, Math.PI / 2], ['plant_big', 8.2, -3, 0], ['plant_big', 15.3, -9.4, 0], ['plant_big', -15.1, 9, 0], ['plant_big', -15.1, .4, 0]],
 };
 export const POOLS = [
-  { n: 'Classic Blue', s: 'White stone, blue tiles, sun beds under umbrellas', p: 3e6 }, { n: 'Black Diamond', s: 'Black stone and dark water with a line of light, fire bowls, a daybed', p: 6e6 },
-  { n: 'Island Lagoon', s: 'Round lagoon with rocks, a waterfall, sand and palms', p: 8e6 }, { n: 'Royal Gold', s: 'Marble, gold mosaic, columns and a fountain', p: 15e6 }, { n: 'Party Pool', s: 'Water slide, hot tub, bar counter and colour lights', p: 10e6 }];
+  { n: 'Classic Blue', s: 'White stone, blue tiles, sun beds under umbrellas', p: 30e6 }, { n: 'Black Diamond', s: 'Black stone and dark water with a line of light, fire bowls, a daybed', p: 60e6 },
+  { n: 'Island Lagoon', s: 'Round lagoon with rocks, a waterfall, sand and palms', p: 80e6 }, { n: 'Royal Gold', s: 'Marble, gold mosaic, columns and a fountain', p: 150e6 }, { n: 'Party Pool', s: 'Water slide, hot tub, bar counter and colour lights', p: 100e6 }];
 export const POOL_OF = { S1: 1, S2: 0, S3: 2, S4: 3, S5: 2, S6: 1, S7: 0, S8: 2, S9: 4, S10: 3 };   // what a house comes with
 export const GARAGE_OF = { S1: 1, S3: 1, S4: 1, S6: 1, S9: 1, S10: 1 };                                 // the houses with a garage
 // where they stand on the plot (its own frame: the street at z 0, the house at -z)

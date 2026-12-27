@@ -6,18 +6,18 @@ export const KINDS = { clean: ['🧹', 'Cleaner'], cook: ['🍲', 'Cook'], laund
 const NPC = ['clean', 'cook', 'laundry', 'nurse', 'mechanic', 'driver'], PLAY = ['clean', 'cook', 'laundry', 'driver', 'mechanic', 'security', 'barber', 'photo'];
 // the workers: name, face, woman?, stars, what they are like, price (times the house price for cleaners), speed
 const PEOPLE = {
-  clean: [['Bisi', 'bisi', 1, 4.2, 'Cheap and careful', .8, 1], ['Kola', 'kola', 0, 4.5, 'Strong man, no dey tire', 1, 1.15], ['Nkechi', 'nkechi', 1, 4.9, 'Hotel training, very fast', 1.5, 1.6]],
-  cook: [['Iya Basira', 'basira', 1, 4.9, 'Jollof, egusi, pounded yam', 25000], ['Halima', 'halima', 1, 4.6, 'Tuwo, suya and masa', 18000]],
-  laundry: [['Okon', 'okon', 0, 4.4, 'Wash, starch and iron', 12000], ['Funmi', 'funmi', 1, 4.8, 'Same day, smells like flowers', 20000]],
-  nurse: [['Nurse Amaka', 'amaka', 1, 4.9, 'Comes with drip and medicine', 50000]],
-  mechanic: [['Sule', 'sule', 0, 4.7, 'Fixes your car where it stands', 80000]],
+  clean: [['Bisi', 'bisi', 1, 4.2, 'Careful, the cheapest', .4, 1], ['Kola', 'kola', 0, 4.5, 'Strong man, no dey tire', .7, 1.15], ['Nkechi', 'nkechi', 1, 4.9, 'Hotel training, very fast', 1, 1.6]],
+  cook: [['Halima', 'halima', 1, 4.6, 'Tuwo, suya and masa', 500000], ['Iya Basira', 'basira', 1, 4.9, 'Jollof, egusi, pounded yam', 1500000], ['Chef Femi', 'femi', 0, 5, 'Hotel chef. Food and full health', 10000000]],
+  laundry: [['Okon', 'okon', 0, 4.4, 'Wash, starch and iron', 300000], ['Funmi', 'funmi', 1, 4.8, 'Same day, smells like flowers', 1500000]],
+  nurse: [['Nurse Amaka', 'amaka', 1, 4.9, 'Comes with drip and medicine', 1000000], ['Doctor Simi', 'simi', 1, 5, 'Health, food and rest, all full', 10000000]],
+  mechanic: [['Sule', 'sule', 0, 4.7, 'Fixes your car where it stands', 1000000], ['Engineer Musa', 'musa', 0, 5, 'Fixes all your cars, anywhere', 10000000]],
 };
 const EMP = { room: ['Mama Ngozi', 'Baba Kunle', 'Iya Risi', 'Mr Okoro'], flat: ['Mrs Adeyemi', 'Mr Bassey', 'Aunty Joy', 'Mr Danladi'], dup: ['Dr Eze', 'Barrister Bello', 'Mrs Coker'], est: ['Chief Okafor', 'Madam Folake', 'Alhaji Garba'], oga: ['Otunba Williams', 'Chief Mrs Dike', 'Alhaji Sani'] };
 const JN = { room: 'One room', flat: 'Flat', dup: 'Duplex', est: 'Estate house', oga: "Billionaire's mansion" };
 export const JOB_NAMES = JN;
 
 export function createServicesApp(A) {
-  const S = { me: null, job: null, deal: null, spots: null, kind: 'clean', away: [], ask: null, off: { k: 'clean', p: 20000 } }, N = A.naira, W = k => KINDS[k] || ['🙂', 'Worker'];
+  const S = { me: null, job: null, deal: null, spots: null, kind: 'clean', away: [], ask: null, off: { k: 'clean', p: 500000 } }, N = A.naira, W = k => KINDS[k] || ['🙂', 'Worker'];
   const send = o => A.send({ t: 'sv', ...o }), round = n => Math.max(1000, Math.round(n / 1000) * 1000);
   const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   const floors = k => k.startsWith('est:') ? [k, k + ':f1', k + ':f2', k + ':f3'] : [k];
@@ -26,16 +26,18 @@ export function createServicesApp(A) {
   // ---------------------------------------------------------------- hiring the people of Lagos
   function hireClean(w) {
     const L = A.houses(); if (!L.length) return A.toast('You need your own house or a rented room first.', 3); const here = A.here();
-    const go = h => { const price = round(A.base(h.k) * w[5]); if (S.away.some(q => q.k === h.k) || (here && here.k === h.k && A.tidy.npcBusy())) return A.toast('Somebody dey clean that house already.', 2.6); if (!A.pay(price)) return A.toast(`You need ${N(price)}.`, 2.6); A.closeMenu(); A.closePhone();
-      const who = { n: w[0], img: w[1], f: w[2] }, all = () => A.tidy.cleanAll(floors(h.k)), later = s => S.away.push({ k: h.k, t: s, all, who });
-      if (here && here.k === h.k && A.tidy.mode() === 'mine' && A.tidy.left() && A.tidy.npcOn(who, w[6], cut => { if (cut) return later(20); all(); })) { A.toast(`${w[0]} don enter: "Good day! Make I start."`, 3); return; }
-      later(45); A.toast(`${w[0]} dey go ${h.l}. You go get message when e finish.`, 3.4); };
-    A.openMenu(`HIRE ${w[0].toUpperCase()}`, 'Which house make I clean? Every floor inside', () => A.houses().map(h => { const p = housePct(h.k), price = round(A.base(h.k) * w[5]); return { name: h.l, sub: `${p}% clean${here && here.k === h.k ? ' · you are here, watch the work' : ''}`, btn: p > 97 ? 'Clean' : N(price), off: p > 97 || A.cash() < price, act: () => go(h) }; }));
+    const team = n => [w, ...PEOPLE.clean.filter(q => q !== w)].slice(0, n), cost = (h, n) => Math.min(5e8 * n, team(n).reduce((a, q) => a + round(A.base(h.k) * q[5]), 0));
+    const go = (h, n) => { const price = cost(h, n), T = team(n), names = T.map(q => q[0]).join(n > 2 ? ', ' : ' and '); if (S.away.some(q => q.k === h.k) || (here && here.k === h.k && A.tidy.npcBusy())) return A.toast('Somebody dey clean that house already.', 2.6); if (!A.pay(price)) return A.toast(`You need ${N(price)}.`, 2.6); A.closeMenu(); A.closePhone();
+      const W = T.map(q => ({ n: q[0], img: q[1], f: q[2], k: q[6] })), who = W[0], all = () => A.tidy.cleanAll(floors(h.k)), later = s => S.away.push({ k: h.k, t: s, all, who });
+      if (here && here.k === h.k && A.tidy.mode() === 'mine' && A.tidy.left() && A.tidy.npcOn(W, cut => { if (cut) return later(20); all(); })) { A.toast(`${names} don enter: "Good day! Make we start."`, 3); return; }
+      later(45 / n); A.toast(`${names} dey go ${h.l}. You go get message when e finish.`, 3.4); };
+    const many = h => A.openMenu('HOW MANY CLEANERS?', `${h.l} · more hands, faster work`, () => [1, 2, 3].map(n => { const p = cost(h, n); return { name: n === 1 ? w[0] : `${n} cleaners`, sub: n === 1 ? w[4] : team(n).map(q => q[0]).join(', '), btn: N(p), off: A.cash() < p, act: () => go(h, n) }; }));
+    A.openMenu(`HIRE ${w[0].toUpperCase()}`, 'Which house make I clean? Every floor inside', () => A.houses().map(h => { const p = housePct(h.k), price = cost(h, 1); return { name: h.l, sub: `${p}% clean${here && here.k === h.k ? ' · you are here, watch the work' : ''}`, btn: p > 97 ? 'Clean' : N(price), off: p > 97 || A.cash() < price, act: () => many(h) }; }));
   }
   function hireOther(k, w) {
-    const no = k === 'cook' ? (!A.here() ? 'Be inside your house first. The cook needs your kitchen.' : A.hungry() < .1 ? 'You no hungry now.' : '') : k === 'laundry' ? (A.dirty() < .1 ? 'Your clothes and body clean already.' : '') : k === 'nurse' ? (A.hp() > 97 ? 'You dey fine. No sickness.' : A.wanted() ? 'The nurse dey fear. Lose the police first.' : '') : k === 'mechanic' ? A.fixCar(true) : '';
+    const no = k === 'cook' ? (!A.here() ? 'Be inside your house first. The cook needs your kitchen.' : A.hungry() < .1 ? 'You no hungry now.' : '') : k === 'laundry' ? (A.dirty() < .1 ? 'Your clothes and body clean already.' : '') : k === 'nurse' ? (A.hp() > 97 && !(w[5] > 5e6 && A.hungry() > .1) ? 'You dey fine. No sickness.' : A.wanted() ? 'The nurse dey fear. Lose the police first.' : '') : k === 'mechanic' ? A.fixCar(true, w[5] > 5e6) : '';
     if (no) return A.toast(no, 3); if (!A.pay(w[5])) return A.toast(`You need ${N(w[5])}.`, 2.6);
-    if (k === 'cook') { A.feed(); A.toast(`${w[0]} cook for you. You chop belle full!`, 3.2); } else if (k === 'laundry') { A.washed(); A.toast(`${w[0]} wash and iron everything. You dey smell nice!`, 3.2); } else if (k === 'nurse') { A.heal(); A.toast(`${w[0]} treat you well. Strong again!`, 3.2); } else { A.fixCar(); A.toast(`${w[0]} don fix the car. E dey run like new!`, 3.2); }
+    if (k === 'cook') { A.feed(); if (w[5] > 5e6) A.heal(); A.toast(`${w[0]} cook for you. You chop belle full!`, 3.2); } else if (k === 'laundry') { A.washed(); A.toast(`${w[0]} wash and iron everything. You dey smell nice!`, 3.2); } else if (k === 'nurse') { A.heal(); if (w[5] > 5e6) A.fresh(); A.toast(`${w[0]} treat you well. Strong again!`, 3.2); } else { A.fixCar(false, w[5] > 5e6); A.toast(`${w[0]} don fix ${w[5] > 5e6 ? 'all your cars' : 'the car'}. E dey run like new!`, 3.2); }
   }
 
   // ---------------------------------------------------------------- cleaning work: the house nearest to you for each kind of employer
@@ -53,16 +55,16 @@ export function createServicesApp(A) {
     if (m && m.work && m.work.st !== 'ask') { const d = m.work, r = dealRow(d); r.sub = d.k === 'clean' ? `Clean their house · ${N(d.p)}` : d.st === 'fin' ? 'Waiting for them to pay (3 minutes at most)' : `Do the work, then press Finished · ${N(d.p)}`; if (d.k === 'clean') { r.btn = 'WAY'; r.act = () => { way(); A.closePhone(); }; } else if (d.st === 'on') { r.btn = 'FINISHED'; r.act = () => send({ a: 'fin' }); } top.push({ h: 'You work for', rows: [r, { e: '✖️', name: 'Leave this work', sub: 'Their money goes back', btn: 'LEAVE', gray: 1, act: () => send({ a: 'stop' }) }] }); }
     if (tab !== 'work') {
       const L = A.houses(), here = A.here();
-      const R = m ? m.list.filter(q => q.k === kind) : []; if (R.length) secs.push({ h: 'Players available now', rows: R.map(q => ({ e: W(q.k)[0], name: q.n, sub: `Real player${q.w ? ` · ${q.w} job${q.w > 1 ? 's' : ''} done` : ''} · ${kind === 'clean' ? 'the floor you are on' : 'you two agree on the work'}`, live: 1, btn: N(q.p), act: () => hirePlayer(q) })) });
+      const R = m ? m.list.filter(q => q.k === kind) : []; if (R.length) secs.push({ h: 'Players available now', rows: R.map(q => ({ e: W(q.k)[0], name: q.n, sub: `${q.g ? '🎓 Graduate' : 'Real player'}${q.w ? ` · ${q.w} job${q.w > 1 ? 's' : ''} done` : ''} · ${kind === 'clean' ? 'the floor you are on' : 'you two agree on the work'}`, live: 1, btn: N(q.p), act: () => hirePlayer(q) })) });
       if (kind === 'driver') secs.push({ h: 'Drivers', rows: [{ e: '🚘', name: 'Your car driver', sub: 'Brings any of your cars to you, or takes it home', btn: 'MY CARS', act: () => A.openApp('cars') }] });
-      else if (PEOPLE[kind]) secs.push({ h: `${W(kind)[1]}${kind === 'laundry' ? '' : 's'} in Lagos`, rows: PEOPLE[kind].map(w => ({ img: A.face(w[1]), name: w[0], sub: `⭐ ${w[3]} · ${w[4]}`, btn: kind === 'clean' ? 'HIRE' : N(w[5]), act: () => kind === 'clean' ? hireClean(w) : hireOther(kind, w) })) });
+      else if (PEOPLE[kind]) secs.push({ h: `${W(kind)[1]}${kind === 'laundry' ? '' : 's'} in Lagos`, rows: PEOPLE[kind].map(w => ({ img: A.face(w[1]), name: w[0], sub: `⭐ ${w[3]} · ${w[4]}`, btn: kind === 'clean' ? (here ? N(round(A.base(here.k) * w[5])) : 'HIRE') : N(w[5]), act: () => kind === 'clean' ? hireClean(w) : hireOther(kind, w) })) });
       else if (!R.length) secs.push({ h: '', note: `No ${W(kind)[1].toLowerCase()} on the list now. Players add themselves under Find work.` });
       if (kind === 'clean' && L.length) secs.push({ h: 'Your houses', rows: L.map(h => [housePct(h.k) - (here && here.k === h.k ? 200 : 0), h]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(([, h]) => { const p = housePct(h.k), aw = S.away.some(q => q.k === h.k); return { e: '🏠', name: h.l, sub: aw ? 'A cleaner is there now…' : `${p}% clean${here && here.k === h.k ? ' · you are here' : ''}`, bar: p }; }) });
       return { tab: 'hire', kinds: [...new Set([...NPC, ...(m ? m.list.map(q => q.k) : [])])].map(k => [k, ...W(k)]), kind, top, secs };
     }
     if (!on) return { tab, top, secs: [{ h: 'Work and earn', rows: [{ e: '🔑', name: 'Sign in to work', sub: 'Your pay is kept safe in your account', btn: 'SIGN IN', act: () => A.signIn() }] }] };
     if (!m) return { tab, top, secs: [{ h: '', note: 'Loading…' }] };
-    const P = places(); if (!S.job) secs.push({ h: `Cleaning work · ${m.all} left today`, rows: m.jobs.map(j => { const p = P[j.k], lock = m.n < j.need; return { e: { room: '🚪', flat: '🏢', dup: '🏡', est: '🏘️', oga: '🏰' }[j.k], name: `${JN[j.k]}${p ? ' · ' + p.em : ''}`, sub: lock ? `🔒 Finish ${j.need - m.n} more job${j.need - m.n > 1 ? 's' : ''} to open` : !j.day ? 'Done for today. Come back tomorrow' : p ? `${p.l} · ${j.n} dirty places` : 'No house near you now', btn: N(j.pay), off: lock || !j.day || !p, act: () => { if (!lock && j.day && p) send({ a: 'take', k: j.k, h: p.h, em: p.em }); } }; }) });
+    const P = places(); if (!S.job) secs.push({ h: `Cleaning work · ${m.all} left today`, rows: m.jobs.map(j => { const p = P[j.k], lock = m.n < j.need; return { e: { room: '🚪', flat: '🏢', dup: '🏡', est: '🏘️', oga: '🏰' }[j.k], name: `${JN[j.k]}${p ? ' · ' + p.em : ''}`, sub: lock ? `🔒 Finish ${j.need - m.n} more job${j.need - m.n > 1 ? 's' : ''} to open` : !j.day ? 'Done for today. Come back tomorrow' : p ? `${p.l} · ${j.n} dirty places` : 'No house near you now', btn: N(j.pay), off: lock || !j.day || !p, act: () => { if (!lock && j.day && p) send({ a: 'take', k: j.k, h: p.h, em: p.em }); } }; }), note: m.edu > 1 ? `🎓 You are a graduate: this pay is ${Math.round((m.edu - 1) * 100)}% higher.` : '🎓 Go to School: every certificate adds 50% to this pay.' });
     secs.push({ h: 'Work for other players', form: { on: m.on, k: S.off.k, p: S.off.p, kinds: PLAY.map(k => [k, ...W(k)]), pick: k => { S.off.k = k; }, price: p => { S.off.p = p; }, go: () => { send(m.on ? { a: 'off' } : { a: 'on', k: S.off.k, p: S.off.p }); } }, note: m.on ? `You are on the list as ${W(m.k)[1].toLowerCase()} for ${N(m.p)}. People can hire you while you play.` : 'Choose your work and price. The money is held safe until you finish.' });
     if (m.n || m.w) secs.push({ h: '', note: `You have finished ${m.n} cleaning job${m.n === 1 ? '' : 's'}${m.w ? ` and ${m.w} for players` : ''}.` });
     return { tab, top, secs };

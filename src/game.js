@@ -3414,7 +3414,7 @@ const OLD_SHOW=[{type:'suv',color:'#0e0f12',name:'Lexus LX 600 (brand new)',pric
 /* ---- your own cars. They are part of your life, so they follow your account to any phone (before Dec 2026 they were only on
    the phone, the last six). Every time the game starts they stand at home: inside the gate of your mansion, else along the
    road by your door. My Cars on your phone finds them, sends them home, or has a driver bring one. */
-const CARS_KEEP=40, CARS_OUT=()=>isTouch?6:10, CARS_TOW=100000, CARS_VALET=20000;
+const CARS_KEEP=40, CARS_OUT=()=>isTouch?6:10, CARS_TOW=1000000, CARS_VALET=200000;
 const OWNED=[]; let MYLAST=null;   // MYLAST: the last one you drove (its mark on the small map)
 // the cars from before (they were only on this phone): they join the life of the guest, and of the first account that signs in here, once each
 function carsPhone(){ try{ const who=LIFE.u?'u'+LIFE.u:'g', done=(localStorage.getItem('naija-cars-of')||'').split(',').filter(Boolean); if(LIFE.u?done.some(q=>q[0]==='u'):done.length||localStorage.getItem('naija-online')) return; const a=JSON.parse(localStorage.getItem('naija-cars')||'[]'); if(!Array.isArray(a)||!a.length) return;
@@ -8058,13 +8058,13 @@ function robPed(p){ const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=selle
    mouse button or AIM, fire with the left button / J or FIRE, R reloads). Kept on this device. */
 const WEAPONS={
   fists:{name:'Fists'},
-  baton:{name:'Police baton',file:'weapon_baton',len:.62,price:80000,melee:1.7,reach:.3},
-  katana:{name:'Katana',file:'weapon_katana',len:1.02,price:250000,melee:2.9,reach:.55,blade:1},
-  ak:{name:'AK-47',file:'weapon_ak',len:.88,price:1200000,gun:1,dmg:34,rate:.11,mag:30},
-  gren:{name:'Grenade',throw:1,price:150000,pack:3},
-  molo:{name:'Petrol bomb',throw:1,price:60000,pack:3},
+  baton:{name:'Police baton',file:'weapon_baton',len:.62,price:300000,melee:1.7,reach:.3},
+  katana:{name:'Katana',file:'weapon_katana',len:1.02,price:2000000,melee:2.9,reach:.55,blade:1},
+  ak:{name:'AK-47',file:'weapon_ak',len:.88,price:10000000,gun:1,dmg:34,rate:.11,mag:30},
+  gren:{name:'Grenade',throw:1,price:1000000,pack:3},
+  molo:{name:'Petrol bomb',throw:1,price:400000,pack:3},
   board:{name:'Skateboard',board:1}};   // your own board, carried (see "your board in your hands")
-const WEAP_ORDER=['fists','baton','katana','ak','gren','molo','board'], AMMO_PACK={n:30,price:45000};
+const WEAP_ORDER=['fists','baton','katana','ak','gren','molo','board'], AMMO_PACK={n:30,price:200000};
 const ARMS={own:{fists:1},cur:'fists',mag:0,ammo:0,lib:{},loading:{},aim:false,trig:false,fireT:0,reloadT:0,held:null,heldOn:null,shots:0,lastShot:-9,recoil:0};
 try{ const a=JSON.parse(localStorage.getItem('naija-arms')||'null'); if(a&&a.own) Object.assign(ARMS,{own:{...a.own,fists:1},cur:a.own[a.cur]?a.cur:'fists',mag:a.mag|0,ammo:a.ammo|0,vest:+a.vest||0}); }catch(e){}
 const saveArms=()=>{ try{ localStorage.setItem('naija-arms',JSON.stringify({own:ARMS.own,cur:ARMS.cur,mag:ARMS.mag,ammo:ARMS.ammo,vest:Math.round(ARMS.vest||0)})); }catch(e){} };
@@ -9250,7 +9250,7 @@ function updateUnderBridge(dt){ if(!UB) return; updateGate(dt); updateCrooks(dt)
 // a card the checkpoint police respect, and one phone call that makes a police case disappear
 if(CHOP&&MODELS.ub_container) addOB(CHOP.x+Math.cos(CHOP.ry)*8,CHOP.z-Math.sin(CHOP.ry)*8,3.1,1.3,-CHOP.ry,2.6);   // the chop shop's container is solid
 let CARD_UNTIL=-99;   // the Chairman's card counts at both gates
-const CHAIR={x:0,z:0,ry:0,ped:null,deadT:-99,ok:false,stall:null,dressed:false}, VEST_PRICE=180000, CARD_PRICE=40000, CARD_T=1200;
+const CHAIR={x:0,z:0,ry:0,ped:null,deadT:-99,ok:false,stall:null,dressed:false}, VEST_PRICE=1500000, CARD_PRICE=500000, CARD_T=1200;
 if(CHOP){ for(let t=0;t<60&&!CHAIR.ok;t++){ const a=(t%12)/12*Math.PI*2, r=8+((t/12)|0)*1.6, x=CHOP.x+Math.cos(a)*r, z=CHOP.z+Math.sin(a)*r;
     if(!onLand(x,z,2)||roadAt(x,z,1.4)||resolveCircle({x,z},1.6)) continue; Object.assign(CHAIR,{x,z,ry:Math.atan2(CHOP.x-x,CHOP.z-z),ok:true}); } }
 if(CHAIR.ok){ const g=new THREE.Group(), wood=new THREE.MeshStandardMaterial({color:0x5b3d24,roughness:.85}), top=new THREE.Mesh(new THREE.BoxGeometry(1.6,.06,.75),wood); top.position.y=.8; g.add(top);
@@ -9284,7 +9284,7 @@ function chairRows(){ const S=starCount(), P=k=>Math.round(WEAPONS[k].price*.85/
   const vest=Math.round(ARMS.vest||0);
   rows.push({name:'Bulletproof vest',sub:vest>0?`Yours, ${vest}% left. Buy again to fix it`:'Takes most of a bullet, a blade or a blow, until it wears out',price:vest>=100?0:VEST_PRICE,btn:vest>=100?'Full':null,off:vest>=100,act:()=>{ ARMS.vest=100; saveArms(); vestHUD(); toast('"Na police own. E don stop bullet before."',2.4); }});
   if(GATE) rows.push({name:"Chairman's card",sub:cardOn()?'Yours. The checkpoint police wave you through':'Show it at the police checkpoint: no fee, no search, for 20 minutes',price:cardOn()?0:CARD_PRICE,btn:cardOn()?'Yours':null,off:cardOn(),act:()=>{ CARD_UNTIL=T0+CARD_T; toast('"Show them this card. Dem know me well well."',2.6); }});
-  if(S>0) rows.push({name:'Make your case disappear',sub:`One call to "Oga for station". Your ${S} star${S>1?'s':''} go`,price:60000*S,act:()=>{ FIGHT.heat=0; FIGHT.seen=-99; releaseCop(); CASE.on=false; closeMenu(); toast('Chairman makes one call... "E don settle. Police don forget your face."',3.2); }});
+  if(S>0) rows.push({name:'Make your case disappear',sub:`One call to "Oga for station". Your ${S} star${S>1?'s':''} go`,price:500000*S,act:()=>{ FIGHT.heat=0; FIGHT.seen=-99; releaseCop(); CASE.on=false; closeMenu(); toast('Chairman makes one call... "E don settle. Police don forget your face."',3.2); }});
   return rows; }
 function openChair(){ openMenu('CHAIRMAN · UNDER BRIDGE','Cash only',chairRows); if(sayT<=0){ sayT=4; toast(mpick(['"My guy! Wetin you need? Everything dey here."','"Under Bridge price. Oga Shege no fit beat am."','"Talk fast. Police dey pass here."']),2.4); } }
 // your vest: a thin blue bar under your health
@@ -9501,7 +9501,7 @@ function capoMenu(B){ const S=B.side, N=CULTS[S].name, R=othersName(S);
   openMenu(`CAPO · ${N.toUpperCase()}`,CULT.me===S?'Our person':'This na our base',()=>{ const rows=[];
     if(CULT.me===S){ rows.push({name:'Your share',sub:CULT.share>=50?`${naira(Math.floor(CULT.share/50)*50)} from the base`:'Nothing yet. Come back later',btn:'Collect',price:0,off:CULT.share<50,act:()=>{ const a=Math.floor(CULT.share/50)*50; addCash(a); CULT.share-=a; saveCult(); toast(`The Capo counts ${naira(a)} into your hand. "Na your share."`,2.6); }});
       rows.push({name:'Call your boys',sub:T0-CULT.callT<180?'Your boys are already with you':'Three of the boys follow you and fight for you for 3 minutes',price:T0-CULT.callT<180?0:30000,btn:T0-CULT.callT<180?'With you':null,off:T0-CULT.callT<180,act:()=>{ closeMenu(); callBoys(B); }});
-      rows.push({name:'Leave the cult','sub':'"Nobody dey leave free." Settle them with ₦500,000',price:500000,act:()=>{ CULT.me=null; saveCult(); closeMenu(); toast(`You don settle the ${N}. You no be their member again.`,3); }}); }
+      rows.push({name:'Leave the cult','sub':'"Nobody dey leave free." Settle them with ₦5,000,000',price:5000000,act:()=>{ CULT.me=null; saveCult(); closeMenu(); toast(`You don settle the ${N}. You no be their member again.`,3); }}); }
     else if(CULT.pend===S) rows.push({name:'Your test',sub:`Put down ${CULT.need} more ${R} (beat them down or kill them), then you are in`,btn:'OK',price:0,act:()=>closeMenu()});
     else if(CULT.me||CULT.pend) rows.push({name:`Join the ${N}`,sub:'"You don already join another group. Comot here before wahala start."',btn:'No',price:0,off:true,act:()=>{}});
     else rows.push({name:`Join the ${N}`,sub:`₦200,000 to enter, then prove yourself: put down 3 ${R}. Members watch your back; the ${R} will hunt you`,price:200000,act:()=>{ CULT.pend=S; CULT.need=3; CULT.foe=null; saveCult(); closeMenu(); toast(`"Welcome. Now go show us. Put down three ${R}." Their turf is the other side of the bridge.`,4); }});
@@ -10606,18 +10606,18 @@ const HTIERS=[1,1.2,.8].map((k,look)=>[['std',120000],['deluxe',250000],['exec',
   if(!look&&b==='family') Object.assign(t,{b:'',m:'int_suite_family',what:'Room, parlour, kitchen and bathroom'}); if(!look&&b==='royal') Object.assign(t,{b:'',m:'int_suite_presidential',name:'Presidential Suite',what:'Top floor: grand parlour, kitchen, jacuzzi'}); return t; }));
 // EKO GRAND HOTEL (Ikeja GRA): five-star, made in the user's Blender. Floor 1: rooms 101-105, floor 2: suites 201-205, each its own design
 const ETIERS=[
-  {m:'int_eko_r1',name:'Classic Room',price:250000,what:'King bed, rain shower, city view'},
-  {m:'int_eko_r2',name:'Superior Room',price:400000,what:'Oak floor, bathtub, velvet sofa'},
-  {m:'int_eko_r3',name:'Deluxe Room',price:650000,what:'Marble bath, sofa, work desk'},
-  {m:'int_eko_r4',name:'Premier Room',price:1000000,what:'Sitting area, bistro table, bathtub'},
-  {m:'int_eko_r5',name:'Junior Suite',price:1500000,what:'Bar, chandelier, corner windows'},
-  {m:'int_eko_r6',name:'Executive Suite',price:2500000,what:'Bedroom and parlour, two TVs'},
-  {m:'int_eko_r7',name:'Business Suite',price:4000000,what:'Bedroom and parlour, office desk'},
-  {m:'int_eko_r8',name:'Royal Suite',price:8000000,what:'Parlour, dining table, marble bath'},
-  {m:'int_eko_r9',name:'Ambassador Suite',price:15000000,what:'Parlour, bar, dining for six'},
-  {m:'int_eko_r10',name:'Presidential Suite',price:30000000,what:'Grand piano, bar, dining, corner views'}];
+  {m:'int_eko_r1',name:'Classic Room',price:2500000,what:'King bed, rain shower, city view'},
+  {m:'int_eko_r2',name:'Superior Room',price:4000000,what:'Oak floor, bathtub, velvet sofa'},
+  {m:'int_eko_r3',name:'Deluxe Room',price:6500000,what:'Marble bath, sofa, work desk'},
+  {m:'int_eko_r4',name:'Premier Room',price:10000000,what:'Sitting area, bistro table, bathtub'},
+  {m:'int_eko_r5',name:'Junior Suite',price:15000000,what:'Bar, chandelier, corner windows'},
+  {m:'int_eko_r6',name:'Executive Suite',price:25000000,what:'Bedroom and parlour, two TVs'},
+  {m:'int_eko_r7',name:'Business Suite',price:40000000,what:'Bedroom and parlour, office desk'},
+  {m:'int_eko_r8',name:'Royal Suite',price:80000000,what:'Parlour, dining table, marble bath'},
+  {m:'int_eko_r9',name:'Ambassador Suite',price:150000000,what:'Parlour, bar, dining for six'},
+  {m:'int_eko_r10',name:'Presidential Suite',price:300000000,what:'Grand piano, bar, dining, corner views'}];
 ETIERS.forEach((t,i)=>{ t.f=i<5?1:2; t.n=i%5+1; });
-const EKO={i:-1,fee:50000,door:null,back:null};
+const EKO={i:-1,fee:5000000,door:null,back:null};
 { const S=GRA.sites.hotel, c=Math.cos(S.ry), s=Math.sin(S.ry), at=(lx,lz,yaw)=>({x:S.x+lx*c+lz*s,z:S.z-lx*s+lz*c,ry:S.ry+yaw});
   EKO.door=at(0,24.2,0); EKO.back=at(-9,-21.6,Math.PI); }
 const HOTELS=[...(HOTEL_SITE?[{name:'Mushin Grand Hotel',col:'#6b1f2a',x:HOTEL_SITE.x,z:HOTEL_SITE.z,door:HOTEL_SITE.door}]:[]),...VENUES.hotels,
@@ -10720,7 +10720,7 @@ function setupLounge(R){ R.isClub=true; R.music=['highlife','afrobeat']; fillRoo
   for(const k of ['bar','bar_2']) R.spot(M[k],'Order from the barman',loungeBar,1.0);
   const sit=(m,up)=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,up:up||0,yaw:m.yaw,at:{x:player.x,z:player.z}}); }, seat=(k,d,r=.75,up=0)=>{ const m=M[k]; if(m) R.spot({x:m.x+Math.sin(m.yaw)*d,z:m.z+Math.cos(m.yaw)*d},'Sit down',()=>sit(m,up),r); };
   for(const k of ['booth_3','booth_4','sofa_1','sofa_2']) seat(k,.62); for(const k of ['tub_2','tub_3','round_1','round_2','round_4','round_6','round_8']) seat(k,-.62); for(const k of ['stool_2','stool_5']) seat(k,-.42,.6,.27);
-  R.spot(M.dance,'Dance',clubDance,2.7); R.spot(M.song,'Ask the band for a song',()=>gbSong({who:'Singer',title:'THE BAND',note:'Tip the band and they play it now',list:['highlife','afrobeat','afrobeats'],price:20000}),1.0);
+  R.spot(M.dance,'Dance',clubDance,2.7); R.spot(M.song,'Ask the band for a song',()=>gbSong({who:'Singer',title:'THE BAND',note:'Tip the band and they play it now',list:['highlife','afrobeat','afrobeats'],price:1000000}),1.0);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); }   /* the staff come as soon as the townspeople have loaded */
     cbnWalkTick(R,dt); loungeServe(R,dt,B); }; }
 // the barman: he comes to where you stand, takes the order, goes to the shelf, and puts the glass down in front of you
@@ -10733,7 +10733,7 @@ function loungeBar(){ if(LG.bar&&LG.bar.job){ toast('Barman: "One minute, e dey 
   openMenu('LOUNGE BAR','The barman dey wait for you',[['Bottle water','Very cold','#cfe6ee',1500],['Malt','Cold, in a glass','#4a2413',3000],['Chapman','Sweet, cold, with cucumber','#e0503a',12500],['Cold beer','Straight from the tap','#ffb14a',10000],['Zobo with ginger','House special','#8a1238',7500],['Palm wine','Fresh this morning','#f0ead8',9000],['Red wine','From the wine wall','#5a1022',30000],['Pepper soup','Goat meat, hot hot','#b8481c',25000,.4]].map(([n,sub,c,p,eat])=>({name:n,sub,price:p,act:()=>{ closeMenu(); const z=clamp(player.z,LOUNGE.bar.z0+.5,LOUNGE.bar.z1-.9), say=mpick([`Barman: "Your ${n.toLowerCase()}. Enjoy!"`,`Barman: "${n} for ${gbName()}!" E enter body well.`]); if(LG.bar){ LG.bar.job={s:0,t:0,z,c,eat,say,hp:eat?8:4}; toast(`Barman: "${n}? Coming right up."`,2.2); } else { if(eat) careEat(eat); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(say,3); } }}))); }
 
 /* ---- night clubs: gate fee at the door, the bar, the DJ and the dance floor */
-const CLUB={fee:20000,paid:-1,cur:0,danceI:0};
+const CLUB={fee:500000,paid:-1,cur:0,danceI:0};
 async function enterClub(c){ if(busy) return; if(c.i===0) return enterGbedu(c); if(/owambe/i.test(c.name)&&owNow()&&CLUB.paid!==c.i) CLUB.paid=c.i;   // Owambe Saturday: no gate fee
   if(CLUB.paid!==c.i){ if(CASH.n<CLUB.fee){ toast(`Bouncer: "Gate fee na ${naira(CLUB.fee)}. No money, no entry!"`,3); return; } }
   const R=await intGet('int_club','Opening the club…'); if(!R) return; if(CLUB.paid!==c.i){ addCash(-CLUB.fee); cashHUD(); CLUB.paid=c.i; } CLUB.cur=c; setupClub(R); R.label=c.name; setSign(R.signs.sign_name,c.name.toUpperCase(),'#0c0a12','#ff4fd8');
@@ -10757,7 +10757,7 @@ function clubDance(){ if(!hero) return; let C={}; try{ C=homeClips(); }catch(e){
 
 /* ---- CLUB GBEDU (src/club.js): Odogwu and above. The bouncers look at your rank, your clothes and the police list, then the gate
    fee. Inside: the DJ plays the song you pay for, dance, spray naira, a VIP table with bottles and sparklers. Owambe Lounge stays open to all. */
-const GB={need:6,fee:100000,table:3000000,paid:false,vip:false,tries:0,men:[],show:null,girls:[],sparkT:0,danced:0,noT:0};
+const GB={need:6,fee:2000000,table:20000000,paid:false,vip:false,tries:0,men:[],show:null,girls:[],sparkT:0,danced:0,noT:0};
 const GB_F=['p_bisi','p_kemi','p_funmi','p_basira','p_chioma'], GB_M=['p_chidi','p_musa','p_segun','p_sule'], GB_FW=['gown','dinner','jumpsuit','twopiece','iro_buba'], GB_MW=['senator','ankara','nativeset','polo','agbada'];
 const gbIds=L=>L.filter(k=>PEOPLE.casts[k]&&PEOPLE.casts[k].v2), gbPool=L=>{ const A=gbIds(L); if(A.length>3) return A; const f=L===GB_F; for(const k in PEOPLE.casts) if(/^p_/.test(k)&&PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===f&&!A.includes(k)) A.push(k); return A; },   // the people of the town differ from day to day: fill up with others
   gbWait=(R,W,M)=>{ R.waited=(R.waited||0)+1; return !W.length||!M.length||(W.length<3||M.length<3)&&R.waited<8; }, gbVip=()=>GB.vip||myRank()>=7, gbName=()=>PROFILE&&PROFILE.name?PROFILE.name:'the big boss';
@@ -10801,18 +10801,18 @@ function setupGbedu(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready=
   R.spot(M.song,'Ask the DJ for a song',gbSong,1.25); R.spot(M.dance,'Dance',gbDance,3.4); R.spot(M.spray,'Spray money 💸',gbSpray,1.1);
   R.spot(M.vip,()=>gbVip()?'Your VIP table is ready, go in':`Get a VIP table (${naira(GB.table)})`,gbTable,1.0); R.spot(M.order,'Order bottles to your table',gbBottles,.95);
   const sit=m=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z}}); }; R.spot({x:M.my_table.x-.75,z:M.my_table.z},'Sit at your table',()=>sit(M.my_table),1.45);
-  R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦150,000)',()=>{ if(CASH.n<150000){ toast('"Shisha na ₦150,000."',2.4); return; } addCash(-150000); cashHUD(); toast(mpick(['Mint and apple. The smoke dey make shape for air.','You cough small. Everybody laugh.']),2.8); },1.5);
+  R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦1,000,000)',()=>{ if(CASH.n<1000000){ toast('"Shisha na ₦1,000,000."',2.4); return; } addCash(-1000000); cashHUD(); toast(mpick(['Mint and apple. The smoke dey make shape for air.','You cough small. Everybody laugh.']),2.8); },1.5);
   R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',()=>lifeEase('Ah! Now you fit dance well.'),.9); R.spot(M.basin,'Wash your hands',()=>toast('Clean hands. You look yourself for mirror: correct!',2.4),1.0);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt); cbnWalkTick(R,dt); if(GB.sparkT>0&&(GB.sparkT-=dt)<=0) gbSparkOff(); }; }
 function gbBar(){ openMenu('GBEDU BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',21000],['Zobo cocktail',36000],['Palm wine calabash',30000],['Glass of champagne',108000]].map(([n,p])=>({name:n,sub:'At the bar',price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),2.6); }}))); }
-function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',[['Suya with onions',35000,.35],['Peppered gizzard',40000,.35],['Asun and puff-puff',60000,.6]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey! Sweet well well.`,2.6); }}))); }
+function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',[['Suya with onions',350000,.35],['Peppered gizzard',400000,.35],['Asun and puff-puff',600000,.6]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey! Sweet well well.`,2.6); }}))); }
 function gbSong(o={}){ const who=o.who||'DJ', price=o.price||50000; if(!SND){ toast(who+': "Turn on your sound first!"',2.4); return; } const L=SND.songsOf(o.list||['afrobeats','amapiano','street']); if(!L.length){ toast(who+': "My list never load. Try again small time."',2.4); return; }
   openMenu(o.title||'DJ BOOTH',o.note||'Pay the DJ and he plays your song now',L.slice(0,14).map(n=>{ const I=SND.songInfo(n)||{}; return {name:I.title||n,sub:I.artist||'',price,act:()=>{ closeMenu(); MUS.last[1]=n; MUS.c1='in'; SND.song(1,n,{gain:.95,lp:18000,onEnd:()=>{ MUS.c1='next'; }}); if(!o.who&&SND.has('dj_scratch')) SND.play('dj_scratch',{b:'music',gain:.6}); if(!o.who) GB.show.say(I.title||'GBEDU',8); toast(`${who}: "This one na for ${gbName()}!"`,3); }}; })); }
 function gbDance(){ clubDance(); if(++GB.danced===3){ GB.show.say(gbName()+' DEY DANCE',8); toast(`MC: "Una see ${gbName()}? Clear road!"`,3); } }
-function gbSpray(){ openMenu('SPRAY MONEY','The MC dey watch your hand',[5000,20000,50000,200000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=2000000?'The whole club go stop and look':n>=500000?'Big spender!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ closeMenu(); addCash(-n); cashHUD(); const c=credAdd('spray',Math.round(Math.sqrt(n/1000)),false); GB.show.spray(n>=500000?90:n>=200000?55:28,player.x,player.z-.3); GB.show.say(gbName()+' '+naira(n),11); bigMsg(n>=500000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(`MC: "${gbName()} dey spray! Make some noise!"`+(c?` (+${c} street cred)`:''),4); }}))); }
+function gbSpray(){ openMenu('SPRAY MONEY','The MC dey watch your hand',[100000,1000000,10000000,100000000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=100000000?'The whole club go stop and look':n>=500000?'Big spender!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ closeMenu(); addCash(-n); cashHUD(); const c=credAdd('spray',Math.round(Math.min(120,Math.sqrt(n/20000))),false); GB.show.spray(n>=500000?90:n>=200000?55:28,player.x,player.z-.3); GB.show.say(gbName()+' '+naira(n),11); bigMsg(n>=500000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(`MC: "${gbName()} dey spray! Make some noise!"`+(c?` (+${c} street cred)`:''),4); }}))); }
 function gbTable(){ if(gbVip()){ toast('VIP guard: "Oga, your table is by the wall. Enjoy."',2.6); return; } if(CASH.n<GB.table){ toast(`VIP guard: "Table na ${naira(GB.table)}. Come back when you ready."`,3); return; }
   openMenu('VIP TABLE','Yours until you leave the club',[{name:'Book the table',sub:'Behind the rope, with one bottle',price:GB.table,act:()=>{ closeMenu(); GB.vip=true; toast('VIP guard: "Welcome, my oga. This way."',2.8); gbBring(); }}]); }
-function gbBottles(){ openMenu('BOTTLE SERVICE','They bring it with sparklers',[['Champagne',1200000],['Cognac',1800000],['Six bottles for the whole VIP',6500000]].map(([n,p])=>({name:n,sub:'To your table',price:p,act:()=>{ closeMenu(); const c=credAdd('bottles',Math.round(Math.sqrt(p/400)),false); GB.show.say(gbName()+' DEY POP',12); toast(`MC: "Bottles for ${gbName()}! Odogwu no dey sleep!"`+(c?` (+${c} street cred)`:''),3.6); gbBring(); }}))); }
+function gbBottles(){ openMenu('BOTTLE SERVICE','They bring it with sparklers',[['Champagne',12000000],['Cognac',18000000],['Six bottles for the whole VIP',65000000]].map(([n,p])=>({name:n,sub:'To your table',price:p,act:()=>{ closeMenu(); const c=credAdd('bottles',Math.round(Math.sqrt(p/4000)),false); GB.show.say(gbName()+' DEY POP',12); toast(`MC: "Bottles for ${gbName()}! Odogwu no dey sleep!"`+(c?` (+${c} street cred)`:''),3.6); gbBring(); }}))); }
 // the bottle girls carry it across the club with sparklers on
 function gbBring(){ GB.girls.forEach((g,i)=>{ const p=g.f.root.position; p.set(-8.5,0,1.2+i*1.1); g.pts=[[p.x,p.z],[-8.4,4+i*.4],[5.8-i*.4,4+i*.4],[5.8,-.8],[9.5,-.5-i*.75,9],[5.8,-.8],[5.8-i*.4,4+i*.4],[-8.4,4+i*.4]]; g.i=1; g.wait=0; g.speed=1.7; }); if(GB.girls.length){ GB.sparkT=26; GB.show.sparks(()=>GB.girls.map(g=>{ if(!g.hand) g.f.inner.traverse(b=>{ if(b.isBone&&/RightHand$/.test(b.name)) g.hand=b; }); const v=new THREE.Vector3(); if(g.hand) g.hand.getWorldPosition(v); else v.copy(g.f.root.position).setY(1); const a=g.f.root.rotation.y; return {x:v.x+Math.sin(a)*.05,y:v.y,z:v.z+Math.cos(a)*.05}; })); } }
 function gbSparkOff(){ GB.sparkT=0; if(GB.show) GB.show.sparks(null); for(const g of GB.girls) if(g.pts!==g.home){ g.pts=g.home; g.i=Math.min(g.i,g.home.length-1); g.speed=1.3; } }
@@ -11050,9 +11050,9 @@ function setupEkoLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const 
   R.spot(M.piano,'Play the grand piano',()=>toast(mpick(['You play small Fela tune. The whole lobby dey clap!','Soft jazz from the white piano. Classy!','You press two keys. The pianist look you somehow.']),2.8),1.5); }
 function ekoConcierge(){ toast(mpick(['"Good day. How may I help you today?"','"Welcome. Anything you need, just ask."']),2.2);
   openMenu('CONCIERGE · EKO GRAND','Golf, spa, cars and the helipad',[
-    {name:'Round of golf (6 holes)',sub:'Clubs, caddie and cart. Course behind the hotel',price:150000,act:()=>{ closeMenu(); golfRound(); }},
-    {rank:3,name:'Spa and massage',sub:'One hour. You come out brand new',price:250000,act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=100; }); toast('Hot stones, palm oil and soft music. Your body don rest well well.',3.5); }},
-    {rank:7,name:'Helicopter tour of Lagos',sub:'From the rooftop helipad: Lekki, Eko Atlantic, Third Mainland',price:5000000,act:()=>{ closeMenu(); fadeSwap(()=>{}); toast(mpick(['You fly over Eko Atlantic and Lekki bridge. Lagos fine from up!','Third Mainland Bridge, the lagoon, VI: the pilot show you everything. Big man life!']),4.5); }},
+    {name:'Round of golf (6 holes)',sub:'Clubs, caddie and cart. Course behind the hotel',price:5000000,act:()=>{ closeMenu(); golfRound(); }},
+    {rank:3,name:'Spa and massage',sub:'One hour. You come out brand new',price:10000000,act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=100; }); toast('Hot stones, palm oil and soft music. Your body don rest well well.',3.5); }},
+    {rank:7,name:'Helicopter tour of Lagos',sub:'From the rooftop helipad: Lekki, Eko Atlantic, Third Mainland',price:50000000,act:()=>{ closeMenu(); fadeSwap(()=>{}); toast(mpick(['You fly over Eko Atlantic and Lekki bridge. Lagos fine from up!','Third Mainland Bridge, the lagoon, VI: the pilot show you everything. Big man life!']),4.5); }},
     {name:'Valet: bring my car',sub:'Your cars wait in the hotel car park',price:0,btn:'Ask',act:()=>{ closeMenu(); toast(OWNED.length?'"Your car dey the car park, sir/ma. The valet don wash am."':'"You no get car for here. NAIJA MOTORS dey down the road."',3); }}]); }
 function golfRound(){ fadeSwap(()=>{}); const sc=Math.round(18+Math.random()*14), par=24; toast(sc<par?`Birdies everywhere! You finish ${sc} for 6 holes (par ${par}). Tiger Woods who?`:sc===par?`Par ${par} for 6 holes. Correct golfer!`:`You finish ${sc} for 6 holes (par ${par}). The caddie dey laugh small.`,4.2); }
 
@@ -11068,7 +11068,7 @@ function setupEkoRoom(R,t){ if(R.ready) return; R.ready=true; const M=R.marks; R
   if(M.dine) R.spot(M.dine,'Order room service',roomService,1.5);
   else if(M.desk) R.spot(M.desk,'Order room service',roomService,1.4);
   R.spot(M.window,'Look out the window',()=>toast(t.f===1?'The drive, the fountain and the gate below. Lagos traffic far away.':'High up: palm trees, the gate and the city lights.',3),1.6); }
-function roomService(){ openMenu('ROOM SERVICE','Eko Grand kitchen · 24 hours',[['Jollof rice and grilled chicken',72000,'Party jollof, smoky'],['Pepper soup (goat meat)',60000,'Hot, with agidi'],['Pounded yam and egusi',68000,'With assorted meat'],['Club sandwich and chips',48000,'Continental'],['Bottle of champagne',680000,'On ice, two glasses']].map(([n,p,sub])=>({name:n,sub,price:p,
+function roomService(){ openMenu('ROOM SERVICE','Eko Grand kitchen · 24 hours',[['Jollof rice and grilled chicken',720000,'Party jollof, smoky'],['Pepper soup (goat meat)',600000,'Hot, with agidi'],['Pounded yam and egusi',680000,'With assorted meat'],['Club sandwich and chips',480000,'Continental'],['Bottle of champagne',6800000,'On ice, two glasses']].map(([n,p,sub])=>({name:n,sub,price:p,
   act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+25); }); toast(mpick([`The waiter bring ${n.toLowerCase()} on a silver tray. Enjoy!`,`Knock knock: room service! ${n}.`]),3); }}))); }
 
 // ---- The Cellar: wine bar off the lobby
@@ -11080,7 +11080,7 @@ function setupCellar(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=
   R.spot(M.exit,'Back to the lobby',()=>enterEko('wine'),1.3);
   for(const k of ['bar','bar_2']) R.spot(M[k],'Order a drink',cellarMenu,1.6);
   R.spot(M.wine,'Look at the wine collection',()=>toast(mpick(['Bottles from France, Spain and South Africa. Some na ₦2 million!','The sommelier say: "This one na 1998. Very good year."']),3),1.8); }
-function cellarMenu(){ openMenu('THE CELLAR · WINE BAR','Eko Grand Hotel',[['Glass of red wine',48000,'Bordeaux, smooth'],['Glass of white wine',44000,'Chilled, from the Cape'],['Chapman',28000,'The Lagos classic'],['Fresh palm wine',20000,'Tapped this morning'],['Bottle of vintage red',1200000,'For the table'],['Suya platter',56000,'Spicy beef, onions, pepper']].map(([n,p,sub])=>({name:n,sub,price:p,
+function cellarMenu(){ openMenu('THE CELLAR · WINE BAR','Eko Grand Hotel',[['Glass of red wine',480000,'Bordeaux, smooth'],['Glass of white wine',440000,'Chilled, from the Cape'],['Chapman',280000,'The Lagos classic'],['Fresh palm wine',200000,'Tapped this morning'],['Bottle of vintage red',12000000,'For the table'],['Suya platter',560000,'Spicy beef, onions, pepper']].map(([n,p,sub])=>({name:n,sub,price:p,
   act:()=>{ closeMenu(); toast(p>=100000?'The sommelier open am with style. Everybody dey look your table!':mpick([`${n}. E sweet well well.`,`${n} don land. Cheers!`]),3); }}))); }
 
 // ---- VELVET: the hotel's dance club (hotel guests go in free)
@@ -11098,7 +11098,7 @@ function setupVelvet(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready
   R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',20000],['Cocktail',48000],['Shisha',120000],['Bottle of champagne',960000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'With sparklers. Everybody go know!':'Cold one',price:p,
     act:()=>{ closeMenu(); toast(n==='Bottle of champagne'?'Sparklers, bottle girls, the DJ shout your name. Big boss!':mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); }}))),1.6);
   if(M.dj) R.spot({x:M.dj.x,z:M.dj.z+2.4},'Request a song',()=>toast(mpick(['DJ: "Your song dey come next!"','DJ: "Shout out to the big boss for VIP!"','DJ: "Make I play amapiano? E don set!"']),3),2.2);
-  if(M.vip) R.spot(M.vip,'Book the VIP section (₦1,000,000)',()=>{ if(CASH.n<1000000){ toast('Bouncer: "VIP na ₦1,000,000. Come back when you ready."',3); return; } addCash(-1000000); cashHUD(); toast('VIP section na your own tonight. Bottles dey come!',3.5); },1.8);
+  if(M.vip) R.spot(M.vip,'Book the VIP section (₦50,000,000)',()=>{ if(CASH.n<50000000){ toast('Bouncer: "VIP na ₦50,000,000. Come back when you ready."',3); return; } addCash(-50000000); cashHUD(); toast('VIP section na your own tonight. Bottles dey come!',3.5); },1.8);
   const dc=[1,2,3,4,5,6,7,8].map(i=>M['dance_'+i]).filter(Boolean); if(dc.length){ const x=dc.reduce((a,m)=>a+m.x,0)/dc.length, z=dc.reduce((a,m)=>a+m.z,0)/dc.length; R.spot({x,z},'Dance',clubDance,3.4);
     const L=[]; for(let i=0;i<4;i++){ const p=new THREE.PointLight(0xff3ad8,14,12,1.6); p.position.set(x+Math.cos(i*1.57)*3,3.4,z+Math.sin(i*1.57)*3); R.scene.add(p); L.push(p); }
     let T=0; R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); L.forEach((p,i)=>{ p.color.setHSL((T*.06+i/4)%1,.85,.55); p.intensity=8+beat*12; }); }; } }
@@ -11166,14 +11166,14 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
       folk(R.scene,'p_ada',at('stylist_3'),['talk','idle_2'],R.folk); folk(R.scene,'lady_red',at('nail_tech'),['idle_3','phone'],R.folk); folk(R.scene,'p_bisi',at('makeup_artist'),['f_talk','idle_3'],R.folk); folk(R.scene,'mama',at('braider'),['idle_1','talk'],R.folk);
       guests(5,[-9,-12,9,-2],141,[['lady_red',['phone','idle_3']],['lady_black',['text','idle_3']],['p_ada',['talk','idle_2']],['suit_lady',['f_talk','idle_suit']]],[M.spawn,M.desk,M.lounge,M.wash]); };
     fillRoom(R);
-    const H=[['Silk press','Wash, blow-dry and flat iron, bone straight',200000,'Hair don shine like mirror. Everybody go dey look you!'],['Frontal wig install','Glue-less, melted lace, styled your way',360000,'The lace don melt finish. Nobody fit know say na wig!'],
-      ['Knotless braids','Mid-back, feed-in, 8 hours of patience',480000,'Knotless don land! Light on your head, heavy on the eye.'],['Colour and treatment','Honey blonde or burgundy, deep conditioning',304000,'The colour enter well well. You don glow!']];
-    for(const n of ['chair_1','chair_2','chair_3','chair_4']) R.spot(at(n),'Make your hair',()=>hairMenu('GLOW LUXE · HAIR','"Sit down, darling. Wetin we dey do today?"',isF()?'f':'m',['cut','natural','braids','euro'],2.2,at(n),()=>{ LUX.glam=T0; }),1.4);
-    R.spot(at('wash'),'Wash and deep condition',()=>luxServe('GLOW LUXE · WASH BAY','Warm water, scalp massage',[['Wash & deep condition','Steam, scalp massage, hot towel',96000,'Your head don light like feather. Scalp massage na correct thing!']]),1.4);
+    const H=[['Silk press','Wash, blow-dry and flat iron, bone straight',2000000,'Hair don shine like mirror. Everybody go dey look you!'],['Frontal wig install','Glue-less, melted lace, styled your way',3600000,'The lace don melt finish. Nobody fit know say na wig!'],
+      ['Knotless braids','Mid-back, feed-in, 8 hours of patience',4800000,'Knotless don land! Light on your head, heavy on the eye.'],['Colour and treatment','Honey blonde or burgundy, deep conditioning',3040000,'The colour enter well well. You don glow!']];
+    for(const n of ['chair_1','chair_2','chair_3','chair_4']) R.spot(at(n),'Make your hair',()=>hairMenu('GLOW LUXE · HAIR','"Sit down, darling. Wetin we dey do today?"',isF()?'f':'m',['cut','natural','braids','euro'],20,at(n),()=>{ LUX.glam=T0; }),1.4);
+    R.spot(at('wash'),'Wash and deep condition',()=>luxServe('GLOW LUXE · WASH BAY','Warm water, scalp massage',[['Wash & deep condition','Steam, scalp massage, hot towel',960000,'Your head don light like feather. Scalp massage na correct thing!']]),1.4);
     R.spot(at('dryer'),'Sit under the dryer',()=>luxSay('Warm air, gist with the ladies, small chin chin. 30 minutes don pass like 5!'),1.5);
-    R.spot(at('nails'),'Do your nails',()=>luxServe('GLOW LUXE · NAIL BAR','"Pick your colour, any one you like."',[['Gel manicure','Shape, cuticle care, gel colour',144000,'Ten fingers, ten jewels. Your nails dey sparkle!'],['Acrylic set','Long coffin, ombre or chrome',224000,'Long nails, soft life. Mind how you press phone!']]),1.5);
-    R.spot(at('pedicure'),'Pedicure spa',()=>luxServe('GLOW LUXE · PEDICURE','Throne chair, warm foot spa',[['Spa pedicure','Soak, scrub, massage, polish',160000,'Your feet don soft like baby own. You go fit wear any sandals!']]),1.6);
-    R.spot(at('makeup'),'Make-up and lashes',()=>luxServe('GLOW LUXE · MAKE-UP','"Owambe, wedding or photoshoot?"',[['Lash extensions','Classic or volume',120000,'Your lashes dey long like fan. Blink, blink!'],['Full glam make-up','Owambe beat, setting spray included',280000,'Face don beat! Na you go be the star of the party.'],['Gele tying','Any style, any fabric',64000,'The gele stand gidigba. Mama go proud of you!']]),1.5);
+    R.spot(at('nails'),'Do your nails',()=>luxServe('GLOW LUXE · NAIL BAR','"Pick your colour, any one you like."',[['Gel manicure','Shape, cuticle care, gel colour',1440000,'Ten fingers, ten jewels. Your nails dey sparkle!'],['Acrylic set','Long coffin, ombre or chrome',2240000,'Long nails, soft life. Mind how you press phone!']]),1.5);
+    R.spot(at('pedicure'),'Pedicure spa',()=>luxServe('GLOW LUXE · PEDICURE','Throne chair, warm foot spa',[['Spa pedicure','Soak, scrub, massage, polish',1600000,'Your feet don soft like baby own. You go fit wear any sandals!']]),1.6);
+    R.spot(at('makeup'),'Make-up and lashes',()=>luxServe('GLOW LUXE · MAKE-UP','"Owambe, wedding or photoshoot?"',[['Lash extensions','Classic or volume',1200000,'Your lashes dey long like fan. Blink, blink!'],['Full glam make-up','Owambe beat, setting spray included',2800000,'Face don beat! Na you go be the star of the party.'],['Gele tying','Any style, any fabric',640000,'The gele stand gidigba. Mama go proud of you!']]),1.5);
     R.spot(at('wigs'),'Wig bar',()=>hairMenu('GLOW LUXE · WIG BAR','100% human hair, ready to wear. Buy one and it is yours: put it on here any time.',isF()?'f':'m',['wig'],1.0,at('wigs')),1.5);
     R.spot(at('braids'),'Braids corner',()=>hairMenu('GLOW LUXE · BRAIDS','"Which style we dey do?"',isF()?'f':'m',['braids'],2.2,at('braids')),1.5);
     R.spot(at('desk'),'Talk to the receptionist',()=>luxSay(mpick(['"Welcome to GLOW LUXE! You get appointment? No wahala, we fit fit you in."','"Our stylists na the best for Lagos. Make yourself comfortable."','"Champagne or zobo while you wait?"'])),1.5);
@@ -11196,14 +11196,14 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
       folk(R.scene,'p_tunde',at('bartender'),['idle_1','talk'],R.folk); folk(R.scene,'baba',at('shine'),['idle_baba','talk'],R.folk);
       guests(5,[-6,-11,6,-2],303,[['baba',['talk','idle_baba']],['p_tunde',['idle_1','text']],['areaboy',['phone','idle_1']],['lady_red',['phone','idle_3']]],[M.spawn,M.pool,M.bar,M.desk]); };
     fillRoom(R);
-    const C=[['Low cut','Clean low cut with the machine',48000,'Low cut don clean. You dey like oga at the top!'],['Skin fade + beard','Fade, line-up, hot towel, beard oil',90000,'The fade dey blend like Photoshop. Beard sharp!'],
-      ['Waves and dye','360 waves, jet black dye',120000,'The waves dey move like ocean. You fit make person sea-sick!'],['Dreadlocks retwist','Retwist and style',150000,'Your locs don fresh. Rasta for life!']];
-    for(let i=1;i<=8;i++) R.spot(at('cut_'+i),'Get a cut',()=>hairMenu('KINGS COURT · BARBERS','"Boss, siddon. Wetin we dey do today?"',isF()?'f':'m',isF()?['cut','natural']:['cut','natural','braids','euro'],2.0,at('cut_'+i)),1.4);
-    R.spot(at('wash'),'Wash and hot towel',()=>luxServe('KINGS COURT','Shampoo, scalp massage, hot towel',[['Wash & hot towel','Ten minutes of peace',36000,'Hot towel for face. Stress don comot!']]),1.4);
-    R.spot(at('shine'),'Shine your shoes',()=>luxServe('KINGS COURT · SHOE SHINE','Baba Shine',[['Shoe shine','Polish, buff, the works',12000,'Your shoe dey shine like mirror. You fit see your face!']]),1.4);
+    const C=[['Low cut','Clean low cut with the machine',480000,'Low cut don clean. You dey like oga at the top!'],['Skin fade + beard','Fade, line-up, hot towel, beard oil',900000,'The fade dey blend like Photoshop. Beard sharp!'],
+      ['Waves and dye','360 waves, jet black dye',1200000,'The waves dey move like ocean. You fit make person sea-sick!'],['Dreadlocks retwist','Retwist and style',1500000,'Your locs don fresh. Rasta for life!']];
+    for(let i=1;i<=8;i++) R.spot(at('cut_'+i),'Get a cut',()=>hairMenu('KINGS COURT · BARBERS','"Boss, siddon. Wetin we dey do today?"',isF()?'f':'m',isF()?['cut','natural']:['cut','natural','braids','euro'],20,at('cut_'+i)),1.4);
+    R.spot(at('wash'),'Wash and hot towel',()=>luxServe('KINGS COURT','Shampoo, scalp massage, hot towel',[['Wash & hot towel','Ten minutes of peace',360000,'Hot towel for face. Stress don comot!']]),1.4);
+    R.spot(at('shine'),'Shine your shoes',()=>luxServe('KINGS COURT · SHOE SHINE','Baba Shine',[['Shoe shine','Polish, buff, the works',120000,'Your shoe dey shine like mirror. You fit see your face!']]),1.4);
     R.spot(at('pool'),'Play pool (₦50,000 bet)',()=>{ if(CASH.n<50000){ luxSay('"No money, no game. Pool na for those wey get change."'); return; } addCash(-50000); cashHUD(); setTimeout(()=>{ if(Math.random()<.48){ addCash(100000); cashHUD(); luxSay(mpick(['You pot the black ball clean! +₦100,000. "This guy na pro!"','Bank shot! You win the money. The boys dey hail you.']),3.6); } else luxSay(mpick(['You miss the black ball. Money don go. "Better luck next time, boss!"','Scratch on the 8 ball! The man laugh, collect him money.']),3.6); },600); },1.6);
-    R.spot(at('bar'),'Order a drink',()=>luxServe('KINGS COURT · BAR','"Wetin you dey drink, boss?"',[['Chapman','Cold, with cucumber',18000,'Chapman cold like Jos weather. Sweet!'],['Malt','Ice cold',9000,'Malt for the body. Correct!'],['Whisky, one shot','Single malt, on the rocks',54000,'Smooth! You dey feel like CEO.'],['Small chops','Puff-puff, samosa, spring roll',30000,'Small chops na big chops. You chop finish!']]),1.5);
-    R.spot(at('tv'),'Play FIFA on the big screen (₦10,000)',()=>{ if(CASH.n<10000){ luxSay('"₦10,000 per match, boss."'); return; } addCash(-10000); cashHUD(); const w=Math.random(); luxSay(w<.45?'Last minute goal! You win 2-1. The whole lounge shout!':w<.75?'1-1 draw. Rematch? Another ₦10,000.':'You lose 3-0. "Your controller spoil?" everybody dey laugh.',3.6); },1.6);
+    R.spot(at('bar'),'Order a drink',()=>luxServe('KINGS COURT · BAR','"Wetin you dey drink, boss?"',[['Chapman','Cold, with cucumber',180000,'Chapman cold like Jos weather. Sweet!'],['Malt','Ice cold',90000,'Malt for the body. Correct!'],['Whisky, one shot','Single malt, on the rocks',540000,'Smooth! You dey feel like CEO.'],['Small chops','Puff-puff, samosa, spring roll',300000,'Small chops na big chops. You chop finish!']]),1.5);
+    R.spot(at('tv'),'Play FIFA on the big screen (₦200,000)',()=>{ if(CASH.n<200000){ luxSay('"₦200,000 per match, boss."'); return; } addCash(-200000); cashHUD(); const w=Math.random(); luxSay(w<.45?'Last minute goal! You win 2-1. The whole lounge shout!':w<.75?'1-1 draw. Rematch? Another ₦200,000.':'You lose 3-0. "Your controller spoil?" everybody dey laugh.',3.6); },1.6);
     R.spot(at('desk'),'Talk to the receptionist',()=>luxSay(mpick(['"Welcome to KINGS COURT. Waiting time na ten minutes. Pool table dey free."','"Members get free drink every Friday. You wan register?"'])),1.5); }
   else if(k==='iroko'){
     R.fill=R=>{ folk(R.scene,'suit_lady',at('hostess'),['idle_suit','f_talk'],R.folk); folk(R.scene,'p_tunde',at('bartender'),['idle_1','talk'],R.folk); folk(R.scene,'baba',at('chef'),['idle_baba','talk'],R.folk);
@@ -11220,13 +11220,13 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
     R.spot(at('pass'),'Look into the kitchen',()=>luxSay(mpick(['Chef dey shout: "Service! Table four!" The smell of jollof dey enter your nose.','Pots dey boil, plantain dey fry. The kitchen hot like Lagos sun.'])),1.5);
     R.spot(at('stage'),'Request a song from the band',()=>luxServe('THE IROKO ROOM · LIVE BAND','Highlife and Afrobeats',[['Request a song','Spray the band too',50000,'The band don start your song. Everybody dey dance!']]),1.6);
     R.spot(at('host'),'Talk to the hostess',()=>luxSay(mpick(['"Good evening. Table for how many?"','"Our live band start at 8. Highlife tonight."','"The restroom dey for back, sir/ma. Free for our guests."'])),1.4);
-    R.spot(at('pass')?{x:at('pass').x-2.6,z:at('pass').z}:null,'Use the restroom',()=>{ if(LUX.ate&&T0-LUX.ate<1800){ LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('Clean restroom, nice smell, soft tissue. Relief!'); } else { if(CASH.n<2500){ luxSay('"Restroom na for customers. Order something first."'); return; } addCash(-2500); cashHUD(); LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('₦2,500 for the restroom (you never order food). Relief!'); } },1.2); }
+    R.spot(at('pass')?{x:at('pass').x-2.6,z:at('pass').z}:null,'Use the restroom',()=>{ if(LUX.ate&&T0-LUX.ate<1800){ LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('Clean restroom, nice smell, soft tissue. Relief!'); } else { if(CASH.n<50000){ luxSay('"Restroom na for customers. Order something first."'); return; } addCash(-50000); cashHUD(); LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('₦50,000 for the restroom (you never order food). Relief!'); } },1.2); }
   else if(k==='maison'){
     R.fill=R=>{ folk(R.scene,'p_amaka',at('owner'),['f_talk','idle_3'],R.folk); folk(R.scene,'baba',at('tailor'),['idle_baba','talk'],R.folk); folk(R.scene,'p_basira',at('seamstress'),['idle_3','f_talk'],R.folk);
       guests(4,[-7,-10,7,-2],626,[['lady_red',['phone','idle_3']],['lady_black',['idle_3','text']],['p_ada',['talk','idle_2']],['suit_lady',['f_talk','idle_suit']]],[M.spawn,M.desk,M.fitting,M.mirror]); };
     fillRoom(R);
-    const shop=()=>boutiqueMenu({title:'MAISON ADUNNI',note:'Adunni: "Couture pieces. You go shine pass everybody!"',mult:3.2,only:id=>!NATIVE.has(id)});
-    const sew=()=>boutiqueMenu({title:'MAISON ADUNNI · BESPOKE',note:'The tailor: "Make I take your measurement. Lace, aso-oke or ankara?"',mult:3.6,only:id=>NATIVE.has(id),sewn:true});
+    const shop=()=>boutiqueMenu({title:'MAISON ADUNNI',note:'Adunni: "Couture pieces. You go shine pass everybody!"',mult:30,only:id=>!NATIVE.has(id)});
+    const sew=()=>boutiqueMenu({title:'MAISON ADUNNI · BESPOKE',note:'The tailor: "Make I take your measurement. Lace, aso-oke or ankara?"',mult:35,only:id=>NATIVE.has(id),sewn:true});
     R.spot(at('desk'),()=>`Aso-ebi for Saturday · ${owColour()[0]}`,asoBuy,1.5);
     R.spot(at('rails'),'Buy couture',shop,1.6); R.spot(at('cases'),'Look at the accessories',shop,1.5); R.spot(at('podium'),'Look at the gowns',shop,1.8);
     R.spot(at('window_l'),'Look at the window display',shop,1.5); R.spot(at('window_r'),'Look at the window display',shop,1.5);
@@ -11248,8 +11248,8 @@ function garageMenu(at){ if(!at||at.x===undefined) at=null; if(MJOB.v&&(!at||MJO
   const nm=(VT[v.type]||{name:'car'}).name, dm=Math.round(v.dmg||0), cost=v.wreck?600000:Math.max(20000,Math.round((15000+(v.dmg||0)*3000)/500)*500), rows=[];
   if(v.wreck||dm>0) rows.push({name:`Full repair of the ${nm}`,sub:v.wreck?'Burnt and broken: new engine, panels and paint':`Damage ${dm}%: panel beating, spraying, engine. Like new`,price:cost,act:()=>yardJob(at,v,v.wreck?13:9,()=>unwreck(v),mpick([`The boys work am sharp sharp. Your ${nm} don dey like new!`,`Panel beating, spraying, oil change. ${nm} ready!`]),cost)});
   if(!v.wreck&&dm>=38){ const p=Math.max(10000,Math.round(cost*.35/500)*500); rows.push({name:'Quick patch',sub:'Stops the smoke and the fire danger. The dents stay',price:p,act:()=>yardJob(at,v,5,()=>{ v.dmg=Math.min(v.dmg,24); v.warn=0; v.fire=0; },'Mechanic: "E go hold you small. No drive am like mad person!"',p)}); }
-  if(!v.wreck) rows.push({name:'Engine service',sub:v.tune>T0?'Your engine is still fresh':'New plugs and oil: stronger and faster for 20 minutes',price:60000,off:v.tune>T0,act:()=>yardJob(at,v,7,()=>{ v.tune=T0+1200; },'Mechanic: "Listen to that engine! E dey sing. Go test am."',60000)});
-  if(!v.wreck&&sprayTo(v,'#7a0f13',true)) rows.push({name:'Spray it another colour',sub:'Choose your colour',btn:'COLOURS',price:0,act:()=>openMenu('SPRAY PAINTING',`Your ${nm}: which colour?`,SPRAY.filter(c=>c[1]!==v.color).map(([n,c])=>({name:n,css:`background:${c}`,price:50000,act:()=>yardJob(at,v,8,()=>{ sprayTo(v,c); },`Fresh paint! Your ${nm} don turn ${n.toLowerCase()}.`,50000)})))});
+  if(!v.wreck) rows.push({name:'Engine service',sub:v.tune>T0?'Your engine is still fresh':'New plugs and oil: stronger and faster for 20 minutes',price:500000,off:v.tune>T0,act:()=>yardJob(at,v,7,()=>{ v.tune=T0+1200; },'Mechanic: "Listen to that engine! E dey sing. Go test am."',500000)});
+  if(!v.wreck&&sprayTo(v,'#7a0f13',true)) rows.push({name:'Spray it another colour',sub:'Choose your colour',btn:'COLOURS',price:0,act:()=>openMenu('SPRAY PAINTING',`Your ${nm}: which colour?`,SPRAY.filter(c=>c[1]!==v.color).map(([n,c])=>({name:n,css:`background:${c}`,price:500000,act:()=>yardJob(at,v,8,()=>{ sprayTo(v,c); },`Fresh paint! Your ${nm} don turn ${n.toLowerCase()}.`,500000)})))});
   if(!rows.length){ toast('Mechanic: "Your motor no get problem. Go well."',2.6); return; }
   openMenu(at?`${at.name||'ROADSIDE MECHANIC'}`:'MECHANIC · IKEJA GRA',v.wreck?'This one don finish o. But we fit bring am back':dm>=65?'"Black smoke! You wan die? Leave am with us"':dm>0?'"We don see worse. Which one you want?"':'"This motor clean. We fit still do something for am"',rows); }
 function mechNear(){ if(mode!=='drive'||!drive.v||drive.ride||busy||MJOB.v||drive.v.type==='skate'||Math.abs(drive.speed)>1.6) return null; for(const Y of MECH) if(Y.bay&&Math.hypot(Y.bay.x-drive.v.x,Y.bay.z-drive.v.z)<5) return Y; return null; }
@@ -11349,7 +11349,7 @@ DOORS.push({x:EKO.back.x,z:EKO.back.z,r:2,label:'Go into the hotel lobby',act:()
   const m=gp('hotel',-4,-36.6); DOORS.push({x:m.x,z:m.z,r:2.6,label:'Jump into the pool',act:dive(-4,-48)});
   const m2=gp('hotel',-95,13.6); DOORS.push({x:m2.x,z:m2.z,r:3,label:'Jump into the long pool',act:dive(-95,21)});
   PLACES.push({name:'Eko Grand swimming pool',sub:'70 m pool · swim for free',kind:'place',x:m2.x,z:m2.z,minor:true}); }
-{ const m=gp('hotel',70,39.6); DOORS.push({x:m.x,z:m.z,r:2.4,label:'Golf club · play 6 holes (₦150,000)',act:()=>{ if(!rankGate(4,'The golf club')) return; if(CASH.n<150000){ toast('"Green fee na ₦150,000. Come back."',2.8); return; } addCash(-150000); cashHUD(); golfRound(); }}); }
+{ const m=gp('hotel',70,39.6); DOORS.push({x:m.x,z:m.z,r:2.4,label:'Golf club · play 6 holes (₦5,000,000)',act:()=>{ if(!rankGate(4,'The golf club')) return; if(CASH.n<5000000){ toast('"Green fee na ₦5,000,000. Come back."',2.8); return; } addCash(-5000000); cashHUD(); golfRound(); }}); }
 doorMark(GRA_DOOR.motors.x,GRA_DOOR.motors.z,'#2fbf71','ENTER · NAIJA MOTORS'); doorMark(GRA_DOOR.boutique.x,GRA_DOOR.boutique.z,'#e85d9b','ENTER · ADUNNI\'S FASHION HOUSE'); doorMark(GRA_DOOR.naijahome.x,GRA_DOOR.naijahome.z,'#d9824f','ENTER · NAIJA HOME FURNITURE');
 // the new places on the map, their doors, and the gatemen at the luxury gates (they greet you, and turn back rags)
 for(const P of LUXP){ const K=P.K;
@@ -13611,7 +13611,7 @@ function loveTick(dt){ const R=LIFE.rel, L=myLove(); if(!R||!L){ return; }
 const pickW=L=>{ let t=0; for(const [,w] of L) t+=w; let r=MR()*t; for(const [k,w] of L){ r-=w; if(r<=0) return k; } return L[0][0]; };
 const DATES={suya:{n:'Suya date',p:3000,love:14,eat:.5,line:'You and {n} chop suya and drink Fanta by the roadside. Gist plenty, laugh plenty. 💕'},
   buka:{n:'Buka date',p:5000,love:20,eat:.9,line:'Amala and gbegiri for two. {n} dey feed you with hand 😂 💕'},
-  hotel:{n:'Hotel dinner',p:25000,love:35,eat:1,rank:3,line:'Candle light dinner for the fine hotel. {n} snap pictures for WhatsApp status: "Na my person be this!" 💕'}};
+  hotel:{n:'Hotel dinner',p:3000000,love:35,eat:1,rank:3,line:'Candle light dinner for the fine hotel. {n} snap pictures for WhatsApp status: "Na my person be this!" 💕'}};
 function datePlace(kind){ const f=player; if(kind==='suya'){ const k=KIOSK_NEAR(f.x,f.z); if(k){ const p=kioskFront(k); return {...p,name:'Suya spot (by the kiosk)'}; } }
   if(kind==='buka'){ const L=MAMAPUT.map(m=>({...m,name:'Mama Put'})); try{ if(BIZ&&BIZ.sites) for(const b of Object.values(BIZ.sites())) if(b&&b.kind==='buka') L.push({x:b.x,z:b.z,name:'Buka'}); }catch(e){} const q=nearestOf(L,f.x,f.z); if(q) return q; }
   if(kind==='hotel'&&HOTEL.door) return {x:HOTEL.door.x,z:HOTEL.door.z,name:'Mushin Grand Hotel restaurant'};
@@ -13627,7 +13627,7 @@ function doDate(){ const D=LOVE.date, L=myLove(), K=D&&DATES[D.kind]; if(!K||!L)
   addCash(-K.p); cashHUD(); R_dates(); fadeSwap(()=>{ careEat(K.eat); FIGHT.hp=Math.min(100,FIGHT.hp+15); }); loveAdd(K.love); credAdd('date',25,false);
   toast(K.line.replace('{n}',L.n)+` (Love +${K.love})`,5); }
 function R_dates(){ if(LIFE.rel) LIFE.rel.dates=(LIFE.rel.dates|0)+1; }
-const GIFTS=[['🌹','Flowers and chocolate',3000,5],['🧴','Perfume',8000,9],['💇🏾','Human hair (wig)',20000,16,'f'],['⌚','Wristwatch',20000,16,'m'],['📱','New phone',80000,32]];
+const GIFTS=[['🌹','Flowers and chocolate',50000,5],['🧴','Perfume',500000,9],['💇🏾','Human hair (wig)',2000000,16,'f'],['⌚','Wristwatch',2000000,16,'m'],['📱','New phone',5000000,32]];
 function loveAppNpc(){ const L=myLove(), R=LIFE.rel;
   if(!L) return {title:'Love',sections:[{h:'You never get anybody',rows:[{name:'Toast somebody',sub:`Look for 💕 on your map: ${LOVERS.filter(loverOk).slice(0,3).map(q=>q.n).join(', ')}… Walk up to them and press E. Baff, wear better cloth and rise your rank first.`,btn:'MAP',act:()=>{ closePhone(); if(mode!=='interior') openMap(); }}]},
     {h:'Who dey around',rows:LOVERS.filter(q=>q.x!=null&&loverOk(q)).map(q=>({name:`💕 ${q.n}`,sub:`${q.job} · wants ${RANKS[q.need][0]} or higher${LIFE.relNo&&LIFE.relNo[q.id]===gameDay()?' · still vexing for you':''}`,btn:'SHOW WAY',act:()=>{ mapView.setDest(q.x,q.z,{name:q.n,x:q.x,z:q.z}); closePhone(); }}))}]};
@@ -13850,7 +13850,7 @@ function asoSell(){ const p=asoNear(); if(!p) return false; HAWK.sold.add(p);
 function owSetup(R){ if(!R.ow){ R.ow=true; const m=R.marks.dj||R.marks.bar; if(m) R.spot({x:m.x+1.2,z:m.z+1.2},()=>owNow()?'Spray the celebrant 💸':'The celebrant\'s table (Saturday from 6 pm)',owSpray,2.2); if(R.marks.bar) R.spot({x:R.marks.bar.x-1.5,z:R.marks.bar.z},()=>owNow()?'Jollof and small chops (free)':'The buffet (Saturday from 6 pm)',owChop,1.8); }
   if(owNow()&&R.signs&&R.signs.sign_name) setSign(R.signs.sign_name,`OWAMBE · ${owColour()[0].toUpperCase()}`,'#0c0a12','#f2c94c'); }
 function owSpray(){ if(!owNow()){ toast('Nobody dey celebrate now. Come on Saturday evening.',2.6); return; } const wear=inPartyWear();
-  openMenu('SPRAY THE CELEBRANT',`${wear?'You came in aso-ebi: everybody dey look you. ':'Come in native wear next time for double respect. '}The band dey call your name!`,[5000,20000,50000,200000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=2000000?'Make it rain. The whole hall go hail you!':n>=500000?'Big spender!':n>=200000?'Correct!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ addCash(-n); cashHUD(); OW.sprayed+=n; const c=credAdd('spray',Math.round(Math.sqrt(n/100))*(wear?2:1),false,'you spray money'); closeMenu();
+  openMenu('SPRAY THE CELEBRANT',`${wear?'You came in aso-ebi: everybody dey look you. ':'Come in native wear next time for double respect. '}The band dey call your name!`,[100000,1000000,10000000,100000000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=100000000?'Make it rain. The whole hall go hail you!':n>=500000?'Big spender!':n>=200000?'Correct!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ addCash(-n); cashHUD(); OW.sprayed+=n; const c=credAdd('spray',Math.round(Math.min(120,Math.sqrt(n/5000)))*(wear?2:1),false,'you spray money'); closeMenu();
     bigMsg(n>=500000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(mpick(['The MC: "Big spender for the house! Make una hail am!"','The celebrant dey smile. The band dey call your name!','Naira dey fly like confetti. Lagos!'])+(c?` (+${c} street cred)`:''),4); }}))); }
 function owChop(){ if(!owNow()){ toast('The buffet opens Saturday from 6 pm.',2.4); return; } if(OW.ate===owWeek()){ toast('"Aunty, you don chop already! Leave some for others."',2.4); return; } OW.ate=owWeek(); fadeSwap(()=>{ careEat(1); FIGHT.hp=Math.min(100,FIGHT.hp+20); }); credAdd('owambe',inPartyWear()?40:20,false,'owambe jollof'); toast('Party jollof, fried meat, small chops and chapman. The best meal of the week!',4); }
 function owTick(dt){ if(!started) return; if((OW.t-=dt)>0) return; OW.t=60; const w=owWeek(); if(LIFE.asoW!==w){ if(LIFE.asoW!==undefined){ LIFE.asoS=0; } LIFE.asoW=w; lifeSave(); }
@@ -14169,7 +14169,7 @@ function reportErr(e){ console.error(e); if(errShown++<1&&started) toast('Small 
 /* ================= clean houses, and people who work for people =================
    Dirt and cleaning: src/tidy.js. Hiring, cleaning work and the Services app: src/services.js. */
 const tidyKey=()=>String(homeKey(1)).replace(/:f0$/,''), TIDY_EMP=new Set(), tidyMe={o:null,D:null};
-const tidyBase=k=>k==='flat'?40000:k==='face'?6000:k.startsWith('let:')?({zinc:5000,wood:5000,single:8000,double:15000,self:25000,mini:40000,two:70000,dup:150000})[(LETS.by[k.slice(4)]||{}).t]||10000:(p=>p?Math.round(p.price*.0002/1e4)*1e4:4e5)(EST.byId[k.slice(4)]);   // what a cleaner asks for the whole house
+const tidyBase=k=>k==='flat'?1500000:k==='face'?250000:k.startsWith('let:')?({zinc:100000,wood:150000,single:250000,double:600000,self:1500000,mini:3000000,two:5000000,dup:20000000})[(LETS.by[k.slice(4)]||{}).t]||10000:(p=>p?Math.round(p.price*.05/1e6)*1e6:1e8)(EST.byId[k.slice(4)]);   // what a cleaner asks for the whole house
 function tidyPlace(k){ if(k.startsWith('let:')){ const L=LETS.by[k.slice(4)]; return L?{x:L.door.x,z:L.door.z,l:L.area}:null; } if(k.startsWith('est:')){ const p=EST.byId[k.slice(4)]; return p?{x:p.gate.x,z:p.gate.z,l:p.E.name}:null; } return null; }
 // the nearest house for each kind of cleaning work (not one of yours)
 function tidyPlaces(){ const o={}, at=mode==='interior'&&OUTP.t?OUTP:player, near=(L,f)=>{ let b=null, bd=1e18; for(const q of L){ const p=f(q); if(!p) continue; const d=(p.x-at.x)**2+(p.z-at.z)**2; if(d<bd){ bd=d; b=p; } } return b&&{...b,l:`${b.l} · ${kmOf(Math.sqrt(bd))}`}; };
@@ -14191,8 +14191,8 @@ const TIDY=createTidy({ THREE, body:createFarmBody, player, life:()=>LIFE, save:
 const SERV=createServicesApp({ tidy:TIDY, naira, toast, openMenu, closeMenu, closePhone:()=>{ if(PHONE.open) closePhone(); }, openApp:k=>{ if(PH) PH.openTo(k); }, send:o=>!!(ON&&ON.signedIn&&ON.send(o)), signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, up:()=>{ if(PH) PH.event('services'); }, houses:()=>myHouses(), here:()=>hereHouse(), pct:k=>TIDY.pct(k), known:k=>!!(LIFE.hc&&LIFE.hc[k]), base:tidyBase,
   places:tidyPlaces, placeOf:tidyPlace, dest:(x,z,name)=>mapView.setDest(x,z,{name,x,z}), face:n=>{ const u=`assets/people/face_${n}.jpg`, k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; },
-  hungry:()=>LIFE.eat, dirty:()=>LIFE.dirt, hp:()=>FIGHT.hp, wanted:()=>starCount()>0, feed:()=>{ careEat(1); FIGHT.hp=Math.min(100,FIGHT.hp+20); }, washed:()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; lifeSave(); }, heal:()=>{ FIGHT.hp=100; },
-  fixCar:look=>{ let b=null, bd=60; for(const v of [myCar,...OWNED.map(carOf)]) if(v&&(v.dmg>3||v.wreck)&&!v.fire){ const d=Math.hypot(v.x-player.x,v.z-player.z); if(d<bd){ bd=d; b=v; } } if(look) return mode==='interior'?'Go outside to your car first.':!b?'No damaged car of yours near here. Stand beside it.':''; if(b){ unwreck(b); bump(1); } return ''; },
+  hungry:()=>LIFE.eat, dirty:()=>LIFE.dirt, hp:()=>FIGHT.hp, wanted:()=>starCount()>0, feed:()=>{ careEat(1); FIGHT.hp=Math.min(100,FIGHT.hp+20); }, washed:()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; lifeSave(); }, heal:()=>{ FIGHT.hp=100; }, fresh:()=>{ careEat(1); careSleep(0); },
+  fixCar:(look,all)=>{ if(all){ const L=[...new Set([myCar,...OWNED.map(carOf)])].filter(v=>v&&(v.dmg>3||v.wreck)&&!v.fire); if(look) return L.length?'':'No damaged car. All your cars dey fine.'; for(const v of L) unwreck(v); bump(1); return ''; } let b=null, bd=60; for(const v of [myCar,...OWNED.map(carOf)]) if(v&&(v.dmg>3||v.wreck)&&!v.fire){ const d=Math.hypot(v.x-player.x,v.z-player.z); if(d<bd){ bd=d; b=v; } } if(look) return mode==='interior'?'Go outside to your car first.':!b?'No damaged car of yours near here. Stand beside it.':''; if(b){ unwreck(b); bump(1); } return ''; },
   sms:(w,x)=>{ if(PH) PH.event('sms',{id:'svc_'+w.n,n:w.n,c:'#0f8f86',e:'🧹',x}); }, big:n=>{ if(PH) PH.event('cash',{d:n,why:'Work'}); CASH.flash=1; CASH.flashT=1.4; if(ON) JOBEV('clean',1); },
   card:(t,y,f,no,g)=>askCard(t,y,f,no,g) });
 for(const n of ['Mama Ngozi','Baba Kunle','Iya Risi','Mr Okoro','Mrs Adeyemi','Mr Bassey','Aunty Joy','Mr Danladi','Dr Eze','Barrister Bello','Mrs Coker','Chief Okafor','Madam Folake','Alhaji Garba','Otunba Williams','Chief Mrs Dike','Alhaji Sani']) TIDY_EMP.add(n);

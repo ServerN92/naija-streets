@@ -7,7 +7,7 @@ export const DIRT = [{ n: 'dust', v: 'Sweep the dust', d: 2.7 }, { n: 'stain', v
 
 export function createTidy(A) {
   const { THREE } = A, V3 = THREE.Vector3, cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); }, sec = () => Math.floor(Date.now() / 1000);
-  const B = A.body(THREE), S = { key: '', R: null, L: [], max: 8, mode: '', act: null, npc: null, net: null, did: 0, wait: 0, fresh: 0 };
+  const B = A.body(THREE), S = { key: '', R: null, L: [], max: 8, mode: '', act: null, N: [], onDone: null, net: null, did: 0, wait: 0, fresh: 0 };
   // ---------------------------------------------------------------- the pictures of dirt, and the tools
   const cv = (w, f) => { const c = document.createElement('canvas'); c.width = c.height = w; f(c.getContext('2d'), w); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const blob = (g, x, y, r, a, c) => { const q = g.createRadialGradient(x, y, 1, x, y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
@@ -86,7 +86,7 @@ export function createTidy(A) {
     wire(); S.left0 = S.L.length;
     if (mode === 'mine' && S.L.length) A.say(S.L.length >= S.max * .7 ? `Your house dirty well well! ${S.L.length} places to clean. Walk to one and press the button.` : `${S.L.length} dirty place${S.L.length > 1 ? 's' : ''} for this floor. House is ${pctOf(key)}% clean.`, 3.6);
   }
-  function leave() { if (S.act) stop(); if (S.npc) npcOff(true); for (const s of S.L) gone(s); S.L = []; if (S.tools) for (const n in S.tools) { const o = S.tools[n]; if (o.parent) o.parent.remove(o); } for (const b of BITS) { b.on = 0; b.s.visible = false; if (b.s.parent) b.s.parent.remove(b.s); } S.key = ''; S.R = null; S.mode = ''; S.G = null; }
+  function leave() { if (S.act) stop(); for (const n of [...S.N]) npcOff(n, true); for (const s of S.L) gone(s); S.L = []; if (S.tools) for (const n in S.tools) { const o = S.tools[n]; if (o.parent) o.parent.remove(o); } for (const b of BITS) { b.on = 0; b.s.visible = false; if (b.s.parent) b.s.parent.remove(b.s); } S.key = ''; S.R = null; S.mode = ''; S.G = null; }
 
   // ---------------------------------------------------------------- the moves: b is a body {obj, D, rest, yaw, y}; k the kind of dirt; t 0..1 through the work; w how much of it shows
   const Mx = new THREE.Matrix4(), v0 = new V3();
@@ -110,7 +110,8 @@ export function createTidy(A) {
       B.hand('Right', P, AD(v0, F, .5, U, -.85), AD(v0, F, -.45, U, -.4, Rr, -.4), w); B.curl('Right', f > .4 && f < .92 ? 1.0 * w : .3 * w); s.m.children.forEach((q, i) => { q.visible = i > j || (i === j && f < .9); }); if (it && f >= .42 && f < .9) { const p = B.palm('Right'); it.position.copy(s.m.worldToLocal(p.addScaledVector(U, -.05))); } }
   }
   // ---------------------------------------------------------------- you clean
-  function start(s) { if (S.act || s.off || A.busy()) return; if (S.npc && S.npc.s === s) { A.say('The cleaner dey do this one already.', 2); return; } A.quiet(); if (!S.tools) S.tools = toolset();
+  const taken = (s, me) => S.N.some(n => n !== me && n.s === s && n.st !== 'home');
+  function start(s) { if (S.act || s.off || A.busy()) return; if (taken(s)) { A.say('The cleaner dey do this one already.', 2); return; } A.quiet(); if (!S.tools) S.tools = toolset();
     const p = A.player, dx = s.x - p.x, dz = s.z - p.z, d = Math.hypot(dx, dz) || 1, want = s.k === 2 ? .5 : .68; let g = null; for (const e of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.3, -2.3, 3.1]) { const a = Math.atan2(-dx, -dz) + e, x = s.x + Math.sin(a) * want, z = s.z + Math.cos(a) * want; if (S.R.free(x, z, .24)) { g = { x, z }; break; } } void d;
     if (!g) g = { x: p.x, z: p.z }; S.act = { s, g, t: 0, w: 0, clock: 0, d: DIRT[s.k].d, st: 'go', go: 0 }; p.speed = 0; }
   function stop() { const a = S.act; if (!a) return; S.act = null; if (S.tools) for (const n in S.tools) S.tools[n].visible = false; if (!a.s.off && a.s.k === 2) a.s.m.children.forEach(q => { q.visible = true; if (q.userData.p0) q.position.copy(q.userData.p0); }); if (!a.s.off && a.s.k < 2) a.s.m.material.opacity = 1; }
@@ -125,14 +126,14 @@ export function createTidy(A) {
     if (S.mode === 'mine') { setLeft(S.key, n, S.max); if (!n) A.done(S.key, S.did); else A.say(`${n} remain`, 1.3); } else if (A.spot) A.spot(S.mode, s, n); }
 
   // ---------------------------------------------------------------- the hired cleaner: comes in by the door, does every spot, goes
-  function npcOn(who, fast, onDone) { if (!S.R || S.npc) return false; const R = S.R, M = R.marks || {}, sp = M.door || M.exit || M.spawn || M.up || M.lift || R.spawn || R.exit; let d = sp && Number.isFinite(sp.x) && Math.abs(sp.x) < 500 ? sp : { x: A.player.x, z: A.player.z }; const c = S.G.at(d.x, d.z); if (c >= 0) d = S.G.pt(c);
-    const f = A.person(R, who, d); if (!f) return false; S.npc = { f, who, door: d, st: 'think', w: 0, t: 0, clock: 0, k: fast || 1, T: toolset(), s: null, onDone, n: 0, v: 0 }; return true; }
-  function npcOff(cut) { const n = S.npc; if (!n) return; S.npc = null; for (const q in n.T) if (n.T[q].parent) n.T[q].parent.remove(n.T[q]); A.unperson(n.f); if (n.onDone) n.onDone(!!cut); }
-  function npcTick(dt) { const n = S.npc, r = n.f.root; if (S.L.length === 0 && n.st !== 'home' && n.st !== 'out') { n.st = 'home'; n.path = null; A.say(`${n.who.n}: "${n.who.f ? 'Madam' : 'Oga'} work, I don finish. Everywhere dey shine!"`.replace(/^(.*?): "(Madam|Oga) work, /, '$1: "'), 3.4); }
-    if (n.st === 'think') { const from = r.position; let best = null, bd = 1e9; for (const s of S.L) { if (S.act && S.act.s === s) continue; const d = Math.hypot(s.x - from.x, s.z - from.z); if (d < bd) { bd = d; best = s; } } n.s = best; if (!best) { n.w = Math.max(0, n.w - dt * 5); walk(n, 0, dt); return; }
+  function npcOn(team, onDone) { if (!S.R || S.N.length) return false; const R = S.R, M = R.marks || {}, sp = M.door || M.exit || M.spawn || M.up || M.lift || R.spawn || R.exit; let d = sp && Number.isFinite(sp.x) && Math.abs(sp.x) < 500 ? sp : { x: A.player.x, z: A.player.z }; const c = S.G.at(d.x, d.z); if (c >= 0) d = S.G.pt(c);
+    for (const who of team) { const f = A.person(R, who, d); if (!f) continue; if (S.N.length) f.root.visible = false; S.N.push({ f, who, door: d, st: 'think', w: 0, t: 0, clock: 0, k: who.k || 1, T: toolset(), s: null, n: 0, v: 0, late: S.N.length * 1.6 }); } S.onDone = onDone; return S.N.length > 0; }
+  function npcOff(n, cut) { S.N = S.N.filter(q => q !== n); for (const q in n.T) if (n.T[q].parent) n.T[q].parent.remove(n.T[q]); A.unperson(n.f); if (!S.N.length && S.onDone) { const f = S.onDone; S.onDone = null; f(!!cut); } }
+  function npcTick(n, dt) { const r = n.f.root; if (n.late > 0) { n.late -= dt; if (n.late > 0) return; r.visible = true; } if (S.L.length === 0 && n.st !== 'home' && n.st !== 'out') { n.st = 'home'; n.path = null; if (n === S.N[0]) A.say(`${n.who.n}: "${n.who.f ? 'Madam' : 'Oga'} work, I don finish. Everywhere dey shine!"`.replace(/^(.*?): "(Madam|Oga) work, /, '$1: "'), 3.4); }
+    if (n.st === 'think') { const from = r.position; let best = null, bd = 1e9; for (const s of S.L) { if ((S.act && S.act.s === s) || taken(s, n)) continue; const d = Math.hypot(s.x - from.x, s.z - from.z); if (d < bd) { bd = d; best = s; } } n.s = best; if (!best) { n.w = Math.max(0, n.w - dt * 5); walk(n, 0, dt); return; }
       const want = best.k === 2 ? .5 : .68, a0 = Math.atan2(from.x - best.x, from.z - best.z); let g = null; for (const e of [0, .5, -.5, 1, -1, 1.6, -1.6, 2.3, -2.3, 3.1]) { const x = best.x + Math.sin(a0 + e) * want, z = best.z + Math.cos(a0 + e) * want; if (S.R.free(x, z, .24)) { g = { x, z }; break; } } n.path = S.G.path(from, g || best) || [g || best]; n.st = 'go'; }
     if (n.st === 'go' || n.st === 'home') { if (n.st === 'home' && !n.path) n.path = S.G.path(r.position, n.door) || [n.door]; const g = n.path[0]; if (n.st === 'go' && n.s.off) { n.st = 'think'; return; }
-      if (!g) { if (n.st === 'home') { npcOff(); return; } n.st = 'do'; n.t = 0; n.clock = 0; } else { const dx = g.x - r.position.x, dz = g.z - r.position.z, d = Math.hypot(dx, dz), px = A.player.x - r.position.x, pz = A.player.z - r.position.z, block = Math.hypot(px, pz) < .55 && (px * dx + pz * dz) > 0, sp = block ? .35 : 1.25 * n.k; if (d < .06) n.path.shift(); else { const q = Math.min(d, sp * dt); r.position.x += dx / d * q; r.position.z += dz / d * q; r.rotation.y = A.lerpA(r.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 8)); } walk(n, sp, dt); return; } }
+      if (!g) { if (n.st === 'home') { npcOff(n); return; } n.st = 'do'; n.t = 0; n.clock = 0; } else { const dx = g.x - r.position.x, dz = g.z - r.position.z, d = Math.hypot(dx, dz), px = A.player.x - r.position.x, pz = A.player.z - r.position.z, block = Math.hypot(px, pz) < .55 && (px * dx + pz * dz) > 0, sp = block ? .35 : 1.25 * n.k; if (d < .06) n.path.shift(); else { const q = Math.min(d, sp * dt); r.position.x += dx / d * q; r.position.z += dz / d * q; r.rotation.y = A.lerpA(r.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 8)); } walk(n, sp, dt); return; } }
     if (n.st === 'do' || n.st === 'end') { const s = n.s, D = DIRT[s.k].d / n.k; r.rotation.y = A.lerpA(r.rotation.y, Math.atan2(s.x - r.position.x, s.z - r.position.z), Math.min(1, dt * 10)); n.clock += dt * n.k; walk(n, 0, dt);
       if (n.st === 'do') { n.w = Math.min(1, n.w + dt * 4); if (n.w > .6) n.t += dt; if (s.k < 2 && !s.off) s.m.material.opacity = cl(1.12 - n.t / D, 0, 1); if (n.t >= D || s.off) { n.st = 'end'; if (!s.off) { gone(s, true); S.L = S.L.filter(q => q !== s); n.n++; if (S.mode === 'mine') setLeft(S.key, S.L.length, S.max); } } } else { n.w -= dt * 4.5; if (n.w <= 0) { n.w = 0; for (const q in n.T) n.T[q].visible = false; n.st = 'think'; return; } }
       pose({ obj: n.f.inner, D: n.f.D, rest: n.f.rest, yaw: r.rotation.y, y: 0 }, n.T, s, n.t / D, sm(n.w), n.clock, S.R); } }
@@ -144,10 +145,10 @@ export function createTidy(A) {
     const w = A.where(); if (!w) { if (S.key) leave(); S.wait = 0; return; }
     if (w.key !== S.key || w.R !== S.R || w.mode !== S.mode) { if (A.busy()) return; if ((S.wait += dt) < .35) return; S.wait = 0; enter(w.R, w.key, w.mode, w.n, w.list); return; }
     if ((S.fresh -= dt) < 0) { S.fresh = .5; wire(); pins(); }
-    if (S.npc) npcTick(dt); bitsTick(dt); const y = 0.62 + Math.sin(performance.now() / 260) * .05; for (const s of S.L) if (s.pin) s.pin.position.y = y;
+    for (const n of [...S.N]) npcTick(n, dt); bitsTick(dt); const y = 0.62 + Math.sin(performance.now() / 260) * .05; for (const s of S.L) if (s.pin) s.pin.position.y = y;
   }
   // once you have started to clean, a small yellow arrow hangs over what is left
-  function pins() { const on = S.did > 0 || S.mode !== 'mine'; for (const s of S.L) { if (on && !s.pin) { s.pin = new THREE.Sprite(kit().pin); s.pin.scale.set(.16, .16, 1); s.pin.position.set(s.x, .62, s.z); s.pin.renderOrder = 5; S.R.scene.add(s.pin); } if (s.pin) s.pin.visible = on && !(S.act && S.act.s === s) && !(S.npc && S.npc.s === s); } }
+  function pins() { const on = S.did > 0 || S.mode !== 'mine'; for (const s of S.L) { if (on && !s.pin) { s.pin = new THREE.Sprite(kit().pin); s.pin.scale.set(.16, .16, 1); s.pin.position.set(s.x, .62, s.z); s.pin.renderOrder = 5; S.R.scene.add(s.pin); } if (s.pin) s.pin.visible = on && !(S.act && S.act.s === s) && !taken(s); } }
   const byIndex = i => { const s = S.L.find(q => q.i === i); if (s) { gone(s, true); S.L = S.L.filter(q => q !== s); if (S.mode === 'mine') setLeft(S.key, S.L.length, S.max); } return S.L.length; };
-  return { tick, pre, act, stop, busy: () => !!S.act, prompt: () => S.act ? 'Cleaning… move to stop' : '', pct: pctOf, cleanAll, npcOn, npcBusy: () => !!S.npc, left: () => S.L.length, spots: () => S.L.map(s => [s.x, s.z, s.k]), renumber: () => S.L.forEach((s, i) => { s.i = i; }), byIndex, key: () => S.key, mode: () => S.mode, kit, get S() { return S; } };
+  return { tick, pre, act, stop, busy: () => !!S.act, prompt: () => S.act ? 'Cleaning… move to stop' : '', pct: pctOf, cleanAll, npcOn, npcBusy: () => S.N.length > 0, left: () => S.L.length, spots: () => S.L.map(s => [s.x, s.z, s.k]), renumber: () => S.L.forEach((s, i) => { s.i = i; }), byIndex, key: () => S.key, mode: () => S.mode, kit, get S() { return S; } };
 }
