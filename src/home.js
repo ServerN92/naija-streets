@@ -90,10 +90,10 @@ export function createHome(A) {
       for (const O of ctx.items) if (O !== I && O.it.kind !== 'rug' && inRect(O, px, pz)) return false; }
     return true;
   }
-  async function spawn(ctx, rec) {
+  async function spawn(ctx, rec, fix = false) {
     const it = H.by[rec[0]]; if (!it) return null; let tpl; try { tpl = await model(it.id); } catch (e) { return null; } if (H.cur !== ctx) return null; H.tpl.set(it.id, tpl);
     const o = tpl.clone(true); o.position.set(rec[2], it.kind === 'rug' ? RUG_Y : 0, rec[3]); o.rotation.y = rec[4]; ctx.R.homeG.add(o);
-    const I = { id: it.id, it, o, x: rec[2], z: rec[3], r: rec[4], fl: rec[1] }; o.traverse(m => { m.userData.home = I; }); ctx.items.push(I); restamp(ctx, DM.drag && DM.drag.I); return I;
+    const I = { id: it.id, it, o, x: rec[2], z: rec[3], r: rec[4], fl: rec[1], fix }; o.traverse(m => { m.userData.home = I; }); ctx.items.push(I); restamp(ctx, DM.drag && DM.drag.I); return I;
   }
   // where you can sit on a piece: found once per model by looking straight down on it (seat height, 38 to 58 cm); the backrest is the
   // highest side, and you face away from it. A bed: the top of the mattress.
@@ -127,7 +127,7 @@ export function createHome(A) {
   function saveLayout(ctx) {
     if (ctx.host) return;
     const l = L(), keep = (l.deco[ctx.house] || []).filter(r => r[1] !== ctx.fl);
-    l.deco[ctx.house] = keep.concat(ctx.items.map(I => [I.id, ctx.fl, r2(I.x), r2(I.z), Math.round(I.r * 1000) / 1000])).slice(0, MAX_ITEMS); A.save(true);
+    l.deco[ctx.house] = keep.concat(ctx.items.filter(I => !I.fix).map(I => [I.id, ctx.fl, r2(I.x), r2(I.z), Math.round(I.r * 1000) / 1000])).slice(0, MAX_ITEMS); A.save(true);
   }
   function addSpot(ctx, at, label, act, r = 1.4) { if (!at) return null; const s = { x: at.x, z: at.z, r, label, act, home: true }; ctx.R.spots = ctx.R.spots || []; ctx.R.spots.push(s); return s; }
   function prep(R, ctx) {
@@ -140,16 +140,22 @@ export function createHome(A) {
     H.cur = ctx; const M = R.marks || {};
     if (ctx.kind === 'est') {
       IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]);
-      R.label = `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : 'top floor'}`;
+      R.label = `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
       { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host) { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
       if (M.down) addSpot(ctx, M.down, 'Go downstairs', () => enterEst(ctx.p, ctx.fl - 1, 'up', ctx.host), 1.3);
+      // the lift to the private floor (src/lux.js)
+      const Lp = ctx.fl === 3 ? { at: M.lift } : ctx.info.lifts && ctx.info.lifts[ctx.fl]; if (Lp) { M.lift = Lp.at; if (ctx.fl !== 3) R.homeG.add(Lp.mesh || (Lp.mesh = A.luxKit().liftMesh(Lp))); addSpot(ctx, Lp.at, 'Take the lift', () => liftMenu(ctx), 1.1); }
+      if (ctx.fl === 3) { A.luxSpots(M, (m, label, act, r) => addSpot(ctx, m, label, act, r), ctx.host); for (const [id, x, z, r] of A.LUX.fixed) spawn(ctx, [id, 3, x, z, r], true); }
     }
     for (const rec of (ctx.host ? ctx.host.deco : L().deco[ctx.house] || [])) if (rec[1] === ctx.fl) spawn(ctx, rec);   // a visitor sees the owner's things, never their own
     if (ctx.fl === 0 && !ctx.host) insideBoxes(ctx);
     H.ui.arr.hidden = !!R.visit;   // a visitor does not move the host's furniture
   }
+  function liftMenu(ctx) { const N = ['Ground floor', 'Upstairs', 'Top floor'], S = ['Parlour, kitchen and the front door', 'Bedrooms', 'The lounge at the top'], rows = []; for (const fl of [3, 2, 1, 0]) if (fl === 3 || (ctx.info0.lifts[fl])) rows.push({ name: fl === 3 ? 'Private floor' : N[fl], sub: fl === 3 ? 'Wardrobe room, beauty, spa, cinema, bar, gym, study' : S[fl], btn: fl === ctx.fl ? 'You are here' : 'Go', off: fl === ctx.fl, act: () => { A.closeMenu(); enterEst(ctx.p, fl, 'lift', ctx.host); } }); A.openMenu('LIFT', ctx.name, rows); }
+  // a house's plan with its lift: a clean stretch of wall in the hall of each floor, kept free of pictures
+  function withLift(info) { if (!info || info.lifts) return info; info.lifts = {}; const K = A.luxKit(); for (const fl of new Set(info.rooms.map(r => r[0]))) { const q = K.liftPlace(info, fl); if (!q) continue; info.lifts[fl] = q; info.open = info.open.concat([[fl, q.side === 'N' || q.side === 'S' ? 'x' : 'z', q.c, q.u - .95, q.u + .95, 0, 2.7, 'lift', 0, [[q.room, q.side]]]]); } return info; }
   // boxes waiting inside: in front of the door, one beside the other
   function insideBoxes(ctx) {
     for (const b of ctx.boxes) { ctx.R.homeG.remove(b.mesh); const i = ctx.R.spots.indexOf(b.spot); if (i >= 0) ctx.R.spots.splice(i, 1); } ctx.boxes = [];
@@ -169,11 +175,12 @@ export function createHome(A) {
   // the owner moved something while you are there: put their house in order again
   function hostSet(d) { const c = H.cur; if (!c || !c.host || A.room() !== c.R || c.host.n !== d.n) return; const k = JSON.stringify([d.deco, d.paint]); if (k === c.host.key) return; c.host.deco = d.deco; c.host.paint = d.paint; c.host.key = k; prep(c.R, c); }
   async function enterEst(p, fl = 0, at = null, host = null) {
-    if (A.busy()) return; await Promise.all([loadCat(), loadInt()]).catch(() => {}); const info = H.int && H.int[p.st];
+    if (A.busy()) return; await Promise.all([loadCat(), loadInt()]).catch(() => {}); const info0 = withLift(H.int && H.int[p.st]), info = info0 && fl === 3 ? A.LUX : info0;
     if (!info) { A.toast('Your house no open now. Try again small time.'); return; }
-    const R = await A.intGet(`int_est_${p.st}_${fl}`, fl ? null : 'Opening your house…'); if (!R) return;
+    const R = await A.intGet(fl === 3 ? 'int_lux' : `int_est_${p.st}_${fl}`, fl === 3 ? 'The lift dey go up…' : fl ? null : 'Opening your house…'); if (!R) return;
+    if (fl !== 3 && info.lifts[fl]) (R.marks = R.marks || {}).lift = info.lifts[fl].at; if (typeof at === 'string' && !(R.marks && R.marks[at])) at = null;   // where you step out of the lift
     if (DM.on) dmEnd(); const hs = A.houses().find(h => h.id === p.id);
-    const ctx = { kind: 'est', house: p.id, p, st: p.st, fl, info, name: host ? `${host.n}'s house (${p.id})` : hs ? hs.short : 'Your house', host };
+    const ctx = { kind: 'est', house: p.id, p, st: p.st, fl, info, info0, name: host ? `${host.n}'s house (${p.id})` : hs ? hs.short : 'Your house', host };
     R.visit = host ? host.n : '';
     R.onEnter = () => { R.onEnter = null; prep(R, ctx); };   // (goRoom calls it once the room is yours, under the fade)
     A.goRoom(R, at || 'door', fl === 0 && !at ? (host ? `Welcome to ${host.n}'s house. Feel at home!` : L().boxes.some(b => b[1] === p.id && b[3] === 'in' && ready(b)) ? 'Welcome home! Your furniture box dey wait for you.' : 'Welcome home!') : null);
@@ -186,14 +193,14 @@ export function createHome(A) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitV = new THREE.Vector3();
   function floorAt(e) { const r = A.canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, A.camera); return ray.ray.intersectPlane(plane, hitV) ? { x: hitV.x, z: hitV.z } : null; }
   function pickAt(e) { const ctx = H.cur; if (!ctx) return null; const r = A.canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, A.camera);
-    const hits = ray.intersectObjects(ctx.R.homeG.children, true); for (const h of hits) { const I = h.object.userData.home; if (I && ctx.items.includes(I)) return I; } return null; }
+    const hits = ray.intersectObjects(ctx.R.homeG.children, true); for (const h of hits) { const I = h.object.userData.home; if (I && !I.fix && ctx.items.includes(I)) return I; } return null; }
   function markFor(I) { if (!DM.mark) { DM.mark = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2fbf71, transparent: true, opacity: .35, depthWrite: false })); DM.mark.renderOrder = 3; }
     const m = DM.mark; if (!I) { if (m.parent) m.parent.remove(m); return; } if (m.parent !== H.cur.R.homeG) H.cur.R.homeG.add(m);
     m.scale.set(I.it.w + .12, 1, I.it.d + .12); m.position.set(I.o.position.x, .02, I.o.position.z); m.rotation.y = I.o.rotation.y; m.material.color.set(I.bad ? 0xe03131 : 0x2fbf71); }
   function select(I) { DM.sel = I; markFor(I); ui(); }
   function nearValid(ctx, I, x, z, r) { if (canPlace(ctx, I, x, z, r)) return { x, z }; for (let d = .25; d < 8; d += .25) for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; if (canPlace(ctx, I, px, pz, r)) return { x: px, z: pz }; } return null; }
   async function placeNew(id, at) {
-    const ctx = H.cur; if (!ctx) return; const it = H.by[id]; if (!it) return; if (ctx.items.length >= MAX_ITEMS) { A.toast('The house don full! Pack something away first.'); return; }
+    const ctx = H.cur; if (!ctx) return; const it = H.by[id]; if (!it) return; if (ctx.items.filter(I => !I.fix).length >= MAX_ITEMS) { A.toast('The house don full! Pack something away first.'); return; }
     if (!stored().includes(id)) return;
     if (Object.values(L().deco).reduce((a, x) => a + x.length, 0) >= MAX_ALL) { A.toast(`You don put ${MAX_ALL} pieces for all your houses. Pack something away first.`, 3.5); return; }
     const probe = { it, x: 0, z: 0, r: DM.yaw + Math.PI }, r = Math.round(probe.r / (Math.PI / 4)) * (Math.PI / 4); const q = nearValid(ctx, probe, at.x, at.z, r);
@@ -388,7 +395,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   // take a piece out of any of your houses from the phone
   function packFrom(house, i, id) { const D = L().deco[house], r = D && D[i]; if (!r || r[0] !== id) return { ok: false, msg: 'Try again.' }; const ctx = H.cur && H.cur.house === house && H.cur.fl === r[1] ? H.cur : null;
     if (!putStored(id, house)) return { ok: false, msg: 'Your store don full.' }; D.splice(i, 1); if (!D.length) delete L().deco[house];
-    if (ctx) { const I = ctx.items.find(q => q.id === id && Math.abs(q.x - r[2]) < .03 && Math.abs(q.z - r[3]) < .03); if (I) { ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); restamp(ctx); } } A.save(true); return { ok: true, msg: 'In your store 🧺' }; }
+    if (ctx) { const I = ctx.items.find(q => !q.fix && q.id === id && Math.abs(q.x - r[2]) < .03 && Math.abs(q.z - r[3]) < .03); if (I) { ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); restamp(ctx); } } A.save(true); return { ok: true, msg: 'In your store 🧺' }; }
   function market() { if (!H.cat.length) { loadCat(); return null; } const now = Date.now(), O = offers(), css = it => px => thumbCss(it, px), n = {}; for (const id of stored()) n[id] = (n[id] || 0) + 1; const houses = A.houses();
     return { offers: O.list.map(o => ({ k: o.k, name: o.it.name, css: css(o.it), price: o.price, fee: o.fee, shop: o.it.price, cond: o.cond, who: o.who })), next: Math.max(1, Math.round((O.next - now) / 6e4)), houses: houses.map(h => ({ id: h.id, short: h.short })),
       store: Object.entries(n).filter(([id]) => H.by[id]).map(([id, c]) => ({ id, n: c, name: H.by[id].name, css: css(H.by[id]), tiers: TIERS.map(t => ({ name: t[0], price: r500(H.by[id].price * t[1]), mins: t[2] })) })),

@@ -97,3 +97,8 @@ test('furniture in the life record: placed pieces, the store and boxes are check
   assert.deepEqual(L.boxes, [['fridge', 'A07', now + 60000, 'door']]);
   const N = lifeOk({}); assert.deepEqual(N.deco, {}); assert.deepEqual(N.store, {}); assert.deepEqual(N.boxes, []);
 });
+
+test('the pool style built at a house is kept, anything else is dropped', () => {
+  assert.deepEqual(lifeOk({ pool: { A07: 3, D27: 0, A08: 9, B01: '2', C02: 1.5, hack: 1, __proto__x: 2 } }).pool, { A07: 3, D27: 0 });
+  assert.deepEqual(lifeOk({}).pool, {}); assert.deepEqual(lifeOk({ pool: [1, 2] }).pool, {});
+});

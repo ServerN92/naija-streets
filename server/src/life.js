@@ -37,6 +37,7 @@ export function lifeOk(d, now = Date.now()) {
     est,                                                  // houses bought in the estates
     estAll,                                               // whole estates bought
     estHome,                                              // the estate house you live in ('' = none)
+    pool: poolOk(d.pool),                                 // the swimming pool style built at each estate house
     ...homeOk(d, now),                                    // your furniture: placed per house, kept in your store, boxes on the way
     ...panOk(d),                                          // the foodstuff in your kitchen
     ...hairOk(d),                                         // your hair from the salon (per person you play) and the wigs you own
@@ -69,6 +70,7 @@ function hairOk(d) {
   const wigs = Array.isArray(d.wigs) ? [...new Set(d.wigs.filter(x => typeof x === 'string' && ID.test(x)))].slice(0, 40) : [];
   return { hair, wigs };
 }
+function poolOk(o) { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 108)) if (HOUSE.test(k) && Number.isInteger(v) && v >= 0 && v <= 4) r[k] = v; return r; }
 function homeOk(d, now) {
   const fin = v => typeof v === 'number' && Number.isFinite(v), c = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const deco = {}, store = {};
