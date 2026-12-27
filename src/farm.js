@@ -20,17 +20,17 @@
    The game passes in `api` (its own functions); this file builds and runs the farm. Models: tools/blender_farm.py. */
 
 const CROPS = {
-  tomato: { n: 'Tomato', seed: 300, stage: 90, yield: 6, price: 250, unit: 'basket', em: '🍅' },
-  pepper: { n: 'Pepper', seed: 300, stage: 120, yield: 6, price: 320, unit: 'basket', em: '🌶️' },
-  maize: { n: 'Maize', seed: 400, stage: 150, yield: 8, price: 260, unit: 'bunch', em: '🌽' },
-  cassava: { n: 'Cassava', seed: 500, stage: 240, yield: 6, price: 520, unit: 'bag', em: '🥔' },
-  yam: { n: 'Yam', seed: 800, stage: 330, yield: 5, price: 950, unit: 'tuber', em: '🍠' },
+  tomato: { n: 'Tomato', seed: 3000, stage: 90, yield: 6, price: 2500, unit: 'basket', em: '🍅' },
+  pepper: { n: 'Pepper', seed: 3000, stage: 120, yield: 6, price: 3200, unit: 'basket', em: '🌶️' },
+  maize: { n: 'Maize', seed: 4000, stage: 150, yield: 8, price: 2600, unit: 'bunch', em: '🌽' },
+  cassava: { n: 'Cassava', seed: 5000, stage: 240, yield: 6, price: 5200, unit: 'bag', em: '🥔' },
+  yam: { n: 'Yam', seed: 8000, stage: 330, yield: 5, price: 9500, unit: 'tuber', em: '🍠' },
 };
-const GOODS = { ...CROPS, milk: { n: 'Milk', price: 650, unit: 'jug', em: '🥛' }, egg: { n: 'Eggs', price: 110, unit: 'egg', em: '🥚' } };
-const BED_PRICE = [0, 0, 3000, 5000, 8000, 12000, 18000, 25000];   // the first two beds come free
-const STORE_UP = [[60, 10000], [100, 25000]];
-const COW_PRICE = 35000, HEN_PRICE = 3000, MAX_COWS = 3, MAX_HENS = 12;
-const MILK_S = 240, EGG_S = 150, FEED_COW = 600, FEED_HEN = 300, HAND_PAY = 2000, TRUCK_CAP = 40, CARRY_CAP = 12, DRIVER_CUT = .15, GATE_RATE = .6;
+const GOODS = { ...CROPS, milk: { n: 'Milk', price: 6500, unit: 'jug', em: '🥛' }, egg: { n: 'Eggs', price: 1100, unit: 'egg', em: '🥚' } };
+const BED_PRICE = [0, 0, 30000, 50000, 80000, 120000, 180000, 250000];   // the first two beds come free
+const STORE_UP = [[60, 100000], [100, 250000]];
+const COW_PRICE = 350000, HEN_PRICE = 30000, MAX_COWS = 3, MAX_HENS = 12;
+const MILK_S = 240, EGG_S = 150, FEED_COW = 600, FEED_HEN = 300, HAND_PAY = 20000, TRUCK_CAP = 40, CARRY_CAP = 12, DRIVER_CUT = .15, GATE_RATE = .6;
 const DRIVER = 'Baba Sule';
 const KEY = 'naija-farm';
 // grazing and hunger (seconds)

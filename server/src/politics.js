@@ -8,16 +8,16 @@
 // real day (only what the purse has). The title shows on the name tag.
 export const POL = {
   seats: [
-    { id: 'c_mushin', k: 'councillor', name: 'Councillor, Mushin Ward', title: 'Hon.', rank: 3, fee: 50000, pay: 100000, npc: ['Baba Ijebu', 'Iya Risi'] },
-    { id: 'c_agege', k: 'councillor', name: 'Councillor, Agege Ward', title: 'Hon.', rank: 3, fee: 50000, pay: 100000, npc: ['Alhaji Rasaq', 'Mama Nkechi'] },
-    { id: 'c_oshodi', k: 'councillor', name: 'Councillor, Oshodi Ward', title: 'Hon.', rank: 3, fee: 50000, pay: 100000, npc: ['Oga Kunle', 'Sister Bola'] },
-    { id: 'c_ikeja', k: 'councillor', name: 'Councillor, Ikeja Ward', title: 'Hon.', rank: 3, fee: 50000, pay: 100000, npc: ['Barrister Femi', 'Madam Gold'] },
-    { id: 'lg_mushin', k: 'chairman', name: 'Chairman, Mushin LG', title: 'Chairman', rank: 4, fee: 300000, pay: 300000, npc: ['Chief Adewale', 'Hon. Chidinma'] },
-    { id: 'lg_ikeja', k: 'chairman', name: 'Chairman, Ikeja LG', title: 'Chairman', rank: 4, fee: 300000, pay: 300000, npc: ['Otunba Segun', 'Dr. Amaka'] },
-    { id: 'sen', k: 'senator', name: 'Senator, Lagos West', title: 'Sen.', rank: 5, fee: 1000000, pay: 600000, npc: ['Senator Olu', 'Prof. Ngozi'] },
-    { id: 'iya', k: 'iya', name: 'Iya Oloja, Mushin Market', title: 'Iya Oloja', rank: 3, fee: 50000, pay: 150000, women: true, purse: 'market', npc: ['Iya Alaje', 'Mama Ngozi'] },   // the market queen: women only, paid from the market levy
-    { id: 'mummy', k: 'mummy', name: 'Mummy of the Day (Owambe)', title: 'Mummy', rank: 0, fee: 0, pay: 200000, women: true, by: 'sales', npc: ['Mama Ajoke', 'Alhaja Sikira'] },   // the woman who sold the most aso-ebi this week (Owambe Saturday)
-    { id: 'gov', k: 'governor', name: 'Governor of Lagos', title: 'His Excellency', rank: 6, fee: 2000000, pay: 1500000, npc: ['Chief Babatunde', 'Alhaja Folake'] },
+    { id: 'c_mushin', k: 'councillor', name: 'Councillor, Mushin Ward', title: 'Hon.', rank: 3, fee: 500000, pay: 1000000, npc: ['Baba Ijebu', 'Iya Risi'] },
+    { id: 'c_agege', k: 'councillor', name: 'Councillor, Agege Ward', title: 'Hon.', rank: 3, fee: 500000, pay: 1000000, npc: ['Alhaji Rasaq', 'Mama Nkechi'] },
+    { id: 'c_oshodi', k: 'councillor', name: 'Councillor, Oshodi Ward', title: 'Hon.', rank: 3, fee: 500000, pay: 1000000, npc: ['Oga Kunle', 'Sister Bola'] },
+    { id: 'c_ikeja', k: 'councillor', name: 'Councillor, Ikeja Ward', title: 'Hon.', rank: 3, fee: 500000, pay: 1000000, npc: ['Barrister Femi', 'Madam Gold'] },
+    { id: 'lg_mushin', k: 'chairman', name: 'Chairman, Mushin LG', title: 'Chairman', rank: 4, fee: 3000000, pay: 3000000, npc: ['Chief Adewale', 'Hon. Chidinma'] },
+    { id: 'lg_ikeja', k: 'chairman', name: 'Chairman, Ikeja LG', title: 'Chairman', rank: 4, fee: 3000000, pay: 3000000, npc: ['Otunba Segun', 'Dr. Amaka'] },
+    { id: 'sen', k: 'senator', name: 'Senator, Lagos West', title: 'Sen.', rank: 5, fee: 10000000, pay: 6000000, npc: ['Senator Olu', 'Prof. Ngozi'] },
+    { id: 'iya', k: 'iya', name: 'Iya Oloja, Mushin Market', title: 'Iya Oloja', rank: 3, fee: 500000, pay: 1500000, women: true, purse: 'market', npc: ['Iya Alaje', 'Mama Ngozi'] },   // the market queen: women only, paid from the market levy
+    { id: 'mummy', k: 'mummy', name: 'Mummy of the Day (Owambe)', title: 'Mummy', rank: 0, fee: 0, pay: 2000000, women: true, by: 'sales', npc: ['Mama Ajoke', 'Alhaja Sikira'] },   // the woman who sold the most aso-ebi this week (Owambe Saturday)
+    { id: 'gov', k: 'governor', name: 'Governor of Lagos', title: 'His Excellency', rank: 6, fee: 20000000, pay: 15000000, npc: ['Chief Babatunde', 'Alhaja Folake'] },
   ],
   tax: .05, week: 7 * 864e5, tz: 3600e3, declareEnd: 5 / 7, voteEnd: 5 / 7 + 20 / 24 / 7, minAge: 864e5, npcVotes: [1, 2], tick: 30e3,
 };
@@ -34,12 +34,13 @@ export function createPolitics({ db, now = () => Date.now(), log = () => {}, ctx
   const frac = t => ((t + POL.tz - 4 * 864e5) % POL.week) / POL.week;
   const phase = t => { const f = frac(t); return f < POL.declareEnd ? 'declare' : f < POL.voteEnd ? 'vote' : 'done'; };
   const weekRec = w => get('week:' + w, { cands: {}, votes: {}, result: null });
-  const purse = () => get('purse', 0) | 0;
+  const purse = () => Math.trunc(get('purse', 0)) || 0;
   const addPurse = n => { const v = Math.max(0, purse() + Math.round(n)); put('purse', v); return v; };
+  if (!get('x10', 0)) { put('purse', purse() * 10); put('market', (Math.trunc(get('market', 0)) || 0) * 10); put('x10', 1); }   // the big money: once
   const holders = () => get('holders', {});
   const titleOf = uid => { for (const [sid, h] of Object.entries(holders())) if (h && h.uid === uid) return seatOf(sid).title; return ''; };
   function tag(C) { if (!C.p || !C.user) return; const po = titleOf(C.user.id); if ((C.p.po || '') !== po) { C.p.po = po; C.p.lv++; C.p.ver++; } }
-  const market = () => get('market', 0) | 0;
+  const market = () => Math.trunc(get('market', 0)) || 0;
   const addMarket = n => { const v = Math.max(0, market() + Math.round(n)); put('market', v); return v; };
   // 5% of every job payment: the market women's levy on pure water money, the Lagos purse for the rest (on top of the oga cut)
   function tax(C, g, job) { const n = Math.round(g * POL.tax); if (n <= 0) return 0; if (job === 'water') addMarket(n); else addPurse(n); return n; }

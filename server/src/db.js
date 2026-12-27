@@ -58,6 +58,16 @@ const SCHEMA = [
    ALTER TABLE users ADD COLUMN frozen INTEGER NOT NULL DEFAULT 0;
    CREATE TABLE admin_log(id INTEGER PRIMARY KEY, t INTEGER NOT NULL, a TEXT NOT NULL, uid INTEGER, name TEXT, detail TEXT);
    CREATE INDEX admin_log_t ON admin_log(t);`,
+  // v10: the big money: pay and prices went up about ten times, so everybody's money does too, once (what each one had is
+  // kept in before10): the pocket, the business tills, the loans owed and the crops on sale
+  `CREATE TABLE before10(uid INTEGER PRIMARY KEY, cash INTEGER NOT NULL, t INTEGER NOT NULL);
+   INSERT INTO before10(uid, cash, t) SELECT id, cash, CAST(strftime('%s','now') AS INTEGER) * 1000 FROM users;
+   INSERT INTO ledger(uid, t, d, held, bal, k) SELECT id, CAST(strftime('%s','now') AS INTEGER) * 1000, cash * 9, 0, cash * 10, 'big money' FROM users WHERE cash > 0;
+   UPDATE users SET cash = cash * 10;
+   UPDATE biz SET till = till * 10;
+   UPDATE market SET price = price * 5;
+   CREATE TABLE IF NOT EXISTS bank_loan(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, n INTEGER NOT NULL, total INTEGER NOT NULL, took INTEGER NOT NULL, paid INTEGER NOT NULL DEFAULT 0);
+   UPDATE bank_loan SET n = n * 10, total = total * 10, paid = paid * 10;`,
 ];
 
 export function openDb(file) {
@@ -128,7 +138,7 @@ export function openDb(file) {
     user: name => S.byName.get(String(name).toLowerCase()) || null,
     userById: id => S.byId.get(id) || null,
     addUser(u) {
-      const r = S.addUser.run(u.name, u.name.toLowerCase(), u.salt, u.hash, u.email || null, u.now, u.now, u.cash | 0, u.look || null);
+      const r = S.addUser.run(u.name, u.name.toLowerCase(), u.salt, u.hash, u.email || null, u.now, u.now, Math.trunc(u.cash) || 0, u.look || null);
       return Number(r.lastInsertRowid);
     },
     setPass: (id, salt, hash) => S.setPass.run(salt, hash, id),

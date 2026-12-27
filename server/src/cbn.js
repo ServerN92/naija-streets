@@ -10,8 +10,8 @@
 // the Governor's seat when it is empty; a Governor who stays away too long loses it (back to Deputy Governor).
 export const CBN = {
   //  name,               shifts to reach, pay per shift, needs approval
-  ranks: [['Clerk', 0, 100000], ['Officer', 5, 150000], ['Senior Officer', 12, 250000], ['Manager', 22, 400000],
-    ['Assistant Director', 35, 550000], ['Director', 50, 700000, 1], ['Deputy Governor', 70, 850000, 1], ['Governor', 100, 1000000, 1]],
+  ranks: [['Clerk', 0, 1000000], ['Officer', 5, 1500000], ['Senior Officer', 12, 2500000], ['Manager', 22, 4000000],
+    ['Assistant Director', 35, 5500000], ['Director', 50, 7000000, 1], ['Deputy Governor', 70, 8500000, 1], ['Governor', 100, 10000000, 1]],
   shiftMs: 2 * 60e3,           // a shift is at least this long at the desk
   shiftOpen: 30 * 60e3,        // and must be finished within this
   letter: [80, 1200],          // letter length (characters)

@@ -126,7 +126,7 @@ export function createHair(A) {
         return { name: r.name, sub: on ? 'On you now' : have ? 'Your wig · put it on' : CAT[r.cat] || r.cat, price: on ? 0 : p, btn: on ? 'Wearing' : have ? 'Wear' : A.naira(p), off: on || (!have && cash < p), rank: 0, css: r.s ? thumb(r.s, 56) : '',
           act: () => { A.closeMenu(); start(r, on ? 0 : p, sex, opt); } }; });   // (the menu takes the money before act)
       if (sex === 'm' && kinds.includes('cut')) { const b0 = myBeard(pid), B = beardsOf(pid);   // a barber does beards too
-        if (B.length) R.unshift({ name: 'Clean shaven', sub: b0 ? 'Beards' : 'On you now', btn: b0 ? A.naira(1000) : 'Wearing', price: b0 ? 1000 : 0, off: !b0 || cash < 1000, act: () => { A.closeMenu(); start({ id: null, name: 'Clean shave', cat: 'beard', beard: 1 }, 1000, sex, opt); } },
+        if (B.length) R.unshift({ name: 'Clean shaven', sub: b0 ? 'Beards' : 'On you now', btn: b0 ? A.naira(5000) : 'Wearing', price: b0 ? 5000 : 0, off: !b0 || cash < 5000, act: () => { A.closeMenu(); start({ id: null, name: 'Clean shave', cat: 'beard', beard: 1 }, 1000, sex, opt); } },
           ...B.map(b => { const on = b0 === b.id, p = Math.round(b.price * mult / 100) * 100; return { name: b.name, sub: on ? 'On you now' : CAT.beard, price: on ? 0 : p, btn: on ? 'Wearing' : A.naira(p), off: on || cash < p, act: () => { A.closeMenu(); start({ id: b.id, name: b.name, cat: 'beard', beard: 1 }, p, sex, opt); } }; })); }
       R.push({ name: 'My own hair back', sub: 'As you came', btn: cur ? 'Free' : 'On you', off: !cur, act: () => { A.closeMenu(); start({ id: null, name: 'your own hair', cat: 'own' }, 0, sex, opt); } });
       A.openMenu(title, note, R);

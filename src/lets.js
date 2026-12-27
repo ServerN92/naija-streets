@@ -6,14 +6,14 @@
    names, so game.js walks and lights it like the rooms that came from Blender (buildSimsRoom).
    x: left to right as you look out of the front door's wall from behind; the front door is on the +z side. Metres. */
 export const LET_TYPES = {
-  zinc:   { n: 'Zinc room',              sub: 'One room of zinc · toilet outside (zinc) · no kitchen',            k: ['zinc'],                              p: 1500,  buy: 2.2e6, wc: 'zinc', kitchen: 0, out: 1, num: 9 },
-  wood:   { n: 'Wooden room',            sub: 'One plank room · toilet outside (wood) · no kitchen',              k: ['wood'],                              p: 2000,  buy: 3e6,   wc: 'wood', kitchen: 0, out: 1, num: 8 },
-  single: { n: 'Single room',            sub: 'Face-me-I-face-you · stove for corner · toilet outside (zinc)',    k: ['faceme'],                            p: 3000,  buy: 4e6,   wc: 'zinc', kitchen: 1, out: 1, num: 9 },
-  double: { n: 'Room and parlour',       sub: 'Two rooms · stove for corner · toilet outside (wood)',             k: ['faceme', 'bungalow'],                p: 5000,  buy: 6e6,   wc: 'wood', kitchen: 1, out: 1, num: 9 },
-  self:   { n: 'Self-contain',           sub: 'One big room · your own toilet, bath and small kitchen',           k: ['bungalow', 'storey', 'flats3'],      p: 8000,  buy: 9e6,   wc: '',     kitchen: 1, out: 0, num: 10 },
-  mini:   { n: 'Mini flat',              sub: 'Parlour, bedroom, kitchen, toilet and bath',                       k: ['flats3', 'flats4', 'storey'],        p: 13000, buy: 14e6,  wc: '',     kitchen: 1, out: 0, num: 9 },
-  two:    { n: '2-bedroom flat',         sub: 'Parlour, two bedrooms, kitchen, toilet and bath',                  k: ['flats4', 'house', 'storey'],         p: 22000, buy: 20e6,  wc: '',     kitchen: 1, out: 0, num: 8 },
-  dup:    { n: 'Duplex, ground floor',   sub: 'Big parlour, two big bedrooms, fine kitchen, bath',                k: ['dup1', 'dup2', 'dup3', 'dup4', 'dup5'], p: 45000, buy: 28e6, wc: '',     kitchen: 1, out: 0, num: 8 },
+  zinc:   { n: 'Zinc room',              sub: 'One room of zinc · toilet outside (zinc) · no kitchen',            k: ['zinc'],                              p: 6000,  buy: 11e6, wc: 'zinc', kitchen: 0, out: 1, num: 9 },
+  wood:   { n: 'Wooden room',            sub: 'One plank room · toilet outside (wood) · no kitchen',              k: ['wood'],                              p: 9000,  buy: 15e6,   wc: 'wood', kitchen: 0, out: 1, num: 8 },
+  single: { n: 'Single room',            sub: 'Face-me-I-face-you · stove for corner · toilet outside (zinc)',    k: ['faceme'],                            p: 15000,  buy: 20e6,   wc: 'zinc', kitchen: 1, out: 1, num: 9 },
+  double: { n: 'Room and parlour',       sub: 'Two rooms · stove for corner · toilet outside (wood)',             k: ['faceme', 'bungalow'],                p: 30000,  buy: 35e6,   wc: 'wood', kitchen: 1, out: 1, num: 9 },
+  self:   { n: 'Self-contain',           sub: 'One big room · your own toilet, bath and small kitchen',           k: ['bungalow', 'storey', 'flats3'],      p: 60000,  buy: 60e6,   wc: '',     kitchen: 1, out: 0, num: 10 },
+  mini:   { n: 'Mini flat',              sub: 'Parlour, bedroom, kitchen, toilet and bath',                       k: ['flats3', 'flats4', 'storey'],        p: 120000, buy: 100e6,  wc: '',     kitchen: 1, out: 0, num: 9 },
+  two:    { n: '2-bedroom flat',         sub: 'Parlour, two bedrooms, kitchen, toilet and bath',                  k: ['flats4', 'house', 'storey'],         p: 220000, buy: 160e6,  wc: '',     kitchen: 1, out: 0, num: 8 },
+  dup:    { n: 'Duplex, ground floor',   sub: 'Big parlour, two big bedrooms, fine kitchen, bath',                k: ['dup1', 'dup2', 'dup3', 'dup4', 'dup5'], p: 450000, buy: 280e6, wc: '',     kitchen: 1, out: 0, num: 8 },
 };
 // the real front doors of the house models (metres from the middle, along the front, before the house's own scale)
 export const LET_DOORS = { zinc: [-1.2], wood: [0], faceme: [-8.2, -5.2, -2.2, .8, 3.8, 6.75], bungalow: [0], house: [0], storey: [0], flats3: [-3.6, 3.6], flats4: [-3.6, 3.6], dup1: [.65], dup2: [0], dup3: [-.6], dup4: [0], dup5: [1] };

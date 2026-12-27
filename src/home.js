@@ -14,7 +14,7 @@ export function createHome(A) {
   const { THREE } = A;
   const H = { cat: [], by: {}, cats: [], atlas: null, catP: null, int: null, intP: null, mdl: new Map(), tpl: new Map(), boxP: null, cur: null, out: [], seen: new Set(), t: 0, dirty: 0 };
   const DELIVER_MS = 3 * 60e3, SHOP_MS = 5 * 60e3, MAX_ITEMS = 150, MAX_ALL = 300;
-  const appPrice = it => Math.round(it.price * 1.2 / 500) * 500, delFee = it => Math.round((15000 + it.price * .08) / 500) * 500, appTotal = it => appPrice(it) + delFee(it);
+  const appPrice = it => Math.round(it.price * 1.2 / 500) * 500, delFee = it => Math.round((150000 + it.price * .08) / 500) * 500, appTotal = it => appPrice(it) + delFee(it);
   const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury' };
   const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; if (!l.paint || typeof l.paint !== 'object') l.paint = {}; if (!Array.isArray(l.tok)) l.tok = []; if (!Array.isArray(l.tokb)) l.tokb = []; return l; };
   // your store is one invisible place on the phone: what you pack in one house can come out in another (kept per house in the record, as before)
@@ -375,7 +375,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   const TOK_H = 4 * 36e5, TIERS = [['Quick sale', .25, 1.5], ['Fair price', .35, 5], ['High price', .45, 14]], WHO = ['Mama Bisi, Surulere', 'Emeka, Festac', 'Alhaji Sani, Agege', 'Sister Joy, Ikeja', 'Tunde, Yaba', 'Aunty Ronke, Gbagada', 'Chief Obi, Lekki', 'Blessing, Ajah', 'Kunle, Mushin', 'Madam Grace, Apapa'], COND = [['Very clean', .65], ['Good', .58], ['Small scratches', .5]];
   const r500 = v => Math.max(500, Math.round(v / 500) * 500);
   function offers() { const d = Math.floor(Date.now() / TOK_H), out = [], used = new Set(); let s = (d * 7919 + 13) % 2147483647; const R = () => (s = s * 48271 % 2147483647) / 2147483647; for (let i = 0; i < 6; i++) R();
-    while (out.length < 10 && used.size < H.cat.length) { const it = H.cat[Math.floor(R() * H.cat.length)], c = COND[Math.floor(R() * 3)], w = WHO[Math.floor(R() * WHO.length)]; if (used.has(it.id)) continue; used.add(it.id); out.push({ k: `${d}:${it.id}`, it, price: r500(it.price * c[1]), fee: r500(5000 + it.price * .02), cond: c[0], who: w }); }
+    while (out.length < 10 && used.size < H.cat.length) { const it = H.cat[Math.floor(R() * H.cat.length)], c = COND[Math.floor(R() * 3)], w = WHO[Math.floor(R() * WHO.length)]; if (used.has(it.id)) continue; used.add(it.id); out.push({ k: `${d}:${it.id}`, it, price: r500(it.price * c[1]), fee: r500(50000 + it.price * .02), cond: c[0], who: w }); }
     return { list: out.filter(o => !L().tokb.includes(o.k)), next: (d + 1) * TOK_H, d }; }
   function tokBuy(k, house) { if (!H.cat.length) return { ok: false, msg: 'The market is still opening.' }; const O = offers(), o = O.list.find(x => x.k === k), hs = A.houses().find(h => h.id === house); if (!o) return { ok: false, msg: 'Somebody don buy am already.' }; if (!hs) return { ok: false, msg: 'You need your own house first.' };
     if (L().boxes.length >= 60) return { ok: false, msg: 'Open some of your boxes first.' }; if (!A.pay(o.price + o.fee)) return { ok: false, msg: 'Not enough money' };

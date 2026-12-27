@@ -16,16 +16,17 @@ import { createRooms, pubOf } from './rooms.js';
 import { lifeOk, credCap, rankOf, jobBadge } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
 
-export const PROTO = 1;
+export const PROTO = 2;
 const TICK = 100;                 // ms between world updates
 const SEE = 160, CELL = 160;      // you see people this far away (m); grid cell size
 const MAX_SEEN = 30;              // the nearest 30 at most
 const NEAR_CHAT = 60;             // "near" chat reaches this far (m)
-const START_MAX = 50000;          // money you can bring from playing as a guest, when you make an account
-const START_CASH = 5000;          // what a new life starts with (under the bridge)
-const EARN_CAP = 250000, EARN_RATE = 150;
-export const BND_PAY = 1000000; let BND_GAP = 8 * 60e3;   // the bandit-convoy reward and how often one player can get it
-export function tuneBnd(gapMs) { if (gapMs >= 0) BND_GAP = gapMs; }   // money from the game itself: ₦250k at once, then ₦150 a second (₦540k an hour)
+const START_MAX = 500000;          // money you can bring from playing as a guest, when you make an account
+const START_CASH = 10000;          // what a new life starts with (under the bridge)
+const CASH_MAX = 1e14, whole = n => Math.trunc(+n) || 0;   // whole naira, exact far past a trillion (never | 0: that cuts at 2.1 billion)
+const EARN_CAP = 2500000, EARN_RATE = 1500;
+export const BND_PAY = 3000000; let BND_GAP = 8 * 60e3;   // the bandit-convoy reward and how often one player can get it
+export function tuneBnd(gapMs) { if (gapMs >= 0) BND_GAP = gapMs; }   // money from the game itself: ₦2.5m at once, then ₦1,500 a second (₦5.4m an hour)
 const SESSION_DAYS = 90;
 const LOOK_IDS = /^p_[a-z]{2,10}$/;
 const r2 = n => Math.round(n * 100) / 100, r3 = n => Math.round(n * 1000) / 1000;
@@ -79,7 +80,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function credit(uid, n, why, note) {
     const C = online.get(uid);
     if (C && C.user) { give(C, n, why); if (note) send(C, { t: 'note', m: note }); return; }
-    const u = db.userById(uid); if (!u) return; const t = now(); db.setCash(uid, (u.cash | 0) + n, t); db.log(uid, t, n, 0, (u.cash | 0) + n, why);
+    const u = db.userById(uid); if (!u) return; const t = now(); const had = whole(u.cash); db.setCash(uid, had + n, t); db.log(uid, t, n, 0, had + n, why);
   }
   const findUser = name => { const u = db.user(String(name || '')); return u && !u.banned ? { id: u.id, name: u.name } : null; };
   const note = (uid, m) => { const C = online.get(uid); if (C && C.user) send(C, { t: 'note', m }); };
@@ -133,7 +134,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     if (C.user && C.user.id !== u.id) leaveWorld(C);
     C.user = { id: u.id, name: u.name, email: u.email || '' };
     const fresh = db.userById(u.id) || u;   // read again: the phone that was just signed out has saved its money by now
-    C.cash = fresh.cash | 0; C.dsum = 0; C.held = 0; C.dirty = false; C.earn = new Bucket(EARN_CAP, EARN_RATE); C.cseq = 0;
+    C.cash = whole(fresh.cash); C.dsum = 0; C.held = 0; C.dirty = false; C.earn = new Bucket(EARN_CAP, EARN_RATE); C.cseq = 0;
     C.tok = tok; C.th = tokenHash(tok);
     online.set(u.id, C);
     const look = parseLook(u.look);
@@ -285,9 +286,9 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     return cut;
   }
   const lastPay = new Map();   // account -> the last money message taken {e: that page's id, s: its number}, so a resend after a lost line is not counted twice
-  const TOK_CAP = 5e6, tokBk = new Map();   // account -> what second-hand sales may still pay today
+  const TOK_CAP = 5e7, tokBk = new Map();   // account -> what second-hand sales may still pay today
   function cash(C, m) {
-    if (!Number.isInteger(m.d) || m.d > 5e6 || m.d < -1e10 || !m.d) return;   // spending may be big (a house in an estate, a whole estate)
+    if (!Number.isInteger(m.d) || m.d > 5e7 || m.d < -1e12 || !m.d) return;   // spending may be big (a house in an estate, a whole estate)
     const seq = Number.isInteger(m.s) ? m.s : 0, ep = typeof m.e === 'string' ? m.e.slice(0, 16) : '';
     const L0 = lastPay.get(C.user.id);
     if (ep && L0 && L0.e === ep && seq <= L0.s) return send(C, { t: '$', n: C.cash, s: L0.s });
@@ -338,7 +339,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function pk(C, m) { C.pkLim = C.pkLim || new Bucket(10, 2); if (!C.pkLim.take()) return; if (typeof m.a === 'string') park.handle(C, m); }
   function hit(C, m) { C.hitLim = C.hitLim || new Bucket(8, 4); if (!C.hitLim.take()) return; pvp.hit(C, m); }
   function lawMsg(C, m) { C.lawLim = C.lawLim || new Bucket(10, 2); if (!C.lawLim.take()) return; if (typeof m.a === 'string') law.handle(C, m); }
-  // the bandit convoy stopped (all eight down): ₦1,000,000 from the state, at most once in BND_GAP for a player
+  // the bandit convoy stopped (all eight down): ₦3,000,000 from the state, at most once in BND_GAP for a player
   const bndLast = new Map();
   function bnd(C) { const t = now(), L = bndLast.get(C.user.id) || 0; if (t - L < BND_GAP) return send(C, { t: 'note', m: 'The reward for the bandits is still being processed.' });
     bndLast.set(C.user.id, t); give(C, BND_PAY, 'bandits'); log('bandits', C.user.name, BND_PAY); }
@@ -437,8 +438,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     // the owner moves money: by a difference (give or seize) or to a set figure; works for players online or not
     setCash(uid, { delta, set, why }) {
       const C = online.get(uid), u = db.userById(uid); if (!u) return null;
-      const cur = C && C.user ? C.cash : (u.cash | 0);
-      const next = Math.max(0, Math.min(2e9, set != null ? Math.round(set) : cur + Math.round(delta || 0))), d = next - cur;
+      const cur = C && C.user ? C.cash : whole(u.cash);
+      const next = Math.max(0, Math.min(CASH_MAX, set != null ? Math.round(set) : cur + Math.round(delta || 0))), d = next - cur;
       if (!d) return cur;
       const t = now();
       if (C && C.user) { flushCash(C); C.cash = next; db.setCash(uid, next, t); db.log(uid, t, d, 0, next, why); send(C, { t: '$', n: next, s: C.cseq }); send(C, { t: 'note', m: d > 0 ? `₦${d.toLocaleString('en-NG')} came into your pocket.` : `₦${(-d).toLocaleString('en-NG')} was taken from your pocket.` }); }

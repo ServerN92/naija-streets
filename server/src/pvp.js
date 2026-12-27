@@ -5,7 +5,7 @@
 // and not on someone already down or under protection. Then it counts the damage (each player has 100 points; they
 // come back slowly when nobody hits you for a while) and tells the one who was hit, who staggers and loses health on
 // their own phone. At 100 they are knocked out: they go down for a few seconds, the winner takes 10% of their pocket
-// money (₦2,000 at most, and only if they carry ₦1,000 or more), and they cannot be hit again for two minutes.
+// money (₦20,000 at most, and only if they carry ₦10,000 or more), and they cannot be hit again for two minutes.
 // Somebody who just signed in is protected for 45 seconds, until they throw a blow themselves.
 export const PVP = {
   dmg: { jab: 9, cross: 11, kick: 15, heavy: 20, drop_kick: 26, gp: 10 },
@@ -13,7 +13,7 @@ export const PVP = {
   slack: 1.5, cone: 1.35,          // metres of room for the line's delay; how far off your facing they can be (radians)
   full: 100, regen: 4, rest: 5e3,   // the points to a knock-out; points back a second, after this long without a blow
   ko: 5e3, guard: 120e3, fresh: 45e3, gap: 260,
-  rob: .1, robMax: 2000, robMin: 1000,
+  rob: .1, robMax: 20000, robMin: 10000,
 };
 
 // for testing on a developer's machine only (never set on the real server)

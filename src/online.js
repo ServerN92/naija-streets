@@ -7,7 +7,7 @@
    The server is server/ (Fly.io). The game passes in `api` (its own functions); this file runs the line to the
    server, the sign-in panel, the chat, and draws the other players. Not signed in: nothing changes, nothing is sent. */
 
-const PROTO = 1;
+const PROTO = 2;
 const KEY = 'naija-online', GUEST_CASH = 'naija-cash-guest';
 const SEND_MS = 100, DELAY = .2;           // our position ten times a second; the others drawn 0.2 s behind, smoothly
 const TAG_FAR = 80, CHAT_MAX = 40;
