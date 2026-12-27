@@ -18,6 +18,7 @@ export function lifeOk(d, now = Date.now()) {
   const estHome = typeof d.estHome === 'string' && (est.includes(d.estHome) || (HOUSE.test(d.estHome) && estAll.includes(d.estHome[0]))) ? d.estHome : '';
   return {
     v: num(d.v, 1, 99) | 0,
+    ...(Array.isArray(d.cars) ? { cars: d.cars.filter(c => Array.isArray(c) && typeof c[0] === 'string' && /^[a-z0-9_]{2,16}$/.test(c[0])).slice(-40).map(c => [c[0], typeof c[1] === 'string' && /^#[0-9a-f]{6}$/i.test(c[1]) ? c[1] : '#ffffff', String(c[2] || '').replace(/[<>&\\]/g, '').slice(0, 60)]) } : {}),   // your cars: type, colour, name
     home: HOMES.has(d.home) ? d.home : 'tent',
     let: LETID(d.let) ? d.let : '',                       // the TO LET house you live in, and the ones you bought
     letOwn: Array.isArray(d.letOwn) ? [...new Set(d.letOwn.filter(LETID))].slice(0, 40) : [],
@@ -109,7 +110,7 @@ function inOk(q) {
 function posOk(p, now) {
   if (!p || typeof p !== 'object' || Array.isArray(p) || !Number.isFinite(p.x) || !Number.isFinite(p.z)) return null;
   const c = (v, lo, hi) => Math.min(hi, Math.max(lo, +v || 0));
-  return { x: Math.round(c(p.x, -9000, 9000) * 10) / 10, z: Math.round(c(p.z, -9000, 9000) * 10) / 10, r: Math.round(c(p.r, -7, 7) * 100) / 100, t: Math.round(c(p.t, 0, now + 60000)), st: c(p.st, 0, 5) | 0, car: p.car ? 1 : 0, hp: c(p.hp || 100, 1, 100) | 0, in: inOk(p.in) };
+  return { x: Math.round(c(p.x, -9000, 9000) * 10) / 10, z: Math.round(c(p.z, -9000, 9000) * 10) / 10, r: Math.round(c(p.r, -7, 7) * 100) / 100, t: Math.round(c(p.t, 0, now + 60000)), st: c(p.st, 0, 5) | 0, car: c(p.car, 0, 60) | 0, hp: c(p.hp || 100, 1, 100) | 0, in: inOk(p.in) };
 }
 function jpOk(j) {
   const o = {}; if (!j || typeof j !== 'object' || Array.isArray(j)) return o;

@@ -66,7 +66,7 @@ test('street cred: kept, cannot jump, a guest brings at most a little', async ()
 
 test('life: where you left off, your hustle points and the oga badge are kept, cleaned', () => {
   const t = 1.8e12;
-  const d = lifeOk({ job: 'okada', jp: { okada: 170.25, bad: 'x', 'NO': 3, water: -4, farmer: 5e9 }, pos: { x: 12.345, z: -99999, r: 9, t: t + 5e6, st: 7, car: 'y' }, kf: 30, seen: 1 }, t);
+  const d = lifeOk({ job: 'okada', jp: { okada: 170.25, bad: 'x', 'NO': 3, water: -4, farmer: 5e9 }, pos: { x: 12.345, z: -99999, r: 9, t: t + 5e6, st: 7, car: 1 }, kf: 30, seen: 1 }, t);
   assert.deepEqual(d.jp, { okada: 170.3, water: 0, farmer: 1e6 });
   assert.deepEqual(d.pos, { x: 12.3, z: -9000, r: 7, t: t + 60000, st: 5, car: 1, hp: 100, in: null });
   const inn = q => lifeOk({ ...d, pos: { ...d.pos, hp: 250, in: q } }, t).pos;   // the house you were inside: only a real house and a plain name

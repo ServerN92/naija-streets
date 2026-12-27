@@ -129,7 +129,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
         if (w < CBN.shiftMs - 2000) { save(uid, d); return err(C, 'You left your desk before the shift was done. No pay today for that.'); }
         if (w > CBN.shiftOpen) { save(uid, d); return err(C, 'That shift is too old. Start a new one.'); }
         if (d.day === dayKey(t)) { save(uid, d); return; }
-        const pay = CBN.ranks[d.rank][2]; d.day = dayKey(t); d.shifts++; d.earned += pay;
+        const pay = Math.round(CBN.ranks[d.rank][2] * (ctx.edu ? ctx.edu(uid) : 1)); d.day = dayKey(t); d.shifts++; d.earned += pay;
         let up = '', nr = d.rank + 1;
         if (nr <= GOV && d.shifts >= CBN.ranks[nr][1]) {
           if (!CBN.ranks[nr][3]) { d.rank = nr; up = title(nr); }

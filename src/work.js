@@ -210,6 +210,32 @@ export function createWorkRooms(P, B) {
     return [K, F];
   }
 
-  const all = { int_cbn_hall: hall, int_cbn_office: office, int_cbn_canteen: canteen, int_cbn_vault: vault, int_cbn_gov: governor, int_police: police, int_efcc: efcc };
+  // ---------------------------------------------------------------- the school: a lecture room, the registrar, and a desk for a day of professional work
+  function school() {
+    const K = new Kit(), F = [], hh = 3.2, W = tmat(wallPaint('#e9e3cf', '#2f5d86', .5), { roughness: .85 }), X0 = -8, X1 = 8, Zb = -6, Zf = 6, xm = 3.3, SW = '#7a5230', night = B.night(), SC = { ...C, cur: '#2f5d86' }; K.h = hh;
+    K.floor(FLOORS.cement(), X0, Zb, xm, Zf, 1.6, 0, .8).floor(FLOORS.tileG(), xm, Zb, X1, Zf, 1.2, 0, .4);
+    box4(K, W, X0, Zb, X1, Zf, { b: [[.6, 2.4, .9, 2.4]], f: [[1.2, 3.8, .9, 2.4], [5.2, 7.8, .9, 2.4], [12.4, 14.8, 0, 2.4]] }); K.wall(W, xm, Zb, xm, Zf, [[6.6, 10.2, 0, 2.5]]);
+    glass(K, -6.5, Zb, 1.8, 'x', SC, 1, night); for (const x of [-5.5, -1.5]) glass(K, x, Zf, 2.6, 'x', SC, -1, night);
+    // the way out: glass doors
+    K.add(new THREE.PlaneGeometry(2.4, 2.4).rotateY(PI), glow('#dcebf0', .75), 5.6, 1.2, Zf + .05); for (const x of [-1.2, 0, 1.2]) K.box(steel, .06, 2.4, .1, 5.6 + x, 0, Zf); K.box(steel, 2.4, .06, .1, 5.6, 2.36, Zf); K.mark('exit', 5.6, 1, Zf - .7, 0); K.mark('spawn', 5.6, 0, Zf - 1.5, PI);
+    // the blackboard, chalk on it, the lecturer's table
+    const bd = tex('schboard', 1024, 384, (g, w, h, r) => { g.fillStyle = '#1e3b30'; g.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(220,230,220,${.01 + r() * .03})`; g.beginPath(); g.ellipse(r() * w, r() * h, 60 + r() * 120, 14 + r() * 30, r() - .5, 0, 7); g.fill(); }
+      g.fillStyle = 'rgba(240,244,236,.88)'; g.font = '700 54px "Segoe Print","Comic Sans MS",cursive'; g.fillText('Today\'s class', 50, 80); g.fillRect(50, 94, 330, 4); g.font = '34px "Segoe Print","Comic Sans MS",cursive'; ['1. Listen well', '2. Write am down', '3. Answer 3 questions'].forEach((q, i) => g.fillText(q, 60, 156 + i * 58));
+      g.strokeStyle = 'rgba(240,226,150,.85)'; g.lineWidth = 4; g.beginPath(); g.moveTo(600, 60); g.lineTo(600, 300); g.lineTo(960, 300); g.moveTo(610, 280); g.quadraticCurveTo(780, 270, 940, 80); g.stroke(); g.fillStyle = 'rgba(240,226,150,.9)'; g.font = '30px "Segoe Print","Comic Sans MS",cursive'; g.fillText('knowledge', 640, 345); g.save(); g.translate(580, 250); g.rotate(-PI / 2); g.fillText('money', 0, 0); g.restore(); });
+    K.box(wood(SW), 4.7, 1.5, .05, -2.3, .95, Zb + .12); K.add(new THREE.PlaneGeometry(4.5, 1.32), tmat(bd, { roughness: .95 }), -2.3, 1.7, Zb + .16); K.box(wood(SW), 4.5, .04, .12, -2.3, .95, Zb + .2); K.mark('sign_course', -2.3, 2.72, Zb + .14, 0, { w: 3.8, h: .34 });
+    K.at(.9, -4.5, 0, k => { chair(k, '#2b2f33'); desk(k, 1.5, { pc: 0, side: wood(SW) }); }); K.mark('lecturer', -2.6, 0, -4.7, 0);
+    // twenty places: each a small wooden table and chair, looking at the board
+    const place = k => { const m = wood(SW), p = steel; k.box(m, .44, .035, .42, 0, .44, 0); k.box(m, .44, .34, .03, 0, .58, -.21); for (const x of [-.19, .19]) for (const z of [-.18, .18]) k.box(p, .03, .44, .03, x, 0, z); k.box(m, 1.05, .035, .48, 0, .715, .56); k.box(m, 1.0, .02, .4, 0, .56, .56); for (const x of [-.48, .48]) for (const z of [.36, .76]) k.box(p, .03, .715, .03, x, 0, z); };
+    let n = 0; for (const z of [-1.9, 0, 1.9, 3.8]) for (const x of [-6.7, -4.8, -2.9, -1, .9]) { K.at(x, z, PI, k => { place(k); if ((n * 7) % 5 < 3) { k.box(paper, .2, .012, .28, .12, .75, .55); k.box(mat(['#c23b35', '#2f6fae', '#2f8a5a'][n % 3], { roughness: .8 }), .17, .025, .24, -.24, .75, .56); } }); K.mark(x === -2.9 && z === 0 ? 'my_seat' : 'student_' + n, x, 0, z, PI); n++; }
+    // the registrar's counter, files behind it, the notice board
+    K.box(wood(SW), 3.3, 1.02, .5, 5.75, 0, -2.6); K.box(tmat(marble(), { roughness: .15 }), 3.5, .05, .7, 5.75, 1.02, -2.56); K.at(6.6, -3.2, 0, k => monitor(k, 0, .55, 1, 1.07)); K.at(4.9, -2.6, PI, k => papers(k, 0, 0, 5, 1.07)); K.mark('registrar', 5.7, 0, -3.6, 0); K.mark('counter', 5.7, 1, -1.7, PI); K.mark('sign_reg', 5.75, 2.65, -2.9, 0, { w: 2.6, h: .34 }); for (const x of [4.6, 6.9]) K.box(steel, .02, .4, .02, x, 2.8, -2.92);
+    K.at(5.1, Zb + .3, 0, k => files(k, 1.8)); K.at(7.1, Zb + .4, 0, k => cabinet(k, 2)); K.at(xm + .1, -.55, R, k => { k.box(wood(SW), 1.6, 1.05, .03, 0, 1.05, 0); k.add(new THREE.PlaneGeometry(1.5, .95), tmat(board('notice'), { roughness: .9 }), 0, 1.57, .02); });
+    // the desk for professional work
+    K.at(7.1, 1.6, -R, k => { chair(k, '#24282b'); desk(k, 1.7, { pc: 1, d: .8, side: wood(SW) }); }); K.mark('work_desk', 7.1, 0, 1.6, -R); K.mark('sign_work', 7.96, 2.2, 1.6, -R, { w: 1.9, h: .28 }); F.push(['plant_big', 7.4, 5.3, 0], ['water_dispenser', 7.6, -.6, -R], ['plant_big', -7.4, -5.3, 0]);
+    for (const [x, z, p] of [[-5.6, -2.6, 170], [-.8, -2.6, 170], [-5.6, 2.4, 160], [-.8, 2.4, 160], [5.7, -3.4, 120], [5.7, 2.6, 150]]) panelLight(K, x, z, 1.2, .5, p, hh);
+    return [K, F];
+  }
+
+  const all = { int_school: school, int_cbn_hall: hall, int_cbn_office: office, int_cbn_canteen: canteen, int_cbn_vault: vault, int_cbn_gov: governor, int_police: police, int_efcc: efcc };
   return { names: Object.keys(all), async build(name) { if (name === 'int_cbn_lift') return { scene: B.lift(C) }; const [K, F, more] = all[name](), g = await assemble(K, F, name); if (more) more(g.scene); return g; } };
 }

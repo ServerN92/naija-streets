@@ -86,8 +86,10 @@ Bridge; the shops, gangs and people in it are made up.
 - **Hard men, big money.** Armed gang fighters take as many bullets as you do and slide or jump out of the line of fire
   like you. Every one that falls drops ₦100,000–250,000 (₦300,000 for a Capo), and wiping out a whole group (a clash
   side, a base, the den, the raiders, the camp) pays ₦200,000–500,000 more.
-- **The chop shop.** Bring any car that isn't yours to the yellow ring by the "WE BUY ANY CAR" sign and press E: they
-  pay by type and damage, no questions (a police van also brings heat).
+- **Your own cars.** Nobody takes another person's motor: by somebody's car, E asks for a ride. Your cars are kept in your
+  account and stand at home when the game starts; My Cars on the phone finds them, sends them home or has one brought.
+- **School.** Join a course at a school or the University of Lagos, one class a day, three questions. A certificate makes your
+  hustle pay half more (three count) and opens a day of graduate work a day (`server/src/school.js`).
 
 Rebuilding the joined map (Ikeja from an OpenStreetMap export, then merged on to Mushin with the toll road and flyovers):
 ```
