@@ -41,3 +41,11 @@ test('work needs the certificate, pays once a day by the answers, and grows', ()
   // an answer sent twice, or after getting up, counts for nothing
   T.adv(864e5); a.cash = 0; T.sc.handle(a, { a: 'work', k: 'fashion' }); T.sc.handle(a, { a: 'up' }); T.sc.handle(a, { a: 'quiz' }); T.sc.handle(a, { a: 'ans', i: 1, o: 0 }); assert.equal(a.cash, 0);
 });
+test('the graduate sign: none before, the best title and the count after, and it grows with the work', () => {
+  const T = setup(), a = T.mk('Chi', 9000000); a.p = { lv: 0, ver: 0 }; T.sc.hello(a); assert.equal(a.p.ed, undefined); assert.equal(a.p.lv, 0);
+  T.sc.handle(a, { a: 'enrol', k: 'fashion' }); for (let i = 0; i < COURSES.fashion.days; i++) { assert.equal(a.p.ed, undefined); T.sc.handle(a, { a: 'class' }); T.quiz(a, 3); T.adv(864e5); }
+  assert.equal(a.p.ed, 'Tailor|1'); assert.equal(a.p.lv, 1);
+  for (let i = 0; i < SCH.steps[1]; i++) { T.sc.handle(a, { a: 'work', k: 'fashion' }); T.quiz(a, 2); T.adv(864e5); } assert.equal(a.p.ed, 'Fashion Designer|1'); assert.equal(a.p.lv, 2);
+  T.sc.handle(a, { a: 'enrol', k: 'catering' }); for (let i = 0; i < COURSES.catering.days; i++) { T.sc.handle(a, { a: 'class' }); T.quiz(a, 3); T.adv(864e5); } assert.equal(a.p.ed, 'Fashion Designer|2');
+  const b = { user: a.user, p: { lv: 0, ver: 0 } }; T.sc.hello(b); assert.equal(b.p.ed, 'Fashion Designer|2', 'it is there again after signing in');
+});
