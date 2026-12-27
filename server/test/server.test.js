@@ -8,12 +8,12 @@ import path from 'node:path';
 import net from 'node:net';
 
 let proc, port, dir; const codes = {};
-const PROTO = 1;
+const PROTO = 2;
 
 function freePort() { return new Promise(r => { const s = net.createServer(); s.listen(0, () => { const p = s.address().port; s.close(() => r(p)); }); }); }
 before(async () => {
   port = await freePort(); dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ns-'));
-  proc = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'src/main.js'], { cwd: path.join(import.meta.dirname, '..'), env: { ...process.env, PORT: String(port), DB_PATH: path.join(dir, 't.db'), REG_PER_HOUR: '100', MAIL_DEV_LOG: '1', PARK_TEST: '1', PVP_FRESH_MS: '0', LOVE_TEST: '1', LOVE_BOND_MS: '250', LOVE_NEED: '4', LOVE_DAY_CAP: '2', LOVE_DAY_MS: '3000', YAHOO_BAIL: '200000', POL_TEST: '1', POL_WEEK_MS: '60000', POL_MIN_AGE_MS: '0', POL_TICK_MS: '1000', POL_RANK: '2' }, stdio: ['ignore', 'pipe', 'inherit'] });
+  proc = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'src/main.js'], { cwd: path.join(import.meta.dirname, '..'), env: { ...process.env, PORT: String(port), DB_PATH: path.join(dir, 't.db'), REG_PER_HOUR: '100', MAIL_DEV_LOG: '1', PARK_TEST: '1', PVP_FRESH_MS: '0', LOVE_TEST: '1', LOVE_BOND_MS: '250', LOVE_NEED: '4', LOVE_DAY_CAP: '2', LOVE_DAY_MS: '3000', YAHOO_BAIL: '2000000', POL_TEST: '1', POL_WEEK_MS: '60000', POL_MIN_AGE_MS: '0', POL_TICK_MS: '1000', POL_RANK: '2' }, stdio: ['ignore', 'pipe', 'inherit'] });
   await new Promise((res, rej) => { proc.stdout.on('data', d => { const t = String(d); for (const m of t.matchAll(/MAILCODE (\S+) (\d{6})/g)) codes[m[1]] = m[2]; if (/listening/.test(t)) res(); }); proc.on('exit', c => rej(new Error('server exited ' + c))); });
 });
 after(() => { proc.kill('SIGTERM'); });
@@ -53,12 +53,12 @@ test('make an account, bad names and passwords refused, sign in again with the t
   }
   c.send({ t: 'reg', u: 'Tunde_1', p: 'mushin2026', e: 'Tunde@Example.com', cash: 999999, look: { c: 'p_dayo', f: 2, g: 'm' }, life: { home: 'room', rent: 3600, rented: 1, own: ['rags', 'polo'] } });
   const me = await c.next('me');
-  assert.equal(me.name, 'Tunde_1'); assert.equal(me.cash, 50000, 'guest money is capped'); assert.equal(me.life.home, 'room'); assert.deepEqual(me.life.own, ['rags', 'polo']); assert.equal(me.email, 'tu***@example.com'); assert.ok(me.tok.length > 30);
+  assert.equal(me.name, 'Tunde_1'); assert.equal(me.cash, 500000, 'guest money is capped'); assert.equal(me.life.home, 'room'); assert.deepEqual(me.life.own, ['rags', 'polo']); assert.equal(me.email, 'tu***@example.com'); assert.ok(me.tok.length > 30);
   c.close();
   // the same name in other letters is taken
   const [d, e] = await account('tunde_1'); assert.equal(e.t, 'err'); assert.match(e.m, /taken/); d.close();
   // back with the token
-  const t = client(); await t.open; t.send({ t: 'hi', v: PROTO, tok: me.tok }); const me2 = await t.next('me'); assert.equal(me2.name, 'Tunde_1'); assert.equal(me2.cash, 50000); assert.deepEqual(me2.look, { c: 'p_dayo', f: 2, g: 'm', k: -1, h: '', z: '' });
+  const t = client(); await t.open; t.send({ t: 'hi', v: PROTO, tok: me.tok }); const me2 = await t.next('me'); assert.equal(me2.name, 'Tunde_1'); assert.equal(me2.cash, 500000); assert.deepEqual(me2.look, { c: 'p_dayo', f: 2, g: 'm', k: -1, h: '', z: '' });
   // signing in again elsewhere kicks the first one
   const w = client(); await w.open; w.send({ t: 'login', u: 'TUNDE_1', p: 'wrong-one' }); assert.equal((await w.next('err')).m, 'Wrong username or password.');
   w.send({ t: 'login', u: 'TUNDE_1', p: 'mushin2026' }); const wm = await w.next('me'); assert.equal(wm.name, 'Tunde_1');
@@ -104,13 +104,13 @@ test('two players near each other see each other move, far ones do not; chat nea
 });
 
 test('money: spending works, earning is capped by time, the server number is the real one', async () => {
-  const [c, me] = await account('Cash_Man'); assert.equal(me.cash, 5000, 'a new life starts with ₦5,000'); assert.equal(me.life, null);
-  c.send({ t: '$', d: -5000, s: 0 }); assert.equal((await c.next('$')).n, 0);
-  c.send({ t: '$', d: 5000, s: 1 }); assert.deepEqual(await c.next('$'), { t: '$', n: 5000, s: 1 });
-  c.send({ t: '$', d: -7000, s: 2 }); assert.equal((await c.next('$')).n, 0, 'never below zero');
-  c.send({ t: '$', d: 4000000, s: 3 }); const big = await c.next('$'); assert.ok(big.n <= 250100 && big.n >= 245000, 'held at the cap: ' + big.n);
-  c.send({ t: '$', d: 1000, s: 4, e: 'page1' }); const n4 = (await c.next('$')).n;
-  c.send({ t: '$', d: 1000, s: 4, e: 'page1' }); assert.equal((await c.next('$')).n, n4, 'the same message twice counts once');
+  const [c, me] = await account('Cash_Man'); assert.equal(me.cash, 10000, 'a new life starts with ₦10,000'); assert.equal(me.life, null);
+  c.send({ t: '$', d: -10000, s: 0 }); assert.equal((await c.next('$')).n, 0);
+  c.send({ t: '$', d: 50000, s: 1 }); assert.deepEqual(await c.next('$'), { t: '$', n: 50000, s: 1 });
+  c.send({ t: '$', d: -70000, s: 2 }); assert.equal((await c.next('$')).n, 0, 'never below zero');
+  c.send({ t: '$', d: 40000000, s: 3 }); const big = await c.next('$'); assert.ok(big.n <= 2501000 && big.n >= 2450000, 'held at the cap: ' + big.n);
+  c.send({ t: '$', d: 10000, s: 4, e: 'page1' }); const n4 = (await c.next('$')).n;
+  c.send({ t: '$', d: 10000, s: 4, e: 'page1' }); assert.equal((await c.next('$')).n, n4, 'the same message twice counts once');
   c.send({ t: '$', d: 1.5, s: 5 }); c.send({ t: '$', d: 'lots', s: 6 });
   await new Promise(r => setTimeout(r, 200)); assert.ok(!c.got.some(m => m.t === '$'), 'bad amounts are ignored');
   c.close();
@@ -121,18 +121,18 @@ test('money: spending works, earning is capped by time, the server number is the
 
 test('money: a second-hand sale has its own allowance, once a day, also after signing in again', async () => {
   const [c] = await account('Tok_Seller');
-  c.send({ t: '$', d: 2000000, s: 1, j: 'tok' }); assert.equal((await c.next('$')).n, 2000000, 'a piano is paid in full');
-  c.send({ t: '$', d: 4000000, s: 2, j: 'tok' }); const n = (await c.next('$')).n; assert.ok(n >= 5e6 - 1000 && n <= 5e6 + 2000, 'the day has a limit: ' + n); c.close();
+  c.send({ t: '$', d: 20000000, s: 1, j: 'tok' }); assert.equal((await c.next('$')).n, 20000000, 'a piano is paid in full');
+  c.send({ t: '$', d: 40000000, s: 2, j: 'tok' }); const n = (await c.next('$')).n; assert.ok(n >= 5e7 - 10000 && n <= 5e7 + 20000, 'the day has a limit: ' + n); c.close();
   const d = client(); await d.open; d.send({ t: 'login', u: 'tok_seller', p: 'secret77' }); const b = await d.next('me');
-  d.send({ t: '$', d: 1000000, s: 1, j: 'tok' }); assert.ok((await d.next('$')).n < b.cash + 2000, 'signing in again gives no new allowance'); d.close();
+  d.send({ t: '$', d: 10000000, s: 1, j: 'tok' }); assert.ok((await d.next('$')).n < b.cash + 20000, 'signing in again gives no new allowance'); d.close();
 });
 
 test('money: a big spend (an estate house, a whole estate) counts; a big gain does not', async () => {
   const [c] = await account('Big_Spender');
-  c.send({ t: '$', d: 200000, s: 1 }); const n1 = (await c.next('$')).n; assert.ok(n1 > 0);
-  c.send({ t: '$', d: -30000000, s: 2 }); assert.equal((await c.next('$')).n, 0, 'a ₦30M house takes all of it');
-  c.send({ t: '$', d: -2500000000, s: 3 }); assert.equal((await c.next('$')).n, 0, 'a whole estate is not refused');
-  c.send({ t: '$', d: 6000000, s: 4 }); c.send({ t: '$', d: -2e10, s: 5 });
+  c.send({ t: '$', d: 2000000, s: 1 }); const n1 = (await c.next('$')).n; assert.ok(n1 > 0);
+  c.send({ t: '$', d: -300000000, s: 2 }); assert.equal((await c.next('$')).n, 0, 'a ₦300M house takes all of it');
+  c.send({ t: '$', d: -150000000000, s: 3 }); assert.equal((await c.next('$')).n, 0, 'a whole estate is not refused');
+  c.send({ t: '$', d: 60000000, s: 4 }); c.send({ t: '$', d: -2e12, s: 5 });
   await new Promise(r => setTimeout(r, 200)); assert.ok(!c.got.some(m => m.t === '$'), 'out of range is ignored');
   c.close();
 });
@@ -186,46 +186,46 @@ test('forgot password: a code by email sets a new one; wrong codes run out', asy
 
 test('a buka over the line: the boards come at sign-in, buying takes the money, the owner sees the till', async () => {
   const [o, me] = await account('Iya_Buka');
-  const bz = await o.next(m => m.t === 'bz' && m.all); assert.equal(bz.s.length, 20); assert.equal(bz.rules.price, 100000);
+  const bz = await o.next(m => m.t === 'bz' && m.all); assert.equal(bz.s.length, 20); assert.equal(bz.rules.price, 500000);
   o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.match((await o.next('err')).m, /enough money/);
-  o.send({ t: '$', d: 200000, s: 1, e: 'pg' }); await o.next('$');
-  o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.equal((await o.next('$')).n, 100000); await o.next('ok');
-  o.send({ t: 'bz', a: 'cook', id: 'buka_5', k: 'jollof', n: 20 }); assert.equal((await o.next('$')).n, 100000 - 12000);
+  o.send({ t: '$', d: 2000000, s: 1, e: 'pg' }); await o.next('$');
+  o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.equal((await o.next('$')).n, 1500000); await o.next('ok');
+  o.send({ t: 'bz', a: 'cook', id: 'buka_5', k: 'jollof', n: 20 }); assert.equal((await o.next('$')).n, 1500000 - 60000);
   const d = await o.next(m => m.t === 'bzd' && m.b.st.jollof === 20, 8000); assert.equal(d.b.n, "Iya_Buka's Buka");
   const [e] = await account('Hungry_Man');
   const pub = await e.next(m => m.t === 'bz' && m.all); assert.equal(pub.s.find(x => x.id === 'buka_5').o, 'Iya_Buka');
   e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.match((await e.next('err')).m, /closed/);
   o.send({ t: 'bz', a: 'here', id: 'buka_5' }); await new Promise(r => setTimeout(r, 100));
-  e.send({ t: '$', d: 3000, s: 1, e: 'pg2' }); await e.next('$');
+  e.send({ t: '$', d: 30000, s: 1, e: 'pg2' }); await e.next('$');
   e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.equal((await e.next('bzate')).k, 'jollof');
-  const till = await o.next(m => m.t === 'bzd' && m.b.till === 1500, 8000); assert.equal(till.b.today.sold, 1);
+  const till = await o.next(m => m.t === 'bzd' && m.b.till === 7500, 8000); assert.equal(till.b.today.sold, 1);
   e.send({ t: 'bz', a: 'cook', id: 'buka_5', k: 'jollof', n: 5 }); assert.match((await e.next('err')).m, /not your/);
   o.close(); e.close();
 });
 
 test('the motor park over the line: the board at sign-in, join in the yard, a danfo loads, collect the ticket, the badge shows', async () => {
   const [o] = await account('Agbero_One');
-  const pk = await o.next('pk'); assert.equal(pk.p.ch, 'Chairman Kasali'); assert.equal(pk.rules.join, 5000); assert.ok(pk.p.next > 0);
+  const pk = await o.next('pk'); assert.equal(pk.p.ch, 'Chairman Kasali'); assert.equal(pk.rules.join, 50000); assert.ok(pk.p.next > 0);
   assert.equal((await o.next('pkme')).m.on, false);
   o.send({ t: 'pk', a: 'join' }); assert.match((await o.next(m => m.t === 'err' && m.w === 'pk')).m, /union office/);
-  o.send({ t: '$', d: 20000, s: 1, e: 'pk1' }); await o.next('$');
+  o.send({ t: '$', d: 200000, s: 1, e: 'pk1' }); await o.next('$');
   o.send({ t: 'p', x: 1010, y: 0, z: -513, r: 0, a: 'i', s: 0, v: '', q: 0 }); await new Promise(r => setTimeout(r, 200));
-  o.send({ t: 'pk', a: 'join' }); assert.equal((await o.next('$')).n, 15000); assert.equal((await o.next('pkme')).m.on, true);
+  o.send({ t: 'pk', a: 'join' }); assert.equal((await o.next('$')).n, 150000); assert.equal((await o.next('pkme')).m.on, true);
   const [w] = await account('Watcher');
   w.send({ t: 'p', x: 1012, y: 0, z: -512, r: 0, a: 'i', s: 0, v: '', q: 0 });
   const j = await w.next(m => m.t === 'w' && m.j && m.j.some(x => x.n === 'Agbero_One')); assert.equal(j.j.find(x => x.n === 'Agbero_One').b, 'a');
   const d = await o.next(m => m.t === 'pkd' && m.l.some(x => !x[4]), 9000), L = d.l.find(x => !x[4]);
   const bays = [[986.51, -511.04], [993.64, -513.87], [1000.76, -516.7], [1007.89, -519.53], [1015.02, -522.36], [1022.14, -525.19], [1029.27, -528.02]];
   o.send({ t: 'p', x: bays[L[1]][0] + 1, y: 0, z: bays[L[1]][1], r: 0, a: 'i', s: 0, v: '', q: 0 }); await new Promise(r => setTimeout(r, 200));
-  o.send({ t: 'pk', a: 'ticket', id: L[0] }); const tk = await o.next('pkt'); assert.equal(tk.got, 150);
-  assert.equal((await o.next('$')).n, 15150);
+  o.send({ t: 'pk', a: 'ticket', id: L[0] }); const tk = await o.next('pkt'); assert.equal(tk.got, 1500);
+  assert.equal((await o.next('$')).n, 151500);
   const seen = await w.next(m => m.t === 'pkd' && m.l.some(x => x[0] === L[0] && x[4] === 'Agbero_One'), 4000); assert.ok(seen);
   o.close(); w.close();
 });
 
 test('players fight over the line: a blow in reach lands and the other is told; far ones do not; a knock-out takes from the pocket', async () => {
   const [a] = await account('Fighter_A'), [b, bme] = await account('Fighter_B');
-  b.send({ t: '$', d: 10000, s: 1, e: 'pv1' }); await b.next('$');
+  b.send({ t: '$', d: 100000, s: 1, e: 'pv1' }); await b.next('$');
   a.send({ t: 'p', x: 50, y: 0, z: 50, r: 0, a: 'i', s: 0, v: '', q: 0 }); b.send({ t: 'p', x: 50, y: 0, z: 51.2, r: Math.PI, a: 'i', s: 0, v: '', q: 0 });
   await new Promise(r => setTimeout(r, 250));
   a.send({ t: 'hit', i: bme.id, k: 'jab' }); const h = await b.next('hurt'); assert.equal(h.n, 'Fighter_A'); assert.ok(h.d >= 8 && h.d <= 10);
@@ -234,7 +234,7 @@ test('players fight over the line: a blow in reach lands and the other is told; 
   a.send({ t: 'hit', i: bme.id, k: 'kick' }); await new Promise(r => setTimeout(r, 300)); assert.ok(!b.got.some(m => m.t === 'hurt'), 'too far');
   b.send({ t: 'p', x: 50, y: 0, z: 51.2, r: Math.PI, a: 'i', s: 0, v: '', q: 0 }); await new Promise(r => setTimeout(r, 250));
   for (let i = 0; i < 12 && !b.got.some(m => m.t === 'pko'); i++) { a.send({ t: 'hit', i: bme.id, k: 'heavy' }); await new Promise(r => setTimeout(r, 300)); }
-  const ko = await b.next('pko'); assert.equal(ko.took, 1000); assert.equal((await a.next('pkowin')).took, 1000);
+  const ko = await b.next('pko'); assert.equal(ko.took, 10000); assert.equal((await a.next('pkowin')).took, 10000);
   a.close(); b.close();
 });
 
@@ -251,13 +251,13 @@ test('the police over the line: join, go on duty, the wanted list comes with the
   r.send({ t: 'law', a: 'surrender' }); await r.next('lawhands');
   c.send({ t: 'p', x: 101.5, y: 0, z: 100, r: 0, a: 'i', s: 0, v: '', q: 0 }); await new Promise(res => setTimeout(res, 250));
   c.send({ t: 'law', a: 'arrest', i: rme.id }); assert.equal((await r.next('arrested')).by, 'Officer_Ojo');
-  assert.equal((await c.next('arrestok')).reward, 3000);
+  assert.equal((await c.next('arrestok')).reward, 30000);
   // wanted again: this time he settles the officer (the money moves on the server)
-  r.send({ t: '$', d: 5000, s: 1 }); const r0 = (await r.next('$')).n;
+  r.send({ t: '$', d: 50000, s: 1 }); const r0 = (await r.next('$')).n;
   r.send({ t: 'law', a: 'stars', n: 1 }); await c.next(m => m.t === 'wanted' && m.l.some(x => x[1] === 'Robber_Tee'), 5000);
-  r.send({ t: 'law', a: 'settle', i: cme.id, n: 2000 }); const rr = await r.next(m => (m.t === 'err' || m.t === 'ok') && m.w === 'law'); assert.match(rr.m, /You offered/, rr.m); const ask = await c.next('settleask'); assert.equal(ask.amt, 2000);
-  c.send({ t: 'law', a: 'settleok', i: ask.i }); const st = await r.next('settled'); assert.equal(st.amt, 2000);
-  await r.next(m => m.t === '$' && m.n === r0 - 2000, 5000);   // he paid
+  r.send({ t: 'law', a: 'settle', i: cme.id, n: 20000 }); const rr = await r.next(m => (m.t === 'err' || m.t === 'ok') && m.w === 'law'); assert.match(rr.m, /You offered/, rr.m); const ask = await c.next('settleask'); assert.equal(ask.amt, 20000);
+  c.send({ t: 'law', a: 'settleok', i: ask.i }); const st = await r.next('settled'); assert.equal(st.amt, 20000);
+  await r.next(m => m.t === '$' && m.n === r0 - 20000, 5000);   // he paid
   void cme; c.close(); r.close();
 });
 
@@ -285,13 +285,13 @@ test('the bank over the line: an account at sign-in, whose account, a transfer a
   const [a] = await account('Bank_Ada'); const [b] = await account('Bank_Tunde');
   a.send({ t: 'bk', a: 'me' }); const A = (await a.next('bk')).me; b.send({ t: 'bk', a: 'me' }); const B = (await b.next('bk')).me;
   assert.match(A.acct, /^\d{10}$/); assert.notEqual(A.acct, B.acct); assert.equal(B.name, 'Bank_Tunde');
-  a.send({ t: '$', d: 20000, s: 1 }); await a.next(m => m.t === '$' && m.n === 20000);
+  a.send({ t: '$', d: 200000, s: 1 }); await a.next(m => m.t === '$' && m.n === 200000);
   a.send({ t: 'bk', a: 'name', acct: B.acct, bank: B.bank }); assert.equal((await a.next('bkname')).name, 'Bank_Tunde');
-  a.send({ t: 'bk', a: 'send', acct: B.acct, bank: B.bank, n: 5000, note: 'chop money', q: 'test-0001' });
-  const s = await a.next('bksent'); const fee = A.bank === B.bank ? 0 : 10; assert.equal(s.tx.d, -5000); assert.equal(s.tx.fee, fee);
-  assert.equal((await a.next(m => m.t === '$' && m.n === 15000 - fee)).n, 15000 - fee);
-  assert.equal((await b.next(m => m.t === '$' && m.n === 5000)).n, 5000);
-  assert.match((await b.next('note')).m, /Credit alert! ₦5,000 from Bank_Ada/); assert.equal((await b.next('bktx')).tx.note, 'chop money');
+  a.send({ t: 'bk', a: 'send', acct: B.acct, bank: B.bank, n: 50000, note: 'chop money', q: 'test-0001' });
+  const s = await a.next('bksent'); const fee = A.bank === B.bank ? 0 : 100; assert.equal(s.tx.d, -50000); assert.equal(s.tx.fee, fee);
+  assert.equal((await a.next(m => m.t === '$' && m.n === 150000 - fee)).n, 150000 - fee);
+  assert.equal((await b.next(m => m.t === '$' && m.n === 50000)).n, 50000);
+  assert.match((await b.next('note')).m, /Credit alert! ₦50,000 from Bank_Ada/); assert.equal((await b.next('bktx')).tx.note, 'chop money');
   a.close(); b.close();
 });
 
@@ -300,13 +300,13 @@ test('the oga takes a part of the work money of his hustle near him, nothing fro
   o.send({ t: 'life', d: { job: 'okada', jp: { okada: 170 }, t: Date.now() } }); b.send({ t: 'life', d: { job: 'okada', jp: { okada: 3 }, t: Date.now() } }); f.send({ t: 'life', d: { job: 'okada', jp: { okada: 1 }, t: Date.now() } });
   o.send({ t: 'p', x: 100, y: 0, z: 100, r: 0, a: 'i', s: 0, v: '', q: 0 }); b.send({ t: 'p', x: 300, y: 0, z: 100, r: 0, a: 'i', s: 0, v: '', q: 0 }); f.send({ t: 'p', x: 1500, y: 0, z: 100, r: 0, a: 'i', s: 0, v: '', q: 0 });
   await new Promise(r => setTimeout(r, 300));
-  b.send({ t: '$', d: 1000, s: 1, j: 'okada' });
-  const cut = await b.next('oga'); assert.deepEqual([cut.n, cut.c], ['ogaman', 100]);
-  assert.equal((await b.next(m => m.t === '$' && m.s === 1)).n, 900);
-  const got = await o.next('ogaget'); assert.deepEqual([got.n, got.c], ['okadaboy', 100]);
-  b.send({ t: '$', d: 1000, s: 2 }); assert.equal((await b.next(m => m.t === '$' && m.s === 2)).n, 1900, 'money that is not from the work: no cut');
-  f.send({ t: '$', d: 1000, s: 1, j: 'okada' }); assert.equal((await f.next(m => m.t === '$' && m.s === 1)).n, 1000, 'too far from the oga: no cut');
-  o.send({ t: '$', d: 1000, s: 5, j: 'okada' }); assert.equal(o.got.some(m => m.t === 'oga'), false, 'the oga pays nobody');
+  b.send({ t: '$', d: 10000, s: 1, j: 'okada' });
+  const cut = await b.next('oga'); assert.deepEqual([cut.n, cut.c], ['ogaman', 1000]);
+  assert.equal((await b.next(m => m.t === '$' && m.s === 1)).n, 9000);
+  const got = await o.next('ogaget'); assert.deepEqual([got.n, got.c], ['okadaboy', 1000]);
+  b.send({ t: '$', d: 10000, s: 2 }); assert.equal((await b.next(m => m.t === '$' && m.s === 2)).n, 19000, 'money that is not from the work: no cut');
+  f.send({ t: '$', d: 10000, s: 1, j: 'okada' }); assert.equal((await f.next(m => m.t === '$' && m.s === 1)).n, 10000, 'too far from the oga: no cut');
+  o.send({ t: '$', d: 10000, s: 5, j: 'okada' }); assert.equal(o.got.some(m => m.t === 'oga'), false, 'the oga pays nobody');
   o.close(); b.close(); f.close();
 });
 
@@ -354,16 +354,16 @@ test('romance between players: 18+ only, opt-in, ask/accept, kiss seen by people
 
 test('bank loan: take one, the work cut pays it back, repay from the app, one at a time', async () => {
   const [c] = await account('loan_lady', 'secret77', { look: { c: 'p_dayo', g: 'f' } });
-  c.send({ t: 'bk', a: 'me' }); const bk = await c.next('bk'); assert.deepEqual(bk.rules.loan, [100000, 250000, 500000]); assert.equal(bk.loan, null);
-  c.send({ t: 'bk', a: 'loan', n: 7000 }); assert.match((await c.next(m => m.t === 'err' && m.w === 'bk')).m, /100,000/);
-  c.send({ t: 'bk', a: 'loan', n: 100000 }); const tk = await c.next('bkloan'); assert.equal(tk.k, 'take'); assert.equal(tk.loan.left, 120000);
-  assert.equal((await c.next(m => m.t === '$' && m.n === 100000)).n, 100000);
-  c.send({ t: 'bk', a: 'loan', n: 100000 }); assert.match((await c.next(m => m.t === 'err' && m.w === 'bk')).m, /still owe/);
+  c.send({ t: 'bk', a: 'me' }); const bk = await c.next('bk'); assert.deepEqual(bk.rules.loan, [1000000, 2500000, 5000000]); assert.equal(bk.loan, null);
+  c.send({ t: 'bk', a: 'loan', n: 70000 }); assert.match((await c.next(m => m.t === 'err' && m.w === 'bk')).m, /1,000,000/);
+  c.send({ t: 'bk', a: 'loan', n: 1000000 }); const tk = await c.next('bkloan'); assert.equal(tk.k, 'take'); assert.equal(tk.loan.left, 1200000);
+  assert.equal((await c.next(m => m.t === '$' && m.n === 1000000)).n, 1000000);
+  c.send({ t: 'bk', a: 'loan', n: 1000000 }); assert.match((await c.next(m => m.t === 'err' && m.w === 'bk')).m, /still owe/);
   c.send({ t: 'p', x: 50, y: 0, z: 50, r: 0, a: 'i', s: 0, v: '', q: 0 });
-  c.send({ t: '$', d: 2000, s: 1, j: 'okada' }); const cut = await c.next(m => m.t === 'bkloan' && m.k === 'work'); assert.equal(cut.n, 300); assert.equal(cut.loan.left, 119700);
-  c.send({ t: 'bk', a: 'repay', n: 1700 }); const p1 = await c.next(m => m.t === 'bkloan' && m.k === 'pay'); assert.equal(p1.loan.left, 118000); await c.next(m => m.t === 'ok' && m.w === 'bk');
-  c.send({ t: 'bk', a: 'repay', n: 'all' }); const ok = await c.next(m => m.t === 'ok' && m.w === 'bk'); assert.match(ok.m, /still owe ₦18,000/);   // (₦100,000 on hand: not enough for all)
-  c.send({ t: 'bk', a: 'me' }); const b2 = await c.next(m => m.t === 'bk' && m.loan && m.loan.paid > 0); assert.equal(b2.loan.left, 18000); assert.equal(b2.loan.paid, 102000);
+  c.send({ t: '$', d: 20000, s: 1, j: 'okada' }); const cut = await c.next(m => m.t === 'bkloan' && m.k === 'work'); assert.equal(cut.n, 3000); assert.equal(cut.loan.left, 1197000);
+  c.send({ t: 'bk', a: 'repay', n: 17000 }); const p1 = await c.next(m => m.t === 'bkloan' && m.k === 'pay'); assert.equal(p1.loan.left, 1180000); await c.next(m => m.t === 'ok' && m.w === 'bk');
+  c.send({ t: 'bk', a: 'repay', n: 'all' }); const ok = await c.next(m => m.t === 'ok' && m.w === 'bk'); assert.match(ok.m, /still owe ₦180,000/);   // (₦1,000,000 on hand: not enough for all)
+  c.send({ t: 'bk', a: 'me' }); const b2 = await c.next(m => m.t === 'bk' && m.loan && m.loan.paid > 0); assert.equal(b2.loan.left, 180000); assert.equal(b2.loan.paid, 1020000);
   c.close();
 });
 
@@ -373,16 +373,16 @@ test('yahoo: men only, the fee, lessons one a day, graduation money, cash-outs, 
   for (const c of [a, f, b]) c.send({ t: 'p', x: 10, y: 0, z: 10, r: 0, a: 'i', s: 0, v: '', q: 0 });
   await new Promise(r => setTimeout(r, 300));
   f.send({ t: 'yh', a: 'start' }); assert.match((await f.next(m => m.t === 'err' && m.w === 'yh')).m, /for men/);
-  a.send({ t: 'yh', a: 'start' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'yh')).m, /200,000/);
-  a.send({ t: '$', d: 250000, s: 1 }); await a.next('$');
+  a.send({ t: 'yh', a: 'start' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'yh')).m, /2,000,000/);
+  a.send({ t: '$', d: 2500000, s: 1 }); await a.next('$');
   a.send({ t: 'yh', a: 'start' }); const st = await a.next(m => m.t === 'yhme' && m.m.st === 'learn'); assert.equal(st.m.days, 0);
   a.send({ t: 'yh', a: 'lesson' }); assert.equal((await a.next(m => m.t === 'yhme' && m.m.days === 1)).m.st, 'learn');
   a.send({ t: 'yh', a: 'lesson' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'yh')).m, /tomorrow/);
   a.send({ t: 'yh', a: 'cash' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'yh')).m, /never graduate/);
   // the EFCC get him while learning: the money goes, custody; a friend bails him
-  a.send({ t: 'yh', a: 'caught' }); const c = await a.next('yhcaught'); assert.equal(c.n, 50000); assert.equal((await a.next(m => m.t === '$' && m.n === 0)).n, 0);
-  b.send({ t: 'yh', a: 'bail', n: 'yahoo_a' }); assert.match((await b.next(m => m.t === 'err' && m.w === 'yh')).m, /200,000/);
-  b.send({ t: '$', d: 250000, s: 1 }); await b.next('$');
+  a.send({ t: 'yh', a: 'caught' }); const c = await a.next('yhcaught'); assert.equal(c.n, 500000); assert.equal((await a.next(m => m.t === '$' && m.n === 0)).n, 0);
+  b.send({ t: 'yh', a: 'bail', n: 'yahoo_a' }); assert.match((await b.next(m => m.t === 'err' && m.w === 'yh')).m, /2,000,000/);
+  b.send({ t: '$', d: 2500000, s: 1 }); await b.next('$');
   b.send({ t: 'yh', a: 'bail', n: 'yahoo_a' }); assert.equal((await a.next('yhbail')).n, 'yahoo_b'); assert.match((await b.next(m => m.t === 'ok' && m.w === 'yh')).m, /free/);
   for (const c of [a, f, b]) c.close();
 });
@@ -401,7 +401,7 @@ test('politics: the tax purse, declaring for a seat, voting on the day, the coun
   b.send({ t: 'pol', a: 'declare', seat: 'c_mushin' }); assert.match((await b.next(m => m.t === 'err' && m.w === 'pol')).m, /higher rank/);
   a.send({ t: 'pol', a: 'declare', seat: 'iya' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'pol')).m, /for women/);
   a.send({ t: '$', d: 1000, s: 7, j: 'water' }); await a.next('$'); m = await st(a); assert.equal(m.market, 50, 'the market levy on pure water money'); assert.equal(m.seats.length, 10);
-  a.send({ t: '$', d: 60000, s: 2 }); await a.next('$');
+  a.send({ t: '$', d: 600000, s: 2 }); await a.next('$');
   a.send({ t: 'pol', a: 'declare', seat: 'c_mushin' }); assert.match((await a.next(m => m.t === 'ok' && m.w === 'pol')).m, /on the ballot/); assert.match((await c.next('note')).m, /running for Councillor, Mushin/);
   a.send({ t: 'pol', a: 'vote', seat: 'c_mushin', c: 'pol_a' }); assert.match((await a.next(m => m.t === 'err' && m.w === 'pol')).m, /Saturday/);
   await until(a, 'vote', 2000);
@@ -413,10 +413,10 @@ test('politics: the tax purse, declaring for a seat, voting on the day, the coun
   for (const x of [a, b, c]) x.close();
 });
 
-test('bandit convoy reward: ₦1,000,000 once, then not again so soon', async () => {
+test('bandit convoy reward: ₦3,000,000 once, then not again so soon', async () => {
   const [a] = await account('bnd_a', 'secret77', { look: { c: 'p_dayo', g: 'm' } });
   a.send({ t: '$', d: -1000000000, s: 1 }); await a.next(m => m.t === '$' && m.n === 0);
-  a.send({ t: 'bnd' }); assert.equal((await a.next(m => m.t === '$' && m.n > 0)).n, 1000000);
+  a.send({ t: 'bnd' }); assert.equal((await a.next(m => m.t === '$' && m.n > 0)).n, 3000000);
   a.send({ t: 'bnd' }); assert.match((await a.next('note')).m, /processed/);
   a.close();
 });
@@ -493,7 +493,7 @@ test('visits: invite a friend, knock at the gate, the owner\'s furniture, an ope
   a.send({ t: 'vs', a: 'inv', u: 'Vs_Bisi', h: H }); await b.next(m => m.t === 'vs' && m.inv.length && m.inv[0].hm === 1);
   const life = { v: 1, home: 'tent', est: ['A05'], pos: { x: 1, z: 2, r: 0, t: 5, st: 0, car: 0, hp: 60, in: { k: 'est:A05:f1', n: '', x: 2.5, z: -3, r: 1 } } }; a.send({ t: 'life', d: life }); await wait(150);
   a.close(); await b.next(m => m.t === 'frme' && m.f.some(f => f.n === 'Vs_Ada' && !f.on)); b.got.length = 0; b.send({ t: 'vs', a: 'list' }); const w1 = await b.next('vs'); assert.equal(w1.inv.length, 1); assert.equal(w1.inv[0].hm, 1);
-  const a2 = client(); await a2.open; a2.send({ t: 'hi', v: 1, tok: aMe.tok }); const me2 = await a2.next('me'); assert.deepEqual(me2.life.pos.in, life.pos.in); assert.equal(me2.life.pos.hp, 60);
+  const a2 = client(); await a2.open; a2.send({ t: 'hi', v: PROTO, tok: aMe.tok }); const me2 = await a2.next('me'); assert.deepEqual(me2.life.pos.in, life.pos.in); assert.equal(me2.life.pos.hp, 60);
   b.got.length = 0; b.send({ t: 'vs', a: 'list' }); assert.equal((await b.next('vs')).inv[0].hm, 1); b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); await b.next(m => m.t === 'vslook' && !m.no); a = a2;
   // no more friends: no more invitation
   a.send({ t: 'fr', a: 'rm', u: 'Vs_Bisi' }); await b.next(m => m.t === 'vs' && !m.inv.length);

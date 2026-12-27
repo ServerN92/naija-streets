@@ -1,7 +1,7 @@
 /* ================= The motor park union (online) =================
    Mushin Motor Park has a union office now (built in Blender, tools/blender_park.py): the union's board on its veranda
    with the chairman's name, the secretary at his ticket table, the chairman's corner under a big umbrella, and the fare
-   board by the yard. Sign in online and join the union at the secretary's table (₦5,000): you wear the orange vest
+   board by the yard. Sign in online and join the union at the secretary's table (₦50,000): you wear the orange vest
    and you are an agbero. Every danfo that loads in a bay pays a ticket; the first agbero standing by it collects it
    (E) and keeps half, more as their respect grows (40: senior agbero, 120: head agbero). The rest is the chairman's
    return. The chairman (in the green vest and the aso-oke fila) sets the ticket price, pays his boys, sacks agberos.
@@ -168,7 +168,7 @@ export function createPark(api) {
       for (const id of [...ST.loads.keys()]) if (!seen.has(id)) { ST.loads.delete(id); dropMarker(id); }
     }
     else if (m.t === 'pkt') (api.ev && api.ev('ticket')), api.toast(`Driver: "${['Take your ticket, abeg make I go.', 'Oya take. Na ' + m.route + ' I dey go.', 'Agbero, no vex, take am.'][m.id % 3]}" +${naira(m.got)} for you · ${naira(m.ret)} to ${m.chair}.`, 3);
-    else if (m.t === 'pkst') { if (api.street) api.street(m); if (api.ev) api.ev('ticket'); api.toast(`Conductor: "${['Oya take your ticket.', 'Agbero, take am, abeg make we go.', 'Na ₦200 be this. Oya.'][m.n % 3]}" +${naira(m.got)} for you${m.held ? ` · ${naira(m.held)} for ${m.chair} at the end of the day` : ''} · ${m.n}/${m.max} today.`, 3.4); }
+    else if (m.t === 'pkst') { if (api.street) api.street(m); if (api.ev) api.ev('ticket'); api.toast(`Conductor: "${['Oya take your ticket.', 'Agbero, take am, abeg make we go.', 'Na ₦2,000 be this. Oya.'][m.n % 3]}" +${naira(m.got)} for you${m.held ? ` · ${naira(m.held)} for ${m.chair} at the end of the day` : ''} · ${m.n}/${m.max} today.`, 3.4); }
     else if (m.t === 'pkf') { ST.fight = m.f; if (m.end) { ST.end = m.end; ST.fight = null; api.crewEnd(m.end.win); } }
     else if ((m.t === 'err' || m.t === 'ok') && m.w === 'pk') { ST.said = m.m; api.toast(m.m, 3.2); if (api.menuOpen() && MENU) setTimeout(refresh, 60); }
   }

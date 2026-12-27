@@ -10,22 +10,24 @@ import { createCbn } from './cbn.js';
 import { createLove, LOVE } from './love.js';
 import { createYahoo } from './yahoo.js';
 import { createPolitics, POL } from './politics.js';
+import { createRich } from './rich.js';
 import { createFriends } from './friends.js';
 import { createVisits, roomBase } from './visit.js';
 import { createRooms, pubOf } from './rooms.js';
 import { lifeOk, credCap, rankOf, jobBadge } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
 
-export const PROTO = 1;
+export const PROTO = 2;
 const TICK = 100;                 // ms between world updates
 const SEE = 160, CELL = 160;      // you see people this far away (m); grid cell size
 const MAX_SEEN = 30;              // the nearest 30 at most
 const NEAR_CHAT = 60;             // "near" chat reaches this far (m)
-const START_MAX = 50000;          // money you can bring from playing as a guest, when you make an account
-const START_CASH = 5000;          // what a new life starts with (under the bridge)
-const EARN_CAP = 250000, EARN_RATE = 150;
-export const BND_PAY = 1000000; let BND_GAP = 8 * 60e3;   // the bandit-convoy reward and how often one player can get it
-export function tuneBnd(gapMs) { if (gapMs >= 0) BND_GAP = gapMs; }   // money from the game itself: ₦250k at once, then ₦150 a second (₦540k an hour)
+const START_MAX = 500000;          // money you can bring from playing as a guest, when you make an account
+const START_CASH = 10000;          // what a new life starts with (under the bridge)
+const CASH_MAX = 1e14, whole = n => Math.trunc(+n) || 0;   // whole naira, exact far past a trillion (never | 0: that cuts at 2.1 billion)
+const EARN_CAP = 2500000, EARN_RATE = 1500;
+export const BND_PAY = 3000000; let BND_GAP = 8 * 60e3;   // the bandit-convoy reward and how often one player can get it
+export function tuneBnd(gapMs) { if (gapMs >= 0) BND_GAP = gapMs; }   // money from the game itself: ₦2.5m at once, then ₦1,500 a second (₦5.4m an hour)
 const SESSION_DAYS = 90;
 const LOOK_IDS = /^p_[a-z]{2,10}$/;
 const r2 = n => Math.round(n * 100) / 100, r3 = n => Math.round(n * 1000) / 1000;
@@ -79,7 +81,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function credit(uid, n, why, note) {
     const C = online.get(uid);
     if (C && C.user) { give(C, n, why); if (note) send(C, { t: 'note', m: note }); return; }
-    const u = db.userById(uid); if (!u) return; const t = now(); db.setCash(uid, (u.cash | 0) + n, t); db.log(uid, t, n, 0, (u.cash | 0) + n, why);
+    const u = db.userById(uid); if (!u) return; const t = now(); const had = whole(u.cash); db.setCash(uid, had + n, t); db.log(uid, t, n, 0, had + n, why);
   }
   const findUser = name => { const u = db.user(String(name || '')); return u && !u.banned ? { id: u.id, name: u.name } : null; };
   const note = (uid, m) => { const C = online.get(uid); if (C && C.user) send(C, { t: 'note', m }); };
@@ -101,6 +103,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   const love = createLove({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m) } });
   const yahoo = createYahoo({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, byName: n => { for (const D of online.values()) if (D.user && D.user.name.toLowerCase() === String(n || '').toLowerCase()) return D; return null; } } });
   const politics = createPolitics({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
+  // how rich each player is, the money titles, the rich list
+  const rich = createRich({ db, now, log, ctx: { online, send: (C, o) => send(C, o), bizWorth: uid => biz.worthOf(uid), broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
   const friends = createFriends({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m),
     unfriend: (a, b) => { visits.unfriend(a, b); for (const uid of [a, b]) { const C = online.get(uid); if (C && C.p && C.p.rd) { const D = byPid(C.p.rd); if (D && D.user && (D.user.id === a || D.user.id === b)) { C.p.rd = 0; C.p.ver++; } } } } } });
   const visits = createVisits({ now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), are: (a, b) => friends.are(a, b), user: n => db.user(n), life: uid => db.lifeGet(uid), clean: cleanChat } });
@@ -133,7 +137,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     if (C.user && C.user.id !== u.id) leaveWorld(C);
     C.user = { id: u.id, name: u.name, email: u.email || '' };
     const fresh = db.userById(u.id) || u;   // read again: the phone that was just signed out has saved its money by now
-    C.cash = fresh.cash | 0; C.dsum = 0; C.held = 0; C.dirty = false; C.earn = new Bucket(EARN_CAP, EARN_RATE); C.cseq = 0;
+    C.cash = whole(fresh.cash); C.dsum = 0; C.held = 0; C.dirty = false; C.earn = new Bucket(EARN_CAP, EARN_RATE); C.cseq = 0;
     C.tok = tok; C.th = tokenHash(tok);
     online.set(u.id, C);
     const look = parseLook(u.look);
@@ -143,12 +147,12 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const life = db.lifeGet(u.id);
     if (life) { C.p.rk = rankOf(life.cr); C.p.jb = jobBadge(life); C.p.sm = life.dirt >= 1 ? 1 : 0; }
     send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, ...counts() });
-    biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C);
+    biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C);
     log('in', u.name, online.size);
   }
   function leaveWorld(C) {
     if (!C.user) return;
-    flushCash(C);
+    flushCash(C); rich.look(C); rich.save(C);
     const uid = C.user.id, nm = C.user.name, hm = (C.p && C.p.hm) || ''; let gone = false;
     if (online.get(uid) === C) { online.delete(uid); gone = true; }
     C.user = null; if (gone) { friends.bye(uid); visits.bye(uid, nm, hm); } C.p = null; C.seen = null;
@@ -285,14 +289,14 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     return cut;
   }
   const lastPay = new Map();   // account -> the last money message taken {e: that page's id, s: its number}, so a resend after a lost line is not counted twice
-  const TOK_CAP = 5e6, tokBk = new Map();   // account -> what second-hand sales may still pay today
+  const TOK_CAP = 5e7, tokBk = new Map();   // account -> what second-hand sales may still pay today
   function cash(C, m) {
-    if (!Number.isInteger(m.d) || m.d > 5e6 || m.d < -1e10 || !m.d) return;   // spending may be big (a house in an estate, a whole estate)
+    if (!Number.isInteger(m.d) || m.d > 5e7 || m.d < -1e12 || !m.d) return;   // spending may be big (a house in an estate, a whole estate)
     const seq = Number.isInteger(m.s) ? m.s : 0, ep = typeof m.e === 'string' ? m.e.slice(0, 16) : '';
     const L0 = lastPay.get(C.user.id);
     if (ep && L0 && L0.e === ep && seq <= L0.s) return send(C, { t: '$', n: C.cash, s: L0.s });
     if (ep) lastPay.set(C.user.id, { e: ep, s: seq });
-    if (m.d < 0) C.cash = Math.max(0, C.cash + m.d);
+    if (m.d < 0) { rich.paid(C, Math.min(C.cash, -m.d)); C.cash = Math.max(0, C.cash + m.d); }
     else if (m.j === 'tok') {   // furniture sold second-hand on Tokunbo Market: its own allowance (one big piece is more than the street allowance), no oga, no tax
       let b = tokBk.get(C.user.id); if (!b) tokBk.set(C.user.id, b = new Bucket(TOK_CAP, TOK_CAP / 86400)); const g = b.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g);
     } else { const g = C.earn.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g); if (typeof m.j === 'string' && g > 0) { ogaCut(C, g, m.j.slice(0, 16)); bank.loanCut(C, g); politics.tax(C, g, m.j.slice(0, 16)); } }
@@ -338,7 +342,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function pk(C, m) { C.pkLim = C.pkLim || new Bucket(10, 2); if (!C.pkLim.take()) return; if (typeof m.a === 'string') park.handle(C, m); }
   function hit(C, m) { C.hitLim = C.hitLim || new Bucket(8, 4); if (!C.hitLim.take()) return; pvp.hit(C, m); }
   function lawMsg(C, m) { C.lawLim = C.lawLim || new Bucket(10, 2); if (!C.lawLim.take()) return; if (typeof m.a === 'string') law.handle(C, m); }
-  // the bandit convoy stopped (all eight down): ₦1,000,000 from the state, at most once in BND_GAP for a player
+  // the bandit convoy stopped (all eight down): ₦3,000,000 from the state, at most once in BND_GAP for a player
   const bndLast = new Map();
   function bnd(C) { const t = now(), L = bndLast.get(C.user.id) || 0; if (t - L < BND_GAP) return send(C, { t: 'note', m: 'The reward for the bandits is still being processed.' });
     bndLast.set(C.user.id, t); give(C, BND_PAY, 'bandits'); log('bandits', C.user.name, BND_PAY); }
@@ -349,7 +353,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function fr(C, m) { C.frLim = C.frLim || new Bucket(10, 1); if (!C.frLim.take()) return err(C, 'fr', 'Slow down small.'); if (typeof m.a === 'string') friends.handle(C, m); }
   function vs(C, m) { C.vsLim = C.vsLim || new Bucket(12, 1); if (!C.vsLim.take()) return; if (typeof m.a === 'string') visits.handle(C, m); }
   function bk(C, m) { C.bkLim = C.bkLim || new Bucket(10, 2); if (!C.bkLim.take()) return; if (typeof m.a === 'string') bank.handle(C, m); }
-  const IN = { p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
+  function rch(C, m) { C.rchLim = C.rchLim || new Bucket(8, 1); if (!C.rchLim.take()) return; rich.handle(C, m); }
+  const IN = { rich: rch, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
   const SLOW = new Set(['hi', 'reg', 'login', 'forgot', 'reset', 'pw', 'del']);   // these wait on password hashing: one at a time
   function join(ws, ip) {
     const C = { ws, ip, user: null, p: null, seen: null, msgs: new Bucket(60, 30), bad: 0, t0: now(), busy: false };
@@ -402,7 +407,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {
         ids.add(Q.id); let s = S.get(Q.id);
-        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
+        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0 }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
         if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q, Q.rd | 0, Q.in || '']); s.v = Q.ver; }
       }
       for (const id of S.keys()) if (!ids.has(id)) { l.push(id); S.delete(id); }
@@ -412,7 +417,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function slow() {   // every 5 s: the count of players, money to disk, dead lines
     const t = now();
     { lastCount = online.size; const o = JSON.stringify({ t: 'n', ...counts() }); for (const C of conns) if (C.ws.open) C.ws.send(o); }
-    for (const C of online.values()) flushCash(C); visits.tick();
+    for (const C of online.values()) flushCash(C); rich.tick(); visits.tick();
     for (const C of conns) if (!C.user && t - C.t0 > 10 * 60e3) C.ws.close(1000, 'idle');
   }
   function pings() { for (const C of conns) { if (!C.ws.alive) { C.ws.close(1001, 'no answer'); continue; } C.ws.ping(); } }
@@ -437,8 +442,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     // the owner moves money: by a difference (give or seize) or to a set figure; works for players online or not
     setCash(uid, { delta, set, why }) {
       const C = online.get(uid), u = db.userById(uid); if (!u) return null;
-      const cur = C && C.user ? C.cash : (u.cash | 0);
-      const next = Math.max(0, Math.min(2e9, set != null ? Math.round(set) : cur + Math.round(delta || 0))), d = next - cur;
+      const cur = C && C.user ? C.cash : whole(u.cash);
+      const next = Math.max(0, Math.min(CASH_MAX, set != null ? Math.round(set) : cur + Math.round(delta || 0))), d = next - cur;
       if (!d) return cur;
       const t = now();
       if (C && C.user) { flushCash(C); C.cash = next; db.setCash(uid, next, t); db.log(uid, t, d, 0, next, why); send(C, { t: '$', n: next, s: C.cseq }); send(C, { t: 'note', m: d > 0 ? `₦${d.toLocaleString('en-NG')} came into your pocket.` : `₦${(-d).toLocaleString('en-NG')} was taken from your pocket.` }); }

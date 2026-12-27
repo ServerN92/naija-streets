@@ -27,7 +27,7 @@ test('check digit: the right number at the right bank, a typo or the wrong bank 
   assert.equal(validAcct('gidi', a), true);
   assert.equal(validAcct('gidi', a.slice(0, 9) + ((+a[9] + 1) % 10)), false);
   assert.equal(validAcct('gidi', '12345678'), false);
-  assert.equal(feeOf(5000, false), 10); assert.equal(feeOf(5001, false), 25); assert.equal(feeOf(60000, false), 50); assert.equal(feeOf(60000, true), 0);
+  assert.equal(feeOf(50000, false), 100); assert.equal(feeOf(50001, false), 250); assert.equal(feeOf(600000, false), 500); assert.equal(feeOf(600000, true), 0);
 });
 
 test('everybody gets an account: the ones already playing at start, new ones when they first sign in; numbers are unique', () => {
@@ -72,12 +72,12 @@ test('transfers that must fail: too little, too much, no money, your own account
   assert.equal(T.db.userById(bayo.user.id).cash, 1000);   // Bayo was not online: it is in his account for when he comes
 });
 
-test('limits: 20 sends an hour, ₦1,000,000 a day', () => {
-  const T = setup(), ada = T.mk('Ada', 5000000), tunde = T.mk('Tunde', 0); const B = T.bank(); B.account(ada.user.id); const Tn = B.account(tunde.user.id);
+test('limits: 20 sends an hour, ₦50,000,000 a day', () => {
+  const T = setup(), ada = T.mk('Ada', 300000000), tunde = T.mk('Tunde', 0); const B = T.bank(); B.account(ada.user.id); const Tn = B.account(tunde.user.id);
   for (let i = 0; i < 20; i++) B.handle(ada, { a: 'send', acct: Tn.acct, bank: Tn.bank, n: 1000 });
   B.handle(ada, { a: 'send', acct: Tn.acct, bank: Tn.bank, n: 1000 }); assert.match(T.last('Ada', 'err').m, /this hour/);
-  T.adv(3700); for (let i = 0; i < 5; i++) B.handle(ada, { a: 'send', acct: Tn.acct, bank: Tn.bank, n: 200000 });
-  assert.match(T.last('Ada', 'err').m, /daily limit/); assert.equal(tunde.cash, 20 * 1000 + 4 * 200000);
+  T.adv(3700); for (let i = 0; i < 5; i++) B.handle(ada, { a: 'send', acct: Tn.acct, bank: Tn.bank, n: 10000000 });
+  assert.match(T.last('Ada', 'err').m, /daily limit/); assert.equal(tunde.cash, 20 * 1000 + 4 * 10000000);
 });
 
 test('the union returns show on both histories and do not count against your own sends', () => {

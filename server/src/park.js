@@ -16,12 +16,12 @@ const gameDay = t => Math.floor(t / (DAY_MINUTES * 60000));   // a game day: 2 r
 const naira = n => '₦' + Math.round(n).toLocaleString('en-NG');
 const dayKey = t => new Date(t + 3600e3).toISOString().slice(0, 10);   // the day in Lagos (UTC+1)
 export const PARK = {
-  join: 5000,                          // the union's registration
-  price: 300, priceMin: 200, priceMax: 600, priceStep: 50,   // the ticket each danfo pays
+  join: 50000,                          // the union's registration
+  price: 3000, priceMin: 2000, priceMax: 6000, priceStep: 500,   // the ticket each danfo pays
   share: [.5, .6, .7],                 // the agbero's part by rank; the rest is the chairman's return
   npcCut: .25,                         // the chairman's part of a ticket the street touts collected
   ranks: [[0, 'Agbero'], [40, 'Senior agbero'], [120, 'Head agbero']],
-  boyFight: 3000, boyDay: 6000, maxBoys: 12, minBoys: 2, npcBoys: 6,
+  boyFight: 30000, boyDay: 60000, maxBoys: 12, minBoys: 2, npcBoys: 6,
   every: 30 * 60e3,                    // the park meeting
   fightMax: 180e3, declBefore: 60e3,
   load: [20e3, 34e3], window: 22e3,    // a danfo starts loading every 20 to 34 s; its ticket can be collected for 22 s
@@ -30,7 +30,7 @@ export const PARK = {
   // on the road: agberos stop the danfos at the bus stops for the day's ticket (once a game day for each danfo). Half is the
   // boy's at once; the oga's half is kept aside and goes to the chairman's bank account at the end of the game day, with what
   // the chairman's paid crew brought in from the bus stops
-  street: 200, streetShare: .5, streetMax: 40, streetGap: 6e3, crewStreet: 1000,
+  street: 2000, streetShare: .5, streetMax: 40, streetGap: 6e3, crewStreet: 10000,
 };
 // for testing on a developer's machine only: a quick meeting and low ranks (never set on the real server)
 export function tune(env) {
@@ -48,13 +48,13 @@ export const SITE = {
 };
 const ROUTES = ['Oshodi', 'Yaba', 'Ojota', 'Ikeja', 'Ojuelegba', 'Costain', 'Oyingbo'];
 export const rankOf = rp => rp >= PARK.ranks[2][0] ? 2 : rp >= PARK.ranks[1][0] ? 1 : 0;
-const freshPark = () => ({ chair: null, cname: '', price: PARK.price, crew: 0, crewUntil: 0, since: 0, decl: null, day: { k: '', tk: 0, ret: 0, npc: 0 }, sacks: { k: '', n: 0 }, last: null, wins: 0, owe: 0, street: { d: -1, by: {} }, lastStreet: null });
+const freshPark = () => ({ x10: 1, chair: null, cname: '', price: PARK.price, crew: 0, crewUntil: 0, since: 0, decl: null, day: { k: '', tk: 0, ret: 0, npc: 0 }, sacks: { k: '', n: 0 }, last: null, wins: 0, owe: 0, street: { d: -1, by: {} }, lastStreet: null });
 const freshMember = name => ({ on: 1, name, rp: 0, tk: 0, earned: 0, day: { k: '', tk: 0, earned: 0 }, side: 'c', ban: 0, joined: 0, kos: 0 });
 
 export function createPark({ db, now = () => Date.now(), rand = Math.random, log = () => {}, ctx }) {
   const S = SITE;
   let P = freshPark();
-  const row = db.parkGet(S.id); if (row) { try { P = { ...P, ...JSON.parse(row.data) }; } catch (e) { /* a fresh park */ } }
+  const row = db.parkGet(S.id); if (row) { try { P = { ...P, ...JSON.parse(row.data) }; if (!P.x10) { P.price *= 10; if (P.owe) P.owe *= 10; P.x10 = 1; } } catch (e) { /* a fresh park */ } }
   if (P.chair && !db.userById(P.chair)) Object.assign(P, { chair: null, cname: '', crew: 0, crewUntil: 0 });
   const M = new Map();   // account -> member
   for (const r of db.pmAll(S.id)) { try { M.set(r.uid, { ...freshMember(r.name), ...JSON.parse(r.data), name: r.name }); } catch (e) { /* skip */ } }

@@ -30,9 +30,9 @@ function setup(seed = 7, db = openDb(':memory:'), t0 = Date.UTC(2026, 9, 17, 10,
 }
 
 test('join the union, run to the loading danfo, collect the ticket, the street touts get the ones you miss', () => {
-  const T = setup(), ada = T.mk('Ada', 20000), kola = T.mk('Kola', 20000);
+  const T = setup(), ada = T.mk('Ada', 200000), kola = T.mk('Kola', 200000);
   T.park.handle(ada, { a: 'ticket', id: 1 }); assert.match(T.last('Ada', 'err').m, /Join the park union/);
-  T.park.handle(ada, { a: 'join' }); assert.equal(ada.cash, 20000 - PARK.join); assert.equal(T.badges.get(ada.user.id), 'a');
+  T.park.handle(ada, { a: 'join' }); assert.equal(ada.cash, 200000 - PARK.join); assert.equal(T.badges.get(ada.user.id), 'a');
   T.park.handle(ada, { a: 'join' }); assert.match(T.last('Ada', 'err').m, /already/);
   T.tick(6); const L = T.park.loads(); assert.ok(L.length >= 1, 'a danfo loads');
   const d = L[0];
@@ -40,7 +40,7 @@ test('join the union, run to the loading danfo, collect the ticket, the street t
   T.atBay(ada, d.bay); const c0 = ada.cash;
   T.park.handle(ada, { a: 'ticket', id: d.id });
   assert.equal(ada.cash - c0, PARK.price * PARK.share[0]); assert.equal(T.park.member(ada.user.id).rp, 1);
-  assert.equal(T.last('Ada', 'pkt').got, 150);
+  assert.equal(T.last('Ada', 'pkt').got, 1500);
   T.park.handle(kola, { a: 'join' }); T.atBay(kola, d.bay); T.park.handle(kola, { a: 'ticket', id: d.id }); assert.match(T.last('Kola', 'err').m, /Ada don collect/);
   // in a car: no ticket
   T.tick(25); const d2 = T.park.loads().find(x => !x.by); assert.ok(d2); T.atBay(kola, d2.bay); kola.p.v = 'danfo';
@@ -50,11 +50,11 @@ test('join the union, run to the loading danfo, collect the ticket, the street t
 });
 
 test('a head agbero declares, the meeting comes, the boys fight Chairman Kasali, a new chairman', () => {
-  const T = setup(3), tunde = T.mk('Tunde', 200000), ada = T.mk('Ada', 20000);
+  const T = setup(3), tunde = T.mk('Tunde', 2000000), ada = T.mk('Ada', 200000);
   T.park.handle(tunde, { a: 'join' }); T.park.handle(ada, { a: 'join' });
   T.park.handle(tunde, { a: 'declare', n: 12 }); assert.match(T.last('Tunde', 'err').m, /head agbero/);
   T.park._test.setRp(tunde.user.id, 130);
-  const away = T.mk('Far', 1000, 'away'); T.park.handle(away, { a: 'join' }); assert.match(T.last('Far', 'err').m, /Come to the union office/);
+  const away = T.mk('Far', 10000, 'away'); T.park.handle(away, { a: 'join' }); assert.match(T.last('Far', 'err').m, /Come to the union office/);
   const c0 = tunde.cash; T.park.handle(tunde, { a: 'declare', n: 12 }); assert.equal(c0 - tunde.cash, 12 * PARK.boyFight);
   T.park.handle(ada, { a: 'declare', n: 4 }); assert.match(T.last('Ada', 'err').m, /head agbero/);
   const at = T.park.state.decl.at; assert.ok(at > T.now());
@@ -75,10 +75,10 @@ test('a head agbero declares, the meeting comes, the boys fight Chairman Kasali,
   assert.equal(ada.cash - a0, d.price * .5);
   T.tick(61); assert.ok(tunde.cash - t0 >= d.price * .5, 'the return came to the chairman');
   // the chairman sets the price and pays his boys
-  T.park.handle(tunde, { a: 'price', p: 470 }); assert.equal(T.park.state.price, 450);
-  T.park.handle(tunde, { a: 'price', p: 5000 }); assert.equal(T.park.state.price, PARK.priceMax);
+  T.park.handle(tunde, { a: 'price', p: 4700 }); assert.equal(T.park.state.price, 4500);
+  T.park.handle(tunde, { a: 'price', p: 50000 }); assert.equal(T.park.state.price, PARK.priceMax);
   const c1 = tunde.cash; T.park.handle(tunde, { a: 'boys', n: 8 }); assert.equal(c1 - tunde.cash, 8 * PARK.boyDay); assert.equal(T.park.state.crew, 8);
-  T.park.handle(ada, { a: 'price', p: 200 }); assert.equal(T.park.state.price, PARK.priceMax, 'only the chairman');
+  T.park.handle(ada, { a: 'price', p: 2000 }); assert.equal(T.park.state.price, PARK.priceMax, 'only the chairman');
   // sack
   T.park.handle(tunde, { a: 'sack', uid: ada.user.id }); T.tick(10);
   const d3 = T.park.loads().find(x => !x.by) || (T.tick(30), T.park.loads().find(x => !x.by)); T.atBay(ada, d3.bay); T.park.handle(ada, { a: 'ticket', id: d3.id }); assert.match(T.last('Ada', 'err').m, /sack/);
@@ -86,7 +86,7 @@ test('a head agbero declares, the meeting comes, the boys fight Chairman Kasali,
 
 test('the chairman holds the park when the challenger brings too few boys; it all survives a restart', () => {
   const db = openDb(':memory:');
-  let T = setup(11, db), tunde = T.mk('Tunde', 500000), kola = T.mk('Kola', 100000), ada = T.mk('Ada', 50000);
+  let T = setup(11, db), tunde = T.mk('Tunde', 5000000), kola = T.mk('Kola', 1000000), ada = T.mk('Ada', 500000);
   for (const C of [tunde, kola, ada]) T.park.handle(C, { a: 'join' });
   T.park._test.setRp(tunde.user.id, 150); T.park._test.setRp(kola.user.id, 125);
   T.park.handle(tunde, { a: 'declare', n: 12 }); T.adv(T.park.state.decl.at - T.now()); T.tick(1);
@@ -114,7 +114,7 @@ test('the chairman holds the park when the challenger brings too few boys; it al
 });
 
 test('street tickets: half to the boy at once, the oga half kept and paid to the chairman at the end of the game day; once a danfo, 40 a day', () => {
-  const T = setup(), chief = T.mk('Chief', 200000), ada = T.mk('Ada', 20000, 'away'), bayo = T.mk('Bayo', 20000, 'away');
+  const T = setup(), chief = T.mk('Chief', 2000000), ada = T.mk('Ada', 200000, 'away'), bayo = T.mk('Bayo', 200000, 'away');
   const txs = []; T.park._ctxBank = null;
   // make Chief the chairman (as if he won the seat)
   Object.assign(T.park.state, { chair: chief.user.id, cname: 'Chief', crew: 4, crewUntil: T.now() + 24 * 3600e3 });
@@ -128,7 +128,7 @@ test('street tickets: half to the boy at once, the oga half kept and paid to the
   // in the park or in a motor: no
   ada.p.v = 'sedan'; T.adv(PARK.streetGap + 10); T.park.handle(ada, { a: 'street', plate: 'KJA-200AB' }); assert.match(T.last('Ada', 'err').m, /Come down/); ada.p.v = '';
   ada.p.x = SITE.x; T.park.handle(ada, { a: 'street', plate: 'KJA-200AB' }); assert.match(T.last('Ada', 'err').m, /Inside the park/); ada.p.x += 900;
-  assert.equal(ada.cash, 20000 - PARK.join + 2 * st.got); assert.equal(bayo.cash, 20000 - PARK.join + st.got);
+  assert.equal(ada.cash, 200000 - PARK.join + 2 * st.got); assert.equal(bayo.cash, 200000 - PARK.join + st.got);
   // the chairman sees it waiting
   T.park.handle(chief, { a: 'info' }); const m = T.last('Chief', 'pkme').m; assert.equal(m.street.n, 3); assert.equal(m.street.held, 3 * st.held); assert.equal(m.street.crew, 4 * PARK.crewStreet);
   // the game day ends: the oga's half (and the crew's) goes to the chairman
@@ -143,8 +143,8 @@ test('street tickets: half to the boy at once, the oga half kept and paid to the
 });
 
 test('street tickets with Chairman Kasali in the seat: the boy keeps half, the old man takes the rest', () => {
-  const T = setup(), ada = T.mk('Ada', 20000);
+  const T = setup(), ada = T.mk('Ada', 200000);
   T.park.handle(ada, { a: 'join' }); ada.p.x += 900;
-  T.park.handle(ada, { a: 'street', plate: 'APP-777QQ' }); const st = T.last('Ada', 'pkst'); assert.equal(st.chair, SITE.npc); assert.equal(st.got, 100);
+  T.park.handle(ada, { a: 'street', plate: 'APP-777QQ' }); const st = T.last('Ada', 'pkst'); assert.equal(st.chair, SITE.npc); assert.equal(st.got, 1000);
   T.adv(2 * 3600e3); T.tick(1); assert.match(T.last('Ada', 'note').m, /Chairman Kasali/);
 });

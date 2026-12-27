@@ -33,7 +33,7 @@ test('with no Governor the Board reads the letters: a short one is rejected, a r
   T.cbn.handle(bayo, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Bayo', 'err').m, /again in/);
   // a shift cut short pays nothing; a full one pays the Clerk's salary, once a day
   T.cbn.handle(ada, { a: 'start' }); T.adv(30e3); T.cbn.handle(ada, { a: 'end' }); assert.match(T.last('Ada', 'err').m, /before the shift was done/); assert.equal(ada.cash, 0);
-  T.cbn.handle(ada, { a: 'start' }); T.adv(CBN.shiftMs + 1000); T.cbn.handle(ada, { a: 'end' }); assert.equal(ada.cash, 100000);
+  T.cbn.handle(ada, { a: 'start' }); T.adv(CBN.shiftMs + 1000); T.cbn.handle(ada, { a: 'end' }); assert.equal(ada.cash, 1000000);
   T.cbn.handle(ada, { a: 'start' }); assert.match(T.last('Ada', 'err').m, /tomorrow/);
   T.adv(864e5); for (let i = 1; i < 5; i++) T.shift(ada);
   assert.equal(T.meOf('Ada').title, 'Officer'); assert.equal(T.meOf('Ada').shifts, 5);
@@ -48,7 +48,7 @@ test('the climb to Governor: Director needs approval; the Governor then reads th
   for (let i = 50; i < 70; i++) T.shift(ada); T.adv(CBN.boardWait + 1000); T.cbn.tick(); assert.equal(T.meOf('Ada').title, 'Deputy Governor');
   for (let i = 70; i < 100; i++) T.shift(ada); T.adv(CBN.boardWait + 1000); T.cbn.tick();
   assert.equal(T.meOf('Ada').title, 'Governor'); assert.equal(T.meOf('Ada').isGov, true);
-  const c0 = ada.cash; T.shift(ada); assert.equal(ada.cash - c0, 1000000, 'the best-paid job in the game');
+  const c0 = ada.cash; T.shift(ada); assert.equal(ada.cash - c0, 10000000, 'the best-paid job in the game');
   // now Chi's letter waits for the Governor, not the Board
   T.cbn.hello(chi); T.cbn.handle(chi, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Chi', 'ok').m, /Governor/);
   T.adv(CBN.boardWait * 3); T.cbn.tick(); assert.equal(T.meOf('Chi').on, 0);

@@ -13,39 +13,39 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=0cd9c44986';
-import * as C2 from './char2.js?v=0cd9c44986';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0cd9c44986';
-import { createPhone } from './phone.js?v=0cd9c44986';
-import { createGuide } from './guide.js?v=0cd9c44986';
+import * as CLOCK from './clock.js?v=a6be333043';
+import * as C2 from './char2.js?v=a6be333043';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=a6be333043';
+import { createPhone } from './phone.js?v=a6be333043';
+import { createGuide } from './guide.js?v=a6be333043';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=0cd9c44986';
-import { createHair } from './hair.js?v=0cd9c44986';
-import { createFaces } from './face.js?v=0cd9c44986';
-import { createHome } from './home.js?v=0cd9c44986';
-import * as INTERIOR from './interior.js?v=0cd9c44986';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=0cd9c44986';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=0cd9c44986';
-import { createWorkRooms } from './work.js?v=0cd9c44986';
-import { createHomeRooms } from './homes.js?v=0cd9c44986';
-import { createLounge, LOUNGE } from './lounge.js?v=0cd9c44986';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=0cd9c44986';
-import { createFarm } from './farm.js?v=0cd9c44986';
-import { createCrops } from './farmcrops.js?v=0cd9c44986'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=0cd9c44986'; import { createFarmBody } from './farmbody.js?v=0cd9c44986';
-import { createAnimals } from './animals.js?v=0cd9c44986';
-import { createNature } from './nature.js?v=0cd9c44986';
-import { createBusiness } from './business.js?v=0cd9c44986';
-import { createOnline } from './online.js?v=0cd9c44986';
-import { createPolice } from './police.js?v=0cd9c44986';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0cd9c44986';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0cd9c44986';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=0cd9c44986';
-import { createHomeLife } from './homelife.js?v=0cd9c44986';
+import { createFootball } from './football.js?v=a6be333043';
+import { createHair } from './hair.js?v=a6be333043';
+import { createFaces } from './face.js?v=a6be333043';
+import { createHome } from './home.js?v=a6be333043';
+import * as INTERIOR from './interior.js?v=a6be333043';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=a6be333043';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=a6be333043';
+import { createWorkRooms } from './work.js?v=a6be333043';
+import { createHomeRooms } from './homes.js?v=a6be333043';
+import { createLounge, LOUNGE } from './lounge.js?v=a6be333043';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=a6be333043';
+import { createFarm } from './farm.js?v=a6be333043';
+import { createCrops } from './farmcrops.js?v=a6be333043'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=a6be333043'; import { createFarmBody } from './farmbody.js?v=a6be333043';
+import { createAnimals } from './animals.js?v=a6be333043';
+import { createNature } from './nature.js?v=a6be333043';
+import { createBusiness } from './business.js?v=a6be333043';
+import { createOnline } from './online.js?v=a6be333043';
+import { createPolice } from './police.js?v=a6be333043';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=a6be333043';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=a6be333043';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=a6be333043';
+import { createHomeLife } from './homelife.js?v=a6be333043';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='0cd9c44986';
-import { createWetBridge } from './wet.js?v=0cd9c44986';
+const BUILD='a6be333043';
+import { createWetBridge } from './wet.js?v=a6be333043';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -63,6 +63,7 @@ function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 const R = mulberry32(90210);
 const rr = (a,b) => a + R()*(b-a), ri = (a,b) => Math.floor(rr(a,b+1)), pick = a => a[Math.floor(R()*a.length)];
 const naira=n=>'₦'+n.toLocaleString('en-NG');
+const nairaShort=n=>{ if(n<1e9) return naira(n); const [d,u]=n>=1e12?[1e12,'T']:[1e9,'B']; return '₦'+(Math.floor(n/d*100)/100).toLocaleString('en-NG')+u; };   // ₦2.53B, ₦1.2T: long numbers don't fit on a phone
 let PH=null;   // the phone (src/phone.js)
 let GD=null;   // the first-time tips (src/guide.js)
 let FARM=null; // the Farm Settlement and your farm (src/farm.js)
@@ -96,11 +97,13 @@ const LITE={step:0,slow:0,told:false};   // how far the game has lightened itsel
 // the player's profile: a name, and man or woman, chosen once on this device (it cannot be changed afterwards)
 let PROFILE=null; try{ PROFILE=JSON.parse(localStorage.getItem('naija-profile')||'null'); }catch(e){} if(!PROFILE||!(PROFILE.g==='m'||PROFILE.g==='f')) PROFILE=null;
 const isF=()=>!!PROFILE&&PROFILE.g==='f';
-// a new life, from under the bridge: the first time this version runs on a phone everybody starts over (₦1,000, rags,
+// a new life, from under the bridge: the first time this version runs on a phone everybody starts over (₦10,000, rags,
 // no cars, no guns, no hotel room). What you live from now on is kept in 'naija-life' (see "a new life" further down).
 const LIFE_NEW=(()=>{ try{ if(localStorage.getItem('naija-life')!==null) return false;
-  localStorage.setItem('naija-cash','1000'); if(localStorage.getItem('naija-cash-guest')!==null) localStorage.setItem('naija-cash-guest','1000');
+  localStorage.setItem('naija-cash','10000'); if(localStorage.getItem('naija-cash-guest')!==null) localStorage.setItem('naija-cash-guest','10000');
   for(const k of ['naija-cars','naija-hotel','naija-arms','naija-fit','naija-look2']) localStorage.removeItem(k); return true; }catch(e){ return false; } })();
+// the bigger money (Dec 2026): prices and pay went up about ten times, so what you already had goes up ten times too, one time only
+try{ if(localStorage.getItem('naija-eco')!=='2'){ if(!LIFE_NEW) for(const k of ['naija-cash','naija-cash-guest']){ const v=localStorage.getItem(k); if(v!==null&&isFinite(+v)) localStorage.setItem(k,String(Math.round(+v*10))); } localStorage.setItem('naija-eco','2'); } }catch(e){}
 // the start over takes back the farm too (once): it goes back to the farm officer, to collect again (the online businesses go back on sale on the server)
 const FARM_BACK=(()=>{ try{ if(localStorage.getItem('naija-start2')) return false; localStorage.setItem('naija-start2','1'); const f=JSON.parse(localStorage.getItem('naija-farm')||'null'); localStorage.removeItem('naija-farm'); return !!(f&&f.got); }catch(e){ return false; } })();
 // this phone's own number: spreads players over the rooming houses and the farm yards (so new players are not all in one place)
@@ -136,7 +139,7 @@ renderer.debug.checkShaderErrors=/[?&]debug=1/.test(location.search);   // readi
 // lighting and texture coordinates is dead weight (~150 MB on an iPhone, where Safari kills the tab past ~1.5 GB).
 // Positions stay (bumping into things and the floor rays need them); anything animated (people) keeps everything.
 let MAIN_R=false, GAME_ON=false;   // (GAME_ON: the player is in Lagos; the lobby's own little renderers are gone)
-if(isTouch){ const G=THREE.BufferGeometry.prototype, sa=G.setAttribute; G.setAttribute=function(n,a){ if(a&&a.isBufferAttribute&&!a._nm) a._nm=n; return sa.call(this,n,a); };
+if(isTouch){ const G=THREE.BufferGeometry.prototype, sa=G.setAttribute; G.setAttribute=function(n,a){ if(a&&a.isBufferAttribute&&!a._nm) a._nm=n; if(a&&this.attributes.skinIndex) a._keep=1; return sa.call(this,n,a); };   // (a person's own shape is needed again by the start screen's renderer: without it the skin is black)
   const SK=THREE.SkinnedMesh.prototype, bind=SK.bind; SK.bind=function(...a){ const g=this.geometry; if(g){ for(const k in g.attributes) g.attributes[k]._keep=1; for(const k in g.morphAttributes) for(const x of g.morphAttributes[k]) x._keep=1; } return bind.apply(this,a); };
   const DROP=/^(normal|uv\d?|color|tangent)$/;
   THREE.BufferAttribute.prototype.onUploadCallback=function(){ if(MAIN_R&&!this._keep&&!this.isInstancedBufferAttribute&&this.usage===THREE.StaticDrawUsage&&this._nm&&DROP.test(this._nm)&&this.array&&this.array.byteLength>=65536) this.array=new this.array.constructor(0); };
@@ -424,34 +427,43 @@ function segSeg(p1x,p1z,q1x,q1z,p2x,p2z,q2x,q2z,o){ const d1x=q1x-p1x, d1z=q1z-p
 function rslab(oo,dd,mn,mx){ if(Math.abs(dd)<1e-8) return !(oo<mn||oo>mx); let ta=(mn-oo)/dd, tb=(mx-oo)/dd; if(ta>tb){ const s=ta; ta=tb; tb=s; } if(ta>SL.t0) SL.t0=ta; if(tb<SL.t1) SL.t1=tb; return SL.t0<=SL.t1; }
 
 /* ================= geometry accumulator ================= */
-class Acc{ constructor(){ this.p=[]; this.n=[]; this.u=[]; this.c=[]; }
-  quad(A,B,C,D,n,uv,col){ for(const [P,Q] of [[A,uv[0]],[B,uv[1]],[C,uv[2]],[A,uv[0]],[C,uv[2]],[D,uv[3]]]){ this.p.push(P[0],P[1],P[2]); this.n.push(n[0],n[1],n[2]); this.u.push(Q[0],Q[1]); this.c.push(col.r,col.g,col.b); } }
-  tri(A,B,C,n,uv,col){ for(const [P,Q] of [[A,uv[0]],[B,uv[1]],[C,uv[2]]]){ this.p.push(P[0],P[1],P[2]); this.n.push(n[0],n[1],n[2]); this.u.push(Q[0],Q[1]); this.c.push(col.r,col.g,col.b); } }
+// Numbers packed as they arrive, in pieces of 49,152: a corner of the city takes 26 bytes instead of 88 while it is being built, and
+// growing never copies. (The plain lists reached 1.4 GB on the loading screen; a small iPhone closed the page before you could choose.)
+const NB=49152;
+class Nums{ constructor(T){ this.T=T; this.L=[]; this.m=0; } get length(){ return this.m; } set length(v){ this.m=v; this.L.length=Math.ceil(v/NB); }
+  spot(){ const i=(this.m/NB)|0; return this.L[i]||(this.L[i]=new this.T(NB)); }
+  add3(a,b,c){ const A=this.spot(), i=this.m%NB; A[i]=a; A[i+1]=b; A[i+2]=c; this.m+=3; } add2(a,b){ const A=this.spot(), i=this.m%NB; A[i]=a; A[i+1]=b; this.m+=2; }
+  get(i){ return this.L[(i/NB)|0][i%NB]; } set(i,v){ this.L[(i/NB)|0][i%NB]=v; } }
+const nByte=v=>Math.round(Math.max(-1,Math.min(1,v))*127), cByte=v=>Math.round(Math.max(0,Math.min(1,v))*255);
+class Acc{ constructor(){ this.p=new Nums(Float32Array); this.n=new Nums(Int8Array); this.u=new Nums(Float32Array); this.c=new Nums(Uint8Array); }
+  v(P,Q,a,b,c,r,g,bl){ this.p.add3(P[0],P[1],P[2]); this.n.add3(a,b,c); this.u.add2(Q[0],Q[1]); this.c.add3(r,g,bl); }
+  quad(A,B,C,D,n,uv,col){ const a=nByte(n[0]), b=nByte(n[1]), c=nByte(n[2]), r=cByte(col.r), g=cByte(col.g), l=cByte(col.b); this.v(A,uv[0],a,b,c,r,g,l); this.v(B,uv[1],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); this.v(A,uv[0],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); this.v(D,uv[3],a,b,c,r,g,l); }
+  tri(A,B,C,n,uv,col){ const a=nByte(n[0]), b=nByte(n[1]), c=nByte(n[2]), r=cByte(col.r), g=cByte(col.g), l=cByte(col.b); this.v(A,uv[0],a,b,c,r,g,l); this.v(B,uv[1],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); }
   mesh(mat,shadow=true,receive=true){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; }
-    const g=packGeo(this.p,this.n,this.u,this.c); this.p=this.n=this.u=this.c=null;   // the plain arrays are big: let them go
+    const g=packGeo(this,null); this.p=this.n=this.u=this.c=null;   // the plain arrays are big: let them go
     freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; return m; }
   // the same, cut into square tiles of the city (by each triangle's middle): only the tiles in front of the camera, and not
   // too far, are drawn, instead of the whole city's walls and roads every frame
-  tiles(mat,shadow=true,receive=true,T=384){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; } const P=this.p, N=this.n, U=this.u, C=this.c, buckets=new Map();
-    for(let t=0;t<P.length;t+=9){ const x=(P[t]+P[t+3]+P[t+6])/3, z=(P[t+2]+P[t+5]+P[t+8])/3, k=Math.floor(x/T)*100000+Math.floor(z/T); let b=buckets.get(k); if(!b) buckets.set(k,b=[]); b.push(t/9); }
+  tiles(mat,shadow=true,receive=true,T=384){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; } const P=this.p, buckets=new Map();
+    for(let t=0;t<P.length;t+=9){ const x=(P.get(t)+P.get(t+3)+P.get(t+6))/3, z=(P.get(t+2)+P.get(t+5)+P.get(t+8))/3, k=Math.floor(x/T)*100000+Math.floor(z/T); let b=buckets.get(k); if(!b) buckets.set(k,b=[]); b.push(t/9); }
     const grp=new THREE.Group();
-    for(const list of buckets.values()){ const n=list.length*3, p=new Float32Array(n*3), nn=new Float32Array(n*3), u=new Float32Array(n*2), c=new Float32Array(n*3);
-      for(let i=0;i<list.length;i++){ const tri=list[i]; for(let v=0;v<3;v++){ const sv=tri*3+v, d=i*3+v, s3=sv*3, d3=d*3; p[d3]=P[s3]; p[d3+1]=P[s3+1]; p[d3+2]=P[s3+2]; nn[d3]=N[s3]; nn[d3+1]=N[s3+1]; nn[d3+2]=N[s3+2]; u[d*2]=U[sv*2]; u[d*2+1]=U[sv*2+1]; c[d3]=C[s3]; c[d3+1]=C[s3+1]; c[d3+2]=C[s3+2]; } }
-      const g=packGeo(p,nn,u,c); freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; grp.add(m); TILES.push(m); }
+    for(const list of buckets.values()){ const g=packGeo(this,list); freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; grp.add(m); TILES.push(m); }
     this.p=this.n=this.u=this.c=null; return grp; } }
 const TILES=[];   // (the city's tiles: hidden past the far distance, see updateCulls)
 function stillTiles(acc,mat,shadow=false,receive=true){ const g=acc.tiles(mat,shadow,receive); if(!g) return null; g.traverse(o=>{ o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false; o.updateMatrix(); }); g.updateMatrixWorld(true); scene.add(g); return g; }   // a city-wide piece, cut into tiles, that never moves
 // static city geometry is needed only on the graphics card: once uploaded, drop the copy in memory (phones have little)
 // a built piece, packed small: the corners a quad shares are welded (two in six), normals go as bytes, colours as bytes; the
 // walls and roads of the whole city then take about a third of what they did (an iPhone counts every byte against the page)
-function packGeo(P,N,U,C){ const n=P.length/3, map=new Map(), idx=new Uint32Array(n); let m=0;
-  const px=[],py=[],pz=[]; const nn=[], uu=[], cc=[];
-  for(let i=0;i<n;i++){ const i3=i*3, i2=i*2, k=P[i3]+','+P[i3+1]+','+P[i3+2]+'|'+N[i3]+','+N[i3+1]+','+N[i3+2]+'|'+U[i2]+','+U[i2+1]+'|'+C[i3]+','+C[i3+1]+','+C[i3+2];
-    let j=map.get(k); if(j===undefined){ j=m++; map.set(k,j); px.push(P[i3],P[i3+1],P[i3+2]); nn.push(N[i3],N[i3+1],N[i3+2]); uu.push(U[i2],U[i2+1]); cc.push(C[i3],C[i3+1],C[i3+2]); } idx[i]=j; }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(px,3));
-  const nb=new Int8Array(m*3); for(let i=0;i<m*3;i++) nb[i]=Math.round(Math.max(-1,Math.min(1,nn[i]))*127); g.setAttribute('normal',new THREE.BufferAttribute(nb,3,true));
-  g.setAttribute('uv',new THREE.Float32BufferAttribute(uu,2));
-  const cb=new Uint8Array(m*3); for(let i=0;i<m*3;i++) cb[i]=Math.round(Math.max(0,Math.min(1,cc[i]))*255); g.setAttribute('color',new THREE.BufferAttribute(cb,3,true));
+// (list: which triangles, for one tile of the city; none = all of them. Same corners are found with a table of numbers, not with text.)
+const PK={T:new Int32Array(0),f:new Float32Array(1)}; PK.i=new Int32Array(PK.f.buffer);
+function packGeo(A,list){ const n=list?list.length*3:A.p.length/3, idx=new Uint32Array(n), pp=new Float32Array(n*3), nb=new Int8Array(n*3), uu=new Float32Array(n*2), cb=new Uint8Array(n*3); let m=0;
+  let H=1024; while(H<n*2) H*=2; if(PK.T.length<H) PK.T=new Int32Array(H); const T=PK.T, W=H-1; T.fill(0,0,H); const {f,i:fi}=PK, hs=(h,v)=>{ f[0]=v; return Math.imul(h^fi[0],0x9E3779B1)^(h>>>15); };
+  for(let i=0;i<n;i++){ const s=list?list[(i/3)|0]*3+i%3:i, k=s*3%NB, a=(s*3/NB)|0, k2=s*2%NB, a2=(s*2/NB)|0, P=A.p.L[a], N=A.n.L[a], C=A.c.L[a], U=A.u.L[a2];
+    const x=P[k], y=P[k+1], z=P[k+2], u=U[k2], v=U[k2+1], n0=N[k], n1=N[k+1], n2=N[k+2], c0=C[k], c1=C[k+1], c2=C[k+2]; let h=hs(hs(hs(hs(hs(7,x),y),z),u),v); h=Math.imul(h^(n0*65536+n1*256+n2),0x85EBCA6B); h=Math.imul(h^(c0<<16|c1<<8|c2),0xC2B2AE35); h^=h>>>16;
+    let q=h&W, j; for(;;){ j=T[q]-1; if(j<0){ j=m++; T[q]=m; const d=j*3; pp[d]=x; pp[d+1]=y; pp[d+2]=z; nb[d]=n0; nb[d+1]=n1; nb[d+2]=n2; cb[d]=c0; cb[d+1]=c1; cb[d+2]=c2; uu[j*2]=u; uu[j*2+1]=v; break; }
+      const d=j*3; if(pp[d]===x&&pp[d+1]===y&&pp[d+2]===z&&uu[j*2]===u&&uu[j*2+1]===v&&nb[d]===n0&&nb[d+1]===n1&&nb[d+2]===n2&&cb[d]===c0&&cb[d+1]===c1&&cb[d+2]===c2) break; q=(q+1)&W; } idx[i]=j; }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pp.slice(0,m*3),3)); g.setAttribute('normal',new THREE.BufferAttribute(nb.slice(0,m*3),3,true));
+  g.setAttribute('uv',new THREE.BufferAttribute(uu.slice(0,m*2),2)); g.setAttribute('color',new THREE.BufferAttribute(cb.slice(0,m*3),3,true));
   g.setIndex(new THREE.BufferAttribute(m<65536?Uint16Array.from(idx):idx,1)); g.computeBoundingSphere(); return g; }
 function freeAfterUpload(g){ for(const k in g.attributes) g.attributes[k].onUpload(function(){ this.array=new this.array.constructor(1); }); if(g.index) g.index.onUpload(function(){ this.array=new this.array.constructor(1); }); }
 const WHITE=new THREE.Color(1,1,1);
@@ -492,7 +504,7 @@ const TEXKEYS=['map','normalMap','roughnessMap','metalnessMap','emissiveMap','ao
 // once a model's picture is on the graphics chip, the page's own copy is dead weight (Safari keeps every decoded picture
 // in the tab's memory as well): let it go. Model pictures never change after loading, so nothing needs it back.
 const STUB=(()=>{ const c=document.createElement('canvas'); c.width=c.height=1; return c; })();
-function dropCopy(t){ t.onUpdate=null; const im=t.image; if(!im||im===STUB) return; t.source.data=STUB;
+function dropCopy(t){ t.onUpdate=null; const im=t.image; if(!im||im===STUB||(t.source._n=(t.source._n||1)-1)>0) return; t.source.data=STUB;   // (_n: walls that share one picture; the last one to get it lets it go, or the others turn black)
   if(im instanceof HTMLCanvasElement){ im.width=im.height=0; } else if(im.close){ try{ im.close(); }catch(e){} } else if(im instanceof HTMLImageElement){ im.removeAttribute('src'); } }
 // people's packed (KTX2) pictures: the same, but only once the lobby's stand and portrait renderers are gone (they draw
 // the same people from their own copy); pictures the main renderer took during the lobby are let go when you enter
@@ -500,6 +512,8 @@ const lobbyUp=()=>!!(PORTRAIT||STAGE.R);
 // a person's plain pictures (webp): kept the same way, or the main renderer lets go of them before the lobby has drawn them and the skin turns black on a phone
 function dropLate(t){ if(GAME_ON&&!lobbyUp()) dropCopy(t); }
 function keepForLobby(t){ if(t&&t.onUpdate===dropCopy){ t.onUpdate=dropLate; MIPS.push(new WeakRef(t)); } }
+// hair, beards and clothes in files of their own: the start screen draws them too
+function lobbyKeep(g){ if(!GAME_ON) g.scene.traverse(o=>{ if(o.isMesh) for(const m of [].concat(o.material)) for(const k of TEXKEYS) if(m[k]) keepForLobby(m[k]); }); return g; }
 const MIPS=[]; const EMPTY8=new Uint8Array(0);
 function dropMips(t){ if(!(GAME_ON&&!PORTRAIT&&!STAGE.R)) return; t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; }
 function sweepMips(){ if(PORTRAIT||STAGE.R) return; let k=0; for(const w of MIPS){ const t=w.deref(); if(!t||(t.onUpdate!==dropMips&&t.onUpdate!==dropLate)) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture&&t.onUpdate===dropLate) dropCopy(t); else if(p&&p.__webglTexture){ t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; } else MIPS[k++]=w; } MIPS.length=k; }
@@ -512,18 +526,18 @@ if(isTouch&&typeof WeakRef!=='undefined'){ const TP=THREE.Texture.prototype, D=O
   Object.defineProperty(TP,'needsUpdate',{configurable:true,get:D.get,set(v){ if(v===true){ if(this._blob){ const c=this._pic&&this._pic.deref(); this._blob=null; if(c){ this.source.data=c; this.dispose(); } this._pic=null; }
     else if(this._pic){ const c=this._pic.deref(); if(c&&this.source.data===STUB) this.source.data=c; this._pic=null; }
     if(!this._pw&&this.isTexture&&!this.isCompressedTexture&&!this.isDataTexture&&!this.isVideoTexture&&!this.isRenderTargetTexture&&!this.isCubeTexture){ this._pw=1; PICS.wait.push(new WeakRef(this)); } } D.set.call(this,v); }});
-  TP.copy=function(o){ if(o&&o.source) o.source._sh=1; return cp.call(this,o); }; }
-function sweepPics(){ if(!GAME_ON||lobbyUp()) return; const L=PICS.wait; let k=0; for(const w of L){ const t=w.deref(); if(!t) continue; const im=t.source&&t.source.data;
+  TP.copy=function(o){ if(o&&o.source){ o.source._sh=1; o.source._n=(o.source._n||1)+1; } return cp.call(this,o); }; }
+function sweepPics(){ const lob=!GAME_ON||lobbyUp(), L=PICS.wait; let k=0; for(const w of L){ const t=w.deref(); if(!t) continue; const im=t.source&&t.source.data; if(lob&&!t.isCanvasTexture){ L[k++]=w; continue; }   // (before you enter: only the painted signs; the start screen still draws the people from their pictures)
     if(!im||im===STUB||t._keepPic||t.source._sh){ t._pw=0; continue; } if(!(im instanceof HTMLCanvasElement||im instanceof HTMLImageElement)){ t._pw=0; continue; }
     const p=renderer.properties.get(t); if(!p||!p.__webglTexture||p.__version!==t.version){ L[k++]=w; continue; }
     PICS.freed+=(im.naturalWidth||im.width)*(im.naturalHeight||im.height)*4; PICS.n++; t._pw=0; t._pic=new WeakRef(im); t.source.data=STUB; } L.length=k;
-  if(!PICS.pk&&!PICS.did){ PICS.pk=true; packPics().catch(()=>{}).then(()=>{ PICS.pk=false; PICS.did=true; }); }
+  if(!lob&&!PICS.pk&&!PICS.did){ PICS.pk=true; packPics().catch(()=>{}).then(()=>{ PICS.pk=false; PICS.did=true; }); }
   // a packed picture has come into view: open it
   let j=0; for(const w of PICS.packed){ const t=w.deref(); if(!t||!t._blob) continue; PICS.packed[j++]=w; if(t._opening) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture) openPic(t); } PICS.packed.length=j; }
 // signs of streets you have not reached yet: painted at the start for the whole city (~300 MB). Each is packed (like a PNG
 // file, a few KB) behind a tiny copy of itself; the first time the tiny copy is drawn, far down the road, the real one is opened
 PICS.packed=[]; PICS.saved=0;
-async function packPics(){ const L=PICS.wait.slice(); await Promise.all([0,1,2,3,4,5].map(()=>packSome(L))); }
+async function packPics(signs){ const L=PICS.wait.filter(w=>{ const t=w.deref(); return t&&(!signs||t.isCanvasTexture); }); await Promise.all([0,1,2,3,4,5].map(()=>packSome(L))); }
 async function packSome(L){ while(L.length){ const w=L.shift(); const t=w.deref(); if(!t||!t.source) continue; const im=t.source.data; if(!(im instanceof HTMLCanvasElement)||im===STUB||t._keepPic||t.source._sh||im.width*im.height<16384) continue;
     const up=()=>{ const p=renderer.properties.get(t); return p&&p.__webglTexture; }; if(up()) continue; const ver=t.version, b=await new Promise(f=>{ try{ im.toBlob(f,'image/png'); }catch(e){ f(null); } });
     if(b&&t.version===ver&&t.source.data===im&&!t.source._sh&&!up()){ const k=16/Math.max(im.width,im.height), [c,g]=cv(Math.max(2,Math.round(im.width*k)),Math.max(2,Math.round(im.height*k))); g.drawImage(im,0,0,c.width,c.height); t._blob=b; t._pic=new WeakRef(im); t.source.data=c; PICS.saved+=im.width*im.height*4-b.size; PICS.packed.push(w); }
@@ -597,18 +611,18 @@ const LATE_FILES={skate:['skateboard','+z',.82,1],car2:['bluecar2','-x',0,1],bik
    They load in the background after you enter; then they join the traffic, and you can buy them at the car lot and the showroom. */
 const NEWV=[
   // key, game name, class, price, max speed (m/s), tyre radius, half tyre width, seat layout, health, traffic share
-  {k:'v_corolla',n:'Tokunbo Coro',c:'Everyday',price:220000,v:[11,15.5],r:.32,hw:.12,s:'car',hp:380,mix:.06},
-  {k:'v_camry',n:'Kamri Big Daddy',c:'Everyday',price:280000,v:[11,16],r:.33,hw:.12,s:'car',hp:390,mix:.06},
-  {k:'v_accord',n:'Akodu Eyes',c:'Everyday',price:260000,v:[11,16],r:.33,hw:.12,s:'car',hp:380,mix:.04},
-  {k:'v_v190',n:'V-Boot 190',c:'Everyday',price:180000,v:[10,15],r:.31,hw:.12,s:'car',hp:400,mix:.04},
-  {k:'v_hilux',n:'Hilo Workhorse',c:'Mid',price:600000,v:[10,15],r:.38,hw:.14,s:'pickup',hp:460,mix:.04},
-  {k:'v_landcruiser',n:'Lagos Cruiser',c:'SUV',price:1600000,v:[11,16.5],r:.39,hw:.14,s:'suv',hp:480,mix:.025},
-  {k:'v_rangerover',n:'Ikoyi Rover',c:'SUV',price:2200000,v:[12,17],r:.38,hw:.14,s:'suv',hp:470,mix:.02},
-  {k:'v_gwagon',n:'G-Boss',c:'SUV',price:3500000,v:[12,17],r:.39,hw:.14,s:'suv',hp:520,mix:.015},
-  {k:'v_sclass',n:'Senator S',c:'Luxury',price:4500000,v:[13,18],r:.35,hw:.13,s:'car',hp:450,mix:.015},
-  {k:'v_rolls',n:'Royal Ghost',c:'Super-luxury',price:15000000,v:[13,18],r:.38,hw:.13,s:'car',hp:520,mix:.006},
-  {k:'v_f40',n:'Lekki Flash',c:'Super-luxury',price:22000000,v:[15,23],r:.33,hw:.15,s:'car',hp:420,mix:.004},
-  {k:'v_urus',n:'Eko Bull',c:'Super-luxury',price:18000000,v:[14,21],r:.38,hw:.15,s:'suv',hp:480,mix:.006},
+  {k:'v_corolla',n:'Tokunbo Coro',c:'Everyday',price:8000000,v:[11,15.5],r:.32,hw:.12,s:'car',hp:380,mix:.06},
+  {k:'v_camry',n:'Kamri Big Daddy',c:'Everyday',price:10000000,v:[11,16],r:.33,hw:.12,s:'car',hp:390,mix:.06},
+  {k:'v_accord',n:'Akodu Eyes',c:'Everyday',price:9000000,v:[11,16],r:.33,hw:.12,s:'car',hp:380,mix:.04},
+  {k:'v_v190',n:'V-Boot 190',c:'Everyday',price:5000000,v:[10,15],r:.31,hw:.12,s:'car',hp:400,mix:.04},
+  {k:'v_hilux',n:'Hilo Workhorse',c:'Mid',price:35000000,v:[10,15],r:.38,hw:.14,s:'pickup',hp:460,mix:.04},
+  {k:'v_landcruiser',n:'Lagos Cruiser',c:'SUV',price:120000000,v:[11,16.5],r:.39,hw:.14,s:'suv',hp:480,mix:.025},
+  {k:'v_rangerover',n:'Ikoyi Rover',c:'SUV',price:180000000,v:[12,17],r:.38,hw:.14,s:'suv',hp:470,mix:.02},
+  {k:'v_gwagon',n:'G-Boss',c:'SUV',price:250000000,v:[12,17],r:.39,hw:.14,s:'suv',hp:520,mix:.015},
+  {k:'v_sclass',n:'Senator S',c:'Luxury',price:350000000,v:[13,18],r:.35,hw:.13,s:'car',hp:450,mix:.015},
+  {k:'v_rolls',n:'Royal Ghost',c:'Super-luxury',price:1200000000,v:[13,18],r:.38,hw:.13,s:'car',hp:520,mix:.006},
+  {k:'v_f40',n:'Lekki Flash',c:'Super-luxury',price:2500000000,v:[15,23],r:.33,hw:.15,s:'car',hp:420,mix:.004},
+  {k:'v_urus',n:'Eko Bull',c:'Super-luxury',price:1600000000,v:[14,21],r:.38,hw:.15,s:'suv',hp:480,mix:.006},
   {k:'v_ambulance',n:'LASAMBUS ambulance',c:'Service',price:0,v:[11,15],r:.37,hw:.14,s:'van',hp:500,mix:.012,lights:'amb'},
   {k:'v_tipper',n:'Tipper',c:'Truck',price:0,v:[7,10],r:.52,hw:.2,s:'truck',hp:800,mix:.03,main:1}];
 const NEWV_SEATS={   // as a share of the length (x, forward) and the height (y); z in metres
@@ -630,7 +644,7 @@ function newvReady(k){ const N=NEWV_K[k], M=MODELS[k]; if(!M||(!N&&!['policevan'
   if(k==='policevan'){ WHEEL.policevan={r:.35,hw:.13}; SEATS.policevan=SEATS.police; return; }
   if(k==='policehilux'){ WHEEL.policehilux={r:.38,hw:.15}; SEATS.policehilux=SEATS.police; return; }
   if(k==='tanker'){ WHEEL.tanker={r:.5,hw:.2}; SEATS.tanker=[{x:M.W*.36,y:M.H*.5,z:-.5,k:'seat',drv:1},{x:M.W*.36,y:M.H*.5,z:.5,k:'seat',p:.3}]; return; }
-  VT[k]={maxV:N.v,name:N.n}; WHEEL[k]={r:N.r,hw:N.hw}; HERO_RIDE[k]={x:0,y:.03,z:0,ry:0}; VHP[k]=N.hp; CHOP_PRICE[k]=Math.round(Math.max(20000,N.price*.12||60000)/1000)*1000; FARE_V[k]=N.s==='truck'?1:N.s==='van'?2:3;
+  VT[k]={maxV:N.v,name:N.n}; WHEEL[k]={r:N.r,hw:N.hw}; HERO_RIDE[k]={x:0,y:.03,z:0,ry:0}; VHP[k]=N.hp; CHOP_PRICE[k]=Math.round(Math.min(2500000,Math.max(200000,N.price*.03||600000))/1000)*1000; FARE_V[k]=N.s==='truck'?1:N.s==='van'?2:3;
   SEATS[k]=NEWV_SEATS[N.s].slice(0,k==='v_f40'?2:9).map(([x,y,z,p],i)=>({x:M.W*x,y:M.H*y,z,k:N.s==='car'?'low':'seat',...(i===0?{drv:1}:{p})}));
   if(OWN_SEATS[k]) SEATS[k]=OWN_SEATS[k];
   if(N.mix) LATE_MIX[k]=N.mix; }
@@ -971,11 +985,11 @@ GRA.drive=(x,z,pad=0)=>{ for(const k in GRA.sites){ const S=GRA.sites[k], q=GRA.
 // ---- four gated estates like Banana Island: the 27 mansions of Pearl Haven (made in the user's Blender, lib/game_export.py)
 // on 244 x 452 m behind a wall. One stands just past the flyover by your tent, three more around town. Frame of an estate:
 // u along the road it faces, v from the road inside (the gate at v = VG). The grand gate, a boulevard with palms, three
-// streets and a back drive: 24 mansions on 52 x 48 m plots and 3 palaces on 76 x 60 m. A house costs ₦30M to ₦100M by its
+// streets and a back drive: 24 mansions on 52 x 48 m plots and 3 palaces on 76 x 60 m. A house costs ₦800M to ₦10B by its
 // type; the estate office at the gate sells the whole estate. The houses and streets under an estate go.
-const EST={W:244,D:452,VG:12,ROWS:[88,200,312],BACK:380,UC:[-93,-41,41,93],MC:[-82,0,82],PRICE:2.5e9,
-  STY:{S1:['Glass Modern',60e6],S2:['Grand Classic',40e6],S3:['Contemporary Wood',50e6],S4:['White and Gold Luxe',70e6],S5:['Mediterranean',45e6],
-    S6:['Dark Minimal',55e6],S7:['Courtyard Villa',35e6],S8:['Tropical Veranda Villa',30e6],S9:['Penthouse Mansion',90e6],S10:['Palace',100e6]},
+const EST={W:244,D:452,VG:12,ROWS:[88,200,312],BACK:380,UC:[-93,-41,41,93],MC:[-82,0,82],PRICE:150e9,
+  STY:{S1:['Glass Modern',3.5e9],S2:['Grand Classic',1.5e9],S3:['Contemporary Wood',2.4e9],S4:['White and Gold Luxe',4.5e9],S5:['Mediterranean',1.9e9],
+    S6:['Dark Minimal',2.9e9],S7:['Courtyard Villa',1.1e9],S8:['Tropical Veranda Villa',800e6],S9:['Penthouse Mansion',7e9],S10:['Palace',10e9]},
   LAY:[['S5','S6','S7','S8'],['S1','S2','S3','S4'],['S2','S4','S1','S3'],['S6','S8','S5','S7'],['S3','S1','S4','S2'],['S7','S5','S8','S6']],   // a row of four, gate side first
   list:[{id:'A',name:'Pearl Haven Estate',gx:243,gz:-941,ry:-2.14},{id:'B',name:'Royal Palm Estate',gx:1460,gz:696,ry:-1.06},
     {id:'C',name:'Emerald Gardens Estate',gx:-1401,gz:-1129,ry:-.08},{id:'D',name:'Diamond Court Estate',gx:-4409.7,gz:-614.7,ry:1.72}],plots:[],byId:{}};
@@ -1597,7 +1611,7 @@ const TMB=(()=>{ let st=null; for(const e of ROADS){ if(e.c>2||!/Western Avenue/
   // a round bar from one point to another (rails, posts, lamp arms, cables)
   const tube=(acc,A2,B2,ra,rb,n,col)=>{ const d=new THREE.Vector3(B2[0]-A2[0],B2[1]-A2[1],B2[2]-A2[2]).normalize(), u=new THREE.Vector3(0,1,0); if(Math.abs(d.y)>.9) u.set(1,0,0); const v=new THREE.Vector3().crossVectors(d,u).normalize(); u.crossVectors(v,d); const l=Math.hypot(B2[0]-A2[0],B2[1]-A2[1],B2[2]-A2[2])/3;
     for(let k=0;k<n;k++){ const t0=k/n*6.28319, t1=(k+1)/n*6.28319, tm=(t0+t1)/2, q=(C2,r,t)=>[C2[0]+(u.x*Math.cos(t)+v.x*Math.sin(t))*r,C2[1]+(u.y*Math.cos(t)+v.y*Math.sin(t))*r,C2[2]+(u.z*Math.cos(t)+v.z*Math.sin(t))*r]; Q4(acc,q(A2,ra,t0),q(B2,rb,t0),q(B2,rb,t1),q(A2,ra,t1),[u.x*Math.cos(tm)+v.x*Math.sin(tm),u.y*Math.cos(tm)+v.y*Math.sin(tm),u.z*Math.cos(tm)+v.z*Math.sin(tm)],[[0,k/n],[l,k/n],[l,(k+1)/n],[0,(k+1)/n]],col);
-      for(let j=acc.p.length-18;j<acc.p.length;j+=3){ const h=(acc.p[j]-A2[0])*d.x+(acc.p[j+1]-A2[1])*d.y+(acc.p[j+2]-A2[2])*d.z, a=[0,1,2].map(i=>acc.p[j+i]-A2[i]-d.getComponent(i)*h), m=Math.hypot(...a)||1; for(let i=0;i<3;i++) acc.n[j+i]=a[i]/m; } } };
+      for(let j=acc.p.length-18;j<acc.p.length;j+=3){ const G=i=>acc.p.get(j+i), h=(G(0)-A2[0])*d.x+(G(1)-A2[1])*d.y+(G(2)-A2[2])*d.z, a=[0,1,2].map(i=>G(i)-A2[i]-d.getComponent(i)*h), m=Math.hypot(...a)||1; for(let i=0;i<3;i++) acc.n.set(j+i,nByte(a[i]/m)); } } };
   /* like the real Lagos bridges: a walkway on each side behind a line of red and cream kerb blocks, a thick round concrete rail on short round
      posts over the water, tall lamps with one bent arm and a banner, and in the middle of the straight a tall pylon with stay cables */
   const WK=11.45, walk=q=>q>34&&q<L-330, PS=S.find(q=>q.z>ZM-1).s+240, lamps=[], bn2=new Acc(), py=new Acc(), RC=C('#b3261d'), CC=C('#efe3bd');
@@ -1637,7 +1651,7 @@ const TMB=(()=>{ let st=null; for(const e of ROADS){ if(e.c>2||!/Western Avenue/
     const pn=(a,b)=>{ const [c,x]=cv(1024,160); x.fillStyle='#0d6b3d'; x.fillRect(0,0,1024,160); x.strokeStyle='#fff'; x.lineWidth=6; x.strokeRect(10,10,1004,140); x.fillStyle='#fff'; x.textAlign='center'; x.textBaseline='middle'; fitFont(x,a,960,64,'"Barlow Semi Condensed"','700'); x.fillText(a,512,58); fitFont(x,b,960,40,'"Barlow Semi Condensed"','700'); x.fillText(b,512,116); return new THREE.MeshStandardMaterial({map:tx(c,true,false,1024),roughness:.5}); };
     const [q1,q2]=[pn(txt,sub),pn(...back)], w=11.6, h=1.8; const f=new THREE.Mesh(new THREE.PlaneGeometry(w,h),q1); f.position.set(6.9,7.3,.16); const r=new THREE.Mesh(new THREE.PlaneGeometry(w,h),q2); r.position.set(-6.9,7.3,-.16); r.rotation.y=Math.PI; g.add(f,r); scene.add(g); };
   gantry(70,'THIRD MAINLAND BRIDGE','Ikeja · Under Bridge  4 km',['MUSHIN · Western Avenue','Drive safe, Lagos dey watch you']);
-  gantry(L-420,'POLICE BORDER POST 200 m','Slow down · pay ₦300',['THIRD MAINLAND BRIDGE','Mushin · Western Avenue  4 km']);
+  gantry(L-420,'POLICE BORDER POST 200 m','Slow down · pay ₦1,500',['THIRD MAINLAND BRIDGE','Mushin · Western Avenue  4 km']);
   // the lagoon: east of Mushin and south of both towns, with a sea wall along the land
   const X0=(D?D.x0:-WB.x)-300, wallM=new THREE.MeshStandardMaterial({map:T.conc,color:0xd0cbc2,roughness:.9});
   const gapsS=[], gapsE=[]; for(let i=1;i<=N;i++) if((S[i-1].z<=SHORE_Z+1)!==(S[i].z<=SHORE_Z+1)) gapsS.push([S[i].x-HW-7,S[i].x+HW+7]);
@@ -2149,7 +2163,7 @@ const AIRPORT=(()=>{ if(!MODELS.jet) return null;
     return null; }
   let AT=0; return {TX,TZ,RZ,TWZ,RL,st,hand:hand||{x:st.x,z:st.z+6},HZ,drop:{x:TX+20,z:TZ+56},get jet(){ return fly; },update(dt){ AT+=dt; lights.material.emissiveIntensity=ENV.lamp>0?2.5:0; if(!fly) return; const p=pose(AT%CYC);
       if(!p){ fly.visible=false; return; } fly.visible=Math.hypot(p[0]-camera.position.x,RZ-camera.position.z)<Q.draw*6; fly.position.set(p[0],p[1],RZ); fly.rotation.set(p[2],(AT%CYC)<64?-Math.PI/2:Math.PI/2,0); }}; })();
-// ---- the airport's landside (tools/blender_airport_landside.py): the toll plaza across the airport road (cars pay ₦300,
+// ---- the airport's landside (tools/blender_airport_landside.py): the toll plaza across the airport road (cars pay ₦1,500,
 // okada and keke are not allowed in), the car park on both sides of the approach road, the impound yard by the toll
 const LAND=(()=>{ if(!AIRPORT||!MODELS.airtoll) return null; const A=AIRPORT;
   const R=(ry,x,z)=>({x:x*Math.cos(ry)+z*Math.sin(ry),z:-x*Math.sin(ry)+z*Math.cos(ry)});
@@ -2214,7 +2228,7 @@ const LAND=(()=>{ if(!AIRPORT||!MODELS.airtoll) return null; const A=AIRPORT;
   if(im){ for(const [x0,x1,y0,y1] of [[-12,-3.6,-8.1,-7.9],[3.6,12,-8.1,-7.9],[-12,12,7.9,8.1],[-12.1,-11.9,-8,8],[11.9,12.1,-8,8]]) box(im,x0,x1,y0,y1,2.4); box(im,4.8,10,-11.6,-8.3,2.9);
     signs(im,n=>n==='sign_yard'?['#f4f2ec','#1d1d1f']:['#c0392b','#ffffff']); }
   const slots=im?Object.keys(im.M.marks||{}).filter(n=>/^slot_/.test(n)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(n=>mk(im,n)):[];
-  PLACES.push({name:'Airport toll gate',sub:'Cars ₦300 · no okada, no keke',kind:'place',x:A.TX,z:TPZ});
+  PLACES.push({name:'Airport toll gate',sub:'Cars ₦1,500 · no okada, no keke',kind:'place',x:A.TX,z:TPZ});
   if(cp) PLACES.push({name:'Airport car park',sub:'Free parking · walk to the terminal',kind:'place',x:A.TX,z:A.TZ+83});
   if(im) PLACES.push({name:'Airport impound yard',sub:'Seized okadas and kekes',kind:'place',x:im.x,z:im.z,minor:true});
   return {toll,TPZ,line,lanes,cp,bays,free,zebras,im,slots,office:mk(im,'office'),out:mk(im,'out'),guards:[mk(toll,'guard_1'),mk(toll,'guard_2')].filter(Boolean),walkIn:mk(toll,'walk_in')}; })();
@@ -2541,7 +2555,7 @@ function plantTrees(kind,items,dist){ const t=TREES[kind]; new CullSet([{geo:t.g
   for(const t of [...trees,...palms]) if(!t.gone) addCol({x0:t.x-.3,x1:t.x+.3,z0:t.z-.3,z1:t.z+.3,h:4}); }
 GRA.trees();   // the GRA palms (planted once the tree shading exists)
 // ---- Oga Shege's den: a zinc-fenced corner at the back of a market, out of sight of the crowd. Area boys smoke at the
-// gap in the fence and want ₦100 before you pass. (Local axes: u along the market's edge, n into the market; the gap faces n.)
+// gap in the fence and want ₦500 before you pass. (Local axes: u along the market's edge, n into the market; the gap faces n.)
 const DEN={ok:false};
 // old corrugated zinc: grey ridges, rust patches and streaks
 function texOldZinc(){ const S=256, [c,g]=cv(S,S); g.fillStyle='#8c9196'; g.fillRect(0,0,S,S);
@@ -2762,6 +2776,7 @@ function updateLights(dt){ tlTick-=dt; if(tlTick>0) return; tlTick=.2; const hot
 
 /* ================= people ================= */
 await step('Dressing the people in Ankara…', 72);
+if(isTouch) packPics(true).catch(()=>{});   // the painted signs of the whole city are packed away while the rest is built (~300 MB that a small iPhone does not have)
 const HG={};
 { const lathe=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),12);
   HG.torsoM=lathe([[.001,0],[.15,0],[.165,.08],[.155,.22],[.175,.36],[.2,.46],[.175,.53],[.07,.585],[.001,.59]]); HG.torsoM.scale(1,1,.62);
@@ -2906,25 +2921,25 @@ function pickCast(hour){ const school=hour!=null&&((hour>=7&&hour<8.5)||(hour>=1
 // where you stand outside your door: a few steps out, so the camera behind you has room (not inside the house)
 APT.step=(()=>{ for(const k of [2.8,2.2,1.6,1.2]){ const x=APT.front.x+APT.nx*k, z=APT.front.z+APT.nz*k; if(onLand(x,z)&&!roadAt(x,z,.4)&&!resolveCircle({x,z},.45)) return {x,z}; } return {x:APT.front.x+APT.nx*1.2,z:APT.front.z+APT.nz*1.2}; })();
 /* ================= a new life: from under the bridge =================
-   Everybody starts broke: ₦1,000, torn clothes, a tent in the camp under the flyover. Your old flat is for sale. First rent a
+   Everybody starts broke: ₦10,000, torn clothes, a tent in the camp under the flyover. Your old flat is for sale. First rent a
    room in a face-me-I-face-you house (the landlord near the camp), and once you have paid rent you can buy the flat.
-   New clothes come from the bend-down boutique by your tent. The public toilet next to it costs ₦50 and takes one at a
+   New clothes come from the bend-down boutique by your tent. The public toilet next to it costs ₦250 and takes one at a
    time: if somebody is inside, you wait. The little toilet bar fills slowly as you play; when it is full you cannot run.
    Saved on this phone ('naija-life'); signed in, on your account (the server keeps it, server/src/life.js). */
-const LIFE_V=1, START_CASH=5000, FLAT_PRICE=650000, RENT_OPTS=[[1,3000],[3,8000],[7,17000]], EASE_S=80*60, EAT_S=60*60, SLEEP_S=CLOCK.DAY_MINUTES*60, DAY_S=CLOCK.DAY_MINUTES*60;   // the care bars fill over that much play: toilet, food, sleep   // a game day in seconds of play
-const CLOTH_PRICE={shepherd:70000,tor:90000,zuluw:110000,etubom:140000,woko:160000,eze:180000,asante:200000,edochief:220000,sarki:230000,oba:250000,fulani:70000,tiv:80000,zulu:95000,igbo:120000,efik:140000,kalabari:160000,kanuri:170000,kente:200000,yoruba:220000,vest_jeans:5000,singlet:2500,tee_jeans:6000,jersey:7500,polo:9000,hoodie:10000,ankara:15000,kaftan:20000,senator:30000,suit:50000,
-  joggers:5000,night:6000,jeans:7000,fitness:7500,bodycon:12000,club:15000,gown:18000,iro_buba:25000,office:40000,
+const LIFE_V=1, START_CASH=10000, FLAT_PRICE=15000000, RENT_OPTS=[[1,10000],[3,27000],[7,58000]], EASE_S=80*60, EAT_S=60*60, SLEEP_S=CLOCK.DAY_MINUTES*60, DAY_S=CLOCK.DAY_MINUTES*60;   // the care bars fill over that much play: toilet, food, sleep   // a game day in seconds of play
+const CLOTH_PRICE={shepherd:700000,tor:900000,zuluw:1100000,etubom:1400000,woko:1600000,eze:1800000,asante:2000000,edochief:2200000,sarki:2300000,oba:2500000,fulani:700000,tiv:800000,zulu:950000,igbo:1200000,efik:1400000,kalabari:1600000,kanuri:1700000,kente:2000000,yoruba:2200000,vest_jeans:25000,singlet:12500,tee_jeans:30000,jersey:37500,polo:45000,hoodie:50000,ankara:75000,kaftan:100000,senator:150000,suit:500000,
+  joggers:25000,night:30000,jeans:35000,fitness:37500,bodycon:60000,club:75000,gown:90000,iro_buba:125000,office:200000,
   // the second rail (women): the street pieces are cheap, the Owambe pieces are a grind
-  shorts:9000,offsh:14000,corset:22000,twopiece:28000,jumpsuit:35000,dinner:60000,lace:80000, sequin:55000,satin:65000,boubou:75000,asooke:120000,asoebi:150000,edo:250000,
+  shorts:45000,offsh:70000,corset:110000,twopiece:140000,jumpsuit:175000,dinner:600000,lace:800000, sequin:550000,satin:650000,boubou:750000,asooke:1200000,asoebi:1500000,edo:2500000,
   // the second rail (men)
-  baggy:12000,nativeset:30000,agbada:90000};
+  baggy:60000,nativeset:150000,agbada:900000};
 // street cred (the rank you earn by playing): cr points, cd the day it is counting (yyyymmdd), ca active seconds counted that day,
 // cx what each kind of deed has paid that day (each pays less the more you repeat it), cs the days-in-a-row streak, cl the last day you played
 function credClean(d){ const cx={}; if(d&&d.cx&&typeof d.cx==='object') for(const [k,v] of Object.entries(d.cx).slice(0,24)) if(/^[a-z]{2,10}$/.test(k)) cx[k]=clamp(+v||0,0,1e5);
   return {cr:clamp(Math.floor(+(d&&d.cr)||0),0,1e7),cd:clamp((d&&d.cd)|0,0,99991231),ca:clamp(+(d&&d.ca)||0,0,86400),cx,cs:clamp((d&&d.cs)|0,0,3650),cl:clamp((d&&d.cl)|0,0,99991231)}; }
 /* ---- foodstuff: bought at any market stall, it goes straight to your kitchen; cook it at home (the flat, your room, an estate house) */
-const FOODS=[['rice','Rice','One derica of long grain rice',300],['beans','Beans','Oloyin, the sweet honey beans',250],['garri','Garri','Yellow garri from Ijebu',200],['yam','Yam','One tuber from Benue',450],['plantain','Plantain','Ripe one, for dodo',250],
-  ['pepper','Tomato and pepper','Tomato, rodo, tatashe and onion',200],['oil','Oil','Groundnut oil in a bottle',200],['fish','Fish','Smoked titus fish',450],['egg','Eggs','Four fresh eggs',250],['noodles','Indomie','Two packs of noodles',250]];
+const FOODS=[['rice','Rice','One derica of long grain rice',1200],['beans','Beans','Oloyin, the sweet honey beans',1000],['garri','Garri','Yellow garri from Ijebu',800],['yam','Yam','One tuber from Benue',1800],['plantain','Plantain','Ripe one, for dodo',1000],
+  ['pepper','Tomato and pepper','Tomato, rodo, tatashe and onion',800],['oil','Oil','Groundnut oil in a bottle',800],['fish','Fish','Smoked titus fish',1800],['egg','Eggs','Four fresh eggs',1000],['noodles','Indomie','Two packs of noodles',1000]];
 const DISHES={jollof:{n:'Jollof rice',need:['rice','pepper','oil'],k:1,hp:45,c:0xd8571e},beans:{n:'Beans and dodo',need:['beans','plantain','oil'],k:1,hp:45,c:0x8a4a22},eba:{n:'Eba and fish stew',need:['garri','fish','pepper'],k:1,hp:60,c:0xe6c04a},ofada:{n:'Rice and fish stew',need:['rice','fish','pepper'],k:1,hp:55,c:0xf1ead8},yam:{n:'Yam and egg sauce',need:['yam','egg','pepper'],k:1,hp:50,c:0xf3ecd2},noodles:{n:'Indomie and egg',need:['noodles','egg'],k:.65,hp:25,c:0xe9c24f}};
 function panClean(p){ const o={}; if(!p||typeof p!=='object'||Array.isArray(p)) return {rice:1,pepper:1,oil:1,noodles:2,egg:2}; for(const [k] of FOODS){ const n=Math.max(0,Math.min(20,p[k]|0)); if(n) o[k]=n; } return o; }
 const freshLife=()=>({v:LIFE_V,let:'',letOwn:[],pan:panClean(null),cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,t:Date.now()});
@@ -2950,7 +2965,7 @@ function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.b
   const paint={}; if(d.paint&&typeof d.paint==='object'&&!Array.isArray(d.paint)) for(const [k,P] of Object.entries(d.paint).slice(0,60)){ if(!HID(k)||!P||typeof P!=='object') continue; const Q=Object.entries(P).filter(([a,c])=>/^[0-3]:[a-z0-9_]{1,12}(:[NSWE])?$/.test(a)&&typeof c==='string'&&/^[0-9a-f]{6}[0-5]$/.test(c)).slice(0,160); if(Q.length) paint[k]=Object.fromEntries(Q); }   // your wall colours
   const tok=Array.isArray(d.tok)?d.tok.filter(q=>Array.isArray(q)&&typeof q[0]==='string'&&FID.test(q[0])&&Number.isFinite(q[1])&&Number.isFinite(q[2])).slice(0,20).map(q=>[q[0],clamp(Math.round(q[1]),0,2e7),Math.round(q[2])]):[], tokb=Array.isArray(d.tokb)?d.tokb.filter(q=>typeof q==='string'&&/^\d{1,8}:[a-z0-9_]{2,24}$/.test(q)).slice(0,12):[];   // Tokunbo Market: what you are selling, what you bought in this round
   return {deco,store,boxes,paint,tok,tokb}; }
-function relClean(r){ if(!r||typeof r!=='object'||typeof r.id!=='string'||!/^[a-z]{2,12}$/.test(r.id)) return null; const ask=r.ask&&Number.isFinite(+r.ask.n)?{n:clamp(+r.ask.n,0,50000),until:+r.ask.until||0}:null; return {id:r.id,love:clamp(+r.love||0,0,100),since:r.since|0,dates:clamp(r.dates|0,0,1e5),last:+r.last||0,ask,nx:0}; }
+function relClean(r){ if(!r||typeof r!=='object'||typeof r.id!=='string'||!/^[a-z]{2,12}$/.test(r.id)) return null; const ask=r.ask&&Number.isFinite(+r.ask.n)?{n:clamp(+r.ask.n,0,500000),until:+r.ask.until||0}:null; return {id:r.id,love:clamp(+r.love||0,0,100),since:r.since|0,dates:clamp(r.dates|0,0,1e5),last:+r.last||0,ask,nx:0}; }
 function relNoClean(o){ const out={}; if(o&&typeof o==='object') for(const [k,v] of Object.entries(o).slice(0,12)) if(/^[a-z]{2,12}$/.test(k)) out[k]=v|0; return out; }
 const lifeRead=k=>{ try{ return lifeClean(JSON.parse(localStorage.getItem(k)||'null')); }catch(e){ return null; } };
 let LIFE=lifeRead('naija-life')||freshLife();
@@ -2972,7 +2987,7 @@ const rankAt=cr=>{ let i=0; while(i<RANKS.length-1&&cr>=RANKS[i+1][3]) i++; retu
 const myRank=()=>rankAt(LIFE.cr|0);
 const rankTag=i=>`${RANKS[i][1]} ${rankName(i)}`;
 const CLOTH_RANK={shepherd:2,tor:3,zuluw:3,etubom:4,woko:4,eze:4,asante:4,edochief:4,sarki:4,oba:4,hoodie:1,polo:1,ankara:2,kaftan:2,club:2,bodycon:2,senator:3,office:3,gown:3,iro_buba:3,suit:4,offsh:1,corset:2,twopiece:2,jumpsuit:3,dinner:4,lace:4,sequin:2,satin:3,boubou:3,asooke:4,asoebi:4,edo:4,fulani:2,tiv:3,zulu:3,igbo:4,efik:4,kalabari:4,kanuri:4,kente:4,yoruba:4,baggy:1,nativeset:2,agbada:4};
-const carRank=price=>price<=300000?0:price<=700000?2:price<=2500000?4:price<=5000000?5:price<=15000000?7:price<=18000000?8:9;
+const carRank=price=>price<=12e6?0:price<=40e6?2:price<=200e6?4:price<=350e6?5:price<=1.2e9?7:price<=1.8e9?8:9;
 const RANK={act:0,acc:0,cash:0,saveT:0,pend:false,last:0};
 const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 function credDay(){ const t=ymd(new Date()); if(LIFE.cd===t) return; const y=new Date(); y.setDate(y.getDate()-1);
@@ -2983,8 +2998,8 @@ function credAdd(k,pts,raw,why){ credDay(); let g=pts;
   g=Math.round(g); if(!(g>0)) return 0; LIFE.cr=Math.min(1e7,(LIFE.cr|0)+g); const after=myRank();
   if(after>RANK.last) rankUp(after); else if(why&&started) toast(`+${g} street cred · ${why}`,2.6);
   rankHUD(); if(T0-RANK.saveT>20){ RANK.saveT=T0; lifeSave(); } return g; }
-// money you earn: 1 cred for every ₦2,000, up to 250 a day
-function credCash(d){ if(!(d>0)) return; RANK.cash+=d; while(RANK.cash>=2000){ RANK.cash-=2000; credDay(); if((LIFE.cx.cash|0)>=250){ RANK.cash=0; break; } LIFE.cx.cash=(LIFE.cx.cash|0)+1; LIFE.cr=(LIFE.cr|0)+1; const r=myRank(); if(r>RANK.last) rankUp(r); } rankHUD(); }
+// money you earn: 1 cred for every ₦20,000, up to 250 a day
+function credCash(d){ if(!(d>0)) return; RANK.cash+=d; while(RANK.cash>=20000){ RANK.cash-=20000; credDay(); if((LIFE.cx.cash|0)>=250){ RANK.cash=0; break; } LIFE.cx.cash=(LIFE.cx.cash|0)+1; LIFE.cr=(LIFE.cr|0)+1; const r=myRank(); if(r>RANK.last) rankUp(r); } rankHUD(); }
 function rankUp(i){ const from=RANK.last; RANK.last=i; lifeSave(true); if(!started) return; const Q=RANK.show; RANK.show={i,from:Q?Q.from:Math.min(from,i-1)}; if(!Q) rankShow(); }
 /* the medal ceremony: the old medal goes out, the new one lands in a burst of light in the colour of the rank, then what the rank opens for you.
    It waits while a menu or another big message is on the screen; at the wheel it is a small card at the top, so the road stays free. */
@@ -3048,7 +3063,7 @@ const ROOMLET=(()=>{ const L=houseInst.faceme, M=MODELS.faceme; if(!L||!L.length
    has the same ones. Some of the houses are to let or for sale (they join LETS). */
 const SEST=(()=>{ const O=[]; if(!HOUSES||!MODELS.bungalow||!MODELS.dup1) return O;
   const pv=new Acc(), fc=new Acc(), cn=new Acc(), inst={}, cars=[], palms=[], lamps=[], WHT=new THREE.Color(1,1,1), cols=['#f4ead6','#e9d3ae','#dfe6ea','#e8c9b0','#d8e2cc','#f3f1ec','#e6d9ef'], CC=['#c0392b','#f2f2f2','#1f3b66','#2b2b2b','#7f8c8d','#8e9aa6'];
-  const NAMES={bungalow:['mini','Estate bungalow',18000,22e6],house:['two','Estate family house',30000,32e6],dup:['dup','Estate duplex',60000,45e6]};
+  const NAMES={bungalow:['mini','Estate bungalow',180000,220e6],house:['two','Estate family house',300000,350e6],dup:['dup','Estate duplex',650000,500e6]};
   [['Harmony Close Estate',981.2,-1652.5,2.3885,64,72,-6,'#e8d5b5'],['Olive Court Estate',1283,531.7,-2.551,46,52,0,'#cfd8c4'],['Peace Villa Estate',-969.6,-980.9,2.2817,46,52,0,'#ead9c8'],['Unity Gardens Estate',944.6,551.8,-1.5897,56,60,0,'#d5dce2'],
    ['Sunshine Close Estate',-1583.1,847,1.4482,56,60,0,'#efdca6'],['Victory Court Estate',-1360.2,518.1,3.101,64,72,0,'#e2cdb8'],['Silver Park Estate',-29.7,692.9,1.564,46,52,0,'#dadada']].forEach(([name,gx,gz,ry,W,D,gu,wallC],si)=>{
     const nx=Math.sin(ry), nz=Math.cos(ry), fx=nz, fz=-nx, S={name,gx,gz,ry,W,D,gu,nx,nz,fx,fz,lets:[]}; O.push(S);
@@ -3369,12 +3384,12 @@ else { let p=null; for(const [a,b] of [[.4,-1.3],[-1.4,-1.25],[2.2,-1.3],[.4,1.4
   Object.assign(myCar,{x:p.x,z:p.z,h:Math.atan2(-HOME_F[1],HOME_F[0]),y:0,keep:1}); }   // your okada parked by your tent
 function resumeOkada(all){ if(!all&&(!RESUME||!RESUME.car)) return; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw); for(const [a,b] of [[0,1.8],[0,-1.8],[2.2,1.4],[-2.2,1.4]]){ const x=player.x+fx*a+fz*b, z=player.z+fz*a-fx*b; if(!resolveCircle({x,z},.6)){ Object.assign(myCar,{x,z,h:Math.atan2(-fz,fx),y:0}); break; } } }
 resumeOkada();   // you were on your okada: it is right beside you
-const LOT_CARS=[{type:'sedan',color:'#c9ccd1',name:'Toyota Corolla 2010 (tokunbo)',price:180000},{type:'suv',color:'#1d1f22',name:'Toyota Highlander 2012 (tokunbo)',price:420000},
-  {type:'sedan',color:'#7a1e22',name:'Toyota Camry "Muscle" 2009 (tokunbo)',price:250000},{type:'sedan',color:'#f2f2f0',name:'Honda Accord 2011 (tokunbo)',price:230000},
-  {type:'suv',color:'#3b4a5a',name:'Lexus RX 350 2013 (tokunbo)',price:450000},{type:'sedan',color:'#2f5d3a',name:'Nissan Altima 2012 (tokunbo)',price:200000},
-  {type:'suv',color:'#b7a27a',name:'Toyota Sienna 2010 (tokunbo)',price:300000},{type:'danfo',color:'#e8b923',name:'Danfo bus (tokunbo)',price:350000}];
-const SHOW_CARS=[{type:'suv',color:'#0e0f12',name:'Lexus LX 600 (brand new)',price:1500000},{type:'sedan',color:'#e9e7e2',name:'Mercedes-Benz E-Class (brand new)',price:1200000},
-  {type:'suv',color:'#8c1d1d',name:'Toyota Land Cruiser (brand new)',price:1350000},{type:'sedan',color:'#1f3f73',name:'Toyota Camry 2024 (brand new)',price:850000}];
+const LOT_CARS=[{type:'sedan',color:'#c9ccd1',name:'Toyota Corolla 2010 (tokunbo)',price:6000000},{type:'suv',color:'#1d1f22',name:'Toyota Highlander 2012 (tokunbo)',price:16000000},
+  {type:'sedan',color:'#7a1e22',name:'Toyota Camry "Muscle" 2009 (tokunbo)',price:9000000},{type:'sedan',color:'#f2f2f0',name:'Honda Accord 2011 (tokunbo)',price:8000000},
+  {type:'suv',color:'#3b4a5a',name:'Lexus RX 350 2013 (tokunbo)',price:20000000},{type:'sedan',color:'#2f5d3a',name:'Nissan Altima 2012 (tokunbo)',price:7000000},
+  {type:'suv',color:'#b7a27a',name:'Toyota Sienna 2010 (tokunbo)',price:11000000},{type:'danfo',color:'#e8b923',name:'Danfo bus (tokunbo)',price:15000000}];
+const SHOW_CARS=[{type:'suv',color:'#0e0f12',name:'Lexus LX 600 (brand new)',price:150000000},{type:'sedan',color:'#e9e7e2',name:'Mercedes-Benz E-Class (brand new)',price:90000000},
+  {type:'suv',color:'#8c1d1d',name:'Toyota Land Cruiser (brand new)',price:130000000},{type:'sedan',color:'#1f3f73',name:'Toyota Camry 2024 (brand new)',price:55000000}];
 const OWNED=(()=>{ try{ const a=JSON.parse(localStorage.getItem('naija-cars')||'[]'); return Array.isArray(a)?a.slice(0,6):[]; }catch(e){ return []; } })();
 function saveOwned(){ try{ localStorage.setItem('naija-cars',JSON.stringify(OWNED.slice(-6))); }catch(e){} }
 const carYaw=yaw=>yaw-Math.PI/2;   // a car's heading from the way its nose looks
@@ -4257,8 +4272,8 @@ let locTick=0, mmTick=0, lastPrompt='', routeTick=0, lastMode=''; const SPEEDO=$
 function updateHUD(dt){ if(!started) return;
   locTick-=dt; if(locTick<=0){ locTick=.3; $('#loc').textContent=locationName(); }
   clockTick-=dt; if(clockTick<=0){ clockTick=.5; updateClockHUD(); }
-  let txt=''; EHOLD.c=null; if(!busy){ if(rogNear()) txt=rogWord(); else if(mode==='walk'){ if(DEALER.open||MENU.open||WARD.open) txt=''; else if(BT.st==='carry'&&BT.carrier) txt='Kick to get free'; else if(KID.tied>0) txt='Work the rope loose'; else if(RWY.on||trainNear()) txt=trainWord(); else if(MG.on) txt='Come down from the gun'; else if(mgNear()) txt='Man the machine gun'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(nearBox()) txt='Take back your things'; else if(nearHostage()) txt='Untie the hostage'; else if(capoNear()) txt=`Talk to the Capo (${CULTS[capoNear().side].name})`; else if(CROOK.demand&&CROOK.demand.a.state==='crook') txt='Give them your money'; else if(gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(rideHere()) txt=rideWord(); else if(frNear()) txt=`Ride with ${frNear().n} 🤝`; else if(FARM&&FARM.near()) txt=FARM.prompt(); else if(BIZ&&BIZ.near()) txt=BIZ.prompt(); else if(UNION&&UNION.near()) txt=UNION.prompt(); else if(POLICE&&POLICE.near()) txt=POLICE.prompt(); else if(nearDealer()) txt='Talk to Oga Shege (black market)'; else if(nearChair()) txt='Talk to Chairman (black market)'; else if(nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(robNear()) txt=`The man's money · ${naira(robNear().cash)} · give it back or keep it`; else if(agbCollectNear()) txt=`Collect the danfo's ticket · ${naira(AGB_FEE/2)} for you, ${naira(AGB_FEE/2)} for ${UNION.chairName()}`; else if(nearDoor()) txt=LIFE.flat?'Enter your house':visitLabel('flat')?visitLabel('flat'):'Flat for sale · '+naira(FLAT_PRICE); else if(nearHotel()) txt='Enter Mushin Grand Hotel'; else if(asoNear()) txt=`Sell aso-ebi · ₦20,000 (${LIFE.aso} left)`; else if(hawkNear()) txt=`Sell pure water · ₦100 (${LIFE.hk} left)`; else if(begStop()) txt='Beg for money (your pocket dry)'; else if(dateNear()) txt=`💕 Your date: ${DATES[LOVE.date.kind].n} with ${myLove()?myLove().n:''}`; else if(romKissNear()) txt=`Kiss ${ROM.partner} 💋`; else if(loverNear()) txt=lovePrompt(loverNear()); else if(LIFE.hk<20&&kioskAt()&&!doorNear()) txt='Kiosk · buy a bag of pure water (₦300)'; else if(!doorNear()&&stallNear()) txt=`${stallNear().m.name} · buy foodstuff`; else if(doorNear()){ const d=doorNear(); txt=typeof d.label==='function'?d.label():d.label; } else if(stationNear()>=0) txt=trainWord(); else if(ARMS.cur==='board'&&mySkate&&mySkate.carried) txt='Ride your skateboard'; else { const v=nearestVehicle(); if(v){ const nm=(VT[v.type]||{name:'car'}).name; if(v.ai&&v!==RIDE.v&&!v.forSale&&!v.impounded) EHOLD.c=v; txt=v===RIDE.v?rideWord():v.forSale?`Buy this ${v.forSale.name} · ${naira(v.forSale.price)}`:v.impounded?`Impounded ${nm} · pay at the office`:v.ai?`Take this ${nm}  ·  hold to ride`:(v===myCar?'Ride your okada':v===mySkate?(touchUI?'Ride your skateboard':'Ride your skateboard  ·  G: pick it up'):v.mine?`Drive your ${nm}`:`Drive the ${nm}`); } } }
-    else if(mode==='drive'){ if(JR.on) txt=JR.st==='end'?'':'Skip the ride to the station'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(landPayNear()) txt='Pay ₦300 · airport toll'; else if(!drive.ride&&gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(!drive.ride&&nearChop()) txt='Sell this motor to the chop shop'; else if(!drive.ride&&nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(!drive.ride&&agbPayNear()) txt=agbPayWord(); else if(drive.ride&&RIDE.v===drive.v&&RIDE.state==='riding'&&!RIDE.leg&&Math.abs(drive.speed)>=3) txt=RIDE.stop?'':'Tell am to stop'; else if(Math.abs(drive.speed)<3) txt=drive.ride?'Get down here':drive.v.type==='skate'?'Step off':'Get out'; } else if(mode==='interior'){ if(WARD.open||MENU.open) txt=''; else if(HL.act) txt=homePrompt(); else if(CBW.on) txt=cbWorkPrompt(); else if(roomSpot()) txt=spotLabel(roomSpot()); else if(nearExit()&&T0-enteredAt>.8) txt='Go back outside'; else if(nearWard()) txt='Change clothes'; else txt=homePrompt(); } }
+  let txt=''; EHOLD.c=null; if(!busy){ if(rogNear()) txt=rogWord(); else if(mode==='walk'){ if(DEALER.open||MENU.open||WARD.open) txt=''; else if(BT.st==='carry'&&BT.carrier) txt='Kick to get free'; else if(KID.tied>0) txt='Work the rope loose'; else if(RWY.on||trainNear()) txt=trainWord(); else if(MG.on) txt='Come down from the gun'; else if(mgNear()) txt='Man the machine gun'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(nearBox()) txt='Take back your things'; else if(nearHostage()) txt='Untie the hostage'; else if(capoNear()) txt=`Talk to the Capo (${CULTS[capoNear().side].name})`; else if(CROOK.demand&&CROOK.demand.a.state==='crook') txt='Give them your money'; else if(gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(rideHere()) txt=rideWord(); else if(frNear()) txt=`Ride with ${frNear().n} 🤝`; else if(FARM&&FARM.near()) txt=FARM.prompt(); else if(BIZ&&BIZ.near()) txt=BIZ.prompt(); else if(UNION&&UNION.near()) txt=UNION.prompt(); else if(POLICE&&POLICE.near()) txt=POLICE.prompt(); else if(nearDealer()) txt='Talk to Oga Shege (black market)'; else if(nearChair()) txt='Talk to Chairman (black market)'; else if(nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(robNear()) txt=`The man's money · ${naira(robNear().cash)} · give it back or keep it`; else if(agbCollectNear()) txt=`Collect the danfo's ticket · ${naira(AGB_FEE/2)} for you, ${naira(AGB_FEE/2)} for ${UNION.chairName()}`; else if(nearDoor()) txt=LIFE.flat?'Enter your house':visitLabel('flat')?visitLabel('flat'):'Flat for sale · '+naira(FLAT_PRICE); else if(nearHotel()) txt='Enter Mushin Grand Hotel'; else if(asoNear()) txt=`Sell aso-ebi · ₦200,000 (${LIFE.aso} left)`; else if(hawkNear()) txt=`Sell pure water · ₦500 (${LIFE.hk} left)`; else if(begStop()) txt='Beg for money (your pocket dry)'; else if(dateNear()) txt=`💕 Your date: ${DATES[LOVE.date.kind].n} with ${myLove()?myLove().n:''}`; else if(romKissNear()) txt=`Kiss ${ROM.partner} 💋`; else if(loverNear()) txt=lovePrompt(loverNear()); else if(LIFE.hk<20&&kioskAt()&&!doorNear()) txt='Kiosk · buy a bag of pure water (₦1,500)'; else if(!doorNear()&&stallNear()) txt=`${stallNear().m.name} · buy foodstuff`; else if(doorNear()){ const d=doorNear(); txt=typeof d.label==='function'?d.label():d.label; } else if(stationNear()>=0) txt=trainWord(); else if(ARMS.cur==='board'&&mySkate&&mySkate.carried) txt='Ride your skateboard'; else { const v=nearestVehicle(); if(v){ const nm=(VT[v.type]||{name:'car'}).name; if(v.ai&&v!==RIDE.v&&!v.forSale&&!v.impounded) EHOLD.c=v; txt=v===RIDE.v?rideWord():v.forSale?`Buy this ${v.forSale.name} · ${naira(v.forSale.price)}`:v.impounded?`Impounded ${nm} · pay at the office`:v.ai?`Take this ${nm}  ·  hold to ride`:(v===myCar?'Ride your okada':v===mySkate?(touchUI?'Ride your skateboard':'Ride your skateboard  ·  G: pick it up'):v.mine?`Drive your ${nm}`:`Drive the ${nm}`); } } }
+    else if(mode==='drive'){ if(JR.on) txt=JR.st==='end'?'':'Skip the ride to the station'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(landPayNear()) txt='Pay ₦1,500 · airport toll'; else if(!drive.ride&&gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(!drive.ride&&nearChop()) txt='Sell this motor to the chop shop'; else if(!drive.ride&&nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(!drive.ride&&agbPayNear()) txt=agbPayWord(); else if(drive.ride&&RIDE.v===drive.v&&RIDE.state==='riding'&&!RIDE.leg&&Math.abs(drive.speed)>=3) txt=RIDE.stop?'':'Tell am to stop'; else if(Math.abs(drive.speed)<3) txt=drive.ride?'Get down here':drive.v.type==='skate'?'Step off':'Get out'; } else if(mode==='interior'){ if(WARD.open||MENU.open) txt=''; else if(HL.act) txt=homePrompt(); else if(CBW.on) txt=cbWorkPrompt(); else if(roomSpot()) txt=spotLabel(roomSpot()); else if(nearExit()&&T0-enteredAt>.8) txt='Go back outside'; else if(nearWard()) txt='Change clothes'; else txt=homePrompt(); } }
   if(txt!==lastPrompt){ lastPrompt=txt; $('#prompt').hidden=!txt; $('#promptTxt').textContent=txt; if(touchUI&&!BL.edit) $('#tE').hidden=true; }   // (on a phone the prompt itself is the E button: one E, only when there is something to do)
   if(mode==='drive'){ if(SPEEDO.hidden) SPEEDO.hidden=false; const k=Math.round(Math.abs(drive.speed)*3.6); if(k!==SPEEDO.k){ SPEEDO.k=k; SPD.textContent=k; } } else if(!SPEEDO.hidden) SPEEDO.hidden=true;
   if(toastT>0&&!mapView.isOpen){ toastT-=dt; const t=$('#toast'); if(toastT<.4){ t.classList.add('out'); t.classList.remove('show'); } if(toastT<=0) t.hidden=true; }   // (slides back up)
@@ -4936,7 +4951,7 @@ function inView(x,y,z,r=1){ if(frusF!==NPCF){ frusF=NPCF; camera.updateMatrixWor
    are going (the route shows on your map) and pay when you drop them there: the farther, the more. */
 const FARE_V={danfo:3,bus:4,keke:2,okada:1,sedan:2,suv:2,car2:2,benz:3,bike2:1,sbike:1,tanker:1};   // how many you can carry
 const FARE={trip:null,hailT:14,stopT:0};
-function farePay(d,type){ const k=type==='benz'?1.6:BIKE[type]?.8:type==='danfo'||type==='bus'?.6:type==='keke'?.7:1; return Math.max(300,Math.round((300+d*2.1)*k/50)*50); }   // (money comes faster: a room day one, a flat in a week or two)
+function farePay(d,type){ const k=type==='benz'?1.6:BIKE[type]?.8:type==='danfo'||type==='bus'?.6:type==='keke'?.7:1; return Math.max(3000,Math.round((3000+d*21)*k/500)*500); }   // (money comes faster: a room day one, a flat in a week or two)
 function fareSeat(v,i){ const S=SEATS[v.type]||SEATS.sedan, free=S.filter(st=>!st.drv&&st.k!=='stand'&&st.k!=='bed'); return free[i]||null; }
 function fareIn(cast,v){ let T=FARE.trip; const n=T?T.pax.length:0, st=fareSeat(v,n); if(n>=FARE_V[v.type]) return;
   const h=st?seatHuman(st,false,cast):null; if(h) (v.c.hi||v.c.g).add(h.root);
@@ -6324,7 +6339,7 @@ const SKILL={best:0,cashT:-99,timers:{},hideT:0};
 try{ SKILL.best=+localStorage.getItem('naija-best-combo')||0; }catch(e){}
 function skillShow(title,pts,sub=''){ const e=$('#trick'); if(!e) return; $('#trickT').textContent=title; $('#trickP').textContent=`+${pts.toLocaleString()}${sub?'  '+sub:''}`; e.hidden=false; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); SKILL.hideT=2.2;
   if(pts>SKILL.best){ SKILL.best=pts; try{ localStorage.setItem('naija-best-combo',String(pts)); }catch(_){} if(pts>=300) $('#trickP').textContent+='  BEST!'; }
-  if(pts>=300&&T0-SKILL.cashT>15){ SKILL.cashT=T0; const n=Math.min(500,Math.round(pts/10/10)*10); addCash(n); toast(mpick([`People dey hail you! Dem dash you ${naira(n)}.`,`"Na wa o, you sabi!" Someone dash you ${naira(n)}.`]),2.6); } }
+  if(pts>=300&&T0-SKILL.cashT>15){ SKILL.cashT=T0; const n=Math.min(5000,Math.round(pts/10)*10); addCash(n); toast(mpick([`People dey hail you! Dem dash you ${naira(n)}.`,`"Na wa o, you sabi!" Someone dash you ${naira(n)}.`]),2.6); } }
 const skillAdd=(name,pts)=>skillShow(name,pts);
 function skillTime(name,on,dt,perSec){ const T=SKILL.timers; if(on){ T[name]=(T[name]||0)+dt; return; } const t=T[name]||0; if(t>.6) skillShow(`${name} ${t.toFixed(1)}s`,Math.round(t*perSec*(1+t*.25))); T[name]=0; }
 // which skill buttons a phone shows: on a bike WHEELIE and HOP, on the skateboard FLIP, OLLIE and SPIN
@@ -6409,7 +6424,7 @@ function landHit(name,foe){ const mi=MOVE_INFO[name]; let p=foe&&foe.state!=='of
   FIGHT.stop=mi.knock?.11:.07; p.stopT=FIGHT.stop;
   hurtPed(p,dmg,mi.how,mi.knock||(counter&&mi.how==='kick'?3:0)); camState.shake=Math.min(1,camState.shake+(mi.knock?.5:.28)); smack(mi.knock?1.3:1); }
 // ---- other players (online): you can fight them too. Your phone says where the blow landed; the server checks it,
-// counts it (100 points knock somebody out) and tells them. A knock-out takes 10% of their pocket (₦2,000 at most).
+// counts it (100 points knock somebody out) and tells them. A knock-out takes 10% of their pocket (₦20,000 at most).
 // (The police leave fights between players alone for now: each phone has its own police, the other player would not see them.)
 function remoteFoe(reach,cone){ if(!ON||!ON.signedIn) return null; let best=null, bs=1e9; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw);
   for(const r of ON.targets()){ const dx=r.x-player.x, dz=r.z-player.z, d=Math.hypot(dx,dz); if(d>reach||d<.05||Math.abs(r.y-player.y)>1.4) continue; const ang=Math.acos(clamp((dx*fx+dz*fz)/d,-1,1)); if(ang>cone) continue; const sc=d+ang*1.2; if(sc<bs){ bs=sc; best=r; } }
@@ -6744,7 +6759,7 @@ function playerDie(how){ if(FIGHT.dead) return; if(UNION&&UNION.fightHere()) UNI
   toast(how==='train'?'The train jam you. You don die!':how==='car'?'You were hit by a car. You don die!':how==='crash'?'You crashed. You don die!':how==='shot'?'Police bullets got you. You don die!':how==='blast'?'The blast got you. You don die!':how==='fire'?'The fire got you. You don die!':'The area boys beat you finish. You don die!',3.2);
   setTimeout(()=>{ fadeSwap(()=>{ if(mode==='drive') exitCar(); if(hero&&hero.ov){ hero.ov.a.stop(); hero.ov=null; } releaseCop(); clearCops(); CASE.on=false; if(RAID.v) leaveRaid(true); FIGHT.heat=0; FIGHT.ko=false; FIGHT.dead=false; FIGHT.hp=100; FIGHT.calmT=99; WOUND.me.list=[];
     Object.assign(player,{x:LUTH.x,z:LUTH.z,yaw:LUTH.ry,speed:0}); player.y=0; camState.yaw=LUTH.ry; camState.pitch=.26;
-    const bill=Math.min(CASH.n,Math.round(Math.max(1500,CASH.n*.1)/50)*50); addCash(-bill); ARMS.aim=false; ARMS.trig=false;
+    const bill=Math.min(CASH.n,Math.round(Math.min(5e7,Math.max(15000,CASH.n*.1))/50)*50); addCash(-bill); ARMS.aim=false; ARMS.trig=false;
     toast(`You woke up at LUTH, Idi-Araba. The doctors don patch you up (bill ${naira(bill)}). Take am easy o!`,5); }); },THR.pre?4400:3600); }
 // ---- the police
 const badMan=p=>!!p.robber||(!!p.crook&&(p.gang==='kid'||p.gang==='str'))||T0-(p.badT??-99)<40;   // robbers and kidnappers: the police thank you
@@ -6774,7 +6789,7 @@ function copK(x,z){ let k=1; if(GRA.in(x,z)) k*=.6; else if(EST.in(x,z,10)) k*=.
   return k*(1-.12*Math.min(4,LIFE.kf||0)); }
 function kfDecay(){ const day=Math.floor(CLOCK.now()/(CLOCK.DAY_MINUTES*60000)); if(LIFE.kfd===day) return; if(LIFE.kfd&&LIFE.kf>0) LIFE.kf=Math.max(0,LIFE.kf-(day-LIFE.kfd)); LIFE.kfd=day; }
 function kfAdd(n){ kfDecay(); const was=LIFE.kf||0; LIFE.kf=Math.min(9,was+n); if(Math.floor(LIFE.kf)>=3&&Math.floor(was)<3) toast('Police don know your face for Lagos now o! Dem go come quick quick when you do anything.',4.5); lifeSave(); }
-const ROG={fee:()=>starCount()>=2?5000:1500,said:-99};
+const ROG={fee:()=>starCount()>=2?50000:15000,said:-99};
 const rogNear=()=>!!(FIGHT.cop&&FIGHT.cop.ai&&FIGHT.cop.noCops&&starCount()>=1&&starCount()<=2&&FIGHT.arrestT>0&&!busy&&!FIGHT.dead);
 const rogWord=()=>`Roger the officer · ${naira(ROG.fee())}`;
 function rogPay(){ const fee=ROG.fee(), st=starCount(); if(CASH.n<fee){ toast('Officer: "You no even get money? Oya enter motor!"',3); arrest(); return; }
@@ -6822,18 +6837,18 @@ function fieldTo(s){ let d=FIELDS.get(s); if(d) return d; if(!CHASE.inn){ CHASE.
 // caught: into the van, and into the cell at Mushin police station for three minutes (with whoever else they picked up)
 function jailNext(){ let n=1; try{ n=(+localStorage.getItem('naija-arrests')||0)+1; }catch(e){} return JAIL_TIMES[Math.min(n,JAIL_TIMES.length)-1]; }
 /* ---- running a police checkpoint is serious: three stars at once and the vans come straight for you. Caught: a fine of
-   ₦5,000 to ₦20,000 (the longer you ran, the more), and every life you take while they chase you is ₦20,000–30,000 more,
-   straight. What you can't pay you sit out in the cell (30 s for every ₦5,000). */
+   ₦50,000 to ₦200,000 (the longer you ran, the more), and every life you take while they chase you is ₦200,000–300,000 more,
+   straight. What you can't pay you sit out in the cell (30 s for every ₦50,000). */
 const OFF={cp:0,t0:0,kills:0};
 function ranCheckpoint(){ if(lawless()) return; if(!OFF.cp){ OFF.cp=1; OFF.t0=T0; OFF.kills=0; } addHeat(2.75,CAP.kill); FIGHT.heat=Math.max(FIGHT.heat,2.65); FIGHT.seen=T0; FIGHT.crimeT=0;
   if(PH) PH.event('wanted',{area:districtAt(player.x,player.z)}); }
-function offenseFine(){ if(!OFF.cp) return null; const run=Math.round(clamp(5000+(T0-OFF.t0)*80,5000,20000)/500)*500; let kill=0; for(let i=0;i<OFF.kills;i++) kill+=Math.round(mrr(20000,30000)/1000)*1000;
+function offenseFine(){ if(!OFF.cp) return null; const run=Math.round(clamp(50000+(T0-OFF.t0)*800,50000,200000)/500)*500; let kill=0; for(let i=0;i<OFF.kills;i++) kill+=Math.round(mrr(200000,300000)/1000)*1000;
   return {run,kill,kills:OFF.kills}; }
 function arrest(){ kfAdd(1); if(PH) PH.event('arrest',{place:placeNameAt(player.x,player.z)}); releaseCop(); clearCops(); FIGHT.heat=0; CASE.on=false; carryDrop(true); arrestRest(); const extra=arrestFine(); JAIL.extra=extra; try{ if(!jailSaved()){ localStorage.setItem('naija-jail',String(Math.min(600,jailNext()+extra))); localStorage.setItem('naija-jail-new','1'); } }catch(e){} }   // reload now and you still go to the cell
 // the fine and what the police take (done the moment you are caught, so reloading can't save your money or guns)
 function arrestFine(){ if(COPS.fined&&T0-COPS.fined<10) return 0; COPS.fined=T0; let extra=0;
-  { const O=offenseFine(); OFF.cp=0; const base=Math.round(CASH.n*.15/50)*50, want=O?Math.max(base,O.run+O.kill):base, fine=Math.min(CASH.n,want), lost=[]; if(fine>0){ addCash(-fine); lost.push(naira(fine)); }
-    if(O){ const unpaid=want-fine; extra=Math.min(240,Math.ceil(unpaid/5000)*30); setTimeout(()=>toast(`Fine: ${naira(O.run)} for running the checkpoint${O.kills?` + ${naira(O.kill)} for the ${O.kills>1?O.kills+' lives':'life'} you took`:''}. ${unpaid>0?`You no get the rest (${naira(unpaid)}): extra ${extra} s for cell.`:'You don pay am.'}`,6),900); } if(ARMS.own.ak){ delete ARMS.own.ak; ARMS.mag=0; ARMS.ammo=0; lost.push('your AK-47'); } if(ARMS.own.gren||ARMS.own.molo){ delete ARMS.own.gren; delete ARMS.own.molo; lost.push('your bombs'); } if(ARMS.own.katana&&MR()<.5){ delete ARMS.own.katana; lost.push('your katana'); }
+  { const O=offenseFine(); OFF.cp=0; const base=Math.round(Math.min(5e7,CASH.n*.15)/50)*50, want=O?Math.max(base,O.run+O.kill):base, fine=Math.min(CASH.n,want), lost=[]; if(fine>0){ addCash(-fine); lost.push(naira(fine)); }
+    if(O){ const unpaid=want-fine; extra=Math.min(240,Math.ceil(unpaid/50000)*30); setTimeout(()=>toast(`Fine: ${naira(O.run)} for running the checkpoint${O.kills?` + ${naira(O.kill)} for the ${O.kills>1?O.kills+' lives':'life'} you took`:''}. ${unpaid>0?`You no get the rest (${naira(unpaid)}): extra ${extra} s for cell.`:'You don pay am.'}`,6),900); } if(ARMS.own.ak){ delete ARMS.own.ak; ARMS.mag=0; ARMS.ammo=0; lost.push('your AK-47'); } if(ARMS.own.gren||ARMS.own.molo){ delete ARMS.own.gren; delete ARMS.own.molo; lost.push('your bombs'); } if(ARMS.own.katana&&MR()<.5){ delete ARMS.own.katana; lost.push('your katana'); }
     if(!ARMS.own[ARMS.cur]) ARMS.cur='fists'; ARMS.aim=false; ARMS.trig=false; saveArms(); if(lost.length) setTimeout(()=>toast('Police seized '+lost.join(' and ')+'.',3.2),2600); } return extra; }
 function arrestRest(){
   for(const p of FIGHT.attackers||[]) if(Math.hypot(p.x-player.x,p.z-player.z)<25){ JAIL.add(p.cast); offPed(p); }
@@ -7397,7 +7412,7 @@ function homeTick(dt){ if(ROOM!==INT||!INT.home) return; const F=homeFx(); HL.lt
   if(F.leds){ const b=HL.music?HL.music.beat:0; F.leds.forEach((m,i)=>{ m.visible=!!HL.music&&(i<=((b*7)%5)); }); }
   if(HL.broom&&!HL.act){ for(const d of HL.dirt){ const dd=Math.hypot(player.x-d.x,player.z-d.z); if(dd<.6){ d.k-=dt*.9; d.m.material.opacity=Math.max(0,d.k); if(!d.sw){ d.sw=1; burst(.25,1800,.12,2); } else if(Math.random()<dt*3) burst(.2,1800,.08,2); } }
     const left=HL.dirt.filter(d=>d.k>0); if(left.length<HL.dirt.length){ for(const d of HL.dirt) if(d.k<=0) dropProp(d.m); HL.dirt=left;
-      if(!left.length){ try{ localStorage.setItem('naija-swept',String(Date.now())); }catch(e){} addCash(500); toast('Your house dey shine! Landlord don dash you ₦500.',4); dropProp(HL.broom); HL.broom=null; } else toast(`${left.length} dirty spot${left.length>1?'s':''} remain`,1.6); } }
+      if(!left.length){ try{ localStorage.setItem('naija-swept',String(Date.now())); }catch(e){} addCash(5000); toast('Your house dey shine! Landlord don dash you ₦5,000.',4); dropProp(HL.broom); HL.broom=null; } else toast(`${left.length} dirty spot${left.length>1?'s':''} remain`,1.6); } }
   // sweeping: the broom swings while you walk over dirt
   if(HL.broom&&!HL.act&&HL.dirt.some(d=>Math.hypot(player.x-d.x,player.z-d.z)<.6)){ const C=homeClips(); if(!HL.sweepA){ HL.sweepA=hero.mixer.clipAction(C.sweep); HL.sweepA.reset().play(); } HL.sweepW=Math.min(1,(HL.sweepW||0)+dt*4); }
   else HL.sweepW=Math.max(0,(HL.sweepW||0)-dt*4);
@@ -7537,7 +7552,7 @@ function v2Moves(){ return V2.moves||(V2.moves=fetchBuf(purl('moves2')).then(b=>
 // clothes in files of their own (assets/wear): the list comes with the first person, each cloth when somebody puts it on
 let WEARJOB=null; const wurl=u=>{ const k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; };
 function wearList(){ return WEARJOB||(WEARJOB=(async()=>{ const v=wurl, r=await fetch(v('assets/wear/wear.json')); if(!r.ok) return false; C2.WEAR.list=await r.json();
-  C2.WEAR.load=async f=>GLL.parseAsync(await fetchBuf(v('assets/wear/'+f)),'assets/wear/'); C2.WEAR.look=ms=>{ for(const m of ms) HERO_MATS.push(m); }; return true; })().catch(()=>false)); }
+  C2.WEAR.load=async f=>lobbyKeep(await GLL.parseAsync(await fetchBuf(v('assets/wear/'+f)),'assets/wear/')); C2.WEAR.look=ms=>{ for(const m of ms) HERO_MATS.push(m); }; return true; })().catch(()=>false)); }
 // one person, ready to wear: every move fitted, and how far each one lifts or sinks the feet
 function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); const P=v2Of(id); if(!P) return Promise.resolve(null);
   return V2.job[id]||(V2.job[id]=(async()=>{
@@ -7560,7 +7575,7 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     if(P.f) for(const [a,b] of [['start_walk','f_start_walk'],['fight_idle','f_fight_idle']]) if(clips[b]){ clips[a]=clips[b]; off[a]=off[b]; }   // women stand, fall and fight like women
     if(!clips.idle||!clips.walk) throw new Error('moves missing for '+id);
     if(ch.meta.elbow) for(const k of ['idle_1','idle_2','idle_4','idle_baba']) if(nclips[k]){ nclips[k]=clips.idle; noff[k]=off.idle; }   // (on the street he stands the same easy way, arms clear of his legs)
-    tpl.updateMatrixWorld(true); if(STAGE.R||PORTRAIT) for(const m of ch.mats) for(const k of ['map','normalMap']) keepForLobby(m[k]);
+    tpl.updateMatrixWorld(true); if(!GAME_ON||STAGE.R||PORTRAIT) for(const m of ch.mats) for(const k of ['map','normalMap','roughnessMap','metalnessMap']) keepForLobby(m[k]);
     for(const m of ch.mats) if(m.map) renderer.initTexture(m.map);
     await precompile(tpl);
     return V2.casts[id]={tpl,clips,off,y0:0,sc:1,f:P.f,idle0:'idle',v2:true,mx:!!P.mx,shape:!!P.shape,info:D,meta:ch.meta,wv:P.f?(fw?1.61:.93):1.77,rv:P.f?(fr?4.9:4.2):4.7,w2v:P.f?.97:.92,npc:{clips:nclips,off:noff}};
@@ -7637,7 +7652,7 @@ function wardUI(){ const box=$('#looks'); box.textContent=''; const f=isF()?1:0,
       const b=document.createElement('button'); b.type='button'; b.className='lookb'; const sw=o.sw||(V2.sw[cur]||[])[i]||['#888','#666'];
       const ic=document.createElement('i'); ic.style.background=`linear-gradient(${sw[0]} 0 55%,${sw[1]} 55% 100%)`; const sp=document.createElement('span'); sp.textContent=o.name; b.append(ic,sp);
       b.setAttribute('aria-pressed',i===fi?'true':'false');
-      if(!owns(o.id)){ b.disabled=true; const sm=document.createElement('small'); sm.textContent=naira(CLOTH_PRICE[o.id]||8000)+' · boutique'; b.appendChild(sm); }   // clothes you have not bought yet
+      if(!owns(o.id)){ b.disabled=true; const sm=document.createElement('small'); sm.textContent=naira(CLOTH_PRICE[o.id]||40000)+' · boutique'; b.appendChild(sm); }   // clothes you have not bought yet
       b.addEventListener('click',()=>{ if(i===fitOf(cur)||!owns(o.id)) return; wearFit(i); toast(mpick(['Looking sharp!','Fresh! Lagos go notice.','You don change. Correct!'])); wardUI(); });
       box.appendChild(b); }); }
   if(!mine) h('Clothes');
@@ -7729,7 +7744,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -7751,8 +7766,8 @@ function togglePhone(){ if(PHONE.open) closePhone(); else openPhone(); }
 function openPhone(){ if(!started||busy||PHONE.open||(mode==='interior'&&(HL.act||!homeHere()&&!ROOM.visit))||mode==='enter'||(mode==='drive'&&!drive.ride)) return; loadPhone(); PHONE.open=true; closeWard(); $('#settings').hidden=true;
   if(document.pointerLockElement) document.exitPointerLock(); PH.open(); $('#phoneBtn').setAttribute('aria-pressed','true'); }
 function closePhone(){ if(!PHONE.open) return; PHONE.open=false; PH.close(); PHONE.cam=false; $('#phoneBtn').setAttribute('aria-pressed','false'); if(hero&&hero.fid==='text') hero.fid=null; }
-const fareOf=pl=>Math.max(500,Math.round((500+Math.hypot(pl.x-player.x,pl.z-player.z)*1.3/1000*350)/50)*50);
-const bikeFare=pl=>Math.max(200,Math.round(fareOf(pl)*.55/50)*50);   // okada: cheaper than a car
+const fareOf=pl=>Math.max(2500,Math.round((2500+Math.hypot(pl.x-player.x,pl.z-player.z)*1.3/1000*1750)/50)*50);
+const bikeFare=pl=>Math.max(1000,Math.round(fareOf(pl)*.55/50)*50);   // okada: cheaper than a car
 const rideFare=pl=>PHONE.rideKind==='okada'?bikeFare(pl):fareOf(pl);
 // a quiet place: a dirt or small street, or far from any road a car would take, with hardly any cars about
 function quietHere(){ const [e,d]=nearestRoad(player.x,player.z,e=>e.drive); if(!e||d>30) return true; if(!(e.cond==='dirt'||e.c>=7)) return false;
@@ -7854,7 +7869,7 @@ function holdBar(k){ k=Math.round(k*20)/20; if(k===EHOLD.k) return; EHOLD.k=k; $
 function holdTick(){ const v=EHOLD.v; if(HITCH.v){ const q=HITCH.v; if(!q.ai||!MENU.open){ HITCH.v=null; if(q.ai&&RIDE.v!==q) q.ai.wait=.4; } else q.ai.wait=Math.max(q.ai.wait||0,1); }
   if(!v) return; if(mode!=='walk'||busy||!v.ai||FIGHT.ko||Math.hypot(v.x-player.x,v.z-player.z)>5.5){ EHOLD.v=null; holdBar(0); return; }
   v.ai.wait=Math.max(v.ai.wait||0,.6); const k=(T0-EHOLD.t)/HOLD_S; holdBar(Math.min(1,k)); if(k>=1){ EHOLD.v=null; holdBar(0); hitchAsk(v); } }
-const hitchFare=(v,d)=>Math.max(100,Math.round(((BIKE[v.type]?200:v.type==='danfo'||v.type==='bus'?100:v.type==='keke'?150:250)+d*(v.type==='danfo'||v.type==='bus'?.12:v.type==='keke'?.18:.25))/50)*50);
+const hitchFare=(v,d)=>Math.max(500,Math.round(((BIKE[v.type]?200:v.type==='danfo'||v.type==='bus'?100:v.type==='keke'?150:250)+d*(v.type==='danfo'||v.type==='bus'?.12:v.type==='keke'?.18:.25))/10)*50);
 function hitchAsk(v){ if(RIDE.state){ toast('You don call another ride already. Cancel am for your phone first.',2.8); return; }
   if(isCopVan(v)||v.type==='police'){ toast('Officer: "This one na police van, no be taxi. You wan enter? Commit crime first!"',3.2); return; }
   if(v.raid||v.keep||v.ai.chase||/^bt/.test(v.type)||(OPEN_RIDE[v.type]&&!backSeat(v))){ toast('"I no dey carry person. Commot for road!"',2.4); return; }
@@ -7925,7 +7940,7 @@ const jobOk=pl=>pl.name&&pl.name!=='Footbridge'&&pl.name!=='Oga Shege'&&!(pl.min
 function jobOffers(){ if(JOB.offers&&T0-JOB.offT<120) return JOB.offers; const all=PLACES.filter(jobOk), out=[];
   for(let t=0;t<60&&out.length<3;t++){ const a=mpick(all), da=Math.hypot(a.x-player.x,a.z-player.z); if(da<60||da>650) continue;
     const b=mpick(all), d=Math.hypot(b.x-a.x,b.z-a.z); if(b===a||d<250||d>1700||out.some(o=>o.a===a||o.b===b)) continue;
-    const fast=MR()<.3, pay=Math.round((3000+d*6)*(fast?1.7:1)/50)*50, limit=Math.round((d*1.35/(fast?7.5:5.5)+45)/5)*5;
+    const fast=MR()<.3, pay=Math.round((30000+d*60)*(fast?1.7:1)/500)*500, limit=Math.round((d*1.35/(fast?7.5:5.5)+45)/5)*5;
     out.push({a,b,d,pay,limit,fast,what:mpick(JOB_WHAT),who:mpick(JOB_WHO)}); }
   JOB.offers=out; JOB.offT=T0; return out; }
 function jobRing(x,z,col,text){ if(!JOB.ring){ const m=new THREE.Mesh(new THREE.RingGeometry(1.5,1.85,40),new THREE.MeshBasicMaterial({color:0xf2b705,transparent:true,opacity:.8,depthWrite:false,fog:false,side:THREE.DoubleSide})); m.rotation.x=-Math.PI/2; scene.add(m); JOB.ring=m; }
@@ -7960,13 +7975,13 @@ function workUI(b,el,btn){ b.append(el('h3','ph-h','OYA WORK'));
   if(!list.children.length) list.append(el('p','ph-note','No work right now. Check again soon.')); }
 
 /* ================= money: the naira in your pocket =================
-   Kept on this device; you start with ₦5,000. Floor or kill someone and their money drops (walk over it to take it);
+   Kept on this device; you start with ₦10,000. Floor or kill someone and their money drops (walk over it to take it);
    G next to someone with a weapon in your hand robs them (shop and market sellers carry more). Jobs on the phone pay too. */
-const CASH={n:5000,shown:null,drops:[],geo:null,mat:null,flashT:0,flash:0};
+const CASH={n:10000,shown:null,drops:[],geo:null,mat:null,flashT:0,flash:0};
 try{ const c=localStorage.getItem('naija-cash'); if(c!==null&&isFinite(+c)) CASH.n=+c; }catch(e){}
 function addCash(d,j){ d=Math.round(d); if(!d) return; if(d>0) credCash(d); if(d>0&&j&&j!=='tok'&&LIFE.yh) yhLegit(d); CASH.n=Math.max(0,CASH.n+d); if(PH) PH.event('cash',{d}); if(ON) ON.cash(d,j); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} CASH.flash=d>0?1:-1; CASH.flashT=1.4; }
-const CASH_OF={areaboy:[300,3500],mama:[500,4500],baba:[800,6000],suit_lady:[3000,15000],lady_red:[500,5000],lady_black:[500,5000],hawker:[200,2500],schoolboy:[50,600],girl:[500,4000],police_m:[2000,9000],police_f:[2000,9000]};
-const cashOf=(c,k=1)=>{ const r=CASH_OF[c]||[300,3000]; return Math.max(50,Math.round(mrr(r[0],r[1])*k/50)*50); };
+const CASH_OF={areaboy:[3000,35000],mama:[5000,45000],baba:[8000,60000],suit_lady:[30000,150000],lady_red:[5000,50000],lady_black:[5000,50000],hawker:[2000,25000],schoolboy:[500,6000],girl:[5000,40000],police_m:[20000,90000],police_f:[20000,90000]};
+const cashOf=(c,k=1)=>{ const r=CASH_OF[c]||[3000,30000]; return Math.max(500,Math.round(mrr(r[0],r[1])*k/500)*500); };
 function dropCash(x,z,amt){ if(amt<=0||mode==='interior') return;
   if(!CASH.geo){ CASH.geo=new THREE.BoxGeometry(.18,.06,.1); CASH.mat=new THREE.MeshStandardMaterial({color:0x3a9c5a,emissive:0x2a8a48,emissiveIntensity:.55,roughness:.6}); }
   const m=new THREE.Mesh(CASH.geo,CASH.mat); m.position.set(x,.06,z); m.castShadow=true; scene.add(m); CASH.drops.push({x,z,amt,t:0,m}); if(CASH.drops.length>24){ const o=CASH.drops.shift(); scene.remove(o.m); } }
@@ -7976,10 +7991,10 @@ function updateMoney(dt){ for(let i=CASH.drops.length-1;i>=0;i--){ const d=CASH.
     if(mode==='walk'&&!FIGHT.ko&&Math.hypot(player.x-d.x,player.z-d.z)<1.25){ addCash(d.amt); scene.remove(d.m); CASH.drops.splice(i,1); toast('+'+naira(d.amt),1.4); continue; }
     if(d.t>150){ scene.remove(d.m); CASH.drops.splice(i,1); } }
   if(CASH.flashT>0){ CASH.flashT-=dt; if(CASH.flashT<=0) $('#cash').className='cash'; } }
-function cashHUD(){ if(CASH.shown!==CASH.n){ CASH.shown=CASH.n; const e=$('#cash'); e.textContent=naira(CASH.n); if(CASH.flashT>0) e.className='cash '+(CASH.flash>0?'up':'down'); } }
+function cashHUD(){ if(CASH.shown!==CASH.n){ CASH.shown=CASH.n; const e=$('#cash'); e.textContent=nairaShort(CASH.n); e.title=naira(CASH.n); if(CASH.flashT>0) e.className='cash '+(CASH.flash>0?'up':'down'); } }
 // a robbery: hands up, money on the floor, then they run (and the street remembers)
 const SELLER=/^(market|gist)$/;
-function robPed(p){ const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=seller?cashOf(p.cast,3)+Math.round(mrr(4000,20000)/50)*50:cashOf(p.cast,1.4);
+function robPed(p){ const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=seller?cashOf(p.cast,3)+Math.round(mrr(40000,200000)/500)*500:cashOf(p.cast,1.4);
   if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   Object.assign(p,{speed:0,atk:null}); react(p,'hands_up',player.x,player.z,mrr(1.8,2.4)); p.fleeAfter=true; p.looted=true; p.seq=(p.seq||0)+1;
   setTimeout(()=>{ if(p.state!=='off') dropCash(p.x+(player.x-p.x)*.4,p.z+(player.z-p.z)*.4,amt); },650);
@@ -7993,13 +8008,13 @@ function robPed(p){ const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=selle
    mouse button or AIM, fire with the left button / J or FIRE, R reloads). Kept on this device. */
 const WEAPONS={
   fists:{name:'Fists'},
-  baton:{name:'Police baton',file:'weapon_baton',len:.62,price:8000,melee:1.7,reach:.3},
-  katana:{name:'Katana',file:'weapon_katana',len:1.02,price:25000,melee:2.9,reach:.55,blade:1},
-  ak:{name:'AK-47',file:'weapon_ak',len:.88,price:120000,gun:1,dmg:34,rate:.11,mag:30},
-  gren:{name:'Grenade',throw:1,price:15000,pack:3},
-  molo:{name:'Petrol bomb',throw:1,price:6000,pack:3},
+  baton:{name:'Police baton',file:'weapon_baton',len:.62,price:80000,melee:1.7,reach:.3},
+  katana:{name:'Katana',file:'weapon_katana',len:1.02,price:250000,melee:2.9,reach:.55,blade:1},
+  ak:{name:'AK-47',file:'weapon_ak',len:.88,price:1200000,gun:1,dmg:34,rate:.11,mag:30},
+  gren:{name:'Grenade',throw:1,price:150000,pack:3},
+  molo:{name:'Petrol bomb',throw:1,price:60000,pack:3},
   board:{name:'Skateboard',board:1}};   // your own board, carried (see "your board in your hands")
-const WEAP_ORDER=['fists','baton','katana','ak','gren','molo','board'], AMMO_PACK={n:30,price:4500};
+const WEAP_ORDER=['fists','baton','katana','ak','gren','molo','board'], AMMO_PACK={n:30,price:45000};
 const ARMS={own:{fists:1},cur:'fists',mag:0,ammo:0,lib:{},loading:{},aim:false,trig:false,fireT:0,reloadT:0,held:null,heldOn:null,shots:0,lastShot:-9,recoil:0};
 try{ const a=JSON.parse(localStorage.getItem('naija-arms')||'null'); if(a&&a.own) Object.assign(ARMS,{own:{...a.own,fists:1},cur:a.own[a.cur]?a.cur:'fists',mag:a.mag|0,ammo:a.ammo|0,vest:+a.vest||0}); }catch(e){}
 const saveArms=()=>{ try{ localStorage.setItem('naija-arms',JSON.stringify({own:ARMS.own,cur:ARMS.cur,mag:ARMS.mag,ammo:ARMS.ammo,vest:Math.round(ARMS.vest||0)})); }catch(e){} };
@@ -8799,7 +8814,7 @@ function campAtlas(){ const S=256, [c,g]=cv(1024,1024), R=mulberry32(90210), cel
   cell(11,()=>{ fill('#2a2d31'); crease(60,.3,.4); dirt(10,.3,'150,130,100'); g.fillStyle='rgba(180,185,190,.5)'; g.fillRect(0,116,S,14); });
   cell(12,()=>{ fill('#e9e9e9'); for(let i=0;i<2600;i++){ const v=200+R()*55|0; g.fillStyle=`rgba(${v},${v},${v},.5)`; g.fillRect(R()*S,R()*S,2,2); } });
   cell(13,()=>{ fill('#a5a199'); for(let y=0;y<4;y++) for(let x=-1;x<3;x++){ const v=150+R()*30|0; g.fillStyle=`rgb(${v},${v-4},${v-10})`; g.fillRect(x*96+(y%2)*48+2,y*64+2,92,60); } for(let i=0;i<1500;i++){ g.fillStyle=`rgba(${R()<.5?0:255},${R()<.5?0:240},200,.08)`; g.fillRect(R()*S,R()*S,2,2); } dirt(8,.3); });
-  cell(14,()=>{ const T2=(y,b,f,a,q)=>{ g.fillStyle=b; g.fillRect(0,y,S,64); g.strokeStyle=f; g.lineWidth=3; g.strokeRect(4,y+4,S-8,56); g.fillStyle=f; g.textAlign='center'; fitFont(g,a,226,27,'"Barlow Semi Condensed"','700'); g.fillText(a,128,y+30); fitFont(g,q,220,17,'"Barlow Semi Condensed"','700'); g.fillText(q,128,y+51); }; T2(0,'#f2c230','#14161a','CHARGE YOUR PHONE','₦100 · power bank ₦200'); T2(64,'#1c5fa8','#fff','PURE WATER · BOREHOLE','Jerrycan ₦20 · bucket ₦30'); T2(128,'#0b6b3a','#fff','LAGOS STATE FLYOVER PROJECT','Started 2014 · Completion: SOON'); T2(192,'#efe9dc','#a3221b','GOD DEY · NO SHAKING','One day e go better'); dirt(12,.3); });
+  cell(14,()=>{ const T2=(y,b,f,a,q)=>{ g.fillStyle=b; g.fillRect(0,y,S,64); g.strokeStyle=f; g.lineWidth=3; g.strokeRect(4,y+4,S-8,56); g.fillStyle=f; g.textAlign='center'; fitFont(g,a,226,27,'"Barlow Semi Condensed"','700'); g.fillText(a,128,y+30); fitFont(g,q,220,17,'"Barlow Semi Condensed"','700'); g.fillText(q,128,y+51); }; T2(0,'#f2c230','#14161a','CHARGE YOUR PHONE','₦500 · power bank ₦1,000'); T2(64,'#1c5fa8','#fff','PURE WATER · BOREHOLE','Jerrycan ₦100 · bucket ₦150'); T2(128,'#0b6b3a','#fff','LAGOS STATE FLYOVER PROJECT','Started 2014 · Completion: SOON'); T2(192,'#efe9dc','#a3221b','GOD DEY · NO SHAKING','One day e go better'); dirt(12,.3); });
   cell(15,()=>{ fill('#f2efe8'); crease(40,.3,.16); dirt(12,.2); });
   const t=tx(c,true,false,1024); t.anisotropy=Math.min(8,maxAniso); return t; }
 function campKit(ac){ const C0=h=>new THREE.Color(h), col=new Map(), Cc=h=>typeof h==='string'?(col.get(h)||(col.set(h,C0(h)),col.get(h))):h, T={x:0,z:0,c:1,s:0,y:0}, W=p=>[T.x+p[0]*T.c+p[2]*T.s,T.y+p[1],T.z-p[0]*T.s+p[2]*T.c], uv=(k,u,v)=>[((k%4)+.015+clamp(u,0,1)*.97)/4,1-((k>>2)+.015+(1-clamp(v,0,1))*.97)/4];
@@ -9032,7 +9047,7 @@ function flyLife(dt){ campTick(dt); streetTick(); if(!FLYX.lamp) return; FLYX.la
   const c=mode==='drive'?drive.v:null; for(const w of FLYX.walk){ const F=w.F; let near=false; for(const v of vehicles){ if((v.fh||0)<.5||Math.abs(v.x-w.x)>9||Math.abs(v.z-w.z)>9) continue; const q=flyAt(F,v.x,v.z,w.s); if(q&&Math.abs(q.s-w.s)<5.5&&q.lat>F.hw-2.1&&(v===c||Math.abs(v.speed)>1)) near=true; }
     w.up+=((near?1:0)-w.up)*Math.min(1,dt*9); if(!near) w.s+=w.dir*w.v*dt; if(w.s<F.R*.35||w.s>(F.into?F.L-14:F.L-F.R*.35)){ w.dir*=-1; w.s=clamp(w.s,F.R*.35,F.into?F.L-14:F.L-F.R*.35); } const p=flyFr(F,w.s), o=w.lat+w.up*.5; w.x=p.x-p.fz*o; w.z=p.z+p.fx*o; w.mv.root.position.set(w.x,flyH(F,w.s)+.07+w.up*.92,w.z); w.mv.root.rotation.y=Math.atan2(p.fx*w.dir,p.fz*w.dir); w.mv.tick(dt,near?.15:.8*w.v); } }
 // ---- the police toll gate on the road from Mushin, with the police post beside it
-let GATE=UB&&UB.gate?{x:UB.gate.x,z:UB.gate.z,fx:UB.gate.fx,fz:UB.gate.fz,ry:Math.atan2(UB.gate.fx,UB.gate.fz),open:0,paidT:-99,brokeT:-99,aiT:-99,arms:[],guards:[],side:0,said:-99,fee:300,hw:10,look:16,posts:[[2.2,5,Math.PI],[-2.2,-5,0],[-9.6,4,Math.PI/2]]}:null;
+let GATE=UB&&UB.gate?{x:UB.gate.x,z:UB.gate.z,fx:UB.gate.fx,fz:UB.gate.fz,ry:Math.atan2(UB.gate.fx,UB.gate.fz),open:0,paidT:-99,brokeT:-99,aiT:-99,arms:[],guards:[],side:0,said:-99,fee:1500,hw:10,look:16,posts:[[2.2,5,Math.PI],[-2.2,-5,0],[-9.6,4,Math.PI/2]]}:null;
 const PGATES=GATE?[GATE]:[], gateUV=f=>{ const dx=f.x-GATE.x, dz=f.z-GATE.z; return {u:dx*GATE.fx+dz*GATE.fz,v:-dx*GATE.fz+dz*GATE.fx}; };   // u: metres past the gate towards Ikeja, v: to the side
 const gateLocal=(lx,lz)=>{ const c=Math.cos(GATE.ry), s=Math.sin(GATE.ry); return {x:GATE.x+lx*c+lz*s,z:GATE.z-lx*s+lz*c}; };
 if(GATE&&MODELS.ub_toll){ new CullSet(modelLevels(MODELS.ub_toll,Q.lod0*2,Q.draw*2),[{x:GATE.x,y:0,z:GATE.z,ry:GATE.ry,sc:1}],{shadowDist:Q.shR,name:'ub_toll'});
@@ -9062,9 +9077,9 @@ if(CHOP){ const ring=new THREE.Mesh(new THREE.RingGeometry(5.2,5.8,40),new THREE
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('WE BUY ANY CAR · SPARE PARTS','#F2B705','#0E1014',1280,170),fog:false})); sp.scale.set(7,.93,1); sp.position.set(CHOP.x,4.2,CHOP.z); scene.add(sp);
   if(MODELS.ub_container){ new CullSet(modelLevels(MODELS.ub_container,Q.lod0,Q.draw*.9),[{x:CHOP.x+Math.cos(CHOP.ry)*8,y:0,z:CHOP.z-Math.sin(CHOP.ry)*8,ry:CHOP.ry,sc:1,col:new THREE.Color('#5a5f63')}],{shadowDist:Q.shR,name:'ub_chop'}); }
   PLACES.push({name:'Chop shop',sub:'Under Bridge · sells any car',kind:'service',x:CHOP.x,z:CHOP.z}); }
-const CHOP_PRICE={sedan:25000,car2:40000,benz:85000,police:60000,danfo:35000,bus:45000,keke:15000,okada:12000,bike2:30000,sbike:55000,tanker:90000};
+const CHOP_PRICE={sedan:250000,car2:400000,benz:850000,police:600000,danfo:350000,bus:450000,keke:150000,okada:120000,bike2:300000,sbike:550000,tanker:900000};
 function chopSell(){ const v=drive.v; if(!v||!CHOP) return; if(v===myCar||v===mySkate||v.mine||v.type==='skate'){ toast('"We no dey buy your own. Bring another one."',2.2); return; }
-  const p=Math.round((CHOP_PRICE[v.type]||20000)*(1-(v.dmg||0)/200)/500)*500; exitCar(); addCash(p); CHOP.t=T0; if(v.type==='police') addHeat(.6);
+  const p=Math.round((CHOP_PRICE[v.type]||200000)*(1-(v.dmg||0)/200)/500)*500; exitCar(); addCash(p); CHOP.t=T0; if(v.type==='police') addHeat(.6);
   toast(mpick([`"Fine motor! Na ${naira(p)}. Oya comot before police come."`,`Chop shop: ${naira(p)} for the ${(VT[v.type]||{name:'car'}).name}. "We never see you."`]),3); v.x=v.z=-1e5; v.speed=0; v.parked=true; v.c.g.visible=false;
   setTimeout(()=>{ if(!vehicles.includes(v)) return; v.c.g.visible=true; v.jacked=false; if(v.type!=='police') placeCar(v,150,280); },20000); }
 const nearChop=()=>!!(CHOP&&mode==='drive'&&drive.v&&!drive.ride&&Math.abs(drive.speed)<2&&Math.hypot(drive.v.x-CHOP.x,drive.v.z-CHOP.z)<6.5);
@@ -9118,7 +9133,7 @@ function updateGate(dt){ if(!GATE) return; for(const G of PGATES) if(G!==GATE&&(
   if(!f){ GATE.side=0; return; }
   // you: crossing the gate line shut
   const uv=gateUV(f), side=-Math.sign(uv.u)||1, inLane=Math.abs(uv.v)<GATE.hw;
-  if(GATE.bridge&&mode==='drive'&&inLane&&Math.abs(uv.u)<150&&Math.abs(uv.u)>60&&Math.abs(drive.speed)>10&&!(T0-(GATE.warnT||-99)<40)&&(Math.cos(f.h)*GATE.fx-Math.sin(f.h)*GATE.fz)*uv.u<0){ GATE.warnT=T0; toast('Police border post ahead. Slow down and stop to pay ₦300.',3); }
+  if(GATE.bridge&&mode==='drive'&&inLane&&Math.abs(uv.u)<150&&Math.abs(uv.u)>60&&Math.abs(drive.speed)>10&&!(T0-(GATE.warnT||-99)<40)&&(Math.cos(f.h)*GATE.fx-Math.sin(f.h)*GATE.fz)*uv.u<0){ GATE.warnT=T0; toast('Police border post ahead. Slow down and stop to pay ₦1,500.',3); }
   if(GATE.side&&side!==GATE.side&&inLane&&!(T0<GATE.paidT)&&!(T0-GATE.brokeT<25)){
     if(mode==='drive'&&Math.abs(drive.speed)>8){ GATE.brokeT=T0; smack(1.4); camState.shake=Math.min(1.2,camState.shake+.5); crashDamage(drive.v,10); gateAlarm(); addHeat(.8);
       toast(mpick(['You don break the police barrier! Dem dey come!','"Stop that motor! Fire am!"']),2.6); }
@@ -9139,14 +9154,14 @@ function updateCrooks(dt){ const here=mode!=='interior'&&inUB(player.x,player.z)
   if(!here){ for(const q of CROOK.list) if(Math.hypot(q.x-player.x,q.z-player.z)>80) crookOut(q); CROOK.demand=null; return; }
   const core=ubCore(player.x,player.z), night=ENV.night;
   // a pickpocket now and then while you walk among people
-  if(mode==='walk'&&!FIGHT.ko&&(CROOK.t-=dt)<=0){ CROOK.t=core?mrr(25,45):mrr(55,100); if(!CROOK.list.some(q=>q.crook.k==='pick')&&CASH.n>200){ const c=crookSpot(9,16); if(c) crookWake('pick',c.x,c.z,MR()<.75?'areaboy':'schoolboy'); } }
+  if(mode==='walk'&&!FIGHT.ko&&(CROOK.t-=dt)<=0){ CROOK.t=core?mrr(25,45):mrr(55,100); if(!CROOK.list.some(q=>q.crook.k==='pick')&&CASH.n>2000){ const c=crookSpot(9,16); if(c) crookWake('pick',c.x,c.z,MR()<.75?'areaboy':'schoolboy'); } }
   // armed robbers: at night anywhere here, by day only under the bridge, and not too often
   if(mode==='walk'&&!FIGHT.ko&&(CROOK.robT-=dt)<=0){ CROOK.robT=night?mrr(50,95):core?mrr(110,200):1e9; if((night||core)&&!CROOK.list.some(q=>q.crook.k==='rob')){ const c=crookSpot(14,22); if(c){ const a=crookWake('rob',c.x,c.z), b=crookWake('rob',c.x+mrr(-1.5,1.5),c.z+mrr(-1.5,1.5)); if(a&&b){ a.crook.mate=b; b.crook.mate=a; } } } }
   for(const q of CROOK.list){ const K=q.crook, dx=player.x-q.x, dz=player.z-q.z, d=Math.hypot(dx,dz)||.01, face=Math.atan2(dx,dz); K.t+=dt; q.aimOn=false; q.recoil=(q.recoil||0)*Math.exp(-12*dt);
     if(d>90){ crookOut(q); continue; }
     if(K.k==='pick'){
       if(K.st==='go'){ if(mode!=='walk'||FIGHT.ko||K.t>25){ K.st='leave'; continue; } copMove(q,dx,dz,d>4?1.6:1.15,dt); q.yaw=lerpA(q.yaw,face,Math.min(1,dt*6));
-        if(d<.95){ const amt=Math.min(CASH.n,Math.max(200,Math.round(CASH.n*mrr(.08,.18)/50)*50),25000); if(amt<=0){ K.st='leave'; continue; } addCash(-amt); q.stolen=amt; K.st='run'; K.t=0; burst(.05,1800,.1,3);
+        if(d<.95){ const amt=Math.min(CASH.n,Math.max(2000,Math.round(CASH.n*mrr(.08,.18)/50)*50),250000); if(amt<=0){ K.st='leave'; continue; } addCash(-amt); q.stolen=amt; K.st='run'; K.t=0; burst(.05,1800,.1,3);
           toast(mpick([`Pickpocket! E don take ${naira(amt)} from your pocket. Catch am!`,`"Ole!" Somebody don pick your pocket: ${naira(amt)} gone. Run am down!`]),3); } }
       else if(K.st==='run'){ copMove(q,-dx,-dz,4.9,dt); q.yaw=lerpA(q.yaw,Math.atan2(-dx,-dz),Math.min(1,dt*8)); if(K.t>16&&d>35&&!inView(q.x,1,q.z,1)){ if(q.stolen&&sayT<=0){ sayT=4; toast('The pickpocket don disappear with your money.',2.4); } crookOut(q); } }
       else { copMove(q,-dx,-dz,1.3,dt); q.yaw=lerpA(q.yaw,Math.atan2(-dx,-dz),Math.min(1,dt*5)); if(d>30) crookOut(q); }
@@ -9169,7 +9184,7 @@ function updateCrooks(dt){ const here=mode!=='interior'&&inUB(player.x,player.z)
         else if(side&&CULT.me===side){ if(d<5&&T0-S.warned>90){ S.warned=T0; if(sayT<=0){ sayT=4; toast(mpick(['"Our person! How far?"','"Respect, my guy. Na our side be this."']),2.2); } } }
         else if(night&&d<6){ if(T0-S.warned>20){ S.warned=T0; S.dare=T0; if(sayT<=0){ sayT=5; toast(mpick(['"Who you be? This na our base. Comot here!"',`"You no hear? Na ${side?CULTS[side].name:'our'} base be this. Waka!"`,'"Stranger, wetin you dey find for here?"']),3); } }
           else if(T0-S.dare>4.5&&d<4.5) attack(); } } } } }
-function crookPay(){ const D=CROOK.demand; if(!D||D.a.state!=='crook'||mode!=='walk'){ CROOK.demand=null; return false; } const amt=Math.min(CASH.n,Math.max(500,Math.round(CASH.n*.4/50)*50)); if(amt>0) addCash(-amt); CROOK.demand=null;
+function crookPay(){ const D=CROOK.demand; if(!D||D.a.state!=='crook'||mode!=='walk'){ CROOK.demand=null; return false; } const amt=Math.min(CASH.n,2e7,Math.max(5000,Math.round(CASH.n*.4/50)*50)); if(amt>0) addCash(-amt); CROOK.demand=null;
   for(const q of CROOK.list) if(q.crook&&q.crook.k==='rob'){ q.crook.st='leave'; q.aimOn=false; }
   toast(amt>0?mpick([`You give them ${naira(amt)}. "Oya go! If you talk, we go find you."`,`They take ${naira(amt)} and run off into the dark.`]):'"You no get money?! Waste of time!" They push you and run.',3); return true; }
 // the boys at the drums, put there when you come near (more of them at night)
@@ -9185,7 +9200,7 @@ function updateUnderBridge(dt){ if(!UB) return; updateGate(dt); updateCrooks(dt)
 // a card the checkpoint police respect, and one phone call that makes a police case disappear
 if(CHOP&&MODELS.ub_container) addOB(CHOP.x+Math.cos(CHOP.ry)*8,CHOP.z-Math.sin(CHOP.ry)*8,3.1,1.3,-CHOP.ry,2.6);   // the chop shop's container is solid
 let CARD_UNTIL=-99;   // the Chairman's card counts at both gates
-const CHAIR={x:0,z:0,ry:0,ped:null,deadT:-99,ok:false,stall:null,dressed:false}, VEST_PRICE=18000, CARD_PRICE=4000, CARD_T=1200;
+const CHAIR={x:0,z:0,ry:0,ped:null,deadT:-99,ok:false,stall:null,dressed:false}, VEST_PRICE=180000, CARD_PRICE=40000, CARD_T=1200;
 if(CHOP){ for(let t=0;t<60&&!CHAIR.ok;t++){ const a=(t%12)/12*Math.PI*2, r=8+((t/12)|0)*1.6, x=CHOP.x+Math.cos(a)*r, z=CHOP.z+Math.sin(a)*r;
     if(!onLand(x,z,2)||roadAt(x,z,1.4)||resolveCircle({x,z},1.6)) continue; Object.assign(CHAIR,{x,z,ry:Math.atan2(CHOP.x-x,CHOP.z-z),ok:true}); } }
 if(CHAIR.ok){ const g=new THREE.Group(), wood=new THREE.MeshStandardMaterial({color:0x5b3d24,roughness:.85}), top=new THREE.Mesh(new THREE.BoxGeometry(1.6,.06,.75),wood); top.position.y=.8; g.add(top);
@@ -9219,7 +9234,7 @@ function chairRows(){ const S=starCount(), P=k=>Math.round(WEAPONS[k].price*.85/
   const vest=Math.round(ARMS.vest||0);
   rows.push({name:'Bulletproof vest',sub:vest>0?`Yours, ${vest}% left. Buy again to fix it`:'Takes most of a bullet, a blade or a blow, until it wears out',price:vest>=100?0:VEST_PRICE,btn:vest>=100?'Full':null,off:vest>=100,act:()=>{ ARMS.vest=100; saveArms(); vestHUD(); toast('"Na police own. E don stop bullet before."',2.4); }});
   if(GATE) rows.push({name:"Chairman's card",sub:cardOn()?'Yours. The checkpoint police wave you through':'Show it at the police checkpoint: no fee, no search, for 20 minutes',price:cardOn()?0:CARD_PRICE,btn:cardOn()?'Yours':null,off:cardOn(),act:()=>{ CARD_UNTIL=T0+CARD_T; toast('"Show them this card. Dem know me well well."',2.6); }});
-  if(S>0) rows.push({name:'Make your case disappear',sub:`One call to "Oga for station". Your ${S} star${S>1?'s':''} go`,price:6000*S,act:()=>{ FIGHT.heat=0; FIGHT.seen=-99; releaseCop(); CASE.on=false; closeMenu(); toast('Chairman makes one call... "E don settle. Police don forget your face."',3.2); }});
+  if(S>0) rows.push({name:'Make your case disappear',sub:`One call to "Oga for station". Your ${S} star${S>1?'s':''} go`,price:60000*S,act:()=>{ FIGHT.heat=0; FIGHT.seen=-99; releaseCop(); CASE.on=false; closeMenu(); toast('Chairman makes one call... "E don settle. Police don forget your face."',3.2); }});
   return rows; }
 function openChair(){ openMenu('CHAIRMAN · UNDER BRIDGE','Cash only',chairRows); if(sayT<=0){ sayT=4; toast(mpick(['"My guy! Wetin you need? Everything dey here."','"Under Bridge price. Oga Shege no fit beat am."','"Talk fast. Police dey pass here."']),2.4); } }
 // your vest: a thin blue bar under your health
@@ -9240,9 +9255,9 @@ function ocStreet(dt){ if(RIDE.state||mode!=='walk'||FIGHT.ko||!GATE||!inUB(play
   if((OC.t-=dt)>0) return 'wait'; OC.t=ENV.night?mrr(45,90):mrr(80,150);
   const [e,de]=nearestRoad(player.x,player.z,q=>q.drive); if(!e||de>12||FLYE.has(e.i)) return 'road '+(de|0);
   const g=goalAt(player.x,player.z), v=vanPick(g,['danfo','keke','sedan','car2','suv']); if(!v) return 'nocar'; const bus=v.type==='danfo', keke=v.type==='keke', dk=kerbPoint(PGATES[0].x-32,PGATES[0].z); v.ocT=T0;
-  Object.assign(RIDE,{v,kind:'car',state:'coming',dest:{name:'the toll gate',x:dk.x,z:dk.z,rx:dk.x,rz:dk.z},goal:g,t:0,hint:true,fare:bus?200:keke?150:300,who:bus?'The conductor':'The driver',car:bus?'danfo':keke?'keke':'taxi',plate:'',street:true,fromAir:false,leg:null,legDone:false,oc:ocRoll(true)});
-  v.taxi=true; v.ai.goal=g; rideSign(v,true,bus?'MUSHIN · ₦200':keke?'KEKE · ₦150':'TAXI · ₦300');
-  toast(keke?'A keke slows down by you: "Toll gate! ₦150! One person remain!"':bus?mpick(['A danfo slows down by you. Conductor: "Mushin! Mushin! ₦200! Enter with your change!"','Conductor: "Toll gate! Mushin! Last bus! ₦200!" The danfo dey come your side.']):'A taxi flashes its lights at you: "Oga, where you dey go? Toll gate, ₦300 only!"',3.4); }
+  Object.assign(RIDE,{v,kind:'car',state:'coming',dest:{name:'the toll gate',x:dk.x,z:dk.z,rx:dk.x,rz:dk.z},goal:g,t:0,hint:true,fare:bus?1000:keke?750:1500,who:bus?'The conductor':'The driver',car:bus?'danfo':keke?'keke':'taxi',plate:'',street:true,fromAir:false,leg:null,legDone:false,oc:ocRoll(true)});
+  v.taxi=true; v.ai.goal=g; rideSign(v,true,bus?'MUSHIN · ₦1,000':keke?'KEKE · ₦750':'TAXI · ₦1,500');
+  toast(keke?'A keke slows down by you: "Toll gate! ₦750! One person remain!"':bus?mpick(['A danfo slows down by you. Conductor: "Mushin! Mushin! ₦1,000! Enter with your change!"','Conductor: "Toll gate! Mushin! Last bus! ₦1,000!" The danfo dey come your side.']):'A taxi flashes its lights at you: "Oga, where you dey go? Toll gate, ₦1,500 only!"',3.4); }
 const ocArmed=()=>{ const w=ARMS.cur; return w!=='fists'&&w!=='board'&&!WEAPONS[w].throw&&ARMS.own[w]&&!(w==='ak'&&ARMS.mag+ARMS.ammo<=0)?w:null; };
 function ocOdds(){ const w=ocArmed(), base=w==='ak'?.85:w==='katana'?.7:w==='baton'?.55:.28; return clamp(base*(.6+.4*FIGHT.hp/100),.05,.95); }
 const ocWord=p=>p>.75?'good chance':p>.5?'could go either way':p>.3?'risky':'very risky';
@@ -9253,11 +9268,11 @@ function ocMenu(){ const R=RIDE, w=ocArmed(), p=ocOdds();
     {name:'Jump out',sub:'Open the door and roll out of the moving motor. You keep your money but you land hard',btn:'Jump',price:0,act:()=>{ closeMenu(); ocJump(); }}]); }
 // out of the motor at the roadside; it drives off
 function ocOut(fn){ const v=RIDE.v; if(!v) return; RIDE.oc.st='done'; fadeSwap(()=>{ v.speed=0; drive.speed=0; rideExit(true); if(v.ai){ v.ai.goal=null; v.ai.wait=1.2; v.ai.maxV=Math.max(v.ai.maxV,14); } fn&&fn(v); }); }
-function ocGive(){ const amt=Math.max(0,CASH.n-200); ocOut(()=>{ if(amt>0) addCash(-amt); FIGHT.hp=Math.max(5,FIGHT.hp-8);
-  toast(amt>0?`They take ${naira(amt)} and push you out. "Take ₦200 for transport. Thank God say we no kill you."`:'"You no get money?!" They slap you and push you out of the motor.',4); }); }
+function ocGive(){ const amt=Math.max(0,CASH.n-2000); ocOut(()=>{ if(amt>0) addCash(-amt); FIGHT.hp=Math.max(5,FIGHT.hp-8);
+  toast(amt>0?`They take ${naira(amt)} and push you out. "Take ₦2,000 for transport. Thank God say we no kill you."`:'"You no get money?!" They slap you and push you out of the motor.',4); }); }
 function ocFight(){ const won=MR()<ocOdds(), w=ocArmed();
   if(won) ocOut(v=>{ if(v.ai){ v.ai=null; v.parked=true; v.speed=0; v.jacked=true; } FIGHT.hp=Math.max(10,FIGHT.hp-mrr(6,22)); if(w==='ak'){ ARMS.mag=Math.max(0,ARMS.mag-4); weapHUD(true); }
-      for(let i=0;i<3;i++){ const a=crookWake('pick',v.x+mrr(-2.5,2.5),v.z+mrr(-2.5,2.5)); if(a){ a.crook.st='run'; a.crook.t=0; } } dropCash(v.x+1.5,v.z+1,Math.round(mrr(3000,12000)/50)*50);
+      for(let i=0;i<3;i++){ const a=crookWake('pick',v.x+mrr(-2.5,2.5),v.z+mrr(-2.5,2.5)); if(a){ a.crook.st='run'; a.crook.t=0; } } dropCash(v.x+1.5,v.z+1,Math.round(mrr(30000,120000)/500)*500);
       toast(mpick(['You beat them well well! The one chance boys jump out and run. The motor is yours now, and they dropped money.','"Abeg! Abeg!" They run for their lives. Their money don fall for ground and the motor dey there.']),4); });
   else { const amt=CASH.n; ocOut(()=>{ if(amt>0) addCash(-amt); FIGHT.hp=Math.max(5,FIGHT.hp-45); FIGHT.ko=true; FIGHT.koT=0; FIGHT.calmT=0;
       toast(`They beat you down, take all your ${naira(amt)} and throw you out of the motor.`,4); }); } }
@@ -9276,10 +9291,10 @@ function updateOneChance(dt){ const R=RIDE, v=R.v;
 
 /* ================= Under Bridge gangs: cults, kidnappers, bandits (all names made up) =================
    Two cults share Under Bridge: the Red Scorpions (west) and the Blue Mambas (east), each with a base and boys at the
-   drums in their berets. They fight each other at night. Join one at its base (₦20,000, then put down three of the
+   drums in their berets. They fight each other at night. Join one at its base (₦200,000, then put down three of the
    others): your boys leave you alone, the others hunt you, and the Capo can send three boys to watch your back.
    Kidnappers grab people into buses and keep them in a den; at night they may try for you. Bandits on okadas raid
-   Under Bridge at night; the vigilante pays ₦10,000 for every one you put down. Props built in Blender
+   Under Bridge at night; the vigilante pays ₦100,000 for every one you put down. Props built in Blender
    (tools/blender_underbridge2.py). */
 // ---- hats: a cult beret (tinted) or a black mask, on the head bone
 const HATS={lib:{},pool:{red:[],blue:[],yellow:[],mask:[],fila:[],police:[]},loading:false}, HAT_COL={red:0xc0241d,blue:0x2456b8,yellow:0xe0b018,fila:0xffffff,police:0x1e2128}, HAT_MAT={};
@@ -9401,7 +9416,7 @@ function watchGang(q){ if(!GANG.watch.includes(q)) GANG.watch.push(q); q._dn=fal
 function watchTick(){ GANG.watch=GANG.watch.filter(q=>q.state!=='off'&&(q.side||q.gang));
   for(const q of GANG.watch){ if(q._dn) continue; if(q.state==='down'||q.state==='dead'){ q._dn=true; gangFall(q); if(T0-(q.meT||-99)<2.5) gangDown(q); } } }
 function gangDown(q){
-  if(q.gang==='band'){ addCash(10000); toast(mpick(['Vigilante: "Correct! ₦10,000 for that bandit."','+₦10,000 bounty from the vigilante. One bandit down!']),2.4); return; }
+  if(q.gang==='band'){ addCash(100000); toast(mpick(['Vigilante: "Correct! ₦100,000 for that bandit."','+₦100,000 bounty from the vigilante. One bandit down!']),2.4); return; }
   if(!q.side) return;
   if(CULT.pend&&q.side!==CULT.pend){ CULT.need=Math.max(0,CULT.need-1); if(CULT.need>0){ toast(`One ${CULTS[q.side].name.slice(0,-1)} down. ${CULT.need} more for your test.`,2.4); }
     else { CULT.me=CULT.pend; CULT.pend=null; toast(`You don prove yourself! You be ${CULTS[CULT.me].name.slice(0,-1)} now. Your boys go respect you, the ${othersName(CULT.me)} go hunt you.`,4); } saveCult(); return; }
@@ -9435,11 +9450,11 @@ const capoNear=()=>BASES.find(B=>B.capo&&B.capo.state==='crook'&&mode==='walk'&&
 function capoMenu(B){ const S=B.side, N=CULTS[S].name, R=othersName(S);
   openMenu(`CAPO · ${N.toUpperCase()}`,CULT.me===S?'Our person':'This na our base',()=>{ const rows=[];
     if(CULT.me===S){ rows.push({name:'Your share',sub:CULT.share>=50?`${naira(Math.floor(CULT.share/50)*50)} from the base`:'Nothing yet. Come back later',btn:'Collect',price:0,off:CULT.share<50,act:()=>{ const a=Math.floor(CULT.share/50)*50; addCash(a); CULT.share-=a; saveCult(); toast(`The Capo counts ${naira(a)} into your hand. "Na your share."`,2.6); }});
-      rows.push({name:'Call your boys',sub:T0-CULT.callT<180?'Your boys are already with you':'Three of the boys follow you and fight for you for 3 minutes',price:T0-CULT.callT<180?0:3000,btn:T0-CULT.callT<180?'With you':null,off:T0-CULT.callT<180,act:()=>{ closeMenu(); callBoys(B); }});
-      rows.push({name:'Leave the cult','sub':'"Nobody dey leave free." Settle them with ₦50,000',price:50000,act:()=>{ CULT.me=null; saveCult(); closeMenu(); toast(`You don settle the ${N}. You no be their member again.`,3); }}); }
+      rows.push({name:'Call your boys',sub:T0-CULT.callT<180?'Your boys are already with you':'Three of the boys follow you and fight for you for 3 minutes',price:T0-CULT.callT<180?0:30000,btn:T0-CULT.callT<180?'With you':null,off:T0-CULT.callT<180,act:()=>{ closeMenu(); callBoys(B); }});
+      rows.push({name:'Leave the cult','sub':'"Nobody dey leave free." Settle them with ₦500,000',price:500000,act:()=>{ CULT.me=null; saveCult(); closeMenu(); toast(`You don settle the ${N}. You no be their member again.`,3); }}); }
     else if(CULT.pend===S) rows.push({name:'Your test',sub:`Put down ${CULT.need} more ${R} (beat them down or kill them), then you are in`,btn:'OK',price:0,act:()=>closeMenu()});
     else if(CULT.me||CULT.pend) rows.push({name:`Join the ${N}`,sub:'"You don already join another group. Comot here before wahala start."',btn:'No',price:0,off:true,act:()=>{}});
-    else rows.push({name:`Join the ${N}`,sub:`₦20,000 to enter, then prove yourself: put down 3 ${R}. Members watch your back; the ${R} will hunt you`,price:20000,act:()=>{ CULT.pend=S; CULT.need=3; CULT.foe=null; saveCult(); closeMenu(); toast(`"Welcome. Now go show us. Put down three ${R}." Their turf is the other side of the bridge.`,4); }});
+    else rows.push({name:`Join the ${N}`,sub:`₦200,000 to enter, then prove yourself: put down 3 ${R}. Members watch your back; the ${R} will hunt you`,price:200000,act:()=>{ CULT.pend=S; CULT.need=3; CULT.foe=null; saveCult(); closeMenu(); toast(`"Welcome. Now go show us. Put down three ${R}." Their turf is the other side of the bridge.`,4); }});
     return rows; }); }
 // your boys: three of them follow you for three minutes and shoot whoever comes for you
 function callBoys(B){ CULT.callT=T0; let n=0; for(let i=0;i<3;i++){ const a=player.yaw+Math.PI+mrr(-.8,.8), x=player.x+Math.sin(a)*4, z=player.z+Math.cos(a)*4; const q=gangWake('cult',x,z,{side:CULT.me,hat:CULT.me,gun:true,st:'follow',K:{until:T0+180,slot:i}}); if(q) n++; }
@@ -9495,7 +9510,7 @@ function kidnapPlayer(){ const ev=KID.ev; KID.grabT=0; for(const q of GANG.list)
     if(Object.keys(own).length){ KID.box={own,mag:ARMS.mag,ammo:ARMS.ammo,cur:ARMS.cur}; for(const k in own) delete ARMS.own[k]; ARMS.cur='fists'; ARMS.mag=0; ARMS.ammo=0; ARMS.aim=false; weapHUD(true); saveArms(); try{ localStorage.setItem('naija-kidbox',JSON.stringify(KID.box)); }catch(e){} }
     const P=denAt(-3.6,-4.4); KID.site='den'; KID.pin=P; player.x=P.x; player.z=P.z; player.yaw=KID.den.ry; player.speed=0; rig.root.position.set(P.x,0,P.z); camState.last=-10; KID.held=true; KID.tied=9; KID.spotT=0; FIGHT.hp=Math.max(35,FIGHT.hp); boxShow(); denGuards(); });
   setTimeout(()=>{ toast('You wake up tied up in a dark compound. A masked man: "Call your people. Make dem pay, or you no go comot here."',4.5); kidRansom(); },1100); }
-const ransomOf=()=>KID.site==='camp'?Math.max(20000,Math.min(500000,Math.round(CASH.n*.7/1000)*1000)):Math.max(5000,Math.min(250000,Math.round(CASH.n*.6/500)*500));
+const ransomOf=()=>KID.site==='camp'?Math.max(200000,Math.min(2e7,Math.round(CASH.n*.7/1000)*1000)):Math.max(50000,Math.min(1e7,Math.round(CASH.n*.6/500)*500));
 function kidRansom(){ if(!KID.held) return; const r=ransomOf();
   openMenu('KIDNAPPED',`They want ${naira(r)}`,[
     {name:'Call your people to pay',sub:CASH.n>=r?`${naira(r)}. They give you back your things and let you go`:'You don\'t have enough',price:r,act:()=>{ closeMenu(); kidRelease(r); }},
@@ -9518,7 +9533,7 @@ function vanPlace(v,g){ const D=goalField(g), opts=[];
   return null; }
 const vanSide=(v,k)=>{ const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx, ow=v.c.def.W/2+.8; return {x:v.x+lx*ow-hx*(k*.9-.6),z:v.z+lz*ow-hz*(k*.9-.6)}; };
 // for you (at night, on foot, alone in Under Bridge)
-function kidTry(dt){ if(!KID.den||KID.ev||KID.held||mode!=='walk'||FIGHT.ko||!inUB(player.x,player.z)||inDen(player.x,player.z)||starCount()>0||CASH.n<3000||RIDE.state||T0-CULT.callT<180) return;
+function kidTry(dt){ if(!KID.den||KID.ev||KID.held||mode!=='walk'||FIGHT.ko||!inUB(player.x,player.z)||inDen(player.x,player.z)||starCount()>0||CASH.n<30000||RIDE.state||T0-CULT.callT<180) return;
   if((KID.cool-=dt)>0) return; KID.cool=ENV.night?mrr(260,460):mrr(600,1000); if(!ENV.night&&MR()<.6) return;
   const [e,de]=nearestRoad(player.x,player.z,q=>q.drive&&!FLYE.has(q.i)); if(!e||de>14) return;
   const g=goalAt(player.x,player.z), v=vanPick(g,['danfo','sedan','car2','suv']); if(!v) return; v.ai.goal=g; v.taxi=true; v.kidV=true; v.ocT=T0; KID.ev={v,who:'me',st:'come',t:0,g,men:[]}; }
@@ -9608,7 +9623,7 @@ function updateKid(dt){ kitWarm(dt); thankTick(dt); if(!KID.den) return; const D
       { const f=CAST[KID.hostage.cast]?.f; toast(`The kidnappers got away. They are holding ${f?'her':'him'} in their den in Under Bridge (on your map). ${f?'Her':'His'} family will pay to get ${f?'her':'him'} back.`,4); } }
     if(ev.t>150){ kidEnd(); } return; }
   if(ev.st==='bail'){ const men=ev.men.filter(q=>upright(q)&&q.crook&&q.crook.st!=='leave'&&q.crook.st!=='flee'); const V=ev.vq;
-    if(!men.length||ev.t>50){ if(V&&isAlive(V)){ const r=Math.round(mrr(20000,45000)/500)*500; if(V.crook&&Math.hypot(V.x-player.x,V.z-player.z)<60&&mode!=='interior') vicThank(V,r,'kid'); else { addCash(r); toast(`The family calls you: "God bless you!" They send you ${naira(r)}.`,3.6); } ROB.rep++; robSave(); } else toast('The kidnappers ran off.',2);
+    if(!men.length||ev.t>50){ if(V&&isAlive(V)){ const r=Math.round(mrr(200000,450000)/500)*500; if(V.crook&&Math.hypot(V.x-player.x,V.z-player.z)<60&&mode!=='interior') vicThank(V,r,'kid'); else { addCash(r); toast(`The family calls you: "God bless you!" They send you ${naira(r)}.`,3.6); } ROB.rep++; robSave(); } else toast('The kidnappers ran off.',2);
       v.taxi=false; v.kidV=false; kidSign(v,false); if(v.ai&&!v.wreck&&!v.fire){ v.ai.goal=null; v.ai.wait=0; } if(ev.riders) kidDown(ev,'leave'); KID.ev=null; for(const q of ev.men) if(q.crook&&upright(q)) q.crook.st='leave'; } } }
 
 /* ================= crime in the streets, all over Lagos =================
@@ -9622,13 +9637,13 @@ function strEnd(o={}){ const E=STR.ev; if(!E) return; STR.ev=null; STR.next=mrr(
   if(E.V&&E.V.crook&&E.V.state==='crook'&&E.V.crook.st==='grabbed'){ E.V.crook=null; E.V.gang=null; GANG.list=GANG.list.filter(q=>q!==E.V); E.V.state='walk'; E.V.act=null; replanPed(E.V); } }
 function bagMesh(){ const g=new THREE.Group(), m=bagSet(new THREE.Mesh(),true,mpick(HBAG_COL)); m.position.y=.14; g.add(m); g.scale.setScalar(1.12); scene.add(g); return g; }
 function strSnatch(){ const V=streetVic(10,60,22); if(!V) return false; let a=0, c=null; for(let t=0;t<14&&!c;t++){ a=V.yaw+Math.PI+mrr(-.4,.4)*(1+t*.4); const r=mrr(5,9), o={x:V.x+Math.sin(a)*r,z:V.z+Math.cos(a)*r}; if(onLand(o.x,o.z,.6)&&!resolveCircle(o,.35)&&Math.hypot(o.x-player.x,o.z-player.z)>4) c=o; } if(!c) return false;
-  const q=gangWake('str',c.x,c.z,{st:'str',cast:'areaboy',hp:60}); if(!q) return false; q.yaw=a+Math.PI; q.wid=null; STR.ev={k:'snatch',ph:'come',t:0,V,men:[q],q,cash:Math.round(mrr(3000,12000)/100)*100}; return true; }
+  const q=gangWake('str',c.x,c.z,{st:'str',cast:'areaboy',hp:60}); if(!q) return false; q.yaw=a+Math.PI; q.wid=null; STR.ev={k:'snatch',ph:'come',t:0,V,men:[q],q,cash:Math.round(mrr(30000,120000)/500)*500}; return true; }
 function strCar(){ const f=pTarget(), fx=Math.sin(camState.yaw), fz=Math.cos(camState.yaw); let best=null,bs=-1e9;
   for(const v of vehicles){ if(!v.ai||!['sedan','car2','suv','benz'].includes(v.type)||v===drive.v||v===myCar||v.mine||v.taxi||v.kidV||v.jacked||v.wreck||v.fire||v.ai.chase||v.ai.goal||flyUp(v)) continue; const dx=v.x-f.x, dz=v.z-f.z, d=Math.hypot(dx,dz); if(d<26||d>75||!onLand(v.x,v.z,3)) continue; if(ROB.ev&&Math.hypot(ROB.ev.x-v.x,ROB.ev.z-v.z)<60) continue; const [he]=nearestRoad(v.x,v.z,q=>q.drive); const k=(dx*fx+dz*fz)/d*30-Math.abs(d-45)*.4+(he?Math.min(12,he.hw*2):0); if(k>bs){ bs=k; best=v; } }
   if(!best) return false; const [hw]=nearestRoad(best.x,best.z,q=>q.drive), big=STR.big!==0&&!!hw&&(hw.hw>=4.5||STR.big===1)&&(STR.big===1||MR()<.65); const v=best; const D=vanSide(v,1), V=gangWake('vic',D.x,D.z,{cast:mpick(['baba','mama','girl','man'].filter(c=>PEOPLE.casts[c]).concat('baba')),st:'grabbed',hp:90}); if(!V) return false;
   const n=big?4:ENV.night?3:2, men=[]; for(let i=0;i<n;i++){ const a=(i-(n-1)/2)*1.1+Math.atan2(D.x-v.x,D.z-v.z), q=gangWake('str',D.x+Math.sin(a)*(1.5+i*.35),D.z+Math.cos(a)*(1.5+i*.35),{st:'str',gun:true,hat:'mask',K:{i}}); if(q) men.push(q); }
   if(men.length<2){ offPed(V); for(const q of men) gangOut(q); return false; }
-  v.ai.wait=99; v.speed=0; V.act='hands_up'; helpSign(V,true); STR.ev={k:'car',ph:'rob',t:0,V,v,held:true,men,cash:Math.round(mrr(8000,25000)/500)*500*(big?2:1),D}; if(big) strBlock(STR.ev); return true; }
+  v.ai.wait=99; v.speed=0; V.act='hands_up'; helpSign(V,true); STR.ev={k:'car',ph:'rob',t:0,V,v,held:true,men,cash:Math.round(mrr(80000,250000)/500)*500*(big?2:1),D}; if(big) strBlock(STR.ev); return true; }
 let TYREG=null; const BLK=[];   // the things they left on the road (gone when you are far away)
 function strBlock(E){ const v=E.v, hx=Math.cos(v.h), hz=-Math.sin(v.h), rx=-hz, rz=hx, g=new THREE.Group(), at=(a,b)=>({x:v.x+hx*a+rx*b,z:v.z+hz*a+rz*b}); if(!TYREG){ TYREG=new THREE.TorusGeometry(.27,.115,8,18); TYREG.rotateX(Math.PI/2); TYREG.userData.m=new THREE.MeshStandardMaterial({color:0x141313,roughness:.95}); TYREG.userData.w=new THREE.MeshStandardMaterial({color:0x5a3d26,roughness:.95}); TYREG.userData.l=new THREE.CylinderGeometry(.17,.21,3.4,9); }
   const f=v.c.def.L/2+3.2, put=(ge,ma,a,b,y,rot)=>{ const p=at(a,b), m=new THREE.Mesh(ge,ma); m.position.set(p.x,groundY(p.x,p.z)+y,p.z); if(rot) m.rotation.set(...rot); m.castShadow=true; m.receiveShadow=true; m.layers.set(1); g.add(m); return p; }; put(TYREG.userData.l,TYREG.userData.w,f,.2,.18,[Math.PI/2,0,v.h+Math.PI/2+.14,'YXZ']); g.children[0].rotation.set(0,0,0); g.children[0].quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(rx+hx*.12,0,rz+hz*.12).normalize());
@@ -9731,7 +9746,7 @@ function gangTick(q,dt){ const K=q.crook; K.t+=dt; q.aimOn=false; q.recoil=(q.re
       if(K.t>25){ K.st='leave'; K.t=0; q.act=null; } break; }
     case 'str': break;   // the street crimes move these (updateStr)
     case 'free': case 'grabbed': { if(K.st==='grabbed'){ q.speed=0; break; } const G=KID.den&&q===KID.hq?(denLocal(q.x,q.z).z<5.5?denAt(0,6):denAt(0,18)):{x:q.x+(q.x-player.x),z:q.z+(q.z-player.z)}; copMove(q,G.x-q.x,G.z-q.z,4,dt); turn(Math.atan2(G.x-q.x,G.z-q.z),6);
-      if(q===KID.hq&&K.t>2&&KID.den&&Math.hypot(q.x-KID.den.x,q.z-KID.den.z)>18){ const r=Math.round(mrr(30000,60000)/500)*500; addCash(r); { const f=CAST[q.cast]?.f; toast(`${f?'She':'He'} is free! The family sends you ${naira(r)}: "We no go forget you!"`,3.6); } KID.hostage=null; KID.hq=null; K.st='leave'; K.t=0; }
+      if(q===KID.hq&&K.t>2&&KID.den&&Math.hypot(q.x-KID.den.x,q.z-KID.den.z)>18){ const r=Math.round(mrr(300000,600000)/500)*500; addCash(r); { const f=CAST[q.cast]?.f; toast(`${f?'She':'He'} is free! The family sends you ${naira(r)}: "We no go forget you!"`,3.6); } KID.hostage=null; KID.hq=null; K.st='leave'; K.t=0; }
       else if(K.t>25) gangOut(q); break; }
     case 'raid': { const B=K.bike, bv=B&&B.v; if(bv){ const ex=bv.x-q.x, ez=bv.z-q.z, e=Math.hypot(ex,ez); if(e>14) copMove(q,ex,ez,2.4,dt); else if(MR()<dt*.4){ K.wx=bv.x+mrr(-10,10); K.wz=bv.z+mrr(-10,10); } if(K.wx!=null&&e<=14){ const wx=K.wx-q.x, wz=K.wz-q.z; copMove(q,wx,wz,Math.hypot(wx,wz)>1?1.6:0,dt); } }
       if((K.airT-=dt)<=0){ K.airT=mrr(2.5,5.5); gangAir(q); } q.aimOn=false; turn(d<25?face:q.yaw,4);
@@ -9779,10 +9794,10 @@ const UB3={lawSaid:-99};
 const GRP=(name,big=false)=>({name,men:[],me:false,paid:false,big});
 function grpAdd(g,q){ if(g&&q){ g.men.push(q); q.grp=g; } return q; }
 function gangFall(q){ if(q._paidM) return; q._paidM=true;
-  const amt=q.bc?Math.round(mrr(20000,40000)/1000)*1000:q.gang==='band'?Math.round(mrr(150000,250000)/5000)*5000:q.wid?Math.round(mrr(100000,200000)/5000)*5000:Math.round(mrr(25000,60000)/1000)*1000;
-  if(q.gang!=='vic') dropCash(q.x+mrr(-.4,.4),q.z+mrr(-.4,.4),q.crook&&q.crook.capo?300000:amt);
+  const amt=q.bc?Math.round(mrr(200000,400000)/1000)*1000:q.gang==='band'?Math.round(mrr(1500000,2500000)/5000)*5000:q.wid?Math.round(mrr(1000000,2000000)/5000)*5000:Math.round(mrr(250000,600000)/1000)*1000;
+  if(q.gang!=='vic') dropCash(q.x+mrr(-.4,.4),q.z+mrr(-.4,.4),q.crook&&q.crook.capo?2000000:amt);
   const g=q.grp; if(!g||g.paid) return; if(T0-(q.meT||-99)<2.5) g.me=true;
-  if(g.me&&g.men.every(m=>m.state==='dead'||m.state==='down'||m.state==='off'||m._dn)){ g.paid=true; const b=Math.round(mrr(g.big?350000:200000,g.big?500000:350000)/10000)*10000; addCash(b);
+  if(g.me&&g.men.every(m=>m.state==='dead'||m.state==='down'||m.state==='off'||m._dn)){ g.paid=true; const b=Math.round(mrr(g.big?1800000:1000000,g.big?2500000:1800000)/10000)*10000; addCash(b);
     toast(`You wiped out ${g.name}! ${naira(b)} bonus.`,3.6); } }
 
 // ---- they slide and jump out of the line of fire, like you (the moves from moves3.glb, fitted to each body)
@@ -9893,7 +9908,7 @@ function pedCarryArms(q){ const b=q.body; if(!b||b.clip==='g_carry'||b.clip==='g
   ik2(ru,rl,rh,S.clone().addScaledVector(f,.2).addScaledVector(u,-.1).addScaledVector(r,.02),S.clone().addScaledVector(r,.3).addScaledVector(u,-.45).addScaledVector(f,.15)); }
 
 // ---- the kidnapping: the truck comes (or a man walking past grabs you), you are carried to it, driven to the camp, tied
-function btTry(dt){ const v=BT.v; if(!v||BT.st!=='home'||KID.held||KID.ev||mode!=='walk'||FIGHT.ko||!inUB(player.x,player.z)||inForest(player.x,player.z)||starCount()>0||CASH.n<5000||RIDE.state||T0-CULT.callT<180) return;
+function btTry(dt){ const v=BT.v; if(!v||BT.st!=='home'||KID.held||KID.ev||mode!=='walk'||FIGHT.ko||!inUB(player.x,player.z)||inForest(player.x,player.z)||starCount()>0||CASH.n<50000||RIDE.state||T0-CULT.callT<180) return;
   if((BT.t-=dt)>0) return; BT.t=ENV.night?mrr(300,520):mrr(600,1000); if(!ENV.night&&MR()<.5) return;
   if(drive.v===v||v.fire||v.wreck) return; if(MR()<.4) btSneak(); else btCome(); }
 function btCome(){ const v=BT.v, [e,de]=nearestRoad(player.x,player.z,q=>q.drive&&!FLYE.has(q.i)); if(!e||de>14) return false; const g=goalAt(player.x,player.z); if(!vanPlace(v,g)) return false;
@@ -9979,7 +9994,7 @@ function bcDown(T,why){ if(T.stop) return; T.stop=true; T.angry=true; const v=T.
 function bcEnd(){ for(const T of BC.tr){ for(const q of T.men) if(q.crook&&upright(q)){ if(q.crook.st==='ride'){ gangOut(q); continue; } q.crook.st='leave'; q.crook.t=0; } bcSign(T.v,false);
     const v=T.v; v.bc=false; if(vehicles.includes(v)&&!v.fire&&!v.wreck&&drive.v!==v){ if(Math.hypot(v.x-player.x,v.z-player.z)>90) bcDrop(v); else { v.taxi=false; if(v.ai){ v.ai.goal=goalAt(CAMP.road.x,CAMP.road.z); v.ai.wait=0; } else { backOnRoad(v); if(v.ai) v.ai.goal=goalAt(CAMP.road.x,CAMP.road.z); } v.bcGone=T0; } } }
   if(BC.vic) BC.vic.bc=false; BC.tr=[]; BC.vic=null; BC.vq=null; BC.st='off'; BC.t=ENV.night?mrr(420,700):mrr(600,950); }
-const BC_PAY=1000000;   // the state's reward for a convoy wiped out (online, the server pays it: see 'bnd' in server/src/world.js)
+const BC_PAY=3000000;   // the state's reward for a convoy wiped out (online, the server pays it: see 'bnd' in server/src/world.js)
 function bcFamily(){ if(ON&&ON.signedIn) ON.send({t:'bnd'}); else addCash(BC_PAY); credAdd('hero',60,false); const f=CAST[BC.cast]?.f;
   bigMsg('HERO OF LAGOS 🏆','rankup',`${naira(BC_PAY)} reward`);
   toast(`You stopped the bandits! ${f?'She':'He'} is safe. The government pays you ${naira(BC_PAY)}. But plenty money don land for your account… EFCC go hear.`,5.5);
@@ -10041,8 +10056,8 @@ function mgTick(dt){ const v=MG.v; if(!v||!Number.isFinite(v.x+v.z+v.h)||!vehicl
   if(ARMS.trig&&(MG.ft-=dt)<=0){ MG.ft=.085; const o=btMuzzle(v,new THREE.Vector3()); if(o){ const d=AIM.pt.clone().sub(o); if(d.lengthSq()<.05) camFwd(d); d.normalize();
       shoot(o,d,player,{dmg:40,range:190,spread:.022,muzzle:o}); flash(o); gunshot(1.25); shotsFired(player.x,player.z,true); camState.shake=Math.min(1,camState.shake+.09); } } else if(!ARMS.trig) MG.ft=Math.min(MG.ft,0); }
 // ---- the EFCC after a big reward: a minute or two later their black van comes looking for you. Get caught and they "process"
-// your money: ₦200,000 gone. Get away (or keep away for four minutes) and they give up. "Na so this economy be."
-const EFC={st:'off',t:0,v:null,take:200000,sayT:0,near:0,men:[],hold:25};
+// your money: ₦2,000,000 gone. Get away (or keep away for four minutes) and they give up. "Na so this economy be."
+const EFC={st:'off',t:0,v:null,take:2000000,sayT:0,near:0,men:[],hold:25};
 function efcAfter(){ if(EFC.st!=='off') return; EFC.st='wait'; EFC.t=mrr(50,100); efcLoad(); }
 function efcSign(v,on){ if(v.efSp){ v.efSp.parent&&v.efSp.parent.remove(v.efSp); v.efSp.material.map.dispose(); v.efSp.material.dispose(); v.efSp=null; }
   if(on&&!v.efVan){ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('EFCC','#111318','#f2c12e'),fog:false,depthTest:false,toneMapped:false})); sp.scale.set(1.8,.42,1); sp.position.set(0,2.6,0); sp.layers.set(1); v.c.g.add(sp); v.efSp=sp; } }   // (the real EFCC van has it painted on)
@@ -10089,7 +10104,7 @@ function updateBCHostage(dt){ if(!BC.hostage||!CAMP) return; const d=Math.hypot(
   else if(d>170&&BC.hq){ if(BC.hq.crook&&BC.hq.crook.st==='held') gangOut(BC.hq); BC.hq=null; }
   const q=BC.hq; if(!q) return; if(!isAlive(q)){ if(q.state==='dead'){ toast('The hostage is dead.',2.4); BC.hostage=null; } BC.hq=null; return; }
   if(q.crook&&q.crook.st==='held'&&mode==='walk'&&Math.hypot(player.x-q.x,player.z-q.z)<1.8){ const guards=CAMPP.men.filter(m=>upright(m)&&Math.hypot(m.x-q.x,m.z-q.z)<25).length;
-    if(!guards||T0-(UB3.cutT||-99)>1.5){ UB3.cutT=T0; q.crook.st='bcfree'; q.crook.t=0; const r=Math.round(mrr(90000,160000)/1000)*1000; addCash(r); const f=CAST[q.cast]?.f;
+    if(!guards||T0-(UB3.cutT||-99)>1.5){ UB3.cutT=T0; q.crook.st='bcfree'; q.crook.t=0; const r=Math.round(mrr(900000,1600000)/1000)*1000; addCash(r); const f=CAST[q.cast]?.f;
       toast(`You cut the rope! ${f?'She':'He'} runs for home. The family sends you ${naira(r)}.`,3.6); BC.hostage=null; BC.hq=null;
       if(guards) for(const g of CAMPP.men) if(g.crook&&(g.crook.st==='guard'||g.crook.st==='idle')){ if(g.wid){ g.crook.st='hunt'; g.crook.t=0; } else { g.state='fight'; g.atk=null; g.atkT=mrr(.3,.9); } } } } }
 
@@ -10103,22 +10118,22 @@ function updateUB3(dt){ if(!UB) return; NOMOVE=HUS.open||JR.on||KID.tied>0||BT.s
     else if(d>170&&CAMPP.vis){ CAMPP.vis=false; for(const q of CAMPP.men) gangOut(q); CAMPP.men=[]; } } }
 
 /* ================= rope toll: area boys block a street with a rope =================
-   On some side streets two area boys hold a rope across the road: ₦200 to pass (E). Cars that pay go through;
+   On some side streets two area boys hold a rope across the road: ₦1,000 to pass (E). Cars that pay go through;
    walk past without paying and they fight you (their friends join); drive through and the rope breaks: they chase
    you, throwing stones, then give up and tie it again. */
-const TOLLS=[], TOLL_FEE=200;
+const TOLLS=[], TOLL_FEE=1000;
 { const cand=ROADS.filter(e=>e.drive&&!e.br&&e.c>=6&&e.len>=26&&e.hw<=5.5), avoid=[APT.front,{x:DEALER.x,z:DEALER.z},STATION.front];
   if(HOTEL_SITE) avoid.push(HOTEL_SITE);
   for(let t=0;t<900&&TOLLS.length<16&&cand.length;t++){ const e=pick(cand), A=nodes[e.a], m=e.len*rr(.35,.65), x=A.x+e.fx*m, z=A.z+e.fz*m;
     if(avoid.some(o=>Math.hypot(o.x-x,o.z-z)<170)||TOLLS.some(g=>Math.hypot(g.x-x,g.z-z)<280)) continue;
     TOLLS.push({x,z,fx:e.fx,fz:e.fz,rx:-e.fz,rz:e.fx,hw:e.hw,st:'up',t:0,boys:[],rope:null,sign:null,on:false,prevS:null,brokeT:-99}); }
   if(DEN.ok&&DEN.gate){ const [x,z]=DEN.at(0,2.7), P=(a,b,ry)=>{ const [px,pz]=DEN.at(a,b); return {x:px,z:pz,ry:DEN.ry+ry}; };   // the den: three boys outside the gap
-    TOLLS.push({x,z,fx:DEN.nx,fz:DEN.nz,rx:DEN.ux,rz:DEN.uz,hw:.85,st:'up',t:0,boys:[],rope:null,sign:null,on:false,prevS:null,brokeT:-99,den:true,fee:100,
+    TOLLS.push({x,z,fx:DEN.nx,fz:DEN.nz,rx:DEN.ux,rz:DEN.uz,hw:.85,st:'up',t:0,boys:[],rope:null,sign:null,on:false,prevS:null,brokeT:-99,den:true,fee:500,
       posts:[P(-.6,3.25,0),P(1.7,3.5,.5),P(-2.3,3.7,-.4)]}); } }
 const ropeMat=new THREE.MeshStandardMaterial({color:0xd9b26a,roughness:.9});
 function tollRope(g){ if(g.rope||g.den) return; const w=g.hw+.55, pts=[]; for(let i=0;i<=8;i++){ const u=i/8*2-1; pts.push(new THREE.Vector3(g.rx*w*u,1.02-.38*(1-u*u),g.rz*w*u)); }
   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.02,5,false),ropeMat); m.castShadow=true; m.position.set(g.x,groundY(g.x,g.z),g.z); g.rope=m;
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('₦200 TO PASS','#F2B705','#0E1014',768,160),fog:false})); sp.scale.set(1.5,.31,1); sp.position.set(0,1.75,0); m.add(sp); g.sign=sp; }
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('₦1,000 TO PASS','#F2B705','#0E1014',768,160),fog:false})); sp.scale.set(1.5,.31,1); sp.position.set(0,1.75,0); m.add(sp); g.sign=sp; }
 function tollOn(g){ g.on=true; g.st='up'; g.prevS=null; g.boys=[];
   if(g.den){ for(const P of g.posts){ const q=freePed(); if(!q) break; wakePed(q,'areaboy'); Object.assign(q,{x:P.x,z:P.z,y:groundY(P.x,P.z),yaw:P.ry,state:'toll',toll:g,post:P,speed:0,tact:'smoke'}); q.seq=(q.seq||0)+1; g.boys.push(q); } return; }
   tollRope(g); scene.add(g.rope); g.rope.visible=true; g.rope.position.y=groundY(g.x,g.z);
@@ -10128,7 +10143,7 @@ function tollOff(g){ g.on=false; if(g.rope) g.rope.visible=false; for(const q of
 const tollBoys=g=>g.boys.filter(q=>q.toll===g&&q.state==='toll'&&Math.hypot(q.x-q.post.x,q.z-q.post.z)<1.5);
 function nearToll(){ const f=mode==='drive'&&drive.v?drive.v:player; if(mode!=='walk'&&mode!=='drive') return null;
   for(const g of TOLLS){ if(!g.on||g.st!=='up'||(g.den&&mode!=='walk')||!tollBoys(g).length) continue; const dx=f.x-g.x, dz=f.z-g.z, s=dx*g.fx+dz*g.fz, l=Math.abs(dx*g.rx+dz*g.rz); if(Math.abs(s)<(mode==='drive'?8:4)&&l<g.hw+1.5) return g; } return null; }
-function payToll(g){ const fee=g.fee||TOLL_FEE; if(CASH.n<fee){ toast(g.den?'"No ₦100? Then you no fit see Oga. Comot!"':'"No money? Then go back where you come from!"',2.4); return; } addCash(-fee); g.st='down'; g.t=g.den?45:12; g.paid=true;
+function payToll(g){ const fee=g.fee||TOLL_FEE; if(CASH.n<fee){ toast(g.den?'"No ₦500? Then you no fit see Oga. Comot!"':'"No money? Then go back where you come from!"',2.4); return; } addCash(-fee); g.st='down'; g.t=g.den?45:12; g.paid=true;
   if(g.den){ toast(mpick(['"Correct! Oya enter, Oga dey inside."','"Na so! Go meet Oga. No make noise."']),2.4); if(g.boys[0]) g.boys[0].tact='talk'; return; }
   toast(mpick(['"Thank you boss! Pass!"','"Correct person! Oya pass."','"Na so! God bless you, oga."']),2.2); for(const q of g.boys) q.tact='talk'; }
 function tollAngry(g,car){ const bs=g.boys.filter(q=>q.toll===g&&(q.state==='toll'||q.state==='tollchase'));
@@ -10142,7 +10157,7 @@ function denTick(g,dt,f,d){ const boys=tollBoys(g), inside=inDenNow();
   if(g.st==='broken'&&T0-g.brokeT>25) g.st='up';
   { const dx=player.x-DEN.x, dz=player.z-DEN.z, ln=dx*DEN.nx+dz*DEN.nz, lu=dx*DEN.ux+dz*DEN.uz, inGap=ln>1.9&&ln<3.3&&Math.abs(lu)<1.3; if(!inGap) g.passing=false; else if(!DEN.gate.h) g.passing=true;
     DEN.gate.h=(g.st==='up'&&boys.length&&!inside&&!g.passing)?2.2:0; }   // nobody left to stop you (or you are in the gap): the way is open
-  if(DEN.gate.h&&mode==='walk'&&d<1.6&&player.speed>.3&&T0-(g.toldT||-9)>5){ g.toldT=T0; sayT=4; toast(mpick(['"Oga! ₦100 first before you enter."','"Hold am! Who send you? Drop ₦100."','"No be by force. Pay ₦100 make you pass."']),2.4); }
+  if(DEN.gate.h&&mode==='walk'&&d<1.6&&player.speed>.3&&T0-(g.toldT||-9)>5){ g.toldT=T0; sayT=4; toast(mpick(['"Oga! ₦500 first before you enter."','"Hold am! Who send you? Drop ₦100."','"No be by force. Pay ₦500 make you pass."']),2.4); }
   g.boys.forEach((q,i)=>{ if(q.toll!==g) return;
     if(q.state==='toll'){ const e=Math.hypot(q.x-q.post.x,q.z-q.post.z); if(e>.5){ copMove(q,q.post.x-q.x,q.post.z-q.z,e>3?3.5:1.3,dt); q.yaw=lerpA(q.yaw,Math.atan2(q.post.x-q.x,q.post.z-q.z),Math.min(1,dt*8)); return; }
       q.speed=0; const near=d<7&&g.st==='up'&&!inside, look=near&&(i===0||d<3.5);
@@ -10188,11 +10203,11 @@ function updateTolls(dt){ if(mode==='interior') return; const f=mode==='drive'&&
 
 /* ================= agberos on the road: the danfo's ticket for the day =================
    At some bus stops on the main roads two union agberos (orange vests) wait. A danfo comes: one runs after it and bangs the
-   side, the driver stops and the conductor pays ₦200, once a day for each danfo (its plate number). Drive a danfo yourself
+   side, the driver stops and the conductor pays ₦2,000, once a day for each danfo (its plate number). Drive a danfo yourself
    and they stop you too: pay (E), or drive on and they chase you throwing stones, and the next post that day wants double.
    Online, in the union, you collect from danfos yourself (E by a stopped danfo): half is yours at once, the oga's half goes
    to the chairman's bank account at the end of the game day (the server keeps the count: server/src/park.js). */
-const AGB={posts:null,paid:new Map(),mine:{},pend:null,clipT:-99}, AGB_FEE=200;
+const AGB={posts:null,paid:new Map(),mine:{},pend:null,clipT:-99}, AGB_FEE=2000;
 try{ AGB.mine=JSON.parse(localStorage.getItem('naija-agb')||'{}')||{}; }catch(e){}
 const agbDay=()=>Math.floor(CLOCK.now()/(CLOCK.DAY_MINUTES*6e4));   // a game day (2 real hours)
 const AGB_PRE=['KJA','LND','APP','EKY','MUS','SMK','AKD','LSR','FKJ','KTU'];
@@ -10230,7 +10245,7 @@ function agbStart(g,v){ const q=agbFree(g); if(!q) return; const me=mode==='driv
   const J=g.job={v,q,ph:me?'block':'run',t:0,me,plate,near:false,fee:AGB_FEE};
   if(me){ const fx=Math.cos(v.h), fz=-Math.sin(v.h), ah=(g.cx-v.x)*fx+(g.cz-v.z)*fz; J.bx=v.x+fx*ah; J.bz=v.z+fz*ah;   // out into the road, in front of you
     const m=AGB.mine[plate]; if(m&&m.d===agbDay()&&m.owe) J.fee=AGB_FEE*2;
-    toast(J.fee>AGB_FEE?mpick(['Agbero: "Na you be that driver wey run! Today own na ₦400!"','Agbero: "Driver! You no pay that side. Double today: ₦400!"']):mpick(['Agbero: "Driver! Stop! Owo ticket! ₦200!"','Agbero: "Oya park! Today ticket, ₦200, oga say!"','Agbero: "Driver! Where your ticket? Drop ₦200!"']),2.8); agbClip(q.x,q.z,true); } }
+    toast(J.fee>AGB_FEE?mpick(['Agbero: "Na you be that driver wey run! Today own na ₦4,000!"','Agbero: "Driver! You no pay that side. Double today: ₦4,000!"']):mpick(['Agbero: "Driver! Stop! Owo ticket! ₦2,000!"','Agbero: "Oya park! Today ticket, ₦2,000, oga say!"','Agbero: "Driver! Where your ticket? Drop ₦2,000!"']),2.8); agbClip(q.x,q.z,true); } }
 function agbBack(q,dt){ const P=q.post, e=Math.hypot(q.x-P.x,q.z-P.z);
   if(e>.5){ q.state='tollchase'; copMove(q,P.x-q.x,P.z-q.z,e>3?3.2:1.3,dt); q.yaw=lerpA(q.yaw,Math.atan2(P.x-q.x,P.z-q.z),Math.min(1,dt*8)); return false; }
   q.state='toll'; q.speed=0; return true; }
@@ -10241,11 +10256,11 @@ function agbJob(g,J,dt){ const v=J.v, q=J.q; J.t+=dt;
     q.state='tollchase'; copMove(q,ex,ez,e>1.5?4.8:1.4,dt); q.yaw=lerpA(q.yaw,Math.atan2(ex,ez),Math.min(1,dt*8));
     if(v.ai&&e<12) v.ai.wait=Math.max(v.ai.wait,.7);   // he waves and bangs the side: the driver stops
     if(e<1.4&&Math.abs(v.speed)<1.2){ J.ph='talk'; J.t=0; q.state='toll'; q.speed=0; q.tact='argue'; agbClip(dx,dz,drive.ride&&drive.v===v);
-      if(drive.ride&&drive.v===v) toast(mpick(['Agbero: "Driver! Owo ticket! Oga say make una drop ₦200."','The agbero bangs the side: "Conductor! Ticket! Today own!"']),2.6); }
+      if(drive.ride&&drive.v===v) toast(mpick(['Agbero: "Driver! Owo ticket! Oga say make una drop ₦2,000."','The agbero bangs the side: "Conductor! Ticket! Today own!"']),2.6); }
     else if(J.t>14||Math.hypot(v.x-g.x,v.z-g.z)>60){ g.job=null; g.cool=4; }
     return; }
   if(J.ph==='talk'){ if(v.ai) v.ai.wait=Math.max(v.ai.wait,.5); q.speed=0; q.yaw=lerpA(q.yaw,Math.atan2(v.x-q.x,v.z-q.z),Math.min(1,dt*6)); q.tact=J.t%2.4<1.2?'argue':'talk';
-    if(J.t>4.6){ AGB.paid.set(J.plate,agbDay()); if(drive.ride&&drive.v===v) toast(mpick(['The conductor pays the agbero ₦200. "Oya go! Make una go well."','Conductor: "Take your ₦200 and leave us!" The agbero waves you on.']),2.6); g.job=null; g.cool=mrr(6,12); }
+    if(J.t>4.6){ AGB.paid.set(J.plate,agbDay()); if(drive.ride&&drive.v===v) toast(mpick(['The conductor pays the agbero ₦200. "Oya go! Make una go well."','Conductor: "Take your ₦2,000 and leave us!" The agbero waves you on.']),2.6); g.job=null; g.cool=mrr(6,12); }
     return; }
   // your own danfo: he stands in the road in front of you, waving you down
   if(mode!=='drive'||drive.v!==v||drive.ride){ g.job=null; g.cool=3; return; }   // you got out (or someone else drives): never mind
@@ -10297,9 +10312,9 @@ function updateAgb(dt){ if(mode==='interior') return; if(!AGB.posts) agbInit(); 
 /* ================= agberos robbing a man in a corner =================
    Every few minutes, somewhere near you (side streets, corners, by day and evening), three or four agberos surround a man
    and rob him; he begs them ("Senior man, abeg…", our own recording). Walk on, or step in: they fight you, all of them.
-   Beat them and his money (₦1,500 to ₦3,000) is there: keep it, or give it back, and he finds you at home later with
-   ₦5,000 and the area respects you (people greet you; with enough respect the next robbers run when they see you).
-   Lose and they rob you too: 30% of your pocket, ₦5,000 at most. */
+   Beat them and his money (₦15,000 to ₦30,000) is there: keep it, or give it back, and he finds you at home later with
+   ₦50,000 and the area respects you (people greet you; with enough respect the next robbers run when they see you).
+   Lose and they rob you too: 30% of your pocket, ₦50,000 at most. */
 const ROB={ev:null,next:150,rep:0,owed:[],greetT:60,said:0};
 try{ const o=JSON.parse(localStorage.getItem('naija-rob')||'{}'); ROB.rep=o.rep|0; ROB.owed=Array.isArray(o.owed)?o.owed.slice(0,5):[]; }catch(e){}
 const robSave=()=>{ try{ localStorage.setItem('naija-rob',JSON.stringify({rep:ROB.rep,owed:ROB.owed})); }catch(e){} };
@@ -10315,7 +10330,7 @@ function robSpot(){ const fx=Math.sin(camState.yaw), fz=Math.cos(camState.yaw), 
     return {x,z,nx,nz}; }
   return null; }
 function robStart(){ const S=robSpot(); if(!S) return false; const n=MR()<.5?3:4, v=freePed(); if(!v) return false;
-  const cash=Math.round(mrr(1500,3000)/50)*50, R={x:S.x,z:S.z,ph:'rob',t:0,cash,boys:[],v:null,sayT:2,told:false,long:false,fleeTry:ROB.rep>=2&&MR()<.5};
+  const cash=Math.round(mrr(15000,30000)/500)*500, R={x:S.x,z:S.z,ph:'rob',t:0,cash,boys:[],v:null,sayT:2,told:false,long:false,fleeTry:ROB.rep>=2&&MR()<.5};
   wakePed(v,'baba'); const vy=Math.atan2(S.nx,S.nz);   // his back to the wall, facing the street
   Object.assign(v,{x:S.x-S.nx*.6,z:S.z-S.nz*.6,y:groundY(S.x,S.z),yaw:vy,state:'toll',rob:R,post:{x:S.x-S.nx*.6,z:S.z-S.nz*.6,ry:vy},speed:0,tact:'hands_up'}); v.seq=(v.seq||0)+1; R.v=v;
   for(let i=0;i<n;i++){ const q=freePed(); if(!q) break; const a=vy+(i-(n-1)/2)*.95, bx=v.x+Math.sin(a)*1.45, bz=v.z+Math.cos(a)*1.45;
@@ -10334,10 +10349,10 @@ function robFight(R){ R.ph='fight'; R.t=0; const v=R.v;
   toast(mpick(['Agbero: "Who send you? You wan die?! Oya, una beat am!"','Agbero: "Mind your business! Boys, deal with am!"','Agbero: "You be police? Na today you go know!"']),2.6); }
 function robNear(){ const R=ROB.ev; if(!R||R.ph!=='won'||mode!=='walk'||!R.v||R.v.rob!==R) return null; return Math.hypot(player.x-R.v.x,player.z-R.v.z)<3.2?R:null; }
 function robChoose(R){ openMenu("THE MAN'S MONEY",`The agberos ran. ${naira(R.cash)} is his`,[
-  {name:'Give it back to him',sub:'He go find you for house with something small (₦5,000), and the area go respect you',btn:'GIVE BACK',act(){ closeMenu(); robGive(R,true); }},
+  {name:'Give it back to him',sub:'He go find you for house with something small (₦50,000), and the area go respect you',btn:'GIVE BACK',act(){ closeMenu(); robGive(R,true); }},
   {name:'Keep the money',sub:`${naira(R.cash)} for your pocket, now`,btn:'KEEP '+naira(R.cash),act(){ closeMenu(); robGive(R,false); }}]); }
 function robGive(R,back){ if(R.ph!=='won') return; R.ph='done'; R.t=0; const v=R.v;
-  if(back){ ROB.owed.push({n:5000,t:Date.now()}); ROB.owed=ROB.owed.slice(-5); ROB.rep++; robSave();
+  if(back){ ROB.owed.push({n:50000,t:Date.now()}); ROB.owed=ROB.owed.slice(-5); ROB.rep++; robSave();
     toast(mpick(['Baba: "God bless you my pikin! Where you dey stay? I go bring something for you."','Baba: "Ah! You be good person. I no go forget you. I go find you for your house."']),3.4);
     if(v) v.tact='talk'; if(PH) PH.event('hero',{place:placeNameAt(R.x,R.z)}); }
   else { addCash(R.cash); toast(mpick(['Baba: "Ehn?! You too? God go judge you!"','Baba: "So you no different from them. Thief!"']),3); if(v) v.tact='no'; } }
@@ -10363,14 +10378,14 @@ function updateRob(dt){ if(mode==='interior'||!started) return;
     if(!R.told&&d<32&&mode==='walk'){ R.told=true; toast('Some agberos dey rob a man for that corner! Go help him, or waka pass.',3.2); }
     // with the area's respect, the boys may run when they see you coming
     if(R.fleeTry&&mode==='walk'&&d<14){ R.fleeTry=false; for(const q of R.boys) if(q.rob===R&&q.state==='toll'){ q.state='flee'; q.timer=mrr(5,8); q.yaw=Math.atan2(q.x-player.x,q.z-player.z); q.rob=null; q.robber=false; }
-      toast('Agbero: "Na that guy! E don come again! Run!" They scatter.',2.8); R.ph='done'; R.t=0; addCash(1000); setTimeout(()=>toast('Baba: "Thank you o! Take this ₦1,000, na all I fit give now."',3),1800); return; }
+      toast('Agbero: "Na that guy! E don come again! Run!" They scatter.',2.8); R.ph='done'; R.t=0; addCash(10000); setTimeout(()=>toast('Baba: "Thank you o! Take this ₦10,000, na all I fit give now."',3),1800); return; }
     const hit=R.boys.some(q=>q.rob===R&&q.state!=='toll'&&q.state!=='tollchase');   // you hit one (or ran into them)
     if(hit||(mode==='walk'&&d<3.4)) { robFight(R); return; }
     if(R.t>80){ if(d<45) toast('The agberos take the man\'s money and waka go.',2); robEnd(R); return; }
     return; }
   if(R.ph==='fight'){
     if(v){ const P=v.post, e=Math.hypot(v.x-P.x,v.z-P.z); if(e>.5&&onLand(P.x,P.z,.6)){ copMove(v,P.x-v.x,P.z-v.z,3.4,dt); v.state='tollchase'; } else { v.state='toll'; v.speed=0; v.tact='hands_up'; v.yaw=lerpA(v.yaw,Math.atan2(player.x-v.x,player.z-v.z),Math.min(1,dt*3)); } }
-    if(FIGHT.dead){ const take=Math.min(5000,Math.round(CASH.n*.3/50)*50); if(take>0){ addCash(-take); setTimeout(()=>toast(`The agberos search your pocket: ${naira(take)} gone.`,3.2),900); }
+    if(FIGHT.dead){ const take=Math.min(50000,Math.round(CASH.n*.3/50)*50); if(take>0){ addCash(-take); setTimeout(()=>toast(`The agberos search your pocket: ${naira(take)} gone.`,3.2),900); }
       for(const q of R.boys) if(q.rob===R&&!robOut(q)){ q.state='flee'; q.timer=mrr(6,9); } robEnd(R); return; }
     if(R.boys.every(q=>robOut(q)||Math.hypot(q.x-R.x,q.z-R.z)>35)){
       for(const q of R.boys){ q.fleeAfter=true; q.after=null; q.mad=0; if(q.state==='fight'||q.state==='hurt'){ q.state='flee'; q.timer=mrr(6,9); } q.rob=null; q.robber=false; }
@@ -10537,22 +10552,22 @@ function menuUI(){ const b=$('#menuBody'); b.textContent=''; $('#menuTitle').tex
 /* ---- hotels: the lobby with the receptionist, the lift, the corridor upstairs with numbered doors, and the rooms.
    Book at reception, take the lift to your floor, open your door. The booking lasts a day (saved on this phone). */
 // each hotel in Mushin has its own seven kinds of room (src/hotel.js) at its own prices; Mushin Grand keeps its two big Blender suites
-const HTIERS=[1,1.2,.8].map((k,look)=>[['std',15000],['deluxe',30000],['exec',55000],['family',80000],['royal',150000],['single',8000],['twin',12000]].map(([b,p])=>{ const K=HOTEL_KINDS[b], t={b,f:K.f,d:K.d,name:K.name,what:K.what,price:Math.round(p*k/500)*500};
+const HTIERS=[1,1.2,.8].map((k,look)=>[['std',120000],['deluxe',250000],['exec',500000],['family',750000],['royal',2000000],['single',60000],['twin',90000]].map(([b,p])=>{ const K=HOTEL_KINDS[b], t={b,f:K.f,d:K.d,name:K.name,what:K.what,price:Math.round(p*k/5000)*5000};
   if(!look&&b==='family') Object.assign(t,{b:'',m:'int_suite_family',what:'Room, parlour, kitchen and bathroom'}); if(!look&&b==='royal') Object.assign(t,{b:'',m:'int_suite_presidential',name:'Presidential Suite',what:'Top floor: grand parlour, kitchen, jacuzzi'}); return t; }));
 // EKO GRAND HOTEL (Ikeja GRA): five-star, made in the user's Blender. Floor 1: rooms 101-105, floor 2: suites 201-205, each its own design
 const ETIERS=[
-  {m:'int_eko_r1',name:'Classic Room',price:25000,what:'King bed, rain shower, city view'},
-  {m:'int_eko_r2',name:'Superior Room',price:35000,what:'Oak floor, bathtub, velvet sofa'},
-  {m:'int_eko_r3',name:'Deluxe Room',price:50000,what:'Marble bath, sofa, work desk'},
-  {m:'int_eko_r4',name:'Premier Room',price:70000,what:'Sitting area, bistro table, bathtub'},
-  {m:'int_eko_r5',name:'Junior Suite',price:100000,what:'Bar, chandelier, corner windows'},
-  {m:'int_eko_r6',name:'Executive Suite',price:150000,what:'Bedroom and parlour, two TVs'},
-  {m:'int_eko_r7',name:'Business Suite',price:200000,what:'Bedroom and parlour, office desk'},
-  {m:'int_eko_r8',name:'Royal Suite',price:300000,what:'Parlour, dining table, marble bath'},
-  {m:'int_eko_r9',name:'Ambassador Suite',price:450000,what:'Parlour, bar, dining for six'},
-  {m:'int_eko_r10',name:'Presidential Suite',price:750000,what:'Grand piano, bar, dining, corner views'}];
+  {m:'int_eko_r1',name:'Classic Room',price:250000,what:'King bed, rain shower, city view'},
+  {m:'int_eko_r2',name:'Superior Room',price:400000,what:'Oak floor, bathtub, velvet sofa'},
+  {m:'int_eko_r3',name:'Deluxe Room',price:650000,what:'Marble bath, sofa, work desk'},
+  {m:'int_eko_r4',name:'Premier Room',price:1000000,what:'Sitting area, bistro table, bathtub'},
+  {m:'int_eko_r5',name:'Junior Suite',price:1500000,what:'Bar, chandelier, corner windows'},
+  {m:'int_eko_r6',name:'Executive Suite',price:2500000,what:'Bedroom and parlour, two TVs'},
+  {m:'int_eko_r7',name:'Business Suite',price:4000000,what:'Bedroom and parlour, office desk'},
+  {m:'int_eko_r8',name:'Royal Suite',price:8000000,what:'Parlour, dining table, marble bath'},
+  {m:'int_eko_r9',name:'Ambassador Suite',price:15000000,what:'Parlour, bar, dining for six'},
+  {m:'int_eko_r10',name:'Presidential Suite',price:30000000,what:'Grand piano, bar, dining, corner views'}];
 ETIERS.forEach((t,i)=>{ t.f=i<5?1:2; t.n=i%5+1; });
-const EKO={i:-1,fee:5000,door:null,back:null};
+const EKO={i:-1,fee:50000,door:null,back:null};
 { const S=GRA.sites.hotel, c=Math.cos(S.ry), s=Math.sin(S.ry), at=(lx,lz,yaw)=>({x:S.x+lx*c+lz*s,z:S.z-lx*s+lz*c,ry:S.ry+yaw});
   EKO.door=at(0,24.2,0); EKO.back=at(-9,-21.6,Math.PI); }
 const HOTELS=[...(HOTEL_SITE?[{name:'Mushin Grand Hotel',col:'#6b1f2a',x:HOTEL_SITE.x,z:HOTEL_SITE.z,door:HOTEL_SITE.door}]:[]),...VENUES.hotels,
@@ -10628,7 +10643,7 @@ function liftGo(R,from,to,label,arrive,ground='L'){
 // what you can do in a room: sleep, change, toilet, bath, TV, sofa, minibar, room service, piano, pool
 function hotelBath(tub){ if(busy) return; burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+(tub?30:10)); lifeSave(); }); toast(mpick(tub?['Bubble bath, hot water. You soak your body well well.','You lie down for the tub. Life good!']:['Hot shower, hotel soap. You fresh like new!','Strong water, hot. Clean towel dey wait.']),3.2); }
 const hotelEase=()=>lifeEase(mpick(['Clean hotel toilet, soft tissue. Correct.','You don ease yourself. Body light.']));
-function hotelBar(){ openMenu('MINIBAR',HOTELS[H.cur].name,[['Bottle of water',500,'Cold'],['Malt',1200,'Cold'],['Chapman',1800,'The Lagos classic'],['Small stout',2000,'Very cold']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`Cold ${n.toLowerCase()}. E enter body well.`,`You open the ${n.toLowerCase()}. Sweet!`]),2.6); }})).concat([{name:'Call the kitchen',sub:'Room service, 24 hours',price:0,btn:'Call',act:()=>{ closeMenu(); setTimeout(roomService,150); }}])); }
+function hotelBar(){ openMenu('MINIBAR',HOTELS[H.cur].name,[['Bottle of water',3000,'Cold'],['Malt',7200,'Cold'],['Chapman',10800,'The Lagos classic'],['Small stout',12000,'Very cold']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`Cold ${n.toLowerCase()}. E enter body well.`,`You open the ${n.toLowerCase()}. Sweet!`]),2.6); }})).concat([{name:'Call the kitchen',sub:'Room service, 24 hours',price:0,btn:'Call',act:()=>{ closeMenu(); setTimeout(roomService,150); }}])); }
 function setupHotRoom(R,t){ const M=R.marks; R.spots.length=0; R.spot(M.exit,'Go out to the corridor',()=>goFloor(t.f,STAY?STAY.n:1),1.1);
   R.spot(M.bed,'Sleep',()=>{ fadeSwap(()=>{ FIGHT.hp=100; careSleep(0); }); toast(mpick(['You sleep well well. Your body don strong again.','Sweet sleep in a soft bed. Health full.']),3.2); },1.3);
   R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.0); R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',hotelEase,.75);
@@ -10655,7 +10670,7 @@ function setupLounge(R){ R.isClub=true; R.music=['highlife','afrobeat']; fillRoo
   for(const k of ['bar','bar_2']) R.spot(M[k],'Order from the barman',loungeBar,1.0);
   const sit=(m,up)=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,up:up||0,yaw:m.yaw,at:{x:player.x,z:player.z}}); }, seat=(k,d,r=.75,up=0)=>{ const m=M[k]; if(m) R.spot({x:m.x+Math.sin(m.yaw)*d,z:m.z+Math.cos(m.yaw)*d},'Sit down',()=>sit(m,up),r); };
   for(const k of ['booth_3','booth_4','sofa_1','sofa_2']) seat(k,.62); for(const k of ['tub_2','tub_3','round_1','round_2','round_4','round_6','round_8']) seat(k,-.62); for(const k of ['stool_2','stool_5']) seat(k,-.42,.6,.27);
-  R.spot(M.dance,'Dance',clubDance,2.7); R.spot(M.song,'Ask the band for a song',()=>gbSong({who:'Singer',title:'THE BAND',note:'Tip the band and they play it now',list:['highlife','afrobeat','afrobeats'],price:2000}),1.0);
+  R.spot(M.dance,'Dance',clubDance,2.7); R.spot(M.song,'Ask the band for a song',()=>gbSong({who:'Singer',title:'THE BAND',note:'Tip the band and they play it now',list:['highlife','afrobeat','afrobeats'],price:20000}),1.0);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); }   /* the staff come as soon as the townspeople have loaded */
     cbnWalkTick(R,dt); loungeServe(R,dt,B); }; }
 // the barman: he comes to where you stand, takes the order, goes to the shelf, and puts the glass down in front of you
@@ -10665,10 +10680,10 @@ function loungeServe(R,dt,B){ const b=LG.bar; if(!b) return; const r=b.f.root, p
   else if(b.job){ const J=b.job; J.t+=dt; if(J.s===0&&J.t>1.6){ J.s=1; J.t=0; } else if(J.s===1&&J.t>.35){ b.job=null; const g=loungeKit().drink(J.c); g.position.set(B.x-.28,1.085,J.z); R.scene.add(g); (b.cups||(b.cups=[])).push(g); if(b.cups.length>4) R.scene.remove(b.cups.shift()); FIGHT.hp=Math.min(100,FIGHT.hp+(J.hp||4)); if(J.eat) careEat(J.eat); toast(J.say,3); } }
   if(!b.A[act]) act='idle'; b.now=act; for(const k in b.A){ const a=b.A[k]; if(a) a.setEffectiveWeight(a.getEffectiveWeight()+((k===act?1:0)-a.getEffectiveWeight())*Math.min(1,dt*8)); } r.rotation.y=lerpA(r.rotation.y,face,Math.min(1,dt*7)); }
 function loungeBar(){ if(LG.bar&&LG.bar.job){ toast('Barman: "One minute, e dey come!"',2); return; }
-  openMenu('LOUNGE BAR','The barman dey wait for you',[['Bottle water','Very cold','#cfe6ee',300],['Malt','Cold, in a glass','#4a2413',600],['Chapman','Sweet, cold, with cucumber','#e0503a',2500],['Cold beer','Straight from the tap','#ffb14a',2000],['Zobo with ginger','House special','#8a1238',1500],['Palm wine','Fresh this morning','#f0ead8',1800],['Red wine','From the wine wall','#5a1022',6000],['Pepper soup','Goat meat, hot hot','#b8481c',5000,.4]].map(([n,sub,c,p,eat])=>({name:n,sub,price:p,act:()=>{ closeMenu(); const z=clamp(player.z,LOUNGE.bar.z0+.5,LOUNGE.bar.z1-.9), say=mpick([`Barman: "Your ${n.toLowerCase()}. Enjoy!"`,`Barman: "${n} for ${gbName()}!" E enter body well.`]); if(LG.bar){ LG.bar.job={s:0,t:0,z,c,eat,say,hp:eat?8:4}; toast(`Barman: "${n}? Coming right up."`,2.2); } else { if(eat) careEat(eat); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(say,3); } }}))); }
+  openMenu('LOUNGE BAR','The barman dey wait for you',[['Bottle water','Very cold','#cfe6ee',1500],['Malt','Cold, in a glass','#4a2413',3000],['Chapman','Sweet, cold, with cucumber','#e0503a',12500],['Cold beer','Straight from the tap','#ffb14a',10000],['Zobo with ginger','House special','#8a1238',7500],['Palm wine','Fresh this morning','#f0ead8',9000],['Red wine','From the wine wall','#5a1022',30000],['Pepper soup','Goat meat, hot hot','#b8481c',25000,.4]].map(([n,sub,c,p,eat])=>({name:n,sub,price:p,act:()=>{ closeMenu(); const z=clamp(player.z,LOUNGE.bar.z0+.5,LOUNGE.bar.z1-.9), say=mpick([`Barman: "Your ${n.toLowerCase()}. Enjoy!"`,`Barman: "${n} for ${gbName()}!" E enter body well.`]); if(LG.bar){ LG.bar.job={s:0,t:0,z,c,eat,say,hp:eat?8:4}; toast(`Barman: "${n}? Coming right up."`,2.2); } else { if(eat) careEat(eat); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(say,3); } }}))); }
 
 /* ---- night clubs: gate fee at the door, the bar, the DJ and the dance floor */
-const CLUB={fee:2000,paid:-1,cur:0,danceI:0};
+const CLUB={fee:20000,paid:-1,cur:0,danceI:0};
 async function enterClub(c){ if(busy) return; if(c.i===0) return enterGbedu(c); if(/owambe/i.test(c.name)&&owNow()&&CLUB.paid!==c.i) CLUB.paid=c.i;   // Owambe Saturday: no gate fee
   if(CLUB.paid!==c.i){ if(CASH.n<CLUB.fee){ toast(`Bouncer: "Gate fee na ${naira(CLUB.fee)}. No money, no entry!"`,3); return; } }
   const R=await intGet('int_club','Opening the club…'); if(!R) return; if(CLUB.paid!==c.i){ addCash(-CLUB.fee); cashHUD(); CLUB.paid=c.i; } CLUB.cur=c; setupClub(R); R.label=c.name; setSign(R.signs.sign_name,c.name.toUpperCase(),'#0c0a12','#ff4fd8');
@@ -10681,7 +10696,7 @@ function setupClub(R){ R.isClub=true; fillRoom(R); if(CLUB.cur&&/owambe/i.test(C
     for(let i=1;i<=6;i+=2){ const m=M['seat_'+i]; if(m) folk(R.scene,i===3?'lady_black':'suit_lady',m,['f_talk','idle_suit','text'],R.folk); } };
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(CLUB.cur.door),1.8);
-  R.spot(M.bar,'Buy a drink',()=>openMenu('THE BAR','Cold drinks',[['Chapman',1500],['Chilled beer',1200],['Palm wine',800],['Zobo',500],['Bottle of champagne',35000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'For the whole table. Big man!':'Cold one',price:p,
+  R.spot(M.bar,'Buy a drink',()=>openMenu('THE BAR','Cold drinks',[['Chapman',7500],['Chilled beer',6000],['Palm wine',4000],['Zobo',2500],['Bottle of champagne',175000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'For the whole table. Big man!':'Cold one',price:p,
     act:()=>{ closeMenu(); toast(n==='Bottle of champagne'?'"Oya, pop am!" Everybody dey hail you!':mpick([`Cold ${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); }}))),1.6);
   if(M.dj) R.spot(M.dj,'Request a song',()=>toast(mpick(['DJ: "Your song dey come next!"','DJ: "Make I play Afrobeats? E don set!"','DJ: "Shout out to the big boss for the house!"']),3),2.2);
   const dc=['dance_1','dance_2','dance_3','dance_4'].map(k=>M[k]).filter(Boolean); if(dc.length){ const x=dc.reduce((a,m)=>a+m.x,0)/dc.length, z=dc.reduce((a,m)=>a+m.z,0)/dc.length; R.spot({x,z},'Dance',clubDance,3.2); }
@@ -10692,7 +10707,7 @@ function clubDance(){ if(!hero) return; let C={}; try{ C=homeClips(); }catch(e){
 
 /* ---- CLUB GBEDU (src/club.js): Odogwu and above. The bouncers look at your rank, your clothes and the police list, then the gate
    fee. Inside: the DJ plays the song you pay for, dance, spray naira, a VIP table with bottles and sparklers. Owambe Lounge stays open to all. */
-const GB={need:6,fee:10000,table:300000,paid:false,vip:false,tries:0,men:[],show:null,girls:[],sparkT:0,danced:0,noT:0};
+const GB={need:6,fee:100000,table:3000000,paid:false,vip:false,tries:0,men:[],show:null,girls:[],sparkT:0,danced:0,noT:0};
 const GB_F=['p_bisi','p_kemi','p_funmi','p_basira','p_chioma'], GB_M=['p_chidi','p_musa','p_segun','p_sule'], GB_FW=['gown','dinner','jumpsuit','twopiece','iro_buba'], GB_MW=['senator','ankara','nativeset','polo','agbada'];
 const gbIds=L=>L.filter(k=>PEOPLE.casts[k]&&PEOPLE.casts[k].v2), gbPool=L=>{ const A=gbIds(L); if(A.length>3) return A; const f=L===GB_F; for(const k in PEOPLE.casts) if(/^p_/.test(k)&&PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===f&&!A.includes(k)) A.push(k); return A; },   // the people of the town differ from day to day: fill up with others
   gbWait=(R,W,M)=>{ R.waited=(R.waited||0)+1; return !W.length||!M.length||(W.length<3||M.length<3)&&R.waited<8; }, gbVip=()=>GB.vip||myRank()>=7, gbName=()=>PROFILE&&PROFILE.name?PROFILE.name:'the big boss';
@@ -10736,18 +10751,18 @@ function setupGbedu(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready=
   R.spot(M.song,'Ask the DJ for a song',gbSong,1.25); R.spot(M.dance,'Dance',gbDance,3.4); R.spot(M.spray,'Spray money 💸',gbSpray,1.1);
   R.spot(M.vip,()=>gbVip()?'Your VIP table is ready, go in':`Get a VIP table (${naira(GB.table)})`,gbTable,1.0); R.spot(M.order,'Order bottles to your table',gbBottles,.95);
   const sit=m=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z}}); }; R.spot({x:M.my_table.x-.75,z:M.my_table.z},'Sit at your table',()=>sit(M.my_table),1.45);
-  R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦15,000)',()=>{ if(CASH.n<15000){ toast('"Shisha na ₦15,000."',2.4); return; } addCash(-15000); cashHUD(); toast(mpick(['Mint and apple. The smoke dey make shape for air.','You cough small. Everybody laugh.']),2.8); },1.5);
+  R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦150,000)',()=>{ if(CASH.n<150000){ toast('"Shisha na ₦150,000."',2.4); return; } addCash(-150000); cashHUD(); toast(mpick(['Mint and apple. The smoke dey make shape for air.','You cough small. Everybody laugh.']),2.8); },1.5);
   R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',()=>lifeEase('Ah! Now you fit dance well.'),.9); R.spot(M.basin,'Wash your hands',()=>toast('Clean hands. You look yourself for mirror: correct!',2.4),1.0);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt); cbnWalkTick(R,dt); if(GB.sparkT>0&&(GB.sparkT-=dt)<=0) gbSparkOff(); }; }
-function gbBar(){ openMenu('GBEDU BAR','Cold drinks, loud music',[['Chapman',4000],['Chilled beer',3500],['Zobo cocktail',6000],['Palm wine calabash',5000],['Glass of champagne',18000]].map(([n,p])=>({name:n,sub:'At the bar',price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),2.6); }}))); }
-function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',[['Suya with onions',7000,.35],['Peppered gizzard',8000,.35],['Asun and puff-puff',12000,.6]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey! Sweet well well.`,2.6); }}))); }
-function gbSong(o={}){ const who=o.who||'DJ', price=o.price||5000; if(!SND){ toast(who+': "Turn on your sound first!"',2.4); return; } const L=SND.songsOf(o.list||['afrobeats','amapiano','street']); if(!L.length){ toast(who+': "My list never load. Try again small time."',2.4); return; }
+function gbBar(){ openMenu('GBEDU BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',21000],['Zobo cocktail',36000],['Palm wine calabash',30000],['Glass of champagne',108000]].map(([n,p])=>({name:n,sub:'At the bar',price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),2.6); }}))); }
+function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',[['Suya with onions',35000,.35],['Peppered gizzard',40000,.35],['Asun and puff-puff',60000,.6]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey! Sweet well well.`,2.6); }}))); }
+function gbSong(o={}){ const who=o.who||'DJ', price=o.price||50000; if(!SND){ toast(who+': "Turn on your sound first!"',2.4); return; } const L=SND.songsOf(o.list||['afrobeats','amapiano','street']); if(!L.length){ toast(who+': "My list never load. Try again small time."',2.4); return; }
   openMenu(o.title||'DJ BOOTH',o.note||'Pay the DJ and he plays your song now',L.slice(0,14).map(n=>{ const I=SND.songInfo(n)||{}; return {name:I.title||n,sub:I.artist||'',price,act:()=>{ closeMenu(); MUS.last[1]=n; MUS.c1='in'; SND.song(1,n,{gain:.95,lp:18000,onEnd:()=>{ MUS.c1='next'; }}); if(!o.who&&SND.has('dj_scratch')) SND.play('dj_scratch',{b:'music',gain:.6}); if(!o.who) GB.show.say(I.title||'GBEDU',8); toast(`${who}: "This one na for ${gbName()}!"`,3); }}; })); }
 function gbDance(){ clubDance(); if(++GB.danced===3){ GB.show.say(gbName()+' DEY DANCE',8); toast(`MC: "Una see ${gbName()}? Clear road!"`,3); } }
-function gbSpray(){ openMenu('SPRAY MONEY','The MC dey watch your hand',[5000,20000,50000,200000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=200000?'The whole club go stop and look':n>=50000?'Big spender!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ closeMenu(); addCash(-n); cashHUD(); const c=credAdd('spray',Math.round(Math.sqrt(n/100)),false); GB.show.spray(n>=50000?90:n>=20000?55:28,player.x,player.z-.3); GB.show.say(gbName()+' '+naira(n),11); bigMsg(n>=50000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(`MC: "${gbName()} dey spray! Make some noise!"`+(c?` (+${c} street cred)`:''),4); }}))); }
+function gbSpray(){ openMenu('SPRAY MONEY','The MC dey watch your hand',[5000,20000,50000,200000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=2000000?'The whole club go stop and look':n>=500000?'Big spender!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ closeMenu(); addCash(-n); cashHUD(); const c=credAdd('spray',Math.round(Math.sqrt(n/1000)),false); GB.show.spray(n>=500000?90:n>=200000?55:28,player.x,player.z-.3); GB.show.say(gbName()+' '+naira(n),11); bigMsg(n>=500000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(`MC: "${gbName()} dey spray! Make some noise!"`+(c?` (+${c} street cred)`:''),4); }}))); }
 function gbTable(){ if(gbVip()){ toast('VIP guard: "Oga, your table is by the wall. Enjoy."',2.6); return; } if(CASH.n<GB.table){ toast(`VIP guard: "Table na ${naira(GB.table)}. Come back when you ready."`,3); return; }
   openMenu('VIP TABLE','Yours until you leave the club',[{name:'Book the table',sub:'Behind the rope, with one bottle',price:GB.table,act:()=>{ closeMenu(); GB.vip=true; toast('VIP guard: "Welcome, my oga. This way."',2.8); gbBring(); }}]); }
-function gbBottles(){ openMenu('BOTTLE SERVICE','They bring it with sparklers',[['Champagne',120000],['Cognac',180000],['Six bottles for the whole VIP',650000]].map(([n,p])=>({name:n,sub:'To your table',price:p,act:()=>{ closeMenu(); const c=credAdd('bottles',Math.round(Math.sqrt(p/400)),false); GB.show.say(gbName()+' DEY POP',12); toast(`MC: "Bottles for ${gbName()}! Odogwu no dey sleep!"`+(c?` (+${c} street cred)`:''),3.6); gbBring(); }}))); }
+function gbBottles(){ openMenu('BOTTLE SERVICE','They bring it with sparklers',[['Champagne',1200000],['Cognac',1800000],['Six bottles for the whole VIP',6500000]].map(([n,p])=>({name:n,sub:'To your table',price:p,act:()=>{ closeMenu(); const c=credAdd('bottles',Math.round(Math.sqrt(p/400)),false); GB.show.say(gbName()+' DEY POP',12); toast(`MC: "Bottles for ${gbName()}! Odogwu no dey sleep!"`+(c?` (+${c} street cred)`:''),3.6); gbBring(); }}))); }
 // the bottle girls carry it across the club with sparklers on
 function gbBring(){ GB.girls.forEach((g,i)=>{ const p=g.f.root.position; p.set(-8.5,0,1.2+i*1.1); g.pts=[[p.x,p.z],[-8.4,4+i*.4],[5.8-i*.4,4+i*.4],[5.8,-.8],[9.5,-.5-i*.75,9],[5.8,-.8],[5.8-i*.4,4+i*.4],[-8.4,4+i*.4]]; g.i=1; g.wait=0; g.speed=1.7; }); if(GB.girls.length){ GB.sparkT=26; GB.show.sparks(()=>GB.girls.map(g=>{ if(!g.hand) g.f.inner.traverse(b=>{ if(b.isBone&&/RightHand$/.test(b.name)) g.hand=b; }); const v=new THREE.Vector3(); if(g.hand) g.hand.getWorldPosition(v); else v.copy(g.f.root.position).setY(1); const a=g.f.root.rotation.y; return {x:v.x+Math.sin(a)*.05,y:v.y,z:v.z+Math.cos(a)*.05}; })); } }
 function gbSparkOff(){ GB.sparkT=0; if(GB.show) GB.show.sparks(null); for(const g of GB.girls) if(g.pts!==g.home){ g.pts=g.home; g.i=Math.min(g.i,g.home.length-1); g.speed=1.3; } }
@@ -10959,9 +10974,9 @@ function setupEkoLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const 
   R.spot(M.piano,'Play the grand piano',()=>toast(mpick(['You play small Fela tune. The whole lobby dey clap!','Soft jazz from the white piano. Classy!','You press two keys. The pianist look you somehow.']),2.8),1.5); }
 function ekoConcierge(){ toast(mpick(['"Good day. How may I help you today?"','"Welcome. Anything you need, just ask."']),2.2);
   openMenu('CONCIERGE · EKO GRAND','Golf, spa, cars and the helipad',[
-    {name:'Round of golf (6 holes)',sub:'Clubs, caddie and cart. Course behind the hotel',price:15000,act:()=>{ closeMenu(); golfRound(); }},
-    {rank:3,name:'Spa and massage',sub:'One hour. You come out brand new',price:25000,act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=100; }); toast('Hot stones, palm oil and soft music. Your body don rest well well.',3.5); }},
-    {rank:7,name:'Helicopter tour of Lagos',sub:'From the rooftop helipad: Lekki, Eko Atlantic, Third Mainland',price:500000,act:()=>{ closeMenu(); fadeSwap(()=>{}); toast(mpick(['You fly over Eko Atlantic and Lekki bridge. Lagos fine from up!','Third Mainland Bridge, the lagoon, VI: the pilot show you everything. Big man life!']),4.5); }},
+    {name:'Round of golf (6 holes)',sub:'Clubs, caddie and cart. Course behind the hotel',price:150000,act:()=>{ closeMenu(); golfRound(); }},
+    {rank:3,name:'Spa and massage',sub:'One hour. You come out brand new',price:250000,act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=100; }); toast('Hot stones, palm oil and soft music. Your body don rest well well.',3.5); }},
+    {rank:7,name:'Helicopter tour of Lagos',sub:'From the rooftop helipad: Lekki, Eko Atlantic, Third Mainland',price:5000000,act:()=>{ closeMenu(); fadeSwap(()=>{}); toast(mpick(['You fly over Eko Atlantic and Lekki bridge. Lagos fine from up!','Third Mainland Bridge, the lagoon, VI: the pilot show you everything. Big man life!']),4.5); }},
     {name:'Valet: bring my car',sub:'Your cars wait in the hotel car park',price:0,btn:'Ask',act:()=>{ closeMenu(); toast(OWNED.length?'"Your car dey the car park, sir/ma. The valet don wash am."':'"You no get car for here. NAIJA MOTORS dey down the road."',3); }}]); }
 function golfRound(){ fadeSwap(()=>{}); const sc=Math.round(18+Math.random()*14), par=24; toast(sc<par?`Birdies everywhere! You finish ${sc} for 6 holes (par ${par}). Tiger Woods who?`:sc===par?`Par ${par} for 6 holes. Correct golfer!`:`You finish ${sc} for 6 holes (par ${par}). The caddie dey laugh small.`,4.2); }
 
@@ -10977,7 +10992,7 @@ function setupEkoRoom(R,t){ if(R.ready) return; R.ready=true; const M=R.marks; R
   if(M.dine) R.spot(M.dine,'Order room service',roomService,1.5);
   else if(M.desk) R.spot(M.desk,'Order room service',roomService,1.4);
   R.spot(M.window,'Look out the window',()=>toast(t.f===1?'The drive, the fountain and the gate below. Lagos traffic far away.':'High up: palm trees, the gate and the city lights.',3),1.6); }
-function roomService(){ openMenu('ROOM SERVICE','Eko Grand kitchen · 24 hours',[['Jollof rice and grilled chicken',9000,'Party jollof, smoky'],['Pepper soup (goat meat)',7500,'Hot, with agidi'],['Pounded yam and egusi',8500,'With assorted meat'],['Club sandwich and chips',6000,'Continental'],['Bottle of champagne',85000,'On ice, two glasses']].map(([n,p,sub])=>({name:n,sub,price:p,
+function roomService(){ openMenu('ROOM SERVICE','Eko Grand kitchen · 24 hours',[['Jollof rice and grilled chicken',72000,'Party jollof, smoky'],['Pepper soup (goat meat)',60000,'Hot, with agidi'],['Pounded yam and egusi',68000,'With assorted meat'],['Club sandwich and chips',48000,'Continental'],['Bottle of champagne',680000,'On ice, two glasses']].map(([n,p,sub])=>({name:n,sub,price:p,
   act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+25); }); toast(mpick([`The waiter bring ${n.toLowerCase()} on a silver tray. Enjoy!`,`Knock knock: room service! ${n}.`]),3); }}))); }
 
 // ---- The Cellar: wine bar off the lobby
@@ -10989,7 +11004,7 @@ function setupCellar(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=
   R.spot(M.exit,'Back to the lobby',()=>enterEko('wine'),1.3);
   for(const k of ['bar','bar_2']) R.spot(M[k],'Order a drink',cellarMenu,1.6);
   R.spot(M.wine,'Look at the wine collection',()=>toast(mpick(['Bottles from France, Spain and South Africa. Some na ₦2 million!','The sommelier say: "This one na 1998. Very good year."']),3),1.8); }
-function cellarMenu(){ openMenu('THE CELLAR · WINE BAR','Eko Grand Hotel',[['Glass of red wine',6000,'Bordeaux, smooth'],['Glass of white wine',5500,'Chilled, from the Cape'],['Chapman',3500,'The Lagos classic'],['Fresh palm wine',2500,'Tapped this morning'],['Bottle of vintage red',150000,'For the table'],['Suya platter',7000,'Spicy beef, onions, pepper']].map(([n,p,sub])=>({name:n,sub,price:p,
+function cellarMenu(){ openMenu('THE CELLAR · WINE BAR','Eko Grand Hotel',[['Glass of red wine',48000,'Bordeaux, smooth'],['Glass of white wine',44000,'Chilled, from the Cape'],['Chapman',28000,'The Lagos classic'],['Fresh palm wine',20000,'Tapped this morning'],['Bottle of vintage red',1200000,'For the table'],['Suya platter',56000,'Spicy beef, onions, pepper']].map(([n,p,sub])=>({name:n,sub,price:p,
   act:()=>{ closeMenu(); toast(p>=100000?'The sommelier open am with style. Everybody dey look your table!':mpick([`${n}. E sweet well well.`,`${n} don land. Cheers!`]),3); }}))); }
 
 // ---- VELVET: the hotel's dance club (hotel guests go in free)
@@ -11004,10 +11019,10 @@ function setupVelvet(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready
     for(const k of ['vip_1','vip_2']) if(M[k]) folk(R.scene,k==='vip_1'?'suit_lady':'baba',M[k],['f_talk','talk','idle_suit'],R.folk); };
   fillRoom(R);
   R.spot(M.exit,'Back to the lobby',()=>enterEko('club'),1.3);
-  R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',[['Chapman',3000],['Chilled beer',2500],['Cocktail',6000],['Shisha',15000],['Bottle of champagne',120000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'With sparklers. Everybody go know!':'Cold one',price:p,
+  R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',20000],['Cocktail',48000],['Shisha',120000],['Bottle of champagne',960000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'With sparklers. Everybody go know!':'Cold one',price:p,
     act:()=>{ closeMenu(); toast(n==='Bottle of champagne'?'Sparklers, bottle girls, the DJ shout your name. Big boss!':mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); }}))),1.6);
   if(M.dj) R.spot({x:M.dj.x,z:M.dj.z+2.4},'Request a song',()=>toast(mpick(['DJ: "Your song dey come next!"','DJ: "Shout out to the big boss for VIP!"','DJ: "Make I play amapiano? E don set!"']),3),2.2);
-  if(M.vip) R.spot(M.vip,'Book the VIP section (₦100,000)',()=>{ if(CASH.n<100000){ toast('Bouncer: "VIP na ₦100,000. Come back when you ready."',3); return; } addCash(-100000); cashHUD(); toast('VIP section na your own tonight. Bottles dey come!',3.5); },1.8);
+  if(M.vip) R.spot(M.vip,'Book the VIP section (₦1,000,000)',()=>{ if(CASH.n<1000000){ toast('Bouncer: "VIP na ₦1,000,000. Come back when you ready."',3); return; } addCash(-1000000); cashHUD(); toast('VIP section na your own tonight. Bottles dey come!',3.5); },1.8);
   const dc=[1,2,3,4,5,6,7,8].map(i=>M['dance_'+i]).filter(Boolean); if(dc.length){ const x=dc.reduce((a,m)=>a+m.x,0)/dc.length, z=dc.reduce((a,m)=>a+m.z,0)/dc.length; R.spot({x,z},'Dance',clubDance,3.4);
     const L=[]; for(let i=0;i<4;i++){ const p=new THREE.PointLight(0xff3ad8,14,12,1.6); p.position.set(x+Math.cos(i*1.57)*3,3.4,z+Math.sin(i*1.57)*3); R.scene.add(p); L.push(p); }
     let T=0; R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); L.forEach((p,i)=>{ p.color.setHSL((T*.06+i/4)%1,.85,.55); p.intensity=8+beat*12; }); }; } }
@@ -11076,14 +11091,14 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
       folk(R.scene,'p_ada',at('stylist_3'),['talk','idle_2'],R.folk); folk(R.scene,'lady_red',at('nail_tech'),['idle_3','phone'],R.folk); folk(R.scene,'p_bisi',at('makeup_artist'),['f_talk','idle_3'],R.folk); folk(R.scene,'mama',at('braider'),['idle_1','talk'],R.folk);
       guests(5,[-9,-12,9,-2],141,[['lady_red',['phone','idle_3']],['lady_black',['text','idle_3']],['p_ada',['talk','idle_2']],['suit_lady',['f_talk','idle_suit']]],[M.spawn,M.desk,M.lounge,M.wash]); };
     fillRoom(R);
-    const H=[['Silk press','Wash, blow-dry and flat iron, bone straight',25000,'Hair don shine like mirror. Everybody go dey look you!'],['Frontal wig install','Glue-less, melted lace, styled your way',45000,'The lace don melt finish. Nobody fit know say na wig!'],
-      ['Knotless braids','Mid-back, feed-in, 8 hours of patience',60000,'Knotless don land! Light on your head, heavy on the eye.'],['Colour and treatment','Honey blonde or burgundy, deep conditioning',38000,'The colour enter well well. You don glow!']];
+    const H=[['Silk press','Wash, blow-dry and flat iron, bone straight',200000,'Hair don shine like mirror. Everybody go dey look you!'],['Frontal wig install','Glue-less, melted lace, styled your way',360000,'The lace don melt finish. Nobody fit know say na wig!'],
+      ['Knotless braids','Mid-back, feed-in, 8 hours of patience',480000,'Knotless don land! Light on your head, heavy on the eye.'],['Colour and treatment','Honey blonde or burgundy, deep conditioning',304000,'The colour enter well well. You don glow!']];
     for(const n of ['chair_1','chair_2','chair_3','chair_4']) R.spot(at(n),'Make your hair',()=>hairMenu('GLOW LUXE · HAIR','"Sit down, darling. Wetin we dey do today?"',isF()?'f':'m',['cut','natural','braids','euro'],2.2,at(n),()=>{ LUX.glam=T0; }),1.4);
-    R.spot(at('wash'),'Wash and deep condition',()=>luxServe('GLOW LUXE · WASH BAY','Warm water, scalp massage',[['Wash & deep condition','Steam, scalp massage, hot towel',12000,'Your head don light like feather. Scalp massage na correct thing!']]),1.4);
+    R.spot(at('wash'),'Wash and deep condition',()=>luxServe('GLOW LUXE · WASH BAY','Warm water, scalp massage',[['Wash & deep condition','Steam, scalp massage, hot towel',96000,'Your head don light like feather. Scalp massage na correct thing!']]),1.4);
     R.spot(at('dryer'),'Sit under the dryer',()=>luxSay('Warm air, gist with the ladies, small chin chin. 30 minutes don pass like 5!'),1.5);
-    R.spot(at('nails'),'Do your nails',()=>luxServe('GLOW LUXE · NAIL BAR','"Pick your colour, any one you like."',[['Gel manicure','Shape, cuticle care, gel colour',18000,'Ten fingers, ten jewels. Your nails dey sparkle!'],['Acrylic set','Long coffin, ombre or chrome',28000,'Long nails, soft life. Mind how you press phone!']]),1.5);
-    R.spot(at('pedicure'),'Pedicure spa',()=>luxServe('GLOW LUXE · PEDICURE','Throne chair, warm foot spa',[['Spa pedicure','Soak, scrub, massage, polish',20000,'Your feet don soft like baby own. You go fit wear any sandals!']]),1.6);
-    R.spot(at('makeup'),'Make-up and lashes',()=>luxServe('GLOW LUXE · MAKE-UP','"Owambe, wedding or photoshoot?"',[['Lash extensions','Classic or volume',15000,'Your lashes dey long like fan. Blink, blink!'],['Full glam make-up','Owambe beat, setting spray included',35000,'Face don beat! Na you go be the star of the party.'],['Gele tying','Any style, any fabric',8000,'The gele stand gidigba. Mama go proud of you!']]),1.5);
+    R.spot(at('nails'),'Do your nails',()=>luxServe('GLOW LUXE · NAIL BAR','"Pick your colour, any one you like."',[['Gel manicure','Shape, cuticle care, gel colour',144000,'Ten fingers, ten jewels. Your nails dey sparkle!'],['Acrylic set','Long coffin, ombre or chrome',224000,'Long nails, soft life. Mind how you press phone!']]),1.5);
+    R.spot(at('pedicure'),'Pedicure spa',()=>luxServe('GLOW LUXE · PEDICURE','Throne chair, warm foot spa',[['Spa pedicure','Soak, scrub, massage, polish',160000,'Your feet don soft like baby own. You go fit wear any sandals!']]),1.6);
+    R.spot(at('makeup'),'Make-up and lashes',()=>luxServe('GLOW LUXE · MAKE-UP','"Owambe, wedding or photoshoot?"',[['Lash extensions','Classic or volume',120000,'Your lashes dey long like fan. Blink, blink!'],['Full glam make-up','Owambe beat, setting spray included',280000,'Face don beat! Na you go be the star of the party.'],['Gele tying','Any style, any fabric',64000,'The gele stand gidigba. Mama go proud of you!']]),1.5);
     R.spot(at('wigs'),'Wig bar',()=>hairMenu('GLOW LUXE · WIG BAR','100% human hair, ready to wear. Buy one and it is yours: put it on here any time.',isF()?'f':'m',['wig'],1.0,at('wigs')),1.5);
     R.spot(at('braids'),'Braids corner',()=>hairMenu('GLOW LUXE · BRAIDS','"Which style we dey do?"',isF()?'f':'m',['braids'],2.2,at('braids')),1.5);
     R.spot(at('desk'),'Talk to the receptionist',()=>luxSay(mpick(['"Welcome to GLOW LUXE! You get appointment? No wahala, we fit fit you in."','"Our stylists na the best for Lagos. Make yourself comfortable."','"Champagne or zobo while you wait?"'])),1.5);
@@ -11093,12 +11108,12 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
     R.fill=R=>{ folk(R.scene,'mama',at('owner'),['talk','idle_1'],R.folk); folk(R.scene,'lady_black',at('stylist_1'),['idle_3','text'],R.folk); folk(R.scene,'p_basira',at('stylist_2'),['f_talk','idle_3'],R.folk);
       guests(3,[-3,-5.6,3.6,-1],77,[['lady_red',['phone','idle_3']],['girl',['f_idle','text']],['mama',['idle_1','talk']]],[M.spawn,M.wash]); };
     fillRoom(R);
-    const H=[['Washing and setting','Wash, roller set, dryer',3000,'Your hair don fresh. Fine girl!'],['Ghana weaving','Neat lines, small attachment',8000,'The Ghana weaving straight well. Correct!'],['Knotless braids','Medium size, waist length',25000,'Knotless don land. Your neck go rest small o!'],
-      ['Wig install','Glue-less, we go style am',10000,'Wig don sit gidigba. Nobody go know!'],['Relaxer','Retouch, no burn',5000,'Relaxer don take. Your hair soft like silk!']];
+    const H=[['Washing and setting','Wash, roller set, dryer',15000,'Your hair don fresh. Fine girl!'],['Ghana weaving','Neat lines, small attachment',40000,'The Ghana weaving straight well. Correct!'],['Knotless braids','Medium size, waist length',125000,'Knotless don land. Your neck go rest small o!'],
+      ['Wig install','Glue-less, we go style am',50000,'Wig don sit gidigba. Nobody go know!'],['Relaxer','Retouch, no burn',25000,'Relaxer don take. Your hair soft like silk!']];
     for(const n of ['chair_1','chair_2','chair_3']) R.spot(at(n),'Make your hair',()=>hairMenu(LUX.cur?LUX.cur.name:'SALON',isF()?'"Sit down, my sister. Wetin we dey do?"':'"Oga, sit down. Cornrows or twist?"',isF()?'f':'m',isF()?['cut','natural','braids','euro','wig']:['braids','natural'],1.0,at(n)),1.3);
-    R.spot(at('wash'),'Wash your hair',()=>luxServe(LUX.cur?LUX.cur.name:'SALON','Bucket water, small shampoo',[['Wash and condition','Cold water today, NEPA take light',2000,'Na cold water but e clean well. Your head don fresh!']]),1.3);
+    R.spot(at('wash'),'Wash your hair',()=>luxServe(LUX.cur?LUX.cur.name:'SALON','Bucket water, small shampoo',[['Wash and condition','Cold water today, NEPA take light',10000,'Na cold water but e clean well. Your head don fresh!']]),1.3);
     R.spot(at('dryer'),'Sit under the dryer',()=>luxSay(mpick(['The dryer dey hum. Gen dey shout outside. You dey hear all the gist of the street.','Generator dey run. Small heat, plenty gist.'])),1.3);
-    R.spot(at('nails'),'Do your nails',()=>luxServe(LUX.cur?LUX.cur.name:'SALON','"Fix nails or polish?"',[['Manicure','Polish any colour',4000,'Your nails dey shine. You fit go!'],['Pedicure','Bowl of warm water, scrub, polish',6000,'Your legs don clean. Shine shine!'],['Fix nails','Stick-on, any length',3500,'The nails don stick. No open soda with am o!']]),1.3);
+    R.spot(at('nails'),'Do your nails',()=>luxServe(LUX.cur?LUX.cur.name:'SALON','"Fix nails or polish?"',[['Manicure','Polish any colour',20000,'Your nails dey shine. You fit go!'],['Pedicure','Bowl of warm water, scrub, polish',30000,'Your legs don clean. Shine shine!'],['Fix nails','Stick-on, any length',17500,'The nails don stick. No open soda with am o!']]),1.3);
     R.spot(at('wait'),'Wait on the bench',()=>luxSay(mpick(['Nollywood dey play for TV. Everybody dey shout at the screen!','You siddon dey wait. Gist about the landlord, the price of tomato and somebody wedding.'])),1.4);
     R.spot(at('owner'),'Talk to the owner',()=>luxSay(mpick(['"My dear, come back on Saturday morning, we go do your hair for owambe."','"No credit today, come tomorrow!" (she points at the board)','"You fit bring your own attachment, or buy from us."'])),1.3); }
   else if(k==='kings'){
@@ -11106,31 +11121,31 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
       folk(R.scene,'p_tunde',at('bartender'),['idle_1','talk'],R.folk); folk(R.scene,'baba',at('shine'),['idle_baba','talk'],R.folk);
       guests(5,[-6,-11,6,-2],303,[['baba',['talk','idle_baba']],['p_tunde',['idle_1','text']],['areaboy',['phone','idle_1']],['lady_red',['phone','idle_3']]],[M.spawn,M.pool,M.bar,M.desk]); };
     fillRoom(R);
-    const C=[['Low cut','Clean low cut with the machine',8000,'Low cut don clean. You dey like oga at the top!'],['Skin fade + beard','Fade, line-up, hot towel, beard oil',15000,'The fade dey blend like Photoshop. Beard sharp!'],
-      ['Waves and dye','360 waves, jet black dye',20000,'The waves dey move like ocean. You fit make person sea-sick!'],['Dreadlocks retwist','Retwist and style',25000,'Your locs don fresh. Rasta for life!']];
+    const C=[['Low cut','Clean low cut with the machine',48000,'Low cut don clean. You dey like oga at the top!'],['Skin fade + beard','Fade, line-up, hot towel, beard oil',90000,'The fade dey blend like Photoshop. Beard sharp!'],
+      ['Waves and dye','360 waves, jet black dye',120000,'The waves dey move like ocean. You fit make person sea-sick!'],['Dreadlocks retwist','Retwist and style',150000,'Your locs don fresh. Rasta for life!']];
     for(let i=1;i<=8;i++) R.spot(at('cut_'+i),'Get a cut',()=>hairMenu('KINGS COURT · BARBERS','"Boss, siddon. Wetin we dey do today?"',isF()?'f':'m',isF()?['cut','natural']:['cut','natural','braids','euro'],2.0,at('cut_'+i)),1.4);
-    R.spot(at('wash'),'Wash and hot towel',()=>luxServe('KINGS COURT','Shampoo, scalp massage, hot towel',[['Wash & hot towel','Ten minutes of peace',6000,'Hot towel for face. Stress don comot!']]),1.4);
-    R.spot(at('shine'),'Shine your shoes',()=>luxServe('KINGS COURT · SHOE SHINE','Baba Shine',[['Shoe shine','Polish, buff, the works',2000,'Your shoe dey shine like mirror. You fit see your face!']]),1.4);
-    R.spot(at('pool'),'Play pool (₦5,000 bet)',()=>{ if(CASH.n<5000){ luxSay('"No money, no game. Pool na for those wey get change."'); return; } addCash(-5000); cashHUD(); setTimeout(()=>{ if(Math.random()<.48){ addCash(10000); cashHUD(); luxSay(mpick(['You pot the black ball clean! +₦10,000. "This guy na pro!"','Bank shot! You win the money. The boys dey hail you.']),3.6); } else luxSay(mpick(['You miss the black ball. Money don go. "Better luck next time, boss!"','Scratch on the 8 ball! The man laugh, collect him money.']),3.6); },600); },1.6);
-    R.spot(at('bar'),'Order a drink',()=>luxServe('KINGS COURT · BAR','"Wetin you dey drink, boss?"',[['Chapman','Cold, with cucumber',3000,'Chapman cold like Jos weather. Sweet!'],['Malt','Ice cold',1500,'Malt for the body. Correct!'],['Whisky, one shot','Single malt, on the rocks',9000,'Smooth! You dey feel like CEO.'],['Small chops','Puff-puff, samosa, spring roll',5000,'Small chops na big chops. You chop finish!']]),1.5);
-    R.spot(at('tv'),'Play FIFA on the big screen (₦1,000)',()=>{ if(CASH.n<1000){ luxSay('"₦1,000 per match, boss."'); return; } addCash(-1000); cashHUD(); const w=Math.random(); luxSay(w<.45?'Last minute goal! You win 2-1. The whole lounge shout!':w<.75?'1-1 draw. Rematch? Another ₦1,000.':'You lose 3-0. "Your controller spoil?" everybody dey laugh.',3.6); },1.6);
+    R.spot(at('wash'),'Wash and hot towel',()=>luxServe('KINGS COURT','Shampoo, scalp massage, hot towel',[['Wash & hot towel','Ten minutes of peace',36000,'Hot towel for face. Stress don comot!']]),1.4);
+    R.spot(at('shine'),'Shine your shoes',()=>luxServe('KINGS COURT · SHOE SHINE','Baba Shine',[['Shoe shine','Polish, buff, the works',12000,'Your shoe dey shine like mirror. You fit see your face!']]),1.4);
+    R.spot(at('pool'),'Play pool (₦50,000 bet)',()=>{ if(CASH.n<50000){ luxSay('"No money, no game. Pool na for those wey get change."'); return; } addCash(-50000); cashHUD(); setTimeout(()=>{ if(Math.random()<.48){ addCash(100000); cashHUD(); luxSay(mpick(['You pot the black ball clean! +₦100,000. "This guy na pro!"','Bank shot! You win the money. The boys dey hail you.']),3.6); } else luxSay(mpick(['You miss the black ball. Money don go. "Better luck next time, boss!"','Scratch on the 8 ball! The man laugh, collect him money.']),3.6); },600); },1.6);
+    R.spot(at('bar'),'Order a drink',()=>luxServe('KINGS COURT · BAR','"Wetin you dey drink, boss?"',[['Chapman','Cold, with cucumber',18000,'Chapman cold like Jos weather. Sweet!'],['Malt','Ice cold',9000,'Malt for the body. Correct!'],['Whisky, one shot','Single malt, on the rocks',54000,'Smooth! You dey feel like CEO.'],['Small chops','Puff-puff, samosa, spring roll',30000,'Small chops na big chops. You chop finish!']]),1.5);
+    R.spot(at('tv'),'Play FIFA on the big screen (₦10,000)',()=>{ if(CASH.n<10000){ luxSay('"₦10,000 per match, boss."'); return; } addCash(-10000); cashHUD(); const w=Math.random(); luxSay(w<.45?'Last minute goal! You win 2-1. The whole lounge shout!':w<.75?'1-1 draw. Rematch? Another ₦10,000.':'You lose 3-0. "Your controller spoil?" everybody dey laugh.',3.6); },1.6);
     R.spot(at('desk'),'Talk to the receptionist',()=>luxSay(mpick(['"Welcome to KINGS COURT. Waiting time na ten minutes. Pool table dey free."','"Members get free drink every Friday. You wan register?"'])),1.5); }
   else if(k==='iroko'){
     R.fill=R=>{ folk(R.scene,'suit_lady',at('hostess'),['idle_suit','f_talk'],R.folk); folk(R.scene,'p_tunde',at('bartender'),['idle_1','talk'],R.folk); folk(R.scene,'baba',at('chef'),['idle_baba','talk'],R.folk);
       folk(R.scene,'mama',at('chef_2'),['idle_1','talk'],R.folk); folk(R.scene,'p_amaka',at('singer'),['f_talk','sassy'],R.folk); folk(R.scene,'areaboy',at('waiter'),['idle_1','talk'],R.folk); folk(R.scene,'p_femi',at('waiter_2'),['idle_1','phone'],R.folk);
       guests(6,[-8,-14,8,-2],512,[['suit_lady',['f_talk','idle_suit']],['baba',['talk','idle_baba']],['lady_red',['phone','idle_3']],['p_ada',['talk','idle_2']]],[M.spawn,M.bar,M.pass,M.host]); };
     fillRoom(R);
-    const F=[['Party Jollof, smoked chicken','The one wey dey sweet pass all',18500,'This jollof get that party taste. Smoky, sweet, correct!'],['Seafood okra & pounded yam','Prawns, crab, fish',24000,'Okra dey draw, pounded yam soft. You lick your finger!'],['Goat meat pepper soup','Hot, with yam',12000,'Pepper soup hot like fire. Your eye don clear!'],
-      ['Asun & fried plantain','Spicy goat, dodo',9500,'Asun and dodo. Heaven don land for plate.'],['Ofada rice & ayamase','Designer stew, local rice',16000,'Ayamase pepper dey enter. Water! Water!'],['Grilled croaker fish','Whole fish, chips, pepper sauce',28000,'The fish fresh, the pepper sauce dey talk. Big man food!']];
-    const D=[['Chapman (house)','Our special',4500,'Chapman with the orange and cucumber. Sweet!'],['Palm wine, chilled','Fresh tapped',5000,'Fresh palm wine. Small small o!'],['Red wine, glass','French',12000,'Wine for your hand like say you be chief.'],['Zobo, iced','With ginger',2500,'Zobo cold and spicy. Correct drink!']];
+    const F=[['Party Jollof, smoked chicken','The one wey dey sweet pass all',111000,'This jollof get that party taste. Smoky, sweet, correct!'],['Seafood okra & pounded yam','Prawns, crab, fish',144000,'Okra dey draw, pounded yam soft. You lick your finger!'],['Goat meat pepper soup','Hot, with yam',72000,'Pepper soup hot like fire. Your eye don clear!'],
+      ['Asun & fried plantain','Spicy goat, dodo',57000,'Asun and dodo. Heaven don land for plate.'],['Ofada rice & ayamase','Designer stew, local rice',96000,'Ayamase pepper dey enter. Water! Water!'],['Grilled croaker fish','Whole fish, chips, pepper sauce',168000,'The fish fresh, the pepper sauce dey talk. Big man food!']];
+    const D=[['Chapman (house)','Our special',27000,'Chapman with the orange and cucumber. Sweet!'],['Palm wine, chilled','Fresh tapped',30000,'Fresh palm wine. Small small o!'],['Red wine, glass','French',72000,'Wine for your hand like say you be chief.'],['Zobo, iced','With ginger',15000,'Zobo cold and spicy. Correct drink!']];
     const eat=()=>luxServe('THE IROKO ROOM · MENU','"Tonight\'s menu, sir/ma."',F,()=>{ LUX.ate=T0; careEat(1); });
     for(let i=1;i<=7;i++) R.spot(at('table_'+i),'Sit and order food',eat,1.5);
     for(let i=1;i<=4;i++) R.spot(at('booth_'+i),'Sit in a booth and order',eat,1.4);
     R.spot(at('bar'),'Order a drink',()=>luxServe('THE IROKO ROOM · BAR','"Wetin you go drink?"',D),1.5);
     R.spot(at('pass'),'Look into the kitchen',()=>luxSay(mpick(['Chef dey shout: "Service! Table four!" The smell of jollof dey enter your nose.','Pots dey boil, plantain dey fry. The kitchen hot like Lagos sun.'])),1.5);
-    R.spot(at('stage'),'Request a song from the band',()=>luxServe('THE IROKO ROOM · LIVE BAND','Highlife and Afrobeats',[['Request a song','Spray the band too',5000,'The band don start your song. Everybody dey dance!']]),1.6);
+    R.spot(at('stage'),'Request a song from the band',()=>luxServe('THE IROKO ROOM · LIVE BAND','Highlife and Afrobeats',[['Request a song','Spray the band too',50000,'The band don start your song. Everybody dey dance!']]),1.6);
     R.spot(at('host'),'Talk to the hostess',()=>luxSay(mpick(['"Good evening. Table for how many?"','"Our live band start at 8. Highlife tonight."','"The restroom dey for back, sir/ma. Free for our guests."'])),1.4);
-    R.spot(at('pass')?{x:at('pass').x-2.6,z:at('pass').z}:null,'Use the restroom',()=>{ if(LUX.ate&&T0-LUX.ate<1800){ LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('Clean restroom, nice smell, soft tissue. Relief!'); } else { if(CASH.n<500){ luxSay('"Restroom na for customers. Order something first."'); return; } addCash(-500); cashHUD(); LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('₦500 for the restroom (you never order food). Relief!'); } },1.2); }
+    R.spot(at('pass')?{x:at('pass').x-2.6,z:at('pass').z}:null,'Use the restroom',()=>{ if(LUX.ate&&T0-LUX.ate<1800){ LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('Clean restroom, nice smell, soft tissue. Relief!'); } else { if(CASH.n<2500){ luxSay('"Restroom na for customers. Order something first."'); return; } addCash(-2500); cashHUD(); LIFE.ease=0; LIFE_SYNC.warn75=false; lifeSave(); luxSay('₦2,500 for the restroom (you never order food). Relief!'); } },1.2); }
   else if(k==='maison'){
     R.fill=R=>{ folk(R.scene,'p_amaka',at('owner'),['f_talk','idle_3'],R.folk); folk(R.scene,'baba',at('tailor'),['idle_baba','talk'],R.folk); folk(R.scene,'p_basira',at('seamstress'),['idle_3','f_talk'],R.folk);
       guests(4,[-7,-10,7,-2],626,[['lady_red',['phone','idle_3']],['lady_black',['idle_3','text']],['p_ada',['talk','idle_2']],['suit_lady',['f_talk','idle_suit']]],[M.spawn,M.desk,M.fitting,M.mirror]); };
@@ -11155,11 +11170,11 @@ const MJOB={v:null};
 function yardJob(Y,v,secs,done,say,price){ if(!Y||!Y.bay){ closeMenu(); fadeSwap(()=>done()); toast(say,3.5); return; } closeMenu(); Object.assign(MJOB,{Y,v,T:secs,t:0,done,say,price,x:v.x,z:v.z}); toast(mpick(['Mechanic: "No wahala. Oya boys, open bonnet!"','Mechanic: "Give us small time. Bring spanner!"','Mechanic: "Ah ah, who drive this motor? We go fix am."']),2.8); }
 function garageMenu(at){ if(!at||at.x===undefined) at=null; if(MJOB.v&&(!at||MJOB.Y===at)){ toast('Mechanic: "Small small. We never finish."',2); return; } const v=garageCar(at); if(!v){ toast(at&&at.bay?mpick(['Mechanic: "Drive the motor enter the yellow box first. Then we go check am."','Mechanic: "Where the motor? Park am for the yellow box."']):'Mechanic: "Bring the car inside the yard first. Wetin spoil?"',3.2); return; }
   if(starCount()>1){ toast('Mechanic: "Police dey find you! Comot for my yard before dem lock us all!"',3); return; }
-  const nm=(VT[v.type]||{name:'car'}).name, dm=Math.round(v.dmg||0), cost=v.wreck?60000:Math.max(2000,Math.round((1500+(v.dmg||0)*300)/500)*500), rows=[];
+  const nm=(VT[v.type]||{name:'car'}).name, dm=Math.round(v.dmg||0), cost=v.wreck?600000:Math.max(20000,Math.round((15000+(v.dmg||0)*3000)/500)*500), rows=[];
   if(v.wreck||dm>0) rows.push({name:`Full repair of the ${nm}`,sub:v.wreck?'Burnt and broken: new engine, panels and paint':`Damage ${dm}%: panel beating, spraying, engine. Like new`,price:cost,act:()=>yardJob(at,v,v.wreck?13:9,()=>unwreck(v),mpick([`The boys work am sharp sharp. Your ${nm} don dey like new!`,`Panel beating, spraying, oil change. ${nm} ready!`]),cost)});
-  if(!v.wreck&&dm>=38){ const p=Math.max(1000,Math.round(cost*.35/500)*500); rows.push({name:'Quick patch',sub:'Stops the smoke and the fire danger. The dents stay',price:p,act:()=>yardJob(at,v,5,()=>{ v.dmg=Math.min(v.dmg,24); v.warn=0; v.fire=0; },'Mechanic: "E go hold you small. No drive am like mad person!"',p)}); }
-  if(!v.wreck) rows.push({name:'Engine service',sub:v.tune>T0?'Your engine is still fresh':'New plugs and oil: stronger and faster for 20 minutes',price:6000,off:v.tune>T0,act:()=>yardJob(at,v,7,()=>{ v.tune=T0+1200; },'Mechanic: "Listen to that engine! E dey sing. Go test am."',6000)});
-  if(!v.wreck&&sprayTo(v,'#7a0f13',true)) rows.push({name:'Spray it another colour',sub:'Choose your colour',btn:'COLOURS',price:0,act:()=>openMenu('SPRAY PAINTING',`Your ${nm}: which colour?`,SPRAY.filter(c=>c[1]!==v.color).map(([n,c])=>({name:n,css:`background:${c}`,price:5000,act:()=>yardJob(at,v,8,()=>{ sprayTo(v,c); },`Fresh paint! Your ${nm} don turn ${n.toLowerCase()}.`,5000)})))});
+  if(!v.wreck&&dm>=38){ const p=Math.max(10000,Math.round(cost*.35/500)*500); rows.push({name:'Quick patch',sub:'Stops the smoke and the fire danger. The dents stay',price:p,act:()=>yardJob(at,v,5,()=>{ v.dmg=Math.min(v.dmg,24); v.warn=0; v.fire=0; },'Mechanic: "E go hold you small. No drive am like mad person!"',p)}); }
+  if(!v.wreck) rows.push({name:'Engine service',sub:v.tune>T0?'Your engine is still fresh':'New plugs and oil: stronger and faster for 20 minutes',price:60000,off:v.tune>T0,act:()=>yardJob(at,v,7,()=>{ v.tune=T0+1200; },'Mechanic: "Listen to that engine! E dey sing. Go test am."',60000)});
+  if(!v.wreck&&sprayTo(v,'#7a0f13',true)) rows.push({name:'Spray it another colour',sub:'Choose your colour',btn:'COLOURS',price:0,act:()=>openMenu('SPRAY PAINTING',`Your ${nm}: which colour?`,SPRAY.filter(c=>c[1]!==v.color).map(([n,c])=>({name:n,css:`background:${c}`,price:50000,act:()=>yardJob(at,v,8,()=>{ sprayTo(v,c); },`Fresh paint! Your ${nm} don turn ${n.toLowerCase()}.`,50000)})))});
   if(!rows.length){ toast('Mechanic: "Your motor no get problem. Go well."',2.6); return; }
   openMenu(at?`${at.name||'ROADSIDE MECHANIC'}`:'MECHANIC · IKEJA GRA',v.wreck?'This one don finish o. But we fit bring am back':dm>=65?'"Black smoke! You wan die? Leave am with us"':dm>0?'"We don see worse. Which one you want?"':'"This motor clean. We fit still do something for am"',rows); }
 function mechNear(){ if(mode!=='drive'||!drive.v||drive.ride||busy||MJOB.v||drive.v.type==='skate'||Math.abs(drive.speed)>1.6) return null; for(const Y of MECH) if(Y.bay&&Math.hypot(Y.bay.x-drive.v.x,Y.bay.z-drive.v.z)<5) return Y; return null; }
@@ -11253,12 +11268,12 @@ DOORS.push({x:GRA_DOOR.naijahome.x,z:GRA_DOOR.naijahome.z,r:2.2,label:'Enter NAI
 // roadside mechanics, one by each filling station: the same boys, the same work
 const MECH_NEAR=[]; for(const a of AREAS) if(a.k==='fuel'){ let x=0,z=0; for(const p of a.pts){ x+=p[0]; z+=p[1]; } MECH_NEAR.push([x/a.pts.length,z/a.pts.length]); }   // (the yards themselves: streetBuild)
 DOORS.push({x:EKO.back.x,z:EKO.back.z,r:2,label:'Go into the hotel lobby',act:()=>enterEko('pool')});
-{ const m=gp('hotel',28,-61.6); DOORS.push({x:m.x,z:m.z,r:2.2,label:'Pool bar · buy a drink',act:()=>openMenu('POOL BAR · EKO GRAND','Cold drinks by the water',[['Chapman',3000,'With ice and cucumber'],['Coconut water',2000,'Fresh from the tree'],['Cocktail',6000,'Pina colada'],['Chilled beer',2500,'Very cold'],['Club sandwich',6000,'With chips']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); toast(mpick([`${n} by the pool. Soft life!`,`${n}. The sun, the water, the music. Enjoy!`]),3); }})))}); }
+{ const m=gp('hotel',28,-61.6); DOORS.push({x:m.x,z:m.z,r:2.2,label:'Pool bar · buy a drink',act:()=>openMenu('POOL BAR · EKO GRAND','Cold drinks by the water',[['Chapman',24000,'With ice and cucumber'],['Coconut water',16000,'Fresh from the tree'],['Cocktail',48000,'Pina colada'],['Chilled beer',20000,'Very cold'],['Club sandwich',48000,'With chips']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); toast(mpick([`${n} by the pool. Soft life!`,`${n}. The sun, the water, the music. Enjoy!`]),3); }})))}); }
 { const dive=(lx,lz)=>()=>{ const w=gp('hotel',lx,lz); fadeSwap(()=>{ player.x=w.x; player.z=w.z; player.y=-1.2; }); };   // in you go: then swim about (move to swim, stop to float)
   const m=gp('hotel',-4,-36.6); DOORS.push({x:m.x,z:m.z,r:2.6,label:'Jump into the pool',act:dive(-4,-48)});
   const m2=gp('hotel',-95,13.6); DOORS.push({x:m2.x,z:m2.z,r:3,label:'Jump into the long pool',act:dive(-95,21)});
   PLACES.push({name:'Eko Grand swimming pool',sub:'70 m pool · swim for free',kind:'place',x:m2.x,z:m2.z,minor:true}); }
-{ const m=gp('hotel',70,39.6); DOORS.push({x:m.x,z:m.z,r:2.4,label:'Golf club · play 6 holes (₦15,000)',act:()=>{ if(!rankGate(4,'The golf club')) return; if(CASH.n<15000){ toast('"Green fee na ₦15,000. Come back."',2.8); return; } addCash(-15000); cashHUD(); golfRound(); }}); }
+{ const m=gp('hotel',70,39.6); DOORS.push({x:m.x,z:m.z,r:2.4,label:'Golf club · play 6 holes (₦150,000)',act:()=>{ if(!rankGate(4,'The golf club')) return; if(CASH.n<150000){ toast('"Green fee na ₦150,000. Come back."',2.8); return; } addCash(-150000); cashHUD(); golfRound(); }}); }
 doorMark(GRA_DOOR.motors.x,GRA_DOOR.motors.z,'#2fbf71','ENTER · NAIJA MOTORS'); doorMark(GRA_DOOR.boutique.x,GRA_DOOR.boutique.z,'#e85d9b','ENTER · ADUNNI\'S FASHION HOUSE'); doorMark(GRA_DOOR.naijahome.x,GRA_DOOR.naijahome.z,'#d9824f','ENTER · NAIJA HOME FURNITURE');
 // the new places on the map, their doors, and the gatemen at the luxury gates (they greet you, and turn back rags)
 for(const P of LUXP){ const K=P.K;
@@ -11276,7 +11291,7 @@ PLACES.push({name:'NAIJA MOTORS',sub:'Car showroom · Ikeja GRA · brand new and
 /* ---- the estates (see EST): the mansions, their plot gates and the palms load when you come near (est_S1..S10.glb, a lighter
    _lod1 for far away, est_gate.glb, est_styles.json: sizes, doors and palms of every house type). The palette colours become
    vertex colours, so every house type draws with the same five materials. FOR SALE boards on the plots; the estate office in
-   the gatehouse. Buy a house (₦30M to ₦100M by its type) and its gate opens for you; buy the whole estate at the office. */
+   the gatehouse. Buy a house (₦800M to ₦10B by its type) and its gate opens for you; buy the whole estate at the office. */
 const ESTM={st:0,J:null,mat:null,styles:{},palms:[]}, EST_KINDS=['solid','gloss','metal','water','glow'];
 function estMats(){ if(ESTM.mat) return ESTM.mat; const sm=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
   return ESTM.mat={solid:estGround(sm({roughness:.82,metalness:0})),gloss:sm({roughness:.3,metalness:.05}),metal:sm({roughness:.24,metalness:.85,envMapIntensity:1.3}),
@@ -11512,7 +11527,7 @@ HOMEX=createHome({ cook:()=>cookQuick(), THREE, scene, camera, canvas:cvs, inter
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
   estOut:p=>{ const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13], w=EST.pt(p,d[0],d[1]+2.3); return {x:w.x,z:w.z,ry:p.ry}; } });
 HAIRX=createHair({ THREE, shaped:(root,m,body)=>{ const u=root.userData; if(u.build&&u.manJ) C2.shapeManMesh(m,u.manJ,u.build,body.matrix); }, skin:(root,m,m0)=>{ if(m){ if(m.map&&m0.map) m.map.skinMean=skinMean(m0.map); HERO_MATS.push(m); } if(root&&root.userData.tone) toneBody(root,...root.userData.tone); },   // (a haircut painted on the head keeps the night light and the skin tone)
-  glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
+  glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(lobbyKeep); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
   naira, toast, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, openMenu, closeMenu, life:()=>LIFE, save:now=>lifeSave(now), myId:myHairId, sit:hairSit,
@@ -11539,8 +11554,8 @@ worldGroup(GRA.sites.garage.x,GRA.sites.garage.z,G=>{ folk(scene,'areaboy',gp('g
 // pits, the game gives you a race car on the grid with five rivals, the lights count down, 3 or 4 laps, positions and lap
 // times on screen, no cutting (checkpoints), a winner's celebration, prize money and street cred, your best lap kept.
 const RACE={on:false,S:null,cl:null,L:0,hold:false};
-const RACE_KINDS=[{id:'sprint',n:'Sprint · 3 laps',laps:3,fee:5000,prize:[40000,15000,6000],rank:0,skill:[.86,.9,.93,.95,.97]},
-  {id:'gp',n:'Eko Grand Prix · 4 laps',laps:4,fee:25000,prize:[200000,70000,30000],rank:4,skill:[.92,.95,.97,.99,1.01]}];
+const RACE_KINDS=[{id:'sprint',n:'Sprint · 3 laps',laps:3,fee:50000,prize:[400000,150000,60000],rank:0,skill:[.86,.9,.93,.95,.97]},
+  {id:'gp',n:'Eko Grand Prix · 4 laps',laps:4,fee:250000,prize:[2000000,700000,300000],rank:4,skill:[.92,.95,.97,.99,1.01]}];
 const RACE_RIVALS=[['Tobi','#e53935'],['Chidi','#1e88e5'],['Femi','#fdd835'],['Sade','#8e24aa'],['Musa','#fb8c00']];
 const RACE_POS=AIRPORT?{x:AIRPORT.TX-1040,z:AIRPORT.TZ+120}:null;   // west of the terminal and the hangars (east of it the land ends at the lagoon)
 if(RACE_POS){ const g=new THREE.PlaneGeometry(1000,640).rotateX(-Math.PI/2), uv=g.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*1000/8,uv.getY(i)*640/8);   // the track's own lawn (wins over the ground under it)
@@ -11691,7 +11706,7 @@ function setupCbnCanteen(R){ fillRoom(R); if(R.ready) return; R.ready=true; cons
   R.fill=R=>{ const off=cbnOffice(), any=townCasts(), n=off.length; const w=any.find(i=>PEOPLE.casts[i].f)||any[0]; for(const k of ['cook','cook_2']) folk(R.scene,PEOPLE.casts.mama&&k==='cook'?'mama':w,M[k],['talk','f_talk','idle_1'],R.folk);
     if(n) for(let i=0,q=0;i<32;i+=3){ if(i===6) continue; workSit(R,off[(q++*3+2)%n],M['seat_'+i],false,['office','suit']); } if(n) cbnWalker(R,off[3%n],[[-7,.8,6],[-6.2,-2.3],[.4,-2.3,8],[4,-2.3,3],[-6.2,-2.3]]); };
   fillRoom(R); cbnLifts(R,4); cbnFloorSign(R,'4TH FLOOR · CANTEEN');
-  R.spot(M.serve,()=>LIFE.eat<.12?'Canteen (your belly full)':'Buy food',()=>openMenu('STAFF CANTEEN',cbnStaff()?'Staff price: half':'Visitors welcome',()=>[['Jollof rice and chicken',2400,.9,18],['Pounded yam and egusi',2800,1,22],['Fried rice and plantain',2200,.85,16],['Beans and dodo',1400,.75,14],['Meat pie and Malt',1200,.4,8]].map(([name,p,e,h])=>({name,sub:LIFE.eat<.12?'Your belly full':'Hot, from the tray',price:cbnStaff()?p/2:p,off:LIFE.eat<.12,act(){ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${name}. Belle don full! Back to work.`,3); }}))),1.5);
+  R.spot(M.serve,()=>LIFE.eat<.12?'Canteen (your belly full)':'Buy food',()=>openMenu('STAFF CANTEEN',cbnStaff()?'Staff price: half':'Visitors welcome',()=>[['Jollof rice and chicken',7200,.9,18],['Pounded yam and egusi',8400,1,22],['Fried rice and plantain',6600,.85,16],['Beans and dodo',4200,.75,14],['Meat pie and Malt',3600,.4,8]].map(([name,p,e,h])=>({name,sub:LIFE.eat<.12?'Your belly full':'Hot, from the tray',price:cbnStaff()?p/2:p,off:LIFE.eat<.12,act(){ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${name}. Belle don full! Back to work.`,3); }}))),1.5);
   R.spot(M.water,'Drink water',()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+4); toast('Cold water. Correct.',2); },1);
   { const m=M.seat_6; if(m) R.spot(m,'Sit down',()=>{ if(HL.act) return; homeStart({kind:'sit',x:m.x,z:m.z,y:.46,yaw:m.yaw,at:{x:player.x,z:player.z}}); },1.0); }
   setSign(R.signs.sign_canteen,'STAFF CANTEEN','#174a33','#e9d9a4'); setSign(R.signs.sign_menu,"TODAY'S FOOD\nJollof and chicken\nPounded yam, egusi\nFried rice, plantain\nBeans and dodo",'#1d1712','#f3e3c3');
@@ -11997,18 +12012,18 @@ function rentLeft(){ const d=LIFE.rent/DAY_S, dd=Math.floor(d), hh=Math.floor((d
 const LIFE_PL={tent:null,toilet:null,shop:null,room:null};
 const FLAT_SIGN=(()=>{ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('FOR SALE · '+naira(FLAT_PRICE),'#c0392b','#ffffff',1100,190),fog:false})); sp.scale.set(5.2,.9,1); sp.position.set(APT.door.x,3.9,APT.door.z); sp.layers.set(1); scene.add(sp); return sp; })();
 if(LIFEC){ const C=LIFEC; if(C.tentDoor) PLACES.push(LIFE_PL.tent={name:'Your tent',sub:'Under the '+C.fo.name,kind:'home',x:C.tent.x,z:C.tent.z});
-  if(C.door) PLACES.push(LIFE_PL.toilet={name:'Public toilet',sub:'₦50 · one at a time',kind:'place',x:C.toilet.x,z:C.toilet.z});
+  if(C.door) PLACES.push(LIFE_PL.toilet={name:'Public toilet',sub:'₦250 · one at a time',kind:'place',x:C.toilet.x,z:C.toilet.z});
   if(C.buy) PLACES.push(LIFE_PL.shop={name:'Bend-down boutique',sub:'Clothes: new and fairly used',kind:'place',x:C.boutique.x,z:C.boutique.z}); }
-for(const C of CAMPS) if(C!==LIFEC){ if(C.door) PLACES.push({name:'Public toilet',sub:'₦50 · '+campWhere(C),kind:'place',x:C.toilet.x,z:C.toilet.z}); if(C.buy) PLACES.push({name:'Bend-down boutique',sub:'Clothes · '+campWhere(C),kind:'place',x:C.boutique.x,z:C.boutique.z}); }
+for(const C of CAMPS) if(C!==LIFEC){ if(C.door) PLACES.push({name:'Public toilet',sub:'₦250 · '+campWhere(C),kind:'place',x:C.toilet.x,z:C.toilet.z}); if(C.buy) PLACES.push({name:'Bend-down boutique',sub:'Clothes · '+campWhere(C),kind:'place',x:C.boutique.x,z:C.boutique.z}); }
 if(ROOMLET) PLACES.push(LIFE_PL.room={name:'Room to let',sub:'Face-me-I-face-you · from '+naira(RENT_OPTS[0][1])+' a day',kind:'place',x:ROOMLET.door.x,z:ROOMLET.door.z});
 const LIFE_MK={};
 if(LIFEC){ const C=LIFEC; if(C.tentDoor) LIFE_MK.tent=doorMark(C.tentDoor.x,C.tentDoor.z,'#F2B705','YOUR TENT');
-  if(C.door) LIFE_MK.toilet=doorMark(C.door.x,C.door.z,'#4fa3e0','PUBLIC TOILET · ₦50');
+  if(C.door) LIFE_MK.toilet=doorMark(C.door.x,C.door.z,'#4fa3e0','PUBLIC TOILET · ₦250');
   if(C.buy) LIFE_MK.shop=doorMark(C.buy.x,C.buy.z,'#e8590c','CLOTHES · BEND-DOWN BOUTIQUE'); }
 if(ROOMLET) LIFE_MK.room=doorMark(ROOMLET.door.x,ROOMLET.door.z,'#2fbf71','ROOM TO LET');
 for(const m of Object.values(LIFE_MK)){ m.near=6; if(m.lab){ m.lab.scale.set(3.3,.62,1); m.lab.position.y=2.9; } m.arrow.scale.setScalar(.75); }
 // a place on the map that is yours: which house (for LIVE HERE), its picture, and if you live in it now (k '' = not yours any more)
-const homeKeyNow=()=>{ const h=homeNow(); return h==='est'?'est:'+LIFE.estHome:h==='room'?LIFE.let?'let:'+LIFE.let:'face':h; };
+function homeKeyNow(){ const h=homeNow(); return h==='est'?'est:'+LIFE.estHome:h==='room'?LIFE.let?'let:'+LIFE.let:'face':h; }   // (a function, not a const: the estates ask for it before this line runs, and a const stopped the game from opening for people with a mansion)
 function mineAs(p,k,ic){ p.hk=k||''; p.ic=k?ic:''; p.live=!!k&&homeKeyNow()===k; return p; }
 function lifePlaces(){ homeTidy(); FLAT_PLACE.name=LIFE.flat?'Your flat · Mushin':'Flat for sale'; FLAT_PLACE.kind=LIFE.flat?'home':'place'; FLAT_PLACE.sub=LIFE.flat?'You bought it':'Your old flat · '+naira(FLAT_PRICE); FLAT_SIGN.visible=!LIFE.flat; mineAs(FLAT_PLACE,LIFE.flat&&'flat','flat');
   if(LIFE_PL.tent){ const on=homeNow()==='tent', i=PLACES.indexOf(LIFE_PL.tent); mineAs(LIFE_PL.tent,on&&'tent','tent'); if(on&&i<0) PLACES.push(LIFE_PL.tent); else if(!on&&i>=0) PLACES.splice(i,1); }   // moved out: not your place any more
@@ -12141,7 +12156,7 @@ function boutiqueMenu(opt={}){ const id=WARD.cur, C=isV2(id)&&V2.casts[id]; if(!
   const outs0=C.meta.outfits.filter(o=>o.id!=='police'&&o.id!=='towel'&&o.id!=='rags'&&onSale(id,o.id,true)&&(!opt.only||opt.only(o.id)));
   if(opt.only&&!outs0.length){ toast(opt.sewn?'Tailor: "I never get your size for native. Come back next week."':'"Nothing for your size today. Check again."',2.8); return; }
   openMenu(opt.title||'BEND-DOWN BOUTIQUE',opt.note||'Mama Bose: "Fine clothes, correct price!"',()=>{ const outs=C.meta.outfits, cur=fitOf(id);
-    return outs.map((o,i)=>({o,i})).filter(({o,i})=>o.id!=='police'&&o.id!=='towel'&&(i===cur||onSale(id,o.id,true))&&(!opt.only||(o.id!=='rags'&&opt.only(o.id)))).map(({o,i})=>{ const own=owns(o.id), p=Math.round((CLOTH_PRICE[o.id]||8000)*(opt.mult||1)/500)*500;
+    return outs.map((o,i)=>({o,i})).filter(({o,i})=>o.id!=='police'&&o.id!=='towel'&&(i===cur||onSale(id,o.id,true))&&(!opt.only||(o.id!=='rags'&&opt.only(o.id)))).map(({o,i})=>{ const own=owns(o.id), p=Math.round((CLOTH_PRICE[o.id]||40000)*(opt.mult||1)/500)*500;
       return {name:o.name,sub:o.id==='rags'?'Your old torn clothes':own?'Yours · wear it again':opt.sewn?'Sewn to your measure':opt.mult>1?'Designer piece · '+naira(p):((CLOTH_RANK[o.id]||0)>myRank()?naira(p)+' · ':'')+'New in the market',price:own?0:p,btn:i===cur?'Wearing':own?'Wear':naira(p),off:i===cur,
         rank:own?0:(CLOTH_RANK[o.id]||0),act:()=>{ if(!own){ LIFE.own.push(o.id); lifeSave(true); credAdd('buy',20,false); } wearFit(i);
           toast(own?'You don change.':mpick([`${o.name}! You don dey look like somebody now.`,'"E fit you well well! Go and shine."','New clothes, new life. Lagos go notice.']),3); }}; }); }); }
@@ -12216,7 +12231,7 @@ async function letRoom(L){ const key=L.t+L.v; let R=LETR.cache.get(key); if(R){ 
 async function enterLet(L,view=false,visit=''){ if(busy) return; if(!view&&!visit&&!letIn(L)){ letMenu(L); return; } busy=true; toast(view?'The agent dey open the door…':visit?`${visit} dey open the door for you…`:'Opening your door…',2.5); let R=null; try{ R=await letRoom(L); }catch(e){ console.warn('to let',L.id,e); } busy=false; if(!R){ toast('The key no gree turn. Try again small time.'); return; }
   const M=R.marks, T=L.T; R.spots.length=0; R.let=L.id; R.visit=visit; R.label=(view||visit?T.n+(visit?' · ':' to let · '):'Your '+T.n.toLowerCase()+' · ')+L.area; R.spot(M.exit,view?'Go back outside · talk to the agent':'Go back outside',()=>{ leaveRoom(L.out); if(view) setTimeout(()=>{ if(mode==='walk') letMenu(L); },900); },1.2);
   if(!view&&!visit){ R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1}),1.3); R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.1); if(T.kitchen) R.spot(M.stove,'Cook food',()=>cookQuick(M.stove),1.15);
-    if(M.toilet) R.spot(M.toilet,()=>LIFE.ease<.15?'Your toilet (you no need am now)':'Use your toilet',()=>lifeEase(mpick(['Your own clean toilet. No queue, no ₦50!','You don ease yourself. Body light.'])),.75);
+    if(M.toilet) R.spot(M.toilet,()=>LIFE.ease<.15?'Your toilet (you no need am now)':'Use your toilet',()=>lifeEase(mpick(['Your own clean toilet. No queue, no ₦250!','You don ease yourself. Body light.'])),.75);
     if(M.bath) R.spot(M.bath,()=>LIFE.dirt<.15?'Your shower (you dey clean already)':'Take your bath',letBath,.8); }
   if(M.sofa) R.spot(M.sofa,'Sit down',()=>{ const m=M.sofa; if(HL.act) return; doAct(sofaSit(ROOM,m)); },.95);
   if(M.tv) R.spot(M.tv,'Watch TV',()=>toast(mpick(['TV: Nollywood part 7. The wicked mother-in-law don come again!','TV: Super Eagles dey play. GOAAAL! The whole street shout.','TV: "This is the nine o\'clock news…" NEPA, no take light o.','TV: Naija music videos. You sabi all the steps.']),3.4),.9);
@@ -12248,14 +12263,14 @@ const tlNear=(r=1.7)=>TL.ok&&mode==='walk'&&Math.hypot(player.x-LIFEC.door.x,pla
 const tlMine=()=>TL.queue[0]==='me';
 function toiletLabel(){ if(TL.inside==='me') return '';
   if(TL.inside||(TL.queue.length&&!tlMine())){ const at=TL.queue.indexOf('me'); return at<0?'Somebody dey inside · join the line (E)':`Waiting for the toilet… ${at===0?'you are next':'number '+(at+1)+' in line'}`; }
-  if(tlMine()) return 'Your turn · use the toilet · ₦50';
-  return LIFE.ease<.15?'Public toilet · ₦50 (you no need am now)':'Use the toilet · ₦50'; }
+  if(tlMine()) return 'Your turn · use the toilet · ₦250';
+  return LIFE.ease<.15?'Public toilet · ₦250 (you no need am now)':'Use the toilet · ₦250'; }
 function toiletAct(){ if(!TL.ok||busy) return; if(TL.inside==='me') return;
   if(TL.inside||(TL.queue.length&&!tlMine())){ if(!TL.queue.includes('me')){ TL.queue.push('me'); toast(mpick(['You join the line. Wait make dem finish.','"Somebody dey inside o. Wait your turn."']),2.6); } else toast('Wait your turn. Somebody dey inside.',2); return; }
-  if(CASH.n<50){ toast('Attendant: "No money, no toilet! Go find ₦50."',3); return; }
-  addCash(-50); cashHUD(); if(tlMine()) TL.queue.shift(); TL.queue=TL.queue.filter(q=>q!=='me');
+  if(CASH.n<250){ toast('Attendant: "No money, no toilet! Go find ₦50."',3); return; }
+  addCash(-250); cashHUD(); if(tlMine()) TL.queue.shift(); TL.queue=TL.queue.filter(q=>q!=='me');
   TL.inside='me'; TL.inT=0; TL.inDur=4.2; TL.doorTo=1; TL.hold=true; player.speed=0; player.yaw=LIFEC.door.yaw;
-  toast('You pay the attendant ₦50 and go in.',2); }
+  toast('You pay the attendant ₦250 and go in.',2); }
 // the people from the camp who come to use it: walk in from along the flyover, queue, go in, come out, walk back
 function tlPath(){ const C=LIFEC, fo=C.fo, toRoad=C.side?-1:1, vRd=C.side?fo.l1:fo.l0, along=v=>({x:fo.cx+fo.fx*v.u+fo.rx*v.v,z:fo.cz+fo.fz*v.u+fo.rz*v.v});
   const d=C.door, ud=(d.x-fo.cx)*fo.fx+(d.z-fo.cz)*fo.fz, far=along({u:C.end*(fo.L/2-26-MR()*14),v:vRd+toRoad*.15}), mid=along({u:ud-C.end*2.2,v:vRd+toRoad*.15});
@@ -12303,7 +12318,7 @@ function lifeTick(dt){ if(!started) return; toiletTick(dt);
   rentTick(dt);
   if(TL.inside!=='me'&&!(HL.act&&HL.act.kind==='bath')){ LIFE.ease=Math.min(1,LIFE.ease+dt/EASE_S); }
   careTick(dt);
-  if(LIFE.ease>=.75&&!LIFE_SYNC.warn75){ LIFE_SYNC.warn75=true; toast('You go need toilet soon. Public toilet dey by your tent (₦50), or use the one for your house.',4.5); }
+  if(LIFE.ease>=.75&&!LIFE_SYNC.warn75){ LIFE_SYNC.warn75=true; toast('You go need toilet soon. Public toilet dey by your tent (₦250), or use the one for your house.',4.5); }
   if(LIFE.ease>=1){ LIFE_SYNC.warnT-=dt; if(LIFE_SYNC.warnT<=0){ LIFE_SYNC.warnT=55; toast(mpick(['Toilet dey catch you! You no fit run. Find a toilet sharp sharp.','Ah! Belle dey turn. Find toilet before wahala!']),4); } }
   if((LIFE_SYNC.ensureT-=dt)<=0){ LIFE_SYNC.ensureT=1; lifeWear(); if(LIFE_MK.room&&roomOn()) doorMarkText(LIFE_MK.room,roomText()); }
   if((LIFE_SYNC.saveT-=dt)<=0){ LIFE_SYNC.saveT=20; lifeSave(); }
@@ -12331,8 +12346,8 @@ function freshTick(dt){ const f=isFresh(); if(f!==FRESH.on){ FRESH.on=f; const e
   if(f&&(FRESH.t+=dt)>=600){ FRESH.t=0; credAdd('fresh',20,false,'fresh and fed'); } }
 /* ---- broke and hungry: you will not starve in Lagos.
    Every church and mosque shares food once a game day (only for people without money: the pastor and the imam can see your
-   pocket), Mama Put by the camps sells a plate of rice and beans for ₦300 (cheap food: sometimes your belly turns), and at any
-   bus stop you can beg (people give ₦20 to ₦200; nobody gives to somebody who smells). */
+   pocket), Mama Put by the camps sells a plate of rice and beans for ₦1,000 (cheap food: sometimes your belly turns), and at any
+   bus stop you can beg (people give ₦100 to ₦1,000; nobody gives to somebody who smells). */
 /* ---- church and mosque compounds: a wall with a gate and a name over it, a paved yard, loudspeakers on a pole; a canopy with chairs at a church,
    taps for washing, a water tank and prayer mats at a mosque. Each one is fitted to the free ground round the building: no wall where there is no room. */
 const LV_SITES=[];
@@ -12374,7 +12389,7 @@ const LV_SITES=[];
     const mk=(L,m,sh)=>{ if(!L.length) return; const o=new THREE.Mesh(mergeGeometries(L),m); o.castShadow=sh&&Q.shadows; o.receiveShadow=true; S.g.add(o); }; mk(G,mats().m,true); mk(P,mats().p,true); S.g.position.set(h.x,0,h.z); S.g.rotation.y=h.ry; S.g.traverse(o=>{ o.updateMatrix(); }); S.g.updateMatrixWorld(true); S.g.visible=false; scene.add(S.g); LV_SITES.push(S); } }
 const inYard=(x,z)=>LV_SITES.some(({yard:Y})=>{ if(!Y) return false; const dx=x-Y[0], dz=z-Y[1]; if(Math.abs(dx)>90||Math.abs(dz)>90) return false; const u=dx*Y[2][0]+dz*Y[2][1], v=dx*Y[3][0]+dz*Y[3][1]; return u>Y[4]&&u<Y[5]&&v>Y[6]-.5&&v<Y[7]; });
 function siteTick(){ for(const S of LV_SITES) S.g.visible=mode!=='interior'&&Math.hypot(S.x-camera.position.x,S.z-camera.position.z)<Math.min(320,Q.draw*1.4+40); }
-const FFOOD=[]; const BROKE=3000;
+const FFOOD=[]; const BROKE=20000;
 { const add=(L,kind,M)=>{ for(const h of (L||[])){ const f=[Math.sin(h.ry),Math.cos(h.ry)], hd=((M&&M.D)||14)*(h.sz||1)/2+1.4; for(const k of [0,1.5,-1.5]){ const x=h.x+f[0]*hd+f[1]*k, z=h.z+f[1]*hd-f[0]*k; if(onLand(x,z,.3)&&!resolveCircle({x,z},.35)){ FFOOD.push({x,z,kind}); break; } } } };
   add(houseInst.church,'church',MODELS.church); add(houseInst.mosque,'mosque',MODELS.mosque); }
 const gameDay=()=>Math.floor(CLOCK.now()/(CLOCK.DAY_MINUTES*60000));
@@ -12385,22 +12400,22 @@ function freeFood(F){ const day=gameDay(), ch=F.kind==='church';
   toast(ch?mpick(['Church welfare: jollof and one sachet of water. "God bless you! Go and hustle well."','Free rice from the women of the church. "Come for service on Sunday o!"']):mpick(['The mosque share rice and kunu. "Allah ya ba ka sa\'a. Go and hustle well."','Free food after prayers: rice and moi moi. "Insha Allah, tomorrow go better."']),4.5); }
 const ffLabel=F=>()=>LIFE.ffd===gameDay()?(F.kind==='church'?'Church · you don collect free food today':'Mosque · you don collect free food today'):(F.kind==='church'?'Church · free food for the hungry (once a day)':'Mosque · free food for the hungry (once a day)');
 for(const F of FFOOD) DOORS.push({x:F.x,z:F.z,r:2,label:ffLabel(F),act:()=>freeFood(F)});
-// Mama Put by every camp: a plate for ₦300
+// Mama Put by every camp: a plate for ₦1,000
 const MAMAPUT=[];
 for(const C of CAMPS){ const b=C.market?null:C.buy||C.door; if(!b) continue; for(const [dx,dz] of [[3.4,1],[-3.4,1],[2.5,-3],[-2.5,-3],[4.5,0]]){ const x=b.x+dx, z=b.z+dz; if(onLand(x,z,.4)&&!resolveCircle({x,z},.5)&&!roadAt(x,z,.6)&&!DOORS.some(d=>Math.hypot(d.x-x,d.z-z)<1.8)){ MAMAPUT.push({x,z}); break; } } }
 for(const m of MAMAPUT){ lifeSpot('mama',{x:m.x,z:m.z,ry:Math.atan2(m.x-(LIFEC?LIFEC.tent.x:m.x+1),m.z-(LIFEC?LIFEC.tent.z:m.z))},['talk','idle_2','idle_1']);
-  DOORS.push({x:m.x,z:m.z,r:1.9,label:'Mama Put · rice and beans · ₦300',act:mamaPut}); PLACES.push({name:'Mama Put',sub:'Rice and beans · ₦300 · by the camp',kind:'food',x:m.x,z:m.z}); }
-function mamaPut(){ if(LIFE.eat<.15){ toast('Mama Put: "You never hungry. Come back later, my customer!"',2.6); return; } if(CASH.n<300){ toast('Mama Put: "No money, no food o! Go church or mosque, dem dey share. Or beg for bus stop."',4); return; }
-  addCash(-300); cashHUD(); fadeSwap(()=>{ careEat(.7); FIGHT.hp=Math.min(100,FIGHT.hp+15); });
+  DOORS.push({x:m.x,z:m.z,r:1.9,label:'Mama Put · rice and beans · ₦1,000',act:mamaPut}); PLACES.push({name:'Mama Put',sub:'Rice and beans · ₦1,000 · by the camp',kind:'food',x:m.x,z:m.z}); }
+function mamaPut(){ if(LIFE.eat<.15){ toast('Mama Put: "You never hungry. Come back later, my customer!"',2.6); return; } if(CASH.n<1000){ toast('Mama Put: "No money, no food o! Go church or mosque, dem dey share. Or beg for bus stop."',4); return; }
+  addCash(-1000); cashHUD(); fadeSwap(()=>{ careEat(.7); FIGHT.hp=Math.min(100,FIGHT.hp+15); });
   toast(mpick(['Rice and beans with plenty pepper and one meat. "Thank you, my customer!"','Mama Put serve you correct rice, beans and dodo. Belle don full!']),3.4); belly(.3); }
 /* the canteen of Oja Market: order at the front, sit on the bench and eat. Mama Chichi serves behind the counter and a customer or two is always at the table. */
 const CANT=OJA?{...OJA.at(-92,-9),ry:OJA.B.ry,at:(x,z)=>OJA.at(-92+x,-9+z),dy:-.07,m:null,job:null,folk:[],st:0}:null;
-const CANT_MENU=[['Jollof rice and chicken','Smoky party jollof, big chicken',1500,.95,40,0xc9481a],['Rice, beans and dodo','With plenty pepper',800,.75,25,0x8a4a22],['Amala, gbegiri and ewedu','Two wraps and goat meat',1200,.9,35,0x3b2a1e],['Eba and egusi','Fresh fish inside',1200,.9,35,0xe6c04a],['Goat pepper soup','E go wake you up: more strength',1500,.55,60,0x7a2c12]];
+const CANT_MENU=[['Jollof rice and chicken','Smoky party jollof, big chicken',4500,.95,40,0xc9481a],['Rice, beans and dodo','With plenty pepper',2400,.75,25,0x8a4a22],['Amala, gbegiri and ewedu','Two wraps and goat meat',3600,.9,35,0x3b2a1e],['Eba and egusi','Fresh fish inside',3600,.9,35,0xe6c04a],['Goat pepper soup','E go wake you up: more strength',4500,.55,60,0x7a2c12]];
 if(CANT){ const ob=(x0,x1,z0,z1,h)=>{ const p=CANT.at((x0+x1)/2,(z0+z1)/2); addOB(p.x,p.z,(x1-x0)/2,(z1-z0)/2,-CANT.ry,h); }; ob(-1.95,2.2,-.78,-.12,1.1); ob(-2.45,2.45,-3.2,-3,2.5); ob(-2.45,-2.3,-3,-.2,2.5); ob(2.3,2.45,-3,-.2,2.5); ob(-1.28,1.28,1.08,2.62,.8); for(const x of [-2.3,2.3]) ob(x-.07,x+.07,3.1,3.3,2.5); SCAT_OFF.push({...CANT.at(0,.25),ry:CANT.ry,hw:2.7,hd:3.8});
   const c=CANT.at(0,3.2); PLACES.push({name:'Mama Chichi canteen',sub:'Food and cold drinks · Oja Market',kind:'food',x:c.x,z:c.z}); MAMAPUT.push({x:c.x,z:c.z}); lifeSpot('mama',{...CANT.at(.35,-1.25),ry:CANT.ry},['talk','idle_2','idle_1']);
   DOORS.push({x:c.x,z:c.z,r:2.1,label:()=>CB.act?(CB.act.eat?`Eating… ${Math.round(CB.act.eat*100)}%`:''):'Mama Chichi canteen · buy food and eat',act:cantMenu}); }
 function cantMenu(){ if(busy||CB.act) return; if(SMELL()){ toast('Mama Chichi: "Ah ah! This smell go pursue my customers! Go baff first, bathroom dey opposite."',3.6); return; } if(ENV.hour<6||ENV.hour>=21.5){ toast('Mama Chichi: "Food don finish for today. Come tomorrow morning."',2.6); return; }
-  openMenu('MAMA CHICHI CANTEEN','"Welcome, my customer! Wetin you go chop?"',()=>[...CANT_MENU.map(([name,sub,price,k,hp,col])=>({name,sub,price,act:()=>{ closeMenu(); cantEat(name,k,hp,col); }})),{name:'Cold zobo',sub:'With ice block',price:300,act:()=>{ closeMenu(); careEat(.12); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast('Cold zobo! E sweet die.',2); }},{name:'Pure water',sub:'One sachet',price:100,act:()=>{ closeMenu(); careEat(.04); FIGHT.hp=Math.min(100,FIGHT.hp+3); toast('Water don cool your body.',1.8); }}]); }
+  openMenu('MAMA CHICHI CANTEEN','"Welcome, my customer! Wetin you go chop?"',()=>[...CANT_MENU.map(([name,sub,price,k,hp,col])=>({name,sub,price,act:()=>{ closeMenu(); cantEat(name,k,hp,col); }})),{name:'Cold zobo',sub:'With ice block',price:1000,act:()=>{ closeMenu(); careEat(.12); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast('Cold zobo! E sweet die.',2); }},{name:'Pure water',sub:'One sachet',price:500,act:()=>{ closeMenu(); careEat(.04); FIGHT.hp=Math.min(100,FIGHT.hp+3); toast('Water don cool your body.',1.8); }}]); }
 function cantPlate(col){ if(!CANT.plate){ const S=(g,c,r=.6,m=0)=>{ const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m})); o.layers.set(1); o.castShadow=true; return o; }, g=new THREE.Group(), pl=S(new THREE.CylinderGeometry(.14,.10,.026,26),0xf2eee4,.3), heap=S(new THREE.IcosahedronGeometry(.1,3),0xffffff,.85), meat=S(new THREE.IcosahedronGeometry(.036,1),0x5a2a12,.55), dodo=[0,1,2].map(i=>{ const d=S(new THREE.CylinderGeometry(.019,.019,.01,10),0xd9902c,.5); d.position.set(-.075+i*.012,.026+i*.006,.045-i*.03); d.rotation.z=.3; return d; });
     { const P=heap.geometry.attributes.position; for(let i=0;i<P.count;i++){ const k=1+(Math.sin(P.getX(i)*160)*Math.cos(P.getZ(i)*190)+Math.sin(P.getY(i)*220))*.035; P.setXYZ(i,P.getX(i)*k,Math.max(0,P.getY(i))*.5*k,P.getZ(i)*k); } heap.geometry.computeVertexNormals(); } heap.position.y=.012; meat.position.set(.055,.045,.02); meat.scale.set(1.5,.8,1); g.add(pl,heap,meat,...dodo);
     const sp=new THREE.Group(), st=S(new THREE.CylinderGeometry(.004,.004,.13,6),0xc9ccd0,.25,.9), bw=S(new THREE.SphereGeometry(.02,10,8),0xc9ccd0,.25,.9); st.rotation.x=Math.PI/2; bw.scale.set(1,.35,1.4); bw.position.z=.08; sp.add(st,bw); CANT.plate={g,heap,meat,dodo,sp}; scene.add(g); } CANT.plate.heap.material.color.setHex(col); return CANT.plate; }
@@ -12431,17 +12446,17 @@ function begStart(){ const h=Math.floor(CLOCK.now()/(CLOCK.DAY_MINUTES*60000/24)
   toast(mpick(['"Aunty, Uncle, help me. I never chop since morning…"','"Abeg, anything for your boy/girl. God go bless you!"']),3.2); }
 function begTick(dt){ if(!BEG.on) return; if(mode!=='walk'||Math.hypot(player.x-BEG.x,player.z-BEG.z)>1||busy){ begEnd(); return; } BEG.t+=dt;
   if(BEG.t>=BEG.next){ BEG.next=BEG.t+mrr(2.5,5); if(SMELL()){ toast(mpick(['"Go baff first, then come beg!"','"Ewo! Comot for here with that smell!"']),2.6); }
-    else if(MR()<.55){ const n=Math.round(mrr(20,200)/10)*10; BEG.got+=n; BEG.hourGot+=n; addCash(n); cashHUD(); toast(mpick([`A woman drop ${naira(n)}. "God go help you."`,`"Take ${naira(n)}, buy pure water." `,`An okada man give you ${naira(n)}. "Na so life be."`,`"Make you no tire, take ${naira(n)}."`]),2.4); }
+    else if(MR()<.55){ const n=Math.round(mrr(100,1000)/50)*50; BEG.got+=n; BEG.hourGot+=n; addCash(n); cashHUD(); toast(mpick([`A woman drop ${naira(n)}. "God go help you."`,`"Take ${naira(n)}, buy pure water." `,`An okada man give you ${naira(n)}. "Na so life be."`,`"Make you no tire, take ${naira(n)}."`]),2.4); }
     else toast(mpick(['"I no get change."','"God go provide."','They pass you like say you no dey there.','"Go find work! Strong man like you!"']),2.2); }
   if(BEG.t>=25||BEG.hourGot>=600) begEnd(); }
 function begEnd(){ if(!BEG.on) return; BEG.on=false; if(CR.on&&!CR.sp) crStand(); toast(BEG.got?`You get ${naira(BEG.got)} from begging. Lagos people try! Now go chop.`:'Nobody give you anything this time.',3.4); }
 // Mama texts you the survival tips on your first day (so everybody knows)
 function tipsTick(){ if(LIFE.tips>=1||!PH||!LIFE.seen||T0<40) return; LIFE.tips=1; lifeSave();
-  PH.event('sms',{id:'mama',n:'Mama',c:'#c2185b',e:'👩🏾',x:'My pikin, Lagos no easy o. Chop, sleep, toilet and baff every day: keep the four rings green and your money go increase. If hunger catch you and no money, Mama Put dey near your tent (₦300), church and mosque dey share free food once a day, or beg for bus stop. Baff o, make people no run from you because of smell. God go help you. — Mama'}); }
+  PH.event('sms',{id:'mama',n:'Mama',c:'#c2185b',e:'👩🏾',x:'My pikin, Lagos no easy o. Chop, sleep, toilet and baff every day: keep the four rings green and your money go increase. If hunger catch you and no money, Mama Put dey near your tent (₦1,000), church and mosque dey share free food once a day, or beg for bus stop. Baff o, make people no run from you because of smell. God go help you. — Mama'}); }
 /* ---- your body: the bath and hunger.
    BATH fills over one game day of play (faster when you run or fight). At three quarters you are told; full, you smell:
    dust and mud show on your skin and clothes, people say so and step back, fewer buy your pure water and fewer
-   passengers wave you down. A bucket bath at the public bathroom by the toilet (₦100), the shower at home, a swim or standing in the rain fix it.
+   passengers wave you down. A bucket bath at the public bathroom by the toilet (₦500), the shower at home, a swim or standing in the rain fix it.
    Hungry for too long (the EAT bar full for a minute): you faint as you walk, and every few steps again, until you eat. */
 const DIRT_S=DAY_S, SMELL=()=>LIFE.dirt>=1;
 const STK={o:null,sayT:0};
@@ -12495,17 +12510,17 @@ function pedNose(p,dt){ p.noseT-=dt; const b=p.body, C=b.nb||(b.nb={}), ru=boneO
 function hygieneTick(dt){ const busyBody=player.speed>WALK_V+.3||FIGHT.near||T0-FIGHT.lastAtk<6; if(!(HL.act&&HL.act.kind==='bath')) LIFE.dirt=Math.min(1,LIFE.dirt+dt/DIRT_S*(busyBody?1.6:1));
   if(SWIM.on) LIFE.dirt=Math.max(0,LIFE.dirt-dt*.04);
   if((ENV.rain||0)>.08&&!underRoof()){ if(LIFE.dirt>.3) STK.rain=1; LIFE.dirt=Math.max(0,LIFE.dirt-dt*(.012+ENV.rain*.035)); if(STK.rain&&LIFE.dirt<=.001){ STK.rain=0; lifeSave(true); toast(mpick(['Rain don baff you finish! Your body clean well well.','God don baff you free of charge. All the dirty don wash comot.']),3.6); } } else if(LIFE.dirt>.3) STK.rain=0;
-  if(LIFE.dirt>=.75&&!LIFE_SYNC.warnDirt){ LIFE_SYNC.warnDirt=true; toast('Your body don dey smell small. Go baff: the public bathroom by the toilet (₦100), the bathroom behind your room, or your shower for house.',5); }
+  if(LIFE.dirt>=.75&&!LIFE_SYNC.warnDirt){ LIFE_SYNC.warnDirt=true; toast('Your body don dey smell small. Go baff: the public bathroom by the toilet (₦500), the bathroom behind your room, or your shower for house.',5); }
   if(LIFE.dirt<.7) LIFE_SYNC.warnDirt=false;
   if(SMELL()!==!!LIFE_SYNC.smelt){ LIFE_SYNC.smelt=SMELL(); lifeSave(true); }
   if(SMELL()&&mode==='walk'&&(STK.sayT-=dt)<=0){ let near=null; for(const p of peds){ if(p.cop||p.state!=='walk'&&p.state!=='idle'&&p.state!=='spot') continue; if(Math.hypot(p.x-player.x,p.z-player.z)<2.6){ near=p; break; } }
     if(near){ STK.sayT=9; react(near,'no',player.x,player.z,2.5); toast(mpick(['"Haba! Who dey smell like this?"','"Bros, abeg go baff! Your body dey talk."','"Ewo! Na you dey smell like dead rat?"','"Aunty/Uncle, water dey o. Use am!"','"See as mud full your body! You sleep for gutter?"']),3); } else STK.sayT=2; } }
 const smellyNo=()=>SMELL()&&MR()<.6;   // a buyer or a passenger who won't, because of the smell
 // a bucket bath at the public bathroom by the toilet
-function campBath(){ if(busy) return; if(CASH.n<100){ toast('Attendant: "Bath na ₦100. No money, no water!"',3); return; } addCash(-100); cashHUD();
+function campBath(){ if(busy) return; if(CASH.n<500){ toast('Attendant: "Bath na ₦100. No money, no water!"',3); return; } addCash(-500); cashHUD();
   burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+5); lifeSave(); });
-  toast(mpick(['Bucket bath for ₦100: cold water and Joy soap. You dey fresh like new money!','You don baff! The dirty don wash comot. Body clean, mind clean.']),3.6); }
-const bathLabel=()=>LIFE.dirt<.15?'Public bathroom · ₦100 (you dey clean)':SMELL()?'Public bathroom · take bath ₦100 (you dey smell!)':'Public bathroom · take bath · ₦100';
+  toast(mpick(['Bucket bath for ₦500: cold water and Joy soap. You dey fresh like new money!','You don baff! The dirty don wash comot. Body clean, mind clean.']),3.6); }
+const bathLabel=()=>LIFE.dirt<.15?'Public bathroom · ₦500 (you dey clean)':SMELL()?'Public bathroom · take bath ₦500 (you dey smell!)':'Public bathroom · take bath · ₦500';
 function bathSpot(C){ const d=C.door, yaw=d.yaw!=null?d.yaw:(C.tent?C.tent.ry:0), tx=Math.cos(yaw), tz=-Math.sin(yaw);
   for(const k of [2.6,-2.6,3.4,-3.4]){ const x=d.x+tx*k, z=d.z+tz*k; if(onLand(x,z,.3)&&!resolveCircle({x,z},.35)&&!roadAt(x,z,.3)) return {x,z}; } return null; }
 // hungry too long: you faint as you walk
@@ -12517,10 +12532,10 @@ function faintTick(dt){ if(LIFE.eat<1){ FAINT.starve=0; FAINT.walk=0; FAINT.n=0;
 const CARE_CARD={open:false};
 function careHelp(){ const c=$('#careCard'); if(CARE_CARD.open){ careClose(); return; }
   c.innerHTML=`<h4>YOUR BODY · KEEP THE FOUR RINGS GREEN</h4>
-    <p>🍲 <b>EAT</b> · 100% is full belly, and it goes down as you play. At 0% your health drops and you <b>faint</b> as you walk. Chop at a buka, Mama Put (₦300) or cook at home.</p>
+    <p>🍲 <b>EAT</b> · 100% is full belly, and it goes down as you play. At 0% your health drops and you <b>faint</b> as you walk. Chop at a buka, Mama Put (₦1,000) or cook at home.</p>
     <p>😴 <b>SLEEP</b> · at 0% you can't run. Sleep in your tent (mosquitoes!), a room or a bed.</p>
-    <p>🚽 <b>TOILET</b> · at 0% you can't run, and if you hold it too long… e go happen 🤣. Public toilet ₦50.</p>
-    <p>🚿 <b>BATH</b> · at 0% you <b>smell</b>, dirt show for your body, people avoid you and buy less. Bucket bath ₦100 by the toilet, free in your rented room, or your shower.</p>
+    <p>🚽 <b>TOILET</b> · at 0% you can't run, and if you hold it too long… e go happen 🤣. Public toilet ₦250.</p>
+    <p>🚿 <b>BATH</b> · at 0% you <b>smell</b>, dirt show for your body, people avoid you and buy less. Bucket bath ₦500 by the toilet, free in your rented room, or your shower.</p>
     <p>✨ <b>All four green</b>: you're FRESH, +10% on your work pay.</p>
     <p>💸 <b>No money?</b> Church and mosque share free food once a day, or beg at a bus stop.</p>
     <small>Tap anywhere to close</small>`;
@@ -12532,7 +12547,7 @@ addEventListener('pointerdown',e=>{ if(CARE_CARD.open&&performance.now()-CARE_CA
 const STN={t:-1,s:null};
 function stallNear(){ if(mode!=='walk') return null; if(T0-STN.t<.2&&T0>=STN.t) return STN.s; STN.t=T0; STN.s=null; if(ENV.hour<6||ENV.hour>21.5) return null; let bd=2.1; for(const st of STALLS){ const dx=st.x-player.x, dz=st.z-player.z; if(Math.abs(dx)>2.1||Math.abs(dz)>2.1) continue; const d=Math.hypot(dx,dz); if(d<bd){ bd=d; STN.s=st; } } return STN.s; }
 const hasKitchen=()=>(homeNow()!=='tent'&&!(homeNow()==='room'&&curLet()&&!curLet().T.kitchen))||LIFE.est.length>0||LIFE.estAll.length>0;
-function foodMarket(st){ const hot=[['Plate of rice and stew',500,.7,20],['Amala, ewedu and goat meat',800,1,35],['Roasted corn and coconut',200,.3,5]];
+function foodMarket(st){ const hot=[['Plate of rice and stew',1500,.7,20],['Amala, ewedu and goat meat',2400,1,35],['Roasted corn and coconut',600,.3,5]];
   openMenu(st.m.name.toUpperCase(),hasKitchen()?'Seller: "Customer, buy market! My boy go carry am go your kitchen."':'You no get kitchen yet, so buy food wey dem don cook.',()=>{ const k=hasKitchen(), A=FOODS.map(([id,n,sub,p])=>{ const have=LIFE.pan[id]||0; return {name:n,sub:!k?'You need a room or a house to cook':have?`${sub} · ${have} for your kitchen`:sub,price:p,off:!k||have>=20,act:()=>{ LIFE.pan[id]=have+1; lifeSave(); burst(.08,700,.12,5); if(!STN.told){ STN.told=true; toast('The foodstuff don go your kitchen. Go house, stand by the cooker and cook.',3.8); } }}; }),
       B=hot.map(([n,p,e,h])=>({name:n,sub:LIFE.eat<.12?'Your belly full':'Cooked, hot. You chop am here.',price:p,off:LIFE.eat<.12,act:()=>{ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${n}. Belle sweet you!`,3); belly(.15); }}));
     return k?[...A,...B]:[...B,...A]; }); }
@@ -12557,25 +12572,25 @@ for(const C of CAMPS){ if(!C.door) continue; const b=bathSpot(C); if(b) DOORS.pu
 if(ROOMLET){ DOORS.push({x:ROOMLET.door.x,z:ROOMLET.door.z,r:2.0,label:()=>!faceOn()&&visitOf('face')?visitLabel('face'):curLet()?'Room to let · see the landlord by the gate':LIFE.ntc>0?'Go in · RENT DUE (pay the landlord or use the RENT app)':roomOn()?'Go in · your room':'Room to let · see the landlord by the gate',act:()=>{ if(faceOn()) enterFaceRoom(); else if(visitOf('face')) visitGo('face',n=>enterFaceRoom(n)); else roomMenu(); }});
   DOORS.push({x:ROOMLET.landlord.x,z:ROOMLET.landlord.z,r:1.7,label:()=>LIFE.ntc>0&&!curLet()?'Landlord Baba Kunle · RENT DUE, pay now':faceOn()?'Landlord Baba Kunle · pay more days':'Landlord Baba Kunle · rent a room',act:roomMenu}); }
 // the other camps: their boutique and toilet work for you too (one in, one out: no line); the tents there are other people's
-function campToilet(){ if(busy) return; if(CASH.n<50){ toast('Attendant: "No money, no toilet! Go find ₦50."',3); return; } addCash(-50); cashHUD();
+function campToilet(){ if(busy) return; if(CASH.n<250){ toast('Attendant: "No money, no toilet! Go find ₦50."',3); return; } addCash(-250); cashHUD();
   const C=CAMPS.filter(C=>C.doorG&&C.door).sort((a,b)=>Math.hypot(a.door.x-player.x,a.door.z-player.z)-Math.hypot(b.door.x-player.x,b.door.z-player.z))[0], sw=(to,ms,then)=>{ if(!C) return then&&then(); const a=C.doorG.rotation.y, t0=performance.now(), f=()=>{ const k=Math.min(1,(performance.now()-t0)/ms); C.doorG.rotation.y=a+(to-a)*k*k*(3-2*k); if(k<1) requestAnimationFrame(f); else if(then) then(); }; f(); }, y0=C?C.toilet.ry:0;
-  if(C) player.yaw=C.door.yaw; sw(y0-1.6,420); setTimeout(()=>{ lifeEase(mpick(['You use the public toilet (₦50). Body don free!','₦50 well spent. You don ease yourself.'])); setTimeout(()=>sw(y0,500),1500); },430); }
+  if(C) player.yaw=C.door.yaw; sw(y0-1.6,420); setTimeout(()=>{ lifeEase(mpick(['You use the public toilet (₦250). Body don free!','₦250 well spent. You don ease yourself.'])); setTimeout(()=>sw(y0,500),1500); },430); }
 for(const C of CAMPS){ if(C===LIFEC) continue;
   if(C.buy) DOORS.push({x:C.buy.x,z:C.buy.z,r:1.8,label:'Bend-down boutique · buy clothes',act:boutiqueMenu});
-  if(C.door) DOORS.push({x:C.door.x,z:C.door.z,r:1.7,label:()=>LIFE.ease<.15?'Public toilet · ₦50 (you no need am now)':'Use the toilet · ₦50',act:campToilet});
+  if(C.door) DOORS.push({x:C.door.x,z:C.door.z,r:1.7,label:()=>LIFE.ease<.15?'Public toilet · ₦250 (you no need am now)':'Use the toilet · ₦250',act:campToilet});
   if(C.tentDoor) DOORS.push({x:C.tentDoor.x,z:C.tentDoor.z,r:1.6,label:"Somebody's tent",act:()=>toast(`Na another person tent be this. Your own dey under the ${LIFEC?LIFEC.fo.name:'bridge'}.`,3)}); }
-/* ---- the airport road (see "the airport's landside" near the airport): stop at a booth and pay ₦300, the arm lifts;
+/* ---- the airport road (see "the airport's landside" near the airport): stop at a booth and pay ₦1,500, the arm lifts;
    smash through a closed arm and the police come (one star); go round it and security calls them too. Okada and keke
-   stop at the toll: ride one past and airport security seizes it to the impound yard (₦5,000 at the office to get it
+   stop at the toll: ride one past and airport security seizes it to the impound yard (₦50,000 at the office to get it
    back). People on foot pass free on the walkway. Parking is free: stop in a free bay and get out, your car waits there;
    then walk over the zebra crossing to the terminal doors. Taxis (OYA RIDE) pay and pass by themselves. */
-const LT={prevZ:null,dodged:-99,held:[],fee:5000,parkT:-99,said:-99};
+const LT={prevZ:null,dodged:-99,held:[],fee:50000,parkT:-99,said:-99};
 const BANNED={okada:1,keke:1,bike2:1,sbike:1};
 function landLane(x,z){ if(!LAND) return null; for(const L of LAND.lanes) if(x>L.x0-.3&&x<L.x1+.3&&Math.abs(z-LAND.line)<14) return L; return null; }
 function landPayNear(){ if(!LAND||mode!=='drive'||drive.ride||!drive.v||BANNED[drive.v.type]) return null; const v=drive.v, L=landLane(v.x,v.z);
   return L&&L.pay&&!(T0<L.paidT)&&Math.hypot(v.x-L.pay.x,v.z-L.pay.z)<5&&Math.abs(drive.speed)<3?L:null; }
-function landPay(){ const L=landPayNear(); if(!L) return; if(CASH.n<300){ toast('Toll man: "₦300 o! No money, no entry. Turn back."',2.8); return; }
-  addCash(-300); cashHUD(); L.paidT=T0+10; toast(mpick(['Toll man: "₦300. Thank you, safe journey!"','You pay ₦300. The arm goes up.']),2.4); }
+function landPay(){ const L=landPayNear(); if(!L) return; if(CASH.n<1500){ toast('Toll man: "₦1,500 o! No money, no entry. Turn back."',2.8); return; }
+  addCash(-1500); cashHUD(); L.paidT=T0+10; toast(mpick(['Toll man: "₦300. Thank you, safe journey!"','You pay ₦300. The arm goes up.']),2.4); }
 // a seized okada or keke goes into the yard behind the zinc fence
 function landSeize(v){ const s=LAND.slots.find(sl=>!LT.held.some(h=>h.slot===sl)); if(mode==='drive'&&drive.v===v) exitCar();
   if(s){ const ry=s.yaw; Object.assign(v,{x:s.x,z:s.z,h:Math.atan2(-Math.cos(ry),Math.sin(ry)),speed:0,parked:true,ai:null,impounded:true,keep:1}); LT.held.push({v,slot:s}); }
@@ -12602,7 +12617,7 @@ function landTick(dt){ if(!LAND) return; const A=AIRPORT;
     if(Math.abs(drive.speed)>7){ L.brokeT=T0; smack(1.2); camState.shake=Math.min(1.2,camState.shake+.5); crashDamage(v,9); addHeat(.85);
       toast(mpick(['You don break the toll barrier! Police dey come!','"Stop that motor! E no pay!" Airport security don call police.']),3); return; }
     v.z=zT+.25; drive.speed=-drive.speed*.2; v.speed=drive.speed; player.z=v.z; LT.prevZ=v.z; bump(4);   // the closed arm stops you
-    if(T0-LT.said>4){ LT.said=T0; toast('Toll man: "Oga, pay first! ₦300." Stop by the booth and press E.',2.8); } return; }
+    if(T0-LT.said>4){ LT.said=T0; toast('Toll man: "Oga, pay first! ₦1,500." Stop by the booth and press E.',2.8); } return; }
   if(Math.abs(x-A.TX)<1500&&T0-LT.dodged>60){ LT.dodged=T0; addHeat(.85); toast('Airport security: "Hey! You dodge the toll!" Police dey come.',3); } }
 if(LAND){ for(const g of LAND.guards) lifeSpot('police_m',{...g},['idle_1','talk','idle_1']);
   if(LAND.office) DOORS.push({x:LAND.office.x,z:LAND.office.z,r:2.2,label:()=>LT.held.length?`Impound office · get your okada back (${naira(LT.fee)})`:'Airport impound office',act:impoundMenu}); }
@@ -12823,7 +12838,7 @@ function trainTick(dt){ if(RWY.lampM) RWY.lampM.emissiveIntensity=ENV.lamp>0?2.4
 /* ================= police roadblocks ("checkpoints") on the busy roads of Mushin =================
    Three roadblocks (built in Blender: tools/blender_checkpoint.py): drums and a striped plank half across the outer
    lane, a plank of nails, the officers' umbrella and bench by the kerb. Drive up and they wave you down: stop and talk
-   to them. "Roger" them (₦100 for an okada or keke, ₦200 a car, ₦300 a danfo or bus) and pass; show your papers (your
+   to them. "Roger" them (₦500 for an okada or keke, ₦1,000 a car, ₦1,500 a danfo or bus) and pass; show your papers (your
    own motor: maybe they let you go, maybe your papers "don expire"); in a motor that is not yours they want to know who
    owns it. Carry guns and they search you: settle well-well or lose them. Wanted, and they come for you. Drive through
    without stopping: a star, and over the nails at speed your tyres feel it. On foot they may stop and search you.
@@ -12831,7 +12846,7 @@ function trainTick(dt){ if(RWY.lampM) RWY.lampM.emissiveIntensity=ENV.lamp>0?2.4
 const CPB={list:[],made:0,ready:false,said:-99,foot:-99};
 const RB_SPOTS={sign:{x:-3.5,y:1.35,z:.128,w:1,h:.82},cops:[[-.8,.7,0],[1.9,1.5,0],[.4,-1.2,0]],
   walls:[[-2.4,1.5,.3,.3,.9],[.9,2.3,.3,.3,.9],[-.95,1.25,1.2,.08,.7],[.2,-1.95,.85,.2,.5],[3.4,-1.1,.55,.55,.62],[-3.5,-.18,.55,.05,1.8],[-1.8,-1.7,.3,.2,.45]]};
-const RB_FEE={okada:100,keke:100,bike2:100,sbike:100,danfo:300,bus:300,benz:500,tanker:500};
+const RB_FEE={okada:500,keke:500,bike2:500,sbike:500,danfo:1500,bus:1500,benz:2500,tanker:2500};
 (()=>{ const home=APT.front, cand=[];
   for(const e of ROADS){ if(!e.drive||!bigRoad(e)||e.br||FLYE.has(e.i)||e.len<70) continue; const A=nodes[e.a], mx=A.x+e.fx*e.len/2, mz=A.z+e.fz*e.len/2, d=Math.hypot(mx-home.x,mz-home.z);
     if(d<150||d>1700||inUB(mx,mz)||(SITES.park&&Math.hypot(mx-SITES.park.cx,mz-SITES.park.cz)<80)||Math.hypot(mx-STATION.front.x,mz-STATION.front.z)<60||TOLLS.some(g=>Math.hypot(g.x-mx,g.z-mz)<80)) continue; cand.push([d,e]); }
@@ -12861,36 +12876,36 @@ function rbNear(){ if(!CPB.ready||busy) return null; const a=rbAt(); if(!a||rbOp
 function rbPrompt(){ const r=rbNear(); if(!r) return ''; return mode==='drive'?'Police checkpoint · talk to the officers':'Police: "You! Come here" · stop and search'; }
 function rbTalk(){ const r=rbNear(); if(!r) return false; r.talked=T0;
   if(starCount()>0){ rbAlarm(r); toast(mpick(['Police: "Na you we dey find! Come down! Hands up!"','Police: "Stop there! You be wanted person!"']),2.6); return true; }
-  const v=mode==='drive'?drive.v:null, fee=v?(RB_FEE[v.type]||200):200, guns=gateGun();
+  const v=mode==='drive'?drive.v:null, fee=v?(RB_FEE[v.type]||1000):1000, guns=gateGun();
   const pass=(msg,t=600)=>{ r.passT=T0+t; r.stop=false; closeMenu(); toast(msg,2.6); };
   const search=()=>{ if(!guns.length) return pass(mpick(['Officer: "You dey clean. Oya go."','Officer: "Nothing dey. Go well."']));
     openMenu('THEY FOUND YOUR GUNS','Officer: "Ehen! Wetin be this? You wan go cell?"',()=>[
-      {name:'Settle well-well',sub:'"Make we settle this thing quietly, oga"',price:5000,act(){ pass('Officer: "Hmm. Go. We never see anything."'); }},
+      {name:'Settle well-well',sub:'"Make we settle this thing quietly, oga"',price:50000,act(){ pass('Officer: "Hmm. Go. We never see anything."'); }},
       {name:'Let them take the guns',sub:'You lose them, but you go free',btn:'GIVE',price:0,act(){ for(const k of guns) delete ARMS.own[k]; if(guns.includes('ak')){ ARMS.mag=0; ARMS.ammo=0; } if(!ARMS.own[ARMS.cur]) ARMS.cur='fists'; saveArms(); weapHUD(true); pass('They took your guns. "Next time, na cell."'); }},
       {name:'Run!',sub:'They will come for you',btn:'RUN',price:0,act(){ closeMenu(); rbAlarm(r); toast('Police: "Catch am! Shoot the tyre!"',2.2); }}]); };
   if(!v){ openMenu('STOP AND SEARCH','Officer: "Wetin dey your bag? Open am."',()=>[
       {name:'Let them search you',sub:guns.length?'They will find your guns':'You have nothing to hide',btn:'OK',price:0,act(){ search(); }},
-      {name:'Settle them',sub:'"Officer, make I find something for una"',price:200,act(){ pass('Officer: "Thank you, my brother. Go."',300); }},
+      {name:'Settle them',sub:'"Officer, make I find something for una"',price:2000,act(){ pass('Officer: "Thank you, my brother. Go."',300); }},
       {name:'Walk away',sub:'They no go like am',btn:'WALK',price:0,act(){ closeMenu(); r.stop=false; r.passT=T0+120; addHeat(.25); toast('Police: "You dey craze? Come back here!"',2.2); }}]); return true; }
   const mine=v===myCar||v.mine, bad=[], bike=/okada|bike/.test(v.type); if(T0-(r.hmT||-99)>90){ r.hmT=T0; r.hm=MR()<.45; }
-  if(T0-(r.fastT||-99)<40) bad.push(['Over-speeding',2000]); if((v.dmg||0)>=40) bad.push(['The motor no dey roadworthy',3000]); if(bike&&r.hm) bad.push(['No helmet',1000]); const fine=bad.reduce((q,o)=>q+o[1],0), what=bad.map(o=>o[0]).join(' · ');
+  if(T0-(r.fastT||-99)<40) bad.push(['Over-speeding',20000]); if((v.dmg||0)>=40) bad.push(['The motor no dey roadworthy',30000]); if(bike&&r.hm) bad.push(['No helmet',10000]); const fine=bad.reduce((q,o)=>q+o[1],0), what=bad.map(o=>o[0]).join(' · ');
   const clear=m=>{ r.fastT=-99; r.hm=false; r.hmT=T0; pass(m); };
   const refused=()=>openMenu('BRIBE REFUSED','Inspector: "You wan bribe police? For this checkpoint? That one na offence!"',()=>[
-    {name:'Pay the fine',sub:'With receipt, and say sorry',price:5000+fine,act(){ clear('Inspector: "Take your receipt. Next time na cell."'); }},
+    {name:'Pay the fine',sub:'With receipt, and say sorry',price:50000+fine,act(){ clear('Inspector: "Take your receipt. Next time na cell."'); }},
     {name:'Beg her',sub:'"Madam abeg, na mistake"',btn:'BEG',price:0,act(){ if(MR()<.3) clear('Inspector: "Hmm. Go. No try am again."'); else { closeMenu(); r.passT=T0+20; addHeat(.6); toast('Inspector: "Officer, carry am! Come down from that motor!"',2.6); } }},
     {name:'Run!',sub:'A serious chase',btn:'RUN',price:0,act(){ closeMenu(); r.passT=T0+5; ranCheckpoint(); toast('Police: "Stop that motor! Radio the others!"',2.4); }}]);
   openMenu('POLICE CHECKPOINT',bad.length?`${r.name} · Officer: "${what}! You know say na offence?"`:`${r.name} · Officer: "Good day. Switch off your engine. Your particulars."`,()=>[
     ...(bad.length?[{name:'Pay the fine',sub:what+' · with receipt',price:fine,act(){ clear('Officer: "Collect your receipt. Drive well."'); }}]:[]),
-    {name:'Roger them',sub:'"Oga, here, for una pure water" · some officers no dey take am',price:fee+(bad.length?500:0),act(){ if(MR()<(bad.length?.5:.3)){ addCash(fee+(bad.length?500:0)); cashHUD(); return refused(); } clear(mpick(['Officer: "Thank you o. Go well, happy weekend!"','Officer: "Ehen, correct person. Pass."'])); }},
+    {name:'Roger them',sub:'"Oga, here, for una pure water" · some officers no dey take am',price:fee+(bad.length?5000:0),act(){ if(MR()<(bad.length?.5:.3)){ addCash(fee+(bad.length?5000:0)); cashHUD(); return refused(); } clear(mpick(['Officer: "Thank you o. Go well, happy weekend!"','Officer: "Ehen, correct person. Pass."'])); }},
     {name:'Show your papers',sub:mine?'It is your own motor':'This motor is not yours…',btn:'PAPERS',price:0,act(){
       if(!mine){ closeMenu(); rbAlarm(r); toast('Officer: "Who get this motor?! Come down! You don steal am!"',2.8); return; }
       if(guns.length){ toast('Officer: "Open your boot."',1.6); return search(); }
       if(bad.length){ toast(`Officer: "Papers correct. But ${what.toLowerCase()}: pay your fine."`,3); return; }
       if(MR()<.7) return clear('Officer: "Your papers complete. Go well."');
       openMenu('YOUR PAPERS','Officer: "Your papers don expire o. And where your fire extinguisher?"',()=>[
-        {name:'Pay for new papers',sub:'Official, with receipt',price:1500,act(){ clear('Officer: "Correct. Next time, renew am before time."'); }},
+        {name:'Pay for new papers',sub:'Official, with receipt',price:15000,act(){ clear('Officer: "Correct. Next time, renew am before time."'); }},
         {name:'Argue with them',sub:'Maybe they let you go…',btn:'ARGUE',price:0,act(){ if(MR()<.35) clear('Officer: "Hmm. Oya go, before I change my mind."'); else { closeMenu(); r.passT=T0+20; addHeat(.35); toast('Officer: "You dey argue with police? Oya, come down!"',2.6); } }}]); }},
-    {name:'Drive off',sub:'A serious chase: ₦5,000–20,000 if they catch you',btn:'GO',price:0,act(){ closeMenu(); r.passT=T0+5; ranCheckpoint(); toast('Police: "Hey! Stop that motor! Radio the others!"',2.4); }}]);
+    {name:'Drive off',sub:'A serious chase: ₦50,000–200,000 if they catch you',btn:'GO',price:0,act(){ closeMenu(); r.passT=T0+5; ranCheckpoint(); toast('Police: "Hey! Stop that motor! Radio the others!"',2.4); }}]);
   return true; }
 /* their work with the other drivers: one officer waves a car down, walks to the driver's window, asks for the papers, sometimes looks in the boot,
    then lets it go. One car at a time, and when a queue grows they hurry. In between, the one with the rifle walks his beat. */
@@ -13028,20 +13043,20 @@ const JOBS=[
   {id:'okada',n:'Okada rider',e:'🏍️',now:1,d:'Carry passengers on your okada. People by the road wave you down; stop by them.',
     start:()=>({x:myCar.x+1.4,z:myCar.z+.6,ry:myCar.h}),
     steps:[{t:'Climb your okada (parked by your home)',ok:()=>mode==='drive'&&drive.v===myCar,go:()=>({x:myCar.x,z:myCar.z,name:'Your okada'})},
-      {t:'Carry 3 passengers (stop by people who wave)',ev:'fare',n:3},{t:'Save ₦5,000',ok:()=>CASH.n>=5000}]},
+      {t:'Carry 3 passengers (stop by people who wave)',ev:'fare',n:3},{t:'Save ₦50,000',ok:()=>CASH.n>=50000}]},
   {id:'dispatch',n:'Dispatch rider',e:'📦',now:1,d:'Carry packages across Lagos with OYA WORK on your phone. Walk, okada, bus: anything goes.',
-    steps:[{t:'Open OYA WORK on your phone and take a job',ok:()=>!!JOB.state},{t:'Finish 3 deliveries',ev:'delivery',n:3},{t:'Save ₦5,000',ok:()=>CASH.n>=5000}]},
-  {id:'water',n:'Pure water hawker',e:'💧',now:1,d:'Buy a bag of pure water at a kiosk (₦300) and sell the sachets to people on the street (₦100 each).',
+    steps:[{t:'Open OYA WORK on your phone and take a job',ok:()=>!!JOB.state},{t:'Finish 3 deliveries',ev:'delivery',n:3},{t:'Save ₦50,000',ok:()=>CASH.n>=50000}]},
+  {id:'water',n:'Pure water hawker',e:'💧',now:1,d:'Buy a bag of pure water at a kiosk (₦1,500) and sell the sachets to people on the street (₦500 each).',
     start:()=>{ const h=homeXZ(), k=KIOSK_NEAR(h.x,h.z); if(!k) return null; const f=kioskFront(k); return {x:f.x,z:f.z,ry:Math.atan2(k.x-f.x,k.z-f.z)}; },
-    steps:[{t:'Buy a bag of pure water at a kiosk (₦300)',ev:'water_bag',n:1,go:()=>{ const k=KIOSK_NEAR(player.x,player.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }},
-      {t:'Sell 20 sachets to people (₦100 each)',ev:'sachet',n:20},{t:'Save ₦5,000',ok:()=>CASH.n>=5000}]},
+    steps:[{t:'Buy a bag of pure water at a kiosk (₦1,500)',ev:'water_bag',n:1,go:()=>{ const k=KIOSK_NEAR(player.x,player.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }},
+      {t:'Sell 20 sachets to people (₦500 each)',ev:'sachet',n:20},{t:'Save ₦50,000',ok:()=>CASH.n>=50000}]},
   {id:'farmer',n:'Farmer',e:'🌽',now:1,d:'Collect your free farm at the Farm Settlement by the lagoon: plant, water, harvest, then sell.',
     start:()=>FARM&&FARM.pos?{...FARM.pos(),ry:0}:null,
     steps:[{t:'Collect your free farm from the farm officer',ok:()=>!!(FARM&&FARM.claimed()),go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Farm Settlement'}:null},
       {t:'Plant, water and harvest a crop',ev:'farm_harvest',n:1},{t:'Sell your produce (market buyer, pickup or the gate)',ev:'farm_sell',n:1}]},
-  {id:'agbero',n:'Park boy (agbero)',e:'🦺',now:0,d:'Join the motor park union (₦5,000, play online) and collect tickets from the danfos.',
+  {id:'agbero',n:'Park boy (agbero)',e:'🦺',now:0,d:'Join the motor park union (₦50,000, play online) and collect tickets from the danfos.',
     start:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,ry:0}:null,
-    steps:[{t:'Save ₦5,000 for the union dues (hustle first)',ok:()=>CASH.n>=5000||!!(UNION&&UNION.member())},
+    steps:[{t:'Save ₦50,000 for the union dues (hustle first)',ok:()=>CASH.n>=50000||!!(UNION&&UNION.member())},
       {t:'Join the union at Mushin Motor Park (play online)',ok:()=>!!(UNION&&UNION.member()),go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null},
       {t:'Collect 5 tickets from danfos',ev:'ticket',n:5}]},
   {id:'police',n:'Police officer',e:'👮🏾',now:0,d:'Join the force at Mushin police station (play online, no stars), go on duty and arrest wanted people.',
@@ -13049,7 +13064,7 @@ const JOBS=[
     steps:[{t:'Join the force at a police desk and go on duty (play online)',ok:()=>!!(POLICE&&POLICE.duty&&POLICE.duty()),go:()=>policeDesk()},
       {t:'Patrol on duty for 10 minutes',ok:()=>HUS.duty>=600},{t:'Patrol on duty for 30 minutes',ok:()=>HUS.duty>=1800}]},
   {id:'boss',n:'Business owner',e:'🏪',now:0,d:'Save up and buy a buka, a barbing salon or a POS stand (play online). Customers pay you, even when you are away.',
-    steps:[{t:'Save ₦60,000 (hustle first: okada, dispatch, pure water…)',ok:()=>CASH.n>=60000||ownBiz()},{t:'Buy a buka, barbing salon or POS stand (play online)',ok:ownBiz},
+    steps:[{t:'Save ₦600,000 (hustle first: okada, dispatch, pure water…)',ok:()=>CASH.n>=600000||ownBiz()},{t:'Buy a buka, barbing salon or POS stand (play online)',ok:ownBiz},
       {t:'Run your business for 30 minutes',ok:()=>HUS.biz>=1800}]}];
 const HUS={duty:0,biz:0,t:0,shown:'',first:false,open:false};
 // the nearest place to join the police and go on duty: the station's front desk or a checkpoint's police post
@@ -13065,7 +13080,7 @@ const JOB_RANK={okada:['New okada boy','Okada rider','Senior rider','Okada oga',
   agbero:['Agbero','Ticket collector','Loader boss','Union secretary','Union elder'],police:['Constable','Corporal','Sergeant','Inspector','DPO'],boss:['Petty trader','Business owner','Big oga','Chairman','Odogwu']};
 const JOB_HOW={okada:'passengers you drop',dispatch:'deliveries',water:'sachets sold',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs'};
 const JOB_EVP={fare:['okada',1],delivery:['dispatch',2],sachet:['water',.2],farm_harvest:['farmer',1],farm_sell:['farmer',2],ticket:['agbero',1]};
-const JOB_PAY=[1,1.05,1.1,1.2,1.3], OGA_PAY=[0,0,0,3000,8000];
+const JOB_PAY=[1,1.05,1.1,1.2,1.3], OGA_PAY=[0,0,0,30000,80000];
 const jobPts=id=>(LIFE.jp&&LIFE.jp[id])||0;
 function jobRank(id=LIFE.job){ if(id==='police'){ const r=policeRank(); return r>=0?r:0; } const p=jobPts(id); let r=0; while(r<JOB_PTS.length-1&&p>=JOB_PTS[r+1]) r++; return r; }
 function policeRank(){ try{ const M=POLICE&&POLICE.debug().me; if(!M||!M.cop) return -1; const i=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'].indexOf(M.rank); return Math.min(4,Math.max(0,i)); }catch(e){ return -1; } }
@@ -13108,7 +13123,7 @@ function absent(J,day){ LIFE.miss=(LIFE.miss|0)+1; LIFE.pen=day+1; LIFE.cr=Math.
   if(LIFE.miss>=2&&J.id!=='police'&&r0>0){ LIFE.jp=LIFE.jp||{}; LIFE.jp[J.id]=Math.max(0,JOB_PTS[r0]-1); LIFE.miss=0; demo=true; }
   const x=demo?`QUERY! Two days you no come work. You don drop to ${jobTitle(J.id)}. Pay cut today too.`:`QUERY! Yesterday (${weekDay(day)}) you no do your work. Your pay is cut 20% today. Do it again and you lose your rank.`;
   if(PH) PH.event('sms',{id:'hustle',n:'Your oga',c:'#c0392b',e:'📩',x}); setTimeout(()=>{ bigMsg(demo?'DEMOTED 📉':'QUERY 📩','jam',demo?`Now ${jobTitle(J.id)}`:'Pay cut 20% today'); toast(`📩 ${x}`,7); },1500); }
-const DAY_BONUS=r=>3000*(1+r);
+const DAY_BONUS=r=>30000*(1+r);
 // what to do with your money next (shown when today's work is done)
 function lifeGoal(){ const h=homeNow(), r=RENT_OPTS[0][1];
   if(h==='tent') return {t:`Next: rent a room, ${naira(r)} a day · ${CASH.n>=r?'go see the landlord':'save '+naira(r-CASH.n)+' more'}`,go:()=>ROOMLET&&ROOMLET.door?{x:ROOMLET.door.x,z:ROOMLET.door.z,name:'Room to let · the landlord'}:null};
@@ -13135,7 +13150,7 @@ function stepPlace(S){ if(!S) return null; const g=S.go&&S.go(); if(g) return g;
   if(/okada/i.test(S.t)&&myCar) return {x:myCar.x,z:myCar.z,name:'Your okada'};
   return null; }
 const STEP_HOW={fare:'Ride your okada along the road. People by the road wave you down: stop by them, they climb on, drop them where they say.',delivery:'Open OYA WORK on your phone, take a job, go pick the package and carry it to the address. Any way you like: walk, okada, bus.',
-  sachet:'Walk up to people on the street and press E to sell a sachet (₦100). When the bag finishes, buy another at a kiosk (₦300).',water_bag:'Walk to the kiosk and press E: a bag of 20 sachets is ₦300.',
+  sachet:'Walk up to people on the street and press E to sell a sachet (₦500). When the bag finishes, buy another at a kiosk (₦1,500).',water_bag:'Walk to the kiosk and press E: a bag of 20 sachets is ₦300.',
   farm_harvest:'At your farm: press E on a bed to plant seeds, water it, come back when it is ready and harvest.',farm_sell:'Sell at the market buyer by the farm gate, or wait for a pickup. The gate also buys.',
   ticket:'Stand at a bus stop or the park loading bays and stop the danfos: press E to collect the ticket money.'};
 function hustleGo(S,say=true){ const g=S&&S.go&&S.go(); if(g&&mode!=='interior'){ mapView.setDest(g.x,g.z,{name:g.name||'Your task',x:g.x,z:g.z,work:true}); if(say) toast(`Your map don show the way to ${g.name||'your task'}.`,2.6); } }
@@ -13154,13 +13169,13 @@ function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POL
 // ---- choosing: the cards, then the story
 // what each hustle pays, what you need and how hard it is (the numbers are the game's own: fares, sachets, the park's ticket, the police reward)
 const HUS_INFO={
-  okada:{pay:'₦300 to ₦3,000 a passenger',need:'Nothing. Your okada dey ready',hard:1},
-  dispatch:{pay:'From ₦3,000 a package. Far trips pay more',need:'Nothing. Just your phone',hard:1},
-  water:{pay:'₦1,700 profit on every bag',need:'₦300 for the first bag',hard:1},
-  farmer:{pay:'₦1,500 to ₦4,700 a harvest',need:'Nothing. The farm is free',hard:2},
-  agbero:{pay:'Half of every danfo ticket',need:'₦5,000 union dues · play online',hard:2,tag:'PAY UNION FIRST'},
-  police:{pay:'Up to ₦25,000 for one arrest',need:'No stars on you · play online',hard:3,tag:'PLAY ONLINE'},
-  boss:{pay:'Customers pay you, even when you sleep',need:'₦60,000 and up · play online',hard:3,tag:'SAVE MONEY FIRST'}};
+  okada:{pay:'₦3,000 to ₦30,000 a passenger',need:'Nothing. Your okada dey ready',hard:1},
+  dispatch:{pay:'From ₦30,000 a package. Far trips pay more',need:'Nothing. Just your phone',hard:1},
+  water:{pay:'₦8,500 profit on every bag',need:'₦1,500 for the first bag',hard:1},
+  farmer:{pay:'₦15,000 to ₦47,000 a harvest',need:'Nothing. The farm is free',hard:2},
+  agbero:{pay:'Half of every danfo ticket',need:'₦50,000 union dues · play online',hard:2,tag:'PAY UNION FIRST'},
+  police:{pay:'Up to ₦250,000 for one arrest',need:'No stars on you · play online',hard:3,tag:'PLAY ONLINE'},
+  boss:{pay:'Customers pay you, even when you sleep',need:'₦600,000 and up · play online',hard:3,tag:'SAVE MONEY FIRST'}};
 const HUS_IMG=(id,s='')=>`assets/ui/hustle/${id}${s}.webp?v=1`;
 // the picker: the job you point at fills the screen, its card is lit in the row below; arrows, a tap or a swipe change it, the yellow button takes it
 function hustleShow(J,scroll=true){ HUS.sel=J; const I=HUS_INFO[J.id], mine=J.id===LIFE.job, r=jobRank(J.id), T=JOB_RANK[J.id];
@@ -13235,7 +13250,7 @@ try{ WAY.on=localStorage.getItem('naija-arrow')!=='off'; }catch(e){}
 const nearestOf=(L,x,z)=>{ let b=null,bd=1e18; for(const q of L){ if(!q) continue; const d=(q.x-x)**2+(q.z-z)**2; if(d<bd){ bd=d; b=q; } } return b; };
 function foodSpots(){ const L=[]; try{ if(BIZ&&BIZ.sites) for(const b of Object.values(BIZ.sites())) if(b&&b.kind==='buka') L.push({x:b.x,z:b.z,t:'Buka · chop here'}); }catch(e){} if(CANT) L.push({...CANT.at(0,3.2),t:'Mama Chichi canteen'});
   if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your house · cook'}); } return L; }
-function toiletSpots(){ const L=[]; for(const C of CAMPS) if(C.door) L.push({x:C.door.x,z:C.door.z,t:'Public toilet · ₦50'}); if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your toilet'}); } return L; }
+function toiletSpots(){ const L=[]; for(const C of CAMPS) if(C.door) L.push({x:C.door.x,z:C.door.z,t:'Public toilet · ₦250'}); if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your toilet'}); } return L; }
 const HAWK_OK=new Set(['walk','idle','spot','react']);
 function wayTarget(){ const T=wayTarget0(); if(!T||mode==='interior') return T; const f=mode==='drive'&&drive.v?drive.v:player, E0=estOf(f.x,f.z), E1=estOf(T.x,T.z);
   if(E0&&E0!==E1){ const W=estWay(E0,f.x,f.z); for(const w of W) if(Math.hypot(w[0]-f.x,w[1]-f.z)>7) return {x:w[0],z:w[1],y:3,t:'Estate gate · the way out'}; }   // one gate: lead there first
@@ -13245,9 +13260,9 @@ function wayTarget0(){ if(!started||busy||mode==='interior'||mode==='enter'||JAI
   const f=mode==='drive'&&drive.v?drive.v:player, x=f.x, z=f.z;
   if(FARM&&(FARM.inYard()||FARM.nearSettlement())) return null;   // the farm has its own arrows
   if(LIFE.ease>=.9){ const q=nearestOf(toiletSpots(),x,z); if(q) return {...q,y:3}; }
-  if(LIFE.eat>=.9){ const L=foodSpots().concat(MAMAPUT.map(m=>({...m,t:'Mama Put · ₦300'}))); if(CASH.n<300||CASH.n<BROKE&&!(LIFE.ffd===gameDay())) for(const F of FFOOD) if(LIFE.ffd!==gameDay()) L.push({x:F.x,z:F.z,t:F.kind==='church'?'Church · free food':'Mosque · free food'}); const q=nearestOf(CASH.n<300?L.filter(q=>/free/.test(q.t)):L,x,z)||nearestOf(L,x,z); if(q) return {...q,y:3}; }
+  if(LIFE.eat>=.9){ const L=foodSpots().concat(MAMAPUT.map(m=>({...m,t:'Mama Put · ₦1,000'}))); if(CASH.n<1000||CASH.n<BROKE&&!(LIFE.ffd===gameDay())) for(const F of FFOOD) if(LIFE.ffd!==gameDay()) L.push({x:F.x,z:F.z,t:F.kind==='church'?'Church · free food':'Mosque · free food'}); const q=nearestOf(CASH.n<1000?L.filter(q=>/free/.test(q.t)):L,x,z)||nearestOf(L,x,z); if(q) return {...q,y:3}; }
   if(LIFE.sleep>=.95){ const h=homeSpot(); return {x:h.x,z:h.z,y:3,t:homeNow()==='tent'?'Your tent · sleep':'Home · sleep'}; }
-  if(LIFE.dirt>=1){ const L=CAMPS.filter(C=>C.door).map(C=>{ const b=bathSpot(C); return b&&{...b,y:3,t:'Public bathroom · ₦100'}; }); if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,y:3,t:homeNow()==='room'?'Your room · bucket bath':'Your shower'}); } const q=nearestOf(L,x,z); if(q) return q; }
+  if(LIFE.dirt>=1){ const L=CAMPS.filter(C=>C.door).map(C=>{ const b=bathSpot(C); return b&&{...b,y:3,t:'Public bathroom · ₦500'}; }); if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,y:3,t:homeNow()==='room'?'Your room · bucket bath':'Your shower'}); } const q=nearestOf(L,x,z); if(q) return q; }
   if(mapView.dest){ const d=mapView.dest; return {x:d.x,z:d.z,y:3.2,t:(d.place&&d.place.name)||'Where you are going'}; }
   const S=stepOf(); if(!S){ if(!myJob()) return null; const G=lifeGoal(), g=G.go&&G.go(); return g?{x:g.x,z:g.z,y:3,t:g.name||G.t}:null; }
   const g=S.go&&S.go(); if(g) return {x:g.x,z:g.z,y:3,t:g.name||S.t};
@@ -13354,7 +13369,7 @@ function loveAct(L){ const R=LIFE.rel;
   if(LIFE.relNo&&LIFE.relNo[L.id]===gameDay()){ toast(`${L.n}: "After wetin you do me? Comot!"`,3); return; }
   if(SMELL()){ toast(`${L.n}: ${mpick(LOVE_LINES.smell)}`,3.4); return; }
   if(inRags()&&MR()<.7){ toast(`${L.n}: ${LOVE_LINES.rags}`,3.4); return; }
-  const r=myRank(), p=r<L.need?.08:clamp(.42+.1*(r-L.need)+(FRESH.on?.15:0)+(CASH.n>=10000?.06:0),.1,.9);
+  const r=myRank(), p=r<L.need?.08:clamp(.42+.1*(r-L.need)+(FRESH.on?.15:0)+(CASH.n>=100000?.06:0),.1,.9);
   if(MR()>=p){ toast(`${L.n}: ${mpick(L.g==='f'?LOVE_LINES.lose:LOVE_LINES.loseM)}${r<L.need?` (${L.n} wants somebody ${RANKS[L.need][0]} or higher)`:''}`,3.6); return; }
   const old=myLove(); LIFE.rel={id:L.id,love:45,since:gameDay(),dates:0,last:Date.now(),ask:null,nx:0}; lifeSave(true); credAdd('love',40,false);
   toast(`${L.n}: ${mpick(LOVE_LINES.win)} 💕 Open the Love app on your phone.`,5);
@@ -13375,7 +13390,7 @@ function loveTick(dt){ const R=LIFE.rel, L=myLove(); if(!R||!L){ return; }
   if((LOVE.smsT-=dt)<=0){ LOVE.smsT=mrr(240,420);
     const k=R.ask?'sweet':pickW([['sweet',3],['ask',R.love<95?3:1],['date',2],['cook',LIFE.eat>.4?2:.5]]);
     let x=mpick(LOVE_TEXT[k==='ask'&&L.g==='m'?'askM':k]);
-    if(k==='ask'){ const n=mpick([2000,2000,5000,5000,10000]); R.ask={n,until:Date.now()+8*60e3}; x=x.replace('{n}',naira(n)); }
+    if(k==='ask'){ const n=mpick([20000,20000,50000,50000,100000]); R.ask={n,until:Date.now()+8*60e3}; x=x.replace('{n}',naira(n)); }
     if(k==='date') x=x.replace('{w}',DATE_W[L.likes]);
     if(k==='cook') LOVE.cook=1;
     if(PH) PH.event('sms',{id:'love_'+L.id,n:L.n,c:'#d6336c',e:'💕',x}); lifeSave(); }
@@ -13409,11 +13424,11 @@ function loveAppNpc(){ const L=myLove(), R=LIFE.rel;
     {h:'Who dey around',rows:LOVERS.filter(q=>q.x!=null&&loverOk(q)).map(q=>({name:`💕 ${q.n}`,sub:`${q.job} · wants ${RANKS[q.need][0]} or higher${LIFE.relNo&&LIFE.relNo[q.id]===gameDay()?' · still vexing for you':''}`,btn:'SHOW WAY',act:()=>{ mapView.setDest(q.x,q.z,{name:q.n,x:q.x,z:q.z}); closePhone(); }}))}]};
   const hearts='❤️'.repeat(Math.max(1,Math.round(R.love/20)))+'🤍'.repeat(5-Math.max(1,Math.round(R.love/20)));
   const rows=[{name:`${hearts}  ${Math.round(R.love)}%`,sub:R.love>=70?`${L.n} dey happy with you: +5% work pay, and ${heShe(L)} dey hype you`:R.love<30?`${L.n} dey vex small. Do something before breakfast reach you!`:`${L.n} · ${L.job} · ${R.dates|0} dates`,warn:R.love<30}];
-  if(R.ask) rows.push({name:`🙏 "Urgent ${naira(R.ask.n)}"`,sub:`Send am before ${Math.max(1,Math.ceil((R.ask.until-Date.now())/60e3))} min, or ${heShe(L)} go vex`,warn:true,btn:'SEND',off:CASH.n<R.ask.n,act:()=>{ const n=R.ask.n; addCash(-n); cashHUD(); R.ask=null; loveAdd(n>=10000?14:n>=5000?10:7); toast(`${L.n}: "Thank you my love! God bless you 😘"`,3); }});
+  if(R.ask) rows.push({name:`🙏 "Urgent ${naira(R.ask.n)}"`,sub:`Send am before ${Math.max(1,Math.ceil((R.ask.until-Date.now())/60e3))} min, or ${heShe(L)} go vex`,warn:true,btn:'SEND',off:CASH.n<R.ask.n,act:()=>{ const n=R.ask.n; addCash(-n); cashHUD(); R.ask=null; loveAdd(n>=100000?14:n>=50000?10:7); toast(`${L.n}: "Thank you my love! God bless you 😘"`,3); }});
   return {title:'Love',sections:[{h:`💕 ${L.n}`,rows},
     {h:'Take them out',rows:Object.entries(DATES).map(([k,D])=>({name:`${D.n}${L.likes===k?' ⭐':''}`,sub:`${naira(D.p)} · Love +${D.love}${D.rank?` · ${RANKS[D.rank][0]} and above`:''}${L.likes===k?` · ${L.n} love this one`:''}`,btn:LOVE.date&&LOVE.date.kind===k?'ON':'PLAN',off:!!LOVE.date||CASH.n<D.p,act:()=>planDate(k)}))},
     {h:'Gifts',rows:GIFTS.filter(G=>!G[4]||G[4]===L.g).map(([e,n,p,lv])=>({name:`${e} ${n}`,sub:`${naira(p)} · Love +${lv}`,btn:'BUY',off:CASH.n<p,act:()=>{ addCash(-p); cashHUD(); loveAdd(lv); toast(`${L.n}: "Awww! ${n}? You too much! 😍" (Love +${lv})`,3.4); }}))},
-    {h:'Send money',rows:[2000,5000].map(n=>({name:`💸 Send ${naira(n)}`,sub:`"Just because" · Love +${n>=5000?6:3}`,btn:'SEND',off:CASH.n<n,act:()=>{ addCash(-n); cashHUD(); loveAdd(n>=5000?6:3); toast(`${L.n}: "Ahn ahn, wetin I do? Thank you baby 😘"`,3); }}))},
+    {h:'Send money',rows:[20000,50000].map(n=>({name:`💸 Send ${naira(n)}`,sub:`"Just because" · Love +${n>=50000?6:3}`,btn:'SEND',off:CASH.n<n,act:()=>{ addCash(-n); cashHUD(); loveAdd(n>=50000?6:3); toast(`${L.n}: "Ahn ahn, wetin I do? Thank you baby 😘"`,3); }}))},
     {rows:[{name:'End the relationship',sub:'You go break up with am',btn:'END',act:()=>{ LIFE.relNo=LIFE.relNo||{}; LIFE.relNo[L.id]=gameDay(); LIFE.rel=null; LOVE.date=null; lifeSave(true); toast(`You don break up with ${L.n}. ${heShe(L)==='she'?'She':'He'} block you everywhere. 😂`,3.6); }}]}]}; }
 function loveApp(){ const o=loveAppNpc(); o.sections.push(romSection()); return o; }
 // ---- hearts that fly up (a kiss): small pink sprites, a few at a time
@@ -13481,13 +13496,13 @@ function romSection(){ const H='Real players (18+)';
   return {h:H,rows}; }
 /* ================= yahoo boys and the EFCC =================
    The game's story of it (no real scam is taught: the "work" is a laptop with a progress bar). A man pays the Oga
-   ₦200,000 at his lowkey mansion (house C25, Emerald Gardens) and learns for 7 real days, one lesson a day at a desk in
-   the Oga's room; miss two days and the Oga drops you. Day 7 you graduate with ₦1.5M and work on your own: a desk and PC
-   at home (₦150,000), a cash-out every 2 days. Every naira of it is dirty: the heat rises with cash-outs, flashy cars and
+   ₦2,000,000 at his lowkey mansion (house C25, Emerald Gardens) and learns for 7 real days, one lesson a day at a desk in
+   the Oga's room; miss two days and the Oga drops you. Day 7 you graduate with ₦15M and work on your own: a desk and PC
+   at home (₦1,500,000), a cash-out every 2 days. Every naira of it is dirty: the heat rises with cash-outs, flashy cars and
    big houses, falls with legit work. The EFCC stop flashy drivers and ask for the source of income; caught, they seize
-   everything (cash, cars, houses) and you sit in custody 10 minutes, unless a friend pays ₦500,000 bail at the bank.
+   everything (cash, cars, houses) and you sit in custody 10 minutes, unless a friend pays ₦5,000,000 bail at the bank.
    Online the server keeps the money side (server/src/yahoo.js); playing solo the phone keeps it in the life record. */
-const YH_C={fee:200000,grad:1500000,days:7,gap:2*864e5,cashMin:150000,cashMax:400000,bail:500000,desk:150000,lesson:120,dropAfter:2,jailS:600};
+const YH_C={fee:2000000,grad:15000000,days:7,gap:2*864e5,cashMin:1500000,cashMax:4000000,bail:5000000,desk:1500000,lesson:120,dropAfter:2,jailS:600};
 const YHS={st:'',days:0,need:7,grad:0,last:0,n:0,dirty:0,jail:0,caught:0,nextCash:0,les:0,on:false,deskObj:null,deskRoom:null,stopT:0,stop:null};
 const yhOn=()=>!!(ON&&ON.signedIn);
 const yhL=()=>LIFE.yh||(LIFE.yh={st:'',days:[],t0:0,grad:0,last:0,n:0,dirty:0,jail:0,caught:0,heat:0,legit:0,desk:0});
@@ -13497,17 +13512,17 @@ const yhStage=()=>YHS.st==='learn'?'learn':YHS.st==='free'?'free':'';
 function yhSync(){ if(yhOn()) return; const d=yhL(), t=Date.now();   // solo: the life record is the truth
   if(d.st==='learn'){ const last=d.days[d.days.length-1]||yhDay(d.t0); if(yhDay(t)-last>YH_C.dropAfter) yhDropped(); }
   Object.assign(YHS,{st:d.st,days:d.days.length,need:YH_C.days,grad:d.grad,last:d.last,n:d.n,dirty:d.dirty,jail:d.jail,caught:d.caught,nextCash:d.last?d.last+YH_C.gap:0}); }
-function yhDropped(){ const d=yhL(); d.st='dropped'; d.days=[]; lifeSave(true); yhSync(); toast('📩 The Oga: "You no come for lessons. You don fall my hand. Comot." Your ₦200,000 don go.',6); }
+function yhDropped(){ const d=yhL(); d.st='dropped'; d.days=[]; lifeSave(true); yhSync(); toast('📩 The Oga: "You no come for lessons. You don fall my hand. Comot." Your ₦2,000,000 don go.',6); }
 // what the phone does: online it asks the server; solo it decides here with the same rules
 function yhDo(a,x){ if(yhOn()) return ON.send({t:'yh',a,...(x||{})});
   const d=yhL(), t=Date.now();
   if(a==='start'){ if(!PROFILE||PROFILE.g!=='m'){ toast('The Oga: "This work na for men. Comot."',3); return; } if(d.st==='learn'||d.st==='free'){ toast('You dey already.',2); return; } if(d.jail>t){ toast('You dey EFCC custody.',2); return; }
-    if(CASH.n<YH_C.fee){ toast('The Oga: "₦200,000 or nothing. Go find money."',3); return; } addCash(-YH_C.fee); cashHUD(); Object.assign(d,{st:'learn',days:[],t0:t,grad:0,last:0,n:0}); lifeSave(true); yhSync(); yhOnMsg({t:'ok',w:'yh',m:'The Oga: "Welcome to the game. Seven days, one lesson a day, at that desk. Miss two days and you are out."'}); yhStarted(); return; }
+    if(CASH.n<YH_C.fee){ toast('The Oga: "₦2,000,000 or nothing. Go find money."',3); return; } addCash(-YH_C.fee); cashHUD(); Object.assign(d,{st:'learn',days:[],t0:t,grad:0,last:0,n:0}); lifeSave(true); yhSync(); yhOnMsg({t:'ok',w:'yh',m:'The Oga: "Welcome to the game. Seven days, one lesson a day, at that desk. Miss two days and you are out."'}); yhStarted(); return; }
   if(a==='lesson'){ if(d.st!=='learn') return; const dy=yhDay(t); if(d.days.includes(dy)){ toast("Today's lesson is done. Come back tomorrow.",3); return; } d.days.push(dy);
     if(d.days.length>=YH_C.days){ d.st='free'; d.grad=t; d.last=t; d.dirty+=YH_C.grad; lifeSave(true); addCash(YH_C.grad); cashHUD(); yhSync(); yhOnMsg({t:'yhgrad',n:YH_C.grad}); return; }
     lifeSave(true); yhSync(); yhOnMsg({t:'ok',w:'yh',m:`Lesson ${d.days.length} of ${YH_C.days} done. ${YH_C.days-d.days.length} more day${YH_C.days-d.days.length===1?'':'s'}.`}); return; }
   if(a==='cash'){ if(d.st!=='free') return; if(t<d.last+YH_C.gap){ toast(`Not yet. Next cash-out in ${Math.ceil((d.last+YH_C.gap-t)/3600e3)} hours.`,3); return; }
-    const n=Math.min(YH_C.cashMax,YH_C.cashMin+d.n*50000); d.n++; d.last=t; d.dirty+=n; lifeSave(true); addCash(n); cashHUD(); yhSync(); yhOnMsg({t:'yhcash',n}); return; }
+    const n=Math.min(YH_C.cashMax,YH_C.cashMin+d.n*500000); d.n++; d.last=t; d.dirty+=n; lifeSave(true); addCash(n); cashHUD(); yhSync(); yhOnMsg({t:'yhcash',n}); return; }
   if(a==='caught'){ const had=CASH.n; if(had>0){ addCash(-had); cashHUD(); } d.st='caught'; d.caught=t; d.jail=t+YH_C.jailS*1000; d.days=[]; lifeSave(true); yhSync(); yhOnMsg({t:'yhcaught',n:had}); return; } }
 function yhStarted(){ if(PH) setTimeout(()=>PH.event('sms',{id:'mama',n:'Mama',c:'#7a4b2a',e:'👩🏾',x:'My son, I hear say you dey go that man house for Emerald Gardens. Abeg o, no do wetin go shame me. Remember where you come from.'}),4000); }
 // the words from the server (or from yhDo when solo)
@@ -13524,13 +13539,13 @@ function yhOnMsg(m){
 function yhHeat(n){ const d=yhL(); d.heat=clamp((d.heat||0)+n,0,100); lifeSave(); }
 function yhFlashy(){ return OWNED.filter(o=>/benz|suv|f40|sport|v_/.test(o.type)).length+(LIFE.est.length?2:0)+(LIFE.estAll.length?4:0); }
 const yhDirtyShare=()=>{ const d=yhL(); const dirty=YHS.dirty||d.dirty||0, legit=d.legit||0; return dirty/(dirty+legit+1); };
-function yhLegit(n){ const d=LIFE.yh; if(!d) return; d.legit=(d.legit||0)+n; if(d.heat>0) d.heat=Math.max(0,d.heat-n/20000); }
+function yhLegit(n){ const d=LIFE.yh; if(!d) return; d.legit=(d.legit||0)+n; if(d.heat>0) d.heat=Math.max(0,d.heat-n/200000); }
 // ---- the Oga's mansion: not for sale, a gateman, and the room with the desks
 function ogaGate(){ const d=yhL();
   if(YHS.st==='learn'||YHS.st==='free') return ogaEnter();
   if(!PROFILE||PROFILE.g!=='m'){ toast('Gateman: "Madam, this na private residence. Oga no dey see anybody." (He looks you up and down.)',4); return; }
   openMenu('PRIVATE RESIDENCE','Gateman: "Who you wan see? Oga no dey see people anyhow."',[
-    {name:'"I wan learn the work."',sub:`The gateman looks round, then opens small. "₦200,000 for Oga. Seven days, one lesson a day. Miss two days, you are out. No police, no police friends." · ${YHS.st==='caught'||d.jail>Date.now()?'EFCC don mark you: not now':YHS.st==='dropped'?'The Oga dropped you before: last chance':'Men only'}`,btn:naira(YH_C.fee),off:CASH.n<YH_C.fee||d.jail>Date.now(),act:()=>{ closeMenu(); yhDo('start'); setTimeout(()=>{ if(yhStage()==='learn') ogaEnter(); },yhOn()?900:200); }},
+    {name:'"I wan learn the work."',sub:`The gateman looks round, then opens small. "₦2,000,000 for Oga. Seven days, one lesson a day. Miss two days, you are out. No police, no police friends." · ${YHS.st==='caught'||d.jail>Date.now()?'EFCC don mark you: not now':YHS.st==='dropped'?'The Oga dropped you before: last chance':'Men only'}`,btn:naira(YH_C.fee),off:CASH.n<YH_C.fee||d.jail>Date.now(),act:()=>{ closeMenu(); yhDo('start'); setTimeout(()=>{ if(yhStage()==='learn') ogaEnter(); },yhOn()?900:200); }},
     {name:'"Nothing. I dey pass."',sub:'Gateman: "Then pass."',btn:'GO',act:closeMenu}]); }
 async function ogaEnter(){ if(busy||!OGA_PLOT) return; const R=await intGet('int_est_S9_0','The gateman opens the small gate…'); if(!R) return; yhRoomSetup(R); R.label="The Oga's house";
   goRoom(R,'door',YHS.st==='learn'?`The Oga's room. Lesson ${Math.min(YHS.days+1,YH_C.days)} of ${YH_C.days}: sit at your desk.`:'The Oga\'s room. The boys dey work.'); }
@@ -13576,33 +13591,33 @@ function efccStop(){ if(mode!=='drive'||!drive.v) return; const d=yhL(); YHS.sto
   const dirty=yhDirtyShare(), legit=(d.legit||0), v=drive.v, nm=(VT[v.type]||{name:'motor'}).name;
   setTimeout(()=>{ busy=false; openMenu('EFCC · ROADBLOCK',`Officer: "Nice ${nm}. Where you get the money? Source of income?"`,[
     {name:'Show your hustle',sub:legit>0?`${jobTitle()||'Hustler'} · legit earnings on record ${naira(legit)}${dirty>.5?' · but your things no match your pay…':''}`:'You have no legit work on record…',btn:'SHOW',act:()=>{ closeMenu(); if(dirty<.5&&legit>0){ yhHeat(-25); toast('Officer: "Okay. Your papers correct. Drive safe." (They let you go.)',4); YHS.stop=null; } else efccArrest(); }},
-    {name:'"Oga, make we settle"',sub:`₦250,000 · they fit take am (60%), they fit arrest you for bribery`,btn:'SETTLE',off:CASH.n<250000,act:()=>{ closeMenu(); addCash(-250000); cashHUD(); if(MR()<.6){ yhHeat(-30); toast('Officer: "…Go. We never see you." (They take the money.)',4); YHS.stop=null; } else efccArrest('"You wan bribe EFCC?!"'); }},
+    {name:'"Oga, make we settle"',sub:`₦2,500,000 · they fit take am (60%), they fit arrest you for bribery`,btn:'SETTLE',off:CASH.n<2500000,act:()=>{ closeMenu(); addCash(-2500000); cashHUD(); if(MR()<.6){ yhHeat(-30); toast('Officer: "…Go. We never see you." (They take the money.)',4); YHS.stop=null; } else efccArrest('"You wan bribe EFCC?!"'); }},
     {name:'Run!',sub:'Drive off. 70% they catch you, and the police join',btn:'RUN',act:()=>{ closeMenu(); if(MR()<.3){ toast('You fly! The van no fit follow. (Heat +15)',3); yhHeat(15); YHS.stop=null; starAdd&&starAdd(2); } else efccArrest('They block the road ahead.'); }}]); },1200); }
 function efccArrest(why){ const d=yhL(); YHS.stop=null; toast(`EFCC: ${why||'"Your things no match your income."'} "You are under arrest."`,4);
   setTimeout(()=>{ yhDo('caught'); },600); }
 function yhSeized(cash){ const cars=OWNED.length, houses=LIFE.est.length+(LIFE.estAll.length?27:0)+(LIFE.flat?1:0);
   OWNED.length=0; saveOwned(); for(const v of vehicles) if(v.mine&&v!==myCar&&v!==mySkate) v.mine=false; LIFE.est=[]; LIFE.estAll=[]; LIFE.estHome=null; LIFE.flat=false; LIFE.yh.heat=0; lifeSave(true); if(typeof estOwned==='function') estOwned(); if(typeof lifePlaces==='function') lifePlaces();
-  bigMsg('SEIZED 🚨','jam','EFCC: cash, cars, houses'); toast(`EFCC seize everything: ${naira(cash)} cash${cars?`, ${cars} car${cars>1?'s':''}`:''}${houses?`, ${houses} house${houses>1?'s':''}`:''}. Sold off. You dey custody: ${YH_C.jailS/60} minutes, unless a friend pays ₦500,000 bail (Bank app · EFCC bail).`,9);
+  bigMsg('SEIZED 🚨','jam','EFCC: cash, cars, houses'); toast(`EFCC seize everything: ${naira(cash)} cash${cars?`, ${cars} car${cars>1?'s':''}`:''}${houses?`, ${houses} house${houses>1?'s':''}`:''}. Sold off. You dey custody: ${YH_C.jailS/60} minutes, unless a friend pays ₦5,000,000 bail (Bank app · EFCC bail).`,9);
   if(LIFE.rel){ const L=myLove(); if(L) setTimeout(()=>breakfast(L,`${L.n}: "EFCC?! So na yahoo you dey do? I no fit. Bye." 💔`),3000); }
   if(PH) PH.event('sms',{id:'mama',n:'Mama',c:'#7a4b2a',e:'👩🏾',x:'I see am for news. EFCC. My son. I don tell you. God go help you.'});
   if(mode==='drive'&&drive.v) exitCar(); const ld=efcLoad(); setTimeout(()=>{ JAIL.extra=YH_C.jailS; JAIL.efcc=true; ld.then(()=>fadeSwap(()=>enterJail())); },1200); }
 function yhCustody(){ const left=Math.max(5,Math.min(YH_C.jailS,Math.ceil((YHS.jail-Date.now())/1000))); JAIL.efcc=true; efcLoad().then(()=>fadeSwap(()=>enterJail(left))); }
-// bail a friend (the Bank app): ₦500,000 to the EFCC
+// bail a friend (the Bank app): ₦5,000,000 to the EFCC
 function yhBail(name){ if(!yhOn()){ toast('Bail is paid online (sign in).',3); return; } yhDo('bail',{n:name}); }
 // the Laptop app on the phone
 function yahooApp(){ const d=yhL(), st=YHS.st, t=Date.now(), rows=[];
-  if(!st||st==='dropped'||st==='caught') return {title:'Laptop',sections:[{h:'Nothing on this laptop',rows:[{name:'A plain laptop',sub:st==='caught'?'EFCC don mark you. Stay clean.':'Gist on the street: one Oga for Emerald Gardens, house C25, dey teach boys "the work". ₦200,000. Men only. Risky.',btn:'MAP',act:()=>{ if(OGA_PLOT) mapView.setDest(OGA_PLOT.gate.x,OGA_PLOT.gate.z,{name:'Emerald Gardens · C25',x:OGA_PLOT.gate.x,z:OGA_PLOT.gate.z}); closePhone(); }}]}]};
+  if(!st||st==='dropped'||st==='caught') return {title:'Laptop',sections:[{h:'Nothing on this laptop',rows:[{name:'A plain laptop',sub:st==='caught'?'EFCC don mark you. Stay clean.':'Gist on the street: one Oga for Emerald Gardens, house C25, dey teach boys "the work". ₦2,000,000. Men only. Risky.',btn:'MAP',act:()=>{ if(OGA_PLOT) mapView.setDest(OGA_PLOT.gate.x,OGA_PLOT.gate.z,{name:'Emerald Gardens · C25',x:OGA_PLOT.gate.x,z:OGA_PLOT.gate.z}); closePhone(); }}]}]};
   if(st==='learn') rows.push({name:`📚 Lesson ${Math.min(YHS.days+1,YH_C.days)} of ${YH_C.days}`,sub:`${YHS.days} done · one a day at the Oga's desk · miss 2 days and he drops you`,btn:'WAY',act:()=>{ if(OGA_PLOT) mapView.setDest(OGA_PLOT.gate.x,OGA_PLOT.gate.z,{name:"The Oga's house",x:OGA_PLOT.gate.x,z:OGA_PLOT.gate.z}); closePhone(); }});
-  if(st==='free'){ const due=t>=YHS.nextCash; rows.push({name:due?'💸 Cash-out ready':`💸 Next cash-out in ${Math.max(1,Math.ceil((YHS.nextCash-t)/3600e3))} h`,sub:`At your desk at home${d.desk?'':' · you need a desk and PC (the Oga sells it, ₦150,000)'} · ${naira(Math.min(YH_C.cashMax,YH_C.cashMin+YHS.n*50000))} · ${YHS.n} cash-out${YHS.n===1?'':'s'} so far`}); }
+  if(st==='free'){ const due=t>=YHS.nextCash; rows.push({name:due?'💸 Cash-out ready':`💸 Next cash-out in ${Math.max(1,Math.ceil((YHS.nextCash-t)/3600e3))} h`,sub:`At your desk at home${d.desk?'':' · you need a desk and PC (the Oga sells it, ₦1,500,000)'} · ${naira(Math.min(YH_C.cashMax,YH_C.cashMin+YHS.n*500000))} · ${YHS.n} cash-out${YHS.n===1?'':'s'} so far`}); }
   const heat=d.heat||0; rows.push({name:`🚨 EFCC heat: ${heat<25?'cool':heat<50?'warm':heat<75?'hot':'RED HOT'}`,sub:`Cash-outs, flashy cars and big houses raise it; legit work money cools it (${naira(d.legit||0)} on record)`,warn:heat>=50});
   return {title:'Laptop',sections:[{h:st==='learn'?'Learning the work':'On your own',rows}]}; }
 /* ================= Owambe Saturday and the aso-ebi business =================
    Every real Saturday from 6 pm (Lagos time) the Owambe Lounge throws the party of the week: a colour of the day, jollof
    for everybody, spraying money on the celebrant (street cred for the sprayer), dancing. Women run the aso-ebi business
-   all week: buy the fabric at Maison Adunni (₦12,000 a piece), sell it to people on the street (₦20,000), and the woman
+   all week: buy the fabric at Maison Adunni (₦120,000 a piece), sell it to people on the street (₦200,000), and the woman
    who sold the most is Mummy of the Day (a title for the week, paid from the purse; server/src/politics.js). Come to the
    party in native wear (ankara, kaftan, gown, iro and buba) and you are "in aso-ebi": double cred for everything. */
-const OW={colours:[['Royal blue and gold','#2b4bd6'],['Wine and champagne','#7a1f3d'],['Emerald and silver','#1d7a46'],['Purple and gold','#5b2a86'],['Coral and cream','#e8694a'],['Black and gold','#1b1b1b'],['Peach and sage','#f4a582']],price:12000,sell:20000,sprayed:0,said:{},t:0};
+const OW={colours:[['Royal blue and gold','#2b4bd6'],['Wine and champagne','#7a1f3d'],['Emerald and silver','#1d7a46'],['Purple and gold','#5b2a86'],['Coral and cream','#e8694a'],['Black and gold','#1b1b1b'],['Peach and sage','#f4a582']],price:120000,sell:200000,sprayed:0,said:{},t:0};
 const owWeek=()=>Math.floor((Date.now()+3600e3-4*864e5)/(7*864e5));
 const owColour=()=>OW.colours[owWeek()%OW.colours.length];
 const owNow=()=>{ const t=new Date(Date.now()+3600e3); return t.getUTCDay()===6&&t.getUTCHours()>=18; };   // Saturday evening, Lagos time
@@ -13611,7 +13626,7 @@ const PARTY_WEAR=new Set(['oba','edochief','eze','sarki','shepherd','etubom','to
 function inPartyWear(){ try{ const C=V2.casts[WARD.cur]; const o=C&&C.meta&&C.meta.outfits&&C.meta.outfits[fitOf(WARD.cur)]; return !!(o&&PARTY_WEAR.has(o.id)); }catch(e){ return false; } }
 // the fabric: Maison Adunni sells it to women
 function asoBuy(){ if(!isF()){ toast('Adunni: "Aso-ebi business na for the women o. Oga, buy a kaftan instead."',3.4); return; }
-  openMenu('ASO-EBI · THIS SATURDAY',`Adunni: "The colour of the day is ${owColour()[0]}. Buy the fabric, sell it to people for ₦20,000. The woman who sells the most na Mummy of the Day!"`,[
+  openMenu('ASO-EBI · THIS SATURDAY',`Adunni: "The colour of the day is ${owColour()[0]}. Buy the fabric, sell it to people for ₦200,000. The woman who sells the most na Mummy of the Day!"`,[
     {name:'One piece of aso-ebi',sub:`${naira(OW.price)} · sell it for ${naira(OW.sell)} · you have ${LIFE.aso|0}`,btn:naira(OW.price),off:CASH.n<OW.price||(LIFE.aso|0)>=40,act:()=>{ addCash(-OW.price); cashHUD(); LIFE.aso=(LIFE.aso|0)+1; lifeSave(true); if(LIFE.aso===1) toast('Adunni: "Walk up to people and press E. Everybody wan belong on Saturday!"',3.4); }},
     {name:'Five pieces',sub:`${naira(OW.price*5)} · ${naira(OW.sell*5)} back if you sell them all`,btn:naira(OW.price*5),off:CASH.n<OW.price*5||(LIFE.aso|0)>35,act:()=>{ addCash(-OW.price*5); cashHUD(); LIFE.aso=(LIFE.aso|0)+5; lifeSave(true); }},
     {name:`You sold ${LIFE.asoS|0} this week`,sub:'Mummy of the Day is counted Saturday at 8 pm (the Politics app shows the race).',btn:'OK',act:closeMenu}]); }
@@ -13620,14 +13635,14 @@ function asoSell(){ const p=asoNear(); if(!p) return false; HAWK.sold.add(p);
   if(smellyNo()){ toast('"Aso-ebi? With this smell? Comot abeg."',2.6); return true; }
   if(MR()<.4){ LIFE.aso--; LIFE.asoS=(LIFE.asoS|0)+1; addCash(OW.sell); cashHUD(); lifeSave(); if(ON&&ON.signedIn) ON.send({t:'pol',a:'aso'}); credAdd('aso',8,false);
     toast(mpick(['"Na the colour of the day? Oya, give me one."','"My sister, I must belong on Saturday. Here is your money."','"Ehen! I dey find this fabric. Take."'])+` +${naira(OW.sell)}`+(LIFE.aso?` · ${LIFE.aso} left`:' · your fabric don finish!'),2.8); }
-  else toast(mpick(['"I don buy my own already."','"₦20,000? Abeg, I no dey go."','"Next week, my sister."']),2.2);
+  else toast(mpick(['"I don buy my own already."','"₦200,000? Abeg, I no dey go."','"Next week, my sister."']),2.2);
   return true; }
 // the party
 function owSetup(R){ if(!R.ow){ R.ow=true; const m=R.marks.dj||R.marks.bar; if(m) R.spot({x:m.x+1.2,z:m.z+1.2},()=>owNow()?'Spray the celebrant 💸':'The celebrant\'s table (Saturday from 6 pm)',owSpray,2.2); if(R.marks.bar) R.spot({x:R.marks.bar.x-1.5,z:R.marks.bar.z},()=>owNow()?'Jollof and small chops (free)':'The buffet (Saturday from 6 pm)',owChop,1.8); }
   if(owNow()&&R.signs&&R.signs.sign_name) setSign(R.signs.sign_name,`OWAMBE · ${owColour()[0].toUpperCase()}`,'#0c0a12','#f2c94c'); }
 function owSpray(){ if(!owNow()){ toast('Nobody dey celebrate now. Come on Saturday evening.',2.6); return; } const wear=inPartyWear();
-  openMenu('SPRAY THE CELEBRANT',`${wear?'You came in aso-ebi: everybody dey look you. ':'Come in native wear next time for double respect. '}The band dey call your name!`,[5000,20000,50000,200000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=200000?'Make it rain. The whole hall go hail you!':n>=50000?'Big spender!':n>=20000?'Correct!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ addCash(-n); cashHUD(); OW.sprayed+=n; const c=credAdd('spray',Math.round(Math.sqrt(n/100))*(wear?2:1),false,'you spray money'); closeMenu();
-    bigMsg(n>=50000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(mpick(['The MC: "Big spender for the house! Make una hail am!"','The celebrant dey smile. The band dey call your name!','Naira dey fly like confetti. Lagos!'])+(c?` (+${c} street cred)`:''),4); }}))); }
+  openMenu('SPRAY THE CELEBRANT',`${wear?'You came in aso-ebi: everybody dey look you. ':'Come in native wear next time for double respect. '}The band dey call your name!`,[5000,20000,50000,200000].map(n=>({name:`Spray ${naira(n)}`,sub:n>=2000000?'Make it rain. The whole hall go hail you!':n>=500000?'Big spender!':n>=200000?'Correct!':'Small small',btn:naira(n),off:CASH.n<n,act:()=>{ addCash(-n); cashHUD(); OW.sprayed+=n; const c=credAdd('spray',Math.round(Math.sqrt(n/100))*(wear?2:1),false,'you spray money'); closeMenu();
+    bigMsg(n>=500000?'MAKE IT RAIN 💸':'SPRAY! 💸','rankup',naira(n)); toast(mpick(['The MC: "Big spender for the house! Make una hail am!"','The celebrant dey smile. The band dey call your name!','Naira dey fly like confetti. Lagos!'])+(c?` (+${c} street cred)`:''),4); }}))); }
 function owChop(){ if(!owNow()){ toast('The buffet opens Saturday from 6 pm.',2.4); return; } if(OW.ate===owWeek()){ toast('"Aunty, you don chop already! Leave some for others."',2.4); return; } OW.ate=owWeek(); fadeSwap(()=>{ careEat(1); FIGHT.hp=Math.min(100,FIGHT.hp+20); }); credAdd('owambe',inPartyWear()?40:20,false,'owambe jollof'); toast('Party jollof, fried meat, small chops and chapman. The best meal of the week!',4); }
 function owTick(dt){ if(!started) return; if((OW.t-=dt)>0) return; OW.t=60; const w=owWeek(); if(LIFE.asoW!==w){ if(LIFE.asoW!==undefined){ LIFE.asoS=0; } LIFE.asoW=w; lifeSave(); }
   if(owNow()&&OW.told!==w&&mode!=='interior'){ OW.told=w; const L=owLounge(); toast(`🎉 OWAMBE SATURDAY! The party dey ${L?L.name:'Owambe Lounge'} now: ${owColour()[0]}. Come in native wear, chop jollof, spray money!`,7); if(L) mapView.setDest(L.x,L.z,{name:'Owambe Saturday',x:L.x,z:L.z}); if(PH) PH.event('sms',{id:'owambe',n:'Owambe Lounge',c:'#7a1f3d',e:'🎉',x:`Tonight! Colour of the day: ${owColour()[0]}. Jollof, gbedu, spraying. Come and belong.`}); } }
@@ -13663,7 +13678,24 @@ function politicsApp(){ const m=POLS.m;
   sec.push({h:'Brag',rows:[{name:'📸 Make my Flex Card',sub:'Your name, title, rank, money, cars and houses on one card. Save it, post it.',btn:'MAKE',act:()=>{ closePhone(); flexCard(); }}]});
   return {title:'Politics',sections:sec}; }
 // ---- the Flex Card: one picture of who you are in Lagos, to post anywhere
-function netWorth(){ let n=CASH.n; for(const o of OWNED){ const s=LOT_CARS.find(c=>c.type===o.type); n+=s?s.price:150000; } for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } if(LIFE.estAll.length) n+=EST.PRICE*LIFE.estAll.length; if(LIFE.flat) n+=FLAT_PRICE; return n; }
+// ---- how rich you are: the money titles (the server has the same steps: server/src/rich.js), your houses and cars, the rich list
+const RICH=[['Thousandaire','#b9c0c8',0],['Millionaire','#7ee0a1',1e6],['Multi-millionaire','#4fd0ff',5e7],['Billionaire','#ffd54a',1e9],['Big billionaire','#ff9f43',5e10],['Trillionaire','#ff7ad9',1e12]];
+const richAt=w=>{ let i=0; while(i<RICH.length-1&&w>=RICH[i+1][2]) i++; return i; };
+const RL={me:null,list:null,ask:0,best:null};
+function carWorth(o){ const N=NEWV_K[o.type], a=[...LOT_CARS,...SHOW_CARS].find(c=>c.name===o.name); return a?a.price:N?Math.round(N.price*(/tokunbo\)/.test(o.name||'')?.7:1)):(LOT_CARS.find(c=>c.type===o.type)||{price:8e6}).price; }
+function letWorth(id){ const L=LETS.list.find(q=>q.id===id); return L?L.T.buy:(LET_TYPES[String(id).split(':')[0]]||{buy:0}).buy; }
+function propWorth(){ let n=0; for(const o of OWNED) n+=carWorth(o); for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } n+=EST.PRICE*LIFE.estAll.length; for(const id of LIFE.letOwn||[]) n+=letWorth(id); if(LIFE.flat) n+=FLAT_PRICE; return Math.round(n); }
+function netWorth(){ return ON&&ON.signedIn&&RL.me?RL.me.w:CASH.n+propWorth(); }
+function richUp(k){ const [t,c,n]=RICH[k]; bigMsg(`${t.toUpperCase()}! 💰`,'jam',k>=3?'Everybody for Lagos don hear am':`You don pass ${nairaShort(n)}. Next: ${RICH[k+1][0]}`); }
+function richOn(m){ if(m.t==='rme'){ RL.me={w:m.w,k:m.k}; if(m.up) richUp(m.k); }
+  else if(m.t==='rnew'){ if(!ON||m.n!==ON.myName) toast(`📢 ${m.n} don turn ${RICH[clamp(m.k,0,5)][0].toUpperCase()}! Lagos, greet your rich person.`,6); }
+  else if(m.t==='rls'){ RL.list=m; RL.me={w:m.w,k:m.k}; }
+  if(PH&&(m.t==='rls'||m.t==='rme')) PH.event('rich',{}); }
+// playing without an account: the phone itself watches for a new title
+setInterval(()=>{ if(!started||ON&&ON.signedIn) return; const k=richAt(netWorth()); try{ if(RL.best===null){ const s=localStorage.getItem('naija-rich'); RL.best=s===null?k:+s||0; } if(k>RL.best){ RL.best=k; richUp(k); } localStorage.setItem('naija-rich',String(RL.best)); }catch(e){} },4000);
+function richApp(ask){ const on=!!(ON&&ON.signedIn); if(on&&ask&&Date.now()-RL.ask>3000){ RL.ask=Date.now(); ON.send({t:'rich',a:'list'}); }
+  const w=netWorth(), k=richAt(w), nx=RICH[k+1]; return {on,w,title:RICH[k][0],col:RICH[k][1],next:nx?{t:nx[0],n:nx[2],p:clamp((w-RICH[k][2])/(nx[2]-RICH[k][2]),0,1)}:null,cash:CASH.n,prop:propWorth(),place:on&&RL.list?RL.list.me:0,
+    list:on&&RL.list?RL.list.l.map(r=>({n:r.n,w:r.w,t:RICH[clamp(r.k,0,5)][0],c:RICH[clamp(r.k,0,5)][1],on:!!r.on,me:r.n===ON.myName})):null}; }
 async function flexCard(){ if(!PROFILE) return; const W=1080, H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
   const title=POLS.m&&POLS.m.title||'', r=myRank(), R=RANKS[r], worth=netWorth(), job=myJob();
   const grd=g.createLinearGradient(0,0,W,H); grd.addColorStop(0,'#0E1014'); grd.addColorStop(1,'#2a1a08'); g.fillStyle=grd; g.fillRect(0,0,W,H);
@@ -13675,9 +13707,9 @@ async function flexCard(){ if(!PROFILE) return; const W=1080, H=1350, cv=documen
   g.font='600 40px "Barlow Semi Condensed", sans-serif'; g.fillStyle=R[2]; g.fillText(`${R[1]} ${(PROFILE.g==='f'&&R[4])||R[0]}`,410,350);
   g.fillStyle='#BDB5A6'; g.font='600 36px "Barlow Semi Condensed", sans-serif'; g.fillText(job?`${job.e} ${jobTitle(job.id)}`:'No hustle yet',410,410); g.fillText(`${LIFE.cr|0} street cred`,410,460);
   g.fillText(homeNow()==='flat'?'Own flat · Mushin':homeNow()==='room'?(letMine(LIFE.let)?'Own house · ':'Rented room · ')+(curLet()?curLet().area:'Mushin'):LIFE.est.length||LIFE.estAll.length?'Mansion owner':'Tent under the bridge',410,510);
-  g.fillStyle='#16A06B'; g.font='700 96px Bungee, Impact, sans-serif'; g.fillText(naira(worth),70,720); g.fillStyle='#BDB5A6'; g.font='600 36px "Barlow Semi Condensed", sans-serif'; g.fillText('NET WORTH · cash, cars and houses',70,770);
+  g.fillStyle='#16A06B'; g.font='700 84px Bungee, Impact, sans-serif'; g.fillText(nairaShort(worth),70,722); { const q=RICH[richAt(worth)]; g.font='700 50px Bungee, Impact, sans-serif'; g.fillStyle=q[1]; g.fillText(q[0].toUpperCase(),70,643); } g.fillStyle='#BDB5A6'; g.font='600 36px "Barlow Semi Condensed", sans-serif'; g.fillText('NET WORTH · cash, cars and houses',70,770);
   const cars=OWNED.length, houses=LIFE.est.length+(LIFE.estAll.length?27:0)+(LIFE.flat?1:0);
-  const chips=[`🚗 ${cars} car${cars===1?'':'s'}`,`🏠 ${houses} house${houses===1?'':'s'}`,`💰 ${naira(CASH.n)} cash`,LIFE.rel?`💕 Taken`:'💔 Single',POLS.m&&POLS.m.purse!=null?`🏛️ Lagos purse ${naira(POLS.m.purse)}`:''].filter(Boolean);
+  const chips=[`🚗 ${cars} car${cars===1?'':'s'}`,`🏠 ${houses} house${houses===1?'':'s'}`,`💰 ${nairaShort(CASH.n)} cash`,LIFE.rel?`💕 Taken`:'💔 Single',POLS.m&&POLS.m.purse!=null?`🏛️ Lagos purse ${naira(POLS.m.purse)}`:''].filter(Boolean);
   let x=70, y=860; g.font='700 40px "Barlow Semi Condensed", sans-serif'; for(const c of chips){ const w=g.measureText(c).width+60; if(x+w>W-70){ x=70; y+=90; } g.fillStyle='rgba(255,255,255,.1)'; g.beginPath(); g.roundRect(x,y-52,w,74,37); g.fill(); g.fillStyle='#F7EFDF'; g.fillText(c,x+30,y); x+=w+20; }
   g.fillStyle='#F2B705'; g.font='700 44px Bungee, Impact, sans-serif'; g.fillText('naijastreet.app',70,H-90); g.fillStyle='#BDB5A6'; g.font='600 32px "Barlow Semi Condensed", sans-serif'; g.fillText('Come hustle with me for Lagos',70,H-45);
   const src=cv.toDataURL('image/jpeg',.88); flexShow(src); }
@@ -13690,14 +13722,14 @@ const S_photos_add=src=>{ if(PH) PH.event('photo',{src}); };
 const HAWK={sold:new WeakSet(),t:0};
 const kioskAt=()=>{ if(mode!=='walk') return null; const k=KIOSK_NEAR(player.x,player.z); if(!k) return null; const lx=(player.x-k.x)*k.c+(player.z-k.z)*k.s, lz=-(player.x-k.x)*k.s+(player.z-k.z)*k.c;
   return Math.abs(lx)<k.hw+1.6&&Math.abs(lz)<k.hd+1.6?k:null; };
-function kioskBuy(){ if(LIFE.hk>=20){ toast('Your bag still full. Sell the ones wey you get first.',2.6); return; } if(CASH.n<300){ toast('Kiosk: "A bag na ₦300. Go find money."',2.8); return; }
-  addCash(-300); cashHUD(); LIFE.hk=Math.min(40,LIFE.hk+20); lifeSave(true); JOBEV('water_bag');
-  toast(`You buy one bag of pure water (20 sachets). Sell them to people for ₦100 each: walk up to them and press ${touchUI?'E':'E'}.`,4.5); }
+function kioskBuy(){ if(LIFE.hk>=20){ toast('Your bag still full. Sell the ones wey you get first.',2.6); return; } if(CASH.n<1500){ toast('Kiosk: "A bag na ₦300. Go find money."',2.8); return; }
+  addCash(-1500); cashHUD(); LIFE.hk=Math.min(40,LIFE.hk+20); lifeSave(true); JOBEV('water_bag');
+  toast(`You buy one bag of pure water (20 sachets). Sell them to people for ₦500 each: walk up to them and press ${touchUI?'E':'E'}.`,4.5); }
 const HAWK_BAD=new Set(['off','down','dead','getup','takedown','arrest','fight','hurt','flee']);
 function hawkNear(){ if(mode!=='walk'||!(LIFE.hk>0)) return null; let best=null, bd=2.4; for(const p of peds){ if(HAWK_BAD.has(p.state)||p.cop||p.carried||p.robber||p.crook||HAWK.sold.has(p)) continue; const d=Math.hypot(p.x-player.x,p.z-player.z); if(d<bd){ bd=d; best=p; } } return best; }
 function hawkSell(){ const p=hawkNear(); if(!p) return false; HAWK.sold.add(p);
   if(smellyNo()){ toast(mpick(['"Comot! You dey smell. I no go buy anything from you."','"Ewo! Go baff first, then come sell."']),2.6); return true; }
-  if(MR()<.62){ LIFE.hk--; const pr=Math.round(100*jobMul('water')/5)*5; addCash(pr,LIFE.job==='water'?'water':''); cashHUD(); JOBEV('sachet'); if(LIFE.hk%5===0) lifeSave(); toast(mpick(['"Give me one pure water."','"Abeg, one sachet. E cold?"','"Pure water! Oya give me."','"Two minutes, make I find change… here."'])+` +${naira(pr)}`+(LIFE.hk?` · ${LIFE.hk} left`:' · your bag don finish!'),2.4); }
+  if(MR()<.62){ LIFE.hk--; const pr=Math.round(500*jobMul('water')/5)*5; addCash(pr,LIFE.job==='water'?'water':''); cashHUD(); JOBEV('sachet'); if(LIFE.hk%5===0) lifeSave(); toast(mpick(['"Give me one pure water."','"Abeg, one sachet. E cold?"','"Pure water! Oya give me."','"Two minutes, make I find change… here."'])+` +${naira(pr)}`+(LIFE.hk?` · ${LIFE.hk} left`:' · your bag don finish!'),2.4); }
   else toast(mpick(['"I no need am, thank you."','"I don drink water now now."','"No change for my hand."','"Comot for road abeg."']),2.2);
   return true; }
 /* ================= main loop ================= */
@@ -13789,7 +13821,7 @@ function trainNext(i,k){ const now=RWY.now??Date.now()/1000, q=RWY.plan.find(p=>
 const trWhen=t=>t<=0?'here now':t<60?`in ${Math.max(5,Math.round(t/5)*5)} seconds`:`in ${Math.floor(t/60)} min ${Math.round(t%60/10)*10%60} s`;
 function trainBoard(i){ const o=[], a=trainNext(i,0), b=trainNext(i,1); if(a!=null) o.push(`To ${RWY.st.slice(i+1).map(s=>s.n).join(', ')}: ${trWhen(a)}`); if(b!=null) o.push(`To ${RWY.st.slice(0,i).reverse().map(s=>s.n).join(', ')}: ${trWhen(b)}`); toast(`${trName(i)} Station. ${o.join(' · ')}`,5); }
 function trainWord(){ if(RWY.on){ const T=RWY.on.T; return T.q.g?'Train options':`Get down at ${trName(T.q.st)} Station`; } const N=trainNear(); if(N) return `Enter the train to ${N.T.k?'the '+trName(0):trName(3)} · ${naira(TR_FARE)}`; return stationNear()>=0?'When is the next train?':''; }
-const TR_FARE=200;
+const TR_FARE=1000;
 function trainAction(){ if(RWY.on){ const T=RWY.on.T; if(!T.q.g) return trainOut(true);
     openMenu('TRAIN',`Next stop: ${trName(T.q.to)} Station, ${trWhen(T.left)}`,[{name:RWY.on.out?'Look from your seat':'See the train from outside',sub:'Change the camera',price:0,act:()=>{ RWY.on.out=!RWY.on.out; closeMenu(); }},{name:`Sleep till ${trName(T.q.to)}`,sub:'Close your eyes and wake up at the station',price:0,act:()=>{ closeMenu(); trainSleep(); }}]); return true; }
   const N=trainNear(); if(N){ if(CASH.n<TR_FARE){ toast(`Ticket na ${naira(TR_FARE)}. Your money no reach.`,2.4); return true; } if(CARRY.p){ toast('Put down what you carry first.',2); return true; } if(starCount()>0){ toast('Conductor: "Police dey find you! You no go enter my train."',2.6); return true; } addCash(-TR_FARE); fadeSwap(()=>trainIn(N)); return true; }
@@ -13820,7 +13852,7 @@ let _wetT=0; function wetPeds(dt){ if(!TMB||(_wetT-=dt)>0) return; _wetT=.4; for
 function trainCam(){ if(mode!=='walk'||RWY.on||DEVCAM) return; const p=camera.position; for(const T of TRAINS){ if(!T.g.visible) continue; for(const c of T.cars){ const X=c.position.x, Z=c.position.z; if(Math.abs(X-player.x)>20||Math.abs(Z-player.z)>20) continue; const a=c.rotation.y, C=Math.cos(a), S=Math.sin(a), v0=(player.x-X)*S+(player.z-Z)*C, v1=(p.x-X)*S+(p.z-Z)*C, g=Math.sign(v0)||1, lim=1.72; if(v0*g<=lim||v1*g>=lim) continue;
     const t=(v0*g-lim)/((v0-v1)*g), hy=player.y+1.6, y=hy+(p.y-hy)*t, x=player.x+(p.x-player.x)*t, z=player.z+(p.z-player.z)*t, u=(x-X)*C-(z-Z)*S; if(y>4.1||Math.abs(u)>RWY.CAR/2+.2) continue; p.set(x,y,z); } } }
 // ---- the border post on the Third Mainland Bridge: the same police rules as the gate on the road from Isolo Road
-if(TMB&&GATE&&UB){ const s=TMB.L-215, p=TMB.at(s), G={x:p.x,z:p.z,fx:p.fx,fz:p.fz,ry:Math.atan2(p.fx,p.fz),open:0,paidT:-99,brokeT:-99,aiT:-99,arms:[],guards:[],side:0,said:-99,fee:300,passT:-99,hw:TMB.HW,look:26,bridge:true,posts:[[1.9,3.2,Math.PI],[-1.9,-3.2,0],[12.2,3.4,Math.PI/2],[-12.2,-3.4,-Math.PI/2]]};
+if(TMB&&GATE&&UB){ const s=TMB.L-215, p=TMB.at(s), G={x:p.x,z:p.z,fx:p.fx,fz:p.fz,ry:Math.atan2(p.fx,p.fz),open:0,paidT:-99,brokeT:-99,aiT:-99,arms:[],guards:[],side:0,said:-99,fee:1500,passT:-99,hw:TMB.HW,look:26,bridge:true,posts:[[1.9,3.2,Math.PI],[-1.9,-3.2,0],[12.2,3.4,Math.PI/2],[-12.2,-3.4,-Math.PI/2]]};
   PGATES.push(G); const HW=TMB.HW, acc=new Acc(), bl=new Acc(), C=h=>new THREE.Color(h), g=new THREE.Group(); g.position.set(G.x,0,G.z); g.rotation.y=G.ry; scene.add(g);   // +z: on to Ikeja
   const q={...p,s}; const put=(du,o,hu,hv,y0,y1,c,a=acc)=>TMB.boxAt(a,q,o,hu,hv,y0,y1,C(c),du);
   for(const du of [-4.2,4.2]) for(const o of [-HW+.35,0,HW-.35]) put(du,o,.26,.26,0,6.4,'#d9d6cc');                    // columns
@@ -13838,7 +13870,7 @@ if(TMB&&GATE&&UB){ const s=TMB.L-215, p=TMB.at(s), G={x:p.x,z:p.z,fx:p.fx,fz:p.f
     const post=new THREE.Mesh(new THREE.BoxGeometry(.34,1.2,.34),new THREE.MeshStandardMaterial({color:0x2c2e33,roughness:.6})); post.position.y=-.45; h.add(post,a); g.add(h); G.arms.push(a); };
   for(const oz of [0]){ arm(1.05,oz,false); arm(HW-.55,oz,true); arm(-1.05,oz,true); arm(-HW+.55,oz,false); }
   for(const [du,o,hu,hv,h] of [[-4.2,HW-.35,.3,.3,6],[4.2,HW-.35,.3,.3,6],[-4.2,-HW+.35,.3,.3,6],[4.2,-HW+.35,.3,.3,6],[2.2,HW-1.55,1.25,.85,2.6],[-2.2,-HW+1.55,1.25,.85,2.6]]){ const w=TMB.P(q,o,0); addOB(w[0]+q.fx*du,w[2]+q.fz*du,hu,hv,Math.atan2(q.fz,q.fx),h); }
-  PLACES.push({name:'Police border post',sub:'Third Mainland Bridge · ₦300',kind:'police',x:G.x,z:G.z,minor:true}); }
+  PLACES.push({name:'Police border post',sub:'Third Mainland Bridge · ₦1,500',kind:'police',x:G.x,z:G.z,minor:true}); }
 if(TMB){ TMB.join(); TMB.walls(); }
 wakeBuild(); streetBuild(); if(STRX.cop){ const p=STRX.cop; worldGroup(p.x,p.z,G=>folk(scene,PEOPLE.casts.police_f?'police_f':'police_m',{x:p.x,y:0,z:p.z,yaw:STATION.front.ry},['idle_1','phone'],G.list)); }
 if(TMB) DECK={z0:Math.min(...TMB.S.map(p=>p.z))-30,on:TMB.onDeck};
@@ -14205,7 +14237,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
   myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>mode==='interior'?(Q===QUAL.low?8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
   visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
-  getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
+  rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), pol:m=>polOn(m),
   biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); }, park:m=>{ if(UNION) UNION.on(m); },
@@ -14416,7 +14448,7 @@ if(PERF){ renderer.info.autoReset=false; const el=document.createElement('div');
     start(){ if(!started) $('#enterBtn').click(); },
     // test helper: stand next to a place from the map (name contains the text), facing it
     // test helper: a fixed camera looking at a place from `back` metres away and `h` metres up (look() with no place gives control back)
-    ride(q){ const pl=PLACES.find(p=>p.name&&p.name.toLowerCase().includes(q.toLowerCase())); if(!pl) return null; CASH.n=Math.max(CASH.n,50000); bookRide(pl); return {state:RIDE.state,dest:RIDE.dest&&RIDE.dest.name}; },
+    ride(q){ const pl=PLACES.find(p=>p.name&&p.name.toLowerCase().includes(q.toLowerCase())); if(!pl) return null; CASH.n=Math.max(CASH.n,500000); bookRide(pl); return {state:RIDE.state,dest:RIDE.dest&&RIDE.dest.name}; },
     mapAt(x,z,sc){ if(!mapView.isOpen) openMap(); mapView.view.cx=x; mapView.view.cz=z; mapView.view.s=sc; mapView.draw(); return true; },
     enter(){ rideEnter(); return RIDE.state; }, skip(){ skipRide(); return RIDE.state; }, rideInfo(){ const v=RIDE.v; return {state:RIDE.state,leg:!!RIDE.leg,legI:RIDE.leg&&RIDE.leg.i,ai:!!(v&&v.ai),x:v&&+v.x.toFixed(1),z:v&&+v.z.toFixed(1),px:+player.x.toFixed(1),pz:+player.z.toFixed(1),mode}; },
     bolas:()=>BOLAS.map(b=>[Math.round(b.x),Math.round(b.z),b.m]),
@@ -14455,16 +14487,16 @@ const eb=$('#enterBtn');
    moved so its horizon and road meet the ones of this camera; you, your shadow and your reflection on the road are live. */
 const STAGE={R:null,sc:null,cam:null,ped:null,body:null,mx:null,ry:0,drag:null,idle:0,id:'',k:-1,seq:0,T:0,act:null,name:'',next:7,spin:0,walk:0,flash:0,off:0,came:false};
 const STAGE_MOVES={m:['hail','dance_1','phone','talk','dance_salsa'],f:['sassy','hail','dance_salsa','phone','dance_1']}, STAGE_CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function stageInit(){ const cv=$('#stageCv'); if(!cv||STAGE.R) return;
-  try{ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'}); R.setPixelRatio(Math.min(devicePixelRatio||1,2)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=renderer.toneMapping; R.toneMappingExposure=1.05;
+function stageInit(){ const cv=$('#stageCv'); if(!cv||STAGE.R||isTouch&&BOOT>=2) return;   // (the page was closed by the phone twice in a row: no 3D person on the start screen this time, so you can always choose and get in)
+  try{ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'}); R.setPixelRatio(Math.min(devicePixelRatio||1,SAFE?1.5:2)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=renderer.toneMapping; R.toneMappingExposure=1.05;
     R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
     R.autoClear=false;
     // warm bulbs in front, the pink sign on one side, cold night on the other: the edges of the person stand off the dark street
     const sc=new THREE.Scene(), hemi=new THREE.HemisphereLight(0xa9b4e8,0x4a3020,1.25), key=new THREE.DirectionalLight(0xffd2a0,2.9), rim=new THREE.DirectionalLight(0xff4f9a,4.2), rim2=new THREE.DirectionalLight(0x5fa8ff,4.6), fill=new THREE.DirectionalLight(0xfff0e0,.7), flash=new THREE.PointLight(0xffc861,0,6);
-    key.position.set(1.3,3.6,3.2); key.castShadow=true; key.shadow.mapSize.set(1024,1024); Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:2.4,bottom:-1.2,near:.5,far:10}); key.shadow.bias=-.0006; key.shadow.normalBias=.03; key.shadow.radius=5;
+    key.position.set(1.3,3.6,3.2); key.castShadow=true; key.shadow.mapSize.setScalar(SAFE?512:1024); Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:2.4,bottom:-1.2,near:.5,far:10}); key.shadow.bias=-.0006; key.shadow.normalBias=.03; key.shadow.radius=5;
     rim.position.set(2.6,1.9,-2.3); rim2.position.set(-2.6,2.3,-2.1); fill.position.set(-1.6,1.2,4); flash.position.set(0,1.2,1.5); const low=new THREE.DirectionalLight(0xffc49a,.9); low.position.set(.3,-1.1,2.6); sc.add(hemi,key,rim,rim2,fill,flash,low); STAGE.fl=flash;   // (low: the light the wet road throws back)
     const sh=document.createElement('canvas'); sh.width=sh.height=128; const g=sh.getContext('2d'), gr=g.createRadialGradient(64,64,4,64,64,62); gr.addColorStop(0,'rgba(0,0,0,.75)'); gr.addColorStop(.45,'rgba(0,0,0,.3)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,128,128);
-    const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.95),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.002;
+    const shT=new THREE.CanvasTexture(sh); shT._keepPic=1; const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.95),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.002;
     const road=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:.45,depthWrite:false})); road.rotation.x=-Math.PI/2; road.receiveShadow=true; const gnd=new THREE.Group(); gnd.add(blob,road); sc.add(gnd); STAGE.gnd=gnd; STAGE.blob=blob;
     // after the upside-down drawing of you: this sheet thins it out, less and less the deeper it goes
     STAGE.fade=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{y0:{value:-.8}},vertexShader:'varying float y; void main(){ y=position.y; gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float y0; varying float y; void main(){ gl_FragColor=vec4(0.,0.,0.,.62*clamp(1.-(y0-y)*1.5,.1,1.)); }',transparent:true,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcAlphaFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.SrcAlphaFactor})); STAGE.fade.frustumCulled=false; STAGE.fsc=new THREE.Scene(); STAGE.fsc.add(STAGE.fade);
@@ -14480,6 +14512,7 @@ function stageSpin(){ if(STAGE_CALM) return; STAGE.spin=1; STAGE.flash=1; }   //
 function stageCap(t,hideAfter){ const c=$('#stageCap'); c.textContent=t; c.hidden=!t; clearTimeout(stageCap.t); if(hideAfter) stageCap.t=setTimeout(()=>{ c.hidden=true; },hideAfter); }
 function stageShow(id,k){ const my=++STAGE.seq; STAGE.id=id; STAGE.k=k;
   if(!id){ stageClear(); stageCap('Pick man or woman to start'); return; }
+  if(!STAGE.R){ stageCap('Light mode: your person go show for inside the game'); return; }
   if(STAGE.body&&STAGE.shown!==id){ stageClear(); }   // the last person steps down at once, so it is clear another one is coming
   if(!STAGE.body) stageCap('Getting ready…');
   loadV2(id).then(C=>{ if(my!==STAGE.seq||!STAGE.sc) return; if(!C){ stageCap('This one no load. Pick another.'); return; }
@@ -14513,7 +14546,7 @@ function fitPics(id,box){ const my=++FITPIC.seq, S=STAGE, todo=[...box.children]
 function fitsRow(id,C){ const box=$('#fits'); if(!box) return; box.textContent=''; const outs=(C&&C.meta&&C.meta.outfits)||[]; if(!outs.length){ box.hidden=true; return; }
   const fresh=!PROFILE, cur=fresh?(STAGE_FIT>=0&&STAGE_FIT<outs.length&&freeFit(id,outs[STAGE_FIT].id)&&outs[STAGE_FIT].id!=='rags'&&outs[STAGE_FIT].id!=='police'?STAGE_FIT:-1):fitOf(id);
   const tryOn=i=>{ if(STAGE.body){ C2.setOutfit(STAGE.body,i); if(STAGE.ready) stageSpin(); } for(const b of box.children) b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false'); };
-  let first=-1; const cost=o=>CLOTH_PRICE[o.id]||8000, row=outs.map((o,i)=>[o,i]); { const have=o=>o.id==='rags'?0:fresh?freeFit(id,o.id):owns(o.id); row.sort((a,b)=>(have(b[0])?1:0)-(have(a[0])?1:0)||(have(a[0])?a[1]-b[1]:cost(b[0])-cost(a[0]))); }   // (what is hers first, then the dream clothes, dearest first)
+  let first=-1; const cost=o=>CLOTH_PRICE[o.id]||40000, row=outs.map((o,i)=>[o,i]); { const have=o=>o.id==='rags'?0:fresh?freeFit(id,o.id):owns(o.id); row.sort((a,b)=>(have(b[0])?1:0)-(have(a[0])?1:0)||(have(a[0])?a[1]-b[1]:cost(b[0])-cost(a[0]))); }   // (what is hers first, then the dream clothes, dearest first)
   row.forEach(([o,i])=>{ if(o.id==='police'||o.id==='towel'||(fresh&&o.id==='rags')||(i!==cur&&!onSale(id,o.id))) return; const free=fresh&&freeFit(id,o.id); if(first<0&&(free||!fresh)) first=i;
     const own=!fresh&&owns(o.id), b=document.createElement('button'); b.type='button'; b.className='fitb'; b.dataset.i=i; const sw=o.sw||['#888','#666']; b.style.setProperty('--a',sw[0]); b.style.setProperty('--b',sw[1]||sw[0]);
     const ic=document.createElement('i'), nm=document.createElement('span'), sm=document.createElement('small'), pc=document.createElement('img'); pc.alt=''; ic.appendChild(pc); nm.textContent=o.name;
@@ -14522,7 +14555,7 @@ function fitsRow(id,C){ const box=$('#fits'); if(!box) return; box.textContent='
     b.addEventListener('click',()=>{ STAGE.ready=true; tryOn(i); STAGE.ready=false;
       if(free){ STAGE_FIT=i; stageCap(`${o.name}: yours, free. Drag to turn.`,2600); }
       else if(own){ V2.fit[id]=i; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} if(hero&&hero.cObj&&WARD.cur===id) C2.setOutfit(hero.cObj,i); stageCap('You don change.',2000); }
-      else stageCap(`${o.name}: ${naira(CLOTH_PRICE[o.id]||8000)} at the bend-down boutique. `+(fresh?'Go and make your money, then come for it!':'Just trying it on.'),3200);
+      else stageCap(`${o.name}: ${naira(CLOTH_PRICE[o.id]||40000)} at the bend-down boutique. `+(fresh?'Go and make your money, then come for it!':'Just trying it on.'),3200);
       mid(b,true); });
     box.appendChild(b); });
   box.hidden=false;
@@ -14576,6 +14609,7 @@ $('#soloBtn').addEventListener('click',goSolo);
 // a man comes with a choice of beards: each one is a face to pick
 const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','none']}, FACE_BEARD_N={conn:'full beard',full:'normal beard',long:'long full beard',small:'small jaw beard',moustache:'moustache only',stubble:'low stubble',none:'clean shaven'};
 { const PF=$('#prof'), PN=$('#profName'), PNF=$('#profNameF'), PW=$('#pwho'), LB=$('#lobby'); let pickG=null, pickC=null, pickK=-1;
+  if(isTouch){ sweepPics(); const again=async()=>{ while(!GAME_ON){ try{ await packPics(true); sweepPics(); }catch(e){} await new Promise(f=>setTimeout(f,1200)); } }, one=packPics(true).catch(()=>{}).then(sweepPics); await Promise.race([one,new Promise(f=>setTimeout(f,SAFE?3500:1500))]); one.then(again); }   // (signs painted late, or drawn meanwhile, go too while you choose)
   $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit();
   const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes to change your look.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
   const ok=()=>{ eb.disabled=!(pickG&&pickC&&PN.value.trim().length>=2); if(!eb.disabled) goHint(''); };

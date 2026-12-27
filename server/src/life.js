@@ -89,14 +89,14 @@ function homeOk(d, now) {
     if (Q.length) paint[k] = Object.fromEntries(Q);
   }
   const tok = Array.isArray(d.tok) ? d.tok.filter(q => Array.isArray(q) && typeof q[0] === 'string' && FUR.test(q[0]) && fin(q[1]) && fin(q[2])).slice(0, 20)
-    .map(q => [q[0], Math.round(c(q[1], 0, 2e7)), Math.round(c(q[2], 0, now + DAY_MS))]) : [];   // second-hand pieces you are selling: id, price, when it sells
+    .map(q => [q[0], Math.round(c(q[1], 0, 2e8)), Math.round(c(q[2], 0, now + DAY_MS))]) : [];   // second-hand pieces you are selling: id, price, when it sells
   const tokb = Array.isArray(d.tokb) ? d.tokb.filter(q => typeof q === 'string' && /^\d{1,8}:[a-z0-9_]{2,24}$/.test(q)).slice(0, 12) : [];   // offers you already bought in this round
   return { deco, store, boxes, paint, tok, tokb };
 }
 function relOk(r, now) {
   if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.id !== 'string' || !/^[a-z]{2,12}$/.test(r.id)) return null;
   const c = (v, lo, hi) => Math.min(hi, Math.max(lo, +v || 0));
-  const ask = r.ask && typeof r.ask === 'object' && Number.isFinite(+r.ask.n) ? { n: Math.round(c(r.ask.n, 0, 50000)), until: Math.round(c(r.ask.until, 0, now + 36e5)) } : null;
+  const ask = r.ask && typeof r.ask === 'object' && Number.isFinite(+r.ask.n) ? { n: Math.round(c(r.ask.n, 0, 500000)), until: Math.round(c(r.ask.until, 0, now + 36e5)) } : null;
   return { id: r.id, love: Math.round(c(r.love, 0, 100) * 10) / 10, since: c(r.since, 0, 1e8) | 0, dates: c(r.dates, 0, 1e5) | 0, last: Math.round(c(r.last, 0, now + 6e4)), ask };
 }
 function relNoOk(o) { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 12)) if (/^[a-z]{2,12}$/.test(k) && Number.isFinite(+v)) out[k] = (+v) | 0; return out; }

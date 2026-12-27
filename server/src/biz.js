@@ -24,61 +24,61 @@ export const MAX_OWN = 2;          // businesses one player can own
 const PRICE_MIN = .5, PRICE_MAX = 2.5, PHONE_FEE = .1, TAKE_FEE = .05;
 
 export const BUKA = {
-  price: 100000,
+  price: 500000,
   dishes: {
-    jollof: { n: 'Jollof rice & chicken', p: 1500 },
-    amala: { n: 'Amala & ewedu', p: 1200 },
-    eba: { n: 'Eba & egusi', p: 1000 },
-    iyan: { n: 'Pounded yam & efo riro', p: 1800 },
+    jollof: { n: 'Jollof rice & chicken', p: 7500 },
+    amala: { n: 'Amala & ewedu', p: 6000 },
+    eba: { n: 'Eba & egusi', p: 5000 },
+    iyan: { n: 'Pounded yam & efo riro', p: 9000 },
   },
   cost: .4,                       // ingredients for one plate, as a share of its usual price
   phoneFee: PHONE_FEE, takeFee: TAKE_FEE,
-  cap: [60, 120, 200], capUp: [0, 40000, 90000],      // plates the pots hold
-  seat: [1, 1.4, 1.8], seatUp: [0, 25000, 60000],     // benches: more people at once
-  cook: { 6: 8000, 24: 28000 },   // Iya Basira the cook, for 6 or 24 real hours
+  cap: [60, 120, 200], capUp: [0, 200000, 450000],      // plates the pots hold
+  seat: [1, 1.4, 1.8], seatUp: [0, 125000, 300000],     // benches: more people at once
+  cook: { 6: 40000, 24: 140000 },   // Iya Basira the cook, for 6 or 24 real hours
   rate: .5,                       // customers a real minute at an ordinary spot (before time of day, prices and benches)
   maxOwn: MAX_OWN, priceMin: PRICE_MIN, priceMax: PRICE_MAX,
 };
 // the produce market: farmers sell crops to bukas; a buka cooks cheaper with them (2 for 10 plates, 15% instead of 40%)
 export const PRODUCE = {
-  tomato: { n: 'Tomatoes', unit: 'basket', prices: [600, 1000, 1500] },
-  cassava: { n: 'Cassava', unit: 'bag', prices: [600, 800, 1100] },
-  yam: { n: 'Yams', unit: 'tuber', prices: [1100, 1500, 2000] },
+  tomato: { n: 'Tomatoes', unit: 'basket', prices: [3000, 5000, 7500] },
+  cassava: { n: 'Cassava', unit: 'bag', prices: [3000, 4000, 5500] },
+  yam: { n: 'Yams', unit: 'tuber', prices: [5500, 7500, 10000] },
 };
 export const DISH_CROP = { jollof: 'tomato', amala: 'yam', eba: 'cassava', iyan: 'yam' };
 const FARM_COST = .15, PER_TEN = 2, MK_MAX = 5, MK_DAY = 200, MK_AGE = 48 * 3600e3;
 export const BARBER = {
-  price: 80000,
+  price: 800000,
   cuts: {
-    lowcut: { n: 'Low cut', p: 1500 },
-    botako: { n: 'Botako (skin cut)', p: 1000 },
-    fade: { n: 'Fade with a design', p: 2500 },
-    beard: { n: 'Beard trim & line-up', p: 800 },
-    wash: { n: 'Wash, cut & style', p: 3000 },
+    lowcut: { n: 'Low cut', p: 15000 },
+    botako: { n: 'Botako (skin cut)', p: 10000 },
+    fade: { n: 'Fade with a design', p: 25000 },
+    beard: { n: 'Beard trim & line-up', p: 8000 },
+    wash: { n: 'Wash, cut & style', p: 30000 },
   },
-  pack: { n: 30, cost: 6000, cap: 120 },               // supplies: cuts per pack, its price, most you can keep
-  fuel: { litres: 5, cost: 5500, tank: 20, perCut: .12 },   // generator fuel: a 5-litre jerrycan, the tank, litres a cut
-  chair: [1, 1.8], chairUp: [0, 45000],                // a second barber chair
-  ac: [1, 1.15], acUp: [0, 60000],                     // an AC (people like it cool; twice the fuel without light)
-  worker: { 6: 9000, 24: 32000 },  // Barber Sunday, for 6 or 24 real hours
+  pack: { n: 30, cost: 60000, cap: 120 },               // supplies: cuts per pack, its price, most you can keep
+  fuel: { litres: 5, cost: 55000, tank: 20, perCut: .12 },   // generator fuel: a 5-litre jerrycan, the tank, litres a cut
+  chair: [1, 1.8], chairUp: [0, 450000],                // a second barber chair
+  ac: [1, 1.15], acUp: [0, 600000],                     // an AC (people like it cool; twice the fuel without light)
+  worker: { 6: 90000, 24: 320000 },  // Barber Sunday, for 6 or 24 real hours
   rate: .32,
   phoneFee: PHONE_FEE, takeFee: TAKE_FEE, maxOwn: MAX_OWN, priceMin: PRICE_MIN, priceMax: PRICE_MAX,
 };
 export const POS = {
-  price: 60000,
+  price: 600000,
   svc: {
-    withdraw: { n: 'Cash withdrawal', p: 200 },
-    transfer: { n: 'Bank transfer', p: 100 },
-    airtime: { n: 'Airtime & data', p: 50 },
-    bills: { n: 'Pay bills (light, TV)', p: 150 },
+    withdraw: { n: 'Cash withdrawal', p: 2000 },
+    transfer: { n: 'Bank transfer', p: 1000 },
+    airtime: { n: 'Airtime & data', p: 500 },
+    bills: { n: 'Pay bills (light, TV)', p: 1500 },
   },
-  amt: { withdraw: [2000, 20000], transfer: [2000, 30000], airtime: [200, 2000], bills: [2000, 15000] },   // money each customer moves
-  boxCap: 500000,                  // most cash the box holds
-  worker: { 6: 7000, 24: 25000 },  // Mama Nkechi, the attendant
-  pos2: [1, 1.6], pos2Up: [0, 50000],   // a second POS machine
-  sim: [0, 1], simUp: [0, 25000],       // a second network: the network hardly jams
-  send: { pct: .01, min: 100, max: 2000, most: 200000 },   // players sending money to each other here: the agent's fee
-  bankFee: 100, walletFee: 50,
+  amt: { withdraw: [20000, 200000], transfer: [20000, 300000], airtime: [2000, 20000], bills: [20000, 150000] },   // money each customer moves
+  boxCap: 5000000,                  // most cash the box holds
+  worker: { 6: 70000, 24: 250000 },  // Mama Nkechi, the attendant
+  pos2: [1, 1.6], pos2Up: [0, 500000],   // a second POS machine
+  sim: [0, 1], simUp: [0, 250000],       // a second network: the network hardly jams
+  send: { pct: .01, min: 1000, max: 20000, most: 2000000 },   // players sending money to each other here: the agent's fee
+  bankFee: 1000, walletFee: 500,
   rate: .45,
   phoneFee: PHONE_FEE, takeFee: TAKE_FEE, maxOwn: MAX_OWN, priceMin: PRICE_MIN, priceMax: PRICE_MAX,
 };
@@ -176,7 +176,7 @@ const KIND = {
   pos: {
     R: POS, items: POS.svc, helper: POS.worker,
     fresh() { const pr = {}; for (const k in POS.svc) pr[k] = POS.svc[k].p; return { pr, float: 0, wallet: 0, cook: 0, up: { pos2: 0, sim: 0 }, lost: 0 }; },
-    fix(d) { for (const k in POS.svc) if (!(k in d.pr)) d.pr[k] = POS.svc[k].p; d.float = d.float | 0; d.wallet = d.wallet | 0; d.lost = d.lost | 0; d.up = { pos2: 0, sim: 0, ...(d.up || {}) }; },
+    fix(d) { for (const k in POS.svc) if (!(k in d.pr)) d.pr[k] = POS.svc[k].p; d.float = Math.trunc(d.float) || 0; d.wallet = Math.trunc(d.wallet) || 0; d.lost = Math.trunc(d.lost) || 0; d.up = { pos2: 0, sim: 0, ...(d.up || {}) }; },
     ready: (b, t) => network(b.id, t, !!b.d.up.sim) && (b.d.float >= POS.amt.withdraw[0] || b.d.wallet >= POS.amt.airtime[0]),
     has: (b, k) => k === 'withdraw' ? b.d.float >= POS.amt.withdraw[0] : b.d.wallet >= POS.amt[k][0],
     tod(h) { if (h >= 21 || h < 6.5) return .15; if (h < 9) return .9; if (h < 18) return 1.3; return .9; },
@@ -186,13 +186,13 @@ const KIND = {
       if (k === 'withdraw') { const n = Math.min(want, b.d.float); b.d.float -= n; b.d.wallet += n; }
       else { const n = Math.min(want, b.d.wallet, POS.boxCap - b.d.float); b.d.wallet -= n; b.d.float += n; }
     },
-    spent: d => sum(POS.pos2Up.slice(0, d.up.pos2 + 1)) + sum(POS.simUp.slice(0, d.up.sim + 1)) + (d.float | 0) * 2 + (d.wallet | 0) * 2,   // (the cash and the e-money come back in full)
+    spent: d => sum(POS.pos2Up.slice(0, d.up.pos2 + 1)) + sum(POS.simUp.slice(0, d.up.sim + 1)) + (d.float || 0) * 2 + (d.wallet || 0) * 2,   // (the cash and the e-money come back in full)
     mine: (b, t) => ({ float: b.d.float, wallet: b.d.wallet, boxCap: POS.boxCap, net: network(b.id, t, !!b.d.up.sim) }),
     pubExtra: (b, t) => ({ net: network(b.id, t, !!b.d.up.sim) ? 1 : 0, room: b.d.wallet }),
     rules: () => ({ price: POS.price, items: POS.svc, amt: POS.amt, boxCap: POS.boxCap, helper: POS.worker, pos2: POS.pos2, pos2Up: POS.pos2Up, simUp: POS.simUp, send: POS.send, bankFee: POS.bankFee, walletFee: POS.walletFee, phoneFee: PHONE_FEE, takeFee: TAKE_FEE, priceMin: PRICE_MIN, priceMax: PRICE_MAX }),
     act: {
       float(C, b, m, X) {   // put cash from your pocket into the box
-        const n = [20000, 50000, 100000].includes(m.n) ? m.n : 0; if (!n) return;
+        const n = [200000, 500000, 1000000].includes(m.n) ? m.n : 0; if (!n) return;
         if (b.d.float + n > POS.boxCap) return X.err(C, 'The box cannot hold more cash than that.');
         if (!X.spend(C, n, 'pos float ' + b.id)) return X.err(C, 'You don’t have that much cash on you.');
         b.d.float += n; X.touch(b); X.ok(C, `₦${n.toLocaleString('en-NG')} in the cash box.`);
@@ -202,7 +202,7 @@ const KIND = {
         const n = b.d.float; b.d.float = 0; X.touch(b); X.give(C, n, 'pos unfloat ' + b.id); X.ok(C, `You take ₦${n.toLocaleString('en-NG')} from the box.`);
       },
       fund(C, b, m, X) {   // send money from your own account into the POS wallet (for transfers and sends)
-        const n = [20000, 50000, 100000].includes(m.n) ? m.n : 0; if (!n) return;
+        const n = [200000, 500000, 1000000].includes(m.n) ? m.n : 0; if (!n) return;
         if (!X.spend(C, n + POS.walletFee, 'pos fund ' + b.id)) return X.err(C, 'You don\u2019t have that much money.');
         b.d.wallet += n; X.touch(b); X.ok(C, `₦${n.toLocaleString('en-NG')} in the POS wallet (₦${POS.walletFee} charge).`);
       },
@@ -229,7 +229,7 @@ const KIND = {
 function fresh(id) {
   const kind = SITES[id][0];
   return { id, kind, owner: null, oname: '', name: '', till: 0, bought: null, here: 0, dirty: false, pub: '',
-    d: { ...KIND[kind].fresh(), day: { k: '', sold: 0, earned: 0 }, tot: { sold: 0, earned: 0 }, last: [] } };
+    d: { x10: 1, ...KIND[kind].fresh(), day: { k: '', sold: 0, earned: 0 }, tot: { sold: 0, earned: 0 }, last: [] } };
 }
 const defName = (kind, who) => kind === 'barber' ? `${who} Cuts` : kind === 'pos' ? `${who} POS` : `${who}'s Buka`;
 const WORD = { buka: 'buka', barber: 'salon', pos: 'POS stand' };
@@ -240,8 +240,9 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   for (const r of db.bizAll()) {
     const b = B.get(r.id); if (!b) continue;
     let d = null; try { d = JSON.parse(r.data); } catch (e) { d = null; }
+    if (d && !d.x10) { const k = b.kind === 'buka' ? 5 : 10; for (const i in d.pr || {}) d.pr[i] *= k; if (d.float) d.float *= 10; if (d.wallet) d.wallet *= 10; d.x10 = 1; b.dirty = true; }   // the big money: once
     if (d) { b.d = { ...b.d, ...d }; KIND[b.kind].fix(b.d); }
-    Object.assign(b, { owner: r.owner || null, oname: r.oname || '', name: r.name || '', till: r.till | 0, bought: r.bought || null });
+    Object.assign(b, { owner: r.owner || null, oname: r.oname || '', name: r.name || '', till: Math.trunc(r.till) || 0, bought: r.bought || null });
     if (!b.owner) Object.assign(b, fresh(r.id));   // its owner's account is gone: for sale again
   }
 
@@ -453,5 +454,5 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     return { id: b.id, kind: b.kind, owner: b.owner, oname: b.oname, name: b.name };
   }
   const all = () => [...B.values()].map(b => ({ id: b.id, kind: b.kind, owner: b.owner, oname: b.oname, name: b.name, till: b.till }));
-  return { handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
+  return { worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
 }

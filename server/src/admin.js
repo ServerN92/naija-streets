@@ -51,7 +51,7 @@ export function createAdmin({ db, world, token, log = () => {} }) {
   // the owner's actions on one player
   const ACT = {
     cash(u, b) {
-      const n = Math.round(+b.n); if (!(n >= 0) || n > 1e9) throw 'Amount: 0 to 1,000,000,000.';
+      const n = Math.round(+b.n); if (!(n >= 0) || n > 1e13) throw 'Amount: 0 to 10,000,000,000,000.';
       const mode = b.mode === 'take' ? 'take' : b.mode === 'set' ? 'set' : 'give';
       const next = world.setCash(u.id, mode === 'set' ? { set: n, why: 'admin set' } : { delta: mode === 'take' ? -n : n, why: 'admin ' + mode });
       record('cash', u, `${mode} ₦${n.toLocaleString('en-NG')} → ₦${Number(next).toLocaleString('en-NG')}`);

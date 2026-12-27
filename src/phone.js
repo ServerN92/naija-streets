@@ -203,6 +203,7 @@ body.ph-cam #mmWrap,body.ph-cam #phoneBtn,body.ph-cam #touch .tbtns{visibility:h
 /* ---- icons (simple glyphs drawn here) */
 const SV = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS = {
+  rich: ['linear-gradient(180deg,#3a2a08,#120c02)', '#ffd54a', SV('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 10.5H4.8z" fill="#ffd54a" stroke="#ffd54a"/>')],
   phone: ['linear-gradient(180deg,#5cf27a,#21c04a)', '#fff', SV('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="#fff" stroke="none"/>')],
   msg: ['linear-gradient(180deg,#67f07f,#2bc24c)', '#fff', SV('<path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.4 4.7 3.6 6.2L4.8 21l4.2-2.2c.9.2 1.9.3 3 .3 5.5 0 10-3.6 10-8.1S17.5 3 12 3z" fill="#fff" stroke="none"/>')],
   gist: ['linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)', '#fff', SV('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.5 9.5a4 4 0 1 0 .5 3.5h-3.5"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/>')],
@@ -263,14 +264,14 @@ const FOLK = [
 const who = h => FOLK.find(f => f.h === h) || FOLK[0];
 const POSTS = {
   traffic: [['lagos_traffic', 'Hold-up for {road} no be here o 😩 Na one hour I don stand for one place'], ['danfo_sege', 'Agbero don block {road} again. Find another way!'], ['tunde_wey_dey', 'Okada men for {road} dey ride like say dem get two lives 😂'], ['lagos_traffic', '{road}: moving small small. {area} side clear.']],
-  food: [['mamaput_joy', 'Jollof dey my side today with plenty meat 🍛 Come {market} before e finish!', '🍛', 'JOLLOF TODAY'], ['mamaput_joy', 'Amala, ewedu and gbegiri. ₦1,500 only. Na {area} we dey 🥣', '🥣'], ['tunde_wey_dey', 'Who wan chop suya tonight? {area} suya man na correct person 🔥', '🍢']],
+  food: [['mamaput_joy', 'Jollof dey my side today with plenty meat 🍛 Come {market} before e finish!', '🍛', 'JOLLOF TODAY'], ['mamaput_joy', 'Amala, ewedu and gbegiri. ₦4,500 only. Na {area} we dey 🥣', '🥣'], ['tunde_wey_dey', 'Who wan chop suya tonight? {area} suya man na correct person 🔥', '🍢']],
   market: [['aunty_kemi', 'Tomato price for {market} don go up again 😤 ₦{n} for one basket!', '🍅', '₦{n}?!'], ['mushin_gist', '{market} full today. Pickpocket dey o, hold your phone well 👀'], ['aunty_kemi', 'Fresh pepper don land for {market}. Come buy before evening 🌶️', '🌶️']],
   vibes: [['tunde_wey_dey', 'Mushin to the world 🌍'], ['pastor_dele', 'No matter wetin happen today, God dey run Lagos 🙏'], ['ada_lagos_babe', 'Who sabi better hair salon for {area}? 💇🏾‍♀️'], ['idi_oro_boys', 'Football for {area} field 5pm. Bring your boot ⚽', '⚽', 'MATCH 5PM'], ['area_fada', 'Respect yourself for {area}. Na we get this side 💪'], ['chidi_phones', 'New phones don land! iPhone, Samsung, Tecno. {market} shop 12 📱', '📱', 'NEW STOCK']],
   nepa: [['nepa_watch', 'NEPA don take light for {area} again 😤'], ['nepa_watch', 'Light don come for {area}!!! UP NEPA 🙌', '💡'], ['tunde_wey_dey', 'Gen noise full {area}. Person no fit sleep 🔊']],
   rain: [['mushin_gist', 'Rain don start for {area} ☔ Everybody don run enter shade', '🌧️'], ['lagos_traffic', 'Flood don cover part of {road}. Drive slow abeg 🌊']],
-  sun: [['ada_lagos_babe', 'Sun dey hot like oven for Lagos today 🥵'], ['mamaput_joy', 'Cold zobo dey my side ₦300. This heat no be joke 🥤', '🥤']],
+  sun: [['ada_lagos_babe', 'Sun dey hot like oven for Lagos today 🥵'], ['mamaput_joy', 'Cold zobo dey my side ₦1,000. This heat no be joke 🥤', '🥤']],
   night: [['dj_kunle', 'Tonight na tonight!! Club dey burst for {area} 🔥🎧', '🎧', 'TONIGHT'], ['owambe_queen', 'Owambe for {area} this night. Aso ebi na gold 👑', '👑'], ['tunde_wey_dey', 'Lagos no dey sleep. {road} still busy for this night 🌃']],
-  hotel: [['eko_grand', 'Eko Grand Hotel, Ikeja GRA ⭐⭐⭐⭐⭐ Rooms from ₦25,000, suites up to the Presidential. Pool, golf, The Cellar wine bar and VELVET club 🏨', '🏨', 'BOOK NOW']],
+  hotel: [['eko_grand', 'Eko Grand Hotel, Ikeja GRA ⭐⭐⭐⭐⭐ Rooms from ₦250,000, suites up to the Presidential. Pool, golf, The Cellar wine bar and VELVET club 🏨', '🏨', 'BOOK NOW']],
   police: [['mushin_police', 'Report crime: call 112. We dey for you 👮'], ['lagos_traffic', 'Police checkpoint for {road}. Carry your papers 📄']],
 };
 const EVENTS = {
@@ -297,7 +298,7 @@ const CONTACTS = [
   { id: 'chidi', n: 'Chidi (Paddy)', c: '#27ae60', e: '🧑🏾', num: '0806 555 0123', lines: [['Guy! Wetin dey sup?', 'Tonight we dey go club, you dey inside?', 'Oya na, holla me later.'], ['Bros, I dey shop. Customer full ground.', 'Call me back later abeg.']] },
   { id: 'shege', n: 'Oga Shege', c: '#3e2723', e: '🕶️', num: '0909 555 0666', den: true, lines: [['Who be this?', '...', 'Ehen. If you need anything, come my corner for market. No talk too much for phone.']] },
   { id: 'ride', n: 'Oya Ride Help', c: '#f2b705', e: '🚕', num: '0700 OYA RIDE', lines: [['Welcome to Oya Ride. Your ride, our pride.', 'To book ride, open the Oya Ride app for your phone.', 'Thank you for choosing Oya Ride.']] },
-  { id: 'hotel', n: 'Eko Grand Hotel', c: '#6b1f2a', e: '🏨', num: '0201 555 0200', place: 'Eko Grand Hotel', lines: [['Eko Grand Hotel, Ikeja GRA, good day. How may we help you?', 'Rooms from ₦25,000 and suites up to ₦750,000. Pool, golf, spa, wine bar and VELVET club. Come to reception make we book you.', 'Thank you for calling Eko Grand.']] },
+  { id: 'hotel', n: 'Eko Grand Hotel', c: '#6b1f2a', e: '🏨', num: '0201 555 0200', place: 'Eko Grand Hotel', lines: [['Eko Grand Hotel, Ikeja GRA, good day. How may we help you?', 'Rooms from ₦250,000 and suites up to ₦30,000,000. Pool, golf, spa, wine bar and VELVET club. Come to reception make we book you.', 'Thank you for calling Eko Grand.']] },
   { id: 'mech', n: 'Baba Ladipo (Mechanic)', c: '#795548', e: '🔧', num: '0805 555 0177', lines: [['Hello, Baba Ladipo here.', 'If your motor spoil, bring am come Ladipo. I go fix am sharp sharp.', 'Ok bye bye.']] },
   { id: 'police', n: 'Police Emergency', c: '#1a3a6b', e: '👮', num: '112', police: true },
 ];
@@ -344,7 +345,7 @@ export function createPhone(api) {
 
   const APPS = [
     ['hustle', 'My Hustle', () => openApp('hustle')], ['ride', 'Oya Ride', () => openApp('ride')], ['work', 'Oya Work', () => openApp('work')], ['farm', 'Oya Farm', () => openApp('farm')], ['home', 'Naija Home', () => openApp('home')], ['tokunbo', 'Tokunbo', () => openApp('tokunbo')], ['love', 'Love', () => openApp('love')], ['maps', 'Maps', () => { api.openMap(); }], ['photos', 'Photos', () => openApp('photos')],
-    ['wallet', 'Bank', () => openApp('wallet')], ['weather', 'Weather', () => openApp('weather')], ['sos', 'Police', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], ['settings', 'Settings', () => openApp('settings')], ['cbn', 'CBN', () => openApp('cbn')], ['laptop', 'Laptop', () => openApp('laptop')], ['politics', 'Politics', () => openApp('politics')],
+    ['wallet', 'Bank', () => openApp('wallet')], ['rich', 'Rich List', () => openApp('rich', 1)], ['weather', 'Weather', () => openApp('weather')], ['sos', 'Police', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], ['settings', 'Settings', () => openApp('settings')], ['cbn', 'CBN', () => openApp('cbn')], ['laptop', 'Laptop', () => openApp('laptop')], ['politics', 'Politics', () => openApp('politics')],
   ];
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
   const badges = {};
@@ -390,8 +391,25 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList })[k](arg); }
 
+  // the rich list: how much you are worth, your money title and the next one, and the richest people in Lagos
+  function richList(ask) {
+    const d = api.rich(ask), b = frameApp('Rich List'), sh = api.nairaShort; R.view.querySelector('h1').style.color = '#ffd54a';
+    const card = h('div', 'wx-card'); card.style.background = 'linear-gradient(135deg,#4a3508,#17110a)';
+    const tt = h('div', 'mid', d.title.toUpperCase()); tt.style.color = d.col; tt.style.fontWeight = 800; card.append(h('small', null, 'You are worth'), h('div', 'ph-big', sh(d.w)), tt);
+    if (d.next) { const bar = h('div'), f = h('i'); bar.style.cssText = 'height:2.2cqw;border-radius:2cqw;background:rgba(255,255,255,.16);overflow:hidden;margin:2.4cqw 0 1.4cqw'; f.style.cssText = `display:block;height:100%;border-radius:2cqw;background:${d.col};width:${Math.max(2, Math.round(d.next.p * 100))}%`; bar.append(f); card.append(bar, h('small', null, `${sh(d.next.n - d.w)} more and you be ${d.next.t}`)); }
+    else card.append(h('small', null, 'Nobody pass you. You don reach the top!'));
+    b.append(card, h('div', 'iph-note', `Money ${sh(d.cash)} · Houses and cars ${sh(d.prop)}${d.on ? ' · plus your businesses, minus any bank loan' : ''}`));
+    b.append(h('div', 'iph-h', 'Richest in Lagos'));
+    if (!d.on) { b.append(h('div', 'iph-note', 'Sign in to enter the rich list and see who is on top.'), btn('iph-btn', ['Sign in'], () => api.openSignIn())); return; }
+    if (!d.list) { b.append(h('div', 'iph-note', 'Loading…')); return; }
+    if (!d.list.length) { b.append(h('div', 'iph-note', 'No millionaire yet. Be the first!')); return; }
+    const L = h('div', 'iph-list'), bg = ['#c9971c', '#8d97a3', '#a5642f'];
+    d.list.forEach((r, i) => { const row = h('div', 'iph-li'), av = h('div', 'iph-av', String(i + 1)), tx = h('div', 'tx'), t = h('small', null, r.t + (r.on ? ' · online now' : '')); av.style.background = bg[i] || '#33363d'; t.style.color = r.c; t.style.opacity = 1;
+      tx.append(h('b', null, r.n + (r.me ? ' (you)' : '')), t); const w = h('span', 'rt', sh(r.w)); w.style.opacity = 1; w.style.fontWeight = 700; if (r.me) row.style.background = 'rgba(255,213,74,.16)'; row.append(av, tx, w); L.append(row); });
+    b.append(L); if (d.place && !d.list.some(r => r.me)) b.append(h('div', 'iph-note', `You are number ${d.place} in Lagos.`));
+  }
   function rideApp() { const b = frameApp('Oya Ride'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#f2b705'; api.rideUI(); }
   function farmApp() {   // Oya Farm: your beds, animals, store, the pickup, today's prices (the farm itself is in src/farm.js)
     const d = api.farm && api.farm(); const b = frameApp('Oya Farm', { light: true }); R.view.querySelector('h1').style.color = '#2e7d1f';
@@ -528,7 +546,7 @@ export function createPhone(api) {
     const b = frameApp('CBN', { light: true }); R.view.querySelector('h1').style.color = '#0b5d3b';
     const d = api.cbn ? api.cbn() : null, N = api.naira, ago2 = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
     if (!d || !d.signed) { b.append(h('div', 'cb-hero', null), h('div', 'iph-note', 'The Central Bank of Nigeria hires online players only. Sign in to apply for the best-paid job in Lagos.'));
-      b.firstChild.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'Clerk to Governor · up to ₦1,000,000 a shift'));
+      b.firstChild.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'Clerk to Governor · up to ₦10,000,000 a shift'));
       const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Sign in'], () => api.openSignIn && api.openSignIn())); b.append(r); return; }
     const m = d.me; if (!m) { b.append(h('div', 'iph-note', 'Connecting to the CBN…')); return; }
     const hero = h('div', 'cb-hero'), R0 = m.ranks[m.rank], nx = m.ranks[m.rank + 1];
@@ -764,7 +782,7 @@ export function createPhone(api) {
   const BANKS0 = { gidi: { name: 'Gidi Bank', c: '#0f8a4a', c2: '#06512b' }, zobo: { name: 'Zobo Bank', c: '#9b1f4f', c2: '#560c2a' }, agege: { name: 'Agege Trust Bank', c: '#c77d0a', c2: '#6e4204' } };
   const bankOf = k => BK.banks[k] || BANKS0[k] || { name: 'Bank', c: '#0f9b58', c2: '#0b5e3c' };
   const acctFmt = a => a ? a.slice(0, 3) + ' ' + a.slice(3, 6) + ' ' + a.slice(6) : '';
-  const feeOf = (n, same) => same ? 0 : n <= 5000 ? 10 : n <= 50000 ? 25 : 50;
+  const feeOf = (n, same) => same ? 0 : n <= 50000 ? 100 : n <= 500000 ? 250 : 500;
   const bkAlert = (x, msg) => { const b = BK.me ? bankOf(BK.me.bank) : null; sms('bank', b ? b.name : 'Bank', b ? b.c : '#0f9b58', '🏦', msg); };
   const rcRows = (rows) => { const d = h('div', 'bk-rc'); for (const [k, v] of rows) { if (v == null || v === '') continue; const r = h('div'); r.append(h('span', null, k), h('b', null, v)); d.append(r); } return d; };
   function bankMsg(m) {   // what the server says about your account
@@ -810,8 +828,8 @@ export function createPhone(api) {
     card.append(h('div', 'bk-top', bk.name, h('i', null, 'Savings')), h('div', 'ph-big', api.naira(api.cash())), h('small', null, me.name + ' · Available balance'), ac); b.append(card);
     const row = h('div', 'bk-row'); row.append(btn('iph-btn', ['↗ Send money'], () => { BK.f = { acct: '', bank: '', name: null, n: '', note: '' }; BK.view = 'send'; openApp('wallet'); }), btn('iph-btn gray', ['↙ Receive'], () => { BK.view = 'receive'; openApp('wallet'); })); b.append(row);
     loanRows(b);
-    b.append(h('div', 'iph-h', 'EFCC bail')); b.append(h('div', 'iph-note', 'A friend in EFCC custody? Bail is ₦500,000, paid here to the EFCC. Type their player name.'));
-    { const row = h('div', 'bk-row'), inp = h('input'); inp.placeholder = 'Player name'; inp.maxLength = 16; inp.className = 'iph-in'; inp.style.flex = '1.4'; inp.addEventListener('keydown', e => e.stopPropagation()); row.append(inp, btn('iph-btn gray', ['Pay bail'], () => { const n = inp.value.trim(); if (n.length < 3) { phToast('Type the player name.'); return; } if (confirm(`Pay ₦500,000 bail for ${n}?`)) api.yahooBail && api.yahooBail(n); })); b.append(row); }
+    b.append(h('div', 'iph-h', 'EFCC bail')); b.append(h('div', 'iph-note', 'A friend in EFCC custody? Bail is ₦5,000,000, paid here to the EFCC. Type their player name.'));
+    { const row = h('div', 'bk-row'), inp = h('input'); inp.placeholder = 'Player name'; inp.maxLength = 16; inp.className = 'iph-in'; inp.style.flex = '1.4'; inp.addEventListener('keydown', e => e.stopPropagation()); row.append(inp, btn('iph-btn gray', ['Pay bail'], () => { const n = inp.value.trim(); if (n.length < 3) { phToast('Type the player name.'); return; } if (confirm(`Pay ₦5,000,000 bail for ${n}?`)) api.yahooBail && api.yahooBail(n); })); b.append(row); }
     b.append(h('div', 'iph-h', 'Transfers')); if (!BK.hist.length) b.append(h('div', 'iph-note', 'No transfer yet. Send your account number to your guys!'));
     const L = h('div', 'iph-list');
     for (const x of BK.hist.slice(0, 25)) { const r = h('div', 'iph-li'), tx = h('div', 'tx'), inn = x.d > 0; tx.append(h('b', null, (inn ? 'From ' : 'To ') + x.who), h('small', null, `${bankOf(x.bank).name}${x.note ? ' · ' + x.note : ''} · ${ago(x.t)}`));
@@ -823,7 +841,7 @@ export function createPhone(api) {
   function loanRows(b) { const L = BK.loan, R = BK.rules || {}, sizes = R.loan || [100000, 250000, 500000]; b.append(h('div', 'iph-h', 'Loan'));
     if (L) { const late = Date.now() > L.due, d = Math.max(0, Math.ceil((L.due - Date.now()) / 864e5));
       b.append(h('div', 'iph-note', `You owe ${api.naira(L.left)} of ${api.naira(L.total)}. ${Math.round((R.cut || .15) * 100)}% of every job payment goes to the bank. ${late ? '⚠️ Overdue: the collectors take half of what you carry until it is settled.' : `Settle it within ${d} day${d === 1 ? '' : 's'} or the collectors come.`}`));
-      const row = h('div', 'bk-row'); row.append(btn('iph-btn', ['Pay ' + api.naira(Math.min(L.left, 10000))], () => api.bankSend({ a: 'repay', n: Math.min(L.left, 10000) })), btn('iph-btn gray', ['Pay all I have'], () => api.bankSend({ a: 'repay', n: 'all' }))); b.append(row); return; }
+      const row = h('div', 'bk-row'); row.append(btn('iph-btn', ['Pay ' + api.naira(Math.min(L.left, 100000))], () => api.bankSend({ a: 'repay', n: Math.min(L.left, 100000) })), btn('iph-btn gray', ['Pay all I have'], () => api.bankSend({ a: 'repay', n: 'all' }))); b.append(row); return; }
     b.append(h('div', 'iph-note', `Need a motor now? The bank lends ${sizes.map(n => api.naira(n)).join(', ')} at ${Math.round((R.rate || .2) * 100)}% interest. You pay back from your work (${Math.round((R.cut || .15) * 100)}% of every job payment), or any time here. Miss it for 7 days and the collectors come.`));
     const row = h('div', 'bk-row'); for (const n of sizes) row.append(btn('iph-btn gray', ['Borrow ' + api.naira(n)], () => { if (confirm(`Borrow ${api.naira(n)}? You will owe ${api.naira(Math.round(n * (1 + (R.rate || .2))))}, paid from your work.`)) api.bankSend({ a: 'loan', n }); })); b.append(row); }
   function localTx(b) { b.append(h('div', 'iph-h', 'Recent')); if (!S.tx.length) b.append(h('div', 'iph-note', 'No transaction yet.')); const L = h('div', 'iph-list');
@@ -853,10 +871,10 @@ export function createPhone(api) {
     const bs = h('div', 'bk-banks'); for (const k of Object.keys(BK.banks).length ? Object.keys(BK.banks) : Object.keys(BANKS0)) { const B = bankOf(k), x = btn(f.bank === k ? 'on' : '', [B.name], () => { if (f.bank === k) return; f.bank = k; f.err = ''; ask(); openApp('wallet'); }); if (f.bank === k) x.style.background = B.c; bs.append(x); }
     b.append(bs, nm, h('div', 'iph-h', 'Amount'));
     const mi = h('input', 'iph-in'); mi.inputMode = 'numeric'; mi.placeholder = '₦ how much'; mi.value = n ? n.toLocaleString('en-NG') : ''; mi.addEventListener('keydown', e => e.stopPropagation());
-    const feeL = h('div', 'bk-fee', f.bank ? (fee ? `Fee ${api.naira(fee)} (another bank)` : 'No fee (same bank)') : 'Same bank: no fee. Another bank: ₦10 to ₦50.');
+    const feeL = h('div', 'bk-fee', f.bank ? (fee ? `Fee ${api.naira(fee)} (another bank)` : 'No fee (same bank)') : 'Same bank: no fee. Another bank: ₦100 to ₦500.');
     mi.addEventListener('input', () => { const v = parseInt(mi.value.replace(/\D/g, ''), 10) || 0; f.n = v ? String(v) : ''; f.err = ''; const fe = f.bank ? feeOf(v, f.bank === me.bank) : 0; feeL.textContent = f.bank ? (fe ? `Fee ${api.naira(fe)} (another bank)` : 'No fee (same bank)') : feeL.textContent; });
     mi.addEventListener('change', () => { const v = parseInt(mi.value.replace(/\D/g, ''), 10) || 0; mi.value = v ? v.toLocaleString('en-NG') : ''; });
-    const qk = h('div', 'iph-chips'); [1000, 5000, 10000, 50000].forEach(v => qk.append(btn('', [api.naira(v)], () => { f.n = String(v); f.err = ''; openApp('wallet'); })));
+    const qk = h('div', 'iph-chips'); [10000, 50000, 100000, 1000000].forEach(v => qk.append(btn('', [api.naira(v)], () => { f.n = String(v); f.err = ''; openApp('wallet'); })));
     b.append(mi, qk, feeL, h('div', 'iph-h', 'Narration (optional)'));
     const ni = h('input', 'iph-in'); ni.maxLength = 40; ni.placeholder = 'e.g. for food'; ni.value = f.note || ''; ni.addEventListener('keydown', e => e.stopPropagation()); ni.addEventListener('input', () => { f.note = ni.value; });
     b.append(ni);
@@ -883,6 +901,7 @@ export function createPhone(api) {
   // ---------------------------------------------------------------- what the game tells the phone
   let cashQ = 0, cashT = null, cashW = '';
   function event(kind, d = {}) {
+    if (kind === 'rich') { if (R.app === 'rich') richList(); return; }
     if (kind === 'cash') { const t = { d: d.d, t: Date.now(), w: d.why || api.where() }; S.tx.unshift(t); if (S.tx.length > 40) S.tx.length = 40; save(); cashQ += d.d; cashW = t.w; clearTimeout(cashT);
       cashT = setTimeout(() => { if (Math.abs(cashQ) >= 100) bkAlert(null, `${cashQ > 0 ? 'Credit' : 'Debit'} Alert! Acct: ••${BK.me ? BK.me.acct.slice(-4) : '4521'}\nAmt: ${api.naira(Math.abs(cashQ))}\nDesc: ${cashW}\nBal: ${api.naira(api.cash())}`); cashQ = 0; }, 2500); if (R.app === 'wallet' && (BK.view === 'home' || !BK.me)) openApp('wallet'); refreshHome(); return; }
     if (kind === 'bank') { bankMsg(d); return; }

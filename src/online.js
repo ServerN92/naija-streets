@@ -7,7 +7,7 @@
    The server is server/ (Fly.io). The game passes in `api` (its own functions); this file runs the line to the
    server, the sign-in panel, the chat, and draws the other players. Not signed in: nothing changes, nothing is sent. */
 
-const PROTO = 1;
+const PROTO = 2;
 const KEY = 'naija-online', GUEST_CASH = 'naija-cash-guest';
 const SEND_MS = 100, DELAY = .2;           // our position ten times a second; the others drawn 0.2 s behind, smoothly
 const TAG_FAR = 80, CHAT_MAX = 40;
@@ -82,6 +82,7 @@ export function createOnline(api) {
       case 'romme': case 'romask': case 'romok': case 'rompart': case 'romno': case 'romend': case 'kissfx': api.rom && api.rom(m); break;
       case 'polme': api.pol && api.pol(m); break;
       case 'yhme': case 'yhgrad': case 'yhcash': case 'yhcaught': case 'yhbail': case 'yhdrop': api.yahoo && api.yahoo(m); break;
+      case 'rme': case 'rnew': case 'rls': api.rich && api.rich(m); break;
       case 'note': api.toast(m.m, 4); break;
       case 'vs': case 'vsin': case 'vsout': case 'vsknock': case 'vsno': case 'vsparty': case 'vslook': api.visit && api.visit(m); break;
       case 'oga': api.toast(`Your oga ${m.n} collect ₦${(+m.c || 0).toLocaleString('en-NG')} settlement from your work. Rise, and you go be oga too.`, 3.6); if (api.ogaNews) api.ogaNews(m, false); break;
@@ -102,10 +103,10 @@ export function createOnline(api) {
     if (!S.me && !(saved && saved.tok)) keepGuest();     // what you had as a guest waits for when you sign out
     S.me = { id: m.id, name: m.name, email: m.email || '' }; S.st = 'in'; S.busy = false; S.kicked = false; if (m.n) S.n = m.n; cnt(m);
     save({ tok: m.tok, name: m.name });
-    S.srv = m.cash | 0;
+    S.srv = Math.max(0, Math.trunc(+m.cash) || 0);   // (not | 0: past ₦2.1bn that gives a wrong number)
     for (const p of S.cpend) send({ t: '$', d: p.d, s: p.s, e: S.ep, ...(p.j ? { j: p.j } : {}) });   // money made while the line was down
     showCash();
-    S.look = ''; S.last = null; lookTick();
+    S.look = ''; S.last = null; S.prop = -1; lookTick();
     if (api.lifeIn) api.lifeIn(m.life || null, m.uid);   // where you sleep, your rent, your clothes: the account's own
     const want = S.wantLive; S.wantLive = false;
     if (S.solo) { S.solo = false; S.me = null; send({ t: 'out' }); return; }   // they chose Solo Hustle while this was on its way
@@ -152,9 +153,9 @@ export function createOnline(api) {
   }
   function joined(j) {
     let R = RS.get(j.i);
-    if (!R) { R = { id: j.i, n: j.n, c: j.c, f: j.f | 0, k: Number.isInteger(j.k) ? j.k : -1, h: j.h || '', z: j.z || '', g: j.g, b: j.b || '', w: j.w | 0, rk: j.rk | 0, jb: j.jb || '', sm: j.sm | 0, pt: j.pt || '', po: j.po || '', buf: [], root: null, cast: null, mixer: null, acts: {}, cur: null, cn: '', q: -1, d: 1e9, oy: 0, acc: 0, car: null, ck: '', seat: false, tag: null, bub: null, bubT: 0, slot: RS.size }; RS.set(j.i, R); R.tag = tagSprite(j.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); scene.add(R.tag); }
-    else { const k = Number.isInteger(j.k) ? j.k : -1, changed = R.c !== j.c || R.f !== (j.f | 0) || R.k !== k || R.z !== (j.z || ''), retag = R.w !== (j.w | 0) || R.b !== (j.b || '') || R.rk !== (j.rk | 0) || R.jb !== (j.jb || '') || R.pt !== (j.pt || '') || R.po !== (j.po || ''); R.rk = j.rk | 0; R.jb = j.jb || ''; R.pt = j.pt || ''; R.po = j.po || ''; R.sm = j.sm | 0; R.n = j.n; R.c = j.c; R.f = j.f | 0; R.k = k; R.z = j.z || ''; R.g = j.g; R.b = j.b || ''; R.w = j.w | 0; const nh = j.h || ''; if (changed) dropBody(R); else if (nh !== R.h && R.inner && api.hair) { R.h = nh; api.hair(R.inner, R.c, nh); } R.h = nh;
-      if (retag && R.tag) { const vis = R.tag.visible, pos = R.tag.position.clone(); R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); R.tag.position.copy(pos); R.tag.visible = vis; scene.add(R.tag); } }
+    if (!R) { R = { id: j.i, n: j.n, c: j.c, f: j.f | 0, k: Number.isInteger(j.k) ? j.k : -1, h: j.h || '', z: j.z || '', g: j.g, b: j.b || '', w: j.w | 0, rk: j.rk | 0, jb: j.jb || '', sm: j.sm | 0, pt: j.pt || '', po: j.po || '', rt: j.rt | 0, buf: [], root: null, cast: null, mixer: null, acts: {}, cur: null, cn: '', q: -1, d: 1e9, oy: 0, acc: 0, car: null, ck: '', seat: false, tag: null, bub: null, bubT: 0, slot: RS.size }; RS.set(j.i, R); R.tag = tagSprite(j.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt); scene.add(R.tag); }
+    else { const k = Number.isInteger(j.k) ? j.k : -1, changed = R.c !== j.c || R.f !== (j.f | 0) || R.k !== k || R.z !== (j.z || ''), retag = R.w !== (j.w | 0) || R.b !== (j.b || '') || R.rk !== (j.rk | 0) || R.jb !== (j.jb || '') || R.pt !== (j.pt || '') || R.po !== (j.po || '') || R.rt !== (j.rt | 0); R.rt = j.rt | 0; R.rk = j.rk | 0; R.jb = j.jb || ''; R.pt = j.pt || ''; R.po = j.po || ''; R.sm = j.sm | 0; R.n = j.n; R.c = j.c; R.f = j.f | 0; R.k = k; R.z = j.z || ''; R.g = j.g; R.b = j.b || ''; R.w = j.w | 0; const nh = j.h || ''; if (changed) dropBody(R); else if (nh !== R.h && R.inner && api.hair) { R.h = nh; api.hair(R.inner, R.c, nh); } R.h = nh;
+      if (retag && R.tag) { const vis = R.tag.visible, pos = R.tag.position.clone(); R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt); R.tag.position.copy(pos); R.tag.visible = vis; scene.add(R.tag); } }
     if (!R.root) makeBody(R);
   }
   function heardPos(R, p, now) {
@@ -269,19 +270,20 @@ export function createOnline(api) {
   }
   // the name over a player: the big rank medal, the name beside it, and under it the rank's own title in its own colour
   // (then an oga's job title). The edge says who they are: bright green a friend, blue the police on duty, green a park chairman, red wanted.
-  function tagSprite(name0, stars = 0, badge = '', rk = 0, jb = '', pt = '', po = '', gd = 'm') {   // pt: they have a partner (a pink heart); po: a political title in front
+  function tagSprite(name0, stars = 0, badge = '', rk = 0, jb = '', pt = '', po = '', gd = 'm', rt = 0) {   // rt: the money title (from Millionaire up)   // pt: they have a partner (a pink heart); po: a political title in front
     const name = po ? `${po} ${name0}` : name0, cv = document.createElement('canvas'), g = cv.getContext('2d'), K = 1.5, H = 92, med = MEDAL[rk | 0], hasM = !!(med && med.complete && med.naturalWidth), MS = hasM ? 88 : 0;
-    const [rn, rc] = api.rankInfo ? api.rankInfo(rk | 0, gd) : ['', '#F2B705'], jt = jb && api.jobLabel ? api.jobLabel(jb) : '', st = stars > 0 ? '★'.repeat(Math.min(5, stars)) : '', fr = isFr(name0);
+    const [rn, rc] = api.rankInfo ? api.rankInfo(rk | 0, gd) : ['', '#F2B705'], jt = jb && api.jobLabel ? api.jobLabel(jb) : '', rich = rt > 0 && api.richTitle ? api.richTitle(rt) : null, st = stars > 0 ? '★'.repeat(Math.min(5, stars)) : '', fr = isFr(name0);
     const F1 = `800 40px ${FONT}`, F2 = `800 22px ${FONT}`; g.font = F1; const nw = Math.ceil(g.measureText(name).width), sw = st ? Math.ceil(g.measureText(st).width * .8) + 8 : 0, hw = pt ? 34 : 0;
-    g.font = F2; const T2 = rn.toUpperCase(), r1 = Math.ceil(g.measureText(T2).width + T2.length * 1.2), r2 = jt ? Math.ceil(g.measureText('  ' + jt).width) : 0, tx = MS ? MS - 6 : 16, w = Math.ceil(tx + 10 + Math.max(nw + hw + sw, r1 + r2) + 20);
+    g.font = F2; const T2 = rn.toUpperCase(), r1 = Math.ceil(g.measureText(T2).width + T2.length * 1.2), r2 = jt ? Math.ceil(g.measureText('  ' + jt).width) : 0, RT = rich ? rich[0].toUpperCase() : '', r3 = rich ? Math.ceil(g.measureText(RT).width) + 26 : 0, tx = MS ? MS - 6 : 16, w = Math.ceil(tx + 10 + Math.max(nw + hw + sw, r1 + r2 + r3) + 20);
     cv.width = Math.ceil(w * K); cv.height = Math.ceil(H * K); g.scale(K, K);
     const x0 = MS ? MS * .45 : 2, bg = g.createLinearGradient(x0, 0, w, 0), red = stars > 0; bg.addColorStop(0, red ? 'rgba(88,10,10,.9)' : 'rgba(10,12,17,.86)'); bg.addColorStop(1, red ? 'rgba(88,10,10,.62)' : 'rgba(10,12,17,.5)');
     g.fillStyle = bg; rr(g, x0, 12, w - x0 - 3, 68, 20); g.fill();
     const edge = red ? '#ff4a3a' : badge === 'p' ? '#4c7dff' : badge === 'c' ? '#1d9a56' : fr ? '#3ddc84' : rc; g.lineWidth = fr || badge || red ? 4 : 2; g.globalAlpha = fr || badge || red ? 1 : .55; g.strokeStyle = edge; g.stroke(); g.globalAlpha = 1;
     if (hasM) g.drawImage(med, 0, (H - MS) / 2, MS, MS);
     g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; let x = tx + 10; const tt = (t, x, y, f, c, lw) => { g.font = f; g.lineWidth = lw; g.strokeStyle = 'rgba(0,0,0,.75)'; g.strokeText(t, x, y); g.fillStyle = c; g.fillText(t, x, y); };
-    tt(name, x, 48, F1, '#FFFFFF', 5); x += nw; if (pt) { heart(g, x + 19, 34, 13); x += hw; } if (st) tt(st, x + 6, 46, `800 32px ${FONT}`, '#ffb020', 4);
-    x = tx + 10; g.font = F2; for (const ch of T2) { tt(ch, x, 71, F2, rc, 4); x += g.measureText(ch).width + 1.2; } if (jt) tt('  ' + jt, x, 71, F2, '#F7EFDF', 4);
+    tt(name, x, 48, F1, rt >= 3 ? '#FFE28A' : '#FFFFFF', 5); x += nw; if (pt) { heart(g, x + 19, 34, 13); x += hw; } if (st) tt(st, x + 6, 46, `800 32px ${FONT}`, '#ffb020', 4);
+    x = tx + 10; g.font = F2; for (const ch of T2) { tt(ch, x, 71, F2, rc, 4); x += g.measureText(ch).width + 1.2; } if (jt) { tt('  ' + jt, x, 71, F2, '#F7EFDF', 4); x += r2; }
+    if (rich) { g.fillStyle = rich[1]; rr(g, x + 10, 52, r3 - 12, 24, 12); g.fill(); g.font = F2; g.fillStyle = '#14100a'; g.fillText(RT, x + 17, 71.5); }
     const sp = spriteOf(cv, .58 * TS); sp.userData.medal = hasM; sp.userData.mx = MS / 2 / w; sp.userData.ms = Math.max(MS, 1) / H; return sp;
   }
   function bubbleSprite(text) {
@@ -322,7 +324,7 @@ export function createOnline(api) {
   function seatOf(host, id, type) { const F = seatsFor(type), L = ridersOf(host); let k = L.indexOf(id); if (k < 0) k = L.filter(x => x < id).length; return k < F.length ? F[k] : -1; }
   function frame(dt) {
     const now = performance.now();
-    if (S.me && api.started()) { sendTick(now); if ((lookT += dt) > 1) { lookT = 0; lookTick(); } }
+    if (S.me && api.started()) { sendTick(now); if ((lookT += dt) > 1) { lookT = 0; lookTick(); const p = api.property ? api.property() : -1; if (p >= 0 && p !== S.prop && send({ t: 'rich', a: 'own', p })) S.prop = p; } }
     if (S.panel && S.me && (frameN % 90) === 0) frUI();
     if (!RS.size) { frameN++; return; }
     frameN++; const t = now / 1000, cam = camera.position, maxB = api.maxBodies(), inside = api.inside();
@@ -377,7 +379,7 @@ export function createOnline(api) {
       if (R.mixer) { R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { R.mixer.update(R.acc); R.acc = 0; } }
       // the name, the same size on screen near or far
       const tagOn = R.d < TAG_FAR && (fr || !inside || (nb <= 5 && R.d < 9)), sc = clamp(R.d / 11, .34, 5);   // in a full room: your friends' names and the nearest few
-      if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g); R.tag.visible = vis; scene.add(R.tag); }
+      if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt); R.tag.visible = vis; scene.add(R.tag); }
       R.tag.visible = tagOn; if (tagOn) { if (up) topY += up * R.tag.userData.h * sc * 1.02; R.tag.position.set(s.x, topY, s.z); R.tag.scale.set(R.tag.userData.w * sc, R.tag.userData.h * sc, 1); }
       // they smell (their bath bar is full): the dirt on their skin and clothes, for everybody near to see
       { const on = !!R.sm && R.d < 45 && R.root && R.root.visible && !s.v; if (on && !R.stk && api.stink) R.stk = api.stink(); if (R.stk) R.stk.update(s.x, s.y, s.z, dt, on, R.root); }

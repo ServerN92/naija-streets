@@ -16,7 +16,7 @@ function setup() {
 }
 
 test('blows land only close and in front, the one hit is told, a knock-out takes 10% of the pocket, then protection', () => {
-  const T = setup(), kola = T.mk('Kola', 500, 0, 0, 0), ada = T.mk('Ada', 20000, 0, 1.2);   // Ada right in front of Kola (he faces +z)
+  const T = setup(), kola = T.mk('Kola', 5000, 0, 0, 0), ada = T.mk('Ada', 200000, 0, 1.2);   // Ada right in front of Kola (he faces +z)
   T.pvp.hello(kola); T.pvp.hello(ada);
   T.pvp.hit(kola, { i: ada.p.id, k: 'jab' }); assert.match(T.last('Kola', 'pvno').m, /just came online/);
   T.adv(PVP.fresh + 1000);
@@ -30,14 +30,14 @@ test('blows land only close and in front, the one hit is told, a knock-out takes
   ada.p.z = 4.2; T.adv(500); T.pvp.hit(kola, { i: ada.p.id, k: 'drop_kick' }); assert.equal(T.last('Ada', 'hurt').k, 'drop_kick');
   ada.p.z = 1.2;
   for (let i = 0; i < 12 && !T.last('Ada', 'pko'); i++) { T.adv(400); T.pvp.hit(kola, { i: ada.p.id, k: 'kick' }); }
-  const ko = T.last('Ada', 'pko'); assert.ok(ko); assert.equal(ko.took, 2000); assert.equal(ada.cash, 18000); assert.equal(kola.cash, 2500);
+  const ko = T.last('Ada', 'pko'); assert.ok(ko); assert.equal(ko.took, 20000); assert.equal(ada.cash, 180000); assert.equal(kola.cash, 25000);
   assert.equal(T.last('Kola', 'pkowin').n, 'Ada'); assert.deepEqual(T.kos, [['Kola', 'Ada']]);
   T.adv(PVP.ko + 500); T.pvp.hit(kola, { i: ada.p.id, k: 'jab' }); assert.match(T.last('Kola', 'pvno').m, /don fall already/);
-  // Ada fights back: Kola had thrown blows, so he has no protection; she takes 10% of his ₦2,500
+  // Ada fights back: Kola had thrown blows, so he has no protection; she takes 10% of his ₦25,000
   T.pvp.hit(ada, { i: kola.p.id, k: 'heavy' }); assert.ok(!T.last('Kola', 'hurt'), 'she faces away from him');
   ada.p.r = Math.PI;
   for (let i = 0; i < 14 && !T.last('Kola', 'pko'); i++) { T.adv(400); T.pvp.hit(ada, { i: kola.p.id, k: 'heavy' }); }
-  assert.equal(T.last('Kola', 'pko').took, Math.min(2000, Math.round(2500 * .1 / 50) * 50));
+  assert.equal(T.last('Kola', 'pko').took, Math.min(20000, Math.round(25000 * .1 / 50) * 50));
 });
 
 test('damage wears off when nobody hits you for a while', () => {

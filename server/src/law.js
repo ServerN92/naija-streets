@@ -11,9 +11,9 @@
 // duty for a day and gets the stars himself. Officers on duty do not take anybody's pocket money.
 export const LAW = {
   koStars: 1, copKoStars: 2, copHitStars: 1, badCopStars: 2, max: 5, decay: 150e3,
-  reward: { srv: 5000, local: 1500 }, rewardCap: 25000, dayCap: 80000, pairCool: 30 * 60e3,
+  reward: { srv: 50000, local: 15000 }, rewardCap: 250000, dayCap: 800000, pairCool: 30 * 60e3,
   arrestR: 3.2, cuffWin: 12e3, surrender: 12e3, dutyMaxStars: 1, ban: 24 * 3600e3,
-  settle: { min: 2000, max: 50000, wait: 25e3, near: 7, caught: .1, ban: 12 * 3600e3 },   // a wanted player settles an officer: X-Squad catches 1 in 10
+  settle: { min: 20000, max: 500000, wait: 25e3, near: 7, caught: .1, ban: 12 * 3600e3 },   // a wanted player settles an officer: X-Squad catches 1 in 10
   ranks: [[0, 'Constable'], [3, 'Corporal'], [10, 'Sergeant'], [25, 'Inspector'], [60, 'ASP'], [120, 'CSP']],
 };
 const dayKey = t => new Date(t + 3600e3).toISOString().slice(0, 10);
