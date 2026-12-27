@@ -3287,13 +3287,14 @@ function seatHuman(seat,police,cast){ const root=new THREE.Group(); root.rotatio
 const WINDOW_MAT=new THREE.MeshStandardMaterial({color:0x0b1416,roughness:.08,metalness:.2,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide});   // vehicle windows you can see through
 // our own cars come in white: each one gets its own colour, only where the red of the roughness picture says "paint"
 const TINT={sedan:1,okada:1,car2:1,benz:1,v_accord:1,v_v190:1,v_rolls:1}, TINT_MATS=new Map();
-const PAINTKEY={v_f40:[254,2,2],v_gwagon:[38,38,38],v_urus:[238,202,34],v_sclass:[62,70,86],v_rangerover:[126,130,134],v_landcruiser:[254,2,2]};
+const PAINTKEY={v_f40:[254,2,2],v_gwagon:[38,38,38],v_urus:[238,202,34],v_sclass:[62,70,86],v_rangerover:[126,130,134],v_landcruiser:[254,2,2],v_corolla:[207,208,212,.012,.03],v_camry:[63,63,65,.008,.016],v_hilux:[231,231,231]};   // [the paint's colour in the picture, and how near to it still counts as paint]
 const LUXC={v_f40:['#c4101a','#f2b705','#0d0e10','#eeeeea','#e8590c','#1446a0','#1d7a3a'],v_urus:['#f0c419','#f1f1ee','#0f1012','#e8590c','#5b2a86','#6fae1f','#1450b4'],v_gwagon:['#141517','#f1f1ee','#4a5638','#16264a','#6d0f1a','#a9adb1','#b8a888','#1d3a34'],
-  v_sclass:['#0f1012','#f1f1ee','#9aa0a6','#1b2a49','#4a0d15'],v_rangerover:['#0f1012','#f1f1ee','#7f858a','#1f3a2c','#6d0f1a','#b7a890'],v_landcruiser:['#f1f1ee','#0f1012','#b9bdc0','#6b6250','#6d0f1a'],v_rolls:['#0f1012','#f1f1ee','#2a1b4a','#8d939a','#4a0d15'],benz:['#111214','#111214','#f1f1ee','#8d939a','#1b2a49','#6d0f1a']};
+  v_sclass:['#0f1012','#f1f1ee','#9aa0a6','#1b2a49','#4a0d15'],v_rangerover:['#0f1012','#f1f1ee','#7f858a','#1f3a2c','#6d0f1a','#b7a890'],v_landcruiser:['#f1f1ee','#0f1012','#b9bdc0','#6b6250','#6d0f1a'],v_rolls:['#0f1012','#f1f1ee','#2a1b4a','#8d939a','#4a0d15'],benz:['#111214','#111214','#f1f1ee','#8d939a','#1b2a49','#6d0f1a'],
+  v_corolla:['#c4c8cc','#f1f1ee','#111214','#7a0f12','#1d3557'],v_camry:['#111214','#c4c8cc','#7a0f12','#3a2a1e'],v_hilux:['#f1f1ee','#8d939a','#111214','#2b4b3a']};
 const carCol=t=>mpick(LUXC[t]||CAR_COLORS);
 function keyMat(t,m,color){ if(!m||!m.map||!color||!/^#/.test(color)) return m; const k='P'+t+m.uuid+color; let q=TINT_MATS.get(k); if(q) return q; const c=new THREE.Color(color), K=PAINTKEY[t]; q=m.clone();
-  q.onBeforeCompile=sh=>{ sh.uniforms.uTint={value:c}; sh.uniforms.uKey={value:new THREE.Vector3(K[0]/255,K[1]/255,K[2]/255)}; sh.fragmentShader='uniform vec3 uTint; uniform vec3 uKey; float pK=0.;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-    { vec3 tc=texture2D(map,vMapUv).rgb, sr=mix(tc*12.92,pow(max(tc,vec3(.0001)),vec3(.41666))*1.055-.055,step(.0031308,tc)); pK=1.-smoothstep(.045,.1,distance(sr,uKey)); diffuseColor.rgb=mix(diffuseColor.rgb,uTint,pK); }`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.27,pK);'); };
+  q.onBeforeCompile=sh=>{ sh.uniforms.uTint={value:c}; sh.uniforms.uKey={value:new THREE.Vector3(K[0]/255,K[1]/255,K[2]/255)}; sh.uniforms.uNear={value:new THREE.Vector2(K[3]||.045,K[4]||.1)}; sh.fragmentShader='uniform vec3 uTint; uniform vec3 uKey; uniform vec2 uNear; float pK=0.;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    { vec3 tc=texture2D(map,vMapUv).rgb, sr=mix(tc*12.92,pow(max(tc,vec3(.0001)),vec3(.41666))*1.055-.055,step(.0031308,tc)); pK=1.-smoothstep(uNear.x,uNear.y,distance(sr,uKey)); diffuseColor.rgb=mix(diffuseColor.rgb,uTint,pK); }`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.27,pK);'); };
   q.customProgramCacheKey=()=>'carkey'; TINT_MATS.set(k,q); return q; }
 function tintMat(t,m,color){ if(PAINTKEY[t]) return keyMat(t,m,color); if(!TINT[t]||!m||!m.roughnessMap||!color) return m; const k=t+m.uuid+color; let q=TINT_MATS.get(k); if(q) return q; const c=new THREE.Color(color);
   q=m.clone(); q.onBeforeCompile=sh=>{ sh.uniforms.uTint={value:c}; sh.fragmentShader='uniform vec3 uTint;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=mix(vec3(1.),uTint,smoothstep(.3,.7,texture2D(roughnessMap,vRoughnessMapUv).r));'); };
@@ -3322,7 +3323,7 @@ function makeCar(type,color,empty=false,skin=null){ fitSeats(type,skin&&MODELS[s
   return {g,wheels,def:D,type}; }
 const CAR_COLORS=['#111214','#f1f1ee','#8d939a','#1d3557','#7a0f12','#2b4b3a','#c4c8cc','#3a2a1e','#0f4c81','#b0b6bb'];
 const vehicles=[];
-function newVehicle(type,color,empty=false,skinK=null){ const want=!MODELS[type]&&NEWV_K[type]?type:null; const skin=skinK&&MODELS[skinK]?skinK:type==='police'?(()=>{ const r=MR(); return MODELS.policevan&&r<.35?'policevan':MODELS.policehilux&&r<.8?'policehilux':null; })():null; if(!MODELS[type]) type=NEWV_K[type]?(NEWV_K[type].s==='truck'||NEWV_K[type].s==='van'?'suv':'sedan'):({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; const c=makeCar(type,color,empty,skin); scene.add(c.g); const v={c,type,color,want,x:0,z:0,y:0,h:0,speed:0,ai:null,parked:true,bob:0,bobV:0,pitch:0,steerVis:0,lastH:0,lean:0,phCool:0}; vehicles.push(v); return v; }
+function newVehicle(type,color,empty=false,skinK=null){ const want=!MODELS[type]&&(NEWV_K[type]||type==='car2'||type==='benz')?type:null; const skin=skinK&&MODELS[skinK]?skinK:type==='police'?(()=>{ const r=MR(); return MODELS.policevan&&r<.35?'policevan':MODELS.policehilux&&r<.8?'policehilux':null; })():null; if(!MODELS[type]) type=NEWV_K[type]?(NEWV_K[type].s==='truck'||NEWV_K[type].s==='van'?'suv':'sedan'):({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; const c=makeCar(type,color,empty,skin); scene.add(c.g); const v={c,type,color,want,x:0,z:0,y:0,h:0,speed:0,ai:null,parked:true,bob:0,bobV:0,pitch:0,steerVis:0,lastH:0,lean:0,phCool:0}; vehicles.push(v); return v; }
 function laneOff(a,b){ const e=edgeOf(a.i,b.i); if(!e) return 1.5; if(e.ow) return e.w>=8?e.w*.2:0; return e.hw>=10?4.6:e.hw*.45; }
 function lineSeg(ia,ib){ const a=nodes[ia],b=nodes[ib],dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz)||.1,fx=dx/L,fz=dz/L,rx=-fz,rz=fx,off=laneOff(a,b),sa=Math.min(a.deg>=3?a.r+1.2:1.2,L*.45),sb=Math.min(b.deg>=3?b.r+1.2:1.2,L*.45);
   const p0={x:a.x+fx*sa+rx*off,z:a.z+fz*sa+rz*off}, p2={x:b.x-fx*sb+rx*off,z:b.z-fz*sb+rz*off}; return {k:0,p0,p2,len:Math.max(.1,Math.hypot(p2.x-p0.x,p2.z-p0.z)),fx,fz,rx,rz,off}; }
@@ -3364,12 +3365,12 @@ let mySkate=null;
 const LATE_MIX={car2:.1,benz:.035,tanker:.045,bike2:.04,sbike:.025}, LATE={want:{},t:0,started:false};
 async function loadLate(){ if(LATE.started) return; LATE.started=true;
   for(const e of Object.entries(LATE_FILES)){ if(MODELS[e[0]]) continue; try{ const [k,out]=await loadModelEntry(e); MODELS[k]=out; lateReady(k); }catch(err){ console.warn('late model',e[0],err); } await new Promise(r=>setTimeout(r,400)); } }
-function lateReady(k){ newvReady(k); for(const f of (MODEL_WAIT[k]||[])) try{ f(MODELS[k]); }catch(e){ console.warn('whenModel',k,e); } delete MODEL_WAIT[k]; for(const v of vehicles) if(v.want===k){ retype(v,k); v.want=null; }   // your own car bought before its model came in
+function lateReady(k){ newvReady(k); for(const f of (MODEL_WAIT[k]||[])) try{ f(MODELS[k]); }catch(e){ console.warn('whenModel',k,e); } delete MODEL_WAIT[k]; for(const v of vehicles) if(v.want===k){ retype(v,k,v.color); v.want=null; }   // your own car bought before its model came in
   if(k==='skate'){ const atFlat=homeNow()==='flat', rx=atFlat?-APT.nz:HOME_SD[0], rz=atFlat?APT.nx:HOME_SD[1], p=atFlat?{x:APT.front.x+rx*3.2-APT.nx*.3,z:APT.front.z+rz*3.2-APT.nz*.3}:nearHome(1.3); mySkate=newVehicle('skate','#ffffff',true); Object.assign(mySkate,{x:p.x,z:p.z,y:0,h:Math.atan2(-rz,rx),keep:1}); return; }   // by your door
   if(k==='benz'&&HOTEL_SITE){ const q=kerbSpot(HOTEL_SITE.door.x-6,HOTEL_SITE.door.z,6,e=>e.c<9); if(q&&!vehicles.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<6)){ const v=newVehicle('benz','#111214',true); Object.assign(v,{x:q.x,z:q.z,h:q.h,y:0,keep:1}); } }   // a big man's car at the hotel
   if(LATE_MIX[k]) LATE.want[k]=Math.max(1,Math.round(Q.cars*LATE_MIX[k])); }
 // a car far away (or out of sight) becomes one of the new ones
-function retype(v,type){ scene.remove(v.c.g); const col=carCol(type), c=makeCar(type,col); scene.add(c.g); v.c=c; v.type=type; v.color=col; v.lean=0; v.bob=v.bobV=0;
+function retype(v,type,keep){ scene.remove(v.c.g); const col=keep||carCol(type), c=makeCar(type,col,!v.ai); scene.add(c.g); v.c=c; v.type=type; v.color=col; v.lean=0; v.bob=v.bobV=0;
   if(v.ai){ const D=c.def; v.ai.maxV=mrr(D.maxV[0],D.maxV[1]); v.ai.hs=null; } }
 function lateTick(dt){ if((LATE.t-=dt)>0) return; LATE.t=2; const SWAP={sedan:1,danfo:1,keke:1,okada:1};
   for(const k in LATE.want){ if(LATE.want[k]<=0) continue;
@@ -3384,11 +3385,19 @@ else { let p=null; for(const [a,b] of [[.4,-1.3],[-1.4,-1.25],[2.2,-1.3],[.4,1.4
   if(!p){ const k=kerbSpot(HOME0.x,HOME0.z,2.2); p=k||{x:HOME0.x+2,z:HOME0.z}; }
   Object.assign(myCar,{x:p.x,z:p.z,h:Math.atan2(-HOME_F[1],HOME_F[0]),y:0,keep:1}); }   // your okada parked by your tent
 function resumeOkada(all){ if(!all&&(!RESUME||!RESUME.car)) return; if(RESUME&&RESUME.car>1){ const v=carOf(OWNED[RESUME.car-2]), k=v&&kerbSpot(player.x,player.z,4.8); if(k&&Math.hypot(k.x-player.x,k.z-player.z)<40){ carPut(v,k); if(!all) return; } } const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw); for(const [a,b] of [[0,1.8],[0,-1.8],[2.2,1.4],[-2.2,1.4]]){ const x=player.x+fx*a+fz*b, z=player.z+fz*a-fx*b; if(!resolveCircle({x,z},.6)){ Object.assign(myCar,{x,z,h:Math.atan2(-fz,fx),y:0}); break; } } }
-const LOT_CARS=[{type:'sedan',color:'#c9ccd1',name:'Toyota Corolla 2010 (tokunbo)',price:6000000},{type:'suv',color:'#1d1f22',name:'Toyota Highlander 2012 (tokunbo)',price:16000000},
+/* ---- the dealers sell every ordinary car in the game, in any colour. Tokunbo ones stand outside, brand new ones inside, and
+   the catalogue at each dealer has them all. (Work vehicles, police and army ones are not for sale.) */
+const DEAL=[...NEWV.filter(N=>N.price),{k:'sedan',n:'Area Saloon',c:'Everyday',price:7000000},{k:'car2',n:'Island Breeze',c:'Mid',price:14000000},{k:'benz',n:'Oga Benz',c:'Luxury',price:90000000}], DEAL_K=Object.fromEntries(DEAL.map(N=>[N.k,N]));
+const DEAL_COL=[['Black','#111214'],['White','#f1f1ee'],['Silver','#aeb4ba'],['Grey','#5d6166'],['Red','#c4101a'],['Wine','#7a0f12'],['Navy blue','#1d3557'],['Blue','#1446a0'],['Racing green','#1f5a3c'],['Yellow','#f2b705'],['Orange','#d9611c'],['Gold','#c79a2e']];
+const dealCar=(k,i,used)=>{ const N=DEAL_K[k]; return {type:k,color:DEAL_COL[i%DEAL_COL.length][1],name:N.n+(used?' (tokunbo)':' (brand new)'),price:Math.round(N.price*(used?.7:1)/1000)*1000}; };
+const LOT_CARS=[['sedan',2],['v_corolla',4],['v_camry',0],['v_accord',1],['v_v190',5],['car2',7],['v_hilux',3]].map(([k,i])=>dealCar(k,i,true)).concat({type:'danfo',color:'#e8b923',name:'Danfo bus (tokunbo)',price:15000000});
+const SHOW_CARS=[['v_urus',9],['v_f40',4],['v_landcruiser',1],['benz',0]].map(([k,i])=>dealCar(k,i,false));
+// what they sold before (Dec 2026): people still own these, so they keep their worth
+const OLD_LOT=[{type:'sedan',color:'#c9ccd1',name:'Toyota Corolla 2010 (tokunbo)',price:6000000},{type:'suv',color:'#1d1f22',name:'Toyota Highlander 2012 (tokunbo)',price:16000000},
   {type:'sedan',color:'#7a1e22',name:'Toyota Camry "Muscle" 2009 (tokunbo)',price:9000000},{type:'sedan',color:'#f2f2f0',name:'Honda Accord 2011 (tokunbo)',price:8000000},
   {type:'suv',color:'#3b4a5a',name:'Lexus RX 350 2013 (tokunbo)',price:20000000},{type:'sedan',color:'#2f5d3a',name:'Nissan Altima 2012 (tokunbo)',price:7000000},
   {type:'suv',color:'#b7a27a',name:'Toyota Sienna 2010 (tokunbo)',price:11000000},{type:'danfo',color:'#e8b923',name:'Danfo bus (tokunbo)',price:15000000}];
-const SHOW_CARS=[{type:'suv',color:'#0e0f12',name:'Lexus LX 600 (brand new)',price:150000000},{type:'sedan',color:'#e9e7e2',name:'Mercedes-Benz E-Class (brand new)',price:90000000},
+const OLD_SHOW=[{type:'suv',color:'#0e0f12',name:'Lexus LX 600 (brand new)',price:150000000},{type:'sedan',color:'#e9e7e2',name:'Mercedes-Benz E-Class (brand new)',price:90000000},
   {type:'suv',color:'#8c1d1d',name:'Toyota Land Cruiser (brand new)',price:130000000},{type:'sedan',color:'#1f3f73',name:'Toyota Camry 2024 (brand new)',price:55000000}];
 /* ---- your own cars. They are part of your life, so they follow your account to any phone (before Dec 2026 they were only on
    the phone, the last six). Every time the game starts they stand at home: inside the gate of your mansion, else along the
@@ -3429,7 +3438,7 @@ function carDo(k,i){ const o=i<0?null:OWNED[i], v=i<0?myCar:carOf(o); if(i>=0&&!
   if(o) carSendHome(o); else { const h=homeSpot(), q=kerbSpot(h.x,h.z,2.2)||{x:h.x+2,z:h.z,h:0}; carPut(v,q); } return {ok:true,msg:bad?'Tow truck carry am. Repaired and parked at home.':'It is parked at your home now'}; }
 const carYaw=yaw=>yaw-Math.PI/2;   // a car's heading from the way its nose looks
 // the car stand's lot: tokunbo cars for sale with their prices on top; the cars you bought wait near your house
-if(VENUES.carstand) VENUES.carstand.lots.forEach((m,i)=>{ const spec=LOT_CARS[i%LOT_CARS.length]; const v=newVehicle(spec.type,spec.color,true); if(v.type!==spec.type) return;
+if(VENUES.carstand) VENUES.carstand.lots.forEach((m,i)=>{ const spec=LOT_CARS[i%LOT_CARS.length]; const v=newVehicle(spec.type,spec.color,true);
   Object.assign(v,{x:m.x,z:m.z,y:m.y||0,h:carYaw(m.yaw),keep:1,parked:true,forSale:spec});
   const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(naira(spec.price),'#0f3d2a','#ffd54a',600,170),fog:false})); tag.scale.set(1.9,.54,1); tag.position.set(m.x,(m.y||0)+2.6,m.z); tag.layers.set(1); scene.add(tag); v.tag=tag; });
 carsLoad();   // (they are parked further down, once the roads, the estates and the houses are known)
@@ -10959,22 +10968,28 @@ function policeCell(R,ef=false){ const M=R.marks, a=M.cell_a, b={x0:Math.min(a.x
 
 /* ---- the car stand: tokunbo cars on the lot outside, brand new ones in the showroom. Cars you buy are yours: they
    wait for you near your house every time you come back. */
-function buyLotCar(v){ const s=v.forSale; if(!s||carFull()) return; if(!rankGate(carRank(s.price),'This car')) return; if(CASH.n<s.price){ toast(`Salesman: "This one na ${naira(s.price)}. Go hustle come back!"`,3); return; }
-  addCash(-s.price); cashHUD(); if(PH) PH.event('carbuy',{}); credAdd('car',120,false,'new car'); v.forSale=null; v.mine=true; if(v.tag) v.tag.visible=false; OWNED.push({type:s.type,color:s.color,name:s.name}); v.own=OWNED[OWNED.length-1]; saveOwned();
-  toast(`${s.name} na your own now! Press E to drive. Congrats!`,3.5); }
+// choose the colour, then pay. pv: the car standing in front of you, which changes colour as you choose
+function pickCar(s,pv,buy,back){ if(carFull()) return; const nm=s.name.replace(' (brand new)',''), can=!!(TINT[s.type]||PAINTKEY[s.type]); let col=pv?pv.color:s.color;
+  const cn=()=>(DEAL_COL.find(c=>c[1]===col)||['this colour'])[0];
+  openMenu(nm.toUpperCase(),can?'Pick your colour, then pay':'One colour only',()=>[{name:can?`Buy it in ${cn()}`:'Buy it',sub:naira(s.price),css:`background:${col}`,price:0,btn:CASH.n<s.price?'NO MONEY':'BUY',rank:carRank(s.price),off:CASH.n<s.price,act:()=>{ closeMenu(); buy(col); }},
+    ...(can?DEAL_COL.filter(c=>c[1]!==col).map(([n,c])=>({name:n,css:`background:${c}`,price:0,btn:'PICK',act:()=>{ col=c; if(pv){ sprayTo(pv,c); pv.color=c; } }})):[]),
+    ...(back?[{name:'Other cars',sub:'Back to the list',price:0,btn:'BACK',act:back}]:[])]); }
+// pay and take it: the very car on the lot (lot), or a new one waiting for you at the place called at
+function dealBuy(s,col,at,lot){ if(carFull()||!rankGate(carRank(s.price),'This car')) return; if(lot&&lot.forSale!==s) return; if(CASH.n<s.price){ toast(`Salesman: "This one na ${naira(s.price)}. Go hustle come back!"`,3); return; }
+  addCash(-s.price); cashHUD(); if(PH) PH.event('carbuy',{}); credAdd('car',120,false,'new car'); const o={type:s.type,color:col,name:s.name}; OWNED.push(o); saveOwned();
+  if(lot){ lot.forSale=null; lot.mine=true; lot.own=o; if(lot.tag) lot.tag.visible=false; } else spawnOwned(o,at);
+  toast(`Congrats! ${s.name.replace(' (brand new)','')} na your own now. ${lot?'':'E dey wait for you outside. '}Press E to drive.`,4); }
+function buyLotCar(v){ const s=v.forSale; if(s) pickCar(s,v,c=>dealBuy(s,c,null,v)); }
 async function enterShowroom(){ if(busy) return; const R=await intGet('int_showroom','Opening the showroom…'); if(!R) return; setupShowroom(R); R.label='Oluwaseun Motors showroom'; goRoom(R,'spawn','Welcome to Oluwaseun Motors. Brand new cars!'); }
 function setupShowroom(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=3.4;
   R.fill=R=>{ folk(R.scene,'suit_lady',M.salesman,['idle_suit','f_talk'],R.folk); };
   fillRoom(R);
-  SHOW_CARS.forEach((s,i)=>{ const m=M['car_'+(i+1)]; if(!m) return; const c=makeCar(s.type,s.color,true); c.g.position.set(m.x,m.y,m.z); c.g.rotation.set(0,carYaw(m.yaw),0); R.scene.add(c.g);
+  SHOW_CARS.forEach((s,i)=>{ const m=M['car_'+(i+1)]; if(!m) return; const o=showCar(R,s,m,m.y);
     const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(`${s.name.replace(' (brand new)','')} · ${naira(s.price)}`,'#0f3d2a','#ffd54a',1400,170)})); tag.scale.set(3.6,.44,1); tag.position.set(m.x,2.6,m.z); R.scene.add(tag);
-    R.spot(m,`Buy the ${s.name.replace(' (brand new)','')} · ${naira(s.price)}`,()=>buyShowCar(s),3); });
+    R.spot(m,`Buy the ${s.name.replace(' (brand new)','')} · ${naira(s.price)}`,()=>pickCar(s,o,c=>dealBuy(s,c,VENUES.carstand.door)),3); });
   R.spot(M.exit,'Go back outside',()=>leaveRoom(VENUES.carstand.door),1.8);
-  R.spot(M.desk,'Talk to the sales lady',()=>toast(mpick(['"All our cars get papers and full warranty."','"Tokunbo dey outside, brand new dey inside. Cash or transfer."','"We fit register the plate for you today."']),3),1.6);
+  R.spot(M.desk,'See every car and colour',()=>openCarCatalog(VENUES.carstand.door),1.6);
   setSign(R.signs.sign_name,'OLUWASEUN MOTORS','#0f3d2a','#ffd54a'); }
-function buyShowCar(s){ if(carFull()) return; if(!rankGate(carRank(s.price),'This car')) return; if(CASH.n<s.price){ toast(`"This one na ${naira(s.price)}. Come back when you ready."`,3); return; }
-  addCash(-s.price); cashHUD(); credAdd('car',120,false,'new car'); OWNED.push({type:s.type,color:s.color,name:s.name}); saveOwned(); const v=spawnOwned(OWNED[OWNED.length-1],VENUES.carstand.door);
-  toast(`Congrats! Your ${s.name.replace(' (brand new)','')} dey wait for you outside${v?'':' your house'}.`,4); }
 function spawnOwned(o,near,exact=false){ const k=exact?near:kerbSpot(near.x,near.z,2.2)||{x:near.x+3,z:near.z,h:0}; const v=newVehicle(o.type,o.color,true); Object.assign(v,{x:k.x,z:k.z,h:k.h||0,y:0,keep:1,mine:true,parked:true,own:o}); return v; }
 
 /* ---- Ikeja GRA, inside: EKO GRAND HOTEL (lobby with reception and concierge, lifts and grand stairs, The Cellar wine bar,
@@ -11066,27 +11081,26 @@ function setupVelvet(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready
 
 // ---- NAIJA MOTORS: brand new cars inside, cars for sale on the forecourt
 // the cars are the game's own new models (tools/blender_rooms/ng_vehicles.py, our own names): big-man cars inside, tokunbo outside
-const NM_COL=['#101114','#e9e7e2','#6b6e72','#1b2a44','#8c1d1d','#c9ccd1','#2f3f5a','#b7a27a'];
-const nmCar=(k,i,used)=>{ const N=NEWV_K[k]; return N?{type:k,color:NM_COL[i%NM_COL.length],name:N.n+(used?' (tokunbo)':' (brand new)'),price:Math.round(N.price*(used?.7:1)/1000)*1000}:null; };
-const NM_CARS=['v_gwagon','v_rangerover','v_sclass','v_landcruiser','v_rolls'].map((k,i)=>nmCar(k,i,false)).filter(Boolean);
-const NM_LOT=['v_corolla','v_camry','v_accord','v_v190','v_hilux','v_corolla','v_landcruiser','v_camry','v_accord','v_rangerover'].map((k,i)=>nmCar(k,i+2,true)).filter(Boolean);
+const NM_CARS=[['v_gwagon',0],['v_rangerover',1],['v_sclass',2],['v_landcruiser',8],['v_rolls',6]].map(([k,i])=>dealCar(k,i,false));
+const NM_LOT=[['v_corolla',7],['v_camry',5],['v_accord',2],['v_v190',1],['v_hilux',8],['sedan',4],['v_landcruiser',0],['car2',1],['benz',2],['v_rangerover',3]].map(([k,i])=>dealCar(k,i,true));
 const nmShape=k=>MODELS[k]?k:NEWV_K[k]&&(NEWV_K[k].s==='suv'||NEWV_K[k].s==='pickup')?'suv':'sedan';   // its own model once it has come in
+// a car standing in a showroom: it can change colour while you choose, and its own model takes its place when it has loaded
+function showCar(R,s,m,y){ const o={c:null,type:'',color:s.color}, put=()=>{ if(o.c) R.scene.remove(o.c.g); o.type=nmShape(s.type); o.c=makeCar(o.type,o.color,true); o.c.g.position.set(m.x,y,m.z); o.c.g.rotation.set(0,carYaw(m.yaw),0); R.scene.add(o.c.g); };
+  put(); if(o.type!==s.type) whenModel(s.type,put); return o; }
 async function enterMotors(){ if(busy) return; const R=await intGet('int_naija_motors','Opening NAIJA MOTORS…'); if(!R) return; setupMotors(R); R.label='NAIJA MOTORS · Ikeja GRA'; goRoom(R,'spawn','Welcome to NAIJA MOTORS. Brand new, with papers!'); }
 function setupMotors(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=3.4;
   R.fill=R=>{ folk(R.scene,'suit_lady',M.receptionist,['idle_suit','f_talk'],R.folk); folk(R.scene,'p_tunde',M.sales_1,['idle_1','talk'],R.folk); folk(R.scene,'baba',M.sales_2,['talk','idle_baba'],R.folk);
     roomGuests(R,4,[-19,0,19,15],73,TALK,[M.spawn,M.desk,M.car_1,M.car_2,M.car_3,M.car_4,M.car_5]); };
   fillRoom(R);
-  NM_CARS.forEach((s,i)=>{ const m=M['car_'+(i+1)]; if(!m) return; const c=makeCar(nmShape(s.type),s.color,true); c.g.position.set(m.x,0,m.z); c.g.rotation.set(0,carYaw(m.yaw),0); R.scene.add(c.g);
+  NM_CARS.forEach((s,i)=>{ const m=M['car_'+(i+1)]; if(!m) return; const o=showCar(R,s,m,0);
     const nm=s.name.replace(' (brand new)',''), tag=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(`${nm} · ${naira(s.price)}`,'#121212','#ffd54a',1400,170)})); tag.scale.set(3.8,.46,1); tag.position.set(m.x,2.7,m.z); R.scene.add(tag);
-    R.spot(m,`Buy the ${nm} · ${naira(s.price)}`,()=>buyNmCar(s),3); });
+    R.spot(m,`Buy the ${nm} · ${naira(s.price)}`,()=>pickCar(s,o,c=>dealBuy(s,c,NM_OUT())),3); });
   R.spot(M.exit,'Go back outside',()=>leaveRoom(GRA_DOOR.motors),1.6);
-  R.spot(M.desk,'Talk to the receptionist',()=>toast(mpick(['"Welcome to NAIJA MOTORS. Our sales team go attend to you."','"Coffee or water while you wait?"']),3),1.6);
+  R.spot(M.desk,'See every car and colour',()=>openCarCatalog(NM_OUT()),1.6);
   for(const k of ['desk_1','desk_2']) R.spot(M[k],'Talk to the salesman',()=>toast(mpick(['"All our cars get full papers, plate and 3 years warranty."','"Cash, transfer or we arrange finance. Which one you like?"','"Test drive? Buy am first, oga!"']),3.2),1.5);
   R.spot(M.lounge,'Sit in the customer lounge',()=>toast('Leather sofa, cold air, Super Eagles on the TV. You fit wait here all day.',3),1.6);
   R.spot(M.service,'Service department',()=>toast('"Bring your car for service. We dey here Monday to Saturday."',3),1.6); }
-function buyNmCar(s){ if(carFull()) return; if(!rankGate(carRank(s.price),'This car')) return; if(CASH.n<s.price){ toast(`"This one na ${naira(s.price)}. Come back when you ready."`,3); return; }
-  addCash(-s.price); cashHUD(); if(PH) PH.event('carbuy',{}); credAdd('car',120,false,'new car'); OWNED.push({type:s.type,color:s.color,name:s.name}); saveOwned(); spawnOwned(OWNED[OWNED.length-1],gp('motors',-12,12));
-  toast(`Congrats! Your ${s.name.replace(' (brand new)','')} dey wait for you outside. Press E to drive.`,4); }
+const NM_OUT=()=>gp('motors',-12,12);
 
 // ---- Adunni's Fashion House: designer clothes on the rails, the tailor sews native wear to measure
 const NATIVE=new Set(['ankara','kaftan','senator','iro_buba','gown','agbada','buba','lace','twopiece','nativeset','asoebi','asooke','boubou','edo','igbo','efik','fulani','tiv','kanuri','kalabari','kente','zulu','yoruba','oba','edochief','eze','sarki','shepherd','etubom','tor','woko','asante','zuluw']);   // (the tailor sews these; the boutiques sell the rest)
@@ -11200,7 +11214,7 @@ function luxSetup(k,R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
 // ---- the mechanic: drive in, step out, talk to Baba; the car nearest the yard gets fixed
 const MECH=[]; let MECH_AT=null;
 function garageCar(at){ const c=at?at.bay||at:gp('garage',0,0), R=at&&at.bay?9:30; let best=null, bd=1e9; for(const v of vehicles){ if(v.ai||v===RIDE.v||v.type==='skate'||v.forSale||v.impounded) continue; const D=Math.hypot(v.x-c.x,v.z-c.z); if(D>R) continue; const d=D-(v.mine||v===myCar?12:0)-(v===drive.v?20:0)-(v.dmg>0||v.wreck?25:0); if(d<bd){ bd=d; best=v; } } return best; }
-const SPRAY=[['Black','#111214'],['White','#f1f1ee'],['Silver','#aeb4ba'],['Wine','#7a0f12'],['Navy blue','#1d3557'],['Racing green','#1f5a3c'],['Orange','#d9611c'],['Gold','#c79a2e']];
+const SPRAY=DEAL_COL;
 function sprayTo(v,col,dry){ const mt=v.c.skin||v.type, M=MODELS[mt]; if(!M) return false; let n=0; for(const m of [M.mat,M.mat1]){ if(!m) continue; const o=tintMat(mt,m,v.color), q=tintMat(mt,m,col); if(o===q||q===m) continue; n++; if(!dry) v.c.g.traverse(e=>{ if(!e.isMesh) return; if(e.material===o||e.material===m) e.material=q; if(e.userData.m0===o||e.userData.m0===m) e.userData.m0=q; }); } if(n&&!dry) v.color=col; return n>0; }
 // a job at the yard: the boys walk to the car and work on it; it is done when they are done
 const MJOB={v:null};
@@ -11265,14 +11279,11 @@ if(EFCC_HQ.r){ DOORS.push({x:EFCC_HQ.front.x,z:EFCC_HQ.front.z,r:2.2,label:'Ente
   worldGroup(EFCC_HQ.x,EFCC_HQ.z,G=>{ folk(scene,'efcc_m',markAt(EFCC_HQ.r,'guard'),['idle_1','phone'],G.list); const d=EFCC_HQ.front; folk(scene,'efcc_f',{x:d.x+Math.cos(d.ry)*2.4,y:0,z:d.z-Math.sin(d.ry)*2.4,yaw:d.ry},['idle_2','idle_1'],G.list); }); }
 if(VENUES.carstand){ const V=VENUES.carstand; DOORS.push({x:V.door.x,z:V.door.z,r:2.2,label:'Enter the car showroom',act:enterShowroom});
   PLACES.push({name:'Oluwaseun Motors',sub:'Car stand · tokunbo and brand new cars',kind:'cars',x:V.x,z:V.z}); }
-// ---- the car catalogue at the car stand: every new car class by class, delivered to the kerb outside
-function buyNewCar(N){ // the menu takes the money before calling this
-  if(PH) PH.event('carbuy',{}); credAdd('car',120,false,'new car'); OWNED.push({type:N.k,color:'#ffffff',name:N.n}); saveOwned(); closeMenu();
-  const at=VENUES.carstand?VENUES.carstand.door:player; spawnOwned(OWNED[OWNED.length-1],at); toast(`Congrats! Your ${N.n} dey wait for you outside. Press E to drive.`,4); }
-function openCarCatalog(){ const rows=[]; for(const c of ['Everyday','Mid','SUV','Luxury','Super-luxury']) for(const N of NEWV) if(N.c===c&&N.price)
-    rows.push({name:N.n,sub:`${N.c} · top speed ${Math.round(N.v[1]*3.6*1.25)} km/h`,price:N.price,btn:naira(N.price),rank:carRank(N.price),...(OWNED.length>=CARS_KEEP?{off:true,btn:'GARAGE FULL'}:{}),act:()=>buyNewCar(N)});
-  openMenu('NAIJA MOTORS CATALOGUE','Brand new, any class. Delivered to the kerb outside',rows); }
-if(VENUES.carstand){ const V=VENUES.carstand; DOORS.push({x:V.door.x+2.6,z:V.door.z,r:1.8,label:'Car catalogue: buy any car',act:openCarCatalog}); }
+// ---- the car catalogue at both dealers: every car, class by class, in any colour, delivered to the kerb outside
+function openCarCatalog(at){ const rows=[]; for(const c of ['Everyday','Mid','SUV','Luxury','Super-luxury']) for(const N of DEAL) if(N.c===c){ const s=dealCar(N.k,1,false), v=(N.v||VT[N.k].maxV)[1];
+    rows.push({name:N.n,sub:`${N.c} · top speed ${Math.round(v*3.6*1.25)} km/h`,price:0,btn:naira(N.price),rank:carRank(N.price),act:()=>pickCar(s,null,col=>dealBuy(s,col,at),()=>openCarCatalog(at))}); }
+  openMenu('CAR CATALOGUE','Brand new, any car, any colour. Delivered outside',rows); }
+if(VENUES.carstand){ const V=VENUES.carstand; DOORS.push({x:V.door.x+2.6,z:V.door.z,r:1.8,label:'Car catalogue: every car, any colour',act:()=>openCarCatalog(V.door)}); }
 // ---- where to go in: a pulsing ring and a bobbing arrow at every door you can walk into (hotels, clubs, police, car stand)
 const DMARK={list:[],arrowG:(()=>{ const g=new THREE.ConeGeometry(.32,.62,4); g.rotateX(Math.PI); g.rotateY(Math.PI/4); return g; })(),t:0};
 function doorMark(x,z,col,text,txt2){ const y=groundY(x,z), c=new THREE.Color(col), g=new THREE.Group(); g.position.set(x,y,z); g.layers.set(1);
@@ -13766,7 +13777,7 @@ function politicsApp(){ const m=POLS.m;
 const RICH=[['Thousandaire','#b9c0c8',0],['Millionaire','#7ee0a1',1e6],['Multi-millionaire','#4fd0ff',5e7],['Billionaire','#ffd54a',1e9],['Big billionaire','#ff9f43',5e10],['Trillionaire','#ff7ad9',1e12]];
 const richAt=w=>{ let i=0; while(i<RICH.length-1&&w>=RICH[i+1][2]) i++; return i; };
 const RL={me:null,list:null,ask:0,best:null};
-function carWorth(o){ const N=NEWV_K[o.type], a=[...LOT_CARS,...SHOW_CARS].find(c=>c.name===o.name); return a?a.price:N?Math.round(N.price*(/tokunbo\)/.test(o.name||'')?.7:1)):(LOT_CARS.find(c=>c.type===o.type)||{price:8e6}).price; }
+function carWorth(o){ const N=DEAL_K[o.type], a=[...OLD_LOT,...OLD_SHOW,...LOT_CARS].find(c=>c.name===o.name); return a?a.price:N?Math.round(N.price*(/tokunbo\)/.test(o.name||'')?.7:1)):(OLD_LOT.find(c=>c.type===o.type)||{price:8e6}).price; }
 function letWorth(id){ const L=LETS.list.find(q=>q.id===id); return L?L.T.buy:(LET_TYPES[String(id).split(':')[0]]||{buy:0}).buy; }
 function propWorth(){ let n=0; for(const o of OWNED) n+=carWorth(o); for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } n+=EST.PRICE*LIFE.estAll.length; for(const id of LIFE.letOwn||[]) n+=letWorth(id); if(LIFE.flat) n+=FLAT_PRICE; return Math.round(n); }
 function netWorth(){ return ON&&ON.signedIn&&RL.me?RL.me.w:CASH.n+propWorth(); }
