@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="be907cd139">
+<meta name="ns-build" content="ba8a28fab6">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -486,6 +486,27 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 .bm-chips button{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px;color:var(--muted);min-height:44px;display:flex;align-items:center;gap:6px}
 .bm-chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .bm-chips button[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
+.bm-places{background:var(--danfo);color:var(--ink);border:none;border-radius:10px;padding:0 14px;font-family:var(--fd);font-size:14px;min-height:44px;white-space:nowrap}
+.bigmap.listing .bm-chips{visibility:hidden;height:44px;overflow:hidden}
+.bm-list{position:absolute;left:calc(14px + var(--sl));top:calc(66px + var(--st));bottom:calc(12px + var(--sb));width:min(370px,calc(100vw - 86px - var(--sl) - var(--sr)));box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(12,14,18,.94);border:1px solid var(--line);border-radius:14px;touch-action:pan-y}
+.bm-list[hidden]{display:none}.bm-list .phq{flex:none;margin:0}
+.bl-rows{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bl-top{display:flex;align-items:center;gap:8px;min-height:44px;flex:none}.bl-top input[hidden],.bl-top b[hidden],.bl-top button[hidden]{display:none}.bl-top b{font-family:var(--fd);font-weight:400;font-size:17px;color:var(--danfo)}
+#bmBack{flex:none;width:44px;height:44px;border:none;border-radius:10px;background:var(--danfo);color:var(--ink);font:700 30px/1 var(--fb,Arial);padding:0 0 5px}
+.bl-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));align-content:start;gap:6px 4px}
+.bl-t{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 3px 5px;background:none;border:2px solid transparent;border-radius:14px;color:var(--cream);text-align:center}
+.bl-t svg{width:58px;height:58px;display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.bl-t:active svg{transform:scale(.94)}
+.bl-t b{font-size:13.5px;font-weight:700;line-height:1.12;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.bl-t small{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.1}
+.bl-t.many small{position:absolute;top:2px;left:calc(50% + 14px);min-width:20px;padding:3px 5px;border-radius:99px;background:var(--cream);color:var(--ink);box-sizing:border-box}
+@media (max-width:1000px){.bigmap .bm-card:has(#bmLive:not([hidden])) #bmGo{margin-left:0}}
+.bl-t.live b{-webkit-line-clamp:3}#bmNear{margin-left:auto;height:44px;border:none;border-radius:10px;background:#ff3b30;color:#fff;font-family:var(--fd);font-size:14px;padding:0 14px}
+.bl-t i{font:700 10.5px/1.1 var(--fb,Arial);background:#2fbf71;color:#06210f;border-radius:99px;padding:3px 6px}.bl-t.on{border-color:var(--danfo)}.bl-t.gps small{color:#ff7a70}
+.bl-no{grid-column:1/-1;color:var(--muted);padding:6px 10px;margin:0}
+@media (min-width:700px){.bigmap.listing .bm-card{left:calc(26px + var(--sl) + min(370px,100vw - 86px));width:min(480px,calc(100vw - 480px - var(--sl) - var(--sr)))}}
+@media (min-width:700px) and (max-width:1000px){.bigmap.listing .bm-card{flex-wrap:wrap}.bigmap.listing .bm-card .tx{flex:1 0 calc(100% - 60px)}.bigmap.listing .bm-card #bmGo{margin-left:52px}}
+@media (max-width:699px){.bm-list{width:calc(100vw - 28px - var(--sl) - var(--sr))}.bigmap.listing .bm-side,.bigmap.listing .bm-card{display:none}.bm-card:not([hidden]){flex-wrap:wrap}.bigmap .bm-card .tx{flex:1 0 calc(100% - 60px)}.bigmap .bm-card #bmGo{margin-left:52px}.bm-top h2{flex:1}.bm-chips{order:3;flex:1 0 100%}.bigmap.listing .bm-chips{display:none}}
+@media (max-width:950px),(max-height:520px){.bm-chips{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;min-width:0}.bm-chips::-webkit-scrollbar{display:none}.bm-chips button{flex:none}
+  .bigmap .bm-card small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .bm-side{position:absolute;right:calc(14px + var(--sr));bottom:calc(16px + var(--sb));display:flex;flex-direction:column;gap:8px}
 .bm-card{position:absolute;left:max(calc(14px + var(--sl)),calc(50% - 240px));bottom:calc(16px + var(--sb));width:min(480px,calc(100vw - 100px - var(--sl) - var(--sr)));box-sizing:border-box;background:rgba(12,14,18,.92);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-sizing:border-box}
 .bm-card .ic{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--fd);color:var(--ink);font-size:16px}
@@ -589,6 +610,21 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
 @media (max-width:950px),(max-height:520px){.brand{display:none}.me{gap:8px;margin-top:2px;padding:5px 9px 5px 6px;border-radius:13px}.me .rank{width:46px;height:46px;background:radial-gradient(circle,#0d1014 0 19.5px,transparent 20px),conic-gradient(var(--rk,#9aa3ad) calc(var(--p,0)*1%),rgba(255,255,255,.14) 0)}.me .rank img{width:34px;height:34px}.meb{width:190px}.rkn{font-size:14px}.me .cash{font-size:15px}.mcr{font-size:10px}.me .vitals{margin-top:4px}.hpr .hpbar{height:7px}.me .care{margin-top:5px}.me .cb{column-gap:3px}.me .cb .g{width:23px;height:23px;background:radial-gradient(circle,#0d1014 0 8.5px,transparent 9px),conic-gradient(var(--c) calc(var(--v,100)*1%),rgba(255,255,255,.16) 0)}.me .cb svg{width:12px;height:12px}.me .cb b{font-size:7px}.me .cb u{font-size:10px;margin-top:1px}
   .chatlog,body.touchui .chatlog{top:calc(176px + var(--st))}}
 @media (max-width:480px){.meb{width:150px}.me .cb b{display:none}.me .cb .g{grid-row:1/3}.me .cb u{grid-row:1/3;align-self:center;margin:0;font-size:9px}}
+/* phones: the small pill (tap it for the whole card) */
+body.touchui .me{position:relative;pointer-events:auto;cursor:pointer}
+body.touchui .me:not(.open){padding:3px 11px 3px 3px;gap:7px;border-radius:999px;margin-top:3px;background:rgba(14,17,22,.62)}
+body.touchui .me:not(.open)::after{content:'';position:absolute;inset:-6px -8px}
+body.touchui .me:not(.open) .rank{width:34px;height:34px;background:radial-gradient(circle,#0d1014 0 14px,transparent 14.5px),conic-gradient(var(--rk,#9aa3ad) calc(var(--p,0)*1%),rgba(255,255,255,.16) 0)}
+body.touchui .me:not(.open) .rank img{width:25px;height:25px}
+body.touchui .me:not(.open) .meb{width:auto;min-width:74px}
+body.touchui .me:not(.open) .rkn,body.touchui .me:not(.open) .mcr,body.touchui .me:not(.open) .fresh,body.touchui .me:not(.open) .hpr svg,body.touchui .me:not(.open) .hpr b,body.touchui .me:not(.open) .cb b,body.touchui .me:not(.open) .cb u,body.touchui .me:not(.open) .cb:not(.low):not(.full){display:none}
+body.touchui .me:not(.open) .cash{font-size:14px;margin:0}
+body.touchui .me:not(.open) .vitals:not([hidden]){display:block;margin-top:4px}
+body.touchui .me:not(.open) .hpr .hpbar{height:4px;width:100%}
+body.touchui .me:not(.open) .care{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);display:flex;gap:4px;margin:0}
+body.touchui .me:not(.open) .cb{display:block}body.touchui .me:not(.open) .cb .g{box-shadow:0 1px 5px rgba(0,0,0,.5)}
+body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
+@media (max-width:480px){body.touchui .me.open{margin-top:20px;z-index:2}body.touchui .me.open .meb{width:178px}body.touchui .stars{font-size:14px;letter-spacing:1px}body.touchui .hunt{font-size:10px;padding:4px 6px}body.touchui .vitals2{gap:5px}}
 </style>
 </head>
 <body>
@@ -808,6 +844,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
   <canvas id="bmCanvas"></canvas>
   <div class="bm-top">
     <h2>MAP</h2>
+    <button type="button" class="bm-places" id="bmPlaces" aria-expanded="false" aria-controls="bmList">PLACES</button>
     <div class="bm-chips" id="bmChips"></div>
     <button type="button" class="iconbtn" id="bmClose" aria-label="Close the map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
@@ -816,7 +853,8 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
     <button type="button" class="iconbtn" id="bmOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
     <button type="button" class="iconbtn" id="bmMe" aria-label="Show where I am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   </div>
-  <div class="bm-card" id="bmCard" hidden><div class="ic" id="bmIc"></div><div class="tx"><b id="bmName"></b><small id="bmSub"></small></div><button type="button" id="bmGo">SET GPS</button><button type="button" id="bmCab" class="cab" hidden>🚕 CAB</button><button type="button" id="bmDel" class="del" hidden aria-label="Remove your pin">✕</button></div>
+  <div class="bm-list" id="bmList" hidden><div class="bl-top"><button type="button" id="bmBack" hidden aria-label="Back to all the pictures">‹</button><b id="bmGroup" hidden></b><button type="button" id="bmNear" hidden>NEAREST</button><input id="bmQ" class="phq" type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"></div><div class="bl-rows" id="bmRows"></div></div>
+  <div class="bm-card" id="bmCard" hidden><div class="ic" id="bmIc"></div><div class="tx"><b id="bmName"></b><small id="bmSub"></small></div><button type="button" id="bmGo">SET GPS</button><button type="button" id="bmLive" class="cab" hidden>LIVE HERE</button><button type="button" id="bmCab" class="cab" hidden>🚕 CAB</button><button type="button" id="bmDel" class="del" hidden aria-label="Remove your pin">✕</button></div>
 </div>
 
 <div class="ctxlost" id="ctxlost" hidden><div><span>Your device paused the graphics to save memory.</span><button type="button" onclick="location.reload()">RELOAD LAGOS</button></div></div>
@@ -946,7 +984,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=be907cd139"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=ba8a28fab6"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

@@ -31,6 +31,7 @@ export class MapView {
     this.ptrs = new Map(); this.moved = 0;
     const $ = id => document.getElementById(id);
     this.card = $('bmCard'); this.cName = $('bmName'); this.cSub = $('bmSub'); this.cIc = $('bmIc'); this.cGo = $('bmGo'); this.cCab = $('bmCab'); this.cDel = $('bmDel');
+    this.cLive = $('bmLive'); if (this.cLive) this.cLive.onclick = () => { const p = this.sel, w = this.liveWarn(); if (!p) return; if (w && !this.cLive.warned) { this.cLive.warned = 1; this.cLive.textContent = w; return; } this.onLive(p); if (this.lBox && !this.lBox.hidden) { this.lData = this.list(); this.fillList(); } this.showCard(); this.draw(); };
     if (this.cCab) this.cCab.onclick = () => { if (this.sel && this.onCab) this.onCab(this.sel); };
     if (this.cDel) this.cDel.onclick = () => this.removePin();
     const chips = $('bmChips');
@@ -40,14 +41,15 @@ export class MapView {
       b.onclick = () => { this.filter = k; chips.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); this.draw(); };
       chips.appendChild(b);
     }
+    this.buildList($);
     $('bmClose').onclick = () => this.close();
     $('bmIn').onclick = () => this.zoom(1.4);
     $('bmOut').onclick = () => this.zoom(1 / 1.4);
     $('bmMe').onclick = () => { const p = this.getPlayer(); this.view.cx = p.x; this.view.cz = p.z; this.draw(); };
     this.cGo.onclick = () => {
       if (!this.sel) return;
-      if (this.dest && this.dest.place === this.sel) this.clearRoute(); else this.setDest(this.sel.x, this.sel.z, this.sel);
-      this.showCard(); this.draw();
+      if (this.dest && this.dest.place === this.sel) this.clearRoute(); else { this.setDest(this.sel.x, this.sel.z, this.sel); this.fit(); }
+      this.showCard(); this.draw(); if (this.lBox && !this.lBox.hidden) this.fillList();
     };
     const cv = this.canvas;
     cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); this.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.moved = 0; this.pinch = null; this.held = false;
@@ -69,13 +71,60 @@ export class MapView {
     addEventListener('resize', () => { if (this.open_) this.resize(); });
   }
   get isOpen() { return this.open_; }
-  open() { this.open_ = true; this.root.hidden = false; const p = this.getPlayer(); this.view.cx = p.x; this.view.cz = p.z; this.resize(); this.showCard(); }
+  open() { this.open_ = true; this.root.hidden = false; const p = this.getPlayer(); this.view.cx = p.x; this.view.cz = p.z; this.resize(); this.showCard(); if (this.list) { this.lG = null; if (this.lQ) this.lQ.value = ''; this.showList(true); this.lBody.scrollTop = 0; } }
   close() { this.open_ = false; this.root.hidden = true; }
+  // every place as pictures: a grid of groups (house, pot, bed, spanner ...); a tap opens the places of that group, a tap on one shows it on the map with GPS and cab
+  buildList($) {
+    this.lBox = $('bmList'); this.lBtn = $('bmPlaces'); this.lQ = $('bmQ'); this.lBody = $('bmRows'); this.lBack = $('bmBack'); this.lHead = $('bmGroup'); this.lNear = $('bmNear'); this.lG = null;
+    if (!this.lBox || !this.list) return;
+    this.lBtn.onclick = () => this.showList(this.lBox.hidden);
+    this.lBack.onclick = () => { this.lG = null; this.lQ.value = ''; this.fillList(0); };
+    this.lNear.onclick = () => this.goNear();
+    this.lQ.addEventListener('input', () => this.fillList(0));
+    this.lQ.addEventListener('keydown', e => { if (e.key !== 'Escape') e.stopPropagation(); else this.lQ.blur(); });
+  }
+  wide() { return innerWidth >= 700; }
+  showList(on) {
+    if (!this.lBox) return; this.lBox.hidden = !on; this.root.classList.toggle('listing', on); this.lBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); this.lBtn.textContent = on ? 'SEE MAP' : 'PLACES';
+    if (on) { this.lData = this.list(); this.fillList(); } else this.lQ.blur(); this.draw();
+  }
+  fillList(top = this.lBody.scrollTop) {
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    const B = this.lBody, q = this.lQ.value.trim().toLowerCase(), G = this.lData.find(g => g.k === this.lG); B.textContent = '';
+    const tile = (icon, name, small, fn, cls = '') => { const b = el('button', 'bl-t' + cls); b.type = 'button'; b.innerHTML = this.icons.iconSvg(icon, 60); b.append(el('b', null, name)); if (small) b.append(el('small', null, small)); b.onclick = fn; B.append(b); return b; };
+    const place = w => { const p = w.p, on = this.dest && this.dest.place === p; const b = tile(this.icons.placeType(p)[0], p.name.replace(/^💕 /, '').replace(/^Your (.)/, (m, c) => G && G.k === 'home' ? c.toUpperCase() : m), this.fmtDist(w.d), () => this.pick(p), (p === this.sel ? ' on' : '') + (on ? ' gps' : '') + (p.live ? ' live' : '')); if (p.live) b.append(el('i', null, 'HOME')); b.title = p.name + (w.area ? ' · ' + w.area : ''); };
+    this.lBack.hidden = !q && !G; this.lHead.hidden = !G || !!q; if (G) this.lHead.textContent = G.t; this.lQ.hidden = !!G && !q;
+    this.lNear.hidden = !G || !!q || ['front', 'area', 'more', 'danger'].includes(G.k); this.lNear.textContent = G && G.k === 'home' ? 'GO HOME' : 'NEAREST';
+    if (q) { const L = [], words = q.split(/\s+/); for (const g of this.lData) for (const w of g.rows) { const t = (w.p.name + ' ' + (w.p.sub || '') + ' ' + w.area + ' ' + g.t).toLowerCase(); if (words.every(x => t.includes(x))) L.push(w); }
+      L.sort((a, b) => (a.front || 0) - (b.front || 0) || a.d - b.d).slice(0, 80).forEach(place); if (!L.length) B.append(el('p', 'bl-no', 'No place like that. Try another name.')); }
+    else if (G) { if (G.k === 'front') B.append(el('p', 'bl-no', 'You see these from outside only.')); G.rows.forEach(place); }
+    else { if (this.pin) tile('pin', 'My pin', this.fmtDist(Math.hypot(this.pin.x - this.getPlayer().x, this.pin.z - this.getPlayer().z)), () => this.pick(this.pin));
+      for (const g of this.lData) g.rows.length === 1 ? tile(this.icons.placeType(g.rows[0].p)[0], g.k === 'home' ? g.rows[0].p.name : g.t, this.fmtDist(g.rows[0].d), () => this.pick(g.rows[0].p)) : tile(g.i, g.t, String(g.rows.length), () => { this.lTop = B.scrollTop; this.lG = g.k; this.fillList(0); }, ' many'); }
+    B.scrollTop = top;
+  }
+  roadLen(p) { const m = this.getPlayer(), r = this.routeTo(m.x, m.z, p.x, p.z); let d = 0; for (let i = 1; i < r.length; i++) d += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); return d; }
+  // the nearest one by road (not as the bird flies), or your home: GPS on at once
+  goNear() {
+    const G = this.lData.find(g => g.k === this.lG); if (!G) return; let p = G.rows[0].p;
+    if (G.k !== 'home') { let bd = 1e18; for (const w of G.rows.slice(0, 5)) { const d = this.roadLen(w.p); if (d < bd) { bd = d; p = w.p; } } }
+    this.setDest(p.x, p.z, p); this.pick(p); this.fit();
+  }
+  // the whole way on the screen, beside the grid and above the card
+  fit() {
+    const r = this.route, v = this.view; if (!r || r.length < 2) return; const xs = r.map(q => q[0]), zs = r.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+    const L = this.lBox && !this.lBox.hidden ? this.lBox.getBoundingClientRect().right : 0, l = L + 40, rr = innerWidth - 80, t = L ? 70 : 150, b = innerHeight - 150;
+    v.s = Math.min(2.2, Math.max(.1, Math.min((rr - l) / (x1 - x0 + 30), Math.max(60, b - t) / (z1 - z0 + 30)))); v.cx = (x0 + x1) / 2 - ((l + rr) / 2 - innerWidth / 2) / v.s; v.cz = (z0 + z1) / 2 - ((t + b) / 2 - innerHeight / 2) / v.s; this.draw();
+  }
+  // a place picked in the grid: the map goes there and its card opens (on an upright phone the grid folds away so you can see it)
+  pick(p) {
+    this.sel = p; const v = this.view; v.s = Math.max(v.s, 1.7); if (!this.wide()) this.showList(false); else this.fillList();
+    v.cx = p.x - (this.lBox.hidden ? 0 : this.lBox.getBoundingClientRect().right / 2 / v.s); v.cz = p.z; this.showCard(); this.draw();
+  }
   toggle() { this.open_ ? this.close() : this.open(); }
   resize() { const d = Math.min(devicePixelRatio || 1, 2); this.dpr = d; this.canvas.width = Math.round(innerWidth * d); this.canvas.height = Math.round(innerHeight * d); this.draw(); }
   zoom(k, sx = innerWidth / 2, sy = innerHeight / 2) {
     const v = this.view, wx = v.cx + (sx - innerWidth / 2) / v.s, wz = v.cz + (sy - innerHeight / 2) / v.s;
-    v.s = Math.min(9, Math.max(.25, v.s * k)); v.cx = wx - (sx - innerWidth / 2) / v.s; v.cz = wz - (sy - innerHeight / 2) / v.s; this.draw();
+    v.s = Math.min(9, Math.max(.1, v.s * k)); v.cx = wx - (sx - innerWidth / 2) / v.s; v.cz = wz - (sy - innerHeight / 2) / v.s; this.draw();
   }
   toScreen(x, z) { const v = this.view; return [(x - v.cx) * v.s + innerWidth / 2, (z - v.cz) * v.s + innerHeight / 2]; }
   visiblePlaces() { const major = p => (p.kind === 'home' || p.kind === 'police' || p.kind === 'guns' || p.kind === 'place' || p.kind === 'office' || p.kind === 'hotel' || p.kind === 'club' || p.kind === 'cars' || p.kind === 'sport') && !p.minor;
@@ -103,9 +152,10 @@ export class MapView {
   recompute() { if (!this.dest) { this.route = null; return; } const p = this.getPlayer(); this.route = this.routeTo(p.x, p.z, this.dest.x, this.dest.z); }
   showCard() {
     const p = this.sel; if (!p) { this.card.hidden = true; return; }
-    const k = KINDS[p.kind] || KINDS.place, me = this.getPlayer();
-    this.card.hidden = false; this.cIc.style.background = k.color; this.cIc.textContent = k.glyph;
-    this.cName.textContent = p.name; this.cSub.textContent = (p.sub ? (p.pin ? p.sub : p.sub.charAt(0) + p.sub.slice(1).toLowerCase()) + ' · ' : '') + this.fmtDist(Math.hypot(p.x - me.x, p.z - me.z));
+    const me = this.getPlayer();
+    this.card.hidden = false; this.cIc.style.background = 'none'; this.cIc.innerHTML = this.icons.iconSvg(this.icons.placeType(p)[0], 40, true);
+    this.cName.textContent = p.name; this.cSub.textContent = this.fmtDist(this.roadLen(p)) + ' by road' + (p.sub ? ' · ' + (p.pin || p.hk ? p.sub : p.sub.charAt(0) + p.sub.slice(1).toLowerCase()) : '');
+    if (this.cLive) { this.cLive.hidden = !(this.canLive && this.canLive(p)); this.cLive.textContent = 'LIVE HERE'; this.cLive.warned = 0; }
     const on = this.dest && this.dest.place === p; this.cGo.textContent = on ? 'CLEAR GPS' : 'SET GPS'; this.cGo.classList.toggle('off', on);
     if (this.cCab) this.cCab.hidden = !this.onCab || Math.hypot(p.x - me.x, p.z - me.z) < 60;   // a cab there (not when you are already there)
     if (this.cDel) this.cDel.hidden = !p.pin;
@@ -136,22 +186,22 @@ export class MapView {
       }
     }
     // places
-    const rad = Math.max(9, Math.min(15, 7 + v.s * 3));
+    const rad = Math.max(11, Math.min(18, 9 + v.s * 3.5)), again = () => { cancelAnimationFrame(this.icR); this.icR = requestAnimationFrame(() => this.draw()); };
     g.font = `400 ${Math.round(rad * 1.05)}px Bungee, Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const shown = this.visiblePlaces(), drawn = [];
+    const rank = p => p === this.sel ? 3 : p.live ? 2 : p.kind === 'home' ? 1 : 0, shown = this.visiblePlaces().sort((a, b) => rank(b) - rank(a)), drawn = [], names = [], far = !!this.dest && v.s < 1;   // a name never lies on another name; with the GPS on and the map far out only yours and the one you go to
     for (const p of shown) {
       const [x, y] = this.toScreen(p.x, p.z); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
       if (p.kind !== 'home' && p.kind !== 'police' && p.kind !== 'guns' && p.kind !== 'hotel' && p.kind !== 'club' && p.kind !== 'cars' && p.kind !== 'sport' && drawn.some(q => Math.abs(q[0] - x) < rad * 1.6 && Math.abs(q[1] - y) < rad * 1.6)) continue; // declutter
       drawn.push([x, y]); const k = KINDS[p.kind] || KINDS.place, sel = p === this.sel;
       g.beginPath(); g.arc(x, y, rad + (sel ? 4 : 0), 0, 7); g.fillStyle = sel ? '#ffffff' : 'rgba(11,24,32,.9)'; g.fill();
-      g.beginPath(); g.arc(x, y, rad - 1.5, 0, 7); g.fillStyle = k.color; g.fill();
-      g.fillStyle = '#0E1014'; g.fillText(k.glyph, x, y + 1);
+      const im = this.icons.iconImg(this.icons.placeType(p)[0], again), q = rad - 1.5; if (im) g.drawImage(im, x - q, y - q, q * 2, q * 2); else { g.beginPath(); g.arc(x, y, q, 0, 7); g.fillStyle = k.color; g.fill(); }
+      if (far && !sel && !p.live) continue;
       if (v.s > 2.2 || sel || p.kind === 'home' || p.kind === 'police' || p.kind === 'guns' || p.kind === 'hotel' || p.kind === 'club' || p.kind === 'cars' || p.kind === 'sport' || (p.kind === 'place' && !p.minor)) {
-        g.font = `700 13px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; g.lineWidth = 4; g.strokeStyle = 'rgba(11,24,32,.9)'; g.strokeText(p.name, x, y + rad + 11); g.fillStyle = '#f7efdf'; g.fillText(p.name, x, y + rad + 11);
+        g.font = `700 13px "Barlow Semi Condensed", "Arial Narrow", sans-serif`; g.lineWidth = 4; g.strokeStyle = 'rgba(11,24,32,.9)'; const nw = g.measureText(p.name).width / 2 + 3, ny = y + rad + 11; if (names.some(n => Math.abs(n[0] - x) < n[2] + nw && Math.abs(n[1] - ny) < 15)) continue; names.push([x, ny, nw]); g.strokeText(p.name, x, y + rad + 11); g.fillStyle = '#f7efdf'; g.fillText(p.name, x, y + rad + 11);
         g.font = `400 ${Math.round(rad * 1.05)}px Bungee, Impact, sans-serif`;
       }
     }
-    if (this.card.hidden) { g.font = '600 14px "Barlow Semi Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(247,239,223,.8)';
+    if (this.card.hidden && !(this.lBox && !this.lBox.hidden)) { g.font = '600 14px "Barlow Semi Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(247,239,223,.8)';
       const hint = (this.touch && this.touch() ? 'Hold your finger on the map' : 'Right-click the map') + ' to drop a pin';
       g.fillText(this.filter === 'all' && v.s < 1.7 ? 'Zoom in to see shops, food and services  ·  ' + hint : hint, W / 2, H - 28); }
     const drop = (x, y, big) => { const r = big ? 13 : 11; g.fillStyle = GPS_RED; g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.arc(x, y - r * 2, r, Math.PI * .75, Math.PI * .25); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y - r * 2, r * .38, 0, 7); g.fill(); };

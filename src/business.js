@@ -83,7 +83,7 @@ export function createBusiness(api) {
       const sp = W(s, 0, KD.sign.z); sign.position.set(sp.x, y + KD.sign.y, sp.z); sign.rotation.y = s.ry; sign.layers.set(1); scene.add(sign);
       Object.assign(b, { cv, tex, sign });
       paint(b);
-      api.mapPlace({ name: kind === 'barber' ? 'Barbing salon' : kind === 'pos' ? 'POS' : 'Buka', sub: KD.map, kind: 'place', x: s.x, z: s.z, id });
+      api.mapPlace({ name: kind === 'barber' ? 'Barbing salon' : kind === 'pos' ? 'POS' : 'Buka', sub: KD.map, kind: kind === 'buka' ? 'food' : 'service', x: s.x, z: s.z, id });
     }
     if (items.length) new api.CullSet(levels, items, { shadowDist: api.Q.shR, name: kind });
     ready = true;
