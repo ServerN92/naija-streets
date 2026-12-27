@@ -7806,7 +7806,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:()=>schoolApp(), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:()=>schoolApp(), ranks:p=>ranksApp(p), sackWhy:()=>SACK_WHY, cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -13244,7 +13244,7 @@ const JOB_PAY=[1,1.05,1.1,1.2,1.3], OGA_PAY=[0,0,0,30000,80000];
 const jobPts=id=>(LIFE.jp&&LIFE.jp[id])||0;
 function jobRank(id=LIFE.job){ if(id==='police'){ const r=policeRank(); return r>=0?r:0; } const p=jobPts(id); let r=0; while(r<JOB_PTS.length-1&&p>=JOB_PTS[r+1]) r++; return r; }
 function policeRank(){ try{ const M=POLICE&&POLICE.debug().me; if(!M||!M.cop) return -1; const i=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'].indexOf(M.rank); return Math.min(4,Math.max(0,i)); }catch(e){ return -1; } }
-function jobTitle(id=LIFE.job,r=jobRank(id)){ if(id==='police'){ try{ const M=POLICE&&POLICE.debug().me; if(M&&M.cop&&M.rank) return M.rank; }catch(e){} } return (JOB_RANK[id]||[])[r]||''; }
+function jobTitle(id=LIFE.job,r=jobRank(id)){ if(id==='police'){ try{ const M=POLICE&&POLICE.debug().me; if(M&&M.cop&&M.rank) return M.rank; }catch(e){} } return r===5?BOSS_T[id]||'':(JOB_RANK[id]||[])[r]||''; }
 const jobMul=id=>LIFE.job===id?JOB_PAY[jobRank(id)]*(FRESH.on?1.1:1)*(LIFE.rel&&LIFE.rel.love>=70?1.05:1)*(LIFE.pen===gameDay()?.8:1)*eduMul():1;   // (a pay cut the day after you skip work)
 function jobPoint(id,n){ if(!id||!JOB_RANK[id]||!(n>0)||LIFE.job!==id) return; const r0=jobRank(id); LIFE.jp=LIFE.jp||{}; LIFE.jp[id]=Math.min(1e6,Math.round(((LIFE.jp[id]||0)+n)*10)/10); const r1=jobRank(id);
   if(r1>r0){ credAdd('promo',100*r1,true); lifeSave(true); const J=jobOf(id);
@@ -13257,7 +13257,41 @@ function ogaTick(){ const r=jobRank(); if(!LIFE.job||r<3||!OGA_PAY[r]) return; c
 function ogaHere(){ if(!LIFE.job) return null; const mine=jobRank(); let best=mine>=3?{n:'You',r:mine,me:true}:null;
   try{ for(const q of (ON&&ON.nearby?ON.nearby():[])){ const [j,r]=(q.jb||'').split(':'), rr=+r||0; if(j!==LIFE.job||rr<3) continue; if(!best||rr>best.r) best={n:q.n,r:rr,me:false}; } }catch(e){}
   return best||{n:'',r:mine,me:true}; }
-const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
+const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
+// ---- the workplaces (server/src/work.js): the staff, the one boss each, how the seat goes round, who may sack who
+const BOSS_T={okada:'Okada Chairman',dispatch:'Head of Dispatch',water:'Water Factory MD',farmer:'Farm Director',police:'Commissioner',fashion:'Fashion House CEO',catering:'Hotel General Manager',interior:'Design Studio CEO',computer:'Chief Tech Officer',business:'Managing Director',law:'Head of Chambers',medicine:'Chief Medical Director'};
+const WKR={me:null,ls:{},asked:{}}, SACK_WHY={late:'Always late',lazy:'Not working',rude:'Rude to customers',money:'Money is missing'}, POL_R=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'];
+const wkSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'wk',...o}); };
+const wkRanks=P=>P.id==='police'?POL_R:P.r||JOB_RANK[P.id]||[];
+const wkOut=id=>{ const o=WKR.me&&WKR.me.out[id]; return o&&o.until>Date.now()?o:null; };
+const wkLeft=ms=>ms>864e5*1.5?`${Math.round(ms/864e5)} days`:ms>54e5?`${Math.round(ms/36e5)} hours`:`${Math.max(1,Math.round(ms/6e4))} minutes`;
+function wkOn(m){
+  if(m.t==='wkme'){ WKR.me=m.m; let ch=false; for(const [k,c] of Object.entries(m.m.caps)) if(LIFE.jp&&LIFE.jp[k]>c){ LIFE.jp[k]=c; ch=true; } if(LIFE.job&&wkOut(LIFE.job)){ LIFE.job=''; LIFE.tk=0; LIFE.tkn=0; ch=true; } if(ch){ lifeSave(true); hustleHUD(true); } if(PH) PH.event('ranks'); return; }
+  if(m.t==='wkls'){ WKR.ls[m.p]={staff:m.staff,left:m.left}; if(PH) PH.event('ranks'); return; }
+  if(m.t==='wknew'){ if(ON&&m.n===ON.myName){ bigMsg('YOU ARE THE BOSS 👑','ok',m.title); if(PH) PH.event('sms',{id:'work',n:'Work Ranks',c:'#5b21b6',e:'👑',x:`${m.e} You are now ${m.title}! Take your boss pay every day you work: open Work Ranks. Keep working, or the seat goes to somebody else on Monday.`}); }
+    else toast(`👑 ${m.n} is the new ${m.title}. Lagos, greet the boss!`,5); return; }
+  if(m.t==='wkout'){ bigMsg('SACKED 📦','jam',m.why); toast(`📦 ${m.title} ${m.by} sacked you: ${m.why}. You are out for a day and one rank lower. Other work is open to you.`,8); if(PH) PH.event('sms',{id:'work',n:'Work Ranks',c:'#c0392b',e:'📦',x:`You are sacked by ${m.by}. Reason: ${m.why}. You can come back in ${wkLeft(m.until-Date.now())}. Pick another hustle for now.`}); return; }
+  if(m.t==='err'||m.t==='ok') toast(m.m,3.6); }
+function ranksApp(p){ const M=WKR.me;
+  if(!(ON&&ON.signedIn)||!M) return {title:'Work Ranks',sections:[{rows:[{name:'Sign in to see the ranks',sub:'The staff and the bosses are real players',btn:'SIGN IN',act:()=>{ closePhone(); if(ON) ON.openPanel(); }}]}]};
+  const P=p&&M.places.find(q=>q.id===p), left=wkLeft(Math.max(0,M.ends-Date.now()));
+  if(!P){ if(Date.now()-(WKR.asked.me||0)>15e3){ WKR.asked.me=Date.now(); wkSend({a:'me'}); }
+    const row=q=>{ const o=wkOut(q.id), y=M.my[q.id]; return {name:`${q.e} ${q.n}`,me:M.boss===q.id,sub:o?`You are sacked. Back in ${wkLeft(o.until-Date.now())}`:`${q.b?`${q.title}: ${M.boss===q.id?'YOU':q.b}`:`${q.title}: seat is empty`}`,tag:y&&y.pts?`${y.pts} pts`:'',btn:'OPEN',open:['ranks',q.id]}; };
+    const B=M.places.find(q=>q.id===M.boss), G=CBNO.me;
+    return {title:'Work Ranks',hero:B?['You are the boss',`👑 ${B.title}`,`${B.n} · the seat is decided again in ${left}`]:['One boss in every workplace','Work, rise, take the seat',`The best worker of the week is the boss. ${left} left`],
+      sections:[{h:'Hustles',rows:M.places.filter(q=>!q.edu).map(row)},{h:'Graduate work',rows:M.places.filter(q=>q.edu).map(row)},
+        {h:'Other seats',rows:[{name:'🏦 Central Bank',sub:G&&G.gov?`Governor: ${G.isGov?'YOU':G.gov}`:'Governor: seat is empty',btn:'OPEN',open:['cbn']},{name:'🚐 Motor park union',sub:'Chairman: win the fight at the park meeting',...(SITES.park?{btn:'WAY',act:()=>{ mapView.setDest(SITES.park.cx,SITES.park.cz,{name:'Mushin Motor Park',x:SITES.park.cx,z:SITES.park.cz}); closePhone(); }}:{})}]}]}; }
+  if(Date.now()-(WKR.asked[p]||0)>8e3){ WKR.asked[p]=Date.now(); wkSend({a:'list',p}); }
+  const T=wkRanks(P), y=M.my[p]||{pts:0,today:0,days:0,held:0,paid:0}, boss=M.boss===p, L=WKR.ls[p], o=wkOut(p), rows=[];
+  const mine=L&&L.staff.find(x=>x.n===ON.myName), rk=mine?mine.r:-1;
+  if(boss) rows.push({name:`Boss pay: ${naira(P.pay)}`,sub:y.paid?'Taken today. Come back tomorrow.':y.today?'Ready for you':'Do some of the work today first',btn:'TAKE',off:!!y.paid||!y.today,act:()=>wkSend({a:'pay',p})});
+  if(o) rows.push({name:'📦 You are sacked',sub:`By ${o.by}: ${o.why}. Back in ${wkLeft(o.until-Date.now())}`,wrap:true});
+  const top=[...new Set(['boss',...T.map((_,i)=>T.length-1-i)])];
+  return {title:P.n,why:M.why||SACK_WHY,hero:[boss?'You are the boss':P.b?`${P.title}${P.bo?' · online now':''}`:P.title,boss?`👑 ${P.title}`:P.b?`👑 ${P.b}`:'The seat is empty',`Your points this week: ${y.pts} · today ${y.today} of ${M.cap}`,Math.min(100,Math.round(y.pts/M.min*100))],
+    sections:[...(rows.length?[{h:'For you',rows}]:[]),
+      {h:'How to be the boss',rows:[{name:`Reach ${T[P.need]||'the rank'}${rk>=P.need?' ✅':''}`,sub:`${M.min} points in the week, on ${M.minDays} days or more`},{name:P.b?`The seat is decided in ${left}`:'Empty: the first who earns it sits',sub:`The best worker of the week wins. At most ${M.terms} weeks in a row when another is ready.`,wrap:true}]},
+      {h:`The staff${boss&&L?` · you can sack ${L.left} today`:''}`,rows:!L?[{name:'Loading…',sub:''}]:L.staff.length?L.staff.map(x=>({name:`${x.on?'🟢 ':''}${x.b?'👑 ':''}${x.n}`,me:x.n===ON.myName,sub:`${x.b?P.title:T[x.r]||'Worker'}${x.out?' · sacked':''} · ${x.days} day${x.days===1?'':'s'} worked`,tag:`${x.pts} pts`,...(x.can&&L.left>0?{sack:x.n,act:k=>wkSend({a:'sack',p,n:x.n,why:k})}:{})})):[{name:'Nobody works here yet',sub:'Be the first'}]},
+      {h:'The ranks',rows:top.map(i=>i==='boss'?{name:`👑 ${P.title}`,sub:`One seat · ${naira(P.pay)} a day · can sack`,me:boss}:{name:T[i],sub:'',me:!boss&&i===rk})}]}; }
 const jobOf=id=>JOBS.find(j=>j.id===id)||null;
 const myJob=()=>jobOf(LIFE.job);
 const stepOf=()=>{ const J=myJob(); if(!J) return null; return LIFE.tk<J.steps.length?J.steps[LIFE.tk]:dayStep(); };
@@ -13423,7 +13457,7 @@ function hustleOpen(first=false){ const box=$('#hus'), L=$('#husList'); HUS.open
 { const q=$('#hus'); let x0=null,y0=0; q.addEventListener('pointerdown',e=>{ x0=e.target.closest('#husList,button')?null:e.clientX; y0=e.clientY; }); q.addEventListener('pointerup',e=>{ if(x0===null) return; const dx=e.clientX-x0; if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-y0)*1.5) hustleStep(dx<0?1:-1); x0=null; });
   $('#husGo').addEventListener('click',hustleTake); $('#husPrev').addEventListener('click',()=>hustleStep(-1)); $('#husNext').addEventListener('click',()=>hustleStep(1)); }
 function hustleClose(){ $('#hus').hidden=true; $('#story').hidden=true; HUS.open=false; NOMOVE=false; if(!touchUI&&started){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} } }
-function hustlePick(J){ $('#hus').hidden=true; const fresh=HUS.first&&!LIFE.job; LIFE.job=J.id; LIFE.tk=0; LIFE.tkn=0; HUS.duty=0; HUS.biz=0;
+function hustlePick(J){ { const o=wkOut(J.id); if(o) return toast(`📦 ${o.by} sacked you from this work. Come back in ${wkLeft(o.until-Date.now())}, or pick another one.`,5); } $('#hus').hidden=true; const fresh=HUS.first&&!LIFE.job; LIFE.job=J.id; LIFE.tk=0; LIFE.tkn=0; HUS.duty=0; HUS.biz=0;
   if(fresh) startFresh(J);
   lifeSave(true); hustleHUD(true);
   const f=isF(), S=J.steps[0];
@@ -13454,7 +13488,7 @@ function hustleApp(){ const J=myJob(), rows=[];
     ...(nx!=null?[{name:`Next: ${jobTitle(J.id,r+1)}`,sub:`${Math.floor(jobPts(J.id))} of ${nx} points · from ${JOB_HOW[J.id]}${r+1>=3?' · then you are an oga':''}`}]:[]),
     ...(og?[{name:og.me?(r>=3?'👑 You be the oga for this area':'No oga around: rise and become one'):`👑 Oga for this area: ${og.n}`,sub:og.me?(r>=3?'Players of your hustle near you pay you settlement from their work':'Nobody of your hustle near you has a higher rank'):r>=3?`${jobTitle(J.id,og.r)} · a bigger oga than you (ogas pay nobody)`:`${jobTitle(J.id,og.r)} · takes ${r>=2?5:10}% of your work pay while you work near am. Rise to oga and you pay nobody`}]:[])];
   const D=LIFE.tk>=J.steps.length?stepOf():null, today=LIFE.tk>=J.steps.length?[{h:'Today',rows:[D?{name:`👉 ${D.t}`,sub:`${D.n?`${Math.min(LIFE.tkn|0,D.n)} of ${D.n} · `:''}bonus ${naira(DAY_BONUS(jobRank(J.id)))} when you finish${STEP_HOW[D.ev]?' · '+STEP_HOW[D.ev]:''}`,warn:true,btn:stepPlace(D)?'SHOW WAY':null,act:()=>{ const g=stepPlace(D); if(g){ mapView.setDest(g.x,g.z,{name:g.name||D.t,x:g.x,z:g.z,work:true}); closePhone(); toast(`📍 ${g.name}: follow the green line.`,4); } }}:{name:'✅ Work done for today',sub:lifeGoal().t}]}]:[];
-  return {title:'My Hustle',sections:[{h:`${J.e} ${J.n}`,rows:[{name:J.d,sub:LIFE.tk>=J.steps.length?'First tasks done. Every day: today\'s target, then your bonus.':`Task ${LIFE.tk+1} of ${J.steps.length}`}]},...today,{h:'Your rank in this hustle',rows:rank},{h:'First tasks',rows},
+  return {title:'My Hustle',sections:[{h:`${J.e} ${J.n}`,rows:[{name:J.d,sub:LIFE.tk>=J.steps.length?'First tasks done. Every day: today\'s target, then your bonus.':`Task ${LIFE.tk+1} of ${J.steps.length}`}]},...today,{h:'Your rank in this hustle',rows:rank},...(BOSS_T[J.id]&&WKR.me?[{h:'The boss',rows:[{name:`👑 ${(WKR.me.places.find(q=>q.id===J.id)||{}).b||'The seat is empty'}`,sub:`${BOSS_T[J.id]} · staff and ranks`,btn:'SEE',act:()=>setTimeout(()=>PH&&PH.openTo('ranks',J.id),70)}]}]:[]),{h:'First tasks',rows},
     {rows:[{name:'Change your hustle',sub:'Your tasks start again',btn:'CHANGE',act:()=>{ closePhone(); hustleOpen(false); }}]}]}; }
 // coming back: where you are and what to do now
 function welcomeBack(){ const S=stepOf(), J=myJob(), back=RESUME&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<40;
@@ -14460,7 +14494,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), pol:m=>polOn(m),
+  pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), pol:m=>polOn(m),
   biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });

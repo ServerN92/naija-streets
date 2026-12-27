@@ -93,7 +93,11 @@ const CSS = `
 .cb-letter{white-space:pre-wrap;font-size:3.5cqw;line-height:1.4;background:#f6f3ea;border-radius:3cqw;padding:3cqw;margin:1.5cqw 0;color:#222}
 .cb-row{display:flex;gap:2cqw;margin:1cqw 0 3cqw}.cb-row .fm-btn{flex:1;text-align:center;padding:2.4cqw}.fm-btn.no{background:#c0392b}.fm-btn.cb{background:#0b5d3b}
 .cb-st{display:inline-block;padding:.6cqw 2cqw;border-radius:2cqw;font-size:3cqw;font-weight:700;color:#fff;background:#888}.cb-st.wait{background:#d18b00}.cb-st.yes{background:#1d8a4e}.cb-st.no{background:#c0392b}
-.iph-li.me b{color:#0b5d3b}
+.iph-li.mine{background:rgba(91,33,182,.08)}.iph-li.mine b{color:#0b5d3b}
+.cb-hero.wk{background:linear-gradient(140deg,#5b21b6,#2e1065)}
+.sk-row{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:0 3.4cqw 3cqw}.sk-row .fm-btn{text-align:center;padding:2.2cqw}
+.iph-li .rk-tag{flex:none;font-size:3cqw;font-weight:700;color:#5b21b6;white-space:nowrap}
+.iph-app.light .iph-li small.wrap,.iph-li small.wrap{white-space:normal}
 /* gist (social) */
 .gx-post{background:rgba(255,255,255,.05);border-radius:4cqw;padding:3.4cqw;margin:0 0 3.4cqw}
 .gx-hd{display:flex;align-items:center;gap:2.6cqw;margin-bottom:2cqw}.gx-hd .iph-av{width:9cqw;height:9cqw;font-size:4.6cqw}
@@ -204,6 +208,7 @@ body.ph-cam #mmWrap,body.ph-cam #phoneBtn,body.ph-cam #touch .tbtns{visibility:h
 const SV = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS = {
   school: ['linear-gradient(180deg,#ffb84d,#e0701a)', '#fff', SV('<path d="M12 5 1.5 10 12 15l10.5-5z" fill="#fff"/><path d="M6 13v4c2 2 10 2 12 0v-4l-6 3z" fill="#fff" opacity=".85"/><path d="M21 11v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')],
+  ranks: ['linear-gradient(180deg,#8a5cf6,#4c1d95)', '#fff', SV('<circle cx="12" cy="6" r="3" fill="#ffd54a" stroke="none"/><path d="M12 9v4M5 17v-4h14v4" stroke="#fff"/><circle cx="5" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="12" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="19" cy="18.5" r="2.4" fill="#fff" stroke="none"/><path d="M12 13v4"/>')],
   cars: ['linear-gradient(180deg,#3aa0ff,#0b4fa8)', '#fff', SV('<path d="M3 16v-3.2l2-.8 2-4.5A2 2 0 0 1 8.8 6h6.4A2 2 0 0 1 17 7.5l2 4.5 2 .8V16z" fill="#fff" stroke="#fff"/><circle cx="7.5" cy="16.5" r="2.2" fill="#0b4fa8"/><circle cx="16.5" cy="16.5" r="2.2" fill="#0b4fa8"/>')],
   rich: ['linear-gradient(180deg,#3a2a08,#120c02)', '#ffd54a', SV('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 10.5H4.8z" fill="#ffd54a" stroke="#ffd54a"/>')],
   phone: ['linear-gradient(180deg,#5cf27a,#21c04a)', '#fff', SV('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="#fff" stroke="none"/>')],
@@ -347,7 +352,7 @@ export function createPhone(api) {
 
   const APPS = [
     ['hustle', 'My Hustle', () => openApp('hustle')], ['ride', 'Oya Ride', () => openApp('ride')], ['work', 'Oya Work', () => openApp('work')], ['farm', 'Oya Farm', () => openApp('farm')], ['home', 'Naija Home', () => openApp('home')], ['tokunbo', 'Tokunbo', () => openApp('tokunbo')], ['love', 'Love', () => openApp('love')], ['maps', 'Maps', () => { api.openMap(); }], ['photos', 'Photos', () => openApp('photos')],
-    ['wallet', 'Bank', () => openApp('wallet')], ['cars', 'My Cars', () => openApp('cars')], ['school', 'School', () => openApp('school')], ['rich', 'Rich List', () => openApp('rich', 1)], ['weather', 'Weather', () => openApp('weather')], ['sos', 'Police', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], ['settings', 'Settings', () => openApp('settings')], ['cbn', 'CBN', () => openApp('cbn')], ['laptop', 'Laptop', () => openApp('laptop')], ['politics', 'Politics', () => openApp('politics')],
+    ['wallet', 'Bank', () => openApp('wallet')], ['cars', 'My Cars', () => openApp('cars')], ['school', 'School', () => openApp('school')], ['ranks', 'Work Ranks', () => openApp('ranks')], ['rich', 'Rich List', () => openApp('rich', 1)], ['weather', 'Weather', () => openApp('weather')], ['sos', 'Police', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], ['settings', 'Settings', () => openApp('settings')], ['cbn', 'CBN', () => openApp('cbn')], ['laptop', 'Laptop', () => openApp('laptop')], ['politics', 'Politics', () => openApp('politics')],
   ];
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
   const badges = {};
@@ -393,7 +398,7 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, school: schoolApp })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, school: schoolApp, ranks: ranksApp })[k](arg); }
 
   // my cars: where each one stands, the way to it, send it home, or have a driver bring it
   function carsApp() {
@@ -540,6 +545,18 @@ export function createPhone(api) {
     const d = api.school(), b = frameApp('School', { light: true }); R.view.querySelector('h1').style.color = '#d9680f';
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
       for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), h('small', null, r.sub)); row.append(tx, btn('fm-btn', [r.btn], () => r.act())); L.append(row); } b.append(L); } }
+  // sacking: SACK opens the reasons under the name; a reason sends it
+  function sackBtn(L, row, key, why, send) {
+    const b = btn('fm-btn no', [R.sack === key ? 'CANCEL' : 'SACK'], () => { R.sack = R.sack === key ? null : key; openApp(R.app, R.rkP); }); row.append(b); L.append(row);
+    if (R.sack === key) { const g = h('div', 'sk-row'); for (const [k, t] of Object.entries(why)) g.append(btn('fm-btn no', [t], () => { R.sack = null; send(k); })); L.append(g); } }
+  function ranksApp(p) {   // Work Ranks: every workplace, its boss, the staff (the game makes the words)
+    R.rkP = p || ''; const d = api.ranks(R.rkP), b = p ? frameApp(d.title, { light: true, back: ['Ranks', () => { R.sack = null; openApp('ranks'); }] }) : frameApp('Work Ranks', { light: true }); R.view.querySelector('h1').style.color = '#5b21b6';
+    if (d.hero) { const H = h('div', 'cb-hero wk'); H.append(h('small', null, d.hero[0]), h('b', null, d.hero[1]), h('small', null, d.hero[2])); if (d.hero[3] != null) { const bar = h('div', 'cb-bar'), i = h('i'); i.style.width = d.hero[3] + '%'; bar.append(i); H.append(bar); } b.append(H); }
+    for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
+      for (const r of sec.rows) { const row = h('div', 'iph-li' + (r.me ? ' mine' : '')), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', r.wrap ? 'wrap' : null, r.sub) : ''); row.append(tx); if (r.tag) row.append(h('span', 'rk-tag', r.tag));
+        if (r.sack) { sackBtn(L, row, 'wk:' + r.sack, d.why, k => r.act(k)); continue; }
+        if (r.btn) row.append(btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off) return; if (r.open) openApp(r.open[0], r.open[1]); else r.act(); })); L.append(row); }
+      b.append(L); } }
   function laptopApp() {   // Laptop: the yahoo story (the game makes the rows)
     const d = api.yahoo && api.yahoo(); const b = frameApp('Laptop', { light: true }); R.view.querySelector('h1').style.color = '#2b7de9';
     if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
@@ -601,8 +618,8 @@ export function createPhone(api) {
     const msgs = (m.apps || []).filter(a => a.msg && a.st !== 'wait');
     if (msgs.length && m.on) { b.append(h('div', 'iph-h', 'Messages from the top')); for (const a of msgs.slice(0, 3)) b.append(h('div', 'cb-letter', `“${a.msg}” — ${a.by === 'The Board' ? 'the Board' : 'Governor ' + a.by}`)); }
     b.append(h('div', 'iph-h', 'Positions and pay (one shift a day)'));
-    const PL = h('div', 'iph-list'); m.ranks.forEach(([n, sh, pay, ap], i) => { const r = h('div', 'iph-li' + (m.on && i === m.rank ? ' me' : '')), tx = h('div', 'tx'); tx.append(h('b', null, (m.on && i === m.rank ? '▶ ' : '') + n), h('small', null, `${i === 7 ? 'One seat · ' : ''}${sh} shifts${ap ? ' · Governor\'s approval' : ''}`)); r.append(tx, h('span', 'rt', N(pay))); PL.append(r); }); b.append(PL);
-    if ((m.staff || []).length) { b.append(h('div', 'iph-h', 'The staff')); const SL = h('div', 'iph-list'); for (const s2 of m.staff) { const r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, (s2.on ? '🟢 ' : '') + s2.n), h('small', null, `${m.ranks[s2.r][0]} · ${s2.s} shifts`)); r.append(tx); SL.append(r); } b.append(SL); }
+    const PL = h('div', 'iph-list'); m.ranks.forEach(([n, sh, pay, ap], i) => { const r = h('div', 'iph-li' + (m.on && i === m.rank ? ' mine' : '')), tx = h('div', 'tx'); tx.append(h('b', null, (m.on && i === m.rank ? '▶ ' : '') + n), h('small', null, `${i === 7 ? 'One seat · ' : ''}${sh} shifts${ap ? ' · Governor\'s approval' : ''}`)); r.append(tx, h('span', 'rt', N(pay))); PL.append(r); }); b.append(PL);
+    if ((m.staff || []).length) { b.append(h('div', 'iph-h', 'The staff')); const SL = h('div', 'iph-list'); for (const s2 of m.staff) { const r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, (s2.on ? '🟢 ' : '') + s2.n), h('small', null, `${m.ranks[s2.r][0]} · ${s2.s} shifts`)); r.append(tx); if (s2.can) sackBtn(SL, r, 'cbn:' + s2.n, api.sackWhy(), k => api.cbnSend({ a: 'sack', n: s2.n, why: k })); else SL.append(r); } b.append(SL); }
     if (m.on && !m.isGov) { const r = h('div', 'cb-row'); r.append(btn('fm-btn off', ['Resign'], () => { if (R.cbnSure) { api.cbnSend({ a: 'resign' }); R.cbnSure = 0; } else { R.cbnSure = 1; phToast('Tap again to resign'); setTimeout(() => { R.cbnSure = 0; }, 3000); } })); b.append(r); }
   }
   function workApp() { const b = frameApp('Oya Work'); b.id = 'phBody'; b.style.paddingTop = '0'; R.view.querySelector('h1').style.color = '#1fcf8a'; api.workUI(); }
@@ -927,6 +944,7 @@ export function createPhone(api) {
     if (kind === 'polup') { if (R.open && R.app === 'politics') openApp('politics'); return; }
     if (kind === 'photo') { S.photos.unshift({ id: 'ph' + Date.now().toString(36), t: Date.now(), src: d.src, where: 'Flex Card' }); if (S.photos.length > 24) S.photos.length = 24; save(); return; }   // the Love app changed from outside (a player answered)
     if (kind === 'school') { if (R.open && R.app === 'school') openApp('school'); return; }
+    if (kind === 'ranks') { if (R.open && R.app === 'ranks') openApp('ranks', R.rkP); return; }
     if (kind === 'cbn') { if (R.open && R.app === 'cbn') openApp('cbn'); return; }
     if (kind === 'sms') { sms(d.id, d.n, d.c, d.e, d.x); return; }
     if (kind === 'ride') { sms('oyaride', 'Oya Ride', '#f2b705', '🚕', `Your ${d.bike ? 'okada' : 'car'} to ${d.name} don book. Driver: ${d.who}. Fare: ${api.naira(d.fare)}, pay cash. Safe journey!`); return; }
@@ -948,6 +966,6 @@ export function createPhone(api) {
   const cam = () => R.cam;
   function test(what) { if (what === 'dispatch') return JSON.stringify(api.callPolice(api.nearPlaces(1)[0], 'Fight')); if (what === 'camera') { if (!R.open) api.reopen(); openCamera(); return 1; } if (what === 'shoot') { shoot(); return 1; } if (what === 'selfie') { setSelfie(true); return 1; } if (what === 'closecam') { closeCamera(); return 1; } if (what === 'home') { toHome(); return 1; } if (what === 'back') { goBack(); return 1; } if (what === 'badge') return pbN.hidden ? 0 : pbN.textContent; if (what.startsWith && what.startsWith('sms:')) { sms('mama', 'Mama', '#e91e63', '👩🏾', what.slice(4)); return 1; } if (what === 'gistev') { R.badge.gist++; setBadges(); return 1; } if (what === 'police') { openApp('phone'); startCall(CONTACTS.find(c => c.police)); return 1; } if (what && what.startsWith('call:')) { openApp('phone'); startCall(CONTACTS.find(c => c.id === what.slice(5))); return 1; } if (what && what.startsWith('tap:')) { const b = [...scr.querySelectorAll('button')].find(x => x.textContent.includes(what.slice(4))); if (b) { b.click(); return 1; } return 0; } openApp(what); return 1; }
   setBadges();
-  function openTo(k) { open(); openApp(k); }
+  function openTo(k, a) { open(); openApp(k, a); }
   return { open, openTo, close, event, tick, camHook, cam, closeCamera, test, back: goBack, home: toHome, isOpen: () => R.open, app: () => R.app, bank: () => ({ me: BK.me, view: BK.view, f: BK.f, hist: BK.hist.length, rc: BK.rc }) };
 }

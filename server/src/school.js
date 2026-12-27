@@ -38,6 +38,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
     if (!d.certs[s.k] || d.wday === D) return me(C, d);
     const n = d.work[s.k] || 0, pay = payOf(s.k, n, s.right), up = level(n + 1) > level(n) ? COURSES[s.k].titles[level(n + 1)] : '';
     d.wday = D; d.work[s.k] = n + 1; put(uid, d); ctx.give(C, pay, 'work ' + s.k); log('school work', C.user.name, s.k, pay); me(C, d); wear(C, d);
+    if (ctx.worked) ctx.worked(C, s.k);
     ctx.send(C, { t: 'schend', kind: 'work', k: s.k, ok: 1, right: s.right, of: SCH.ask, pay, up });
   }
   function handle(C, m) {
@@ -61,6 +62,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       case 'work':
         if (!has(m.k) || !d.certs[m.k]) return err('You need the certificate for that work.');
         if (d.wday === D) return err('You have worked today. Come back tomorrow.');
+        if (ctx.sacked && ctx.sacked(uid, m.k)) return err('The boss sacked you from that work. You can come back tomorrow.');
         return sit(C, 'work', m.k);
       case 'quiz': { const s = C.sch; if (!s || s.i >= 0) return; const w = t - s.t;
         if (w < (s.kind === 'class' ? SCH.classMs : SCH.workMs) - 2000) return;
@@ -72,5 +74,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       case 'up': C.sch = null;
     }
   }
-  return { hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, certs: uid => Object.keys(get(uid).certs) };
+  const rank = (uid, k) => { const d = get(uid); return d.certs[k] ? level(d.work[k] || 0) : -1; };
+  function demote(uid, k, to) { const d = get(uid), n = SCH.steps[Math.max(0, Math.min(SCH.steps.length - 1, to))]; if ((d.work[k] || 0) > n) { d.work[k] = n; put(uid, d); } const C = ctx.online && ctx.online.get(uid); if (C && C.user) { wear(C, d); me(C, d); } }
+  return { rank, demote, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, certs: uid => Object.keys(get(uid).certs) };
 }

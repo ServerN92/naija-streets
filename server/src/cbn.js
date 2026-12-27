@@ -7,7 +7,10 @@
 // Staff work one shift a day at their desk on the 12th floor (the game asks to start it, and the shift must really be
 // worked: SHIFT_MS at least). Each shift pays by rank and counts toward the next rank. Director and Deputy Governor
 // need the Governor's approval too (the Board's while the seat is empty). A Deputy Governor with enough shifts takes
-// the Governor's seat when it is empty; a Governor who stays away too long loses it (back to Deputy Governor).
+// the Governor's seat when it is empty; a Governor who stays away too long loses it (back to Deputy Governor), and after
+// two weeks it goes round to another Deputy Governor who has the shifts. The Governor may sack staff (they can apply again
+// after a day, and come back one position lower).
+import { WORK } from './work.js';
 export const CBN = {
   //  name,               shifts to reach, pay per shift, needs approval
   ranks: [['Clerk', 0, 1000000], ['Officer', 5, 1500000], ['Senior Officer', 12, 2500000], ['Manager', 22, 4000000],
@@ -20,6 +23,8 @@ export const CBN = {
   boardWait: 30 * 60e3,        // the Board decides letters and promotions this long after they come (no Governor)
   govAway: 7 * 864e5,          // a Governor not seen this long loses the seat
   listMax: 30,
+  govTerm: 14 * 864e5,         // after two weeks the seat goes to another Deputy Governor with enough shifts, if there is one
+  sackDay: 2, sackNew: 3, sackAgain: 7 * 864e5,   // the Governor sacks at most two a day, nobody new, nobody twice in a week
 };
 const GOV = CBN.ranks.length - 1;
 const dayKey = t => new Date(t + 3600e3).toISOString().slice(0, 10);   // Lagos day
@@ -60,15 +65,24 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
       if (!g) g = { uid: r.uid, name: r.name }; else { d.rank = GOV - 1; save(r.uid, d); } }
     return g;
   }
-  function staffList() {
-    const l = []; for (const r of S.staff.all()) { let d; try { d = JSON.parse(r.data); } catch (e) { continue; } l.push({ n: r.name, r: d.rank, s: d.shifts, on: ctx.online.has(r.uid) ? 1 : 0 }); }
+  function rotate() {   // two weeks are up and somebody else is ready: the seat goes round
+    const g = governor(); if (!g) return; const t = now(), d = recOf(g.uid); if (!d.govT) { d.govT = t; save(g.uid, d); const C = ctx.online.get(g.uid); if (C) C.cbn = null; return; }
+    if (t - d.govT < CBN.govTerm) return;
+    const L = []; for (const r of S.staff.all()) { let e; try { e = JSON.parse(r.data); } catch (x) { continue; } if (e.rank === GOV - 1 && e.shifts >= CBN.ranks[GOV][1] && (t - r.seen < CBN.govAway || ctx.online.has(r.uid))) L.push({ uid: r.uid, name: r.name, was: e.wasGov || 0, s: e.shifts }); }
+    const n = L.sort((a, b) => a.was - b.was || b.s - a.s)[0]; if (!n) return;
+    d.rank = GOV - 1; d.wasGov = t; d.govT = 0; save(g.uid, d); const e = recOf(n.uid); e.rank = GOV; e.govT = t; save(n.uid, e); log('cbn governor', g.name, '->', n.name);
+    notify(g.uid, `🏦 CBN: Your two weeks as Governor are complete. Governor ${n.name} takes the seat now. Thank you for serving.`); notify(n.uid, '🏦 CBN: The seat has come to you. You are now the GOVERNOR of the Central Bank!');
+  }
+  const canSack = (r, d, t) => d.rank < GOV && d.shifts >= CBN.sackNew && !(d.sackT && t - d.sackT < CBN.sackAgain);
+  function staffList(gov) {
+    const l = []; for (const r of S.staff.all()) { let d; try { d = JSON.parse(r.data); } catch (e) { continue; } l.push({ n: r.name, r: d.rank, s: d.shifts, on: ctx.online.has(r.uid) ? 1 : 0, ...(gov && canSack(r, d, now()) ? { can: 1 } : {}) }); }
     return l.sort((a, b) => b.r - a.r || b.s - a.s).slice(0, CBN.listMax);
   }
   function me(C) {
     const uid = C.user.id, d = C.cbn || (C.cbn = recOf(uid)), t = now(), g = governor();
     const apps = S.mine.all(uid).map(a => ({ id: a.id, k: a.kind, t: a.t, st: a.st, msg: a.msg || '', by: a.by || '', rt: a.rt || 0, r: a.rank }));
     const o = { on: d.on, rank: d.rank, title: title(d.rank), shifts: d.shifts, earned: d.earned, today: d.day === dayKey(t), working: d.start && t - d.start < CBN.shiftOpen ? d.start : 0,
-      gov: g ? g.name : '', isGov: !!(g && g.uid === uid), ranks: CBN.ranks.map(([n, s, p, a]) => [n, s, p, a ? 1 : 0]), apps, staff: staffList(), shiftMs: CBN.shiftMs, letter: CBN.letter };
+      gov: g ? g.name : '', isGov: !!(g && g.uid === uid), ranks: CBN.ranks.map(([n, s, p, a]) => [n, s, p, a ? 1 : 0]), apps, staff: staffList(!!(g && g.uid === uid)), shiftMs: CBN.shiftMs, letter: CBN.letter };
     if (o.isGov) o.queue = S.waiting.all(CBN.listMax).map(a => ({ id: a.id, n: a.name, k: a.kind, t: a.t, letter: a.letter || '', r: a.rank }));
     ctx.send(C, { t: 'cbnme', m: o });
   }
@@ -84,7 +98,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
       notify(a.uid, yes ? `🏦 CBN: Your application is ACCEPTED${by === 'The Board' ? '' : ` by Governor ${by}`}! Welcome to the Central Bank, ${title(d.rank)}. Your desk is on the 12th floor.${msg ? ` Message: "${msg}"` : ''}`
         : `🏦 CBN: Your application was not accepted${by === 'The Board' ? ' by the Board' : ` by Governor ${by}`}.${msg ? ` Message: "${msg}"` : ''} You can apply again in 24 hours.`);
     } else if (a.kind === 'promo') {
-      if (yes && d.on && d.rank === a.rank - 1) { d.rank = a.rank; save(a.uid, d); }
+      if (yes && d.on && d.rank === a.rank - 1) { d.rank = a.rank; if (a.rank === GOV) d.govT = t; save(a.uid, d); }
       notify(a.uid, yes ? `🏦 CBN: Promotion APPROVED! You are now ${title(a.rank)}.${msg ? ` Message: "${msg}"` : ''}` : `🏦 CBN: Your promotion to ${title(a.rank)} was not approved this time.${msg ? ` Message: "${msg}"` : ''} Keep working.`);
     }
     log('cbn', a.kind, a.name, yes ? 'yes' : 'no', 'by', by); return true;
@@ -111,6 +125,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
         const L = clean(m.letter); if (L.length < CBN.letter[0]) return err(C, `Write a real letter: at least ${CBN.letter[0]} characters.`);
         if (L.length > CBN.letter[1]) return err(C, `Keep the letter under ${CBN.letter[1]} characters.`);
         if (ctx.stars && ctx.stars(uid) > 0) return err(C, 'The CBN does not take applications from people the police are looking for.');
+        if (d.sackT && t - d.sackT < CBN.retry) return err(C, `The Governor sacked you. You can apply again in ${Math.ceil((CBN.retry - (t - d.sackT)) / 36e5)} hours.`);
         const last = S.mine.all(uid).find(a => a.kind === 'job');
         if (last && last.st === 'wait') return err(C, 'Your letter is with the Governor already. Wait for the answer.');
         if (last && last.st === 'no' && t - (last.rt || last.t) < CBN.retry) return err(C, `You can apply again in ${Math.ceil((CBN.retry - (t - (last.rt || last.t))) / 36e5)} hours.`);
@@ -149,12 +164,23 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
         const msg = clean(m.msg).slice(0, CBN.msgMax);
         decide(a, !!m.yes, msg, C.user.name); ok(C, m.yes ? `You accepted ${a.name}.` : `You rejected ${a.name}.`); return me(C);
       }
+      case 'sack': {    // the Governor sends somebody away: out for a day, one position lower when they come back
+        const g = governor(); if (!g || g.uid !== uid) return err(C, 'Only the Governor can do that.');
+        const why = Object.hasOwn(WORK.why, String(m.why)) ? WORK.why[m.why] : ''; if (!why) return err(C, 'Give a reason.');
+        const D = dayKey(t); if (d.sd === D && d.sn >= CBN.sackDay) return err(C, `You can sack ${CBN.sackDay} people a day, no more.`);
+        const r = S.staff.all().find(x => x.name === m.n); if (!r || r.uid === uid) return err(C, 'That person does not work here.');
+        const e = recOf(r.uid); if (!canSack(r, e, t)) return err(C, e.shifts < CBN.sackNew ? `${r.name} is new. Give a new worker at least ${CBN.sackNew} shifts.` : `${r.name} was sacked this week already.`);
+        if (d.sd !== D) { d.sd = D; d.sn = 0; } d.sn++; save(uid, d);
+        Object.assign(e, { on: 0, start: 0, sackT: t, shifts: Math.min(e.shifts, CBN.ranks[Math.max(0, e.rank - 1)][1]) }); save(r.uid, e);
+        notify(r.uid, `🏦 CBN: Governor ${C.user.name} sacked you. Reason: ${why}. You can apply again in 24 hours.`);
+        log('cbn sack', C.user.name, '->', r.name, m.why); ok(C, `You sacked ${r.name}.`); return me(C);
+      }
       case 'resign': {
         if (!d.on) return; d.on = 0; d.start = 0; save(uid, d); ok(C, 'You resigned from the Central Bank. Your record stays.'); return me(C);
       }
     }
   }
   function hello(C) { C.cbn = null; me(C); }
-  function tick() { board(); }
+  function tick() { board(); rotate(); }
   return { handle, hello, tick, governor, recOf };
 }

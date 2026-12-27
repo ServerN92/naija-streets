@@ -112,6 +112,7 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
     Object.assign(sD, { srv: 0, local: 0, last: 0, cuffT: 0, hands: 0 }); remember(D); refresh(D);
     ctx.send(D, { t: 'arrested', by: A.user.name, n });
     ctx.send(A, { t: 'arrestok', i: Q.id, n: D.user.name, s: n, reward, rank: rankName(d.arrests), up: rankName(d.arrests) !== r0 });
+    if (ctx.worked) ctx.worked(A);
     log('arrest', A.user.name, '->', D.user.name, n, reward);
     me(A); pushWanted();
   }
