@@ -113,7 +113,7 @@ export function createHair(A) {
   const price = (s, sex, mult) => { const i = Math.max(0, s.sex.indexOf(sex)); return Math.round(s.price[Math.min(i, s.price.length - 1)] * mult / 100) * 100; };
   function list(sex, kinds, mult = 1) {
     const out = []; if (!H.J) return out;
-    for (const s of styles()) if (s.sex.includes(sex) && kinds.includes(s.cat)) out.push({ id: s.id, name: s.name, cat: s.cat, price: price(s, sex, mult), wig: s.cat === 'wig', s });
+    for (const s of styles()) if (s.sex.includes(sex) && kinds.includes(s.cat) && (s.none || !H.J.people[A.myId()] || fileFor(s, A.myId()))) out.push({ id: s.id, name: s.name, cat: s.cat, price: price(s, sex, mult), wig: s.cat === 'wig', s });
     return out;
   }
   const myStyle = pid => (A.life().hair || {})[pid] || null;

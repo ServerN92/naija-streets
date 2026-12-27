@@ -833,6 +833,9 @@ Bodies, shoes and clothes' bases from MakeHuman (MPFB, CC0). From Sketchfab, use
 - The head: "Male Head Sculpt" by kleyyer — https://sketchfab.com/kleyyer
 - Dreads (Femi): "Short Dreadlocks" by tikoavp — https://sketchfab.com/tikoavp
 
+The new Tunde (`p_tundeg`): body and face shape from Google's GNM Body model (Apache License 2.0), changed by us (slimmed, given
+our skeleton, skin, hair and clothes). Skin picture and clothes' bases from MakeHuman (CC0).
+
 ## Credits: farm animals
 The farm's cows and hen are scanned models from Sketchfab, used under CC BY 4.0, rigged and animated for the game
 in Blender (tools/blender_animals_real.py):

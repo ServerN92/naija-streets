@@ -13,39 +13,39 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=ba8a28fab6';
-import * as C2 from './char2.js?v=ba8a28fab6';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ba8a28fab6';
-import { createPhone } from './phone.js?v=ba8a28fab6';
-import { createGuide } from './guide.js?v=ba8a28fab6';
+import * as CLOCK from './clock.js?v=63fe62f96c';
+import * as C2 from './char2.js?v=63fe62f96c';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=63fe62f96c';
+import { createPhone } from './phone.js?v=63fe62f96c';
+import { createGuide } from './guide.js?v=63fe62f96c';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=ba8a28fab6';
-import { createHair } from './hair.js?v=ba8a28fab6';
-import { createFaces } from './face.js?v=ba8a28fab6';
-import { createHome } from './home.js?v=ba8a28fab6';
-import * as INTERIOR from './interior.js?v=ba8a28fab6';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=ba8a28fab6';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=ba8a28fab6';
-import { createWorkRooms } from './work.js?v=ba8a28fab6';
-import { createHomeRooms } from './homes.js?v=ba8a28fab6';
-import { createLounge, LOUNGE } from './lounge.js?v=ba8a28fab6';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=ba8a28fab6';
-import { createFarm } from './farm.js?v=ba8a28fab6';
-import { createCrops } from './farmcrops.js?v=ba8a28fab6'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=ba8a28fab6'; import { createFarmBody } from './farmbody.js?v=ba8a28fab6';
-import { createAnimals } from './animals.js?v=ba8a28fab6';
-import { createNature } from './nature.js?v=ba8a28fab6';
-import { createBusiness } from './business.js?v=ba8a28fab6';
-import { createOnline } from './online.js?v=ba8a28fab6';
-import { createPolice } from './police.js?v=ba8a28fab6';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ba8a28fab6';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ba8a28fab6';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=ba8a28fab6';
-import { createHomeLife } from './homelife.js?v=ba8a28fab6';
+import { createFootball } from './football.js?v=63fe62f96c';
+import { createHair } from './hair.js?v=63fe62f96c';
+import { createFaces } from './face.js?v=63fe62f96c';
+import { createHome } from './home.js?v=63fe62f96c';
+import * as INTERIOR from './interior.js?v=63fe62f96c';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=63fe62f96c';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=63fe62f96c';
+import { createWorkRooms } from './work.js?v=63fe62f96c';
+import { createHomeRooms } from './homes.js?v=63fe62f96c';
+import { createLounge, LOUNGE } from './lounge.js?v=63fe62f96c';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=63fe62f96c';
+import { createFarm } from './farm.js?v=63fe62f96c';
+import { createCrops } from './farmcrops.js?v=63fe62f96c'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=63fe62f96c'; import { createFarmBody } from './farmbody.js?v=63fe62f96c';
+import { createAnimals } from './animals.js?v=63fe62f96c';
+import { createNature } from './nature.js?v=63fe62f96c';
+import { createBusiness } from './business.js?v=63fe62f96c';
+import { createOnline } from './online.js?v=63fe62f96c';
+import { createPolice } from './police.js?v=63fe62f96c';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=63fe62f96c';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=63fe62f96c';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=63fe62f96c';
+import { createHomeLife } from './homelife.js?v=63fe62f96c';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='ba8a28fab6';
-import { createWetBridge } from './wet.js?v=ba8a28fab6';
+const BUILD='63fe62f96c';
+import { createWetBridge } from './wet.js?v=63fe62f96c';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2875,8 +2875,8 @@ for(const r in W_IN.pick) CAST[r].as=W_IN.pick[r];
 /* the city's men, made in Blender like the women (tools/character/men): nine of them, each with eleven outfits (police and rags
    among them). A few are in town each session, and they play the parts the city's Mixamo men used to play: the baba, the area
    boys, the policeman who comes with the vans (ROLE_M). */
-const MEN={p_tunde:'Tunde',p_emeka:'Emeka',p_dayo:'Dayo',p_chidi:'Chidi',p_musa:'Musa',p_femi:'Femi',p_segun:'Segun',p_sule:'Baba Sule',p_okon:'Sgt Okon',p_kola:'Kola'};
-const M_SKIN={p_tunde:'#473224',p_emeka:'#503929',p_dayo:'#473224',p_chidi:'#39271c',p_musa:'#503929',p_femi:'#473224',p_segun:'#473224',p_sule:'#503929',p_okon:'#39271c',p_kola:'#865a45'};
+const MEN={p_tunde:'Tunde',p_emeka:'Emeka',p_dayo:'Dayo',p_chidi:'Chidi',p_musa:'Musa',p_femi:'Femi',p_segun:'Segun',p_sule:'Baba Sule',p_okon:'Sgt Okon',p_kola:'Kola',p_tundeg:'Tunde'};   // (p_tundeg: the new Tunde, made on Google's free GNM body)
+const M_SKIN={p_tunde:'#473224',p_emeka:'#503929',p_dayo:'#473224',p_chidi:'#39271c',p_musa:'#503929',p_femi:'#473224',p_segun:'#473224',p_sule:'#503929',p_okon:'#39271c',p_kola:'#865a45',p_tundeg:'#5a3a28'};
 const M_STREET=['vest_jeans','senator','kaftan','jersey','tee_jeans','suit','singlet','hoodie','ankara','polo'];   // (police for the police, rags for nobody)
 const ROLE_M={baba:[['p_sule',['kaftan','senator']],['p_segun',['senator','kaftan','polo']]],
   areaboy:[['p_femi',['singlet','jersey','hoodie']],['p_chidi',['singlet','jersey']],['p_tunde',['jersey','tee_jeans','singlet','hoodie']],['p_emeka',['hoodie','tee_jeans','jersey']]],

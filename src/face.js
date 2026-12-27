@@ -13,6 +13,7 @@ export function createFaces(THREE) {
     inner.traverse(o => { if (!head && o.isMesh && o.morphTargetDictionary && o.morphTargetDictionary.blink != null) head = o; if (!bone && o.isBone && /Head$/.test(o.name)) bone = o; });
     if (!head) return;
     const D = head.morphTargetDictionary;
+    inner.traverse(o => { if (o !== head && o.isMesh && o.morphTargetDictionary && o.morphTargetDictionary.blink === D.blink && o.morphTargetInfluences.length === head.morphTargetInfluences.length) o.morphTargetInfluences = head.morphTargetInfluences; });   // a face in several parts (skin, teeth, lashes) moves as one
     L.push({ m: head, inf: head.morphTargetInfluences, b: D.blink, o: D.mouth_open, s: D.smile, root: inner, ctx, bone, look: opt.look !== false,
       nb: .5 + Math.random() * 4, bt: -1, mo: 0, ph: Math.random() * 50, sm: Math.random() < .35 ? .2 + Math.random() * .25 : 0, g: 0, gq: null, gb: null });
   }
