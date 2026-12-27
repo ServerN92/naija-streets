@@ -13,45 +13,46 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=0bb6c56106';
-import * as C2 from './char2.js?v=0bb6c56106';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0bb6c56106';
-import { createPhone } from './phone.js?v=0bb6c56106';
-import { createGuide } from './guide.js?v=0bb6c56106';
+import * as CLOCK from './clock.js?v=1ea0f5eae6';
+import * as C2 from './char2.js?v=1ea0f5eae6';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=1ea0f5eae6';
+import { createPhone } from './phone.js?v=1ea0f5eae6';
+import { createGuide } from './guide.js?v=1ea0f5eae6';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=0bb6c56106';
-import { createHair } from './hair.js?v=0bb6c56106';
-import { createFaces } from './face.js?v=0bb6c56106';
-import { createHome } from './home.js?v=0bb6c56106';
-import * as INTERIOR from './interior.js?v=0bb6c56106';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=0bb6c56106';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=0bb6c56106';
-import { STAND, createDealer } from './dealer.js?v=0bb6c56106';
-import { createMega } from './mega.js?v=0bb6c56106';
-import { createFans } from './fans.js?v=0bb6c56106';
-import { createGrad, drawCap } from './grad.js?v=0bb6c56106';
-import { createTidy } from './tidy.js?v=0bb6c56106'; import { createServicesApp } from './services.js?v=0bb6c56106';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=0bb6c56106';
-import { createWorkRooms } from './work.js?v=0bb6c56106';
-import { createHomeRooms } from './homes.js?v=0bb6c56106';
-import { createLounge, LOUNGE } from './lounge.js?v=0bb6c56106';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=0bb6c56106';
-import { createFarm } from './farm.js?v=0bb6c56106';
-import { createCrops } from './farmcrops.js?v=0bb6c56106'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=0bb6c56106'; import { createFarmBody } from './farmbody.js?v=0bb6c56106';
-import { createAnimals } from './animals.js?v=0bb6c56106';
-import { createNature } from './nature.js?v=0bb6c56106';
-import { createBusiness } from './business.js?v=0bb6c56106';
-import { createOnline } from './online.js?v=0bb6c56106';
-import { createPolice } from './police.js?v=0bb6c56106';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0bb6c56106';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0bb6c56106';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=0bb6c56106';
-import { createHomeLife } from './homelife.js?v=0bb6c56106';
+import { createFootball } from './football.js?v=1ea0f5eae6';
+import { createHair } from './hair.js?v=1ea0f5eae6';
+import { createFaces } from './face.js?v=1ea0f5eae6';
+import { createHome } from './home.js?v=1ea0f5eae6';
+import * as INTERIOR from './interior.js?v=1ea0f5eae6';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=1ea0f5eae6';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=1ea0f5eae6';
+import { STAND, createDealer } from './dealer.js?v=1ea0f5eae6';
+import { createMega } from './mega.js?v=1ea0f5eae6';
+import { createFans } from './fans.js?v=1ea0f5eae6';
+import { createGrad, drawCap } from './grad.js?v=1ea0f5eae6';
+import { createTidy } from './tidy.js?v=1ea0f5eae6'; import { createServicesApp } from './services.js?v=1ea0f5eae6';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=1ea0f5eae6';
+import { createWorkRooms } from './work.js?v=1ea0f5eae6';
+import { createHomeRooms } from './homes.js?v=1ea0f5eae6';
+import { createLounge, LOUNGE } from './lounge.js?v=1ea0f5eae6';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=1ea0f5eae6';
+import { createFarm } from './farm.js?v=1ea0f5eae6';
+import { createCrops } from './farmcrops.js?v=1ea0f5eae6'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=1ea0f5eae6'; import { createFarmBody } from './farmbody.js?v=1ea0f5eae6';
+import { createAnimals } from './animals.js?v=1ea0f5eae6';
+import { createNature } from './nature.js?v=1ea0f5eae6';
+import { createBusiness } from './business.js?v=1ea0f5eae6';
+import { createOnline } from './online.js?v=1ea0f5eae6';
+import { createPolice } from './police.js?v=1ea0f5eae6';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=1ea0f5eae6';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=1ea0f5eae6';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=1ea0f5eae6';
+import { createHomeLife } from './homelife.js?v=1ea0f5eae6';
+import { createShisha } from './shisha.js?v=1ea0f5eae6';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='0bb6c56106';
-import { createWetBridge } from './wet.js?v=0bb6c56106';
+const BUILD='1ea0f5eae6';
+import { createWetBridge } from './wet.js?v=1ea0f5eae6';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -7171,6 +7172,30 @@ function homeMeasure(clip,t){ const r=hero.root, p=r.position.clone(), ry=r.rota
   let lo=1e9; const pts=[]; for(const n of ['Head','Hips','LeftFoot','RightFoot','LeftHand','RightHand','Spine2','LeftLeg','RightLeg','LeftToeBase','RightToeBase','LeftForeArm','RightForeArm']){ const q=P(n); if(q){ lo=Math.min(lo,q.y); pts.push(q); } }
   a.stop(); m.stopAllAction(); m.uncacheRoot(hero.cObj); r.position.copy(p); r.rotation.y=ry; hero.mixer.update(0); r.updateMatrixWorld(true); return {head,hips,feet,lo,pts}; }
 
+// ---- shisha (src/shisha.js): at home, in the clubs, alone or with friends. Friends who come are grown people of the town
+let SHQ=null; const SHX=()=>SHQ||(SHQ=createShisha({THREE,room:()=>ROOM.scene||INT.scene,cap:()=>Q===QUAL.low?16:Q===QUAL.medium?30:60,guest:shGuest,guestOff:f=>{ f.mixer.stopAllAction(); f.root.removeFromParent(); f.inner.traverse(o=>{ if(o.isSkinnedMesh) o.skeleton.dispose(); }); }}));
+const SH_NAME={p_bisi:'Bisi',p_kemi:'Kemi',p_funmi:'Funmi',p_basira:'Basira',p_chioma:'Chioma',p_chidi:'Chidi',p_musa:'Musa',p_segun:'Segun',p_sule:'Sule'};
+function shGuest(h,seat,i,seed){ const L=[...gbIds(GB_M),...gbIds(GB_F)], me=isV2(WARD.cur)?WARD.cur:myPerson(); if(!L.length) return null; let n=i*4+1; for(const c of String(seed)) n=(n*31+c.charCodeAt(0))%9973; let id=L[n%L.length]; for(let k=0;k<L.length&&(id===me||h.guests.some(g=>g&&g.cast===id));k++) id=L[(n+k+1)%L.length];
+  const f=cbnPerson(h.scene,id,{x:seat.x,z:seat.z,yaw:seat.yaw},castSit(id),null,GB_FW.includes('gown')&&GB_F.includes(id)?GB_FW:GB_MW); if(!f) return null; f.rest=snapRest(f.inner); f.mixer.update(0); f.root.updateMatrixWorld(true); let hip=null; f.inner.traverse(b=>{ if(!hip&&b.isBone&&/Hips$/.test(b.name)) hip=b; }); if(hip){ const p=hip.getWorldPosition(new THREE.Vector3()); f.root.position.x+=seat.x-p.x; f.root.position.z+=seat.z-p.z; f.root.position.y+=clamp(seat.y+.09-p.y,-.08,.1); } f.name=SH_NAME[id]||'Your friend'; return f; }
+// you at a pipe: called when you sit (homeStart)
+function shMe(A){ const h=A.s.sh, m=SHX().smoker({inner:hero.cObj,rest:hero.rest,root:rig.root,hub:h,seed:.4}); A.sm=m; A.post=dt=>m.post(dt,A.leaving||A.seq==='out'); m.onPull=()=>{ shBubble(); if(m.n===0) toast('Draw am slow… hold am small… blow!',2.2); else if(h.guests.some(Boolean)&&m.n%2===0){ const g=mpick(h.guests.filter(Boolean)); toast(`${g.name}: "${mpick(['This one sweet! Who set the coal?','Guy, remember when we never get money?','Pass me small suya abeg.','See ring! You don turn professional.','This your house fine o. I go dey come every weekend.','Lagos go kill person, but not today.'])}"`,3); } else if(m.n===2) toast('See smoke ring! Oga o!',2.2); }; }
+function shBubble(){ if(!AC) return; for(let i=0;i<9;i++){ const t=AC.currentTime+i*.17+Math.random()*.08, o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.setValueAtTime(150+Math.random()*90,t); o.frequency.exponentialRampToValueAtTime(330+Math.random()*160,t+.07); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.045,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+.1); o.connect(g); g.connect(master); o.start(t); o.stop(t+.12); } }
+function shFree(h){ return h.seats.map((s,i)=>({s,i,d:Math.hypot(s.x-player.x,s.z-player.z)})).filter(q=>!q.s.busy&&!h.guests[q.i]&&!(ON&&ON.signedIn&&ON.someoneAt(q.s.x,q.s.z,.5))).sort((a,b)=>a.d-b.d); }
+function shSit(h){ if(HL.act) return false; const q=shFree(h)[0]; if(!q){ toast(h.guests.some(Boolean)?'Every pipe get person. Tell one friend to go, or buy one with more pipes.':'Every pipe get person. Wait small.',3); return false; } const s=q.s, o=s.out||{x:player.x,z:player.z}, at=ROOM.free&&!ROOM.free(o.x,o.z)&&ROOM.nearFree?ROOM.nearFree(o.x,o.z):o; doAct({kind:'sit',x:s.x,z:s.z,y:s.y,yaw:s.yaw,at,sh:h}); return true; }
+// at your own pot: smoke, call people over (one for each extra pipe), pick the flavour. A visitor just takes a pipe
+function shMenu(h,host){ if(HL.act) return; if(host) return void shSit(h); const n=h.guests.filter(Boolean).length, room=shFree(h).length, F=SHX().FLAV;
+  openMenu('SHISHA',`${h.n} pipe${h.n>1?'s':''} · ${F[h.flav][0]} · adults only (18+)`,[{name:'Sit down and smoke',sub:room?'Take a pipe':'Every pipe get person',btn:'Smoke',off:!room,act:()=>{ closeMenu(); shSit(h); }},
+    ...(h.n>1?[{name:'Call a friend over',sub:room>1?'They come and take the next pipe':n?'Your people dey here already':'No free pipe',btn:'Call',off:room<2,act:()=>{ closeMenu(); shCall(h); }}]:[{name:'Friends cannot join this one',sub:'Buy the two or three pipe shisha, then friends fit smoke too',btn:'One pipe',off:true,act:()=>{}}]),
+    ...(n?[{name:'Tell your friends goodnight',sub:'They stand up and go home',btn:'Bye',act:()=>{ closeMenu(); fadeSwap(()=>SHX().setGuests(h,0)); toast('"Thank you my guy. Next weekend!"',2.6); }}]:[]),
+    ...F.map((f,i)=>({name:f[0],sub:i?'Coloured smoke. New coal and flavour':'Clean white smoke',price:i===h.flav?0:i*8000+5000,btn:i===h.flav?'Burning now':undefined,off:i===h.flav,act:()=>{ closeMenu(); h.flav=i; toast(`${f[0]} dey burn. The whole room dey smell sweet!`,2.6); }}))]); }
+function shCall(h){ const R0=ROOM; toast('You: "Guy, where you dey? Coal don hot, come!"',2.4); setTimeout(()=>{ if(ROOM!==R0||mode!=='interior'||busy||HL.act&&!HL.act.s.sh) return; const S=SHX(), q=shFree(h).filter(q=>!(HL.act&&HL.act.s.x===q.s.x&&HL.act.s.z===q.s.z)); if(!q.length) return; const i=q[q.length-1].i; fadeSwap(()=>{ S.setGuests(h,S.mask(h)|1<<i,ON&&ON.myName||'me'); const g=h.guests[i]; if(g) toast(`${g.name}: "How far! I bring my mouth, you bring the shisha."`,3.2); }); },2600); }
+// what the others hear: sh + who sits there + the flavour; standing in your house: ih + the same, so a visitor sees your friends too
+const shCode=h=>h?String(SHX().mask(h))+(h.flav|0):'';
+function shIdle(){ if(!SHQ||ROOM.visit||!homeHere()) return ''; const h=SHQ.here().find(h=>h.guests.some(Boolean)); return h?'ih'+shCode(h):''; }
+// another player in this room who smokes: their pipe; the owner's friends and flavour
+function shOther(R,s,dt){ const m=/^(sh|ih)(\d)(\d)$/.exec(s.a||''), S=SHX(); if(m&&m[1]==='sh'&&R.inner){ if(!R.smk||R.smk.dead||R.smk.inner!==R.inner){ const h=S.near(s.x,s.z,1.7); R.smk=h&&h.seats.length?S.smoker({inner:R.inner,rest:R.rest,root:R.root,hub:h,seed:R.id%7+.6}):null; } if(R.smk) R.smk.post(dt); } else if(R.smk){ if(!R.smk.dead) R.smk.post(dt,true); if(R.smk.dead||R.smk.w<=0){ if(!R.smk.dead) R.smk.end(); R.smk=null; } }
+  if(m&&ROOM.visit&&R.n===ROOM.visit){ const L=S.here(), h=m[1]==='sh'?S.near(s.x,s.z,1.7):L.find(h=>h.n>1)||null; if(h&&h.model){ h.flav=Math.min(+m[3],S.FLAV.length-1); if(S.mask(h)!==+m[2]) S.setGuests(h,+m[2],R.n); } } }
+
 // ---- things you see: the TV picture, fire and steam, shower water, a plate of jollof, the broom, dirt, the speaker lights
 function homeFx(){ const R=INT.home||{}; if(HL.fx&&HL.fx.scene===INT.scene) return HL.fx; const S=INT.scene, fx={scene:S};   // (R is empty at a salon chair: no home fittings)
   const soft=(()=>{ const [c,g]=cv(64,64), gr=g.createRadialGradient(32,32,2,32,32,30); gr.addColorStop(0,'rgba(255,255,255,.9)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64); return tx(c,false,false); })();
@@ -7392,21 +7417,21 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
   else if(s.kind==='dance'){ const list=C.dance; if(!list.length){ toast('No dance moves yet'); return; } clip=list[HL.danceI++%list.length]; A.p1=new THREE.Vector3(player.x,0,player.z); A.yaw=player.yaw; A.camH=1.3; A.at={x:player.x,z:player.z}; A.danceT=0; }
   if(!clip) return;
   A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.action.setEffectiveWeight(0); A.clip=clip; if(A.seq){ A.action.setLoop(THREE.LoopOnce,1); A.action.clampWhenFinished=true; }
-  A.p0=new THREE.Vector3(player.x,player.y,player.z); A.y0=player.yaw; HL.act=A;
+  A.p0=new THREE.Vector3(player.x,player.y,player.z); A.y0=player.yaw; HL.act=A; if(s.sh) shMe(A);
   const CAMY={tv:.95,cook:.75,bath:Math.PI,bed:Math.PI+.9,dance:Math.PI+.3};   // where the camera looks from: beside you to the TV and the pot, in front for the rest
   const front=()=>{ camState.yaw=A.yaw+(CAMY[s.kind]!==undefined?CAMY[s.kind]:Math.PI+.55); camState.pitch=s.kind==='bed'?.55:s.kind==='cook'?.32:.18; if(A.look){ camState.yaw=A.camYaw; camState.pitch=A.camPitch; } camState.last=T0; };
   if(A.fade){ const go=()=>fadeSwap(()=>{ if(HL.act!==A) return; A.t=1; A.faded=true; rig.root.position.copy(A.p1); rig.root.rotation.y=A.yaw; A.action.setEffectiveWeight(1); for(const k of ['idle','walk','walk2','run']) if(hero.act[k]) hero.act[k].setEffectiveWeight(0); front();
       if(s.kind==='bath'){ homeLoop('shower',true); bathUndress(A.bathB,true); } });
     if(s.kind==='bath'){ const pr=A.prompt; A.prompt=()=>'Getting ready…'; bathBody().then(B=>{ if(HL.act!==A) return; A.bathB=B; A.prompt=pr; go(); }).catch(e=>{ console.warn('bath',e); A.prompt=pr; go(); }); } else go(); }
   else front(); }
-function seqTo(A,clip,seq){ if(A.prev) A.prev.stop(); A.prev=A.action; A.xf=0; A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.clip=clip; A.seq=seq; A.xs=0;
+function seqTo(A,clip,seq){ if(A.action&&A.clip===clip&&seq==='loop'){ A.seq=seq; return; }   /* already doing it: starting it again stopped it, and they stood up */ if(A.prev) A.prev.stop(); A.prev=A.action; A.xf=0; A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.clip=clip; A.seq=seq; A.xs=0;
   if(seq!=='loop'){ A.action.setLoop(THREE.LoopOnce,1); A.action.clampWhenFinished=true; } else A.action.setLoop(THREE.LoopRepeat,Infinity); }
 function homeStop(){ const A=HL.act; if(!A||A.leaving) return; if(A.ask&&A.ask()) return;   // in bed: sit up first
   if(A.seq==='in'&&A.action.time<.45){ A.seq=null; A.p1=rig.root.position.clone().setY(0); A.at={x:A.p0.x,z:A.p0.z}; A.leaving=true; A.lt=0; homeFinish(A); return; }   // changed your mind straight away: just stay standing
   if(A.seq){ if(A.seq!=='out'){ const C=homeClips(); dropProp(HL.fx.spoon); if(!HL.food) HL.fx.plate.visible=false; seqTo(A,C.sitOut,'out'); } return; }   // stand up first; you are free when it ends
   A.leaving=true; A.lt=0; homeFinish(A); }
 function homeFinish(A){
-  const done=()=>{ const F=HL.fx; if(A.chop) A.chop(); HLIFE().end(); A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
+  const done=()=>{ const F=HL.fx; if(A.chop) A.chop(); HLIFE().end(); if(A.sm) A.sm.end(); A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
     if(A.kind==='tv') HL.tvT=8; if(A.kind==='cook') HL.dish=null;
     const R=ROOM===INT?INT.home:ROOM, q=R&&R.nearFree&&!(ROOM.free||INT.free)(A.at.x,A.at.z)?R.nearFree(A.at.x,A.at.z):A.at;   // never left standing inside the furniture
     Object.assign(player,{x:q.x,z:q.z,y:0,speed:0}); player.yaw=A.kind==='dance'?A.yaw:A.kind==='bed'?rig.root.rotation.y:A.yaw+Math.PI*(A.kind==='bath'?0:0); rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw;
@@ -7470,7 +7495,7 @@ function homeTick(dt){ if(ROOM!==INT||!INT.home) return; const F=homeFx(); HL.lt
   if(F.tv&&HL.tv&&(T0%20)<dt) F.tv.ch++; drawTV(dt); homeLoop('tv',HL.tv>0&&!HL.music);
   if(F.leds){ const b=HL.music?HL.music.beat:0; F.leds.forEach((m,i)=>{ m.visible=!!HL.music&&(i<=((b*7)%5)); }); } }
 // leaving the house: everything off
-function homeLeave(){ if(HL.act){ const A=HL.act; if(A.chop) A.chop(); HLIFE().end(); A.action.stop(); if(A.prev) A.prev.stop(); if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } HL.act=null; hero.act.idle.setEffectiveWeight(1); } homeMusic(false); homeLoop('tv',false); homeLoop('fry',false); homeLoop('shower',false); HL.tv=0; HL.tvT=0;
+function homeLeave(){ if(HL.act){ const A=HL.act; if(A.chop) A.chop(); HLIFE().end(); if(A.sm) A.sm.end(); A.action.stop(); if(A.prev) A.prev.stop(); if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } HL.act=null; hero.act.idle.setEffectiveWeight(1); } homeMusic(false); homeLoop('tv',false); homeLoop('fry',false); homeLoop('shower',false); HL.tv=0; HL.tvT=0;
   const F=HL.fx; if(F){ dropProp(F.spoon); F.plate.visible=false; showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; } }
 
 const WARD={open:false,cur:'me',busy:false,base:null,body:null,px:0};
@@ -10799,12 +10824,12 @@ async function enterGbedu(c){ if(busy||!gbCheck()) return; const wait=v2Moves().
   setTimeout(()=>{ if(ROOM===R) toast(`MC: "Lagos! ${rankName(myRank())} ${gbName()} don enter the building!"`,4); },4200); }
 function setupGbedu(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene; R.camDist=3.2; S.background=new THREE.Color(0x050407); S.environmentIntensity=.3;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=1.8; o.color.set('#e2d2ff'); } else if(o.isDirectionalLight){ o.intensity=.3; o.castShadow=false; } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#0c0a10'); }
-  const show=GB.show=clubShow(THREE,R); setSign(R.signs.sign_wc,'TOILETS','#12060d','#ffc94a');
+  const show=GB.show=clubShow(THREE,R); GB.hubs=[[9.4,8.1,'smoke_2'],[7.1,7.9,'smoke_1']].map(([x,z,k])=>M[k]&&SHX().hub(S,{x,z,port:.3,coalY:.7,seats:[{x:M[k].x,z:M[k].z,y:.43,yaw:M[k].yaw}]})).filter(Boolean); setSign(R.signs.sign_wc,'TOILETS','#12060d','#ffc94a');
   R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(gbWait(R,W,Mn)){ R.filled=false; return; } const lite=Q.npc<14, L=R.folk, w=i=>W[i%W.length], m=i=>Mn[i%Mn.length], put=(id,k,clip,fit,y)=>M[k]&&clip?guestOf(cbnPerson(R.scene,id,{x:M[k].x,y:y||0,z:M[k].z,yaw:M[k].yaw},clip,L,fit),k):null, cl=(id,...n)=>{ const C=PEOPLE.casts[id]; return n.map(q=>C.clips[q]).find(Boolean)||C.clips[C.idle0]; };
     for(let i=0;i<(lite?5:8);i++){ const id=i%2?m(i>>1):w(i>>1); put(id,'dance_'+(i+1),castDance(id,i),i%2?GB_MW:GB_FW,.02); }
     put(m(1),'dj',castDance(m(1),2),['jersey','hoodie','tee_jeans'],.6); put(m(2),'hype',cl(m(2),'hail','talk'),['ankara','nativeset'],.6); put(w(3),'bartender',cl(w(3),'f_talk','idle_1'),['office']); put(m(3),'bartender_2',cl(m(3),'idle_1'),['suit','polo']);
     put(m(0),'guard',cl(m(0),'idle_1'),['suit']); put(m(2),'guard_vip',cl(m(2),'idle_1'),['suit']); if(!lite) put(w(0),'cloak',cl(w(0),'f_talk','idle_1'),['office']);
-    (lite?['seat_1','seat_5']:['seat_1','seat_2','seat_5','seat_7','smoke_1','couch_1']).forEach((k,i)=>{ const id=i%2?w(i+1):m(i>>1); put(id,k,castSit(id),i%2?GB_FW:GB_MW); }); if(!lite){ put(m(1),'stand_1',cl(m(1),'talk'),GB_MW); put(w(4),'stand_2',cl(w(4),'f_talk','talk'),GB_FW); }
+    (lite?['seat_1','seat_5']:['seat_1','seat_2','seat_5','seat_7','smoke_1','couch_1']).forEach((k,i)=>{ const id=i%2?w(i+1):m(i>>1); const f=put(id,k,castSit(id),i%2?GB_FW:GB_MW); if(k==='smoke_1'&&f&&GB.hubs[1]){ f.hub=GB.hubs[1]; f.hub.seats[0].busy=1; GB.smF=f; } }); if(!lite){ put(m(1),'stand_1',cl(m(1),'talk'),GB_MW); put(w(4),'stand_2',cl(w(4),'f_talk','talk'),GB_FW); }
     GB.girls=[cbnWalker(R,w(1),[[-8.7,-3,7],[-8.5,4],[5.8,4],[5.8,-.8],[9.4,-.8,8],[5.8,-.8],[5.8,4],[-8.5,4]],{fit:['office'],speed:1.3}),cbnWalker(R,w(2),[[-8.7,.2,16],[-8.5,3.6],[5.4,3.6],[5.4,7.8,9],[5.4,3.6],[-8.5,3.6]],{fit:['office'],speed:1.25})].filter(Boolean); for(const g of GB.girls) g.home=g.pts; };
   fillRoom(R);
   const inV=(x,z)=>x>GBEDU.rope-.12&&z<6.5, base=R.move; let said=-9; R.move=(nx,nz)=>{ if(!gbVip()&&inV(nx,nz)&&!inV(player.x,player.z)){ if(T0-said>2.5){ said=T0; toast(`VIP guard: "Table na ${naira(GB.table)}. Chairman enter free."`,2.8); } return; } base(nx,nz); };
@@ -10814,9 +10839,14 @@ function setupGbedu(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready=
   R.spot(M.song,'Ask the DJ for a song',gbSong,1.25); R.spot(M.dance,'Dance',gbDance,3.4); R.spot(M.spray,'Spray money 💸',gbSpray,1.1);
   R.spot(M.vip,()=>gbVip()?'Your VIP table is ready, go in':`Get a VIP table (${naira(GB.table)})`,gbTable,1.0); R.spot(M.order,'Order bottles to your table',gbBottles,.95);
   const sit=m=>{ if(HL.act||!m||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y:.43,yaw:m.yaw,at:{x:player.x,z:player.z}}); }; R.spot({x:M.my_table.x-.75,z:M.my_table.z},'Sit at your table',()=>sit(M.my_table),1.45);
-  R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦1,000,000)',()=>{ if(CASH.n<1000000){ toast('"Shisha na ₦1,000,000."',2.4); return; } addCash(-1000000); cashHUD(); toast(mpick(['Mint and apple. The smoke dey make shape for air.','You cough small. Everybody laugh.']),2.8); },1.5);
+  R.spot(M.couch,'Sit down',()=>sit({x:M.couch.x+.55,z:M.couch_1.z,yaw:0}),1.1); R.spot(M.shisha,'Smoke shisha (₦1,000,000)',()=>clubSmoke(1000000),1.5);
   R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',()=>lifeEase('Ah! Now you fit dance well.'),.9); R.spot(M.basin,'Wash your hands',()=>toast('Clean hands. You look yourself for mirror: correct!',2.4),1.0);
-  let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt); cbnWalkTick(R,dt); if(GB.sparkT>0&&(GB.sparkT-=dt)<=0) gbSparkOff(); }; }
+  let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt); npcSmoke(GB.smF,dt); cbnWalkTick(R,dt); if(GB.sparkT>0&&(GB.sparkT-=dt)<=0) gbSparkOff(); }; }
+// a pipe in a club: pay, sit by the pot and smoke like at home. The town's people there smoke too
+function clubSmoke(price){ if(HL.act) return; const h=SHX().here().filter(h=>shFree(h).length).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z))[0]; if(!h){ toast('Every pipe get person now. Wait small.',2.6); return; } if(CASH.n<price){ toast(`"Shisha na ${naira(price)}."`,2.4); return; }
+  const go=()=>{ if(shSit(h)){ addCash(-price); cashHUD(); } }, F=SHX().FLAV; openMenu('SHISHA','Adults only (18+)',F.map((f,i)=>({name:f[0],sub:i?'Coloured smoke':'Clean white smoke',btn:naira(price),act:()=>{ closeMenu(); h.flav=i; go(); }}))); }
+const restLike=(o,tpl)=>{ const T=new Map(), m=new Map(); tpl.traverse(b=>{ if(b.isBone) T.set(b.name,b); }); o.traverse(b=>{ const t=b.isBone&&T.get(b.name); if(t) m.set(b,[t.position.clone(),t.quaternion.clone()]); }); return m; };   // a copy's rest pose, from the body it was made of
+function npcSmoke(f,dt){ if(!f||!f.hub||!f.root.parent) return; if(!f.sm||f.sm.dead) f.sm=SHX().smoker({inner:f.inner,rest:f.rest||(f.rest=restLike(f.inner,f.C.tpl)),root:f.root,hub:f.hub,seed:f.hub.x}); f.sm.post(dt); }
 function gbBar(){ openMenu('GBEDU BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',21000],['Zobo cocktail',36000],['Palm wine calabash',30000],['Glass of champagne',108000]].map(([n,p])=>({name:n,sub:'At the bar',price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),2.6); }}))); }
 function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',[['Suya with onions',350000,.35],['Peppered gizzard',400000,.35],['Asun and puff-puff',600000,.6]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey! Sweet well well.`,2.6); }}))); }
 function gbSong(o={}){ const who=o.who||'DJ', price=o.price||50000; if(!SND){ toast(who+': "Turn on your sound first!"',2.4); return; } const L=SND.songsOf(o.list||['afrobeats','amapiano','street']); if(!L.length){ toast(who+': "My list never load. Try again small time."',2.4); return; }
@@ -11108,13 +11138,19 @@ function setupVelvet(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready
     for(const k of ['vip_1','vip_2']) if(M[k]) folk(R.scene,k==='vip_1'?'suit_lady':'baba',M[k],['f_talk','talk','idle_suit'],R.folk); };
   fillRoom(R);
   R.spot(M.exit,'Back to the lobby',()=>enterEko('club'),1.3);
-  R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',20000],['Cocktail',48000],['Shisha',120000],['Bottle of champagne',960000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'With sparklers. Everybody go know!':'Cold one',price:p,
+  R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',20000],['Cocktail',48000],['Bottle of champagne',960000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'With sparklers. Everybody go know!':'Cold one',price:p,
     act:()=>{ closeMenu(); toast(n==='Bottle of champagne'?'Sparklers, bottle girls, the DJ shout your name. Big boss!':mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); }}))),1.6);
+  const vs=velvetShisha(R);
   if(M.dj) R.spot({x:M.dj.x,z:M.dj.z+2.4},'Request a song',()=>toast(mpick(['DJ: "Your song dey come next!"','DJ: "Shout out to the big boss for VIP!"','DJ: "Make I play amapiano? E don set!"']),3),2.2);
   if(M.vip) R.spot(M.vip,'Book the VIP section (₦50,000,000)',()=>{ if(CASH.n<50000000){ toast('Bouncer: "VIP na ₦50,000,000. Come back when you ready."',3); return; } addCash(-50000000); cashHUD(); toast('VIP section na your own tonight. Bottles dey come!',3.5); },1.8);
   const dc=[1,2,3,4,5,6,7,8].map(i=>M['dance_'+i]).filter(Boolean); if(dc.length){ const x=dc.reduce((a,m)=>a+m.x,0)/dc.length, z=dc.reduce((a,m)=>a+m.z,0)/dc.length; R.spot({x,z},'Dance',clubDance,3.4);
     const L=[]; for(let i=0;i<4;i++){ const p=new THREE.PointLight(0xff3ad8,14,12,1.6); p.position.set(x+Math.cos(i*1.57)*3,3.4,z+Math.sin(i*1.57)*3); R.scene.add(p); L.push(p); }
-    let T=0; R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); L.forEach((p,i)=>{ p.color.setHSL((T*.06+i/4)%1,.85,.55); p.intensity=8+beat*12; }); }; } }
+    let T=0; R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); L.forEach((p,i)=>{ p.color.setHSL((T*.06+i/4)%1,.85,.55); p.intensity=8+beat*12; }); }; }
+  { const t=R.tick; R.tick=dt=>{ if(t) t(dt); if(vs&&!vs.guests.length&&PEOPLE.n) SHX().setGuests(vs,2,'velvet'); }; } }
+// the royal shisha by the entrance side of the dance floor: one person of the town smokes there already
+function velvetShisha(R){ if(!R.free) return null; let b=null; for(let z=8;z<17&&!b;z+=.5) for(let x=17.4;x<27&&!b;x+=.5){ let ok=true; for(let a=-1.5;a<=1.5&&ok;a+=.3) for(let c=-1.5;c<=1.5&&ok;c+=.3) if(!R.free(x+a,z+c,.12)) ok=false; if(ok) b={x,z}; } if(!b) return null;
+  const S=SHX(), o=S.model('shisha_3').clone(true); o.position.set(b.x,0,b.z); R.scene.add(o); const h=S.hub(R.scene,{model:o,id:'shisha_3'}), G=R.grid; if(G) for(const q of [h,...h.seats]) for(let j=0;j<G.gd;j++) for(let i=0;i<G.gw;i++) if(Math.hypot(G.x0+(i+.5)*G.CS-q.x,G.z0+(j+.5)*G.CS-q.z)<(q===h?.16:.26)) G.grid[j*G.gw+i]=1;
+  R.spot(b,`Smoke shisha (${naira(120000)})`,()=>clubSmoke(120000),1.75); return h; }
 
 // ---- NAIJA MOTORS: brand new cars inside, cars for sale on the forecourt
 // the cars are the game's own new models (tools/blender_rooms/ng_vehicles.py, our own names): big-man cars inside, tokunbo outside
@@ -11681,7 +11717,7 @@ HOMEX=createHome({ cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, luxSpots:(M,spot,
   intGet, goRoom, leaveRoom, room:()=>ROOM, mode:()=>mode, player, camState, rigRoot:()=>rig&&rig.root, busy:()=>busy, fade:fadeSwap,
   toast, naira, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, openMenu, closeMenu, life:()=>LIFE, save:now=>lifeSave(now),
   addDoor:d=>DOORS.push(d), delDoor:d=>{ const i=DOORS.indexOf(d); if(i>=0) DOORS.splice(i,1); },
-  doAct:s=>doAct(s), houses:()=>{ const out=[]; for(const p of EST.plots) if(estOwns(p.id)) out.push({id:p.id,kind:'est',st:p.st,p,name:`${p.name} · house ${p.id}, ${p.E.name}`,short:`your ${p.name} (${p.id})`});
+  doAct:s=>doAct(s), shisha:()=>SHX(), smoke:(h,host)=>shMenu(h,host), houses:()=>{ const out=[]; for(const p of EST.plots) if(estOwns(p.id)) out.push({id:p.id,kind:'est',st:p.st,p,name:`${p.name} · house ${p.id}, ${p.E.name}`,short:`your ${p.name} (${p.id})`});
     if(LIFE.flat) out.push({id:'flat',kind:'flat',name:'Your flat · Mushin',short:'your flat'}); return out; },
   doorOut:id=>{ if(id==='flat') return {x:APT.door.x+APT.nx*1.3,z:APT.door.z+APT.nz*1.3,ry:APT.ry}; const p=EST.byId[id]; if(!p) return null; const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13];
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
@@ -14254,6 +14290,7 @@ function simulate(dt){ TIDY.pre(); if(FARM&&FARM.pre) FARM.pre();   // the farme
   updateEnv(dt); updateStorm(dt); if(CB.sayOn) cbSayTick(dt); if(CB.bed&&(CB.kc=(CB.kc||0)-dt)<=0){ CB.kc=1.5; if(Math.hypot(player.x-CB.bed.x,player.z-CB.bed.z)<60) cbKeepClear(); }
   huntTick(dt); if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); gatesTick(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); if(FANS&&started) FANS.tick(dt); updateStr(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); liveTick(dt); boardTick(); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); guideTick(dt); }
   if(!started){ rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false); camState.yaw+=dt*.05; }
+  if(SHQ&&mode==='interior') SHQ.tick(dt);
   trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(FARM) FARM.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); cbnUpdate(dt); TIDY.tick(dt); SERV.tick(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
 // dynamic resolution: if frames run long, draw fewer pixels; if the browser itself caps at 30 fps (iOS Low Power Mode),
 // one test step down shows no gain, so the original sharpness is restored and kept
@@ -14506,7 +14543,7 @@ function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
 function onlineWalk(){
   if(TIDY.busy()) return {x:player.x,y:0,z:player.z,r:player.yaw,a:'sw',s:0,v:'',q:ONME.q};
   { const H=HL.act, r=rig.root, at=a=>({x:r.position.x,y:r.position.y,z:r.position.z,r:r.rotation.y,a,s:0,v:'',q:ONME.q}), C=HL.clips, dn=c=>'d'+(Math.max(0,C&&C.dance?C.dance.indexOf(c):0)%3+1);   // busy at home, on a chair, on the dance floor or in the water
-    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return at(k); }
+    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k); }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y}; }
   const sp=player.speed; let a='i';
@@ -14522,6 +14559,7 @@ function onlineWalk(){
   else if(sp>.08) a=hero&&hero.k2>.5?'w2':'w';
   else if(hero&&hero.w.fight>.5) a='f';
   else if(hero&&(hero.fid==='text'||hero.fid==='phone')) a='ph';
+  if(a==='i'&&SHQ&&mode==='interior') a=shIdle()||a;   // your friends at the shisha: a visitor sees them too
   return {x:player.x,y:player.y+(hero?CR.yo:0),z:player.z,r:player.yaw,a,s:sp,v:'',q:ONME.q}; }
 // the huge businesses: a head-office sign for each beside the road, near the place it belongs to
 MEGAB=createMega({ THREE, naira, short:nairaShort, small:isTouch, toast, big:bigMsg, send:o=>ON&&ON.signedIn&&ON.send(o), signed:()=>!!(ON&&ON.signedIn), name:()=>ON?ON.myName:'', signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
@@ -14540,7 +14578,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
   myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>mode==='interior'?(Q===QUAL.low?8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
-  visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
+  smokes:(R,s,dt)=>shOther(R,s,dt), visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, sv:m=>SERV.onMsg(m), pol:m=>polOn(m),

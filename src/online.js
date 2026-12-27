@@ -208,7 +208,7 @@ export function createOnline(api) {
   function pose(R, s, dt) {
     const C = R.cast, a = s.a, sp = Math.abs(s.s);
     R.code = a;
-    let name = CLIP[a] || 'idle', ts = 1;
+    let name = CLIP[a] || (/^sh\d/.test(a) ? 'on_sit' : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
     if (a === 'w') ts = clamp(Math.max(sp, .5) / (C.wv || 1.4), .6, 1.6);
     else if (a === 'w2') ts = clamp(Math.max(sp, .4) / (C.w2v || .9), .6, 1.3);
     else if (a === 'r') ts = clamp(Math.max(sp, 2.5) / (C.rv || 4.5), .7, 1.5);
@@ -379,11 +379,11 @@ export function createOnline(api) {
         if (R.root && R.mixer) {
           R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.lean = (R.lean || 0) + ((s.a === 's1' ? 1.32 : 0) - (R.lean || 0)) * Math.min(1, dt * 5); if (Math.abs(R.lean) < .01) R.lean = 0; R.root.rotation.set(R.lean, s.r, 0);   // a swimmer lies forward on the water
           pose(R, s, dt);
-          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea') topY = s.y + 1.55; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
+          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
         }
       }
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
-      if (R.mixer) { R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { R.mixer.update(R.acc); R.acc = 0; } }
+      if (R.mixer) { R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { R.mixer.update(R.acc); R.acc = 0; } if (inside && api.smokes) api.smokes(R, s, dt); }
       // the name, the same size on screen near or far
       const tagOn = R.d < TAG_FAR && (fr || !inside || (nb <= 5 && R.d < 9)), sc = clamp(R.d / 11, .34, 5);   // in a full room: your friends' names and the nearest few
       if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt, R.ed); R.tag.visible = vis; scene.add(R.tag); }
@@ -590,7 +590,7 @@ export function createOnline(api) {
     friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
     shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
-    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea') && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
+    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },

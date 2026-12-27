@@ -31,6 +31,7 @@ export function createHome(A) {
   }
   function loadInt() { if (H.intP) return H.intP; H.intP = A.json('assets/models/int_est.json').then(J => (H.int = J)); H.intP.catch(() => { H.intP = null; }); return H.intP; }
   function model(id) {
+    if (A.shisha().SETS[id]) return Promise.resolve(A.shisha().model(id));   // built by the game, nothing to download (src/shisha.js)
     if (H.mdl.has(id)) return H.mdl.get(id);
     const p = A.glb('fur_' + id).then(g => { const root = g.scene; root.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) { if (m.map) m.map.colorSpace = THREE.SRGBColorSpace; if (m.transparent || m.opacity < 1) { m.depthWrite = false; m.side = THREE.DoubleSide; } } }); return root; });
     p.catch(e => { console.warn('furniture model', id, e); H.mdl.delete(id); }); H.mdl.set(id, p); return p;
@@ -117,7 +118,7 @@ export function createHome(A) {
   }
   function actSpots(ctx) {   // sit on the chairs and sofas, sleep on the beds you put down (visitors only sit)
     ctx.acts = 1; const R = ctx.R; R.spots = (R.spots || []).filter(s => !s.act2); if (!A.doAct) return;
-    for (const I of ctx.items) { const u = I.it.use; if (!u || (u === 'tv' && I.id !== 'gaming_setup') || (u === 'sleep' && ctx.host)) continue; const c = Math.cos(I.r), s = Math.sin(I.r), W = (x, z) => ({ x: I.x + x * c + z * s, z: I.z - x * s + z * c });
+    for (const I of ctx.items) { const u = I.it.use; if (!u || (u === 'tv' && I.id !== 'gaming_setup') || (u === 'sleep' && ctx.host)) continue; if (u === 'shisha') { const h = I.hub && I.hub.model === I.o ? I.hub : (I.hub = A.shisha().hub(R.scene, { model: I.o, id: I.id })), sp = addSpot(ctx, { x: I.x, z: I.z }, `Smoke shisha (${h.n} pipe${h.n > 1 ? 's' : ''})`, () => A.smoke(h, ctx.host), Math.max(I.it.w, I.it.d) / 2 + .6); if (sp) sp.act2 = 1; continue; } const c = Math.cos(I.r), s = Math.sin(I.r), W = (x, z) => ({ x: I.x + x * c + z * s, z: I.z - x * s + z * c });
       for (const S of seatsOf(I.it, H.tpl.get(I.id) || I.o)) { const p = W(S.x, S.z);
         if (S.bed) { const h = W(0, -1), dir = { x: h.x - I.x, z: h.z - I.z }, sides = [W(I.it.w / 2 + .42, 0), W(-I.it.w / 2 - .42, 0), W(0, I.it.d / 2 + .42)], at = sides.find(q => !R.free || R.free(q.x, q.z)) || (R.nearFree ? R.nearFree(sides[0].x, sides[0].z) : sides[0]);
           for (const q of sides) if (!R.free || R.free(q.x, q.z)) { const sp = addSpot(ctx, q, 'Sleep', () => A.doAct({ kind: 'bed', x: p.x, z: p.z, y: S.y, dir, len: I.it.d - .16, at: q }), 1); if (sp) sp.act2 = 1; } void at; continue; }
