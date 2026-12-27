@@ -13,43 +13,44 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=dcc435cf4f';
-import * as C2 from './char2.js?v=dcc435cf4f';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=dcc435cf4f';
-import { createPhone } from './phone.js?v=dcc435cf4f';
-import { createGuide } from './guide.js?v=dcc435cf4f';
+import * as CLOCK from './clock.js?v=0d1ef3bb34';
+import * as C2 from './char2.js?v=0d1ef3bb34';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0d1ef3bb34';
+import { createPhone } from './phone.js?v=0d1ef3bb34';
+import { createGuide } from './guide.js?v=0d1ef3bb34';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=dcc435cf4f';
-import { createHair } from './hair.js?v=dcc435cf4f';
-import { createFaces } from './face.js?v=dcc435cf4f';
-import { createHome } from './home.js?v=dcc435cf4f';
-import * as INTERIOR from './interior.js?v=dcc435cf4f';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=dcc435cf4f';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=dcc435cf4f';
-import { STAND, createDealer } from './dealer.js?v=dcc435cf4f';
-import { createGrad, drawCap } from './grad.js?v=dcc435cf4f';
-import { createTidy } from './tidy.js?v=dcc435cf4f'; import { createServicesApp } from './services.js?v=dcc435cf4f';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=dcc435cf4f';
-import { createWorkRooms } from './work.js?v=dcc435cf4f';
-import { createHomeRooms } from './homes.js?v=dcc435cf4f';
-import { createLounge, LOUNGE } from './lounge.js?v=dcc435cf4f';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=dcc435cf4f';
-import { createFarm } from './farm.js?v=dcc435cf4f';
-import { createCrops } from './farmcrops.js?v=dcc435cf4f'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=dcc435cf4f'; import { createFarmBody } from './farmbody.js?v=dcc435cf4f';
-import { createAnimals } from './animals.js?v=dcc435cf4f';
-import { createNature } from './nature.js?v=dcc435cf4f';
-import { createBusiness } from './business.js?v=dcc435cf4f';
-import { createOnline } from './online.js?v=dcc435cf4f';
-import { createPolice } from './police.js?v=dcc435cf4f';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=dcc435cf4f';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=dcc435cf4f';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=dcc435cf4f';
-import { createHomeLife } from './homelife.js?v=dcc435cf4f';
+import { createFootball } from './football.js?v=0d1ef3bb34';
+import { createHair } from './hair.js?v=0d1ef3bb34';
+import { createFaces } from './face.js?v=0d1ef3bb34';
+import { createHome } from './home.js?v=0d1ef3bb34';
+import * as INTERIOR from './interior.js?v=0d1ef3bb34';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=0d1ef3bb34';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=0d1ef3bb34';
+import { STAND, createDealer } from './dealer.js?v=0d1ef3bb34';
+import { createMega } from './mega.js?v=0d1ef3bb34';
+import { createGrad, drawCap } from './grad.js?v=0d1ef3bb34';
+import { createTidy } from './tidy.js?v=0d1ef3bb34'; import { createServicesApp } from './services.js?v=0d1ef3bb34';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=0d1ef3bb34';
+import { createWorkRooms } from './work.js?v=0d1ef3bb34';
+import { createHomeRooms } from './homes.js?v=0d1ef3bb34';
+import { createLounge, LOUNGE } from './lounge.js?v=0d1ef3bb34';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=0d1ef3bb34';
+import { createFarm } from './farm.js?v=0d1ef3bb34';
+import { createCrops } from './farmcrops.js?v=0d1ef3bb34'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=0d1ef3bb34'; import { createFarmBody } from './farmbody.js?v=0d1ef3bb34';
+import { createAnimals } from './animals.js?v=0d1ef3bb34';
+import { createNature } from './nature.js?v=0d1ef3bb34';
+import { createBusiness } from './business.js?v=0d1ef3bb34';
+import { createOnline } from './online.js?v=0d1ef3bb34';
+import { createPolice } from './police.js?v=0d1ef3bb34';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0d1ef3bb34';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0d1ef3bb34';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=0d1ef3bb34';
+import { createHomeLife } from './homelife.js?v=0d1ef3bb34';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='dcc435cf4f';
-import { createWetBridge } from './wet.js?v=dcc435cf4f';
+const BUILD='0d1ef3bb34';
+import { createWetBridge } from './wet.js?v=0d1ef3bb34';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -7794,7 +7795,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:()=>schoolApp(), ranks:p=>ranksApp(p), sackWhy:()=>SACK_WHY, services:(t,k)=>SERV.app(t,k), servicesOpen:()=>SERV.open(), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:()=>schoolApp(), ranks:p=>ranksApp(p), mega:k=>MEGAB.app(k), sackWhy:()=>SACK_WHY, services:(t,k)=>SERV.app(t,k), servicesOpen:()=>SERV.open(), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -11324,7 +11325,8 @@ function doorMarkFloor(m){ try{ _dmRay.set(new THREE.Vector3(m.x,m.g.position.y+
   let top=-1e9; for(const h of hits) if(h.point.y<m.g.position.y+1.5) top=Math.max(top,h.point.y);
   if(top>m.g.position.y+.05) m.ring.position.y=top-m.g.position.y+.06; }catch(e){ console.warn(e); } }
 // far away the dealer's yard is not drawn, and the price boards only come out when you are near enough to read them
-const DTK={t:0}, NMB={g:null}; function dealTick(dt){ if((DTK.t-=dt)>0) return; DTK.t=.4; const p=mode==='drive'&&drive.v?drive.v:player, V=VENUES.carstand; if(V) V.G.visible=mode!=='interior'&&Math.hypot(V.x-p.x,V.z-p.z)<Q.draw+140; { const A=GRA.sites.motors; if(NMB.g) NMB.g.visible=!!(A.S&&A.S.state===2)&&mode!=='interior'&&Math.hypot(A.x-p.x,A.z-p.z)<Q.draw+260; } DLR.tick(ENV.lamp||0); for(const v of DEAL_TAGS) if(v.tag) v.tag.visible=!!v.forSale&&Math.hypot(v.x-p.x,v.z-p.z)<60; }
+let MEGAB=null;   // the huge businesses: src/mega.js
+const DTK={t:0}, NMB={g:null}; function dealTick(dt){ if((DTK.t-=dt)>0) return; DTK.t=.4; const p=mode==='drive'&&drive.v?drive.v:player, V=VENUES.carstand; if(V) V.G.visible=mode!=='interior'&&Math.hypot(V.x-p.x,V.z-p.z)<Q.draw+140; { const A=GRA.sites.motors; if(NMB.g) NMB.g.visible=!!(A.S&&A.S.state===2)&&mode!=='interior'&&Math.hypot(A.x-p.x,A.z-p.z)<Q.draw+260; } DLR.tick(ENV.lamp||0); if(MEGAB) MEGAB.tick(p.x,p.z,mode!=='interior',Q.draw+60,ENV.sign||0); for(const v of DEAL_TAGS) if(v.tag) v.tag.visible=!!v.forSale&&Math.hypot(v.x-p.x,v.z-p.z)<60; }
 function doorMarkText(m,text){ if(!m.lab||m.text===text) return; m.text=text; const old=m.lab.material.map; m.lab.material.map=texLabel(text,m.col,'#0E1014'); m.lab.material.needsUpdate=true; if(old) old.dispose(); }
 function doorMarksTick(dt){ DMARK.t+=dt; dealTick(dt); const k=Math.sin(DMARK.t*3), px=mode==='drive'&&drive.v?drive.v.x:player.x, pz=mode==='drive'&&drive.v?drive.v.z:player.z;
   if((DMARK.lab=(DMARK.lab||0)-dt)<=0){ DMARK.lab=1; for(const h of HOTELS) if(h.mark) doorMarkText(h.mark,STAY&&STAY.h===h.i?`YOUR HOTEL · ROOM ${roomNo(stayTier().f,STAY.n)}`:h.markTxt); }
@@ -13245,7 +13247,7 @@ function ogaTick(){ const r=jobRank(); if(!LIFE.job||r<3||!OGA_PAY[r]) return; c
 function ogaHere(){ if(!LIFE.job) return null; const mine=jobRank(); let best=mine>=3?{n:'You',r:mine,me:true}:null;
   try{ for(const q of (ON&&ON.nearby?ON.nearby():[])){ const [j,r]=(q.jb||'').split(':'), rr=+r||0; if(j!==LIFE.job||rr<3) continue; if(!best||rr>best.r) best={n:q.n,r:rr,me:false}; } }catch(e){}
   return best||{n:'',r:mine,me:true}; }
-const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
+const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(rr===6) return MEGAB?MEGAB.label(j.slice(2)):''; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
 // ---- the workplaces (server/src/work.js): the staff, the one boss each, how the seat goes round, who may sack who
 const BOSS_T={okada:'Okada Chairman',dispatch:'Head of Dispatch',water:'Water Factory MD',farmer:'Farm Director',cleaning:'Cleaning Company MD',police:'Commissioner',fashion:'Fashion House CEO',catering:'Hotel General Manager',interior:'Design Studio CEO',computer:'Chief Tech Officer',business:'Managing Director',law:'Head of Chambers',medicine:'Chief Medical Director'};
 const WKR={me:null,ls:{},asked:{}}, SACK_WHY={late:'Always late',lazy:'Not working',rude:'Rude to customers',money:'Money is missing'}, POL_R=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'];
@@ -14509,6 +14511,16 @@ function onlineWalk(){
   else if(hero&&hero.w.fight>.5) a='f';
   else if(hero&&(hero.fid==='text'||hero.fid==='phone')) a='ph';
   return {x:player.x,y:player.y+(hero?CR.yo:0),z:player.z,r:player.yaw,a,s:sp,v:'',q:ONME.q}; }
+// the huge businesses: a head-office sign for each beside the road, near the place it belongs to
+MEGAB=createMega({ THREE, naira, short:nairaShort, small:isTouch, toast, big:bigMsg, send:o=>ON&&ON.signedIn&&ON.send(o), signed:()=>!!(ON&&ON.signedIn), name:()=>ON?ON.myName:'', signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  refresh:()=>{ if(PH) PH.event('mega'); }, bossTitle:k=>BOSS_T[k]||'', site:k=>MEGAB.L.find(o=>o.k===k), way:k=>{ const o=MEGAB.L.find(q=>q.k===k); if(o){ closePhone(); mapView.setDest(o.x,o.z,{name:o.q.n,x:o.x,z:o.z}); } },
+  sms:(e,x)=>{ if(PH) PH.event('sms',{id:'mega',n:'Big Business',c:'#8a5a00',e,x}); } });
+{ const at=n=>PLACES.find(p=>p.name&&p.name.startsWith(n)), G=GRA.sites, cbn=at('Central Bank'), T=[['water','Eko Springs Water','💧',1e9,at('Mushin Grand')],['cleaning','Sparkle Lagos Cleaning','🧹',1.5e9,at('NAIJA HOME')],['okada','Naija Bikes Factory','🏍️',2.5e9,at('Oluwaseun')],['fashion','Ankara Royal Mills','👗',5e9,at('MAISON')],['dispatch','Oya Cargo and Logistics','📦',8e9,at('Murtala')],['farmer','Green Oko Foods','🌽',12e9,at('Oja')||at('Mama Put')],['interior','Iroko Furniture Works','🛋️',18e9,G.naijahome],['park','Danfo Nation Transport','🚐',25e9,at('Mushin Motor Park')],['police','Eagle Eye Security','🛡️',40e9,at('Mushin Police')],['catering','Golden Palm Hotels','🏨',75e9,G.hotel],['law','Justice Towers','⚖️',120e9,at('EFCC')||cbn],['medicine','Crown Hospitals','🏥',250e9,at('LUTH')||at('University')],['business','Lagoon Trust Bank','🏦',600e9,cbn],['computer','NaijaWave Telecoms','📡',1e12,G.motors],['oil','Delta Star Oil','🛢️',2.5e12,at('NAIJA MOTORS')]];
+  const stone=new THREE.MeshStandardMaterial({color:0x1d2026,roughness:.35,metalness:.15}), gold=new THREE.MeshStandardMaterial({color:0xd9a531,roughness:.35,metalness:.7}), bx=(w,h,d,y)=>new THREE.BoxGeometry(w,h,d).translate(0,y,0), g1=mergeGeometries([bx(3.3,.55,1.1,.275),bx(2.8,4.65,.5,2.85)]), g2=mergeGeometries([bx(3.36,.07,1.16,.55),bx(2.88,.1,.58,5.2),bx(2.88,.06,.58,.95)]);
+  const ok=(x,z,far)=>{ if(!onLand(x,z,4)||Math.hypot(STAND.at.x-x,STAND.at.z-z)<19||MEGAB.L.some(o=>Math.hypot(o.x-x,o.z-z)<28)||DOORS.some(d=>Math.hypot(d.x-x,d.z-z)<5)||GATES.some(g=>Math.hypot(g.x-x,g.z-z)<3.5)) return null; const [e,d]=nearestRoad(x,z,q=>q.c<9); if(!e||d<1.9||d>far||roadAt(x,z,1.7)) return null; const q={x,z}; return resolveCircle(q,far<5?2.8:1.9)?null:e; };
+  for(const [k,n,e,p,a] of T){ if(!a) continue; let s=null; for(const [far,R] of [[4.4,150],[9,150],[9,700]]) for(let r=10;r<R&&!s;r+=3){ const m=Math.max(28,Math.round(r/1.6)); for(let i=0;i<m&&!s;i++){ const t=i/m*6.2832, x=a.x+Math.cos(t)*r, z=a.z+Math.sin(t)*r, w=ok(x,z,far); if(w) s={x,z,w}; } }
+    if(!s){ console.warn('no room for the sign of',n); continue; } const A0=nodes[s.w.a], sd=((s.x-A0.x)*-s.w.fz+(s.z-A0.z)*s.w.fx)>=0?1:-1, ry=Math.atan2(s.w.fx,s.w.fz)+sd*.5, g=new THREE.Group(); g.position.set(s.x,groundY(s.x,s.z),s.z); g.rotation.y=ry;   // turned to the traffic
+    for(const [q,m] of [[g1,stone],[g2,gold]]){ const o=new THREE.Mesh(q,m); o.layers.set(1); o.castShadow=o.receiveShadow=true; g.add(o); } scene.add(g); addOB(s.x,s.z,1.65,.55,-ry,5.2); MEGAB.site(k,{n,e,p,u:'',ask:0},g,s.x,s.z); PLACES.push({name:n,sub:'Head office · Big Business app',kind:'place',x:s.x,z:s.z,minor:true}); } }
 try{ ON=createOnline({ THREE, scene, camera,
   started:()=>started, inside:()=>mode==='interior', me:onlineMe, profile:()=>PROFILE,
   look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:HAIRX?HAIRX.code(id):(LIFE.hair&&LIFE.hair[id])||'',z:shapeKey(id)==='neutral'?'':shapeKey(id)}; }, size:(o,id,z)=>sizeBody(o,id,z||'neutral'), hair:(o,id,h)=>{ if(HAIRX) HAIRX.wear(o,id,h); }, tone:(o,id,k)=>toneBody(o,id,k),
@@ -14519,8 +14531,8 @@ try{ ON=createOnline({ THREE, scene, camera,
   visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), sv:m=>SERV.onMsg(m), pol:m=>polOn(m),
-  biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); }, park:m=>{ if(UNION) UNION.on(m); },
+  pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, sv:m=>SERV.onMsg(m), pol:m=>polOn(m),
+  biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });
 // the bukas players own (src/business.js): the model from Blender (tools/blender_buka.py) with the farm's photo detail

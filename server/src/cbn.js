@@ -182,5 +182,6 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
   }
   function hello(C) { C.cbn = null; me(C); }
   function tick() { board(); rotate(); }
-  return { handle, hello, tick, governor, recOf };
+  const wasGov = uid => { const d = recOf(uid); return !!((d.on && d.rank === GOV) || d.govT || d.wasGov); };   // has been the Governor
+  return { handle, hello, tick, governor, recOf, wasGov };
 }

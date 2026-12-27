@@ -215,6 +215,7 @@ const SV = (p, vb = '0 0 24 24') => `<svg viewBox="${vb}" fill="none" stroke="cu
 const ICONS = {
   services: ['linear-gradient(180deg,#1fc7b8,#0c7f77)', '#fff', SV('<circle cx="8" cy="7.2" r="3.4" fill="#fff" stroke="none"/><path d="M1.8 20c0-4.4 2.6-7 6.2-7s6.2 2.6 6.2 7z" fill="#fff" stroke="none"/><path d="M19.6 3v9" stroke="#ffe08a" stroke-width="1.9" stroke-linecap="round"/><path d="M17.2 12h4.8l1 7.6h-6.8z" fill="#ffe08a" stroke="none"/>')],
   school: ['linear-gradient(180deg,#ffb84d,#e0701a)', '#fff', SV('<path d="M12 5 1.5 10 12 15l10.5-5z" fill="#fff"/><path d="M6 13v4c2 2 10 2 12 0v-4l-6 3z" fill="#fff" opacity=".85"/><path d="M21 11v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')],
+  mega: ['linear-gradient(180deg,#d9a531,#7a4a00)', '#fff', SV('<path d="M5 20V6l8-3v17M13 9l6 2v9M3 20h18" stroke="#fff"/><path d="M8 8.500h2M8 12h2M8 15.500h2M15.500 13.500h1.500M15.500 16.500h1.500" stroke="#ffe9a8"/>')],
   ranks: ['linear-gradient(180deg,#8a5cf6,#4c1d95)', '#fff', SV('<circle cx="12" cy="6" r="3" fill="#ffd54a" stroke="none"/><path d="M12 9v4M5 17v-4h14v4" stroke="#fff"/><circle cx="5" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="12" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="19" cy="18.5" r="2.4" fill="#fff" stroke="none"/><path d="M12 13v4"/>')],
   cars: ['linear-gradient(180deg,#3aa0ff,#0b4fa8)', '#fff', SV('<path d="M3 16v-3.2l2-.8 2-4.5A2 2 0 0 1 8.8 6h6.4A2 2 0 0 1 17 7.5l2 4.5 2 .8V16z" fill="#fff" stroke="#fff"/><circle cx="7.5" cy="16.5" r="2.2" fill="#0b4fa8"/><circle cx="16.5" cy="16.5" r="2.2" fill="#0b4fa8"/>')],
   rich: ['linear-gradient(180deg,#3a2a08,#120c02)', '#ffd54a', SV('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 10.5H4.8z" fill="#ffd54a" stroke="#ffd54a"/>')],
@@ -359,13 +360,13 @@ export function createPhone(api) {
 
   // every app: its name and, in plain words, what it is for. They stand in groups on the home screen
   const go = k => () => openApp(k), A1 = {
-    hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Learn a course, get a certificate, earn more'], laptop: ['Laptop', 'Online street story. Risky money!'],
+    hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Learn a course, get a certificate, earn more'], laptop: ['Laptop', 'Online street story. Risky money!'],
     wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'Apply to work at the Central Bank'],
     home: ['Furniture', 'Buy furniture and see what is in your store'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
     maps: ['Map', 'Every place in Lagos, and the way to it', () => { api.openMap(); }], ride: ['Taxi', 'Oya Ride: book a car or okada'], weather: ['Weather', 'Rain or sun today'],
     love: ['Love', 'Find a date, your partner, your wedding'], photos: ['Photos', 'The pictures you snapped'], politics: ['Politics', 'Join a party, vote, run for office'],
     sos: ['Police', 'Call 112 for help', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], settings: ['Settings', 'Your name and wallpaper'],
-  }, GROUPS = [['Work and earn', ['hustle', 'ranks', 'services', 'work', 'farm', 'school', 'laptop', 'cbn']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
+  }, GROUPS = [['Work and earn', ['hustle', 'ranks', 'mega', 'services', 'work', 'farm', 'school', 'laptop', 'cbn']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
   const appOf = k => [k, A1[k][0], A1[k][2] || go(k)], shown = k => k !== 'rent' || (api.rent && api.rent());
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
   const badges = {};
@@ -412,7 +413,7 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, school: schoolApp, ranks: ranksApp, services: servicesApp, allapps: allApps })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, school: schoolApp, ranks: ranksApp, mega: megaApp, services: servicesApp, allapps: allApps })[k](arg); }
 
   // what each app is for: tap one to open it
   function allApps() { const b = frameApp('Your apps', { light: true });
@@ -582,7 +583,10 @@ export function createPhone(api) {
     const b = btn('fm-btn no', [R.sack === key ? 'CANCEL' : 'SACK'], () => { R.sack = R.sack === key ? null : key; openApp(R.app, R.rkP); }); row.append(b); L.append(row);
     if (R.sack === key) { const g = h('div', 'sk-row'); for (const [k, t] of Object.entries(why)) g.append(btn('fm-btn no', [t], () => { R.sack = null; send(k); })); L.append(g); } }
   function ranksApp(p) {   // Work Ranks: every workplace, its boss, the staff (the game makes the words)
-    R.rkP = p || ''; const d = api.ranks(R.rkP), b = p ? frameApp(d.title, { light: true, back: ['Ranks', () => { R.sack = null; openApp('ranks'); }] }) : frameApp('Work Ranks', { light: true }); R.view.querySelector('h1').style.color = '#5b21b6';
+    R.rkP = p || ''; const d = api.ranks(R.rkP), b = p ? frameApp(d.title, { light: true, back: ['Ranks', () => { R.sack = null; openApp('ranks'); }] }) : frameApp('Work Ranks', { light: true }); R.view.querySelector('h1').style.color = '#5b21b6'; rowsOf(d, b); }
+  function megaApp(k) {   // Big Business: the huge companies (src/mega.js makes the words)
+    R.mgK = k || ''; const d = api.mega(R.mgK), b = k ? frameApp(d.title, { light: true, back: ['Companies', () => openApp('mega')] }) : frameApp(d.title, { light: true }); R.view.querySelector('h1').style.color = '#8a5a00'; rowsOf(d, b); }
+  function rowsOf(d, b) {
     if (d.hero) { const H = h('div', 'cb-hero wk'); H.append(h('small', null, d.hero[0]), h('b', null, d.hero[1]), h('small', null, d.hero[2])); if (d.hero[3] != null) { const bar = h('div', 'cb-bar'), i = h('i'); i.style.width = d.hero[3] + '%'; bar.append(i); H.append(bar); } b.append(H); }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
       for (const r of sec.rows) { const row = h('div', 'iph-li' + (r.me ? ' mine' : '')), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', r.wrap ? 'wrap' : null, r.sub) : ''); row.append(tx); if (r.tag) row.append(h('span', 'rk-tag', r.tag));
@@ -976,6 +980,7 @@ export function createPhone(api) {
     if (kind === 'polup') { if (R.open && R.app === 'politics') openApp('politics'); return; }
     if (kind === 'photo') { S.photos.unshift({ id: 'ph' + Date.now().toString(36), t: Date.now(), src: d.src, where: 'Flex Card' }); if (S.photos.length > 24) S.photos.length = 24; save(); return; }   // the Love app changed from outside (a player answered)
     if (kind === 'school') { if (R.open && R.app === 'school') openApp('school'); return; }
+    if (kind === 'mega') { if (R.open && R.app === 'mega') openApp('mega', R.mgK); return; }
     if (kind === 'ranks') { if (R.open && R.app === 'ranks') openApp('ranks', R.rkP); return; }
     if (kind === 'services') { if (R.open && R.app === 'services') servicesApp(0); return; }
     if (kind === 'cbn') { if (R.open && R.app === 'cbn') openApp('cbn'); return; }
