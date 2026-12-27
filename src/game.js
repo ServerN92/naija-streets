@@ -13,39 +13,39 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=ba8a28fab6';
-import * as C2 from './char2.js?v=ba8a28fab6';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ba8a28fab6';
-import { createPhone } from './phone.js?v=ba8a28fab6';
-import { createGuide } from './guide.js?v=ba8a28fab6';
+import * as CLOCK from './clock.js?v=3b3f57c76d';
+import * as C2 from './char2.js?v=3b3f57c76d';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=3b3f57c76d';
+import { createPhone } from './phone.js?v=3b3f57c76d';
+import { createGuide } from './guide.js?v=3b3f57c76d';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=ba8a28fab6';
-import { createHair } from './hair.js?v=ba8a28fab6';
-import { createFaces } from './face.js?v=ba8a28fab6';
-import { createHome } from './home.js?v=ba8a28fab6';
-import * as INTERIOR from './interior.js?v=ba8a28fab6';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=ba8a28fab6';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=ba8a28fab6';
-import { createWorkRooms } from './work.js?v=ba8a28fab6';
-import { createHomeRooms } from './homes.js?v=ba8a28fab6';
-import { createLounge, LOUNGE } from './lounge.js?v=ba8a28fab6';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=ba8a28fab6';
-import { createFarm } from './farm.js?v=ba8a28fab6';
-import { createCrops } from './farmcrops.js?v=ba8a28fab6'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=ba8a28fab6'; import { createFarmBody } from './farmbody.js?v=ba8a28fab6';
-import { createAnimals } from './animals.js?v=ba8a28fab6';
-import { createNature } from './nature.js?v=ba8a28fab6';
-import { createBusiness } from './business.js?v=ba8a28fab6';
-import { createOnline } from './online.js?v=ba8a28fab6';
-import { createPolice } from './police.js?v=ba8a28fab6';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ba8a28fab6';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ba8a28fab6';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=ba8a28fab6';
-import { createHomeLife } from './homelife.js?v=ba8a28fab6';
+import { createFootball } from './football.js?v=3b3f57c76d';
+import { createHair } from './hair.js?v=3b3f57c76d';
+import { createFaces } from './face.js?v=3b3f57c76d';
+import { createHome } from './home.js?v=3b3f57c76d';
+import * as INTERIOR from './interior.js?v=3b3f57c76d';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=3b3f57c76d';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=3b3f57c76d';
+import { createWorkRooms } from './work.js?v=3b3f57c76d';
+import { createHomeRooms } from './homes.js?v=3b3f57c76d';
+import { createLounge, LOUNGE } from './lounge.js?v=3b3f57c76d';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=3b3f57c76d';
+import { createFarm } from './farm.js?v=3b3f57c76d';
+import { createCrops } from './farmcrops.js?v=3b3f57c76d'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=3b3f57c76d'; import { createFarmBody } from './farmbody.js?v=3b3f57c76d';
+import { createAnimals } from './animals.js?v=3b3f57c76d';
+import { createNature } from './nature.js?v=3b3f57c76d';
+import { createBusiness } from './business.js?v=3b3f57c76d';
+import { createOnline } from './online.js?v=3b3f57c76d';
+import { createPolice } from './police.js?v=3b3f57c76d';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=3b3f57c76d';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=3b3f57c76d';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=3b3f57c76d';
+import { createHomeLife } from './homelife.js?v=3b3f57c76d';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='ba8a28fab6';
-import { createWetBridge } from './wet.js?v=ba8a28fab6';
+const BUILD='3b3f57c76d';
+import { createWetBridge } from './wet.js?v=3b3f57c76d';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -136,7 +136,7 @@ renderer.debug.checkShaderErrors=/[?&]debug=1/.test(location.search);   // readi
 // lighting and texture coordinates is dead weight (~150 MB on an iPhone, where Safari kills the tab past ~1.5 GB).
 // Positions stay (bumping into things and the floor rays need them); anything animated (people) keeps everything.
 let MAIN_R=false, GAME_ON=false;   // (GAME_ON: the player is in Lagos; the lobby's own little renderers are gone)
-if(isTouch){ const G=THREE.BufferGeometry.prototype, sa=G.setAttribute; G.setAttribute=function(n,a){ if(a&&a.isBufferAttribute&&!a._nm) a._nm=n; return sa.call(this,n,a); };
+if(isTouch){ const G=THREE.BufferGeometry.prototype, sa=G.setAttribute; G.setAttribute=function(n,a){ if(a&&a.isBufferAttribute&&!a._nm) a._nm=n; if(a&&this.attributes.skinIndex) a._keep=1; return sa.call(this,n,a); };   // (a person's own shape is needed again by the start screen's renderer: without it the skin is black)
   const SK=THREE.SkinnedMesh.prototype, bind=SK.bind; SK.bind=function(...a){ const g=this.geometry; if(g){ for(const k in g.attributes) g.attributes[k]._keep=1; for(const k in g.morphAttributes) for(const x of g.morphAttributes[k]) x._keep=1; } return bind.apply(this,a); };
   const DROP=/^(normal|uv\d?|color|tangent)$/;
   THREE.BufferAttribute.prototype.onUploadCallback=function(){ if(MAIN_R&&!this._keep&&!this.isInstancedBufferAttribute&&this.usage===THREE.StaticDrawUsage&&this._nm&&DROP.test(this._nm)&&this.array&&this.array.byteLength>=65536) this.array=new this.array.constructor(0); };
@@ -424,34 +424,43 @@ function segSeg(p1x,p1z,q1x,q1z,p2x,p2z,q2x,q2z,o){ const d1x=q1x-p1x, d1z=q1z-p
 function rslab(oo,dd,mn,mx){ if(Math.abs(dd)<1e-8) return !(oo<mn||oo>mx); let ta=(mn-oo)/dd, tb=(mx-oo)/dd; if(ta>tb){ const s=ta; ta=tb; tb=s; } if(ta>SL.t0) SL.t0=ta; if(tb<SL.t1) SL.t1=tb; return SL.t0<=SL.t1; }
 
 /* ================= geometry accumulator ================= */
-class Acc{ constructor(){ this.p=[]; this.n=[]; this.u=[]; this.c=[]; }
-  quad(A,B,C,D,n,uv,col){ for(const [P,Q] of [[A,uv[0]],[B,uv[1]],[C,uv[2]],[A,uv[0]],[C,uv[2]],[D,uv[3]]]){ this.p.push(P[0],P[1],P[2]); this.n.push(n[0],n[1],n[2]); this.u.push(Q[0],Q[1]); this.c.push(col.r,col.g,col.b); } }
-  tri(A,B,C,n,uv,col){ for(const [P,Q] of [[A,uv[0]],[B,uv[1]],[C,uv[2]]]){ this.p.push(P[0],P[1],P[2]); this.n.push(n[0],n[1],n[2]); this.u.push(Q[0],Q[1]); this.c.push(col.r,col.g,col.b); } }
+// Numbers packed as they arrive, in pieces of 49,152: a corner of the city takes 26 bytes instead of 88 while it is being built, and
+// growing never copies. (The plain lists reached 1.4 GB on the loading screen; a small iPhone closed the page before you could choose.)
+const NB=49152;
+class Nums{ constructor(T){ this.T=T; this.L=[]; this.m=0; } get length(){ return this.m; } set length(v){ this.m=v; this.L.length=Math.ceil(v/NB); }
+  spot(){ const i=(this.m/NB)|0; return this.L[i]||(this.L[i]=new this.T(NB)); }
+  add3(a,b,c){ const A=this.spot(), i=this.m%NB; A[i]=a; A[i+1]=b; A[i+2]=c; this.m+=3; } add2(a,b){ const A=this.spot(), i=this.m%NB; A[i]=a; A[i+1]=b; this.m+=2; }
+  get(i){ return this.L[(i/NB)|0][i%NB]; } set(i,v){ this.L[(i/NB)|0][i%NB]=v; } }
+const nByte=v=>Math.round(Math.max(-1,Math.min(1,v))*127), cByte=v=>Math.round(Math.max(0,Math.min(1,v))*255);
+class Acc{ constructor(){ this.p=new Nums(Float32Array); this.n=new Nums(Int8Array); this.u=new Nums(Float32Array); this.c=new Nums(Uint8Array); }
+  v(P,Q,a,b,c,r,g,bl){ this.p.add3(P[0],P[1],P[2]); this.n.add3(a,b,c); this.u.add2(Q[0],Q[1]); this.c.add3(r,g,bl); }
+  quad(A,B,C,D,n,uv,col){ const a=nByte(n[0]), b=nByte(n[1]), c=nByte(n[2]), r=cByte(col.r), g=cByte(col.g), l=cByte(col.b); this.v(A,uv[0],a,b,c,r,g,l); this.v(B,uv[1],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); this.v(A,uv[0],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); this.v(D,uv[3],a,b,c,r,g,l); }
+  tri(A,B,C,n,uv,col){ const a=nByte(n[0]), b=nByte(n[1]), c=nByte(n[2]), r=cByte(col.r), g=cByte(col.g), l=cByte(col.b); this.v(A,uv[0],a,b,c,r,g,l); this.v(B,uv[1],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); }
   mesh(mat,shadow=true,receive=true){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; }
-    const g=packGeo(this.p,this.n,this.u,this.c); this.p=this.n=this.u=this.c=null;   // the plain arrays are big: let them go
+    const g=packGeo(this,null); this.p=this.n=this.u=this.c=null;   // the plain arrays are big: let them go
     freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; return m; }
   // the same, cut into square tiles of the city (by each triangle's middle): only the tiles in front of the camera, and not
   // too far, are drawn, instead of the whole city's walls and roads every frame
-  tiles(mat,shadow=true,receive=true,T=384){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; } const P=this.p, N=this.n, U=this.u, C=this.c, buckets=new Map();
-    for(let t=0;t<P.length;t+=9){ const x=(P[t]+P[t+3]+P[t+6])/3, z=(P[t+2]+P[t+5]+P[t+8])/3, k=Math.floor(x/T)*100000+Math.floor(z/T); let b=buckets.get(k); if(!b) buckets.set(k,b=[]); b.push(t/9); }
+  tiles(mat,shadow=true,receive=true,T=384){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; } const P=this.p, buckets=new Map();
+    for(let t=0;t<P.length;t+=9){ const x=(P.get(t)+P.get(t+3)+P.get(t+6))/3, z=(P.get(t+2)+P.get(t+5)+P.get(t+8))/3, k=Math.floor(x/T)*100000+Math.floor(z/T); let b=buckets.get(k); if(!b) buckets.set(k,b=[]); b.push(t/9); }
     const grp=new THREE.Group();
-    for(const list of buckets.values()){ const n=list.length*3, p=new Float32Array(n*3), nn=new Float32Array(n*3), u=new Float32Array(n*2), c=new Float32Array(n*3);
-      for(let i=0;i<list.length;i++){ const tri=list[i]; for(let v=0;v<3;v++){ const sv=tri*3+v, d=i*3+v, s3=sv*3, d3=d*3; p[d3]=P[s3]; p[d3+1]=P[s3+1]; p[d3+2]=P[s3+2]; nn[d3]=N[s3]; nn[d3+1]=N[s3+1]; nn[d3+2]=N[s3+2]; u[d*2]=U[sv*2]; u[d*2+1]=U[sv*2+1]; c[d3]=C[s3]; c[d3+1]=C[s3+1]; c[d3+2]=C[s3+2]; } }
-      const g=packGeo(p,nn,u,c); freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; grp.add(m); TILES.push(m); }
+    for(const list of buckets.values()){ const g=packGeo(this,list); freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; grp.add(m); TILES.push(m); }
     this.p=this.n=this.u=this.c=null; return grp; } }
 const TILES=[];   // (the city's tiles: hidden past the far distance, see updateCulls)
 function stillTiles(acc,mat,shadow=false,receive=true){ const g=acc.tiles(mat,shadow,receive); if(!g) return null; g.traverse(o=>{ o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false; o.updateMatrix(); }); g.updateMatrixWorld(true); scene.add(g); return g; }   // a city-wide piece, cut into tiles, that never moves
 // static city geometry is needed only on the graphics card: once uploaded, drop the copy in memory (phones have little)
 // a built piece, packed small: the corners a quad shares are welded (two in six), normals go as bytes, colours as bytes; the
 // walls and roads of the whole city then take about a third of what they did (an iPhone counts every byte against the page)
-function packGeo(P,N,U,C){ const n=P.length/3, map=new Map(), idx=new Uint32Array(n); let m=0;
-  const px=[],py=[],pz=[]; const nn=[], uu=[], cc=[];
-  for(let i=0;i<n;i++){ const i3=i*3, i2=i*2, k=P[i3]+','+P[i3+1]+','+P[i3+2]+'|'+N[i3]+','+N[i3+1]+','+N[i3+2]+'|'+U[i2]+','+U[i2+1]+'|'+C[i3]+','+C[i3+1]+','+C[i3+2];
-    let j=map.get(k); if(j===undefined){ j=m++; map.set(k,j); px.push(P[i3],P[i3+1],P[i3+2]); nn.push(N[i3],N[i3+1],N[i3+2]); uu.push(U[i2],U[i2+1]); cc.push(C[i3],C[i3+1],C[i3+2]); } idx[i]=j; }
-  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(px,3));
-  const nb=new Int8Array(m*3); for(let i=0;i<m*3;i++) nb[i]=Math.round(Math.max(-1,Math.min(1,nn[i]))*127); g.setAttribute('normal',new THREE.BufferAttribute(nb,3,true));
-  g.setAttribute('uv',new THREE.Float32BufferAttribute(uu,2));
-  const cb=new Uint8Array(m*3); for(let i=0;i<m*3;i++) cb[i]=Math.round(Math.max(0,Math.min(1,cc[i]))*255); g.setAttribute('color',new THREE.BufferAttribute(cb,3,true));
+// (list: which triangles, for one tile of the city; none = all of them. Same corners are found with a table of numbers, not with text.)
+const PK={T:new Int32Array(0),f:new Float32Array(1)}; PK.i=new Int32Array(PK.f.buffer);
+function packGeo(A,list){ const n=list?list.length*3:A.p.length/3, idx=new Uint32Array(n), pp=new Float32Array(n*3), nb=new Int8Array(n*3), uu=new Float32Array(n*2), cb=new Uint8Array(n*3); let m=0;
+  let H=1024; while(H<n*2) H*=2; if(PK.T.length<H) PK.T=new Int32Array(H); const T=PK.T, W=H-1; T.fill(0,0,H); const {f,i:fi}=PK, hs=(h,v)=>{ f[0]=v; return Math.imul(h^fi[0],0x9E3779B1)^(h>>>15); };
+  for(let i=0;i<n;i++){ const s=list?list[(i/3)|0]*3+i%3:i, k=s*3%NB, a=(s*3/NB)|0, k2=s*2%NB, a2=(s*2/NB)|0, P=A.p.L[a], N=A.n.L[a], C=A.c.L[a], U=A.u.L[a2];
+    const x=P[k], y=P[k+1], z=P[k+2], u=U[k2], v=U[k2+1], n0=N[k], n1=N[k+1], n2=N[k+2], c0=C[k], c1=C[k+1], c2=C[k+2]; let h=hs(hs(hs(hs(hs(7,x),y),z),u),v); h=Math.imul(h^(n0*65536+n1*256+n2),0x85EBCA6B); h=Math.imul(h^(c0<<16|c1<<8|c2),0xC2B2AE35); h^=h>>>16;
+    let q=h&W, j; for(;;){ j=T[q]-1; if(j<0){ j=m++; T[q]=m; const d=j*3; pp[d]=x; pp[d+1]=y; pp[d+2]=z; nb[d]=n0; nb[d+1]=n1; nb[d+2]=n2; cb[d]=c0; cb[d+1]=c1; cb[d+2]=c2; uu[j*2]=u; uu[j*2+1]=v; break; }
+      const d=j*3; if(pp[d]===x&&pp[d+1]===y&&pp[d+2]===z&&uu[j*2]===u&&uu[j*2+1]===v&&nb[d]===n0&&nb[d+1]===n1&&nb[d+2]===n2&&cb[d]===c0&&cb[d+1]===c1&&cb[d+2]===c2) break; q=(q+1)&W; } idx[i]=j; }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pp.slice(0,m*3),3)); g.setAttribute('normal',new THREE.BufferAttribute(nb.slice(0,m*3),3,true));
+  g.setAttribute('uv',new THREE.BufferAttribute(uu.slice(0,m*2),2)); g.setAttribute('color',new THREE.BufferAttribute(cb.slice(0,m*3),3,true));
   g.setIndex(new THREE.BufferAttribute(m<65536?Uint16Array.from(idx):idx,1)); g.computeBoundingSphere(); return g; }
 function freeAfterUpload(g){ for(const k in g.attributes) g.attributes[k].onUpload(function(){ this.array=new this.array.constructor(1); }); if(g.index) g.index.onUpload(function(){ this.array=new this.array.constructor(1); }); }
 const WHITE=new THREE.Color(1,1,1);
@@ -492,7 +501,7 @@ const TEXKEYS=['map','normalMap','roughnessMap','metalnessMap','emissiveMap','ao
 // once a model's picture is on the graphics chip, the page's own copy is dead weight (Safari keeps every decoded picture
 // in the tab's memory as well): let it go. Model pictures never change after loading, so nothing needs it back.
 const STUB=(()=>{ const c=document.createElement('canvas'); c.width=c.height=1; return c; })();
-function dropCopy(t){ t.onUpdate=null; const im=t.image; if(!im||im===STUB) return; t.source.data=STUB;
+function dropCopy(t){ t.onUpdate=null; const im=t.image; if(!im||im===STUB||(t.source._n=(t.source._n||1)-1)>0) return; t.source.data=STUB;   // (_n: walls that share one picture; the last one to get it lets it go, or the others turn black)
   if(im instanceof HTMLCanvasElement){ im.width=im.height=0; } else if(im.close){ try{ im.close(); }catch(e){} } else if(im instanceof HTMLImageElement){ im.removeAttribute('src'); } }
 // people's packed (KTX2) pictures: the same, but only once the lobby's stand and portrait renderers are gone (they draw
 // the same people from their own copy); pictures the main renderer took during the lobby are let go when you enter
@@ -500,6 +509,8 @@ const lobbyUp=()=>!!(PORTRAIT||STAGE.R);
 // a person's plain pictures (webp): kept the same way, or the main renderer lets go of them before the lobby has drawn them and the skin turns black on a phone
 function dropLate(t){ if(GAME_ON&&!lobbyUp()) dropCopy(t); }
 function keepForLobby(t){ if(t&&t.onUpdate===dropCopy){ t.onUpdate=dropLate; MIPS.push(new WeakRef(t)); } }
+// hair, beards and clothes in files of their own: the start screen draws them too
+function lobbyKeep(g){ if(!GAME_ON) g.scene.traverse(o=>{ if(o.isMesh) for(const m of [].concat(o.material)) for(const k of TEXKEYS) if(m[k]) keepForLobby(m[k]); }); return g; }
 const MIPS=[]; const EMPTY8=new Uint8Array(0);
 function dropMips(t){ if(!(GAME_ON&&!PORTRAIT&&!STAGE.R)) return; t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; }
 function sweepMips(){ if(PORTRAIT||STAGE.R) return; let k=0; for(const w of MIPS){ const t=w.deref(); if(!t||(t.onUpdate!==dropMips&&t.onUpdate!==dropLate)) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture&&t.onUpdate===dropLate) dropCopy(t); else if(p&&p.__webglTexture){ t.onUpdate=null; for(const m of t.mipmaps||[]) if(m&&m.data) m.data=EMPTY8; } else MIPS[k++]=w; } MIPS.length=k; }
@@ -512,18 +523,18 @@ if(isTouch&&typeof WeakRef!=='undefined'){ const TP=THREE.Texture.prototype, D=O
   Object.defineProperty(TP,'needsUpdate',{configurable:true,get:D.get,set(v){ if(v===true){ if(this._blob){ const c=this._pic&&this._pic.deref(); this._blob=null; if(c){ this.source.data=c; this.dispose(); } this._pic=null; }
     else if(this._pic){ const c=this._pic.deref(); if(c&&this.source.data===STUB) this.source.data=c; this._pic=null; }
     if(!this._pw&&this.isTexture&&!this.isCompressedTexture&&!this.isDataTexture&&!this.isVideoTexture&&!this.isRenderTargetTexture&&!this.isCubeTexture){ this._pw=1; PICS.wait.push(new WeakRef(this)); } } D.set.call(this,v); }});
-  TP.copy=function(o){ if(o&&o.source) o.source._sh=1; return cp.call(this,o); }; }
-function sweepPics(){ if(!GAME_ON||lobbyUp()) return; const L=PICS.wait; let k=0; for(const w of L){ const t=w.deref(); if(!t) continue; const im=t.source&&t.source.data;
+  TP.copy=function(o){ if(o&&o.source){ o.source._sh=1; o.source._n=(o.source._n||1)+1; } return cp.call(this,o); }; }
+function sweepPics(){ const lob=!GAME_ON||lobbyUp(), L=PICS.wait; let k=0; for(const w of L){ const t=w.deref(); if(!t) continue; const im=t.source&&t.source.data; if(lob&&!t.isCanvasTexture){ L[k++]=w; continue; }   // (before you enter: only the painted signs; the start screen still draws the people from their pictures)
     if(!im||im===STUB||t._keepPic||t.source._sh){ t._pw=0; continue; } if(!(im instanceof HTMLCanvasElement||im instanceof HTMLImageElement)){ t._pw=0; continue; }
     const p=renderer.properties.get(t); if(!p||!p.__webglTexture||p.__version!==t.version){ L[k++]=w; continue; }
     PICS.freed+=(im.naturalWidth||im.width)*(im.naturalHeight||im.height)*4; PICS.n++; t._pw=0; t._pic=new WeakRef(im); t.source.data=STUB; } L.length=k;
-  if(!PICS.pk&&!PICS.did){ PICS.pk=true; packPics().catch(()=>{}).then(()=>{ PICS.pk=false; PICS.did=true; }); }
+  if(!lob&&!PICS.pk&&!PICS.did){ PICS.pk=true; packPics().catch(()=>{}).then(()=>{ PICS.pk=false; PICS.did=true; }); }
   // a packed picture has come into view: open it
   let j=0; for(const w of PICS.packed){ const t=w.deref(); if(!t||!t._blob) continue; PICS.packed[j++]=w; if(t._opening) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture) openPic(t); } PICS.packed.length=j; }
 // signs of streets you have not reached yet: painted at the start for the whole city (~300 MB). Each is packed (like a PNG
 // file, a few KB) behind a tiny copy of itself; the first time the tiny copy is drawn, far down the road, the real one is opened
 PICS.packed=[]; PICS.saved=0;
-async function packPics(){ const L=PICS.wait.slice(); await Promise.all([0,1,2,3,4,5].map(()=>packSome(L))); }
+async function packPics(signs){ const L=PICS.wait.filter(w=>{ const t=w.deref(); return t&&(!signs||t.isCanvasTexture); }); await Promise.all([0,1,2,3,4,5].map(()=>packSome(L))); }
 async function packSome(L){ while(L.length){ const w=L.shift(); const t=w.deref(); if(!t||!t.source) continue; const im=t.source.data; if(!(im instanceof HTMLCanvasElement)||im===STUB||t._keepPic||t.source._sh||im.width*im.height<16384) continue;
     const up=()=>{ const p=renderer.properties.get(t); return p&&p.__webglTexture; }; if(up()) continue; const ver=t.version, b=await new Promise(f=>{ try{ im.toBlob(f,'image/png'); }catch(e){ f(null); } });
     if(b&&t.version===ver&&t.source.data===im&&!t.source._sh&&!up()){ const k=16/Math.max(im.width,im.height), [c,g]=cv(Math.max(2,Math.round(im.width*k)),Math.max(2,Math.round(im.height*k))); g.drawImage(im,0,0,c.width,c.height); t._blob=b; t._pic=new WeakRef(im); t.source.data=c; PICS.saved+=im.width*im.height*4-b.size; PICS.packed.push(w); }
@@ -1597,7 +1608,7 @@ const TMB=(()=>{ let st=null; for(const e of ROADS){ if(e.c>2||!/Western Avenue/
   // a round bar from one point to another (rails, posts, lamp arms, cables)
   const tube=(acc,A2,B2,ra,rb,n,col)=>{ const d=new THREE.Vector3(B2[0]-A2[0],B2[1]-A2[1],B2[2]-A2[2]).normalize(), u=new THREE.Vector3(0,1,0); if(Math.abs(d.y)>.9) u.set(1,0,0); const v=new THREE.Vector3().crossVectors(d,u).normalize(); u.crossVectors(v,d); const l=Math.hypot(B2[0]-A2[0],B2[1]-A2[1],B2[2]-A2[2])/3;
     for(let k=0;k<n;k++){ const t0=k/n*6.28319, t1=(k+1)/n*6.28319, tm=(t0+t1)/2, q=(C2,r,t)=>[C2[0]+(u.x*Math.cos(t)+v.x*Math.sin(t))*r,C2[1]+(u.y*Math.cos(t)+v.y*Math.sin(t))*r,C2[2]+(u.z*Math.cos(t)+v.z*Math.sin(t))*r]; Q4(acc,q(A2,ra,t0),q(B2,rb,t0),q(B2,rb,t1),q(A2,ra,t1),[u.x*Math.cos(tm)+v.x*Math.sin(tm),u.y*Math.cos(tm)+v.y*Math.sin(tm),u.z*Math.cos(tm)+v.z*Math.sin(tm)],[[0,k/n],[l,k/n],[l,(k+1)/n],[0,(k+1)/n]],col);
-      for(let j=acc.p.length-18;j<acc.p.length;j+=3){ const h=(acc.p[j]-A2[0])*d.x+(acc.p[j+1]-A2[1])*d.y+(acc.p[j+2]-A2[2])*d.z, a=[0,1,2].map(i=>acc.p[j+i]-A2[i]-d.getComponent(i)*h), m=Math.hypot(...a)||1; for(let i=0;i<3;i++) acc.n[j+i]=a[i]/m; } } };
+      for(let j=acc.p.length-18;j<acc.p.length;j+=3){ const G=i=>acc.p.get(j+i), h=(G(0)-A2[0])*d.x+(G(1)-A2[1])*d.y+(G(2)-A2[2])*d.z, a=[0,1,2].map(i=>G(i)-A2[i]-d.getComponent(i)*h), m=Math.hypot(...a)||1; for(let i=0;i<3;i++) acc.n.set(j+i,nByte(a[i]/m)); } } };
   /* like the real Lagos bridges: a walkway on each side behind a line of red and cream kerb blocks, a thick round concrete rail on short round
      posts over the water, tall lamps with one bent arm and a banner, and in the middle of the straight a tall pylon with stay cables */
   const WK=11.45, walk=q=>q>34&&q<L-330, PS=S.find(q=>q.z>ZM-1).s+240, lamps=[], bn2=new Acc(), py=new Acc(), RC=C('#b3261d'), CC=C('#efe3bd');
@@ -2762,6 +2773,7 @@ function updateLights(dt){ tlTick-=dt; if(tlTick>0) return; tlTick=.2; const hot
 
 /* ================= people ================= */
 await step('Dressing the people in Ankara…', 72);
+if(isTouch) packPics(true).catch(()=>{});   // the painted signs of the whole city are packed away while the rest is built (~300 MB that a small iPhone does not have)
 const HG={};
 { const lathe=pts=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),12);
   HG.torsoM=lathe([[.001,0],[.15,0],[.165,.08],[.155,.22],[.175,.36],[.2,.46],[.175,.53],[.07,.585],[.001,.59]]); HG.torsoM.scale(1,1,.62);
@@ -7537,7 +7549,7 @@ function v2Moves(){ return V2.moves||(V2.moves=fetchBuf(purl('moves2')).then(b=>
 // clothes in files of their own (assets/wear): the list comes with the first person, each cloth when somebody puts it on
 let WEARJOB=null; const wurl=u=>{ const k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; };
 function wearList(){ return WEARJOB||(WEARJOB=(async()=>{ const v=wurl, r=await fetch(v('assets/wear/wear.json')); if(!r.ok) return false; C2.WEAR.list=await r.json();
-  C2.WEAR.load=async f=>GLL.parseAsync(await fetchBuf(v('assets/wear/'+f)),'assets/wear/'); C2.WEAR.look=ms=>{ for(const m of ms) HERO_MATS.push(m); }; return true; })().catch(()=>false)); }
+  C2.WEAR.load=async f=>lobbyKeep(await GLL.parseAsync(await fetchBuf(v('assets/wear/'+f)),'assets/wear/')); C2.WEAR.look=ms=>{ for(const m of ms) HERO_MATS.push(m); }; return true; })().catch(()=>false)); }
 // one person, ready to wear: every move fitted, and how far each one lifts or sinks the feet
 function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); const P=v2Of(id); if(!P) return Promise.resolve(null);
   return V2.job[id]||(V2.job[id]=(async()=>{
@@ -7560,7 +7572,7 @@ function loadV2(id){ if(V2.casts[id]) return Promise.resolve(V2.casts[id]); cons
     if(P.f) for(const [a,b] of [['start_walk','f_start_walk'],['fight_idle','f_fight_idle']]) if(clips[b]){ clips[a]=clips[b]; off[a]=off[b]; }   // women stand, fall and fight like women
     if(!clips.idle||!clips.walk) throw new Error('moves missing for '+id);
     if(ch.meta.elbow) for(const k of ['idle_1','idle_2','idle_4','idle_baba']) if(nclips[k]){ nclips[k]=clips.idle; noff[k]=off.idle; }   // (on the street he stands the same easy way, arms clear of his legs)
-    tpl.updateMatrixWorld(true); if(STAGE.R||PORTRAIT) for(const m of ch.mats) for(const k of ['map','normalMap']) keepForLobby(m[k]);
+    tpl.updateMatrixWorld(true); if(!GAME_ON||STAGE.R||PORTRAIT) for(const m of ch.mats) for(const k of ['map','normalMap','roughnessMap','metalnessMap']) keepForLobby(m[k]);
     for(const m of ch.mats) if(m.map) renderer.initTexture(m.map);
     await precompile(tpl);
     return V2.casts[id]={tpl,clips,off,y0:0,sc:1,f:P.f,idle0:'idle',v2:true,mx:!!P.mx,shape:!!P.shape,info:D,meta:ch.meta,wv:P.f?(fw?1.61:.93):1.77,rv:P.f?(fr?4.9:4.2):4.7,w2v:P.f?.97:.92,npc:{clips:nclips,off:noff}};
@@ -11512,7 +11524,7 @@ HOMEX=createHome({ cook:()=>cookQuick(), THREE, scene, camera, canvas:cvs, inter
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
   estOut:p=>{ const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13], w=EST.pt(p,d[0],d[1]+2.3); return {x:w.x,z:w.z,ry:p.ry}; } });
 HAIRX=createHair({ THREE, shaped:(root,m,body)=>{ const u=root.userData; if(u.build&&u.manJ) C2.shapeManMesh(m,u.manJ,u.build,body.matrix); }, skin:(root,m,m0)=>{ if(m){ if(m.map&&m0.map) m.map.skinMean=skinMean(m0.map); HERO_MATS.push(m); } if(root&&root.userData.tone) toneBody(root,...root.userData.tone); },   // (a haircut painted on the head keeps the night light and the skin tone)
-  glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
+  glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(lobbyKeep); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
   naira, toast, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, openMenu, closeMenu, life:()=>LIFE, save:now=>lifeSave(now), myId:myHairId, sit:hairSit,
@@ -14455,16 +14467,16 @@ const eb=$('#enterBtn');
    moved so its horizon and road meet the ones of this camera; you, your shadow and your reflection on the road are live. */
 const STAGE={R:null,sc:null,cam:null,ped:null,body:null,mx:null,ry:0,drag:null,idle:0,id:'',k:-1,seq:0,T:0,act:null,name:'',next:7,spin:0,walk:0,flash:0,off:0,came:false};
 const STAGE_MOVES={m:['hail','dance_1','phone','talk','dance_salsa'],f:['sassy','hail','dance_salsa','phone','dance_1']}, STAGE_CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function stageInit(){ const cv=$('#stageCv'); if(!cv||STAGE.R) return;
-  try{ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'}); R.setPixelRatio(Math.min(devicePixelRatio||1,2)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=renderer.toneMapping; R.toneMappingExposure=1.05;
+function stageInit(){ const cv=$('#stageCv'); if(!cv||STAGE.R||isTouch&&BOOT>=2) return;   // (the page was closed by the phone twice in a row: no 3D person on the start screen this time, so you can always choose and get in)
+  try{ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'}); R.setPixelRatio(Math.min(devicePixelRatio||1,SAFE?1.5:2)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=renderer.toneMapping; R.toneMappingExposure=1.05;
     R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
     R.autoClear=false;
     // warm bulbs in front, the pink sign on one side, cold night on the other: the edges of the person stand off the dark street
     const sc=new THREE.Scene(), hemi=new THREE.HemisphereLight(0xa9b4e8,0x4a3020,1.25), key=new THREE.DirectionalLight(0xffd2a0,2.9), rim=new THREE.DirectionalLight(0xff4f9a,4.2), rim2=new THREE.DirectionalLight(0x5fa8ff,4.6), fill=new THREE.DirectionalLight(0xfff0e0,.7), flash=new THREE.PointLight(0xffc861,0,6);
-    key.position.set(1.3,3.6,3.2); key.castShadow=true; key.shadow.mapSize.set(1024,1024); Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:2.4,bottom:-1.2,near:.5,far:10}); key.shadow.bias=-.0006; key.shadow.normalBias=.03; key.shadow.radius=5;
+    key.position.set(1.3,3.6,3.2); key.castShadow=true; key.shadow.mapSize.setScalar(SAFE?512:1024); Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:2.4,bottom:-1.2,near:.5,far:10}); key.shadow.bias=-.0006; key.shadow.normalBias=.03; key.shadow.radius=5;
     rim.position.set(2.6,1.9,-2.3); rim2.position.set(-2.6,2.3,-2.1); fill.position.set(-1.6,1.2,4); flash.position.set(0,1.2,1.5); const low=new THREE.DirectionalLight(0xffc49a,.9); low.position.set(.3,-1.1,2.6); sc.add(hemi,key,rim,rim2,fill,flash,low); STAGE.fl=flash;   // (low: the light the wet road throws back)
     const sh=document.createElement('canvas'); sh.width=sh.height=128; const g=sh.getContext('2d'), gr=g.createRadialGradient(64,64,4,64,64,62); gr.addColorStop(0,'rgba(0,0,0,.75)'); gr.addColorStop(.45,'rgba(0,0,0,.3)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,128,128);
-    const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.95),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.002;
+    const shT=new THREE.CanvasTexture(sh); shT._keepPic=1; const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.95),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.002;
     const road=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.ShadowMaterial({opacity:.45,depthWrite:false})); road.rotation.x=-Math.PI/2; road.receiveShadow=true; const gnd=new THREE.Group(); gnd.add(blob,road); sc.add(gnd); STAGE.gnd=gnd; STAGE.blob=blob;
     // after the upside-down drawing of you: this sheet thins it out, less and less the deeper it goes
     STAGE.fade=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{y0:{value:-.8}},vertexShader:'varying float y; void main(){ y=position.y; gl_Position=vec4(position.xy,0.,1.); }',fragmentShader:'uniform float y0; varying float y; void main(){ gl_FragColor=vec4(0.,0.,0.,.62*clamp(1.-(y0-y)*1.5,.1,1.)); }',transparent:true,depthTest:false,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcAlphaFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.SrcAlphaFactor})); STAGE.fade.frustumCulled=false; STAGE.fsc=new THREE.Scene(); STAGE.fsc.add(STAGE.fade);
@@ -14480,6 +14492,7 @@ function stageSpin(){ if(STAGE_CALM) return; STAGE.spin=1; STAGE.flash=1; }   //
 function stageCap(t,hideAfter){ const c=$('#stageCap'); c.textContent=t; c.hidden=!t; clearTimeout(stageCap.t); if(hideAfter) stageCap.t=setTimeout(()=>{ c.hidden=true; },hideAfter); }
 function stageShow(id,k){ const my=++STAGE.seq; STAGE.id=id; STAGE.k=k;
   if(!id){ stageClear(); stageCap('Pick man or woman to start'); return; }
+  if(!STAGE.R){ stageCap('Light mode: your person go show for inside the game'); return; }
   if(STAGE.body&&STAGE.shown!==id){ stageClear(); }   // the last person steps down at once, so it is clear another one is coming
   if(!STAGE.body) stageCap('Getting ready…');
   loadV2(id).then(C=>{ if(my!==STAGE.seq||!STAGE.sc) return; if(!C){ stageCap('This one no load. Pick another.'); return; }
@@ -14576,6 +14589,7 @@ $('#soloBtn').addEventListener('click',goSolo);
 // a man comes with a choice of beards: each one is a face to pick
 const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','none']}, FACE_BEARD_N={conn:'full beard',full:'normal beard',long:'long full beard',small:'small jaw beard',moustache:'moustache only',stubble:'low stubble',none:'clean shaven'};
 { const PF=$('#prof'), PN=$('#profName'), PNF=$('#profNameF'), PW=$('#pwho'), LB=$('#lobby'); let pickG=null, pickC=null, pickK=-1;
+  if(isTouch){ sweepPics(); const again=async()=>{ while(!GAME_ON){ try{ await packPics(true); sweepPics(); }catch(e){} await new Promise(f=>setTimeout(f,1200)); } }, one=packPics(true).catch(()=>{}).then(sweepPics); await Promise.race([one,new Promise(f=>setTimeout(f,SAFE?3500:1500))]); one.then(again); }   // (signs painted late, or drawn meanwhile, go too while you choose)
   $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit();
   const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes to change your look.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
   const ok=()=>{ eb.disabled=!(pickG&&pickC&&PN.value.trim().length>=2); if(!eb.disabled) goHint(''); };
