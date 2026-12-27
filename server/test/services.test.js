@@ -52,3 +52,7 @@ test('graduates earn more, and an old cheap price is lifted to the lowest one al
   const T = setup(), a = T.mk('Ngozi'), b = T.mk('Uche'); T.certs[a.user.id] = 2; T.sv.handle(a, { a: 'me' }); assert.equal(T.last(a, 'svme').jobs[0].pay, 100000); doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(a.cash, 100000); assert.equal(T.last(a, 'svpaid').pay, 100000);
   T.db.raw.prepare('INSERT INTO svc(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(a.user.id, JSON.stringify({ on: 1, k: 'clean', p: 1000 })); a.svc = null; T.sv.handle(b, { a: 'me' }); assert.deepEqual(T.last(b, 'svme').list, [{ n: 'Ngozi', k: 'clean', p: SV.min, w: 0, g: 1 }]);
 });
+test('the ranks of the cleaners follow the finished jobs, and a sacked cleaner goes one step down', () => {
+  const T = setup(), a = T.mk('Ngozi'), h = 'let:zinc:10:-20'; assert.equal(T.sv.rank(a.user.id), 0); for (let i = 0; i < 6; i++) doJob(T, a, 'room', h); assert.equal(T.sv.rank(a.user.id), 2);
+  T.sv.demote(a.user.id, 1); assert.equal(T.sv.rank(a.user.id), 1); assert.equal(T.last(a, 'svme').n, 2);
+});

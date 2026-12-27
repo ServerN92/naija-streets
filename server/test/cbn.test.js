@@ -63,3 +63,12 @@ test('wanted players cannot apply', () => {
   const T = setup(), w = T.mk('Wale'); T.stars.set(w.user.id, 2); T.cbn.hello(w);
   T.cbn.handle(w, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Wale', 'err').m, /police/);
 });
+test('the Governor may sack staff, and after two weeks the seat goes round', () => {
+  const T = setup(), put = (C, o) => T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(C.user.id, JSON.stringify({ on: 1, earned: 0, day: '', start: 0, joined: 1, ...o }));
+  const g = T.mk('Gov'), d = T.mk('Dep'), k = T.mk('Kemi'), n = T.mk('Nuru'); put(g, { rank: 7, shifts: 120 }); put(d, { rank: 6, shifts: 101 }); put(k, { rank: 3, shifts: 25 }); put(n, { rank: 0, shifts: 1 }); for (const C of [g, d, k, n]) T.cbn.hello(C);
+  T.cbn.handle(d, { a: 'sack', n: 'Kemi', why: 'late' }); assert.match(T.last('Dep', 'err').m, /Only the Governor/);
+  T.cbn.handle(g, { a: 'sack', n: 'Nuru', why: 'late' }); assert.match(T.last('Gov', 'err').m, /new/); T.cbn.handle(g, { a: 'sack', n: 'Kemi', why: 'late' }); assert.equal(T.meOf('Kemi').on, 0); assert.match(T.last('Kemi', 'note').m, /Always late/);
+  T.cbn.handle(k, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Kemi', 'err').m, /sacked/); T.adv(864e5 + 1000); T.cbn.handle(k, { a: 'apply', letter: T.LETTER }); T.cbn.handle(g, { a: 'info' });
+  T.cbn.handle(g, { a: 'decide', id: T.meOf('Gov').queue[0].id, yes: true }); assert.equal(T.meOf('Kemi').title, 'Senior Officer');
+  T.cbn.tick(); T.adv(13 * 864e5); T.cbn.tick(); assert.equal(T.cbn.governor().name, 'Gov'); T.adv(2 * 864e5); T.cbn.tick(); assert.equal(T.cbn.governor().name, 'Dep'); assert.equal(T.meOf('Dep').isGov, true); assert.equal(T.meOf('Gov').title, 'Deputy Governor');
+});

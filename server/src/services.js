@@ -61,14 +61,14 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
       // ---- work for the game's employers
       case 'take': {
         if (!own(SV_JOBS, m.k)) return; const q = SV_JOBS[m.k]; if (typeof m.h !== 'string' || !KEY.test(m.h) || !q.h.test(m.h)) return;
-        if (J.has(uid)) return err('Finish the job you have first.'); if (d.n < q.need) return err(`Finish ${q.need - d.n} more job${q.need - d.n > 1 ? 's' : ''} first. Then rich people go trust you.`);
+        if (J.has(uid)) return err('Finish the job you have first.'); if (ctx.sacked && ctx.sacked(uid)) return err('The boss sacked you from cleaning work. Come back tomorrow.'); if (d.n < q.need) return err(`Finish ${q.need - d.n} more job${q.need - d.n > 1 ? 's' : ''} first. Then rich people go trust you.`);
         if (open(d) < 1 || (d.c[m.k] || 0) >= q.day) return err('No more of this work today. Come back tomorrow.');
         const em = String(m.em || '').replace(/[^\w .'-]/g, '').slice(0, 24) || 'Employer'; J.set(uid, { k: m.k, h: m.h, em, left: q.n, t, last: 0 }); ctx.send(C, { t: 'svjob', k: m.k, h: m.h, em, n: q.n, pay: payFor(uid, m.k) }); return me(C);
       }
       case 'drop': if (J.delete(uid)) me(C); return;
       case 'sp': {   // one spot is clean
         const j = J.get(uid); if (!j || t - j.last < SV.spotMs || !inHouse(C, j.h, j.em)) return; j.last = t; if (--j.left > 0) return ctx.send(C, { t: 'svleft', left: j.left });
-        J.delete(uid); const pay = payFor(uid, j.k); d.n++; d.c[j.k] = (d.c[j.k] || 0) + 1; put(uid, d); C.svc = d; ctx.give(C, pay, 'cleaning ' + j.k); log('cleaning', C.user.name, j.k, pay);
+        J.delete(uid); const pay = payFor(uid, j.k); d.n++; d.c[j.k] = (d.c[j.k] || 0) + 1; put(uid, d); C.svc = d; ctx.give(C, pay, 'cleaning ' + j.k); if (ctx.worked) ctx.worked(C); log('cleaning', C.user.name, j.k, pay);
         const up = Object.entries(SV_JOBS).find(([, x]) => x.need && x.need === d.n); ctx.send(C, { t: 'svpaid', k: j.k, pay, n: d.n, up: up ? up[0] : '' }); return me(C);
       }
       // ---- one player hires another
@@ -115,5 +115,8 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
     }
   }
   function hello(C) { C.svc = get(C.user.id); me(C); }
-  return { handle, hello, tick, me, deals: () => D.size };
+  // the ranks of the cleaners: the same steps that open the richer houses
+  const STEPS = Object.values(SV_JOBS).map(q => q.need || 0), rank = uid => { const n = get(uid).n; return STEPS.filter(k => n >= k).length - 1; };
+  function demote(uid, to) { const d = get(uid); d.n = Math.min(d.n, STEPS[to] || 0); put(uid, d); J.delete(uid); const C = on(uid); if (C) { C.svc = d; me(C); } }
+  return { rank, demote, handle, hello, tick, me, deals: () => D.size };
 }
