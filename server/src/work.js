@@ -20,6 +20,7 @@ export const PLACES = {
   dispatch: { n: 'Oya Work dispatch', e: '📦', title: 'Head of Dispatch', pay: 1000000, from: 500, w: 2, need: 2 },
   water: { n: 'Pure water hawkers', e: '💧', title: 'Water Factory MD', pay: 800000, from: 300, w: .2, need: 2 },
   farmer: { n: 'Farm Settlement', e: '🌽', title: 'Farm Director', pay: 1000000, from: 300, w: 2, need: 2 },
+  cleaning: { n: 'Cleaners', e: '🧹', title: 'Cleaning Company MD', pay: 1000000, w: 5, need: 2, r: ['New cleaner', 'Cleaner', 'Senior cleaner', 'Supervisor', 'Head of cleaning'] },
   police: { n: 'Mushin Police Station', e: '👮🏾', title: 'Commissioner', pay: 2500000, w: 5, need: 2 },
 };
 const BOSS = { fashion: 'Fashion House CEO', catering: 'Hotel General Manager', interior: 'Design Studio CEO', computer: 'Chief Tech Officer', business: 'Managing Director', law: 'Head of Chambers', medicine: 'Chief Medical Director' };
