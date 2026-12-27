@@ -14,7 +14,7 @@ const file = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-money-'))
 test('the move to big money: times ten, once, the old amount kept, a ledger line', () => {
   const f = file(); let db = openDb(f); const a = person(db, 'Rich', 900000), b = person(db, 'Broke', 0);
   db.bizPut({ id: 'buka_1', kind: 'buka', owner: a, name: 'B', d: { pr: { jollof: 1800 } }, till: 5000, bought: 7 });
-  db.raw.exec('DROP TABLE before10; PRAGMA user_version=9'); db.close ? db.close() : db.raw.close();
+  db.raw.exec('DROP TABLE IF EXISTS rich; DROP TABLE before10; PRAGMA user_version=9'); db.close ? db.close() : db.raw.close();
   db = openDb(f); assert.equal(db.userById(a).cash, 9000000); assert.equal(db.userById(b).cash, 0);
   assert.equal(db.raw.prepare('SELECT cash FROM before10 WHERE uid=?').get(a).cash, 900000);
   const L = db.raw.prepare("SELECT d, bal FROM ledger WHERE uid=? AND k='big money'").get(a); assert.equal(L.d, 8100000); assert.equal(L.bal, 9000000);

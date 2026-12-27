@@ -68,6 +68,13 @@ const SCHEMA = [
    UPDATE market SET price = price * 5;
    CREATE TABLE IF NOT EXISTS bank_loan(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, n INTEGER NOT NULL, total INTEGER NOT NULL, took INTEGER NOT NULL, paid INTEGER NOT NULL DEFAULT 0);
    UPDATE bank_loan SET n = n * 10, total = total * 10, paid = paid * 10;`,
+  // v11: the rich list (rich.js). base: what an old account's earnings before the big money could have bought; the dearest
+  // things went up about 115 times. best -1: not counted yet, so the title they already have is not announced
+  `CREATE TABLE rich(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, base INTEGER NOT NULL DEFAULT 0, paid INTEGER NOT NULL DEFAULT 0,
+     prop INTEGER NOT NULL DEFAULT 0, worth INTEGER NOT NULL DEFAULT 0, best INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL DEFAULT 0);
+   CREATE INDEX rich_worth ON rich(worth);
+   INSERT INTO rich(uid, base, worth, best) SELECT u.id, MIN(100000000000000, 115 * COALESCE((SELECT SUM(l.d) FROM ledger l WHERE l.uid = u.id AND l.d > 0 AND l.t < b.t), 0)), u.cash, -1
+     FROM users u JOIN before10 b ON b.uid = u.id;`,
 ];
 
 export function openDb(file) {
@@ -164,7 +171,7 @@ export function openDb(file) {
     dropReset: uid => S.dropReset.run(uid),
     log: (uid, t, d, held, bal, k) => S.log.run(uid, t, d, held, bal, k || null),
     bizAll: () => S.bizAll.all(),
-    bizPut: b => S.bizPut.run(b.id, b.kind, b.owner || null, b.name || null, JSON.stringify(b.d), b.till | 0, b.bought || null, Date.now()),
+    bizPut: b => S.bizPut.run(b.id, b.kind, b.owner || null, b.name || null, JSON.stringify(b.d), Math.trunc(b.till) || 0, b.bought || null, Date.now()),
     mkAll: () => S.mkAll.all(),
     mkAdd: (seller, sname, crop, qty, price, t) => Number(S.mkAdd.run(seller, sname, crop, qty, price, t).lastInsertRowid),
     mkQty: (id, qty) => S.mkQty.run(qty, id),
@@ -197,7 +204,7 @@ export function openDb(file) {
     deleteUser(uid) {
       db.exec('BEGIN');
       try {
-        for (const t of ['ledger', 'before6', 'mkback', 'park_m', 'law', 'life', 'bank', 'sessions', 'resets']) db.prepare(`DELETE FROM ${t} WHERE uid=?`).run(uid);
+        for (const t of ['ledger', 'before6', 'mkback', 'park_m', 'law', 'life', 'rich', 'bank', 'sessions', 'resets']) db.prepare(`DELETE FROM ${t} WHERE uid=?`).run(uid);
         db.prepare('DELETE FROM market WHERE seller=?').run(uid);
         db.prepare('DELETE FROM before7 WHERE owner=?').run(uid);
         db.prepare('UPDATE biz SET owner=NULL, name=NULL, till=0, bought=NULL WHERE owner=?').run(uid);

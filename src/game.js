@@ -7744,7 +7744,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -13678,7 +13678,24 @@ function politicsApp(){ const m=POLS.m;
   sec.push({h:'Brag',rows:[{name:'📸 Make my Flex Card',sub:'Your name, title, rank, money, cars and houses on one card. Save it, post it.',btn:'MAKE',act:()=>{ closePhone(); flexCard(); }}]});
   return {title:'Politics',sections:sec}; }
 // ---- the Flex Card: one picture of who you are in Lagos, to post anywhere
-function netWorth(){ let n=CASH.n; for(const o of OWNED){ const s=LOT_CARS.find(c=>c.type===o.type); n+=s?s.price:8e6; } for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } if(LIFE.estAll.length) n+=EST.PRICE*LIFE.estAll.length; if(LIFE.flat) n+=FLAT_PRICE; return n; }
+// ---- how rich you are: the money titles (the server has the same steps: server/src/rich.js), your houses and cars, the rich list
+const RICH=[['Thousandaire','#b9c0c8',0],['Millionaire','#7ee0a1',1e6],['Multi-millionaire','#4fd0ff',5e7],['Billionaire','#ffd54a',1e9],['Big billionaire','#ff9f43',5e10],['Trillionaire','#ff7ad9',1e12]];
+const richAt=w=>{ let i=0; while(i<RICH.length-1&&w>=RICH[i+1][2]) i++; return i; };
+const RL={me:null,list:null,ask:0,best:null};
+function carWorth(o){ const N=NEWV_K[o.type], a=[...LOT_CARS,...SHOW_CARS].find(c=>c.name===o.name); return a?a.price:N?Math.round(N.price*(/tokunbo\)/.test(o.name||'')?.7:1)):(LOT_CARS.find(c=>c.type===o.type)||{price:8e6}).price; }
+function letWorth(id){ const L=LETS.list.find(q=>q.id===id); return L?L.T.buy:(LET_TYPES[String(id).split(':')[0]]||{buy:0}).buy; }
+function propWorth(){ let n=0; for(const o of OWNED) n+=carWorth(o); for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } n+=EST.PRICE*LIFE.estAll.length; for(const id of LIFE.letOwn||[]) n+=letWorth(id); if(LIFE.flat) n+=FLAT_PRICE; return Math.round(n); }
+function netWorth(){ return ON&&ON.signedIn&&RL.me?RL.me.w:CASH.n+propWorth(); }
+function richUp(k){ const [t,c,n]=RICH[k]; bigMsg(`${t.toUpperCase()}! 💰`,'jam',k>=3?'Everybody for Lagos don hear am':`You don pass ${nairaShort(n)}. Next: ${RICH[k+1][0]}`); }
+function richOn(m){ if(m.t==='rme'){ RL.me={w:m.w,k:m.k}; if(m.up) richUp(m.k); }
+  else if(m.t==='rnew'){ if(!ON||m.n!==ON.myName) toast(`📢 ${m.n} don turn ${RICH[clamp(m.k,0,5)][0].toUpperCase()}! Lagos, greet your rich person.`,6); }
+  else if(m.t==='rls'){ RL.list=m; RL.me={w:m.w,k:m.k}; }
+  if(PH&&(m.t==='rls'||m.t==='rme')) PH.event('rich',{}); }
+// playing without an account: the phone itself watches for a new title
+setInterval(()=>{ if(!started||ON&&ON.signedIn) return; const k=richAt(netWorth()); try{ if(RL.best===null){ const s=localStorage.getItem('naija-rich'); RL.best=s===null?k:+s||0; } if(k>RL.best){ RL.best=k; richUp(k); } localStorage.setItem('naija-rich',String(RL.best)); }catch(e){} },4000);
+function richApp(ask){ const on=!!(ON&&ON.signedIn); if(on&&ask&&Date.now()-RL.ask>3000){ RL.ask=Date.now(); ON.send({t:'rich',a:'list'}); }
+  const w=netWorth(), k=richAt(w), nx=RICH[k+1]; return {on,w,title:RICH[k][0],col:RICH[k][1],next:nx?{t:nx[0],n:nx[2],p:clamp((w-RICH[k][2])/(nx[2]-RICH[k][2]),0,1)}:null,cash:CASH.n,prop:propWorth(),place:on&&RL.list?RL.list.me:0,
+    list:on&&RL.list?RL.list.l.map(r=>({n:r.n,w:r.w,t:RICH[clamp(r.k,0,5)][0],c:RICH[clamp(r.k,0,5)][1],on:!!r.on,me:r.n===ON.myName})):null}; }
 async function flexCard(){ if(!PROFILE) return; const W=1080, H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
   const title=POLS.m&&POLS.m.title||'', r=myRank(), R=RANKS[r], worth=netWorth(), job=myJob();
   const grd=g.createLinearGradient(0,0,W,H); grd.addColorStop(0,'#0E1014'); grd.addColorStop(1,'#2a1a08'); g.fillStyle=grd; g.fillRect(0,0,W,H);
@@ -13690,9 +13707,9 @@ async function flexCard(){ if(!PROFILE) return; const W=1080, H=1350, cv=documen
   g.font='600 40px "Barlow Semi Condensed", sans-serif'; g.fillStyle=R[2]; g.fillText(`${R[1]} ${(PROFILE.g==='f'&&R[4])||R[0]}`,410,350);
   g.fillStyle='#BDB5A6'; g.font='600 36px "Barlow Semi Condensed", sans-serif'; g.fillText(job?`${job.e} ${jobTitle(job.id)}`:'No hustle yet',410,410); g.fillText(`${LIFE.cr|0} street cred`,410,460);
   g.fillText(homeNow()==='flat'?'Own flat · Mushin':homeNow()==='room'?(letMine(LIFE.let)?'Own house · ':'Rented room · ')+(curLet()?curLet().area:'Mushin'):LIFE.est.length||LIFE.estAll.length?'Mansion owner':'Tent under the bridge',410,510);
-  g.fillStyle='#16A06B'; g.font='700 96px Bungee, Impact, sans-serif'; g.fillText(naira(worth),70,720); g.fillStyle='#BDB5A6'; g.font='600 36px "Barlow Semi Condensed", sans-serif'; g.fillText('NET WORTH · cash, cars and houses',70,770);
+  g.fillStyle='#16A06B'; g.font='700 84px Bungee, Impact, sans-serif'; g.fillText(nairaShort(worth),70,722); { const q=RICH[richAt(worth)]; g.font='700 50px Bungee, Impact, sans-serif'; g.fillStyle=q[1]; g.fillText(q[0].toUpperCase(),70,643); } g.fillStyle='#BDB5A6'; g.font='600 36px "Barlow Semi Condensed", sans-serif'; g.fillText('NET WORTH · cash, cars and houses',70,770);
   const cars=OWNED.length, houses=LIFE.est.length+(LIFE.estAll.length?27:0)+(LIFE.flat?1:0);
-  const chips=[`🚗 ${cars} car${cars===1?'':'s'}`,`🏠 ${houses} house${houses===1?'':'s'}`,`💰 ${naira(CASH.n)} cash`,LIFE.rel?`💕 Taken`:'💔 Single',POLS.m&&POLS.m.purse!=null?`🏛️ Lagos purse ${naira(POLS.m.purse)}`:''].filter(Boolean);
+  const chips=[`🚗 ${cars} car${cars===1?'':'s'}`,`🏠 ${houses} house${houses===1?'':'s'}`,`💰 ${nairaShort(CASH.n)} cash`,LIFE.rel?`💕 Taken`:'💔 Single',POLS.m&&POLS.m.purse!=null?`🏛️ Lagos purse ${naira(POLS.m.purse)}`:''].filter(Boolean);
   let x=70, y=860; g.font='700 40px "Barlow Semi Condensed", sans-serif'; for(const c of chips){ const w=g.measureText(c).width+60; if(x+w>W-70){ x=70; y+=90; } g.fillStyle='rgba(255,255,255,.1)'; g.beginPath(); g.roundRect(x,y-52,w,74,37); g.fill(); g.fillStyle='#F7EFDF'; g.fillText(c,x+30,y); x+=w+20; }
   g.fillStyle='#F2B705'; g.font='700 44px Bungee, Impact, sans-serif'; g.fillText('naijastreet.app',70,H-90); g.fillStyle='#BDB5A6'; g.font='600 32px "Barlow Semi Condensed", sans-serif'; g.fillText('Come hustle with me for Lagos',70,H-45);
   const src=cv.toDataURL('image/jpeg',.88); flexShow(src); }
@@ -14220,7 +14237,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
   myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>mode==='interior'?(Q===QUAL.low?8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
   visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
-  getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
+  rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), pol:m=>polOn(m),
   biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); }, park:m=>{ if(UNION) UNION.on(m); },

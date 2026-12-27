@@ -454,5 +454,5 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     return { id: b.id, kind: b.kind, owner: b.owner, oname: b.oname, name: b.name };
   }
   const all = () => [...B.values()].map(b => ({ id: b.id, kind: b.kind, owner: b.owner, oname: b.oname, name: b.name, till: b.till }));
-  return { handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
+  return { worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
 }
