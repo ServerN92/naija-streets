@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="44323ba8e4">
+<meta name="ns-build" content="be907cd139">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -455,6 +455,7 @@ body.btnedit .zone{pointer-events:none}body.btnedit #touch::before{content:'';po
 .stars{color:var(--danfo);font-size:17px;letter-spacing:2px;text-shadow:0 1px 2px #000}
 .stars.chase{animation:siren .5s steps(2) infinite}
 .stars i{font-style:normal;opacity:.3}
+.hunt{font:800 11px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.04em;color:#fff;border-radius:7px;padding:5px 8px;background:#c22a1f;white-space:nowrap}.hunt.mid{background:#b8741a}.hunt.ok{background:#157a4f}.hunt[hidden]{display:none}
 @media (max-height:500px){.shop{top:calc(10px + var(--st));max-height:calc(100dvh - 20px - var(--st) - var(--sb))}}
 @keyframes siren{0%{color:#ff4d4d}100%{color:#5d8bff}}
 .foe{display:flex;align-items:center;gap:6px;margin-top:4px;font-family:var(--fd);font-size:11px;color:var(--cream);text-shadow:0 1px 2px #000}
@@ -616,7 +617,7 @@ body.touchui .chatlog{top:calc(118px + var(--st))}
             <span class="cb" id="easeFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4v8H6zM4.5 11.500h14c0 3.600-2.200 5.600-4.500 6.200l.6 3.300H8.400l.5-3.600C6.500 16.600 4.500 14.500 4.500 11.500Z"/></svg></span><b>TOILET</b><u>100%</u></span>
             <span class="cb" id="bathFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V6.500A3 3 0 0 1 11 6M7.500 9.500a4 4 0 0 1 7.500-1.600ZM11 12.500l-.6 2M14.200 11.500l1.200 1.800M10 17.500l-.6 2M14.500 16.500l1 1.800M18.500 13l1.300 1.400"/></svg></span><b>BATH</b><u>100%</u></span>
           </div></div></div></div>
-    <div class="vitals2"><span class="stars" id="stars" hidden aria-label="Police wanted level"></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button><span class="onlN" id="onlN" hidden></span></div>
+    <div class="vitals2"><span class="stars" id="stars" hidden aria-label="Police wanted level"></span><span class="hunt" id="hunt" hidden role="status"></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button><span class="onlN" id="onlN" hidden></span></div>
     <div class="task" id="task" role="button" tabindex="-1" hidden><em id="taskE" aria-hidden="true">💼</em><span id="taskT"></span></div>
     <div class="jobhud" id="job" hidden></div>
     <div class="foe" id="foe" hidden><span id="foeName">AREA BOY</span><div class="hpbar"><i id="foeFill"></i></div></div></div>
@@ -945,7 +946,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=44323ba8e4"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=be907cd139"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL) return;
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

@@ -1,7 +1,8 @@
 // phones: a long sound (an ambience loop, an engine) is kept in one channel, not two: half the memory, and the game
 // places sounds in space itself
 const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
-function mono(b) { if (!PHONE || b.numberOfChannels < 2 || b.duration < 4) return b; try { const n = b.length, o = new AudioBuffer({ numberOfChannels: 1, length: n, sampleRate: b.sampleRate }), d = o.getChannelData(0), L = b.getChannelData(0), R = b.getChannelData(1); for (let i = 0; i < n; i++) d[i] = (L[i] + R[i]) * .5; return o; } catch (e) { return b; } }
+function mono(b) { if (!PHONE || b.duration < 4) return b; try { const half = b.sampleRate > 30000, k = half ? 2 : 1, n = Math.floor(b.length / k), o = new AudioBuffer({ numberOfChannels: 1, length: n, sampleRate: b.sampleRate / k }), d = o.getChannelData(0), L = b.getChannelData(0), R = b.numberOfChannels > 1 ? b.getChannelData(1) : L;
+  for (let i = 0; i < n; i++) d[i] = half ? (L[2 * i] + R[2 * i] + L[2 * i + 1] + R[2 * i + 1]) * .25 : (L[i] + R[i]) * .5; return o; } catch (e) { return b; } }   // (half the rate too: a quarter of the memory; street noise loses nothing you can hear on a phone)
 // Naija Streets: real sounds. Field recordings of Lagos and West Africa (bus stops with conductors, markets with
 // hawkers, traffic, night crickets, church, call to prayer, generators) and real engines and horns for every kind of
 // vehicle, all from free libraries with licences that allow a commercial game (assets/sounds/CREDITS.md).
@@ -40,9 +41,11 @@ export function createSound({ AC, out, url, files, els = [] }) {
   function setVol(k, v) { vol[k] = clamp(+v || 0, 0, 1.5); mix(); try { localStorage.setItem('naija-vol', JSON.stringify(vol)); } catch (e) { } }
   // ---------------------------------------------------------------- loading (each file once, when first asked for)
   const BUF = new Map(), LOADING = new Map();
+  const USED = new Map();   // phones: a long sound nobody asked for in two minutes is let go (what is playing keeps playing; it comes back from the browser's own store)
+  if (PHONE) setInterval(() => { const n = Date.now(); for (const [k, b] of BUF) if (b.duration > 4 && n - (USED.get(k) || 0) > 120000) { if (!USED.has(k)) { USED.set(k, n); continue; } BUF.delete(k); LOADING.delete(k); } }, 30000);
   function need(name) {
     if (!name || !files[name]) return null;
-    const b = BUF.get(name); if (b) return b;
+    const b = BUF.get(name); if (b) { USED.set(name, Date.now()); return b; }
     if (!LOADING.has(name)) LOADING.set(name, fetch(url(name)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
       .then(a => new Promise((res, rej) => AC.decodeAudioData(a, res, rej))).then(b => { b = mono(b); BUF.set(name, b); return b; })
       .catch(e => { console.warn('sound', name, e); setTimeout(() => LOADING.delete(name), 30000); return null; }));
