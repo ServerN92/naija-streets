@@ -26,7 +26,7 @@ import { createHome } from './home.js?v=e685b5e3e1';
 import * as INTERIOR from './interior.js?v=e685b5e3e1';
 import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=e685b5e3e1';
 import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=e685b5e3e1';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux } from './lux.js?v=e685b5e3e1';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=e685b5e3e1';
 import { createWorkRooms } from './work.js?v=e685b5e3e1';
 import { createHomeRooms } from './homes.js?v=e685b5e3e1';
 import { createLounge, LOUNGE } from './lounge.js?v=e685b5e3e1';
@@ -725,6 +725,7 @@ const MAT={
   sand:new THREE.MeshStandardMaterial({map:texSand(),roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
   lot:new THREE.MeshStandardMaterial({map:T.conc,roughness:.92,color:0xc9c2b6,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
   lawn:new THREE.MeshStandardMaterial({map:T.grass,roughness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),
+  lawnE:new THREE.MeshStandardMaterial({map:T.grass,roughness:1,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),   // the estates' lawns: under the paved compounds, not pulled forward
   sign:new THREE.MeshStandardMaterial({map:T.signs.map,emissiveMap:T.signs.em,emissive:0xffffff,emissiveIntensity:0,roughness:.6,polygonOffset:true,polygonOffsetFactor:-1}),
   conc:new THREE.MeshStandardMaterial({map:T.conc,roughness:.85,color:0xe4e0d8}),
   base:new THREE.MeshStandardMaterial({color:0x3a3b3e,roughness:.95}),
@@ -795,7 +796,7 @@ function lawnWear(m){ const prev=m.onBeforeCompile, key=m.customProgramCacheKey(
     sh.fragmentShader='varying vec2 vLw; uniform sampler2D uNz; float lN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       { vec3 g=diffuseColor.rgb; float a=lN(vLw*.27+9.), b=lN(vLw*1.1), c=lN(vLw*4.7), d=lN(vLw*19.), e=lN(vLw*53.); g=mix(g,vec3(dot(g,vec3(.3,.6,.1)))*vec3(1.3,1.12,.55),.5);
         diffuseColor.rgb=mix(g,vec3(.27,.135,.072)*(.6+.45*d+.35*e),.08+smoothstep(.44,.68,a*.45+b*.35+c*.2)*.8); }`); }; m.customProgramCacheKey=()=>key+'|wear1'; }
-GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.grass]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.7,.7); } antiTile(m,.23,.05); lawnWear(m); m.needsUpdate=true; } });
+GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.lawnE,MAT.grass]){ m.map=c; if(n){ m.normalMap=n; m.normalScale.set(.7,.7); } antiTile(m,.23,.05); lawnWear(m); m.needsUpdate=true; } });
 // the roads of the Blender scene ("Naija Ground"): real asphalt on the tarred roads, red laterite gravel showing through the broken
 // streets (Poly Haven asphalt_02 and gravel_road), laid by world position so the grain never stretches along a street
 const RDTEX=(()=>{ const tl=new THREE.TextureLoader(), u=f=>{ const p=`assets/models/${f}`, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; };
@@ -831,7 +832,7 @@ const FAC_KEYS=['glass','bronze','office','resi','oldmid','shop'];
 const TILE={glass:[12.8,28.8],bronze:[12.8,28.8],office:[12,28.8],resi:[12.8,25.6],oldmid:[12,27.2],shop:[20,4.4]};
 const TINTS={glass:['#ffffff','#e2f2ff','#dcfff2','#eef0ff'],bronze:['#ffffff','#fff0dc'],office:['#ffffff','#f1ece2','#e6e1d8','#fff6e6'],
   resi:['#fffaf0','#ffe6d2','#e2f0ff','#e4f6e8','#f1e6ff','#ffffff','#fff1c0'],oldmid:['#f6d98b','#f2b8a8','#a9d6e5','#b8e0b0','#e9c46a','#f4a261','#ddd5c8','#c9b8e8','#e7e1d3']};
-const A={}; for(const k of [...FAC_KEYS,'roof','zinc','fence','curb','pave','plaza','grass','road2','road4','cross','sign','conc','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']) A[k]=new Acc();
+const A={}; for(const k of [...FAC_KEYS,'roof','zinc','fence','curb','pave','plaza','grass','road2','road4','cross','sign','conc','roadBad2','roadBad4','dirt','asph','sand','lot','lawn','lawnE']) A[k]=new Acc();
 const ROAD_MATS=[MAT.road2,MAT.road4,MAT.cross,MAT.roadBad2,MAT.roadBad4,MAT.dirt,MAT.pave,MAT.plaza,MAT.curb,MAT.asph,MAT.ground,MAT.sand,MAT.lot];
 for(const m of [MAT.pave,MAT.plaza,MAT.curb,MAT.sand,MAT.lot]) repMap(m);   // (the roads, dirt, ground and lawns do it in their own shaders)
 // paving is never clean or smooth here: red dust blown over it, dark stains, worn patches (worked out from the place on the map)
@@ -1062,7 +1063,7 @@ const AREAS=WD.areas.map(a=>({...a,pts:(()=>{ const o=[]; for(let i=0;i<a.p.leng
 function inPoly(pts,x,z){ let ins=false; for(let i=0,j=pts.length-1;i<pts.length;j=i++){ const [xi,zi]=pts[i],[xj,zj]=pts[j]; if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi+1e-12)+xi) ins=!ins; } return ins; }
 function areaAt(x,z,kinds){ for(const a of AREAS) if((!kinds||kinds.includes(a.k))&&inPoly(a.pts,x,z)) return a; return null; }
 const AREA_ACC={estate:'lawn',npcfarm:'lawn',pitch:'lawn',grassland:'lawn',scrub:'lawn',farmland:'lawn',park:'lawn',recreation_ground:'lawn',school:'sand',marketplace:'lot',retail:'lot',parking:'lot',fuel:'lot',hospital:'lawn'};
-for(const a of AREAS){ const k=AREA_ACC[a.k]; if(!k||a.pts.length<3) continue; const acc=A[k], y=.012;
+for(const a of AREAS){ const k=AREA_ACC[a.k]; if(!k||a.pts.length<3) continue; const acc=A[a.k==='estate'?'lawnE':k], y=.012;
   const contour=a.pts.map(([x,z])=>new THREE.Vector2(x,z)); let tris; try{ tris=THREE.ShapeUtils.triangulateShape(contour,[]); }catch(e){ continue; }
   for(const [i0,i1,i2] of tris){ let P0=a.pts[i0],P1=a.pts[i1],P2=a.pts[i2]; const cr=(P1[0]-P0[0])*(P2[1]-P0[1])-(P1[1]-P0[1])*(P2[0]-P0[0]); if(cr>0){ const t=P1; P1=P2; P2=t; }
     acc.tri([P0[0],y,P0[1]],[P1[0],y,P1[1]],[P2[0],y,P2[1]],[0,1,0],[[P0[0]/8,-P0[1]/8],[P1[0]/8,-P1[1]/8],[P2[0]/8,-P2[1]/8]],WHITE); } }
@@ -2691,7 +2692,7 @@ if(SHED_POSTS.length){ const pg=new THREE.CylinderGeometry(.07,.07,1,6); pg.tran
 await step('Painting windows and shop signs…', 66);
 const still=m=>{ m.traverse(o=>{ o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false; o.updateMatrix(); }); m.updateMatrixWorld(true); return m; };   // the city's walls, roofs and roads never move
 for(const k of [...FAC_KEYS,'roof','zinc','fence']){ const m=A[k].tiles(MAT[k]); if(m) scene.add(still(m)); }
-for(const k of ['curb','pave','plaza','grass','road2','road4','cross','sign','roadBad2','roadBad4','dirt','asph','sand','lot','lawn']){ const m=A[k].tiles(MAT[k],false,true); if(m) scene.add(still(m)); }
+for(const k of ['curb','pave','plaza','grass','road2','road4','cross','sign','roadBad2','roadBad4','dirt','asph','sand','lot','lawn','lawnE']){ const m=A[k].tiles(MAT[k],false,true); if(m) scene.add(still(m)); }
 // street lamps on the big roads, and the overhead wires between them
 const poles=[], heads=[], pools=[], WIRES=[];
 { const wp=[]; const wire=(a,b,sag)=>{ let px=a.x,py=a.y,pz=a.z; for(let i=1;i<=8;i++){ const t=i/8, x=a.x+(b.x-a.x)*t, z=a.z+(b.z-a.z)*t, y=a.y+(b.y-a.y)*t-sag*4*t*(1-t); wp.push(px,py,pz,x,y,z); px=x; py=y; pz=z; } };
@@ -11350,19 +11351,53 @@ function estMats(){ if(ESTM.mat) return ESTM.mat; const sm=o=>new THREE.MeshStan
   return ESTM.mat={solid:estGround(sm({roughness:.82,metalness:0})),gloss:sm({roughness:.3,metalness:.05}),metal:sm({roughness:.24,metalness:.85,envMapIntensity:1.3}),
     water:sm({roughness:.04,metalness:.1,transparent:true,opacity:.66,depthWrite:false}),glow:sm({roughness:.5,emissive:0xffe2b8,emissiveIntensity:0})}; }
 // the estates' own ground is painted flat in their models: here it gets the town's grass, red earth showing through, and dust and stains on the concrete
-function estGround(m){ const U={lawnT:{value:T.grass},uNz:NZ}; GTEX.lawn.then(([c])=>{ if(c) U.lawnT.value=c; });
-  m.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,U); sh.vertexShader='varying vec4 vEg;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+function estGround(m,Y){ const U={lawnT:{value:T.grass},uNz:NZ,...(Y||{})}; GTEX.lawn.then(([c])=>{ if(c) U.lawnT.value=c; });
+  m.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,U); sh.vertexShader=(Y?'#define YARD\nvarying vec4 vYl;\n':'')+'varying vec4 vEg;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
     { vec4 w=vec4(transformed,1.);
+    #ifdef YARD
+      vYl=vec4(transformed.xz,transformed.y,0.); if(normal.y>.95&&transformed.y<.05&&transformed.y>-.01) transformed.y=max(transformed.y,.027);
+      #ifdef USE_INSTANCING
+        vYl.w=floor(fract(sin(dot(floor(instanceMatrix[3].xz+.5),vec2(12.9898,78.233)))*43758.5)*3.);
+      #endif
+    #endif
     #ifdef USE_INSTANCING
       w=instanceMatrix*w;
     #endif
-      vEg=vec4((modelMatrix*w).xyz,normal.y); }`);
-    sh.fragmentShader=`varying vec4 vEg; uniform sampler2D lawnT, uNz; float eN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }\n`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      vEg=vec4((modelMatrix*w).xyz,normal.y); }`).replace('#include <project_vertex>',`#include <project_vertex>
+    #ifdef YARD
+      if(vYl.z<.05&&vYl.z>-.01&&normal.y>.95) gl_Position.z-=.0006;   // over the town's own ground, also from far and high (about 1 mm in every metre)
+    #endif`);
+    sh.fragmentShader=(Y?YARD_GLSL:'')+`varying vec4 vEg; uniform sampler2D lawnT, uNz; float eN(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; }\n`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     if(vEg.w>.95&&vEg.y<.35){ vec2 p=vEg.xz; vec3 q=diffuseColor.rgb; float gr=step(max(q.r,q.b)*1.12,q.g), a=eN(p*.27+9.), b=eN(p*1.1), c=eN(p*4.7), d=eN(p*19.), e=eN(p*53.);
       vec3 er=vec3(.27,.135,.072)*(.6+.45*d+.35*e);
+      #ifdef YARD
+      if(vYl.z<.05||(vYl.z<.105&&min(q.r,q.b)>.4)){ vec4 yd=yard(vYl.xy,vYl.w); vec3 lg=texture2D(lawnT,p*.21).rgb*(.8+.4*a); lg=mix(lg,vec3(dot(lg,vec3(.3,.6,.1)))*vec3(.9,1.25,.45),.45); vec3 y3=yd.rgb*(.84+.2*d+.14*e)*(1.-.16*smoothstep(.45,.8,b*.6+c*.4)); y3=mix(y3,er,.03+.09*smoothstep(.5,.85,a*.5+b*.3+c*.2)); diffuseColor.rgb=mix(y3,lg,yd.a); } else
+      #endif
       if(gr>.5){ vec3 g1=texture2D(lawnT,p*.21).rgb, g2=texture2D(lawnT,mat2(.8,-.6,.6,.8)*p*.057).rgb; vec3 g=mix(g1,g2,.35)*(.75+.5*a); g=mix(g,vec3(dot(g,vec3(.3,.6,.1)))*vec3(1.3,1.12,.55),.5); diffuseColor.rgb=mix(g,er,.08+smoothstep(.44,.68,a*.45+b*.35+c*.2)*.8); }
       else if(vEg.y<.05&&q.r>.25){ q*=(.72+.4*(d*.6+e*.4))*(1.-.4*smoothstep(.55,.8,b*.6+c*.4)); diffuseColor.rgb=mix(q,er,.12+.6*smoothstep(.35,.8,a*.5+b*.3+c*.2)); } }`); };
-  m.customProgramCacheKey=()=>'estground1'; return m; }
+  m.customProgramCacheKey=()=>'estground2'+(Y?'y':''); return m; }
+/* the compound of an estate house is a built floor, never raw ground (user, 2026-12-27): paving with black patterns from wall to wall,
+   a drive in a second design, a star in a ring behind the gate, black and cream borders; only a kerbed strip under the palms stays
+   green. Every house type has its own design, every plot one of three colours. yard(point in the plot's own metres, colour) -> paint, green */
+const YARD_GLSL=`#define YARD
+precision highp sampler2DArray; varying vec4 vYl; uniform sampler2DArray uYt; uniform vec4 uYd, uYh, uYs;
+vec4 yard(vec2 l,float cw){ vec2 fw=fwidth(l); float w=clamp(max(fw.x,fw.y),.004,.6);
+  #define BD(x,lo,hi) (smoothstep(lo-w,lo+w,x)-smoothstep(hi-w,hi+w,x))
+  vec3 blk=vec3(.017,.017,.019), crm=vec3(.62,.57,.47), t1=cw<.5?vec3(1.,.98,.95):cw<1.5?vec3(1.12,.66,.5):vec3(1.1,.93,.68), t2=cw<.5?vec3(1.1,.72,.55):cw<1.5?vec3(1.05,1.,.9):vec3(.86,.9,.95);
+  float sn=uYs.z; vec2 q=sn>.5?mat2(.70711,-.70711,.70711,.70711)*l:l;
+  vec3 A=texture(uYt,vec3(q/uYs.w,uYs.x)).rgb*t1, B=texture(uYt,vec3(l/uYs.w,uYs.y)).rgb*t2, c=A;
+  vec2 gd=abs(fract(q/6.+.5)-.5)*6.; float gl=min(gd.x,gd.y); c=mix(c,blk,BD(gl,-1.,.13)); c=mix(c,crm,BD(gl,.13,.19)); float dm=gd.x+gd.y; c=mix(c,B,BD(dm,-1.,.75)); c=mix(c,blk,BD(dm,.75,.9));   // black lines every six metres, a diamond where they cross
+  float hx=max(max(uYh.x-l.x,l.x-uYh.z),max(uYh.w-l.y,l.y-uYh.y)); c=mix(c,B,BD(hx,-1.,1.25)); c=mix(c,blk,BD(hx,1.25,1.5)); c=mix(c,crm,BD(hx,1.5,1.58));   // round the house
+  float e=min(uYd.x-2.5-abs(l.x),l.y+uYd.y-2.5), f=uYd.z>.5?-l.y-.45:-l.y-1.7, ed=min(e,f), ax=abs(l.x);
+  c=mix(c,B,BD(ed,.42,.95)); c=mix(c,blk,BD(ed,.95,1.1)); c=mix(c,crm,BD(ed,.34,.42)); c=mix(c,blk,BD(ed,-1.,.34));   // along the walls
+  float dr=step(uYh.y-.5,l.y); c=mix(c,B,dr*BD(ax,-1.,2.5)); c=mix(c,crm,dr*BD(ax,2.5,2.6)); c=mix(c,blk,dr*BD(ax,2.6,2.9));   // the drive
+  vec2 m=l-vec2(0.,uYh.y*.55); float R=uYd.w, rr=length(m), sg=.785398, an=atan(m.y,m.x), fa=mod(an+sg*.5,sg)-sg*.5, lg=mod(floor((an+sg*.5)/sg+8.),2.); vec2 s=rr*vec2(cos(fa),abs(sin(fa)));
+  float tip=R*mix(.8,.56,lg), nr=R*.3; vec2 n=nr*vec2(cos(sg*.5),sin(sg*.5)), v=n-vec2(tip,0.); float in1=dot(s-vec2(tip,0.),vec2(v.y,-v.x))/length(v);
+  vec3 st=mix(crm,blk,smoothstep(-w,w,rr*sin(fa))), md=mix(B*1.05,st,smoothstep(-w,w,-in1)); md=mix(md,blk,BD(rr,-1.,R*.09)); md=mix(md,crm,BD(rr,-1.,R*.05)); md=mix(md,blk,BD(rr,R*.84,R*.9)); md=mix(md,crm,BD(rr,R*.9,R*.93)); md=mix(md,blk,BD(rr,R*.93,R+1.)); c=mix(c,md,BD(rr,-1.,R));   // the star
+  return vec4(c,(1.-smoothstep(-w,w,ed))*step(e,0.)*step(l.y,-.3)*max(step(2.9,ax),step(l.y,-9.))); }
+`;
+const YARD={tex:null}; function estYard(k){ const J=ESTM.J.styles[k], H=J.house, i=+k.slice(1)-1, D=[[0,2],[2,0],[1,4],[3,1],[5,2],[4,1],[2,5],[3,0],[1,5],[5,1]][i]; YARD.tex=YARD.tex||yardTex(THREE,isTouch?256:512,maxAniso);
+  return estGround(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74,metalness:0}),{uYt:{value:YARD.tex},uYd:{value:new THREE.Vector4(J.W/2,J.D,J.walled===false?0:1,J.mega?3.9:3.1)},uYh:{value:new THREE.Vector4(H[0],H[1],H[2],H[3])},uYs:{value:new THREE.Vector4(D[0],D[1],i%2,YARD_M)}}); }
 const _estPal=new Map();
 function estPal(tex){ if(!tex||!tex.image||tex.image===STUB) return null; if(_estPal.has(tex)) return _estPal.get(tex); let f=null;
   try{ const im=tex.image, w=im.width, h=im.height, [,g]=cv(w,h); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data, C=new THREE.Color();
@@ -11427,6 +11462,7 @@ function luxTick(dt){ if(LUXO.on) LUXO.kit.tick(dt,ENV.lamp); }
 function poolMenu(p){ openMenu('SWIMMING POOL',`House ${p.id} · choose the style you want`,()=>POOL_KINDS.map((P,k)=>{ const on=poolStyle(p)===k; return {name:P.n,sub:P.s,price:on?0:P.p,btn:on?'You have it':undefined,off:on,act:()=>{ closeMenu(); burst(.5,300,.3,.5); fadeSwap(()=>{ (LIFE.pool||(LIFE.pool={}))[p.id]=k; luxShow(); lifeSave(true); }); toast(`The builders don finish! Your ${P.n} pool is ready. Walk up the steps and jump in.`,4.5); }}; })); }
 function estStyle(k,g0,g1){ const lite=isTouch&&Q===QUAL.low, P=estClear(k,estGeo(g0.scene)), P1=g1?estClear(k,estGeo(g1.scene)):null, L1=estMerge([P.GR]), L0=lite?L1:estMerge([P.GR,P.GD]), L2=P1&&estMerge([P1.GR]), GT=estMerge([P.GT]);   // (a phone on Low: the plain house up close too; the detailed one is 40-115k corners)
   const plots=EST.plots.filter(p=>p.st===k); if(!L0||!plots.length) return; const items=()=>plots.map(p=>({x:p.x,y:0,z:p.z,ry:p.ry,sc:1,plot:p,col:new THREE.Color(['#ffffff','#f6e7cb','#e8d2ae','#dfe5ea','#eac9b1','#d9e2cd'][(p.id.charCodeAt(0)+(+p.id.slice(1))*5)%6])}));
+  const YM=estYard(k); for(const L of new Set([L0,L1,L2])) if(L) L.mat=L.mat.map(m=>m===ESTM.mat.solid?YM:m);
   const lv=[{...L0,dist:Math.min(150,Q.lod0*1.5),shadow:true},{...L1,dist:Q.draw*.8,shadow:false}]; if(L2) lv.push({...L2,dist:Q.draw*1.3,shadow:false});
   new CullSet(lv,items(),{shadowDist:Q.shR,name:'est_'+k});
   const S=ESTM.styles[k]={k,boxes:[],gboxes:[],porch:estPorch(k,P)}; setColliders(EST_KINDS.flatMap(q=>P.GR[q]||[]),0,0,0,{cs:.35,out:S.boxes});

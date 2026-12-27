@@ -250,3 +250,35 @@ export function createLux(P) {
   function tick(dt, lamp) { if (!OM) return; tick.t = (tick.t || 0) + dt; OM.nm.offset.set(tick.t * .02, tick.t * .014); OM.glow.emissiveIntensity = .35 + Math.min(1.6, lamp * 1.1); }
   return { build, pool, garage, garageDoors, liftPlace, liftMesh, tick, BAYS };
 }
+
+/* ================= THE BUILT FLOOR OF AN ESTATE COMPOUND =================
+   Six kinds of paving, each a seamless 2.4 m tile in greys with black stones (the shader in game.js gives them a colour and lays
+   them out: borders, a drive, a round star by the gate). One picture with six layers, so all the compounds draw together. */
+export const YARD_N = 6, YARD_M = 2.4;
+export function yardTex(THREE, S, aniso) {
+  let seed = 77; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const g8 = v => { const q = Math.max(0, Math.min(255, Math.round(v))); return `rgb(${q},${Math.round(q * .985)},${Math.round(q * .955)})`; };
+  const LIGHT = () => 176 + rnd() * 34, MID = () => 118 + rnd() * 30, BLACK = () => 30 + rnd() * 12;
+  const data = new Uint8Array(S * S * 4 * YARD_N), k = S / YARD_M;   // k: pixels in a metre
+  const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true });
+  // one stone: its outline in metres, drawn again past each edge so the tile has no seam
+  const stone = (P, v) => { const xs = P.map(p => p[0]), ys = P.map(p => p[1]), a = Math.min(...xs), b = Math.max(...xs), d = Math.min(...ys), e = Math.max(...ys);
+    for (const ox of [-YARD_M, 0, YARD_M]) for (const oy of [-YARD_M, 0, YARD_M]) { if (b + ox < 0 || a + ox > YARD_M || e + oy < 0 || d + oy > YARD_M) continue;
+      g.beginPath(); P.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo']((x + ox) * k, (y + oy) * k)); g.closePath(); g.fillStyle = g8(v); g.fill();
+      g.lineWidth = .012 * k; g.strokeStyle = g8(v * .78); g.stroke(); } };
+  const rect = (x, y, w, h, v, j = .006) => stone([[x + j, y + j], [x + w - j, y + j], [x + w - j, y + h - j], [x + j, y + h - j]], v);
+  const DRAW = [
+    () => { const u = .1, n = 24; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = ((i - j) % 4 + 4) % 4, t = (i + j) % 12;   // herringbone blocks, black zigzags through them
+      if (q === 0) rect(i * u, j * u, 2 * u, u, t < 2 ? BLACK() : MID()); else if (q === 2) rect(i * u, (j - 1) * u, u, 2 * u, t < 3 && t > 0 ? BLACK() : LIGHT()); } },
+    () => { for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) rect(i * .6, j * .6, .6, .6, (i + j) % 2 ? BLACK() : LIGHT(), .004); },   // big black and white tiles
+    () => { const a = .6, q = .13; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const x = i * a, y = j * a, m = .006;   // eight-sided slabs with black diamonds between them
+      stone([[x + q, y + m], [x + a - q, y + m], [x + a - m, y + q], [x + a - m, y + a - q], [x + a - q, y + a - m], [x + q, y + a - m], [x + m, y + a - q], [x + m, y + q]], LIGHT()); stone([[x, y - q + .01], [x + q - .01, y], [x, y + q - .01], [x - q + .01, y]], BLACK()); } },
+    () => { const w = .3, h = .24; for (let j = 0; j < 10; j++) for (let i = 0; i < 8; i++) { const x = i * w + (j % 2 ? w / 2 : 0), y = j * h, r = .146, t = h * .655;   // six-sided stones, black flowers
+      const b = (j % 5 === 0 && i % 4 === 0) || (j % 5 === 2 && i % 4 === 2); stone([[x, y - t], [x + r, y - t / 2], [x + r, y + t / 2], [x, y + t], [x - r, y + t / 2], [x - r, y - t / 2]], b ? BLACK() : (i + j * 3) % 5 ? LIGHT() : MID()); } },
+    () => { const a = .4; for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) for (let q = 0; q < 4; q++) { const v = q === 1 || q === 2 ? ((i + j) % 2 ? BLACK() : LIGHT()) : MID(); if ((i + j) % 2) rect(i * a, j * a + q * .1, a, .1, v); else rect(i * a + q * .1, j * a, .1, a, v); } },   // basket weave
+    () => { const R = .3; for (let j = 0; j < 9; j++) for (let i = 0; i < 5; i++) { const x = i * .6 + (j % 2 ? .3 : 0), y = j * R; for (const [r0, r1, n, v] of [[.225, .3, 9, 1], [.15, .222, 7, 0], [.075, .147, 5, 0], [0, .072, 1, 1]]) for (let q = 0; q < n; q++) {   // fans of small stones with a black rim
+      const a0 = Math.PI + Math.PI * q / n + .03, a1 = Math.PI + Math.PI * (q + 1) / n - .03, P = []; for (let s = 0; s <= 3; s++) { const a = a0 + (a1 - a0) * s / 3; P.push([x + Math.cos(a) * r1, y + Math.sin(a) * r1]); } for (let s = 3; s >= 0; s--) { const a = a0 + (a1 - a0) * s / 3; P.push([x + Math.cos(a) * r0, y + Math.sin(a) * r0]); } if (y <= YARD_M + .01) stone(P, v ? BLACK() : LIGHT()); } } }];
+  DRAW.forEach((f, l) => { g.fillStyle = g8(l === 1 ? 150 : 84); g.fillRect(0, 0, S, S); f(); const im = g.getImageData(0, 0, S, S), d = im.data;
+    for (let i = 0; i < d.length; i += 4) { const n = 1 + (rnd() - .5) * .13; d[i] *= n; d[i + 1] *= n; d[i + 2] *= n; } data.set(d, l * S * S * 4); });
+  const t = new THREE.DataArrayTexture(data, S, S, YARD_N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t; }
