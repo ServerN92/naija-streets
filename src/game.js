@@ -13,45 +13,46 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=0bb6c56106';
-import * as C2 from './char2.js?v=0bb6c56106';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=0bb6c56106';
-import { createPhone } from './phone.js?v=0bb6c56106';
-import { createGuide } from './guide.js?v=0bb6c56106';
+import * as CLOCK from './clock.js?v=41ea65206f';
+import * as C2 from './char2.js?v=41ea65206f';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=41ea65206f';
+import { createPhone } from './phone.js?v=41ea65206f';
+import { createGuide } from './guide.js?v=41ea65206f';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=0bb6c56106';
-import { createHair } from './hair.js?v=0bb6c56106';
-import { createFaces } from './face.js?v=0bb6c56106';
-import { createHome } from './home.js?v=0bb6c56106';
-import * as INTERIOR from './interior.js?v=0bb6c56106';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=0bb6c56106';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=0bb6c56106';
-import { STAND, createDealer } from './dealer.js?v=0bb6c56106';
-import { createMega } from './mega.js?v=0bb6c56106';
-import { createFans } from './fans.js?v=0bb6c56106';
-import { createGrad, drawCap } from './grad.js?v=0bb6c56106';
-import { createTidy } from './tidy.js?v=0bb6c56106'; import { createServicesApp } from './services.js?v=0bb6c56106';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=0bb6c56106';
-import { createWorkRooms } from './work.js?v=0bb6c56106';
-import { createHomeRooms } from './homes.js?v=0bb6c56106';
-import { createLounge, LOUNGE } from './lounge.js?v=0bb6c56106';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=0bb6c56106';
-import { createFarm } from './farm.js?v=0bb6c56106';
-import { createCrops } from './farmcrops.js?v=0bb6c56106'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=0bb6c56106'; import { createFarmBody } from './farmbody.js?v=0bb6c56106';
-import { createAnimals } from './animals.js?v=0bb6c56106';
-import { createNature } from './nature.js?v=0bb6c56106';
-import { createBusiness } from './business.js?v=0bb6c56106';
-import { createOnline } from './online.js?v=0bb6c56106';
-import { createPolice } from './police.js?v=0bb6c56106';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=0bb6c56106';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=0bb6c56106';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=0bb6c56106';
-import { createHomeLife } from './homelife.js?v=0bb6c56106';
+import { createFootball } from './football.js?v=41ea65206f';
+import { createHair } from './hair.js?v=41ea65206f';
+import { createFaces } from './face.js?v=41ea65206f';
+import { createHome } from './home.js?v=41ea65206f';
+import * as INTERIOR from './interior.js?v=41ea65206f';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=41ea65206f';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=41ea65206f';
+import { STAND, createDealer } from './dealer.js?v=41ea65206f';
+import { createMega } from './mega.js?v=41ea65206f';
+import { createJets } from './jets.js?v=0bb6c56106';
+import { createFans } from './fans.js?v=41ea65206f';
+import { createGrad, drawCap } from './grad.js?v=41ea65206f';
+import { createTidy } from './tidy.js?v=41ea65206f'; import { createServicesApp } from './services.js?v=41ea65206f';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=41ea65206f';
+import { createWorkRooms } from './work.js?v=41ea65206f';
+import { createHomeRooms } from './homes.js?v=41ea65206f';
+import { createLounge, LOUNGE } from './lounge.js?v=41ea65206f';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=41ea65206f';
+import { createFarm } from './farm.js?v=41ea65206f';
+import { createCrops } from './farmcrops.js?v=41ea65206f'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=41ea65206f'; import { createFarmBody } from './farmbody.js?v=41ea65206f';
+import { createAnimals } from './animals.js?v=41ea65206f';
+import { createNature } from './nature.js?v=41ea65206f';
+import { createBusiness } from './business.js?v=41ea65206f';
+import { createOnline } from './online.js?v=41ea65206f';
+import { createPolice } from './police.js?v=41ea65206f';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=41ea65206f';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=41ea65206f';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=41ea65206f';
+import { createHomeLife } from './homelife.js?v=41ea65206f';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='0bb6c56106';
-import { createWetBridge } from './wet.js?v=0bb6c56106';
+const BUILD='41ea65206f';
+import { createWetBridge } from './wet.js?v=41ea65206f';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -1969,7 +1970,7 @@ if(HOUSES){ const farC={bungalow:['#ece6da','#8e3125'],storey:['#ece6da','#4b555
    tools/blender_rooms/ng_game_export.py with their own materials (Draco + WebP). Each loads when you come near.
    The meshes are merged per material (few draw calls); small things (seats, plants, bags, signs) form a "detail" layer that is
    only drawn up close. Walls and furniture block you: a 25 cm grid of everything between knee and head height, turned into boxes. */
-const SET_DETAIL=/^(GD_|CT_L_|AP_Bench|AP_Arm|AP_Plant|AP_Bags|AP_Nooks|AP_Fids|AP_Desk|AP_Shop|AP_Gate|AP_Cafe|AP_Pole|AP_Bridge|AP_DoorTxt|AP_LinearLights)/;
+const SET_DETAIL=/^(GD_|CT_L_|AP_Bench|AP_Arm|AP_Plant|AP_Bags|AP_Nooks|AP_Fids|AP_Desk|AP_Shop|AP_Gate|AP_Cafe|AP_Pole|AP_Bridge|AP_DoorTxt|AP_LinearLights|BL_Fine|BL_Lines|BL_Lamps)/;
 // drop the triangles of a (non-indexed) geometry whose middle lies in one of the rectangles (set-local x0,x1,z0,z1): an old building taken out of a set
 function cutGeo(g,rects){ const P=g.attributes.position, n=P.count/3, keep=[]; for(let t=0;t<n;t++){ const x=(P.getX(t*3)+P.getX(t*3+1)+P.getX(t*3+2))/3, z=(P.getZ(t*3)+P.getZ(t*3+1)+P.getZ(t*3+2))/3; if(!rects.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])) keep.push(t); }
   if(keep.length===n) return g; const o=new THREE.BufferGeometry(); for(const k of Object.keys(g.attributes)){ const A=g.attributes[k], sz=A.itemSize, src=A.array, dst=new src.constructor(keep.length*3*sz); keep.forEach((t,i)=>dst.set(src.subarray(t*3*sz,(t*3+3)*sz),i*3*sz)); o.setAttribute(k,new THREE.BufferAttribute(dst,sz,A.normalized)); } return o; }
@@ -3776,7 +3777,7 @@ function sanity(){ let bad=0;
   const c=camState; if(!Number.isFinite(c.yaw)) c.yaw=0; if(c.pitch!==undefined&&!Number.isFinite(c.pitch)) c.pitch=.3;
   if(bad&&SAN.warn<5){ SAN.warn++; console.warn('sanity: put back',bad,'thing(s) that went NaN'); } }
 let WETB=null;   // the shining wet road of the Third Mainland Bridge (src/wet.js)
-function renderFrame(dt){ if(PERF) renderer.info.reset(); if(WETB) try{ WETB.frame(dt||0,curScene===scene&&mode!=='interior'); }catch(e){ console.warn('wet bridge off',e); WETB.frame(0,false); WETB=null; } if(CST.on){ cstDraw(dt||0); return; } if(CST.q.length){ if(!MENU.open) CST.q.length=0; else{ const i=CST.q.findIndex(k=>MODELS[k]); if(i>=0) try{ cstThumb(CST.q.splice(i,1)[0]); }catch(e){ console.warn('car picture',e); CST.q.length=0; } } } if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
+function renderFrame(dt){ if(PERF) renderer.info.reset(); if(WETB) try{ WETB.frame(dt||0,curScene===scene&&mode!=='interior'); }catch(e){ console.warn('wet bridge off',e); WETB.frame(0,false); WETB=null; } if(CST.on){ cstDraw(dt||0); return; } if(JETS&&JETS.open){ for(const k in K) K[k]=false; JETS.draw(dt||0); return; } if(CST.q.length){ if(!MENU.open) CST.q.length=0; else{ const i=CST.q.findIndex(k=>MODELS[k]); if(i>=0) try{ cstThumb(CST.q.splice(i,1)[0]); }catch(e){ console.warn('car picture',e); CST.q.length=0; } } } if(composer&&usePost) composer.render(dt); else renderer.render(curScene,camera); }
 
 /* ================= world clock: sun, sky and weather (the same for every player) ================= */
 const C3=h=>new THREE.Color(h);
@@ -10471,7 +10472,7 @@ const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|lounge|lux|school)$/.test(n
 const loungeKit=()=>WORKR.lounge||(WORKR.lounge=createLounge(letKit().parts));   // the hotels' lounge bar (lounge.js)
 async function workLoad(name){ if(name==='int_lux'){ const {scene:g,extra}=luxKit().build(), R=buildSimsRoom(name,{scene:g}); R.scene.add(extra); R.day=true; if(isTouch){ let t=0; R.tick=dt=>{ if((t-=dt)>0) return; t=.4; const L=R.lights; for(const l of L) l.d2=(l.position.x-player.x)**2+(l.position.z-player.z)**2; const near=new Set([...L].sort((a,b)=>a.d2-b.d2).slice(0,4)); for(const l of L) l.visible=near.has(l); }; }   /* a phone lights only the four lamps nearest you */ if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; } const wk=workKit(), R=buildSimsRoom(name,await (name==='int_gbedu'?(WORKR.club||(WORKR.club=createClubRoom(letKit().parts,HOTR.kit.bits))).build():name==='int_lounge'?loungeKit().build():wk.build(name))); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
 function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; if(name==='int_faceme') return I.p=homeKit().face().then(g=>{ const R=buildSimsRoom(name,g); R.scene.traverse(o=>{ if(o.userData.noCast) o.castShadow=false; }); return I.room=R; }).catch(e=>{ console.warn('face room',e); I.p=null; throw e; }); if(isWorkRoom(name)) return I.p=workLoad(name).then(R=>I.room=R).catch(e=>{ console.warn('work room',name,e); I.p=null; throw e; }); const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
-  I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=name==='int_cabin'; g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); const room=sims?buildSimsRoom(name,g):buildRoom(name,g); return (renderer.compileAsync?renderer.compileAsync(room.scene,camera).catch(()=>{}):Promise.resolve()).then(()=>{ I.room=room; return room; }); }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
+  I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=/^int_(cabin|billion|jet_)/.test(name); g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); const room=sims?buildSimsRoom(name,g):buildRoom(name,g); return (renderer.compileAsync?renderer.compileAsync(room.scene,camera).catch(()=>{}):Promise.resolve()).then(()=>{ I.room=room; return room; }); }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
 async function intGet(name,msg){ const I=INTS[name]; if(I&&I.room) return I.room; if(msg) toast(msg,4); busy=true; let R=null; try{ R=await intLoad(name); }catch(e){} busy=false; if(!R) toast('E no open now. Try again small time.'); return R; }
 function buildRoom(name,g){
   const S=new THREE.Scene(); S.background=new THREE.Color(0x0d0b0a);
@@ -10531,7 +10532,7 @@ function buildSimsRoom(name,g){
     const sx=b.max.x-b.min.x, sz=b.max.z-b.min.z, alongX=sx>=sz; return {o,cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,h:b.max.y-b.min.y,low:b.min.y<.3,alongX,len:Math.max(sx,sz),k:1}; });
   root.updateMatrixWorld(true);
   // walking: knee-to-head things block; floors and rugs don't
-  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_|^int_(faceme|cabin)$/.test(name)||isWorkRoom(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
+  const bb=new THREE.Box3(); for(const o of solids) bb.expandByObject(o); const x0=bb.min.x, z0=bb.min.z, CS=/^(let|hot)_|^int_(faceme|cabin|jet_\w+)$/.test(name)||isWorkRoom(name)?.1:.2, gw=Math.ceil((bb.max.x-x0)/CS)+1, gd=Math.ceil((bb.max.z-z0)/CS)+1, grid=new Uint8Array(gw*gd), a=new THREE.Vector3();
   for(const o of solids){ const P=o.geometry.attributes.position, I=o.geometry.index, n=(I?I.count:P.count)/3, M=o.matrixWorld;
     for(let t=0;t<n;t++){ let ax=1e9,bx=-1e9,ay=1e9,by=-1e9,az=1e9,bz=-1e9;
       for(let k=0;k<3;k++){ a.fromBufferAttribute(P,I?I.getX(t*3+k):t*3+k).applyMatrix4(M); if(a.x<ax) ax=a.x; if(a.x>bx) bx=a.x; if(a.y<ay) ay=a.y; if(a.y>by) by=a.y; if(a.z<az) az=a.z; if(a.z>bz) bz=a.z; }
@@ -10594,8 +10595,8 @@ const backOf=m=>m&&{x:m.x,z:m.z,yaw:m.yaw+Math.PI};   // standing at a door, tur
 function fillRoom(R){ if(R.filled||!PEOPLE.n||!R.fill) return; R.filled=true; R.fill(R); }
 
 // a little menu (hotel rooms, drinks): same look as the black market
-function openMenu(title,note,rows,ask=false){ if(CST.on) cstClose(); MENU.open=true; MENU.ask=ask; closePhone(); if(document.pointerLockElement) document.exitPointerLock(); MENU.rows=rows; MENU.title=title; MENU.note=note; menuUI(); $('#menu').hidden=false; lastPrompt=null; }
-function closeMenu(){ if(!MENU.open) return; if(CST.on) cstClose(); MENU.open=false; $('#menu').hidden=true; lastPrompt=null; }
+function openMenu(title,note,rows,ask=false){ if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=true; MENU.ask=ask; closePhone(); if(document.pointerLockElement) document.exitPointerLock(); MENU.rows=rows; MENU.title=title; MENU.note=note; menuUI(); $('#menu').hidden=false; lastPrompt=null; }
+function closeMenu(){ if(!MENU.open) return; if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=false; $('#menu').hidden=true; lastPrompt=null; }
 function menuUI(){ const b=$('#menuBody'); b.textContent=''; $('#menuTitle').textContent=MENU.title; $('#menuNote').textContent=MENU.ask?MENU.note:(MENU.note?MENU.note+' · ':'')+'You have '+naira(CASH.n); $('#menuNote').style.cssText=MENU.ask?'font-size:18px;line-height:1.3;color:#fff;font-weight:600':'';
   const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
   for(const r of (typeof MENU.rows==='function'?MENU.rows():MENU.rows)){ const row=el('div','sh-row'), t=el('span'); t.append(el('b',null,r.name),el('small',null,r.sub||'')); if(r.css||r.th){ const ic=el('i','sh-ic'+(r.th?' th':'')); if(r.css) ic.style.cssText=r.css; if(r.th){ ic.dataset.th=r.th; if(CST.th[r.th]) ic.style.background=CST.th[r.th]; } row.append(ic); } const lk=r.rank>0&&myRank()<r.rank, btn=el('button','sh-buy'+(lk?' locked':''),lk?`🔒 ${rankName(r.rank)}`:(r.btn||naira(r.price))); btn.type='button';
@@ -11331,6 +11332,7 @@ function doorMarkFloor(m){ try{ _dmRay.set(new THREE.Vector3(m.x,m.g.position.y+
   let top=-1e9; for(const h of hits) if(h.point.y<m.g.position.y+1.5) top=Math.max(top,h.point.y);
   if(top>m.g.position.y+.05) m.ring.position.y=top-m.g.position.y+.06; }catch(e){ console.warn(e); } }
 // far away the dealer's yard is not drawn, and the price boards only come out when you are near enough to read them
+let JETS=null;   // private jets and the Billionaires Club: src/jets.js
 let MEGAB=null;   // the huge businesses: src/mega.js
 const DTK={t:0}, NMB={g:null}; function dealTick(dt){ if((DTK.t-=dt)>0) return; DTK.t=.4; const p=mode==='drive'&&drive.v?drive.v:player, V=VENUES.carstand; if(V) V.G.visible=mode!=='interior'&&Math.hypot(V.x-p.x,V.z-p.z)<Q.draw+140; { const A=GRA.sites.motors; if(NMB.g) NMB.g.visible=!!(A.S&&A.S.state===2)&&mode!=='interior'&&Math.hypot(A.x-p.x,A.z-p.z)<Q.draw+260; } DLR.tick(ENV.lamp||0); if(MEGAB) MEGAB.tick(p.x,p.z,mode!=='interior',Q.draw+60,ENV.sign||0); for(const v of DEAL_TAGS) if(v.tag) v.tag.visible=!!v.forSale&&Math.hypot(v.x-p.x,v.z-p.z)<60; }
 function doorMarkText(m,text){ if(!m.lab||m.text===text) return; m.text=text; const old=m.lab.material.map; m.lab.material.map=texLabel(text,m.col,'#0E1014'); m.lab.material.needsUpdate=true; if(old) old.dispose(); }
@@ -14417,7 +14419,7 @@ function crowdTick(dt){ if((CRWD.t-=dt)>0||mode!=='interior'||!ON||!ON.signedIn)
   else { let n=keep-on; for(const f of G) if(n>0&&f.away&&!seen(f)){ f.away=false; f.root.visible=true; n--; } } }
 const guestOf=(f,k)=>{ if(f&&isGuest(k)) f.guest=true; return f; };
 function seatTaken(m){ if(!ON||!ON.signedIn||!ON.someoneAt(m.x,m.z,.45)) return false; toast('Somebody dey sit there already.',2); return true; }
-function roomKey(){ try{ const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
+function roomKey(){ try{ if(/^int_jet_/.test(ROOM.name||'')) return ROOM.name+'@'+(ON&&ON.myName||'me'); const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
   const o=ROOM.out&&ROOM.out(), n=String(ROOM.name||''), l=String(ROOM.label||n||'room'); let h=7; for(const c of n+'|'+l) h=(h*31+c.charCodeAt(0))>>>0;
   return l.replace(/[^A-Za-z0-9_ .:'-]/g,'').replace(/ +/g,' ').slice(0,26)+'_'+h.toString(36).slice(-4)+'@'+(o?Math.round(o.x)+','+Math.round(o.z):'0,0'); }catch(e){ return 'room@0,0'; } }
 // ---- visiting: when a friend is home in their own house, their door opens for you; when they go out, you go out too
@@ -14517,6 +14519,13 @@ function onlineWalk(){
   else if(hero&&hero.w.fight>.5) a='f';
   else if(hero&&(hero.fid==='text'||hero.fid==='phone')) a='ph';
   return {x:player.x,y:player.y+(hero?CR.yo:0),z:player.z,r:player.yaw,a,s:sp,v:'',q:ONME.q}; }
+// private jets, the Billionaires Club and its private apron (west of the terminal)
+if(AIRPORT) JETS=createJets({ THREE, scene, naira, short:nairaShort, small:isTouch, addSet, places:PLACES, doors:DOORS, addOB, mergeGeo:L=>mergeGeometries(L), merge:r=>setMerge(r,{detail:null}), whenModel, makeCar, toast, big:bigMsg, info:{swift:{H:4.13,D:1.95,nd:4.15,ny:2.35,span:15.8,name:[6.24,.7],foot:[4.69,-2.94],door:[4.69,-.82,1.17],cab:[1.45,2.22,9.4]},royal:{H:7.1,D:2.95,nd:4.72,ny:3.73,span:30,name:[13.42,.97],foot:[10.93,-4.53],door:[10.93,-1.33,2.15],cab:[1.95,2.42,17.2]},palace:{H:19.25,D:6.3,nd:4.35,ny:4.48,span:58,name:[27.09,1.94],foot:[18.16,-9.6],door:[18.16,-2.89,4.87],cab:[3.1,2.75,27]}},   // (from tools/blender_jets.py: jets.json)
+  load:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||9e4; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); }, palms:P=>palmLevels().then(L=>{ new CullSet(L,P,{shadowDist:Q.shR,name:'club_palms'}); for(const p of P) addOB(p.x,p.z,.24,.24,0,8); }).catch(e=>console.warn('club palms',e)),
+  night:()=>ENV.lamp>0, inside:()=>mode==='interior', pos:()=>{ const p=mode==='drive'&&drive.v?drive.v:player; return {x:p.x,z:p.z}; }, people:()=>PEOPLE.n>0, tier:()=>richAt(netWorth()), cash:()=>CASH.n, name:()=>ON?ON.myName:'', signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ closePhone(); if(ON) ON.openPanel(); }, send:o=>ON&&ON.signedIn&&ON.send(o),
+  folk:(parent,cs,at,acts,list)=>{ const T=townCasts(), id=cs.find(c=>PEOPLE.casts[c])||T[(Math.random()*T.length)|0]; return id&&at?folk(parent,id,at,acts,list):null; }, sit:(R,L)=>{ const T=townCasts(); L.forEach((m,i)=>{ if(!m||!T.length) return; const id=T[(i*7+3)%T.length], c=castSit(id); if(c){ const f=setPerson(id,{x:m.x,y:0,z:m.z,yaw:m.yaw},c,R.folk); if(f&&f.root) R.scene.add(f.root); } }); for(const f of R.folk) if(f.root.parent!==R.scene) R.scene.add(f.root); },
+  room:intGet, go:goRoom, leave:leaveRoom, fill:fillRoom, act:doAct, bed:bedGo, drink:()=>{}, menu:openMenu, closeMenu, sms:(e,x)=>{ if(PH) PH.event('sms',{id:'jets',n:'Billionaires Club',c:'#8a6a10',e,x}); },
+  studio:cstSet, env:s=>pmrem.fromScene(s,.03).texture, render:(S,c)=>{ const e=renderer.toneMappingExposure; renderer.toneMappingExposure=.95; renderer.render(S,c); renderer.toneMappingExposure=e; }, hold:t=>{ closeMenu(); if(document.pointerLockElement) document.exitPointerLock(); closePhone(); for(const k in K) K[k]=false; MENU.open=true; MENU.ask=false; MENU.title=t; MENU.rows=[]; lastPrompt=null; } }), JETS.build({x:AIRPORT.TX-205,z:AIRPORT.TZ});
 // the huge businesses: a head-office sign for each beside the road, near the place it belongs to
 MEGAB=createMega({ THREE, naira, short:nairaShort, small:isTouch, toast, big:bigMsg, send:o=>ON&&ON.signedIn&&ON.send(o), signed:()=>!!(ON&&ON.signedIn), name:()=>ON?ON.myName:'', signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   refresh:()=>{ if(PH) PH.event('mega'); }, bossTitle:k=>BOSS_T[k]||'', site:k=>MEGAB.L.find(o=>o.k===k), way:k=>{ const o=MEGAB.L.find(q=>q.k===k); if(o){ closePhone(); mapView.setDest(o.x,o.z,{name:o.q.n,x:o.x,z:o.z}); } },
@@ -14537,8 +14546,8 @@ try{ ON=createOnline({ THREE, scene, camera,
   visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, sv:m=>SERV.onMsg(m), pol:m=>polOn(m),
-  biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); }, park:m=>{ if(UNION) UNION.on(m); },
+  pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), pol:m=>polOn(m),
+  biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });
 // the bukas players own (src/business.js): the model from Blender (tools/blender_buka.py) with the farm's photo detail

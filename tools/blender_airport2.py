@@ -416,7 +416,7 @@ def forecourt():
     for x, w in ((-24, 'TAXI RANK'), (24, 'DROP OFF ONLY'), (-76, 'BUS STOP'), (76, 'TAXI RANK')):
         for q in (-1.2, 1.2): B('Site', x + q - .04, x + q + .04, 45.96, 46.04, 0, 3.0, 'alu')
         sign('Site', w, x, 2.7, 46, 3.2, .7, .4, 'blue', 'tw', 'S')
-    for x in (-150, 150): B('Site', x - .2, x + .2, 48, 64, 0, .5, 'stone')
+    B('Site', 149.8, 150.2, 48, 64, 0, .5, 'stone')   # (the west end runs on through the golden gate of the Billionaires Club)
 
 
 def carpark():
