@@ -83,7 +83,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (m.a === 'look') {   // the owner's furniture and paint, for a visitor who may be there
       if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
       const id = m.k === 'flat' ? 'flat' : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
-      ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {} });
+      ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {}, words: (id && L.words && L.words[id]) || [], bath: (id && L.bath && L.bath[id]) || null });
     }
   }
   function tick() {   // every 5 s

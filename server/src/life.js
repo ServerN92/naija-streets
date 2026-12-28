@@ -58,7 +58,7 @@ export function lifeOk(d, now = Date.now()) {
   };
 }
 function yhOk(y) { if (!y || typeof y !== 'object') return null; const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo); return { st: ['learn', 'free', 'dropped', 'caught'].includes(y.st) ? y.st : '', days: (Array.isArray(y.days) ? y.days : []).map(v => v | 0).filter(v => v > 0).slice(0, 8), t0: num(y.t0, 0, 2e13), grad: num(y.grad, 0, 2e13), last: num(y.last, 0, 2e13), n: num(y.n, 0, 9999) | 0, dirty: num(y.dirty, 0, 1e12), jail: num(y.jail, 0, 2e13), caught: num(y.caught, 0, 2e13), heat: num(y.heat, 0, 100), legit: num(y.legit, 0, 1e12), desk: y.desk ? 1 : 0, hd: num(y.hd, 0, 1e8) | 0 }; }
-const FUR = /^[a-z0-9_]{2,24}$/, HOUSEID = k => k === 'flat' || HOUSE.test(k);
+const FUR = /^[a-z0-9_]{2,24}$/, HOUSEID = k => k === 'flat' || k === 'resto' || HOUSE.test(k);
 const FOOD = new Set(['rice', 'beans', 'garri', 'yam', 'plantain', 'pepper', 'oil', 'fish', 'egg', 'noodles']);
 function panOk(d) {
   if (!d.pan || typeof d.pan !== 'object' || Array.isArray(d.pan)) return {};   // a life from before kitchens: the game gives the starting food
@@ -74,6 +74,21 @@ function hairOk(d) {
 const FLOORKEY = /^(flat|face|est:[A-Z]\d{2}(:f[1-3])?|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5})$/;
 function hcOk(o, now) { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 160)) if (FLOORKEY.test(k) && Number.isInteger(v) && v > 0 && v <= now / 1000 + 90) r[k] = v; return r; }
 function poolOk(o) { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 108)) if (HOUSE.test(k) && Number.isInteger(v) && v >= 0 && v <= 4) r[k] = v; return r; }
+// what may be written on a wall: a design (@crown) or up to 40 clean letters. '' when it may not (the game has the same rule: src/resto.js)
+const WALL_BAD = ['fuck', 'nigger', 'nigga', 'cunt', 'ashawo', 'olosho', 'pussy', 'whore', 'bitch', 'faggot', 'rapist', 'oloshi'], WALL_WHOLE = ['shit', 'dick', 'rape', 'sex', 'cock', 'penis', 'slut', 'hitler', 'nazi', 'isis', 'porn'], WALL_ART = /^@(crown|star|heart|flag|palm|plate|sun|flower)$/;
+export function wallText(s) {
+  if (typeof s !== 'string' || s.length > 200) return ''; if (WALL_ART.test(s)) return s;
+  const t = s.replace(/[^\p{L}\p{N} .,!?&'"₦%+:;()\/#*-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40), sub = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b', '@': 'a', $: 's', '!': 'i', '|': 'i' };
+  for (const q of [s, t]) {
+    const l = q.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[0134578@$!|]/g, x => sub[x]);
+  // (pieces of a word spelled out with spaces or dots are put together first; "Nigeria", "rabbit chops" and "who remembers" stay fine)
+  const T = []; let last = 0; for (const x of l.split(/[^a-z]+/)) { if (!x) continue; if (T.length && (x.length === 1 || last === 1 || (x.length < 3 && last < 3))) T[T.length - 1] += x; else T.push(x); last = x.length; }
+  const hit = x => WALL_BAD.some(b => x.includes(b) || x.replace(/(.)\1{2,}/g, '$1$1').includes(b) || (!/(.)\1/.test(b) && x.replace(/(.)\1+/g, '$1').includes(b))) || WALL_WHOLE.some(b => x === b || x === b + 's' || x.replace(/(.)\1+/g, '$1') === b);
+    if (T.some(hit) || l.split(/[^a-z]+/).some(hit)) return '';
+    if (/https?:|www\.|\.(com|net|org|ng|io|xyz|me)\b/i.test(q)) return '';
+  }
+  return t;
+}
 function homeOk(d, now) {
   const fin = v => typeof v === 'number' && Number.isFinite(v), c = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const deco = {}, store = {};
@@ -97,7 +112,19 @@ function homeOk(d, now) {
   const tok = Array.isArray(d.tok) ? d.tok.filter(q => Array.isArray(q) && typeof q[0] === 'string' && FUR.test(q[0]) && fin(q[1]) && fin(q[2])).slice(0, 20)
     .map(q => [q[0], Math.round(c(q[1], 0, 2e8)), Math.round(c(q[2], 0, now + DAY_MS))]) : [];   // second-hand pieces you are selling: id, price, when it sells
   const tokb = Array.isArray(d.tokb) ? d.tokb.filter(q => typeof q === 'string' && /^\d{1,8}:[a-z0-9_]{2,24}$/.test(q)).slice(0, 12) : [];   // offers you already bought in this round
-  return { deco, store, boxes, paint, tok, tokb };
+  const words = {};   // writing on the walls: house -> [floor, x, y, z, side, text, colour, letters, size, light]; the text is read again here, whatever the game let through
+  if (d.words && typeof d.words === 'object' && !Array.isArray(d.words)) for (const [k, W] of Object.entries(d.words).slice(0, 60)) {
+    if (!HOUSEID(k) || !Array.isArray(W)) continue;
+    const Q = W.slice(0, 40).filter(w => Array.isArray(w) && fin(w[1]) && fin(w[2]) && fin(w[3]) && /^[NSWE]$/.test(w[4]) && typeof w[5] === 'string' && /^[0-9a-f]{6}$/.test(w[6]) && wallText(w[5])).slice(0, 24)
+      .map(w => [c(w[0] | 0, 0, 3), ...[w[1], w[2], w[3]].map((v, i) => Math.round(c(v, i === 1 ? 0 : -60, i === 1 ? 4 : 60) * 1000) / 1000), w[4], wallText(w[5]), w[6], c(w[7] | 0, 0, 3), c(w[8] | 0, 0, 3), w[9] ? 1 : 0]);
+    if (Q.length) words[k] = Q;
+  }
+  const bath = {};   // silver (1) and gold (2) bathroom pieces: house -> toilet, basin, shower, tub, marble
+  if (d.bath && typeof d.bath === 'object' && !Array.isArray(d.bath)) for (const [k, v] of Object.entries(d.bath).slice(0, 60)) {
+    if (!HOUSEID(k) || !v || typeof v !== 'object') continue; const q = {}; for (const p of ['w', 'b', 's', 't', 'm']) if (v[p] === 1 || v[p] === 2) q[p] = v[p];
+    if (Object.keys(q).length) bath[k] = q;
+  }
+  return { deco, store, boxes, paint, tok, tokb, words, bath, resto: d.resto === 1 || d.resto === true ? 1 : 0 };
 }
 function relOk(r, now) {
   if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.id !== 'string' || !/^[a-z]{2,12}$/.test(r.id)) return null;
