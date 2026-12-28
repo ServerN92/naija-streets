@@ -133,9 +133,15 @@ if(IOS){ Q.px=Math.min(Q.px,0.9e6); Q.tex=Math.min(Q.tex,512); }
 const BOOT=(()=>{ try{ const k='naija-boot', v=JSON.parse(localStorage.getItem(k)||'null'), t=Date.now(), n=v&&t-v.t<15*60e3?v.n:0; localStorage.setItem(k,JSON.stringify({t,n:n+1})); return n; }catch(e){ return 0; } })();
 // small, older iPhones (SE, 6s, 7, 8: 1-2 GB of memory) always start light: they cannot hold what a newer phone can
 const LOWMEM=(IOS&&Math.max(screen.width,screen.height)<=667)||(+navigator.deviceMemory>0&&+navigator.deviceMemory<=2);   // (Chrome on Android tells the memory, in GB: Infinix, Tecno, itel with 2 GB start light)
-const SAFE=isTouch&&(BOOT>=1||LOWMEM);
+// 'naija-live' beats while you play. Still there at the next start = the phone closed the page by itself: go straight back in, where you
+// stopped (AUTO). And if it died before your eyes (not while you were in another app), this phone plays in light mode for three days.
+const AUTO=(()=>{ const o={go:false,light:false}; if(!isTouch) return o; try{ const now=Date.now(), L=JSON.parse(localStorage.getItem('naija-live')||'null'); localStorage.removeItem('naija-live');
+  if(L&&now-L.t<30*60e3){ o.go=BOOT<3&&!!PROFILE; if(!L.h&&!L.c) localStorage.setItem('naija-light',String(now)); } o.light=now-(+localStorage.getItem('naija-light')||0)<3*864e5; }catch(e){} return o; })();
+let pageGone=false; addEventListener('pageshow',()=>{ pageGone=false; });   // (leaving on purpose: 'hidden' comes after 'pagehide' and must not write the mark again)
+const liveBeat=(h,c)=>{ if(isTouch&&GAME_ON&&!pageGone) try{ localStorage.setItem('naija-live',JSON.stringify({t:Date.now(),h:h?1:0,c:c?1:0})); }catch(e){} };
+const SAFE=isTouch&&(BOOT>=1||LOWMEM||AUTO.light);
 if(SAFE) Object.assign(Q,{px:Math.min(Q.px,.6e6),prMin:.5,prTop:Math.min(Q.prTop||Q.pr,1),pr:Math.min(Q.pr,1),tex:256,npc:3,npcR:20,peds:8,cars:8,draw:150,spots:8});
-addEventListener('pagehide',()=>{ try{ localStorage.removeItem('naija-boot'); }catch(e){} });   // leaving on purpose is not a crash   // iPhones: a few less pixels and smaller painted textures, for the heat and the memory   // phones on Low: a little fewer pixels, real bodies and cars than a laptop on Low
+addEventListener('pagehide',()=>{ pageGone=true; try{ localStorage.removeItem('naija-boot'); if(!ctxLost) localStorage.removeItem('naija-live'); }catch(e){} });   // leaving on purpose is not a crash   // iPhones: a few less pixels and smaller painted textures, for the heat and the memory   // phones on Low: a little fewer pixels, real bodies and cars than a laptop on Low
 // never draw more pixels than the preset's budget: a 1080p laptop or a big tablet gets a slightly lower internal resolution
 Q.prTop=Q.pr; const fitPR=()=>Math.max(Q.prMin,Math.min(Q.prTop,Math.sqrt(Q.px/Math.max(1,innerWidth*innerHeight)))); Q.pr=fitPR();
 // most of the city never moves, but three.js rebuilds every object's matrices every frame (thousands of them): skip it when
@@ -170,9 +176,9 @@ $('#view').appendChild(renderer.domElement);
 renderer.domElement.tabIndex = 0;
 const maxAniso = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
 let ctxLost=false;
-renderer.domElement.addEventListener('webglcontextlost',e=>{ e.preventDefault(); ctxLost=true; const o=$('#ctxlost'); if(o) o.hidden=false; });
+renderer.domElement.addEventListener('webglcontextlost',e=>{ e.preventDefault(); ctxLost=true; liveBeat(0,1); const o=$('#ctxlost'); if(o) o.hidden=false; });
 // the graphics came back: reload once or twice, lighter each time (next quality down); after that leave the button to the player
-renderer.domElement.addEventListener('webglcontextrestored',()=>{ let n=0; try{ n=+(localStorage.getItem('naija-ctxlost')||0); localStorage.setItem('naija-ctxlost',String(n+1)); if(qKey!=='low') localStorage.setItem('naija-quality',qKey==='high'?'medium':'low'); }catch(e){} if(n<2) location.reload(); });
+renderer.domElement.addEventListener('webglcontextrestored',()=>{ let n=0; try{ n=+(localStorage.getItem('naija-ctxlost')||0); localStorage.setItem('naija-ctxlost',String(n+1)); if(n>=1) localStorage.setItem('naija-light',String(Date.now())); if(qKey!=='low') localStorage.setItem('naija-quality',qKey==='high'?'medium':'low'); }catch(e){} if(n<2) location.reload(); });
 setTimeout(()=>{ try{ localStorage.removeItem('naija-ctxlost'); }catch(e){} },90e3);   // a run that lasts a minute and a half clears the count
 
 const scene = new THREE.Scene();
@@ -380,11 +386,12 @@ function texSigns(){ const [c,g]=cv(2048,1024), [e,ge]=cv(2048,1024); ge.fillSty
     fitFont(g,b,440,26,'"Barlow Semi Condensed"','700'); g.fillText(b,x+256,y+97);
     ge.fillStyle=bg; ge.globalAlpha=.5; ge.fillRect(x,y,512,128); ge.globalAlpha=1; ge.fillStyle=fg; ge.textAlign='center'; ge.textBaseline='middle'; fitFont(ge,a,460,52,'Bungee'); ge.fillText(a,x+256,y+52); });
   const t=tx(c,true,false,Q.tex<1024?1024:2048), te=tx(e,true,false,512); return {map:t, em:te}; }
+const once=t=>{ t._once=1; return t; };   // painted once and never again: the painting goes as soon as the picture is packed or on the chip (it used to wait for the browser's own tidying, ~300 MB)
 function texBillboard(l1,l2,bgA,bgB,fg){ const [c,g]=cv(1024,384); const gr=g.createLinearGradient(0,0,1024,384); gr.addColorStop(0,bgA); gr.addColorStop(1,bgB); g.fillStyle=gr; g.fillRect(0,0,1024,384);
   g.fillStyle='rgba(255,255,255,.07)'; for(let i=0;i<14;i++){ g.beginPath(); g.arc(rr(0,1024),rr(0,384),rr(30,140),0,7); g.fill(); }
-  g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle'; fitFont(g,l1,940,120,'Bungee'); g.fillText(l1,512,160); fitFont(g,l2,900,46,'"Barlow Semi Condensed"','700'); g.fillText(l2,512,290); return tx(c,true,false,1024); }
+  g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle'; fitFont(g,l1,940,120,'Bungee'); g.fillText(l1,512,160); fitFont(g,l2,900,46,'"Barlow Semi Condensed"','700'); g.fillText(l2,512,290); return once(tx(c,true,false,IOS?640:1024)); }
 function texLabel(text, bg='#F2B705', fg='#0E1014', w=1024, h=192){ const [c,g]=cv(w,h); g.fillStyle=bg; const r=h/2; g.beginPath(); g.roundRect?g.roundRect(8,8,w-16,h-16,r-8):g.rect(8,8,w-16,h-16); g.fill();
-  g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle'; fitFont(g,text,w-80,96,'Bungee'); g.fillText(text,w/2,h/2+4); const t=tx(c,true,false,1024); return t; }
+  g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle'; fitFont(g,text,w-80,96,'Bungee'); g.fillText(text,w/2,h/2+4); return once(tx(c,true,false,IOS?640:1024)); }
 
 /* ================= world constants ================= */
 // The city is real Mushin, Lagos, from OpenStreetMap (tools/osm_world.py -> assets/maps/mushin_world.json), with Ikeja Under
@@ -447,7 +454,11 @@ function rslab(oo,dd,mn,mx){ if(Math.abs(dd)<1e-8) return !(oo<mn||oo>mx); let t
 // Numbers packed as they arrive, in pieces of 49,152: a corner of the city takes 26 bytes instead of 88 while it is being built, and
 // growing never copies. (The plain lists reached 1.4 GB on the loading screen; a small iPhone closed the page before you could choose.)
 const NB=49152;
-class Nums{ constructor(T){ this.T=T; this.L=[]; this.m=0; } get length(){ return this.m; } set length(v){ this.m=v; this.L.length=Math.ceil(v/NB); }
+// memory that is finished with goes back at once: an iPhone tidies up too late by itself, and closes the page meanwhile (iOS 17.4 and newer know how)
+const letGo=a=>{ try{ const b=a&&(a.buffer||a); if(b&&b.transfer&&b.byteLength>4096) b.transfer(0); }catch(e){} };
+const geoGone=g=>{ if(g) for(const k in g.attributes){ const a=g.attributes[k]; letGo(a.array||(a.data&&a.data.array)); } };
+class Nums{ constructor(T){ this.T=T; this.L=[]; this.m=0; } get length(){ return this.m; } set length(v){ this.m=v; const k=Math.ceil(v/NB)+1; if(this.L.length>k) this.L.length=k; } gone(){ for(const a of this.L) letGo(a); this.L=[]; this.m=0; }   // (one spare piece stays: 4,749 houses are drawn and wiped one by one, and each made new pieces, 2.3 GB of rubbish on the loading screen)
+ 
   spot(){ const i=(this.m/NB)|0; return this.L[i]||(this.L[i]=new this.T(NB)); }
   add3(a,b,c){ const A=this.spot(), i=this.m%NB; A[i]=a; A[i+1]=b; A[i+2]=c; this.m+=3; } add2(a,b){ const A=this.spot(), i=this.m%NB; A[i]=a; A[i+1]=b; this.m+=2; }
   get(i){ return this.L[(i/NB)|0][i%NB]; } set(i,v){ this.L[(i/NB)|0][i%NB]=v; } }
@@ -457,15 +468,16 @@ class Acc{ constructor(){ this.p=new Nums(Float32Array); this.n=new Nums(Int8Arr
   quad(A,B,C,D,n,uv,col){ const a=nByte(n[0]), b=nByte(n[1]), c=nByte(n[2]), r=cByte(col.r), g=cByte(col.g), l=cByte(col.b); this.v(A,uv[0],a,b,c,r,g,l); this.v(B,uv[1],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); this.v(A,uv[0],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); this.v(D,uv[3],a,b,c,r,g,l); }
   tri(A,B,C,n,uv,col){ const a=nByte(n[0]), b=nByte(n[1]), c=nByte(n[2]), r=cByte(col.r), g=cByte(col.g), l=cByte(col.b); this.v(A,uv[0],a,b,c,r,g,l); this.v(B,uv[1],a,b,c,r,g,l); this.v(C,uv[2],a,b,c,r,g,l); }
   mesh(mat,shadow=true,receive=true){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; }
-    const g=packGeo(this,null); this.p=this.n=this.u=this.c=null;   // the plain arrays are big: let them go
+    const g=packGeo(this,null); this.gone();   // the plain arrays are big: let them go
     freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; return m; }
   // the same, cut into square tiles of the city (by each triangle's middle): only the tiles in front of the camera, and not
   // too far, are drawn, instead of the whole city's walls and roads every frame
+  gone(){ for(const k of ['p','n','u','c']){ if(this[k]) this[k].gone(); this[k]=null; } }
   tiles(mat,shadow=true,receive=true,T=384){ if(!this.p||!this.p.length){ this.p=this.n=this.u=this.c=null; return null; } const P=this.p, buckets=new Map();
     for(let t=0;t<P.length;t+=9){ const x=(P.get(t)+P.get(t+3)+P.get(t+6))/3, z=(P.get(t+2)+P.get(t+5)+P.get(t+8))/3, k=Math.floor(x/T)*100000+Math.floor(z/T); let b=buckets.get(k); if(!b) buckets.set(k,b=[]); b.push(t/9); }
     const grp=new THREE.Group();
     for(const list of buckets.values()){ const g=packGeo(this,list); freeAfterUpload(g); const m=new THREE.Mesh(g,mat); m.castShadow=shadow; m.receiveShadow=receive; grp.add(m); TILES.push(m); }
-    this.p=this.n=this.u=this.c=null; return grp; } }
+    this.gone(); return grp; } }
 const TILES=[];   // (the city's tiles: hidden past the far distance, see updateCulls)
 function stillTiles(acc,mat,shadow=false,receive=true){ const g=acc.tiles(mat,shadow,receive); if(!g) return null; g.traverse(o=>{ o.matrixAutoUpdate=false; o.matrixWorldAutoUpdate=false; o.updateMatrix(); }); g.updateMatrixWorld(true); scene.add(g); return g; }   // a city-wide piece, cut into tiles, that never moves
 // static city geometry is needed only on the graphics card: once uploaded, drop the copy in memory (phones have little)
@@ -481,7 +493,7 @@ function packGeo(A,list){ const n=list?list.length*3:A.p.length/3, idx=new Uint3
       const d=j*3; if(pp[d]===x&&pp[d+1]===y&&pp[d+2]===z&&uu[j*2]===u&&uu[j*2+1]===v&&nb[d]===n0&&nb[d+1]===n1&&nb[d+2]===n2&&cb[d]===c0&&cb[d+1]===c1&&cb[d+2]===c2) break; q=(q+1)&W; } idx[i]=j; }
   const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pp.slice(0,m*3),3)); g.setAttribute('normal',new THREE.BufferAttribute(nb.slice(0,m*3),3,true));
   g.setAttribute('uv',new THREE.BufferAttribute(uu.slice(0,m*2),2)); g.setAttribute('color',new THREE.BufferAttribute(cb.slice(0,m*3),3,true));
-  g.setIndex(new THREE.BufferAttribute(m<65536?Uint16Array.from(idx):idx,1)); g.computeBoundingSphere(); return g; }
+  g.setIndex(new THREE.BufferAttribute(m<65536?Uint16Array.from(idx):idx,1)); g.computeBoundingSphere(); for(const a of [pp,nb,uu,cb]) letGo(a); if(m<65536) letGo(idx); return g; }
 function freeAfterUpload(g){ for(const k in g.attributes) g.attributes[k].onUpload(function(){ this.array=new this.array.constructor(1); }); if(g.index) g.index.onUpload(function(){ this.array=new this.array.constructor(1); }); }
 const WHITE=new THREE.Color(1,1,1);
 function wallQ(acc,p0,p1,y0,y1,tw,th,u0,v0,col){ const dx=p1[0]-p0[0], dz=p1[1]-p0[1], L=Math.hypot(dx,dz); if(L<1e-3) return; const n=[-dz/L,0,dx/L];
@@ -512,6 +524,11 @@ const BASIS_PATH='https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/libs/b
 const KTX2=new KTX2Loader().setTranscoderPath(BASIS_PATH).detectSupport(renderer);
 const GLL=new GLTFLoader().setKTX2Loader(KTX2).setMeshoptDecoder(MeshoptDecoder);
 const DRACO=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/libs/draco/gltf/'); GLL.setDRACOLoader(DRACO);
+// the unpacking helpers (models and pictures) are small programs of their own, ~20 MB each: 8 of them stayed open for good. Phones: two of each, closed when
+// there has been nothing to unpack for a while; the next file opens a new one
+if(isTouch){ DRACO.setWorkerLimit(2); KTX2.setWorkerLimit(2); let q1=0, q2=0; setInterval(()=>{ const D=DRACO.workerPool, K=KTX2.workerPool;
+    if(D.length&&D.every(w=>!w._taskLoad)){ if(++q1>1){ q1=0; for(const w of D.splice(0)) w.terminate(); } } else q1=0;
+    if(K.workers.some(Boolean)&&!K.workerStatus&&!K.queue.length){ if(++q2>1){ q2=0; K.dispose(); } } else q2=0; },3000); }
 // Model textures come in big (up to 4K: a market set decodes to ~250 MB of GPU memory, one hotel room to ~60 MB). A phone
 // cannot hold that: iPhones kill the page and reload it, every phone runs hot. So every texture a model brings is shrunk
 // as it arrives, to a size the quality level can afford (phones 1024, desktop 2048 on Medium, untouched on High). The
@@ -540,14 +557,14 @@ function sweepMips(){ if(PORTRAIT||STAGE.R) return; let k=0; for(const w of MIPS
 // canvas, so asking for an update brings it back by itself. Pictures shared by several textures are left alone.
 const PICS={wait:[],t:0,freed:0,n:0};
 if(isTouch&&typeof WeakRef!=='undefined'){ const TP=THREE.Texture.prototype, D=Object.getOwnPropertyDescriptor(TP,'needsUpdate'), cp=TP.copy;
-  Object.defineProperty(TP,'needsUpdate',{configurable:true,get:D.get,set(v){ if(v===true){ if(this._blob){ const c=this._pic&&this._pic.deref(); this._blob=null; if(c){ this.source.data=c; this.dispose(); } this._pic=null; }
+  Object.defineProperty(TP,'needsUpdate',{configurable:true,get:D.get,set(v){ if(v===true){ if(this._blob){ const c=this._pic&&this._pic.deref(); if(c){ this._blob=null; this.source.data=c; this.dispose(); } this._pic=null; }
     else if(this._pic){ const c=this._pic.deref(); if(c&&this.source.data===STUB) this.source.data=c; this._pic=null; }
     if(!this._pw&&this.isTexture&&!this.isCompressedTexture&&!this.isDataTexture&&!this.isVideoTexture&&!this.isRenderTargetTexture&&!this.isCubeTexture){ this._pw=1; PICS.wait.push(new WeakRef(this)); } } D.set.call(this,v); }});
   TP.copy=function(o){ if(o&&o.source){ o.source._sh=1; o.source._n=(o.source._n||1)+1; } return cp.call(this,o); }; }
-function sweepPics(){ const lob=!GAME_ON||lobbyUp(), L=PICS.wait; let k=0; for(const w of L){ const t=w.deref(); if(!t) continue; const im=t.source&&t.source.data; if(lob&&!t.isCanvasTexture){ L[k++]=w; continue; }   // (before you enter: only the painted signs; the start screen still draws the people from their pictures)
+function sweepPics(){ const lob=!GAME_ON||lobbyUp(), L=PICS.wait; let k=0; for(const w of L){ const t=w.deref(); if(!t) continue; const im=t.source&&t.source.data; if(lob&&!t.isCanvasTexture&&!t._city){ L[k++]=w; continue; }   // (before you enter: only the painted signs; the start screen still draws the people from their pictures)
     if(!im||im===STUB||t._keepPic||t.source._sh){ t._pw=0; continue; } if(!(im instanceof HTMLCanvasElement||im instanceof HTMLImageElement)){ t._pw=0; continue; }
     const p=renderer.properties.get(t); if(!p||!p.__webglTexture||p.__version!==t.version){ L[k++]=w; continue; }
-    PICS.freed+=(im.naturalWidth||im.width)*(im.naturalHeight||im.height)*4; PICS.n++; t._pw=0; t._pic=new WeakRef(im); t.source.data=STUB; } L.length=k;
+    PICS.freed+=(im.naturalWidth||im.width)*(im.naturalHeight||im.height)*4; PICS.n++; t._pw=0; t.source.data=STUB; if(t._once&&im instanceof HTMLCanvasElement){ t._pic=null; im.width=im.height=0; } else t._pic=new WeakRef(im); } L.length=k;
   if(!lob&&!PICS.pk&&!PICS.did){ PICS.pk=true; packPics().catch(()=>{}).then(()=>{ PICS.pk=false; PICS.did=true; }); }
   // a packed picture has come into view: open it
   let j=0; for(const w of PICS.packed){ const t=w.deref(); if(!t||!t._blob) continue; PICS.packed[j++]=w; if(t._opening) continue; const p=renderer.properties.get(t); if(p&&p.__webglTexture) openPic(t); } PICS.packed.length=j; }
@@ -557,23 +574,33 @@ PICS.packed=[]; PICS.saved=0;
 async function packPics(signs){ const L=PICS.wait.filter(w=>{ const t=w.deref(); return t&&(!signs||t.isCanvasTexture); }); await Promise.all([0,1,2,3,4,5].map(()=>packSome(L))); }
 async function packSome(L){ while(L.length){ const w=L.shift(); const t=w.deref(); if(!t||!t.source) continue; const im=t.source.data; if(!(im instanceof HTMLCanvasElement)||im===STUB||t._keepPic||t.source._sh||im.width*im.height<16384) continue;
     const up=()=>{ const p=renderer.properties.get(t); return p&&p.__webglTexture; }; if(up()) continue; const ver=t.version, b=await new Promise(f=>{ try{ im.toBlob(f,'image/png'); }catch(e){ f(null); } });
-    if(b&&t.version===ver&&t.source.data===im&&!t.source._sh&&!up()){ const k=16/Math.max(im.width,im.height), [c,g]=cv(Math.max(2,Math.round(im.width*k)),Math.max(2,Math.round(im.height*k))); g.drawImage(im,0,0,c.width,c.height); t._blob=b; t._pic=new WeakRef(im); t.source.data=c; PICS.saved+=im.width*im.height*4-b.size; PICS.packed.push(w); }
+    if(b&&t.version===ver&&t.source.data===im&&!t.source._sh&&!up()){ const k=16/Math.max(im.width,im.height), [c,g]=cv(Math.max(2,Math.round(im.width*k)),Math.max(2,Math.round(im.height*k))); g.drawImage(im,0,0,c.width,c.height); t._blob=b; if(t._once){ t._pic=null; t.source.data=c; PICS.saved+=im.width*im.height*4; im.width=im.height=0; PICS.packed.push(w); continue; } t._pic=new WeakRef(im); t.source.data=c; PICS.saved+=im.width*im.height*4-b.size; PICS.packed.push(w); }
     await new Promise(f=>setTimeout(f,8)); } }
 async function openPic(t){ t._opening=true; const b=t._blob, u=URL.createObjectURL(b); try{ const im=new Image(); im.src=u; await im.decode(); if(t._blob===b){ t._blob=null; t._pic=null; t.dispose(); t.source.data=im; t.needsUpdate=true; } }catch(e){ console.warn('picture',e); } finally{ t._opening=false; URL.revokeObjectURL(u); } }
 // the city's people wait until that is done, then come in one at a time: no rush of work (and heat) in the first seconds
 async function calmLoad(){ if(!isTouch) return; for(let i=0;i<240&&!GAME_ON;i++) await new Promise(f=>setTimeout(f,250)); if(!PICS.calm){ PICS.calm=1; for(let i=0;i<24&&!PICS.did;i++) await new Promise(f=>setTimeout(f,250)); } await new Promise(f=>setTimeout(f,IOS?1200:700)); for(let i=0;i<40&&CROWD.busy;i++) await new Promise(f=>setTimeout(f,100)); }
-function capTexture(t){ if(t&&t.isCompressedTexture&&isTouch&&!t._capped&&typeof WeakRef!=='undefined'){ t._capped=true; t.onUpdate=dropMips; MIPS.push(new WeakRef(t)); return; }
+// (iPhones: the pictures that only shape the light, bumps and shine, half the size of the coloured ones: nobody sees it on a phone)
+const FLATKEY=/^(map|emissiveMap|alphaMap)$/;
+function capTexture(t,key='map'){ const CAP=IOS&&!SAFE&&!FLATKEY.test(key)?TEXCAP/2:TEXCAP; if(t&&t.isCompressedTexture&&isTouch&&!t._capped&&typeof WeakRef!=='undefined'){ t._capped=true; t.onUpdate=dropMips; MIPS.push(new WeakRef(t)); return; }
   if(!t||t.isCompressedTexture||t.isCanvasTexture||t._capped) return; t._capped=true; const im=t.image; if(!im) return;
   if(isTouch&&!t.onUpdate) t.onUpdate=dropCopy;
-  const w=im.naturalWidth||im.width||0, h=im.naturalHeight||im.height||0; if(!(w>TEXCAP||h>TEXCAP)) return;
-  try{ const k=TEXCAP/Math.max(w,h), [c,g]=cv(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))); g.imageSmoothingQuality='high'; g.drawImage(im,0,0,c.width,c.height);
-    t.image=c; t.needsUpdate=true; if(im.close) im.close(); else if(isTouch&&im instanceof HTMLImageElement) im.removeAttribute('src'); }catch(e){ /* a picture that cannot be drawn (CORS, broken): keep it as it is */ } }
-function capTextures(root){ if(!TEXCAP||!root) return root; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) capTexture(m[k]); } }); return root; }
-async function capTexturesA(root){ if(!TEXCAP||!root) return; const ts=[]; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) ts.push(m[k]); } });
-  let t0=performance.now(); for(const t of ts){ capTexture(t); if(performance.now()-t0>6){ await new Promise(f=>setTimeout(f,0)); t0=performance.now(); } } }
+  const w=im.naturalWidth||im.width||0, h=im.naturalHeight||im.height||0; if(!(w>CAP||h>CAP)) return;
+  try{ const k=CAP/Math.max(w,h), [c,g]=cv(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))); g.imageSmoothingQuality='high'; g.drawImage(im,0,0,c.width,c.height);
+    t.image=c; t.needsUpdate=true; if(im._own&&!t.source._sh) im.width=im.height=0; else if(im.close) im.close(); else if(isTouch&&im instanceof HTMLImageElement) im.removeAttribute('src'); }catch(e){ /* a picture that cannot be drawn (CORS, broken): keep it as it is */ } }
+// phones: a file's pictures come in three at a time, each cut to size as it arrives (one person's file holds 80 full-size pictures: every outfit)
+if(isTouch) GLL.register(P=>{ const li=P.loadImageSource; if(!li) return {name:'NS_small'}; let n=0; const line=[], free=()=>{ const f=line.shift(); if(f) f(); else n--; };
+  P.loadImageSource=function(i,l){ return (n<3?(n++,Promise.resolve()):new Promise(f=>line.push(f))).then(()=>li.call(P,i,l)).then(t=>{ try{ smallPic(t); }catch(e){} return t; }).finally(free); }; return {name:'NS_small'}; });
+function smallPic(t){ if(!TEXCAP||!t||t.isCompressedTexture||!(t.image instanceof HTMLImageElement)) return; const im=t.image, w=im.naturalWidth, h=im.naturalHeight; if(!(w>TEXCAP||h>TEXCAP)) return;
+  const k=TEXCAP/Math.max(w,h), [c,g]=cv(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))); g.imageSmoothingQuality='high'; g.drawImage(im,0,0,c.width,c.height); t.source.data=c; im.removeAttribute('src'); c._own=1; }
+function capTextures(root){ if(!TEXCAP||!root) return root; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) capTexture(m[k],k); } }); return root; }
+async function capTexturesA(root){ if(!TEXCAP||!root) return; const ts=[]; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) ts.push([m[k],k]); } });
+  let t0=performance.now(); for(const [t,k] of ts){ capTexture(t,k); if(performance.now()-t0>6){ await new Promise(f=>setTimeout(f,0)); t0=performance.now(); } } }
 // once a model is built, its loader's caches (every raw buffer of the file, kept for nothing) are let go
 const freeParser=g=>{ const P=g&&g.parser; if(!P) return; try{ if(P.cache&&P.cache.removeAll) P.cache.removeAll(); const B=P.extensions&&P.extensions.KHR_binary_glTF; if(B) B.body=null; }catch(e){} g.parser=null; };
-{ const pa=GLL.parseAsync.bind(GLL); GLL.parseAsync=(...a)=>pa(...a).then(async g=>{ await capTexturesA(g.scene); for(const sc of g.scenes||[]) if(sc!==g.scene) await capTexturesA(sc); freeParser(g); return g; });
+{ const pa=GLL.parseAsync.bind(GLL); // phones: two files are opened at a time. All together, 152 full-size pictures lay open at once just before you enter (739 MB): that is when iPhones closed the page
+  let open=0; const line=[], turn=()=>isTouch&&open>=2?new Promise(f=>line.push(f)):(open++,Promise.resolve()), next=()=>{ const f=line.shift(); if(f) f(); else open--; };
+  GLL.parseAsync=(...a)=>turn().then(()=>openFile(...a)).finally(next);
+  const openFile=(...a)=>pa(...a).then(async g=>{ if(isTouch){ const B=g.parser&&g.parser.extensions&&g.parser.extensions.KHR_binary_glTF; if(B&&B.body) letGo(B.body); letGo(a[0]); } await capTexturesA(g.scene); for(const sc of g.scenes||[]) if(sc!==g.scene) await capTexturesA(sc); freeParser(g); return g; });
   const ld=GLL.load.bind(GLL); GLL.load=(u,ok,pr,er)=>ld(u,g=>{ capTextures(g.scene); freeParser(g); ok&&ok(g); },pr,er); }   // the Blender sets (tools/blender_rooms/ng_game_export.py)
 const DL={got:{},exp:{}}; let buildP=0, buildTxt='Starting the engine…';
 const dlFrac=()=>{ let g=0,e=0; for(const k in DL.exp){ e+=DL.exp[k]; g+=Math.min(DL.got[k]||0,DL.exp[k]); } return e?g/e:0; };
@@ -693,6 +720,7 @@ const loadModelEntry=async([key,[file,front,size,lod]])=>{
     const mat=mesh.material; if(mat.map){ mat.map.anisotropy=maxAniso; mat.map.colorSpace=THREE.SRGBColorSpace; }
     const bld=front==='h'; mat.side=bld&&li>0?THREE.FrontSide:THREE.DoubleSide; mat.roughness=bld?.9:(front==='tl'?.6:.55); mat.metalness=bld?0:(front==='tl'?.3:.15);
     if(li===0) Object.assign(out,{geo,mat,W:sz.x,D:sz.z,H:sz.y,cx0:T.cx,cz0:T.cz,sc0:T.sc}); else Object.assign(out,{geo1:geo,mat1:mat}); });
+  if(isTouch) for(const g of parsed) g.scene.traverse(o=>{ if(o.isMesh) geoGone(o.geometry); });
   return [key,out]; };
 const modelJobs=Object.entries(MODEL_FILES).map(loadModelEntry);
 modelJobs.forEach(p=>p.catch(()=>{}));
@@ -751,7 +779,7 @@ const MAT={
    The shader hides the repeat: a second, much bigger copy of the same picture is blended in by a slow blotchy mask,
    and the whole ground is lightened and darkened in wide patches, so no two 16 m squares look alike. */
 const GTEX=(()=>{ const tl=new THREE.TextureLoader(), u=f=>{ const p=`assets/models/${f}`, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; };
-  const load=(f,srgb)=>tl.loadAsync(u(f)).then(t=>{ if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; return t; }).catch(()=>null);
+  const load=(f,srgb)=>tl.loadAsync(u(f)).then(t=>{ if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; t._city=1; return t; }).catch(()=>null);
   return {ground:Promise.all([load('ground_laterite.jpg',true),load('ground_laterite_n.jpg',false)]), lawn:Promise.all([load('grass_lawn.jpg',true),load('grass_lawn_n.jpg',false)]), clouds:load('clouds.png',true)}; })();
 // (the picture repeats hundreds of times over the big ground: phone GPUs lose the fine part of such big texture coordinates and
 // the ground seems to swim as you move. So the repeating lookups take only the fraction, with the true gradients for sharpness.)
@@ -817,7 +845,7 @@ GTEX.lawn.then(([c,n])=>{ if(!c) return; for(const m of [MAT.lawn,MAT.lawnE,MAT.
 // streets (Poly Haven asphalt_02 and gravel_road), laid by world position so the grain never stretches along a street
 const RDTEX=(()=>{ const tl=new THREE.TextureLoader(), u=f=>{ const p=`assets/models/${f}`, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; };
   // (edge: red dust creeping in from the roadside, by the place across the road)
-  const load=f=>tl.loadAsync(u(f)).then(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; return t; }).catch(()=>null);
+  const load=f=>tl.loadAsync(u(f)).then(t=>{ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=maxAniso; t._city=1; return t; }).catch(()=>null);
   return {asph:load('road_asph.jpg'),gravel:load('road_gravel.jpg'),conc:load('road_conc.jpg')}; })();
 function roadPhoto(m,tex,{sc=.33,avg=.109,k=.85,col=0,lo=.45,hi=1.7,edge=0,lag=0,eat=0}={}){ const prev=m.onBeforeCompile;
   m.onBeforeCompile=sh=>{ sh.uniforms.rdMap={value:tex}; if(!sh.fragmentShader.includes('#define texRep')) sh.fragmentShader=TEXF+sh.fragmentShader;
@@ -1359,7 +1387,7 @@ const WEAR_KEYS=['bungalow','storey','house','dup1','dup2','dup3','dup4','dup5',
 for(const k of WEAR_KEYS) if(MODELS[k]){ const pt=PAINT_KEYS.has(k); houseWear(MODELS[k].mat,pt); houseWear(MODELS[k].mat1,pt); }
 for(const k of ['resi','oldmid','office','fence','roof']) houseWear(MAT[k],false,{fac:1});   // the plain blocks and walls too
 /* the roadside shops and kiosks (Documents: tools made in Blender) share one picture sheet: 8 shop insides, 16 signs, surfaces */
-const SHOP_KEYS=['shops1','shops1b','shops2','shops2b','rk0','rk1','rk2','rk3','rk4'], SHEETS=[], SHEET=(f,cb)=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; SHEETS.push(new THREE.TextureLoader().loadAsync(k?p+'?v='+k:p).then(t=>{ t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=maxAniso; cb(t); }).catch(e=>console.warn('picture sheet',f,e))); };
+const SHOP_KEYS=['shops1','shops1b','shops2','shops2b','rk0','rk1','rk2','rk3','rk4'], SHEETS=[], SHEET=(f,cb)=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; SHEETS.push(new THREE.TextureLoader().loadAsync(k?p+'?v='+k:p).then(t=>{ t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=maxAniso; t._city=1; cb(t); }).catch(e=>console.warn('picture sheet',f,e))); };
 const SHOP_MAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85,side:THREE.DoubleSide}); houseWear(SHOP_MAT,false,{shop:1});
 for(const k of SHOP_KEYS) if(MODELS[k]){ MODELS[k].mat=SHOP_MAT; if(MODELS[k].geo1) MODELS[k].mat1=SHOP_MAT; }
 if(MODELS.shops1){ MODELS.shops1.W=20.7; MODELS.shops1.D=10.36*20.7/20.72; } if(MODELS.shops2){ MODELS.shops2.W=20.5; MODELS.shops2.D=10.26*20.5/20.46; }   // (the plots were shared out with these sizes)
@@ -1876,29 +1904,36 @@ if(UNI_SITE&&UNI_SITE.model==='uni'){ const b=UNI_SITE, f=FACE_DIR(b), M=MODELS.
   PLACES.push({name:'University of Lagos, College of Medicine',sub:'University',kind:'place',x:b.cx,z:b.cz}); }
 /* per-instance culling + level of detail: only instances near the camera (or inside the shadow area) are drawn */
 const CULLS=[]; const _fr=new THREE.Frustum(), _pm=new THREE.Matrix4(), _sph=new THREE.Sphere();
+// where a thing stands, as the graphics chip wants it: worked out for the few hundred that are drawn (235,815 of them were all kept ready before)
+function itemMat(it,a,o){ const x=it.x, y=it.y??SLAB, z=it.z; let sx, sy, sz; if(it.sc!==undefined) sx=sy=sz=it.sc; else { sx=it.sx??1; sy=it.sy??1; sz=it.sz??1; }
+  if(it.rx||it.rz){ _e.set(it.rx||0,it.ry||0,it.rz||0,'YXZ'); _q.setFromEuler(_e); _p.set(x,y,z); _s.set(sx,sy,sz); _m.compose(_p,_q,_s).toArray(a,o); return a; }
+  const c=Math.cos(it.ry||0), n=Math.sin(it.ry||0); a[o]=c*sx; a[o+1]=0; a[o+2]=-n*sx; a[o+3]=0; a[o+4]=0; a[o+5]=sy; a[o+6]=0; a[o+7]=0; a[o+8]=n*sz; a[o+9]=0; a[o+10]=c*sz; a[o+11]=0; a[o+12]=x; a[o+13]=y; a[o+14]=z; a[o+15]=1; return a; }
 class CullSet{ // levels: [{geo,mat,dist,shadow}] sorted by dist ; items: {x,y,z,ry,sc|sx,sy,sz,r}
   constructor(levels,items,{shadowDist=0,layer=1,name=''}={}){
     // only things near the player go into the shadow map: a shadow-casting level is split at the shadow area's edge
     const SR=Q.shR+10, exp=[]; for(const L of levels){ const prev=exp.length?exp[exp.length-1].dist:0;
       if(L.shadow&&L.dist>SR&&prev<SR){ exp.push({...L,dist:SR,shadow:true}); exp.push({...L,shadow:false}); } else if(L.shadow&&prev>=SR) exp.push({...L,shadow:false}); else exp.push(L); }
     levels=exp; this.items=items; this.levels=levels; this.shadowDist=shadowDist; this.name=name;
-    for(const it of items){ _e.set(it.rx||0,it.ry||0,it.rz||0,'YXZ'); _q.setFromEuler(_e); _p.set(it.x,it.y??SLAB,it.z); if(it.sc!==undefined) _s.setScalar(it.sc); else _s.set(it.sx??1,it.sy??1,it.sz??1); _m.compose(_p,_q,_s); it.m=_m.toArray(new Float32Array(16)); it.lv=-1;
+    for(const it of items){ if(it.sc!==undefined) _s.setScalar(it.sc); else _s.set(it.sx??1,it.sy??1,it.sz??1);
       if(!it.r){ const g=levels[0].geo; if(!g.boundingSphere) g.computeBoundingSphere(); const c=g.boundingSphere.center, ry=it.ry||0; it.r=g.boundingSphere.radius*Math.max(_s.x,_s.y,_s.z); it.cy=(it.y??SLAB)+c.y*_s.y;
         it.wx=it.x+(c.x*Math.cos(ry)+c.z*Math.sin(ry))*_s.x; it.wz=it.z+(-c.x*Math.sin(ry)+c.z*Math.cos(ry))*_s.z; } }
-    this.cap=Math.min(items.length,3500); this.col=items.length&&items[0].col; this.meshes=levels.map(L=>{ const im=new THREE.InstancedMesh(L.geo,L.mat,this.cap); im.count=0; if(this.col) im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(this.cap*3),3); im.frustumCulled=false; im.castShadow=!!L.shadow; im.receiveShadow=true; im.layers.set(layer); im.matrixAutoUpdate=false; im.matrixWorldAutoUpdate=false; scene.add(im); return im; });   // (they never move: the frame skips them)
+    this.max=Math.min(items.length,3500); this.cap=Math.min(this.max,64);   // (room for 64, more only when more are really in view)
+     this.col=items.length&&items[0].col; this.meshes=levels.map(L=>{ const im=new THREE.InstancedMesh(L.geo,L.mat,this.cap); im.count=0; if(this.col) im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(this.cap*3),3); im.frustumCulled=false; im.castShadow=!!L.shadow; im.receiveShadow=true; im.layers.set(layer); im.matrixAutoUpdate=false; im.matrixWorldAutoUpdate=false; scene.add(im); return im; });   // (they never move: the frame skips them)
     this.maxD=levels[levels.length-1].dist; CULLS.push(this);
     // bucket items into 48 m cells so whole groups can be skipped at once
     for(const it of items){ if(it.wx===undefined){ it.wx=it.x; it.wz=it.z; } }
     const cells=new Map(); for(const it of items){ const k=Math.floor(it.wx/48)+','+Math.floor(it.wz/48); if(!cells.has(k)) cells.set(k,[]); cells.get(k).push(it); }
     this.cells=[...cells.values()].map(list=>{ let x=0,z=0,y=0; for(const it of list){ x+=it.wx; z+=it.wz; y+=it.cy??it.y??0; } x/=list.length; z/=list.length; y/=list.length; let r=0; for(const it of list) r=Math.max(r,Math.hypot(it.wx-x,it.wz-z)+it.r); return {x,y,z,r,list}; }); }
-  update(cx,cz){ if(this.off){ for(const m of this.meshes) m.visible=false; return; } const ms=this.meshes, cnt=this._c||(this._c=ms.map(()=>0)), L=this.levels, n=L.length, sd=this.shadowDist, maxD=this.maxD; cnt.fill(0);
+  grow(){ this.cap=Math.min(this.max,this.cap*3); for(const im of this.meshes){ im.dispose(); im.instanceMatrix=new THREE.InstancedBufferAttribute(new Float32Array(this.cap*16),16); if(this.col) im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(this.cap*3),3); } }
+  update(cx,cz){ let full=false; if(this.off){ for(const m of this.meshes) m.visible=false; return; } const ms=this.meshes, cnt=this._c||(this._c=ms.map(()=>0)), L=this.levels, n=L.length, sd=this.shadowDist, maxD=this.maxD; cnt.fill(0);
     for(const C of this.cells){ const cdx=C.x-cx, cdz=C.z-cz, cd=Math.sqrt(cdx*cdx+cdz*cdz); if(cd-C.r>maxD) continue;
       if(cd-C.r>sd){ _sph.center.set(C.x,C.y,C.z); _sph.radius=C.r+4; if(!_fr.intersectsSphere(_sph)) continue; }
       const inner=cd+C.r<sd;
       for(const it of C.list){ if(it.off) continue; const dx=it.wx-cx, dz=it.wz-cz, d=Math.sqrt(dx*dx+dz*dz)-it.r; if(d>maxD) continue;
         if(!inner&&d>sd){ _sph.center.set(it.wx,it.cy??it.y,it.wz); _sph.radius=it.r; if(!_fr.intersectsSphere(_sph)) continue; }
-        let l=0; while(l<n-1&&d>L[l].dist) l++; if(cnt[l]>=this.cap) continue;
-        ms[l].instanceMatrix.array.set(it.m,cnt[l]*16); if(this.col){ const a=ms[l].instanceColor.array, j=cnt[l]*3; a[j]=it.col.r; a[j+1]=it.col.g; a[j+2]=it.col.b; } cnt[l]++; } }
+        let l=0; while(l<n-1&&d>L[l].dist) l++; if(cnt[l]>=this.cap){ full=true; continue; }
+        itemMat(it,ms[l].instanceMatrix.array,cnt[l]*16); if(this.col){ const a=ms[l].instanceColor.array, j=cnt[l]*3; a[j]=it.col.r; a[j+1]=it.col.g; a[j+2]=it.col.b; } cnt[l]++; } }
+    if(full&&this.cap<this.max){ this.grow(); return this.update(cx,cz); }
     for(let l=0;l<n;l++){ const im=ms[l]; if(im.count!==cnt[l]||cnt[l]) { im.count=cnt[l]; im.instanceMatrix.clearUpdateRanges(); im.instanceMatrix.addUpdateRange(0,cnt[l]*16); im.instanceMatrix.needsUpdate=true; if(this.col) im.instanceColor.needsUpdate=true; } im.visible=cnt[l]>0; } } }
 for(const [g,m,l] of PH_SETS) new CullSet([{geo:g,mat:m,dist:Math.min(140,Q.draw*.6),shadow:false}],l,{shadowDist:0,layer:0,name:'potholes'});
 const CULLW={x:1e9,z:1e9,y:0,fx:0,fy:0,fz:0,t:-9,n:0};
@@ -1992,10 +2027,11 @@ function* setMergeG(root,{detail=SET_DETAIL,lift=null,cut=null}={}){ root.update
     const ms=[].concat(o.material).map(m=>m&&/^G_leafy_grass/.test(m.name||'')?MAT.grass:m), g=o.geometry; const groups=g.groups.length?g.groups:[{start:0,count:(g.index?g.index.count:g.attributes.position.count),materialIndex:0}];
     for(const gr of groups){ const m=ms[gr.materialIndex]||ms[0]; let sub=g;
       if(groups.length>1){ sub=g.clone(); sub.clearGroups(); if(g.index) sub.setIndex(Array.from(g.index.array.slice(gr.start,gr.start+gr.count))); }
-      let w=floatGeo(sub.index?sub.toNonIndexed():sub.clone()); w.applyMatrix4(o.matrixWorld); if(up) w.translate(0,up,0); if(cut){ w=cutGeo(w,cut); if(!w.attributes.position.count) continue; }
+      const raw=sub.index?sub.toNonIndexed():sub.clone(), was=Object.values(raw.attributes).map(a=>a.array); if(sub!==g) geoGone(sub); let w=floatGeo(raw); w.applyMatrix4(o.matrixWorld); if(up) w.translate(0,up,0); if(cut){ w=cutGeo(w,cut); if(!w.attributes.position.count) continue; }
       for(const k of Object.keys(w.attributes)) if(!['position','normal','uv','color'].includes(k)) w.deleteAttribute(k);
       if(!w.attributes.normal) w.computeVertexNormals(); if(!w.attributes.uv) w.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(w.attributes.position.count*2),2));
       if(w.attributes.color) w.deleteAttribute('color');
+      { const on=new Set(Object.values(w.attributes).map(a=>a.array)); for(const a of was) if(!on.has(a)) letGo(a); }
       const M=det?near:far; if(!M.has(m)) M.set(m,[]); M.get(m).push(w); all.push(w); } yield; }
   const mk=function*(M){ const grp=new THREE.Group(); for(const [m,list] of M){ yield; const geo=mergeGeometries(list,false); if(!geo) continue; geo.computeBoundingSphere();
       if(m.map){ m.map.anisotropy=Math.min(8,maxAniso); m.map.colorSpace=THREE.SRGBColorSpace; }
@@ -2030,7 +2066,7 @@ function worldAt(){ if(mode==='interior'&&ROOM&&ROOM.out){ try{ const o=ROOM.out
 function setsUpdate(dt){ const W=worldAt(); if(mode==='interior') dt=0; for(const S of SETS){ const d=Math.hypot(W.x-S.x,W.z-S.z);
     if(S.state===0&&d<S.near){ S.state=1; const u=murl(S.name), ju=`assets/models/${S.name}.json`; DL.exp[u]=MANIFEST[`assets/models/${S.name}.glb`]||4e6;
       Promise.all([fetchBuf(u).then(b=>GLL.parseAsync(b,'')),MANIFEST[ju]?fetch(ju+'?v='+(AV[ju]||MANIFEST[ju])).then(r=>r.json()).catch(()=>null):Promise.resolve(null)]).then(async([g,j])=>{
-        const R=await setMergeA(g.scene,{lift:S.lift,cut:S.cut}); await precompile(R.far); await precompile(R.near); S.far=R.far; S.near_=R.near; S.json=j; S.root.add(R.far,R.near); S.cols=setColliders(R.geos,S.x,S.z,S.ry); S.state=2; if(S.onLoad) S.onLoad(S); })
+        const R=await setMergeA(g.scene,{lift:S.lift,cut:S.cut}); await precompile(R.far); await precompile(R.near); S.far=R.far; S.near_=R.near; S.json=j; S.root.add(R.far,R.near); S.cols=setColliders(R.geos,S.x,S.z,S.ry); if(isTouch) setGone(g,R); S.state=2; if(S.onLoad) S.onLoad(S); })
         .catch(e=>{ console.warn('set',S.name,e); S.state=0; S.near=-1; }); }
     if(S.state===2){ S.near_.visible=d<S.detailDist; if(S.tick) S.tick(dt,d); if(SET_FREE&&!SET_KEEP.test(S.name)&&d>S.near*SET_FREE) setUnload(S); }
     else if(S.state===3&&d<S.near&&!(S.retry>performance.now())) setReload(S); } }
@@ -2039,12 +2075,13 @@ function setsUpdate(dt){ const W=worldAt(); if(mode==='interior') dt=0; for(cons
 // to them (signs hidden, race lights), its walls and its people. Coming back, the shapes and pictures go into the same shell.
 const SET_FREE=isTouch?1.5:0, SET_KEEP=/^set_(raceway|stadium|pitch_)/, SET_EMPTY=new THREE.BufferGeometry();
 SET_EMPTY.setAttribute('position',new THREE.BufferAttribute(new Float32Array(0),3));
+const setGone=(g,R)=>{ g.scene.traverse(o=>{ if(o.isMesh) geoGone(o.geometry); }); for(const w of R.geos) geoGone(w); };   // the file's own shapes and the pieces they were joined from
 const setMeshes=S=>{ const out=[]; for(const g of [S.far,S.near_]) if(g) g.traverse(o=>{ if(o.isMesh) out.push(o); }); return out; };
 function setUnload(S){ S.state=3; S.root.visible=false; const seen=new Set();
-  for(const o of setMeshes(S)){ const g=o.geometry; if(g===SET_EMPTY) continue; o.userData.vc=g.attributes.position?g.attributes.position.count:0; g.dispose(); o.geometry=SET_EMPTY;
+  for(const o of setMeshes(S)){ const g=o.geometry; if(g===SET_EMPTY) continue; o.userData.vc=g.attributes.position?g.attributes.position.count:0; g.dispose(); o.geometry=SET_EMPTY; geoGone(g);
     for(const m of [].concat(o.material)) for(const k of TEXKEYS){ const t=m&&m[k]; if(t&&t._capped&&!t.isCompressedTexture&&!seen.has(t)){ seen.add(t); t.dispose(); const im=t.source.data; if(im instanceof HTMLCanvasElement&&im!==STUB) im.width=im.height=0; t.source.data=STUB; } } } }
 function setReload(S){ S.state=4; const u=murl(S.name);
-  fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(async g=>{ const R=await setMergeA(g.scene,{lift:S.lift,cut:S.cut}), old=setMeshes(S), nw=[]; await precompile(R.far); await precompile(R.near);
+  fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(async g=>{ const R=await setMergeA(g.scene,{lift:S.lift,cut:S.cut}), old=setMeshes(S), nw=[]; await precompile(R.far); await precompile(R.near); setGone(g,R);
     for(const grp of [R.far,R.near]) grp.traverse(o=>{ if(o.isMesh) nw.push(o); });
     if(nw.length===old.length&&nw.every((o,i)=>o.geometry.attributes.position.count===old[i].userData.vc)){ const done=new Set();
       nw.forEach((n,i)=>{ const o=old[i], om=[].concat(o.material), nm=[].concat(n.material); o.geometry=n.geometry;
@@ -2398,7 +2435,7 @@ const marksOf=(r,re)=>Object.keys(r.M.marks||{}).filter(k=>re.test(k)).sort((a,b
 function texSign(text,bg,fg,wm,hm,font='Bungee'){ const lines=String(text).split('\n'), H=Math.round(clamp(110*lines.length,110,520)), W=Math.round(clamp(H*wm/hm,64,2048)); const [c,g]=cv(W,H);
   g.fillStyle=bg; g.fillRect(0,0,W,H); g.strokeStyle='rgba(0,0,0,.35)'; g.lineWidth=H*.04; g.strokeRect(0,0,W,H); g.fillStyle=fg; g.textAlign='center'; g.textBaseline='middle';
   const lh=H/lines.length; lines.forEach((t,i)=>{ let fs=lh*.62; g.font=`${fs}px ${font}, sans-serif`; const w=g.measureText(t).width; if(w>W*.92){ fs*=W*.92/w; g.font=`${fs}px ${font}, sans-serif`; } g.fillText(t,W/2,lh*(i+.54)); });
-  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(4,maxAniso); return t; }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(4,maxAniso); return once(t); }
 function signAt(parent,m,text,bg='#14171c',fg='#f2c94c',o={}){ if(!m) return null; const w=o.w||m.w||2, h=o.h||m.h||.6;
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texSign(text??m.text??'',bg,fg,w,h,o.font),toneMapped:false,fog:o.fog??true}));
   const yaw=m.yaw??(FACE_YAW[m.face]??0); mesh.position.set(m.x+Math.sin(yaw)*.04,m.y,m.z+Math.cos(yaw)*.04); mesh.rotation.y=yaw; parent.add(mesh); return mesh; }
@@ -4415,7 +4452,7 @@ addEventListener('keyup',e=>{ const k=keyOf(e); K[k]=false; if(k==='e'||k==='f')
 addEventListener('blur',()=>{ for(const k in K) K[k]=false; joy.x=joy.y=0; });
 addEventListener('pointerdown',()=>{ if(AC&&started&&AC.state!=='running'&&!document.hidden) AC.resume(); },{passive:true});
 addEventListener('pagehide',()=>{ if(started) lifeSave(); });
-document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(started) lifeSave(true); for(const kk in K) K[kk]=false; joy.x=joy.y=0; touchBrake=false; if(AC&&AC.state==='running') AC.suspend(); } else { if(AC&&started) AC.resume(); lastT=performance.now(); } });
+document.addEventListener('visibilitychange',()=>{ if(!ctxLost) liveBeat(document.hidden); if(document.hidden){ if(started) lifeSave(true); for(const kk in K) K[kk]=false; joy.x=joy.y=0; touchBrake=false; if(AC&&AC.state==='running') AC.suspend(); } else { if(AC&&started) AC.resume(); lastT=performance.now(); } });
 const cvs=renderer.domElement; let dragging=false;
 // camera: how fast it turns under your finger or mouse, and whether it swings round behind you as you move (kept on this device)
 const CAMS={s:1,f:1}; try{ Object.assign(CAMS,JSON.parse(localStorage.getItem('naija-cam')||'{}')); }catch(e){}
@@ -5482,7 +5519,8 @@ const _fv=new THREE.Vector3();
 const cloneCast=C=>{ const o=SkeletonUtils.clone(C.tpl); if(C.v2) C2.setOutfit(o,C.fits&&C.fits.length?C.fits[(MR()*C.fits.length)|0]:(MR()*4)|0); return o; };   // one of our people: a random outfit (of the ones the part allows)
 // a move made on one skeleton, fitted to another: drop bones it lacks, put the hips at this rig's own height
 const ROOTMOVE=new Set(['takedown_a','takedown_v','enter_car']);   // moves where the body travels (stored as a fraction of hip height)
-function fitClip(src,names,hp){ const k=src.clone(); k.tracks=k.tracks.filter(t=>names.has(t.name.split('.')[0])); const travel=ROOTMOVE.has(src.name);
+function fitClip(src,names,hp){ const k=new THREE.AnimationClip(src.name,src.duration,src.tracks.filter(t=>names.has(t.name.split('.')[0])).map(t=>/Hips\.position$/.test(t.name)?t.clone():t),src.blendMode), travel=ROOTMOVE.has(src.name);   // (the turning of the bones is the same for everybody: one copy for all; only the hips are each person's own. 90 MB of copies before)
+ 
   for(const t of k.tracks) if(/Hips\.position$/.test(t.name)){ const v=t.values; for(let i=0;i<v.length;i+=3){ v[i]=travel?hp.x+v[i]*hp.y:hp.x; v[i+1]*=hp.y; v[i+2]=travel?hp.z+v[i+2]*hp.y:hp.z; } } return k; }
 function setupCast(id,g,c=CAST[id]){ const tpl=g.scene; let mesh=null, hips=null; const names=new Set(), feet=[];
   tpl.traverse(o=>{ if(o.isSkinnedMesh&&!mesh) mesh=o; if(o.isBone){ names.add(o.name); if(!hips&&/Hips$/.test(o.name)) hips=o; if(/(Foot|ToeBase)$/.test(o.name)) feet.push(o); } });
@@ -5625,7 +5663,8 @@ let MSIMP=null;   // meshoptimizer's simplifier, loaded only for the crowd
 async function simplifier(){ if(MSIMP!==null) return MSIMP; try{ const m=await import('./libs/meshopt_simplifier.js'); await m.MeshoptSimplifier.ready; MSIMP=m.MeshoptSimplifier; }catch(e){ console.warn('simplifier',e); MSIMP=false; } return MSIMP; }
 const CQ=2.5;   // crowd points are stored as 16-bit numbers within ±2.5 m (scaled back by the instance)
 // the cast's texture read back once (a small copy), so the cut-down crowd body can carry its colours on its points
-function crowdTexPix(map){ const W=Math.min(512,(map.image&&map.image.width>1&&map.image.width)||512), H=Math.min(512,(map.image&&map.image.height>1&&map.image.height)||512), rt=new THREE.WebGLRenderTarget(W,H);
+const CPX=isTouch?256:512;   // (only one colour per corner is read from it)
+function crowdTexPix(map){ const W=Math.min(CPX,(map.image&&map.image.width>1&&map.image.width)||512), H=Math.min(CPX,(map.image&&map.image.height>1&&map.image.height)||512), rt=new THREE.WebGLRenderTarget(W,H);
   const m=new THREE.ShaderMaterial({uniforms:{t:{value:map}},vertexShader:'varying vec2 vu; void main(){ vu=uv; gl_Position=vec4(position.xy,0.,1.); }',
     fragmentShader:'uniform sampler2D t; varying vec2 vu; void main(){ vec4 c=texture2D(t,vu); gl_FragColor=vec4(pow(max(c.rgb,vec3(0.)),vec3(1./2.2)),1.); }',depthTest:false,depthWrite:false});
   const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m), sc=new THREE.Scene(), cam=new THREE.Camera(); q.frustumCulled=false; sc.add(q);
@@ -5638,7 +5677,7 @@ function crowdColors(B,MS,map){ const T=crowdTexPix(map); map.updateMatrix(); co
     acc[a]+=T.buf[o]; acc[a+1]+=T.buf[o+1]; acc[a+2]+=T.buf[o+2]; acc[a+3]++; };
   for(let t=0;t<idx.length;t+=3){ const a=idx[t],b=idx[t+1],c=idx[t+2], cu=(UV[a*2]+UV[b*2]+UV[c*2])/3, cv=(UV[a*2+1]+UV[b*2+1]+UV[c*2+1])/3;
     for(const k of [a,b,c]) look(UV[k*2]*.55+cu*.45,UV[k*2+1]*.55+cv*.45,k); }
-  const col=new Float32Array(n*3); for(let i=0;i<n;i++){ const a=remap[i]*4, w=acc[a+3]||1; for(let k=0;k<3;k++) col[i*3+k]=Math.pow(acc[a+k]/w/255,2.2); } return col; }
+  const col=new Float32Array(n*3); for(let i=0;i<n;i++){ const a=remap[i]*4, w=acc[a+3]||1; for(let k=0;k<3;k++) col[i*3+k]=Math.pow(acc[a+k]/w/255,2.2); } letGo(T.buf); letGo(acc); return col; }
 // the body of a cast cut down to about `tris` triangles, with only the points it still uses (colour per point when cut, else the texture)
 function crowdPrep(B,MS,tris,col){ let idx=B.idx; if(MS&&col&&idx.length>tris*3.4){ try{ const [r]=MS.simplify(idx,B.P,3,tris*3,.05,['Permissive']); if(r.length>=30) idx=r; }catch(e){ console.warn('simplify',e); } }
   const map=new Int32Array(B.n).fill(-1), ix=new Uint32Array(idx.length); let m=0; for(let i=0;i<idx.length;i++){ const v=idx[i]; if(map[v]<0) map[v]=m++; ix[i]=map[v]; }
@@ -11163,6 +11202,10 @@ const gp=(k,lx,lz,yaw=0)=>{ const S=GRA.sites[k], c=Math.cos(S.ry), s=Math.sin(S
 const GRA_DOOR={motors:gp('motors',0,3.4),garage:gp('garage',0,12.2),boutique:gp('boutique',0,5.8),naijahome:gp('naijahome',0,-.3)};
 // big baked pictures: keep the lobby, let the other Eko rooms go when you move on (phones have little memory)
 function intDrop(name){ const I=INTS[name]; if(!I||!I.room||ROOM===I.room) return; for(const o of I.room.own||[]){ o.geometry&&o.geometry.dispose(); for(const m of [].concat(o.material||[])){ m.map&&m.map.dispose(); m.dispose(); } } delete INTS[name]; }
+// phones: a downloaded room you left, and walked away from, gives back its memory (it loads again when you return)
+const ROOM_FREE=/^int_(eko_|suite_|hotel_(lobby|corridor)$|club$|showroom$|naija_(motors|home)$|glow_luxe$|kings_court$|maison_adunni$|adunni$|iroko_room$|blessing_salon$)/;
+function roomsFree(){ if(!isTouch||mode==='interior'||busy) return; for(const k of Object.keys(INTS)){ const I=INTS[k]; if(!I||!I.room||!ROOM_FREE.test(k)) continue; if(ROOM===I.room||!I.at){ I.at={x:player.x,z:player.z}; continue; } if(Math.hypot(player.x-I.at.x,player.z-I.at.z)<140) continue;
+    const R=I.room; R.scene.traverse(o=>{ if(o.isSkinnedMesh&&o.skeleton) o.skeleton.dispose(); }); for(const o of R.own||[]) for(const m of [].concat(o.material||[])) for(const t of TEXKEYS) if(t!=='map'&&m[t]) m[t].dispose(); intDrop(k); } }
 function ekoDrop(keep){ for(const k of Object.keys(INTS)) if(/^int_eko_(r\d+|cellar|velvet)$/.test(k)&&k!==keep) intDrop(k); }
 // guests standing and talking somewhere free inside a rectangle of the room (Blender x, y)
 function roomGuests(R,n,rect,seed,casts,avoid=[]){ const rnd=mulberry32(seed), [bx0,by0,bx1,by1]=rect; let k=0;
@@ -11466,7 +11509,7 @@ function doorMark(x,z,col,text,txt2){ const y=groundY(x,z), c=new THREE.Color(co
 // the ring sits on whatever is under the door: a hotel's raised forecourt, steps, the pavement (once, when you first come near)
 const _dmRay=new THREE.Raycaster(); _dmRay.layers.enableAll();
 function doorMarkFloor(m){ try{ _dmRay.set(new THREE.Vector3(m.x,m.g.position.y+1.6,m.z),new THREE.Vector3(0,-1,0)); _dmRay.far=2.4; const hits=[], tmp=new THREE.Mesh();
-  for(const c of CULLS){ if(c.off||!c.levels[0]) continue; for(const it of c.items){ if(Math.abs(it.x-m.x)>60||Math.abs(it.z-m.z)>60||!it.m) continue; tmp.geometry=c.levels[0].geo; tmp.matrixWorld.fromArray(it.m); tmp.raycast(_dmRay,hits); } }
+  for(const c of CULLS){ if(c.off||!c.levels[0]) continue; for(const it of c.items){ if(Math.abs(it.x-m.x)>60||Math.abs(it.z-m.z)>60) continue; tmp.geometry=c.levels[0].geo; itemMat(it,tmp.matrixWorld.elements,0); tmp.raycast(_dmRay,hits); } }
   let top=-1e9; for(const h of hits) if(h.point.y<m.g.position.y+1.5) top=Math.max(top,h.point.y);
   if(top>m.g.position.y+.05) m.ring.position.y=top-m.g.position.y+.06; }catch(e){ console.warn(e); } }
 // far away the dealer's yard is not drawn, and the price boards only come out when you are near enough to read them
@@ -11588,7 +11631,7 @@ function estGeo(root){ root.updateMatrixWorld(true); const out={GR:{},GD:{},GT:{
   return out; }
 // pieces -> one geometry with a group per material kind (a CullSet level)
 function estMerge(parts){ const M=estMats(), geos=[], mats=[]; for(const k of EST_KINDS){ const L=parts.flatMap(p=>p[k]||[]); if(!L.length) continue; const g=mergeGeometries(L,false); if(g){ geos.push(g); mats.push(M[k]); } }
-  if(!geos.length) return null; let geo; if(geos.length>1) geo=mergeGeometries(geos,true); else { geo=geos[0]; geo.clearGroups(); geo.addGroup(0,geo.attributes.position.count,0); }
+  if(!geos.length) return null; let geo; if(geos.length>1){ geo=mergeGeometries(geos,true); if(geo) geos.forEach(geoGone); } else { geo=geos[0]; geo.clearGroups(); geo.addGroup(0,geo.attributes.position.count,0); }
   geo.computeBoundingSphere(); return {geo,mat:mats}; }
 // how high the porch and its steps are in front of each house's door (25 cm cells, 14 x 8 m), read from the model once
 const EPS={W:56,D:32,C:.25};
@@ -11638,7 +11681,8 @@ function estStyle(k,g0,g1){ const lite=isTouch&&Q===QUAL.low, P=estClear(k,estGe
   new CullSet(lv,items(),{shadowDist:Q.shR,name:'est_'+k});
   const S=ESTM.styles[k]={k,boxes:[],gboxes:[],porch:estPorch(k,P)}; setColliders(EST_KINDS.flatMap(q=>P.GR[q]||[]),0,0,0,{cs:.35,out:S.boxes});
   if(GT){ const C=new CullSet([{...GT,dist:Q.draw*.7,shadow:true}],items(),{shadowDist:Q.shR,name:'est_gt_'+k}); for(const it of C.items) it.plot.gateIt=it;
-    setColliders(EST_KINDS.flatMap(q=>P.GT[q]||[]),0,0,0,{cs:.35,out:S.gboxes}); } }
+    setColliders(EST_KINDS.flatMap(q=>P.GT[q]||[]),0,0,0,{cs:.35,out:S.gboxes}); }
+  if(isTouch) for(const p of [P,P1]) if(p) for(const B of [p.GR,p.GD,p.GT]) for(const q in B) B[q].forEach(geoGone); }
 function estGateModel(g){ estGateTrim(g.scene); const P=estGeo(g.scene); estGateArms(P); const L=estMerge([P.GR,P.GD,P.GT]); if(!L) return;
   new CullSet([{...L,dist:Q.draw*1.4,shadow:true}],EST.list.map(E=>{ const o=EST.at(E,0,EST.VG); return {x:o.x,y:0,z:o.z,ry:E.ry+Math.PI,sc:1}; }),{shadowDist:Q.shR,name:'est_gate'}); }
 // the gate's grass island ran ~4 m past the estate's edge into the near lane of the main road (players hit it): pull its
@@ -12304,7 +12348,7 @@ function lifeSave(now=false){ if(FILM.nosave) return; LIFE.t=Date.now();
   else if(started&&mode==='interior'&&!FIGHT.dead&&!(JAIL.left>0)&&OUTP.t) LIFE.pos={x:OUTP.x,z:OUTP.z,r:OUTP.r,t:LIFE.t,st:starCount(),car:0,hp:Math.round(FIGHT.hp),in:insideNow()};
   try{ localStorage.setItem(LIFE.u?'naija-life-u':'naija-life',JSON.stringify(LIFE)); }catch(e){}
   if(LIFE.u&&ON&&ON.signedIn&&(now||LIFE.t-(LIFE_SYNC.sent||0)>60000)){ LIFE_SYNC.sent=LIFE.t; ON.send({t:'life',d:LIFE}); } }
-const LIFE_SYNC={sent:0,saveT:20,warn75:false,warnT:0,ensureT:0,shown:-1,eatT:0,slT:0};
+const LIFE_SYNC={sent:0,saveT:isTouch?4:20,warn75:false,warnT:0,ensureT:0,shown:-1,eatT:0,slT:0};
 if(LIFE_NEW) lifeSave();
 // signed in: the account's own life (the newer of the server's and this phone's copy); signed out: this phone's again
 function lifeIn(srv,uid){ let L=lifeClean(srv); const loc=lifeRead('naija-life-u'); if(loc&&loc.u===uid&&loc.t>((L&&L.t)||0)) L=loc;
@@ -12644,7 +12688,7 @@ function lifeTick(dt){ if(!started) return; toiletTick(dt);
   if(LIFE.ease>=.75&&!LIFE_SYNC.warn75){ LIFE_SYNC.warn75=true; toast('You go need toilet soon. Public toilet dey by your tent (₦250), or use the one for your house.',4.5); }
   if(LIFE.ease>=1){ LIFE_SYNC.warnT-=dt; if(LIFE_SYNC.warnT<=0){ LIFE_SYNC.warnT=55; toast(mpick(['Toilet dey catch you! You no fit run. Find a toilet sharp sharp.','Ah! Belle dey turn. Find toilet before wahala!']),4); } }
   if((LIFE_SYNC.ensureT-=dt)<=0){ LIFE_SYNC.ensureT=1; lifeWear(); if(LIFE_MK.room&&roomOn()) doorMarkText(LIFE_MK.room,roomText()); }
-  if((LIFE_SYNC.saveT-=dt)<=0){ LIFE_SYNC.saveT=20; lifeSave(); }
+  if((LIFE_SYNC.saveT-=dt)<=0){ LIFE_SYNC.saveT=isTouch?8:20; lifeSave(); }
   for(const [f,id] of [['ease','easeFill'],['eat','eatFill'],['sleep','sleepFill'],['dirt','bathFill']]){ const k=Math.round(LIFE[f]*100); if(k!==LIFE_SYNC['sh_'+f]){ LIFE_SYNC['sh_'+f]=k; const e=$('#'+id); if(e){ const v=Math.max(0,100-k); e.style.setProperty('--v',v); e.className='cb'+(k>=100?' full':k>=75?' low':k>=50?' mid':''); e.lastElementChild.textContent=v+'%'; } } } }
 const easeFull=()=>LIFE.ease>=1||LIFE.sleep>=1;
 $('#care').addEventListener('click',()=>careHelp());
@@ -15165,10 +15209,13 @@ $('#soloBtn').addEventListener('click',goSolo);
 const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','none']}, FACE_BEARD_N={conn:'full beard',full:'normal beard',long:'long full beard',small:'small jaw beard',moustache:'moustache only',stubble:'low stubble',none:'clean shaven'};
 { const PF=$('#prof'), PN=$('#profName'), PNF=$('#profNameF'), PW=$('#pwho'), LB=$('#lobby'); let pickG=null, pickC=null, pickK=-1;
   if(isTouch){ sweepPics(); const again=async()=>{ while(!GAME_ON){ try{ await packPics(true); sweepPics(); }catch(e){} await new Promise(f=>setTimeout(f,1200)); } }, one=packPics(true).catch(()=>{}).then(sweepPics); await Promise.race([one,new Promise(f=>setTimeout(f,SAFE?3500:1500))]); one.then(again); }   // (signs painted late, or drawn meanwhile, go too while you choose)
-  $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit();
+  const lob=()=>{ $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit(); };
+  if(!AUTO.go) lob();
+  else { const t0=Date.now(), tm=setInterval(()=>{ if(started){ clearInterval(tm); return; } loadBar.style.width='99%'; loadTxt.textContent='Taking you back to where you stopped…';   // (no start screen, no 3D person: less memory too)
+      if(!eb.disabled&&!eb.dataset.wait&&(!ON||!ON.hasAccount||ON.signedIn)){ clearInterval(tm); eb.click(); } else if(Date.now()-t0>25000){ clearInterval(tm); AUTO.go=false; lob(); stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); } },300); }
   const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes to change your look.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
   const ok=()=>{ eb.disabled=!(pickG&&pickC&&PN.value.trim().length>=2); if(!eb.disabled) goHint(''); };
-  if(PROFILE){ who(); stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); }
+  if(PROFILE){ who(); if(!AUTO.go) stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); }
   else { PF.hidden=false; PNF.hidden=false; eb.dataset.label='ENTER LAGOS'; eb.disabled=true; stageShow('',-1);
     const PL=$('#ppl'), PS=$('#pshape'), PK=$('#pskin');
     const shapes=P=>{ PS.textContent=''; PS.hidden=!P.shape; if(!P.shape) return; const l=document.createElement('span'); l.textContent='Body type'; PS.appendChild(l);
@@ -15192,7 +15239,7 @@ const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','
 if(PROFILE&&WARD.cur!==savedLook()){ eb.dataset.wait=1; eb.disabled=true; eb.dataset.label='ENTER LAGOS'; eb.textContent='GETTING READY…'; setTimeout(()=>{ if(eb.dataset.wait) bodyReady(); },25000); }   // never stuck on a slow connection
 if(!touchUI){ if(PROFILE) $('#onlBtn').focus(); }
 eb.addEventListener('click',()=>{ portraitDone(); stageDone(); makeMe(); if(hero&&hero.cObj&&isV2(WARD.cur)) C2.setOutfit(hero.cObj,fitOf(WARD.cur));
-  if(touchUI) goFull(); started=true; GAME_ON=true; if(isTouch) setInterval(sweepMips,15000); setTimeout(()=>{ try{ localStorage.removeItem('naija-boot'); }catch(e){} },120e3); if(SAFE) setTimeout(()=>toast('Light mode on this phone, so it runs cool and steady.',4),7000); lastT=performance.now(); camState.yaw=clearYaw(player.x,player.y,player.z,player.yaw+(homeNow()==='tent'&&Math.hypot(player.x-HOME0.x,player.z-HOME0.z)<1?2.5:0)); camState.last=T0; $('#loading').classList.add('gone'); setTimeout(()=>{ $('#loading').hidden=true; },650); $('#hud').hidden=false; initAudio(); checkRotate();
+  if(touchUI) goFull(); started=true; GAME_ON=true; if(isTouch){ setInterval(()=>{ sweepMips(); roomsFree(); },15000); liveBeat(); setInterval(()=>{ if(!document.hidden&&!ctxLost) liveBeat(); },4000); } setTimeout(()=>{ try{ localStorage.removeItem('naija-boot'); }catch(e){} },120e3); if(SAFE) setTimeout(()=>toast('Light mode on this phone, so it runs cool and steady.',4),7000); lastT=performance.now(); camState.yaw=clearYaw(player.x,player.y,player.z,player.yaw+(homeNow()==='tent'&&Math.hypot(player.x-HOME0.x,player.z-HOME0.z)<1?2.5:0)); camState.last=T0; $('#loading').classList.add('gone'); setTimeout(()=>{ $('#loading').hidden=true; },650); $('#hud').hidden=false; initAudio(); checkRotate();
   if(!touchUI){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{ $('#lookhint').hidden=false; }); }catch(_){ $('#lookhint').hidden=false; } }
   updateClockHUD(); if(LIFE.job) toast(`${CLOCK.fmtHour(ENV.hour)} in Lagos · ${wLabel()}. Your okada is parked by the road.`,4.5); setTimeout(loadLate,3500);
   if(!LIFE.job){ const first=eb.fresh===true; if(first) LIFE_SYNC.intro=1; setTimeout(()=>{ if(!jailSaved()) hustleOpen(first); },first?900:2500); } hustleHUD(true);   // the new vehicles come in the background

@@ -47,10 +47,12 @@ export function createSound({ AC, out, url, files, els = [] }) {
     if (!name || !files[name]) return null;
     const b = BUF.get(name); if (b) { USED.set(name, Date.now()); return b; }
     if (!LOADING.has(name)) LOADING.set(name, fetch(url(name)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .then(a => new Promise((res, rej) => AC.decodeAudioData(a, res, rej))).then(b => { b = mono(b); BUF.set(name, b); return b; })
+      .then(a => new Promise((res, rej) => decoder(a).decodeAudioData(a, res, rej))).then(b => { b = mono(b); BUF.set(name, b); return b; })
       .catch(e => { console.warn('sound', name, e); setTimeout(() => LOADING.delete(name), 30000); return null; }));
     return null;
   }
+  // phones: a long sound (street, market, rain) is unpacked at half the detail: half the memory, and a small speaker plays it the same
+  let half = null; function decoder(a) { if (!PHONE || a.byteLength < 150000) return AC; if (half === null) { try { const O = window.OfflineAudioContext || window.webkitOfflineAudioContext; half = new O(1, 1, 24000); } catch (e) { half = false; } } return half || AC; }
   const preload = names => names.forEach(need);
   // a variant of a family: 'bark_cond' -> bark_cond_1 .. bark_cond_n
   const fam = {}; for (const n of Object.keys(files)) { const m = /^(.*)_\d+$/.exec(n); if (m) (fam[m[1]] = fam[m[1]] || []).push(n); }
