@@ -3,11 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data: https://cloudflareinsights.com wss://game.naijastreet.app https://game.naijastreet.app https://cdn.jsdelivr.net https://fonts.gstatic.com https://fonts.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script>
+// iPhones up to the 15 play the lighter iPhone edition at /iphone/ (the same game and the same saved life, made by tools/stamp.py);
+// iPads, Android phones, computers and the newer iPhones play here. Safari does not tell the model, only the screen's size.
+// The player can change it in Settings (kept as 'naija-edition'); ?edition=iphone or ?edition=normal picks one by hand.
+(function(){ var n=navigator, big=Math.max(screen.width,screen.height), small=Math.min(screen.width,screen.height), here=window.NS_IPHONE?'iphone':'normal', kept='', want;
+  var phone=/iP(hone|od)/.test(n.userAgent)||/iP(hone|od)/.test(n.platform||'')||(n.platform==='MacIntel'&&n.maxTouchPoints>1&&big<1000);   // (the last one: an iPhone that asks for the desktop page)
+  var fresh=[[402,874],[440,956],[420,912]].some(function(s){ return s[0]===small&&s[1]===big; });   // 16 Pro, 17, 17 Pro; the Pro Max ones; the Air
+  var q=(/[?&]edition=(iphone|normal)\b/.exec(location.search)||[])[1]||'';
+  try{ if(phone){ if(q) localStorage.setItem('naija-edition',q); kept=localStorage.getItem('naija-edition')||''; } }catch(e){}
+  want=q||(phone&&/^(iphone|normal)$/.test(kept)?kept:phone&&!fresh?'iphone':'normal');
+  var to=function(w){ location.replace((w==='iphone'?'/iphone/':'/')+location.search.replace(/([?&])edition=\w+&?/,'$1').replace(/[?&]$/,'')+location.hash); };
+  window.__nsEdition={phone:phone,here:here,pick:function(w){ try{ localStorage.setItem('naija-edition',w); }catch(e){} to(w); }};
+  if(want!==here){ window.__nsGoing=true; location.replace((want==='iphone'?'/iphone/':'/')+location.search+location.hash); } })();
+</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="dff2e050da">
+<meta name="ns-build" content="184b50be4b">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -163,11 +177,13 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 
 /* HUD */
 .hud{position:fixed;inset:0;pointer-events:none;z-index:10}
-#gMark{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1px;font:700 12px/1.15 "Barlow Semi Condensed",system-ui,sans-serif;color:#F7EFDF;will-change:transform}
+#gMark{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12.5px/1.15 "Barlow Semi Condensed",system-ui,sans-serif;color:#fff7e6;will-change:transform}
 #gMark[hidden]{display:none}
-#gMark span{background:rgba(12,14,18,.62);border:1px solid rgba(242,183,5,.75);border-radius:9px;padding:2px 8px;white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
-#gMark i{font-style:normal;color:#F2B705;font-size:17px;line-height:1;order:2;text-shadow:0 1px 2px rgba(0,0,0,.7)}
-#gMark.out i{order:0;font-size:20px}
+#gMark div{display:flex;align-items:center;gap:7px;background:rgba(16,19,26,.8);border-radius:999px;padding:3px 11px 3px 3px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#gMark b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F2B705;color:#12151c}#gMark b svg{width:16px;height:16px}
+#gMark span{white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
+#gMark i{color:#F2B705;order:2;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}#gMark i svg{width:13px;height:9px}
+#gMark.out i{order:0}#gMark.out i svg{width:16px;height:11px}
 .hud > *{z-index:3}
 .tl{position:absolute;left:calc(18px + var(--sl));top:calc(14px + var(--st));display:flex;flex-direction:column;gap:2px;max-width:46vw}
 .brand{font-family:var(--fd);font-size:15px;color:var(--danfo);text-shadow:0 2px 0 #000}
@@ -187,10 +203,10 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .speedo{position:absolute;right:calc(22px + var(--sr));bottom:calc(22px + var(--sb));text-align:right;text-shadow:0 3px 10px rgba(0,0,0,.7)}
 .speedo b{display:block;font-family:var(--fd);font-weight:400;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
 .speedo small{font-weight:700;letter-spacing:.2em;color:var(--danfo);font-size:14px}
-.toast{position:fixed;left:50%;top:calc(8px + var(--st));transform:translate(-50%,-160%);opacity:0;z-index:45;background:rgba(14,16,21,.86);color:#fff;font-weight:600;font-size:15px;line-height:1.32;padding:8px 16px 8px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.12);border-left:3px solid #F2B705;box-shadow:0 8px 24px rgba(0,0,0,.35);text-shadow:none;max-width:min(620px,calc(100vw - 40px));text-align:left;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.9,.28,1.12),opacity .32s ease;will-change:transform}
+.toast{position:fixed;left:50%;top:calc(8px + var(--st));transform:translate(-50%,-160%);opacity:0;z-index:45;background:rgba(14,16,21,.86);color:#fff;font-weight:600;font-size:15px;line-height:1.32;padding:8px 16px 8px 14px;border-radius:14px;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.08);text-shadow:none;max-width:min(560px,calc(100vw - 40px));text-align:left;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.9,.28,1.12),opacity .32s ease;will-change:transform}
 .toast.show{transform:translate(-50%,0);opacity:1}
-.carecard{z-index:46;max-width:min(470px,calc(100vw - 20px));font-size:13px;padding:10px 14px 9px 12px;border-left-color:#7be0a0}
-.carecard h4{margin:0 0 5px;font:800 12px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.08em;color:#F2B705}
+.carecard{z-index:46;max-width:min(350px,calc(100vw - 20px));font-size:13px;padding:10px 14px 9px 12px;border-left-color:#7be0a0}
+.carecard h4{margin:0 0 4px;font:700 13.5px/1.1 'Barlow Semi Condensed',sans-serif;color:#fff7e6}
 .flex{position:fixed;inset:0;z-index:70;background:rgba(6,7,9,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}.flex[hidden]{display:none}.flex img{max-height:calc(100% - 70px);max-width:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.flex .fb{display:flex;gap:10px}.flex button{font-family:var(--fd);font-size:15px;padding:10px 18px;border-radius:10px;border:0;background:var(--danfo);color:var(--ink);cursor:pointer}.flex .fx{background:rgba(255,255,255,.15);color:var(--cream)}
 .romcard{z-index:47;max-width:min(430px,calc(100vw - 20px));border-left-color:#ff4f8b;padding:11px 14px 11px 13px}
 .romcard p{margin:0 0 9px;font-weight:700}.romcard .rb{display:flex;gap:8px;flex-wrap:wrap}
@@ -198,6 +214,7 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .romcard button.y{background:#ff4f8b}.romcard button.k{background:transparent;color:rgba(255,255,255,.6);flex:0 0 auto}
 .romcard input{width:100%;box-sizing:border-box;margin:0 0 9px;padding:9px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:600 15px system-ui,sans-serif;color-scheme:dark}
 .romcard small{display:block;margin:-3px 0 9px;color:rgba(255,255,255,.55);font-weight:500;font-size:11.5px}
+.carecard .cr{display:flex;align-items:center;gap:9px;margin:5px 0 0}.carecard .cr i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F2B705;color:#12151c}.carecard .cr svg{width:17px;height:17px}.carecard .cr b{display:block;font-size:13px;line-height:1.1}.carecard .cr span{line-height:1.2;font-weight:500;color:#E9E1D0}.carecard .cr b{color:#fff7e6}
 .carecard p{margin:3px 0;font-weight:500}.carecard b{font-weight:800}.carecard small{display:block;margin-top:6px;color:rgba(255,255,255,.55);font-weight:500;font-size:11px}
 .toast.out{transform:translate(-50%,-160%);opacity:0;transition:transform .36s cubic-bezier(.5,0,.75,0),opacity .3s ease}   /* drops in from the top, slides back up */
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translateX(-50%)}}
@@ -733,6 +750,8 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
     <div class="seg"><button type="button" id="olSetBtn" aria-pressed="false">Online account</button></div>
     <p class="note" id="olSetSub">Sign in to see other players</p>
     <h3>Graphics</h3>
+    <div class="seg" id="edSeg" hidden><button type="button" id="edBtn"></button></div>
+    <p class="note" id="edNote" hidden></p>
     <div class="seg" id="qual" role="group" aria-label="Graphics quality">
       <button type="button" data-q="low" aria-pressed="false">Low</button>
       <button type="button" data-q="medium" aria-pressed="false">Medium</button>
@@ -743,7 +762,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
       <button type="button" data-f="30" aria-pressed="false">30 fps · cooler phone</button>
       <button type="button" data-f="60" aria-pressed="false">60 fps · smoother</button>
     </div>
-    <p class="note">30 fps keeps the phone cool and the battery longer, and stays steady. 60 fps is smoother if your phone can take it.</p>
+    <p class="note" id="fpsNote">30 fps keeps the phone cool and the battery longer, and stays steady. 60 fps is smoother if your phone can take it.</p>
     <div class="seg" id="sharp" role="group" aria-label="Picture when the phone is busy">
       <button type="button" data-p="auto" aria-pressed="true">Keep it smooth</button>
       <button type="button" data-p="sharp" aria-pressed="false">Always sharp</button>
@@ -776,7 +795,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
       <button type="button" data-g="on" aria-pressed="true">Arrows on</button>
       <button type="button" data-g="off" aria-pressed="false">Off</button>
     </div>
-    <p class="note">The yellow arrow shows where to go now: your next task, your route, food, the toilet or your bed when you need them. Arrows on the road follow your GPS: green to your work, red to a place you picked.</p>
+    <p class="note">The yellow marker shows where to go now: your next task, your route, food, the toilet or your bed when you need them. Arrows on the road follow your GPS: green to your work, red to a place you picked.</p>
     <h3>Camera</h3>
     <label class="slide"><span>Turn speed</span><input type="range" id="camSens" min="40" max="250" step="10" value="100"><b id="camSensV">100%</b></label>
     <div class="seg" id="camFol" role="group" aria-label="Camera follows you">
@@ -1006,8 +1025,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=dff2e050da"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
-  if(window.__nsNoGL) return;
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=184b50be4b"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
   var weak=(ios&&big<=667&&iv>0&&iv<=16)||(dm>0&&dm<=1);

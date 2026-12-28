@@ -480,7 +480,7 @@ export function createFarm(api) {
   function bigger() { const up = STORE_UP.find(([c]) => c > S.cap); if (!up) return; if (api.cash() < up[1]) { api.toast(`That costs ${naira(up[1])}.`); return; } api.addCash(-up[1]); S.cap = up[0]; save(); if (built && nearYard()) { const w = W(SIN.u, SIN.v); burstAt('buy', w.x, w.z, 1); pop(w.x, 3.2, w.z, '🏚️', `STORE ${S.cap}`, GCOL.buy); } api.toast(`Your store now holds ${S.cap}.`, 2.2); }
   function claim() { if (S.got) return; S.got = true; Object.assign(S, { open: 2, cows: [{ hu: 0, meals: 0 }], hens: [{ hu: 0, meals: 0 }, { hu: 12, meals: 0 }, { hu: 24, meals: 0 }], grain: [], drops: [], bask: [], hold: null, nest: 0, lorry: { load: {} } });
     S.turf.forEach(t => { t.a = 1; t.w = 0; }); throwGrain(true); save(); flush(); animals(); refresh(); turfShow(); spawnLorry();
-    api.toast('🚜 Welcome, farmer! The farm behind this gate is yours: land, a cow, three hens and your own lorry. Follow the yellow arrow: it always stands over your next job.', 5); api.gist('farm', { place: 'Farm Settlement' }); api.guide('farm_yard'); }
+    api.toast('🚜 Welcome, farmer! The farm behind this gate is yours: land, a cow, three hens and your own lorry. Follow the yellow marker: it always stands over your next job.', 5); api.gist('farm', { place: 'Farm Settlement' }); api.guide('farm_yard'); }
   function sellGate() { const load = { ...S.store }, v = Math.round(valueOf(load) * GATE_RATE); if (!v) { api.toast('Your store is empty.'); return; } S.store = {}; save(); api.addCash(v); S.earned += v; if (api.ev) api.ev('farm_sell'); api.toast(`The middleman paid ${naira(v)} for ${list(load)}. (Cheap, but quick.)`, 3.2); }
   function takeCarry() { if (S.carry) { api.toast('You are already carrying goods. Sell them at the market first.'); return; } if (!stored()) { api.toast('Your store is empty.'); return; }
     const load = {}; let n = 0; for (const k of Object.keys(S.store)) { const t = Math.min(S.store[k], CARRY_CAP - n); if (t > 0) { load[k] = t; S.store[k] -= t; n += t; } }
@@ -675,7 +675,7 @@ export function createFarm(api) {
 
   // ---------------------------------------------------------------- showing the farmer what to do
   // a sign over every bed (🌱 plant · 💧 water · ⏳ growing, with a bar · 🧺 harvest), 💧 over grass that needs water,
-  // a yellow arrow over the next job, and the work takes a moment: you bend down, the water pours, the soil flies, a bar fills
+  // a marker over the next job, and the work takes a moment: you bend down, the water pours, the soil flies, a bar fills
   const rrect = (g, x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
   function signSprite(w = 1.35, h = .5) { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, fog: false, transparent: true, depthWrite: false })); sp.scale.set(w, h, 1); sp.layers.set(1); sp.visible = false; sp.renderOrder = 3; scene.add(sp); sp.userData = { c, t, key: '', y: 0, bob: false }; return sp; }
@@ -714,11 +714,9 @@ export function createFarm(api) {
   function signsBob() { const k = Math.sin(clock * 3.2) * .07;
     for (const sp of [...bedSigns, ...turfSigns, coopSign, custSign]) if (sp && sp.visible && sp.userData.bob) sp.position.y = sp.userData.y + k; }
 
-  // ---- the next job, and the yellow arrow over it
-  function arrowMake() { const m = new THREE.MeshBasicMaterial({ color: 0xF2B705, fog: false }), g = new THREE.Group();
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(.34, .66, 18), m); cone.rotation.x = Math.PI; cone.position.y = .33; const stem = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .55, 12), m); stem.position.y = .9; g.add(cone, stem);
-    const ring = new THREE.Mesh(new THREE.RingGeometry(.6, .8, 32), new THREE.MeshBasicMaterial({ color: 0xF2B705, transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false, fog: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = .05;
-    const root = new THREE.Group(); root.add(g, ring); root.userData = { g, ring }; root.traverse(o => o.layers.set(1)); root.visible = false; scene.add(root); return root; }
+  // ---- the next job, and the marker over it
+  function arrowMake() { const P = api.pins, g = P.pin('leaf', 0xF2B705, .5), ring = P.glow(0xF2B705, 2); ring.position.y = .06;
+    const root = new THREE.Group(); root.add(g, ring); root.userData = { g, ring }; root.visible = false; scene.add(root); return root; }
   function nextStep() {
     const p = api.player(), nearest = (pts) => { let b = null, bd = 1e9; for (const q of pts) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; b = q; } } return b; };
     if (!S.got) { const o = W(-10, kd - hwR - 11.5 + 2.3); return Math.hypot(p.x - SG.x, p.z - SG.z) < 90 ? { t: 'Talk to the farm officer by the gate: your free farm is waiting', x: o.x, z: o.z, y: 2.4 } : null; }
@@ -743,8 +741,8 @@ export function createFarm(api) {
     if ((guideT -= dt) <= 0) { guideT = .4; NEXT = built ? nextStep() : null; }
     const A = arrow || (arrow = arrowMake()), on = !!(NEXT && NEXT.x != null && dFarm < 80 && api.walking() && !WORK && (S.got || Math.hypot(api.player().x - SG.x, api.player().z - SG.z) < 90));
     A.visible = on; if (!on) return;
-    A.position.set(NEXT.x, 0, NEXT.z); const { g, ring } = A.userData; g.position.y = (NEXT.y || 2.4) + Math.abs(Math.sin(clock * 3.4)) * .32; g.rotation.y += dt * 2.2;
-    const k = (clock * .9) % 1; ring.scale.setScalar(.7 + k * .8); ring.material.opacity = .85 * (1 - k);
+    A.position.set(NEXT.x, 0, NEXT.z); const { g, ring } = A.userData, d = Math.hypot(NEXT.x - api.player().x, NEXT.z - api.player().z); api.pins.setPin(g, api.pins.iconFor(NEXT.t, 'leaf')); g.position.y = Math.min(NEXT.y || 2.4, 2.4) + Math.sin(clock * 2) * .05; api.pins.sizePin(g, d);
+    g.material.opacity = Math.min(1, Math.max(0, (d - .8) / 1.4)); ring.material.opacity = .7 + .14 * Math.sin(clock * 2);
   }
 
   // ---- doing the work: a moment bent over it, bits flying, a bar filling
@@ -891,7 +889,7 @@ export function createFarm(api) {
     ['🐔 Hens', 'They eat grain: press E at the coop to throw some. They lay in the nest boxes: press E there to pick the eggs.'],
     ['💰 Sell', 'Drive the loaded lorry to the produce buyer (GPS), press E. Or call Baba Sule, or send buyers their orders from this app.'],
     ['✋ Stop', 'Move your farmer at any time to stop a job.'],
-    ['👉 Lost?', 'Follow the yellow arrow: it always stands over your next job.']];
+    ['👉 Lost?', 'Follow the yellow marker: it always stands over your next job.']];
 
   // ---------------------------------------------------------------- the panels
   function seedMenu(i) { api.openMenu('PLANT A CROP', 'Seeds from the farm office. Water after planting and once more half way.', () => Object.entries(CROPS).map(([k, C]) => ({
@@ -929,7 +927,7 @@ export function createFarm(api) {
       { name: `🚚 Call ${DRIVER}'s pickup`, sub: S.trip ? `On a trip (${S.trip.phase})` : `Takes ${TRUCK_CAP} items from your store to market, keeps 15%`, btn: 'CALL', off: !!S.trip || !stored(), act: () => { api.closeMenu(); callTruck(); } },
       ...Object.keys(GOODS).map(k => ({ name: `${GOODS[k].em} ${GOODS[k].n}`, sub: `Market price today, per ${GOODS[k].unit}`, btn: naira(price(k)), off: true, act: () => { } }))]); }
 
-  function howMenu() { api.openMenu('HOW TO FARM', 'Follow the yellow arrow: it always stands over your next job', () => HOWTO.map(([n, sub]) => ({ name: n, sub, btn: '·', off: true, act: () => { } }))); }
+  function howMenu() { api.openMenu('HOW TO FARM', 'Follow the yellow marker: it always stands over your next job', () => HOWTO.map(([n, sub]) => ({ name: n, sub, btn: '·', off: true, act: () => { } }))); }
   // ---------------------------------------------------------------- the phone app (Oya Farm)
   let more = null;
   function app() {
