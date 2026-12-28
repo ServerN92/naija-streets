@@ -484,7 +484,7 @@ export function createPhone(api) {
     const d = api.farm && api.farm(); const b = frameApp('My Farm', { light: true }); R.view.querySelector('h1').style.color = '#2e7d1f';
     if (!d) { b.append(h('div', 'iph-note', 'The farm is still loading. Try again small time.')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#d0451b'; row.append(tx);
+      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#d0451b'; row.append(tx);
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.app === 'farm') openApp('farm'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
@@ -581,7 +581,7 @@ export function createPhone(api) {
     const d = api.love && api.love(); const b = frameApp('Love', { light: true }); R.view.querySelector('h1').style.color = '#d6336c';
     if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#d6336c'; row.append(tx);
+      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#d6336c'; row.append(tx);
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'love') openApp('love'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
@@ -589,7 +589,7 @@ export function createPhone(api) {
     const d = api.politics && api.politics(); const b = frameApp('Politics', { light: true }); R.view.querySelector('h1').style.color = '#1f7a3f';
     if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#d6336c'; row.append(tx);
+      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#d6336c'; row.append(tx);
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'politics') openApp('politics'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
@@ -616,7 +616,7 @@ export function createPhone(api) {
     const d = api.yahoo && api.yahoo(); const b = frameApp('Laptop', { light: true }); R.view.querySelector('h1').style.color = '#2b7de9';
     if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#d6336c'; row.append(tx);
+      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#d6336c'; row.append(tx);
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'laptop') openApp('laptop'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
@@ -624,7 +624,7 @@ export function createPhone(api) {
     const d = api.hustle && api.hustle(); const b = frameApp('My Job', { light: true }); R.view.querySelector('h1').style.color = '#e8590c';
     if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
     for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : null); if (r.warn) tx.firstChild.style.color = '#e8590c'; row.append(tx);
+      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#e8590c'; row.append(tx);
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'hustle') openApp('hustle'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
@@ -1019,6 +1019,7 @@ export function createPhone(api) {
     if (kind === 'loveup') { if (R.open && R.app === 'love') openApp('love'); return; }
     if (kind === 'polup') { if (R.open && R.app === 'politics') openApp('politics'); return; }
     if (kind === 'photo') { S.photos.unshift({ id: 'ph' + Date.now().toString(36), t: Date.now(), src: d.src, where: 'Flex Card' }); if (S.photos.length > 24) S.photos.length = 24; save(); return; }   // the Love app changed from outside (a player answered)
+    if (kind === 'hustle') { if (R.open && R.app === 'hustle') openApp('hustle'); return; }
     if (kind === 'school') { if (R.open && R.app === 'school') openApp('school'); return; }
     if (kind === 'mega') { if (R.open && R.app === 'mega') openApp('mega', R.mgK); return; }
     if (kind === 'ranks') { if (R.open && R.app === 'ranks') openApp('ranks', R.rkP); return; }

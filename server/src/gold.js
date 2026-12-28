@@ -3,6 +3,8 @@
 // insects to be sprayed at times nobody can guess, and each time there is a short while to do it. Too late, or gone too long, and
 // everything is lost. One farmer at a time in a clearing. The bags are what a seller will buy later.
 export const GW = { seed: 20e6, need: 15, day: 3, asks: 6, gap: [100e3, 175e3], win: 80e3, cut: 120e3, slack: 12e3, away: 120e3, watch: 70, hand: 16, apart: 45, min: 4, max: 10, cap: 200, back: 90e3 };
+// the hidden clearings, x and z (the game has the same list: src/game.js SECRET_AT)
+export const SITES = [[121, 694], [459, 694], [-1595, 356], [-2724, -1212], [-1917, 455], [-2178, -192]];
 const KINDS = ['water', 'bugs'], dayKey = t => new Date(t + 36e5).toISOString().slice(0, 10), N = n => '₦' + n.toLocaleString('en-NG');
 
 export function createGold({ db, now = () => Date.now(), log = () => {}, rand = Math.random, ctx }) {
@@ -22,7 +24,7 @@ export function createGold({ db, now = () => Date.now(), log = () => {}, rand = 
   // how far it has grown: 0 just planted, 1 ready to cut. (between two steps the phone draws the rest itself: g now, to when the next one can come)
   const steps = GW.asks + 1, grown = c => c.ask === 'cut' ? 1 : (c.k + (c.ask ? 1 : 0)) / steps;
   const view = (c, t) => c && { x: c.x, z: c.z, k: c.k, of: GW.asks, g: grown(c), g2: c.ask || c.dead ? grown(c) : (c.k + 1) / steps, ms: c.ask || c.dead ? 0 : Math.max(0, c.at - t), ask: c.dead ? '' : c.ask, left: c.ask && !c.dead ? Math.max(0, c.by - t) : 0, win: c.ask === 'cut' ? GW.cut : GW.win, away: Math.round(c.away), dead: c.dead || '', q: c.k ? c.q / c.k : 1 };
-  const me = C => { const d = get(C.user.id), t = now(); ctx.send(C, { t: 'gw', c: view(d.c, t), bags: d.bags, left: GW.day - d.n, done: d.done, lost: d.lost, pts: farmer(C.user.id), need: GW.need, seed: GW.seed, max: GW.away }); };
+  const me = C => { const d = get(C.user.id), t = now(); ctx.send(C, { t: 'gw', c: view(d.c, t), bags: d.bags, left: GW.day - d.n, done: d.done, lost: d.lost, pts: farmer(C.user.id), need: GW.need, seed: GW.seed, max: GW.away, full: SITES.map((q, i) => [...A].some(([uid, o]) => uid !== C.user.id && Math.hypot(o.c.x - q[0], o.c.z - q[1]) < GW.apart) ? i : -1).filter(i => i >= 0) }); };   // full: the places where somebody else is growing now
   const tell = uid => { const C = ctx.online.get(uid); if (C && C.user) me(C); };
   const kill = (uid, d, why) => { d.c.dead = why; d.c.ask = ''; d.lost++; put(uid, d); log('secret farm lost', uid, why); tell(uid); };
   function step(uid, d, t) {   // time passes for one crop
@@ -67,5 +69,5 @@ export function createGold({ db, now = () => Date.now(), log = () => {}, rand = 
       case 'dig': if (c) { if (!c.dead) d.lost++; d.c = null; put(uid, d); } return me(C);   // clear the dead plants, or give up
     }
   }
-  return { handle, hello: me, tick, bags: uid => get(uid).bags, take: (uid, n) => { const d = get(uid); if (!Number.isInteger(n) || n < 1 || d.bags < n) return false; d.bags -= n; put(uid, d); return true; }, crop: uid => get(uid).c };
+  return { handle, hello: me, tick, bags: uid => get(uid).bags, take: (uid, n) => { const d = get(uid); if (!Number.isInteger(n) || n < 1 || d.bags < n) return false; d.bags -= n; put(uid, d); return true; }, add: (uid, n) => { const d = get(uid); d.bags += n; put(uid, d); }, crop: uid => get(uid).c };
 }
