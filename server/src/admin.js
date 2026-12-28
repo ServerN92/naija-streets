@@ -45,7 +45,7 @@ export function createAdmin({ db, world, token, log = () => {} }) {
   function profile(u, t) {
     const parkSt = world.park.state, chair = parkSt && parkSt.chair === u.id;
     return { ...row(u, t), law: world.law.info(u.id), chair, biz: world.biz.all().filter(b => b.owner === u.id), bank: S.bank.get(u.id) || null,
-      life: db.lifeGet(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
+      dance: world.dance.list(u.id), life: db.lifeGet(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
   }
 
   // the owner's actions on one player
@@ -77,6 +77,7 @@ export function createAdmin({ db, world, token, log = () => {} }) {
       record('police', u, Object.entries(b).filter(([k]) => k !== 'id' && k !== 'a').map(([k, v]) => `${k}=${v}`).join(' ') + ` → ${r.cop ? r.rank : 'civilian'}`);
       return { law: r };
     },
+    dance(u, b) { const l = world.dance.admin(u.id, b.m, !!b.on); record('dance', u, (b.on ? 'given ' : 'taken ') + b.m); return { dance: l }; },
     chair(u, b) { const r = world.park.admin(b.on ? u.id : null); if (!r) throw 'Could not change the seat.'; record('chair', u, b.on ? 'made chairman' : 'removed from the seat'); return { chair: r }; },
     biz(u, b) {
       const id = String(b.biz || ''); const cur = world.biz.get(id); if (!cur) throw 'No such business.';
@@ -200,6 +201,7 @@ $('#drawer').innerHTML='<div class="dh"><h1>'+esc(u.name)+'</h1>'+pill(u)+(u.fro
 +'<div class="sec"><h3>MONEY</h3><div class="row"><input id="amt" type="number" min="0" step="100" placeholder="Amount ₦"><button class="g" data-act="cash" data-mode="give">Give</button><button class="r" data-act="cash" data-mode="take">Seize</button><button data-act="cash" data-mode="set">Set to</button></div><div class="row"><button class="sm" data-act="freeze" data-on="'+(u.frozen?0:1)+'">'+(u.frozen?'Unfreeze bank':'Freeze bank')+'</button></div></div>'
 +'<div class="sec"><h3>POLICE</h3><div class="row"><select id="rank"><option value="">Rank…</option>'+ranks.map(r=>'<option'+(u.law.cop&&u.law.rank===r?' selected':'')+'>'+r+'</option>').join('')+'</select><button data-act="police" data-k="rank">Set rank</button>'+(u.law.cop?'<button class="r" data-act="police" data-k="fire">Fire from force</button>':'<button class="g" data-act="police" data-k="hire">Hire as Constable</button>')+'</div><div class="row"><input id="susp" type="number" min="0" placeholder="Suspend · hours"><button data-act="police" data-k="suspend">Suspend</button>'+(u.law.ban?'<button data-act="police" data-k="lift">Lift suspension</button>':'')+'</div></div>'
 +'<div class="sec"><h3>MOTOR PARK</h3><div class="row">'+(u.chair?'<button class="r" data-act="chair" data-on="0">Remove from the chairman seat</button>':'<button class="y" data-act="chair" data-on="1">Make park chairman</button>')+'</div></div>'
++(!u.dance.length?'':'<div class="sec"><h3>DANCE MOVES</h3><div class="row">'+u.dance.filter(m=>m.own!=='free').map(m=>m.off?'<button class="sm" disabled>'+esc(m.n)+' (not in the game yet)</button>':m.own?'<button class="sm r" data-act="dance" data-on="0" data-m="'+m.id+'">Take '+esc(m.n)+'</button>':'<button class="sm g" data-act="dance" data-on="1" data-m="'+m.id+'">Give '+esc(m.n)+'</button>').join('')+'</div></div>')
 +'<div class="sec"><h3>BUSINESSES</h3><div class="row"><select id="bizsel"><option value="">For sale…</option>'+free.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.kind)+' · '+esc(b.id)+'</option>').join('')+'</select><button class="g" data-act="biz" data-on="1">Give</button></div>'+(u.biz.length?'<div class="row">'+u.biz.map(b=>'<button class="sm r" data-act="biz" data-on="0" data-biz="'+esc(b.id)+'">Take '+esc(b.name||b.id)+'</button>').join('')+'</div>':'')+'</div>'
 +'<div class="sec"><h3>ACCOUNT</h3>'+(u.status==='blocked'||u.status==='timed'?'<div class="row"><button class="g" data-act="unblock">Unblock</button></div>':'<div class="row"><input id="bh" type="number" min="0" placeholder="Hours (0 = for good)" style="max-width:170px"><input id="bw" placeholder="Reason the player sees"><button class="r" data-act="block">Block</button></div>')+'<div class="row"><button class="sm" data-act="kick">Sign out now</button></div></div>'
 +'<div class="sec"><h3>MONEY TRAIL</h3><table class="log"><tbody>'+(u.ledger.map(l=>'<tr><td>'+dt(l.t)+'</td><td class="right" style="color:'+(l.d>=0?'#3fd49a':'#ff8d73')+'">'+(l.d>=0?'+':'')+N(l.d)+'</td><td class="right">'+N(l.bal)+'</td><td class="muted">'+esc(l.k||'')+'</td></tr>').join('')||'<tr><td class="muted">Nothing yet.</td></tr>')+'</tbody></table></div>'
@@ -210,6 +212,7 @@ if(a==='cash'){body.mode=b.dataset.mode;body.n=+$('#amt').value;if(!(body.n>=0))
 if(a==='freeze')body.on=b.dataset.on==='1';
 if(a==='police'){const k=b.dataset.k;if(k==='rank'){body.rank=$('#rank').value;if(!body.rank)return toast('Pick a rank.',1)}if(k==='hire')body.cop=true;if(k==='fire')body.cop=false;if(k==='suspend'){body.suspendHours=+$('#susp').value;if(!(body.suspendHours>0))return toast('Hours?',1)}if(k==='lift')body.suspendHours=0}
 if(a==='chair')body.on=b.dataset.on==='1';
+if(a==='dance'){body.on=b.dataset.on==='1';body.m=b.dataset.m}
 if(a==='biz'){body.on=b.dataset.on==='1';body.biz=body.on?$('#bizsel').value:b.dataset.biz;if(!body.biz)return toast('Pick a business.',1)}
 if(a==='block'){body.hours=+$('#bh').value||0;body.why=$('#bw').value;ask=(body.hours?'Block '+U.name+' for '+body.hours+' hours?':'Block '+U.name+' for good?')}
 if(a==='kick')ask='Sign '+U.name+' out now?';

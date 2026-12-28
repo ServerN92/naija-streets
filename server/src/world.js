@@ -18,6 +18,7 @@ import { createServices } from './services.js';
 import { createGold } from './gold.js';
 import { createDeal } from './deal.js';
 import { createBag } from './bag.js';
+import { createDance } from './dance.js';
 import { createCraft } from './craft.js';
 import { createDaily } from './daily.js';
 import { createPolitics, POL } from './politics.js';
@@ -143,8 +144,12 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the bag of every player, and the cash in it
   const by = (C, D) => D !== C && !!(D.user && D.p && C.p && C.p.has && D.p.has) && (C.p.in || '') === (D.p.in || '') && (!C.p.in || !!(D.seen && D.seen.has(C.p.id)));   // in the same place, and in a building in the same room
   const bag = createBag({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, tier: C => { rich.look(C); return C.rich ? tierOf(C.rich.worth) : 0; },
+    star: C => dance.star(C),
     pos: id => biz.cashDesk(id), posFee: (C, id, fee) => biz.cashFee(C, id, fee),
     near: (C, o) => { for (const D of online.values()) if (by(C, D) && Math.hypot(D.p.x - C.p.x, D.p.z - C.p.z) <= 80) send(D, o); },
+    beside: (C, i, r) => { for (const D of online.values()) if (by(C, D) && D.p.id === i && Math.hypot(D.p.x - C.p.x, D.p.z - C.p.z) <= r) return D; return null; } } });
+  // Dance Street and the Dance Hall
+  const dance = createDance({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give,
     beside: (C, i, r) => { for (const D of online.values()) if (by(C, D) && D.p.id === i && Math.hypot(D.p.x - C.p.x, D.p.z - C.p.z) <= r) return D; return null; } } });
   // the seller: takes the bags from the farmers to the clients
   const deal = createDeal({ db, gold, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, credit, life: uid => db.lifeGet(uid) } });
@@ -168,7 +173,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const k = Number.isInteger(o.k) && o.k >= 0 && o.k < 7 ? o.k : -1;   // skin tone (-1: the person's own)
     const h = typeof o.h === 'string' && /^[a-z0-9_]{2,24}$/.test(o.h) ? o.h : '';   // a hairstyle from the salon
     const z = typeof o.z === 'string' && /^[a-z]{2,10}$/.test(o.z) ? o.z : '';   // body type ('' = as made)
-    return c ? { c, f, g, k, h, z } : null;
+    const d = g === 'f' && typeof o.d === 'string' && /^[a-z]{3,12}\.[0-5]\.[0-59]$/.test(o.d) ? o.d : '';   // a gown from the royal collection: which one, its colour, its umbrella
+    return c ? { c, f, g, k, h, z, ...(d ? { d } : {}) } : null;
   }
 
   // ---- signing in
@@ -191,7 +197,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const life = db.lifeGet(u.id);
     if (life) { C.p.rk = rankOf(life.cr); C.p.jb = jbOf(u.id, life); C.p.sm = life.dirt >= 1 ? 1 : 0; }
     send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, ...counts() });
-    biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); deal.hello(C); bag.hello(C); craft.hello(C); daily.hello(C);
+    biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); deal.hello(C); bag.hello(C); dance.hello(C); craft.hello(C); daily.hello(C);
     log('in', u.name, online.size);
   }
   function leaveWorld(C) {
@@ -288,7 +294,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const P = C.p;
     if (m.h) { if (!P.h) { P.h = 1; P.ver++; } return; }
     if (!num(m.x, 20000) || !num(m.z, 20000) || !num(m.y, 2000) || !num(m.r, 1e4) || !num(m.s, 500)) return;
-    const a = typeof m.a === 'string' && /^[a-z0-9_]{1,8}$/.test(m.a) ? m.a : 'i';
+    let a = typeof m.a === 'string' && /^[a-z0-9_]{1,8}$/.test(m.a) ? m.a : 'i'; if (/^d\d+$/.test(a) && !dance.may(C.user.id, a)) a = 'i';   // only the dance moves they really have
     const v = typeof m.v === 'string' && /^[a-z0-9_]{0,12}$/.test(m.v) ? m.v : '';
     const vc = typeof m.vc === 'string' && /^#[0-9a-f]{3,8}$/i.test(m.vc) ? m.vc : '';
     const q = Number.isInteger(m.q) ? m.q & 0xffff : 0;
@@ -406,10 +412,11 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function sv(C, m) { C.svLim = C.svLim || new Bucket(10, 2); if (!C.svLim.take()) return; if (typeof m.a === 'string') services.handle(C, m); }
   function gw(C, m) { C.gwLim = C.gwLim || new Bucket(10, 2); if (!C.gwLim.take()) return; if (typeof m.a === 'string') gold.handle(C, m); }
   function bg(C, m) { C.bgLim = C.bgLim || new Bucket(10, 2); if (!C.bgLim.take()) return; if (typeof m.a === 'string') bag.handle(C, m); }
+  function dn(C, m) { C.dnLim = C.dnLim || new Bucket(16, 4); if (!C.dnLim.take()) return; if (typeof m.a === 'string') dance.handle(C, m); }
   function dl(C, m) { C.dlLim = C.dlLim || new Bucket(10, 2); if (!C.dlLim.take()) return; if (typeof m.a === 'string') deal.handle(C, m); }
   function sch(C, m) { C.schLim = C.schLim || new Bucket(8, 1); if (!C.schLim.take()) return; if (typeof m.a === 'string') school.handle(C, m); }
   function rch(C, m) { C.rchLim = C.rchLim || new Bucket(8, 1); if (!C.rchLim.take()) return; rich.handle(C, m); }
-  const IN = { gw, dl, bg, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
+  const IN = { gw, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
   const SLOW = new Set(['hi', 'reg', 'login', 'forgot', 'reset', 'pw', 'del']);   // these wait on password hashing: one at a time
   function join(ws, ip) {
     const C = { ws, ip, user: null, p: null, seen: null, msgs: new Bucket(60, 30), bad: 0, t0: now(), busy: false };
@@ -429,7 +436,9 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
 
   // ---- ten times a second: what each player can see
+  let dnT = 0;
   function tick() {
+    if (now() - dnT >= 500) { dnT = now(); dance.tick(); }
     const grid = new Map(), key = (i, j) => i * 65536 + j;
     for (const C of online.values()) {
       const P = C.p; if (!P || P.h || !P.has || P.in) continue;
@@ -462,7 +471,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {
         ids.add(Q.id); let s = S.get(Q.id);
-        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '', bg: Q.bg || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
+        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', d: (Q.look && Q.look.d) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '', bg: Q.bg || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
         if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q, Q.rd | 0, Q.in || '']); s.v = Q.ver; }
       }
       for (const id of S.keys()) if (!ids.has(id)) { l.push(id); S.delete(id); }
@@ -488,7 +497,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         setInterval(() => park.tick(), 1000), setInterval(() => park.flush(), 15000), setInterval(() => law.tick(), 2000), setInterval(() => cbn.tick(), 60e3), setInterval(() => school.tick(), 10e3), setInterval(() => work.tick(), 60e3), setInterval(() => daily.tick(), 60e3), setInterval(() => mega.tick(), 5 * 60e3), setInterval(() => jets.tick(), 60e3), setInterval(() => love.tick(), LOVE.bondEvery), setInterval(() => politics.tick(), POL.tick)];
     },
     stop() { timers.forEach(clearInterval); timers = []; biz.flush(); park.flush(); for (const C of conns) { flushCash(C); C.ws.close(1012, 'server restarting'); } },
-    biz, park, pvp, law, cbn, love, yahoo, politics, friends,
+    biz, park, pvp, law, cbn, love, yahoo, politics, friends, dance,
     tick, slow,
     get online() { return online.size; },
     isOnline: uid => online.has(uid),
