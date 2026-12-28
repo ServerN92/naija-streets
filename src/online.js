@@ -86,7 +86,7 @@ export function createOnline(api) {
       case 'gw': case 'gwo': case 'gwcut': api.gw && api.gw(m); break;
       case 'svme': case 'svjob': case 'svleft': case 'svpaid': case 'svask': case 'svgo': case 'svspots': case 'svdid': case 'svend': api.sv && api.sv(m); break;
       case 'crme': case 'crmeet': case 'crdone': case 'dyme': case 'dyopen': case 'dyok': case 'dygot': api.craft && api.craft(m); break;
-      case 'schme': case 'schsit': case 'schq': case 'schr': case 'schend': case 'schnew': api.sch && api.sch(m); break;
+      case 'schme': case 'schsit': case 'schq': case 'schr': case 'schend': case 'schnew': case 'schpr': case 'schnewap': case 'schprin': case 'schans': api.sch && api.sch(m); break;
       case 'wkme': case 'wkls': case 'wknew': case 'wkout': api.wk && api.wk(m); break;
       case 'jtme': case 'jtall': case 'jtnew': api.jets && api.jets(m); break;
       case 'mgme': case 'mgnew': case 'mgask': case 'mgmeet': api.mega && api.mega(m); break;

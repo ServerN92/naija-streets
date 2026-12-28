@@ -13,55 +13,57 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=7c6a7bf6b1';
-import * as C2 from './char2.js?v=7c6a7bf6b1';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=7c6a7bf6b1';
-import { createPhone } from './phone.js?v=7c6a7bf6b1';
-import { createGuide } from './guide.js?v=7c6a7bf6b1';
-import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=7c6a7bf6b1';
-import { createHair } from './hair.js?v=7c6a7bf6b1';
-import { createFaces } from './face.js?v=7c6a7bf6b1';
-import { createHome } from './home.js?v=7c6a7bf6b1';
-import * as INTERIOR from './interior.js?v=7c6a7bf6b1';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=7c6a7bf6b1';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=7c6a7bf6b1';
-import { STAND, createDealer } from './dealer.js?v=7c6a7bf6b1';
-import { createMega } from './mega.js?v=7c6a7bf6b1';
-import { createFans } from './fans.js?v=7c6a7bf6b1';
-import { createGrad, drawCap } from './grad.js?v=7c6a7bf6b1';
-import { createTidy } from './tidy.js?v=7c6a7bf6b1'; import { createServicesApp } from './services.js?v=7c6a7bf6b1'; import { createCraftApp } from './craft.js?v=7c6a7bf6b1';
-import * as RESTOX from './resto.js?v=7c6a7bf6b1';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=7c6a7bf6b1';
-import * as BATHX from './bath.js?v=7c6a7bf6b1';
+import * as CLOCK from './clock.js?v=2de5677c38';
+import * as C2 from './char2.js?v=2de5677c38';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=2de5677c38';
+import { createPhone } from './phone.js?v=2de5677c38';
+import { createGuide } from './guide.js?v=2de5677c38';
+import { createSound } from './sound.js?v=0000000000';
+import { createFootball } from './football.js?v=2de5677c38';
+import { createHair } from './hair.js?v=2de5677c38';
+import { createFaces } from './face.js?v=2de5677c38';
+import { createHome } from './home.js?v=2de5677c38';
+import * as INTERIOR from './interior.js?v=2de5677c38';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=2de5677c38';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=2de5677c38';
+import { STAND, createDealer } from './dealer.js?v=2de5677c38';
+import { createMega } from './mega.js?v=2de5677c38';
+import { createFans } from './fans.js?v=2de5677c38';
+import { createGrad, drawCap } from './grad.js?v=2de5677c38';
+import { createTidy } from './tidy.js?v=2de5677c38'; import { createServicesApp } from './services.js?v=2de5677c38'; import { createCraftApp } from './craft.js?v=2de5677c38';
+import * as RESTOX from './resto.js?v=2de5677c38';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=2de5677c38';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=2de5677c38';
+import { createTailor } from './tailor.js?v=2de5677c38';
+import * as BATHX from './bath.js?v=2de5677c38';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=7c6a7bf6b1';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=7c6a7bf6b1';
-import { createWorkRooms } from './work.js?v=7c6a7bf6b1';
-import { createHomeRooms } from './homes.js?v=7c6a7bf6b1';
-import { createLounge, LOUNGE } from './lounge.js?v=7c6a7bf6b1';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=7c6a7bf6b1';
-import { createSecret } from './secret.js?v=7c6a7bf6b1';
-import { createSeller } from './seller.js?v=7c6a7bf6b1';
-import { createBag } from './bag.js?v=7c6a7bf6b1';
-import { createFarm } from './farm.js?v=7c6a7bf6b1';
-import { createCrops } from './farmcrops.js?v=7c6a7bf6b1'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=7c6a7bf6b1'; import { createFarmBody } from './farmbody.js?v=7c6a7bf6b1';
-import { createAnimals } from './animals.js?v=7c6a7bf6b1';
-import { createNature } from './nature.js?v=7c6a7bf6b1';
-import { createBusiness } from './business.js?v=7c6a7bf6b1';
-import { createOnline } from './online.js?v=7c6a7bf6b1';
-import { createPolice } from './police.js?v=7c6a7bf6b1';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=7c6a7bf6b1';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=7c6a7bf6b1';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=7c6a7bf6b1';
-import { createHomeLife } from './homelife.js?v=7c6a7bf6b1';
-import { createShisha } from './shisha.js?v=7c6a7bf6b1';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=2de5677c38';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=2de5677c38';
+import { createWorkRooms } from './work.js?v=2de5677c38';
+import { createHomeRooms } from './homes.js?v=2de5677c38';
+import { createLounge, LOUNGE } from './lounge.js?v=2de5677c38';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=2de5677c38';
+import { createSecret } from './secret.js?v=2de5677c38';
+import { createSeller } from './seller.js?v=2de5677c38';
+import { createBag } from './bag.js?v=2de5677c38';
+import { createFarm } from './farm.js?v=2de5677c38';
+import { createCrops } from './farmcrops.js?v=2de5677c38'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=2de5677c38'; import { createFarmBody } from './farmbody.js?v=2de5677c38';
+import { createAnimals } from './animals.js?v=2de5677c38';
+import { createNature } from './nature.js?v=2de5677c38';
+import { createBusiness } from './business.js?v=2de5677c38';
+import { createOnline } from './online.js?v=2de5677c38';
+import { createPolice } from './police.js?v=2de5677c38';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=2de5677c38';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=2de5677c38';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=2de5677c38';
+import { createHomeLife } from './homelife.js?v=2de5677c38';
+import { createShisha } from './shisha.js?v=2de5677c38';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='7c6a7bf6b1';
-import { createWetBridge } from './wet.js?v=7c6a7bf6b1';
-import { createJets } from './jets.js?v=7c6a7bf6b1';
+const BUILD='2de5677c38';
+import { createWetBridge } from './wet.js?v=2de5677c38';
+import { createJets } from './jets.js?v=2de5677c38';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -1839,6 +1841,8 @@ const BLOCK_PICK=[['flats3',1],['flats4',.8],['storey',.25],['dup5',.08]], SHOP_
   HOSP_PICK=[['clinic',1],['hospital',.6]], GREY_TINT=['#ffffff','#eef0f0','#e4e6e6'];
 const SCHOOL_N=['Mushin Community Primary School','Ansar-Ud-Deen Primary School','St. Agnes Primary School','Olateju Junior Grammar School','Ishaga Grammar School'];
 const SCHOOLS=AREAS.filter(a=>a.k==='school'&&a.a>2000).map((a,i)=>({a,name:SCHOOL_N[i%SCHOOL_N.length],signed:false}));
+// the two big ones with a field: the private school and the government school (their look: src/school.js)
+const CAMPUS={vip:null,gov:null}; if(HOUSES) for(const [k,P,n] of [['vip',VIP_PLAN,VIP_NAME],['gov',GOV_PLAN,GOV_NAME]]){ const s=SCHOOLS.find(s=>inPoly(s.a.pts,...P.main)); if(s){ s.kind=k; s.name=n; CAMPUS[k]={s,blds:[]}; } }
 let WORSHIP_N=0;
 let builtN=0;
 const GRA_PICK=[['dup1',1],['dup2',1],['dup3',1],['dup4',1],['dup5',1]];
@@ -1866,6 +1870,7 @@ for(const b of BLD){ if(railUndo){ railUndo(); railUndo=null; } if(b.skip||b.spe
   } builtN++; }
 if(railUndo){ railUndo(); railUndo=null; }
 if(HOUSES) fillRows();
+if(CAMPUS.vip) for(const S of [houseInst,rowInst]) for(const k in S){ const M=MODELS[k]; S[k]=S[k].filter(h=>{ if(!M||!inPoly(CAMPUS.vip.s.a.pts,h.x,h.z)) return true; CAMPUS.vip.blds.push({x:h.x,z:h.z,ry:h.ry,w:M.W*h.sx,d:M.D*h.sz}); return false; }); }   // the private school is built again on the same places
 if(UNI_SITE&&UNI_SITE.model==='uni'){ const b=UNI_SITE, f=FACE_DIR(b), M=MODELS.uni, hd=(M.D*UNI_SITE.sc)/2;
   const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('UNIVERSITY OF LAGOS · COLLEGE OF MEDICINE','#1f3b66','#ffffff',1800,170),fog:false})); lab.scale.set(11,1.05,1);
   lab.position.set(b.cx+f[0]*(hd+.5),M.H*UNI_SITE.sc+1.2,b.cz+f[1]*(hd+.5)); lab.layers.set(1); scene.add(lab);
@@ -2659,12 +2664,12 @@ for(const sc of SCHOOLS){ const pts=sc.a.pts; let gate=null, gd=1e9; const segsW
   const fc=new THREE.Color('#d8cfbe');
   for(const [p,q,i] of segsW){ const L=Math.hypot(q[0]-p[0],q[1]-p[1]), ux=(q[0]-p[0])/L, uz=(q[1]-p[1])/L; const parts=gate&&gate.i===i?[[0,L/2-3.7],[L/2+3.7,L]]:[[0,L]];
     for(const [a,b] of parts){ for(let t=a;t<b-.2;t+=4){ const t2=Math.min(b,t+4), x0=p[0]+ux*t, z0=p[1]+uz*t, x1=p[0]+ux*t2, z1=p[1]+uz*t2, mx=(x0+x1)/2, mz=(z0+z1)/2;
-        if(roadAt(mx,mz,.3)||resolveCircle({x:mx,z:mz},.2)) continue; wallQ(A.fence,[x0,z0],[x1,z1],0,2.2,6,3,0,0,fc); wallQ(A.fence,[x1,z1],[x0,z0],0,2.2,6,3,0,0,fc); addOB(mx,mz,(t2-t)/2,.12,Math.atan2(uz,ux),2.2); } } }
+        if(roadAt(mx,mz,.3)||resolveCircle({x:mx,z:mz},.2)) continue; if(sc.kind!=='vip'){ wallQ(A.fence,[x0,z0],[x1,z1],0,2.2,6,3,0,0,fc); wallQ(A.fence,[x1,z1],[x0,z0],0,2.2,6,3,0,0,fc); } addOB(mx,mz,(t2-t)/2,.12,Math.atan2(uz,ux),2.2); } } }
   if(gate&&MODELS.sgate){ const p=pts[gate.i], q=pts[(gate.i+1)%pts.length], L=Math.hypot(q[0]-p[0],q[1]-p[1]), ux=(q[0]-p[0])/L, uz=(q[1]-p[1])/L, [e]=nearestRoad(gate.mx,gate.mz);   // the gate: pillars, steel leaves, name board
     let ry=Math.atan2(-uz,ux); if(e){ const A0=nodes[e.a], t=clamp((gate.mx-A0.x)*e.fx+(gate.mz-A0.z)*e.fz,0,e.len), rx=A0.x+e.fx*t-gate.mx, rz=A0.z+e.fz*t-gate.mz; if(-uz*rx+ux*rz<0) ry+=Math.PI; }
-    new CullSet(modelLevels(MODELS.sgate,Q.lod0,Q.draw),[{x:gate.mx,y:0,z:gate.mz,ry,sc:1}],{shadowDist:Q.shR,name:'sgate'}); addOB(gate.mx-ux*3.4,gate.mz-uz*3.4,.5,.5,0,3.9); addOB(gate.mx+ux*3.4,gate.mz+uz*3.4,.5,.5,0,3.9); gate.ry=ry; }
-  if(gate){ sc.gate=gate; const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(sc.name.toUpperCase(),'#1d3a8a','#ffffff',1400,192),fog:false})); lab.scale.set(8,1.1,1); lab.position.set(gate.mx,MODELS.sgate?5.6:3.4,gate.mz); lab.layers.set(1); scene.add(lab); }
-  let x=0,z=0; for(const p of pts){ x+=p[0]; z+=p[1]; } sc.x=x/pts.length; sc.z=z/pts.length; PLACES.push({name:sc.name,sub:'School',kind:'place',x:sc.x,z:sc.z}); }
+    if(sc.kind!=='vip') new CullSet(modelLevels(MODELS.sgate,Q.lod0,Q.draw),[{x:gate.mx,y:0,z:gate.mz,ry,sc:1}],{shadowDist:Q.shR,name:'sgate'}); addOB(gate.mx-ux*3.4,gate.mz-uz*3.4,.5,.5,0,3.9); addOB(gate.mx+ux*3.4,gate.mz+uz*3.4,.5,.5,0,3.9); gate.ry=ry; }
+  if(gate){ sc.gate=gate; const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(sc.name.toUpperCase(),'#1d3a8a','#ffffff',1400,192),fog:false})); lab.scale.set(8,1.1,1); lab.position.set(gate.mx,sc.kind==='vip'?8.2:MODELS.sgate?5.6:3.4,gate.mz); lab.layers.set(1); scene.add(lab); }
+  let x=0,z=0; for(const p of pts){ x+=p[0]; z+=p[1]; } sc.x=x/pts.length; sc.z=z/pts.length; PLACES.push({name:sc.name,sub:sc.kind==='vip'?'Private school':sc.kind==='gov'?'Government school':'School',kind:'place',x:sc.x,z:sc.z}); }
 // ---- filling stations: a canopy over the pumps, the brand on a pole
 for(const a of AREAS){ if(a.k!=='fuel') continue; let x=0,z=0; for(const p of a.pts){ x+=p[0]; z+=p[1]; } x/=a.pts.length; z/=a.pts.length; const [e]=nearestRoad(x,z), ang=e?Math.atan2(e.fz,e.fx):0, c=Math.cos(ang), s=Math.sin(ang);
   const brand=a.n||'Filling station', col={Conoil:'#e31b23',Total:'#ee2a24',Mobil:'#1f4fa3'}[a.n]||'#16A06B';
@@ -7381,7 +7386,8 @@ function bathUndress(B,on){ if(!B) return; const id=WARD.cur;
       for(const m of meshes){ const n=nmOf(m); B.saved.push({m,geo:m.geometry,vis:m.visible});
         if(/hair|eyelash|beard|helmet|hat|cap|glass|mask|brow/i.test(n)) continue; if(single||/body/i.test(n)) m.geometry=headCut(m,true,.25); else m.visible=false; }
       hero.root.add(B.dbl); B.action.reset().play(); }
-    { try{ B.sw=SWM().wear(B.body,B.swim&&B.swim!=='none'?B.swim:B.f?'two':'short',SWD.col); }catch(e){ console.warn('bath clothes',e); } if(B.sw&&B.swim&&B.swim!=='none') return; }   // always dressed, also under the blur
+    // always dressed in the bath: what was picked, and if that can't be made the next one. The blur below is only for when nothing could be made
+    for(const st of new Set([B.swim&&B.swim!=='none'?B.swim:B.f?'lagos':'short',...(B.f?['lagos','two']:['short'])])){ try{ B.sw=SWM().wear(B.body,st,SWD.col); }catch(e){ console.warn('bath clothes',st,e); B.sw=null; } if(B.sw&&B.sw.meshes.length) return; if(B.own) C2.setOutfit(B.body,-1); }
     const S=ROOM&&ROOM.scene||INT.scene, mk=(cols,rows,w,h)=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mosaicTex(B.skin,cols,rows),transparent:true,depthWrite:false,depthTest:false,toneMapped:false})); s.scale.set(w*B.scale,h*B.scale,1); s.renderOrder=9; s.layers.enableAll(); S.add(s); B.sprites.push(s); return s; };
     B.groin=mk(4,4,.22,.22); if(B.f) B.chest=mk(7,4,.46,.27);
     const bone=re=>{ let b=null; B.body.traverse(o=>{ if(!b&&o.isBone&&re.test(o.name)) b=o; }); return b; }; B.hips=bone(/Hips$/); B.sp1=bone(/Spine1$/); B.sp2=bone(/Spine2$/); }
@@ -7393,14 +7399,15 @@ function bathTick(B,A){ if(!B) return; if(B.mixer&&A.action){ B.action.time=A.ac
   if(B.chest&&B.sp1&&B.sp2){ const a=B.sp1.getWorldPosition(new THREE.Vector3()), b=B.sp2.getWorldPosition(new THREE.Vector3()); B.chest.position.copy(a).lerp(b,.5).addScaledVector(f,.2*s).y-=.03*s; } }
 
 // ---- bath and pool clothes (src/swim.js): kept on this device, used in the shower and when you swim
-const SWD={col:0,pick:'',w:null,on:null,k:null}; try{ const s=JSON.parse(localStorage.getItem('naija-swim')||'null'); if(s&&typeof s==='object'){ SWD.f=s.f; SWD.m=s.m; SWD.col=clamp(s.c|0,0,SWIM_COL.length-1); } }catch(e){}
+const SWD={col:-1,pick:'',w:null,on:null,k:null}; try{ const s=JSON.parse(localStorage.getItem('naija-swim')||'null'); if(s&&typeof s==='object'){ SWD.f=s.b||s.f==='none'?s.f:undefined; SWD.m=s.m; SWD.col=s.b||!s.f?clamp(s.c|0,-1,SWIM_COL.length-1):-1; } }catch(e){}
 const isMx=()=>{ const P=v2Of(WARD.cur); return !P||P.mx||P.npc; };
-const SWM=()=>SWD.k||(SWD.k=createSwim({THREE,nameOf:nmOf,setOutfit:C2.setOutfit}));
+const SWM=()=>SWD.k||(SWD.k=createSwim({THREE,nameOf:nmOf,setOutfit:C2.setOutfit,tailor:createTailor({THREE,nameOf:nmOf})}));
 const swimStyles=()=>SWIM_STYLES[isF()?'f':'m'], swimStyle=()=>{ const v=SWD[isF()?'f':'m']; return v==='none'||swimStyles().some(q=>q[0]===v)?v:swimStyles()[0][0]; };
-function swimSet(st,col){ if(st) SWD[isF()?'f':'m']=st; if(col!=null) SWD.col=col%SWIM_COL.length; try{ localStorage.setItem('naija-swim',JSON.stringify({f:SWD.f,m:SWD.m,c:SWD.col})); }catch(e){} }
-const swimColRow=()=>({name:'Colour: '+SWIM_COL[SWD.col][0],sub:'Press to change',css:'background:#'+SWIM_COL[SWD.col][1],btn:'Change',act:()=>{ swimSet(null,SWD.col+1); swimOff(); menuUI(); }});
+function swimSet(st,col){ if(st) SWD[isF()?'f':'m']=st; if(col!=null) SWD.col=col>=SWIM_COL.length?-1:col; try{ localStorage.setItem('naija-swim',JSON.stringify({f:SWD.f,m:SWD.m,c:SWD.col,b:1})); }catch(e){} }
+const swimColNow=()=>isF()?SWD.col:Math.max(0,SWD.col);   // -1: the colours a bikini was designed in
+const swimColRow=()=>({name:'Colour: '+(SWIM_COL[swimColNow()]||['As designed'])[0],sub:'Press to change',css:swimColNow()<0?'background:linear-gradient(135deg,#0d2b52 34%,#16161a 34% 66%,#0a6b45 66%)':'background:#'+SWIM_COL[swimColNow()][1],btn:'Change',act:()=>{ swimSet(null,swimColNow()+1); swimOff(); menuUI(); }});
 function bathMenu(s){ const go=st=>()=>{ if(st!=='none') swimSet(st); SWD.pick=st; closeMenu(); homeStart({...s,go:1}); };
-  openMenu(s.tub?'BATHTUB':'TAKE A SHOWER','What do you wear?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You wore this last time':'',btn:s.tub?'Soak':'Shower',act:go(k)})),{name:'As before',sub:'Covered with the blur',btn:s.tub?'Soak':'Shower',act:go('none')},swimColRow()]); }
+  openMenu(s.tub?'BATHTUB':'TAKE A SHOWER','What do you wear?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You wore this last time':'',btn:s.tub?'Soak':'Shower',act:go(k)})),swimColRow()]); }
 function swimMenu(){ const set=st=>()=>{ swimSet(st); swimOff(); closeMenu(); }; openMenu('SWIMWEAR','What do you wear to swim?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You are wearing this':'',btn:'Wear',act:set(k)})),{name:'My normal clothes',sub:swimStyle()==='none'?'You are wearing this':'Swim as you are',btn:'Wear',act:set('none')},swimColRow()]); }
 function swimOff(){ if(!SWD.w) return; const b=SWD.on; SWD.w.off(); SWD.w=null; SWD.on=null; if(b&&hero&&b===hero.cObj) C2.setOutfit(b,fitOf(WARD.cur)); }
 // in the water you change by yourself, and back again when you have climbed out
@@ -7906,7 +7913,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:()=>schoolApp(), ranks:p=>ranksApp(p), mega:k=>MEGAB.app(k), sackWhy:()=>SACK_WHY, services:(t,k)=>SERV.app(t,k), servicesOpen:()=>SERV.open(), orders:()=>CRAFT.orders(), daily:()=>CRAFT.daily(), dailyAsk:()=>CRAFT.ask('dy'), dailyGet:(a,k)=>CRAFT.get(a,k), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:k=>schoolApp(k), prin:()=>prinApp(), ranks:p=>ranksApp(p), mega:k=>MEGAB.app(k), sackWhy:()=>SACK_WHY, services:(t,k)=>SERV.app(t,k), servicesOpen:()=>SERV.open(), orders:()=>CRAFT.orders(), daily:()=>CRAFT.daily(), dailyAsk:()=>CRAFT.ask('dy'), dailyGet:(a,k)=>CRAFT.get(a,k), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -7925,7 +7932,7 @@ GD=createGuide({ touch:()=>touchUI, click:()=>phoneBeep(1500,.02,.12), closeSett
     panel:!$('#settings').hidden||!$('#hus').hidden||!$('#story').hidden||WARD.open||MENU.open||BL.edit }) });
 
 function togglePhone(){ if(PHONE.open) closePhone(); else openPhone(); }
-function openPhone(){ if(!started||busy||PHONE.open||(mode==='interior'&&(HL.act||!homeHere()&&!ROOM.visit))||mode==='enter'||(mode==='drive'&&!drive.ride)) return; loadPhone(); PHONE.open=true; closeWard(); $('#settings').hidden=true;
+function openPhone(){ if(!started||busy||PHONE.open||(mode==='interior'&&(HL.act||!homeHere()&&!ROOM.visit&&!(isSch(ROOM)&&!CBW.on)))||mode==='enter'||(mode==='drive'&&!drive.ride)) return; loadPhone(); PHONE.open=true; closeWard(); $('#settings').hidden=true;
   if(document.pointerLockElement) document.exitPointerLock(); PH.open(); $('#phoneBtn').setAttribute('aria-pressed','true'); }
 function closePhone(){ if(!PHONE.open) return; PHONE.open=false; PH.close(); PHONE.cam=false; $('#phoneBtn').setAttribute('aria-pressed','false'); if(hero&&hero.fid==='text') hero.fid=null; }
 const fareOf=pl=>Math.max(2500,Math.round((2500+Math.hypot(pl.x-player.x,pl.z-player.z)*1.3/1000*1750)/50)*50);
@@ -10589,7 +10596,7 @@ function hotelPrefetch(dt){ if(!MYROOM.loading&&MANIFEST['assets/models/room.glb
    desk, beds, lamps, signs), so the game puts people, lights, words and the E spots there. */
 const INTS={}, INT_ENV={t:null};
 // the Central Bank, the police station and the EFCC are built by src/work.js, not downloaded
-const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|lounge|lux|school|resto)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
+const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|lounge|lux|school|school_vip|resto)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
 const loungeKit=()=>WORKR.lounge||(WORKR.lounge=createLounge(letKit().parts));   // the hotels' lounge bar (lounge.js)
 async function workLoad(name){ if(name==='int_resto') return buildSimsRoom(name,RESTOX.restoShell(THREE,mergeGeometries)); if(name==='int_lux'){ const {scene:g,extra}=luxKit().build(), R=buildSimsRoom(name,{scene:g}); R.scene.add(extra); R.day=true; if(isTouch){ let t=0; R.tick=dt=>{ if((t-=dt)>0) return; t=.4; const L=R.lights; for(const l of L) l.d2=(l.position.x-player.x)**2+(l.position.z-player.z)**2; const near=new Set([...L].sort((a,b)=>a.d2-b.d2).slice(0,4)); for(const l of L) l.visible=near.has(l); }; }   /* a phone lights only the four lamps nearest you */ if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; } const wk=workKit(), R=buildSimsRoom(name,await (name==='int_gbedu'?(WORKR.club||(WORKR.club=createClubRoom(letKit().parts,HOTR.kit.bits))).build():name==='int_lounge'?loungeKit().build():wk.build(name))); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
 function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; if(name==='int_faceme') return I.p=homeKit().face().then(g=>{ const R=buildSimsRoom(name,g); R.scene.traverse(o=>{ if(o.userData.noCast) o.castShadow=false; }); return I.room=R; }).catch(e=>{ console.warn('face room',e); I.p=null; throw e; }); if(isWorkRoom(name)) return I.p=workLoad(name).then(R=>I.room=R).catch(e=>{ console.warn('work room',name,e); I.p=null; throw e; }); const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
@@ -11981,7 +11988,7 @@ function cbnCCTV(S,L){ if(!L.length) return; const parts=[], body=new THREE.BoxG
   for(const [g,m] of [[gW,mW],[gD,mD]]){ const M=new THREE.Mesh(mergeGeometries(g.map(x=>x.index?x.toNonIndexed():x),false),m); M.castShadow=false; scene.add(M); } }
 // the guards on the ground: real people of the street (they fight back), posted where Blender marked them, AK slung
 const CBN_POSTS=['door_guard_1','door_guard_2','kiosk_guard','kiosk_guard_2','gate_guard_1','gate_guard_2','gate_guard_3','insp_guard','insp_guard_2','soldier_1','plaza_guard','bay_guard_1','bay_guard_2'];
-function cbnUpdate(dt){ if(CBW.on&&!(mode==='interior'&&ROOM&&ROOM.name===(CBW.sch?'int_school':'int_cbn_office'))) cbWorkStop(true);
+function cbnUpdate(dt){ if(CBW.on&&!(mode==='interior'&&ROOM&&(CBW.sch?isSch(ROOM):ROOM.name==='int_cbn_office'))) cbWorkStop(true);
   if(!CBN.S||CBN.S.state!==2||!CBN.W) return; const d=Math.hypot(player.x-CBN_AT.x,player.z-CBN_AT.z);
   // the men in the towers turn slowly, their guns on their backs
   if(d<260){ if(!ARMS.lib.ak) loadWeapon('ak'); for(const f of CBN.tower){ f.mixer.update(dt); f.ph+=dt*.25; f.root.rotation.y=f.base+Math.sin(f.ph)*.9; if(ARMS.lib.ak&&!f.w){ f.w=cloneWeapon('ak'); if(f.w) scene.add(f.w); } if(f.w) slingOn(f.w,f.inner,f.wc,f.root.rotation.y); } }
@@ -12654,7 +12661,7 @@ function lifeTick(dt){ if(!started) return; toiletTick(dt);
   else if(!LIFE_SYNC.intro&&(LIFE_SYNC.introT=(LIFE_SYNC.introT||0)+dt)>6){ LIFE_SYNC.intro=1; LIFE.seen=1; lifeSave(); if(homeNow()==='tent'&&!LIFE.rented) toast(`New life: you dey sleep for tent under the bridge, with torn clothes and ${naira(CASH.n)}. Hustle: buy clothes, rent a room, then buy back your flat.${FARM_BACK?' Your farm don go back to the farm officer: collect am again.':''}`,9); else if(FARM_BACK) toast('Start over: your farm don go back to the farm officer. Go collect am again and start small.',7); }
   rentTick(dt);
   if(TL.inside!=='me'&&!(HL.act&&HL.act.kind==='bath')){ LIFE.ease=Math.min(1,LIFE.ease+dt/EASE_S); }
-  careTick(dt); boxCheck(); swimWearTick(); mirrorTick(dt); RESTO_AT.tick();
+  careTick(dt); boxCheck(); swimWearTick(); mirrorTick(dt); RESTO_AT.tick(); campusTick();
   if(LIFE.ease>=.75&&!LIFE_SYNC.warn75){ LIFE_SYNC.warn75=true; toast('You go need toilet soon. Public toilet dey by your tent (₦250), or use the one for your house.',4.5); }
   if(LIFE.ease>=1){ LIFE_SYNC.warnT-=dt; if(LIFE_SYNC.warnT<=0){ LIFE_SYNC.warnT=55; toast(mpick(['Toilet dey catch you! You no fit run. Find a toilet sharp sharp.','Ah! Belle dey turn. Find toilet before wahala!']),4); } }
   if((LIFE_SYNC.ensureT-=dt)<=0){ LIFE_SYNC.ensureT=1; lifeWear(); if(LIFE_MK.room&&roomOn()) doorMarkText(LIFE_MK.room,roomText()); }
@@ -13502,37 +13509,59 @@ function absent(J,day){ LIFE.miss=(LIFE.miss|0)+1; LIFE.pen=day+1; LIFE.cr=Math.
    Pay a course, one class a day (sit, listen, answer three questions), then the certificate for life. Educated people earn
    more: half more from the hustle for each certificate (three count), and one day of professional work a day at the desk
    in the school. The server (server/src/school.js) keeps the days, asks the questions and pays, so this needs an account. */
-const SCHL={me:null,at:null,doors:[]}, eduMul=()=>1+((SCHL.me&&SCHL.me.boost)||.5)*Math.min(3,SCHL.me?SCHL.me.certs.length:0), schC=id=>(SCHL.me&&SCHL.me.list.find(c=>c.id===id))||{n:'',e:'',days:0};
+const SCHL={me:null,at:null,doors:[]}, eduMul=()=>1+(SCHL.me?SCHL.me.sum??.5*Math.min(3,SCHL.me.certs.length):0), schC=id=>(SCHL.me&&SCHL.me.list.find(c=>c.id===id))||{n:'',e:'',days:0};
 const schIn=()=>{ if(ON&&ON.signedIn&&SCHL.me) return true; toast('School keeps your certificate in your account. Sign in or make a free account first.',3.6); return false; };
 const schSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'sch',...o}); };
-for(const sc of SCHOOLS) if(sc.gate){ const u=(sc.x-sc.gate.mx), w=(sc.z-sc.gate.mz), l=Math.hypot(u,w)||1, x=sc.gate.mx+u/l*2.4, z=sc.gate.mz+w/l*2.4; if(!resolveCircle({x,z},.4)) SCHL.doors.push({x,z,ry:Math.atan2(-u,-w),name:sc.name,uni:0}); }
+// the two big schools: the door is at the main building; the compound is built when you come near
+let CAMPK=null; for(const k in CAMPUS){ const C=CAMPUS[k]; if(!C||!C.s.gate) continue; const P=k==='vip'?VIP_PLAN:GOV_PLAN, B=k==='vip'?C.blds.sort((a,b)=>Math.hypot(a.x-P.main[0],a.z-P.main[1])-Math.hypot(b.x-P.main[0],b.z-P.main[1]))[0]:[...(houseInst.school1||[]),...(rowInst.school1||[])].filter(h=>Math.hypot(h.x-P.main[0],h.z-P.main[1])<3).map(h=>({x:h.x,z:h.z,ry:h.ry,w:MODELS.school1.W*h.sx,d:MODELS.school1.D*h.sz}))[0]; if(!B) continue;
+  const f=[Math.sin(B.ry),Math.cos(B.ry)], o=B.d/2+(k==='vip'?5.3:1.7); SCHL.doors.push({x:B.x+f[0]*o,z:B.z+f[1]*o,ry:B.ry,name:C.s.name,uni:0,kind:k}); C.s.door=true;
+  const G=C.s.gate; if(k==='vip'){ const pw=Math.min(15,B.w*.5); addOB(B.x+f[0]*(B.d/2+1.8),B.z+f[1]*(B.d/2+1.8),pw/2+.5,1.8,-B.ry,8); const c=Math.cos(G.ry), s=Math.sin(G.ry); for(const q of [-1,1]) addOB(G.mx+c*q*4.35,G.mz-s*q*4.35,.8,.8,-G.ry,5.4); addOB(P.fountain[0],P.fountain[1],2.5,2.5,0,1); addOB(P.guard[0],P.guard[1],1.25,1.25,0,3); }
+  else { addOB(P.tank[0],P.tank[1]+.4,1.1,1.3,0,4); addOB(P.board[0],P.board[1],2.6,.2,-P.board[2],2.2); }
+  const g=new THREE.Group(); g.visible=false; scene.add(g); const cx=C.s.x, cz=C.s.z;
+  C.tick=()=>{ const n=mode!=='interior'&&Math.hypot(player.x-cx,player.z-cz)<Math.min(520,Q.draw+120); g.visible=n; if(n&&!C.on){ C.on=true; CAMPK=CAMPK||createCampus({THREE,merge:mergeGeometries,grass:T.grass,aniso:maxAniso}); const S={...P,pts:C.s.a.pts,gate:G,blds:[B,...C.blds.filter(b=>b!==B)]}; g.add(CAMPK[k](S,(x,z)=>!roadAt(x,z,.3)&&(k==='vip'||!query(x-.3,z-.3,x+.3,z+.3).some(o=>o.ob&&o.h>2.5&&Math.hypot(x-o.ob.cx,z-o.ob.cz)<.6)))); } if(n) CAMPK.lampOn(ENV.lamp||0); }; }
+const campusTick=()=>{ for(const k in CAMPUS) if(CAMPUS[k]&&CAMPUS[k].tick) CAMPUS[k].tick(); }, isSch=R=>!!R&&(R.name==='int_school'||R.name==='int_school_vip');
+for(const sc of SCHOOLS) if(sc.gate&&!sc.door){ const u=(sc.x-sc.gate.mx), w=(sc.z-sc.gate.mz), l=Math.hypot(u,w)||1, x=sc.gate.mx+u/l*2.4, z=sc.gate.mz+w/l*2.4; if(!resolveCircle({x,z},.4)) SCHL.doors.push({x,z,ry:Math.atan2(-u,-w),name:sc.name,uni:0}); }
 if(UNI_SITE&&UNI_SITE.model==='uni'){ const b=UNI_SITE, f=FACE_DIR(b), hd=MODELS.uni.D*b.sc/2; for(let d=1.2;d<9;d+=.4){ const x=b.cx+f[0]*(hd+d), z=b.cz+f[1]*(hd+d); if(resolveCircle({x,z},.5)) continue; SCHL.doors.push({x,z,ry:Math.atan2(f[0],f[1]),name:'University of Lagos',uni:1}); break; } }
 for(const d of SCHL.doors){ doorRing(d.x,d.z); DOORS.push({x:d.x,z:d.z,r:2.2,label:'Enter '+d.name,act:()=>enterSchool(d)}); }
 carsHome(); resumeOkada();   // your cars at home; and if you were on your okada (or in your car), it is right beside you
-async function enterSchool(d){ if(busy) return; const R=await intGet('int_school','Opening the school…'); if(!R) return; SCHL.at=d; setupSchool(R); R.label=d.name; schSigns(R); goRoom(R,'spawn',SCHL.me&&SCHL.me.c?SCHL.me.today?'You don do today\'s class. Come back tomorrow.':`${schC(SCHL.me.c).n}: your seat dey wait for you.`:`${d.name}. The registrar is in front of you.`); }
-function schSigns(R){ const m=SCHL.me; setSign(R.signs.sign_course,(m&&m.c?schC(m.c).n:SCHL.at.name).toUpperCase(),'#1d3a8a','#ffffff'); setSign(R.signs.sign_reg,'REGISTRAR · JOIN A COURSE','#1d3a8a','#ffffff'); setSign(R.signs.sign_work,'GRADUATE WORK DESK','#14532d','#ffffff'); }
+async function enterSchool(d){ if(busy) return; const R=await intGet(d.kind==='vip'?'int_school_vip':'int_school','Opening the school…'); if(!R) return; SCHL.at=d; setupSchool(R); R.label=d.name; schSigns(R); goRoom(R,'spawn',SCHL.me&&SCHL.me.c?SCHL.me.today?'You don do today\'s class. Come back tomorrow.':`${schC(SCHL.me.c).n}: your seat dey wait for you.`:`${d.name}. The registrar is in front of you.`); }
+function schSigns(R){ const m=SCHL.me, V=R.name==='int_school_vip'; setSign(R.signs.sign_course,(m&&m.c?schC(m.c).n:SCHL.at.name).toUpperCase(),...(V?['#16284f','#f0cf7c']:['#1d3a8a','#ffffff'])); setSign(R.signs.sign_reg,V?'ADMISSIONS':'REGISTRAR · APPLY HERE',...(V?['#16284f','#f0cf7c']:['#1d3a8a','#ffffff'])); setSign(R.signs.sign_work,'GRADUATE WORK DESK',...(V?['#16284f','#f0cf7c']:['#14532d','#ffffff'])); if(R.signs.sign_prin) setSign(R.signs.sign_prin,m&&m.pr&&m.pr.n?`PRINCIPAL ${m.pr.n.toUpperCase()}`:'PRINCIPAL · THE SEAT IS OPEN','#16284f','#f0cf7c'); }
 function setupSchool(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.9;
   R.fill=R=>{ folk(R.scene,'suit_lady',M.registrar,['idle_suit','f_talk','idle_1'],R.folk); folk(R.scene,PEOPLE.casts.p_dayo?'p_dayo':'baba',M.lecturer,['talk','argue','idle_1'],R.folk); const L=townCasts(), S=Object.keys(M).filter(k=>/^student_/.test(k)); if(L.length) S.forEach((k,i)=>{ if(i%2===0&&(Q.npc>=14||i%4===0)) workSit(R,L[(i*5+2)%L.length],M[k]); }); };
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(SCHL.at),1.6);
   R.spot(M.counter,'Talk to the registrar',schReg,1.6);
-  R.spot(M.my_seat,()=>CBW.on?CBW.sent?'Open the question again':'Stand up':!SCHL.me||!SCHL.me.c?'A free seat (join a course first)':SCHL.me.today?'Your seat · class done today':`Sit for class ${SCHL.me.n+1} of ${schC(SCHL.me.c).days}`,()=>{ if(CBW.on) return CBW.sent&&SCHL.q?schAsk(SCHL.q):cbWorkStop(true); if(!schIn()) return; if(!SCHL.me.c) return toast('Join a course at the registrar first.',2.6); if(schC(SCHL.me.c).uni&&!SCHL.at.uni) return toast(`${schC(SCHL.me.c).n} is taught at the University of Lagos. Follow your map.`,3.4,schGo(1)); schSend({a:'class'}); },1.1);
+  R.spot(M.my_seat,()=>CBW.on?CBW.sent?'Open the question again':'Stand up':!SCHL.me||!SCHL.me.c?'A free seat (apply first)':SCHL.me.today?'Your seat · class done today':`Sit for class ${SCHL.me.n+1} of ${schC(SCHL.me.c).days}`,()=>{ if(CBW.on) return CBW.sent&&SCHL.q?schAsk(SCHL.q):cbWorkStop(true); if(!schIn()) return; if(!SCHL.me.c) return toast('Apply at the registrar or on your phone first.',2.6); { const w=schWhere(SCHL.me.c,SCHL.me.sc); if(!schFits(SCHL.at,w)) return toast(`Your class is at ${w==='uni'?'the University of Lagos':w==='vip'?VIP_NAME:'the government school'}. Follow your map.`,3.4,schGo(w)); } schSend({a:'class'}); },1.1);
+  if(M.prin) R.spot(M.prin,()=>SCHL.me&&SCHL.me.pr&&SCHL.me.pr.me?'Your desk · open the applications':'The Principal\'s office',()=>{ if(!schIn()) return; const p=SCHL.me.pr; if(p&&p.me){ schSend({a:'office'}); openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('prin'); return; } schSeatMenu(); },1.4);
   R.spot(M.work_desk,()=>CBW.on?'Stand up':SCHL.me&&SCHL.me.certs.length?SCHL.me.worked?'Graduate work · done today':'Do today\'s graduate work':'Graduate work (needs a certificate)',()=>CBW.on?CBW.sent&&SCHL.q?schAsk(SCHL.q):cbWorkStop(true):schWork(),1.4); }
-function schReg(){ if(!schIn()) return; openMenu('REGISTRAR','"Education no be scam. Each certificate makes your hustle pay half more."',()=>{ const m=SCHL.me, uni=SCHL.at&&SCHL.at.uni, rows=[];
+const schWhere=(k,sc)=>sc==='vip'?'vip':schC(k).uni?'uni':sc==='gov'?'gov':'', schFits=(d,w)=>!w||(w==='uni'?!!d.uni:w==='vip'?d.kind==='vip':d.kind!=='vip'&&!d.uni), pct=v=>Math.round(v*100);
+// the rows of one school's courses: apply, wait, pay
+function schRows(s){ const m=SCHL.me, rows=[], ap=m.ap; for(const c of m.list){ const got=m.certs.find(q=>q.id===c.id), up=got&&got.s==='gov'&&s==='vip', fee=s==='vip'?c.vip:c.fee, mine=ap&&ap.k===c.id&&ap.s===s, st=mine?ap.st:'';
+    rows.push({name:`${c.e} ${c.n}`,sub:m.c===c.id&&(m.sc||'gov')===s?`${m.n} of ${c.days} classes done`:got&&!up?`🎓 You are a ${got.title}`:st==='wait'?'Your application is with the principal':st==='ok'?`🎉 Accepted! Pay ${naira(fee)} to start`:st==='no'&&ap.wait>0?`Refused: ${ap.why}`:`${naira(fee)} · ${c.days} classes · +${pct(s==='vip'?m.vip:m.gov)}% pay${up?' · better certificate':''}${s==='gov'&&c.uni?' · University of Lagos':''}`,
+      btn:m.c===c.id?'NOW':got&&!up?'DONE':st==='wait'?'WAIT':st==='ok'?'PAY':'APPLY',off:m.c===c.id||(got&&!up)||st==='wait'||!!m.c||(ap&&ap.st==='wait')||(st==='ok'&&CASH.n<fee),act:()=>schSend(st==='ok'?{a:'enrol',k:c.id}:{a:'apply',k:c.id,s})}); } return rows; }
+function schReg(){ if(!schIn()) return; const s=SCHL.at&&SCHL.at.kind==='vip'?'vip':'gov'; openMenu('REGISTRAR',s==='vip'?'"Welcome to GehGeh School. Our certificate adds 50% to your pay."':'"Education no be scam. Our certificate adds 30% to your pay."',()=>{ const m=SCHL.me, rows=[];
   if(m.c){ const c=schC(m.c); rows.push({name:`${c.e} ${c.n}`,sub:`${m.n} of ${c.days} classes done · ${m.today?'come back tomorrow':'today\'s class is waiting at your seat'}`,btn:'OK',act:closeMenu}); }
-  for(const c of m.list){ if(c.id===m.c) continue; const got=m.certs.find(q=>q.id===c.id), far=c.uni&&!uni; rows.push({name:`${c.e} ${c.n}`,sub:got?`🎓 You are a ${got.title}`:`${c.days} classes, one a day · then up to ${naira(c.pay)} for a day of work${far?' · University of Lagos only':''}`,btn:got?'DONE':naira(c.fee),off:!!got||!!m.c||far||CASH.n<c.fee,act:()=>schSend({a:'enrol',k:c.id})}); }
+  rows.push(...schRows(s).filter(r=>r.btn!=='NOW'));
   if(m.c) rows.push({name:'Leave this course',sub:'The fee does not come back',btn:'LEAVE',act:()=>openMenu('LEAVE THE COURSE?','You lose the classes you did and the fee',[{name:'No, I will finish',btn:'STAY',act:()=>schReg()},{name:'Yes, leave',btn:'LEAVE',act:()=>{ schSend({a:'quit'}); closeMenu(); }}])});
   return rows; }); }
+// the principal's seat: one week, for a player with two certificates
+const schSeat=()=>{ const m=SCHL.me, p=m.pr||{}; return p.n?{name:`👩🏾‍🏫 ${p.n}`,sub:p.me?`You are the Principal until ${new Date(p.end).toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'short'})}`:`The Principal${p.on?' · online now':' · away, the school board answers'}`,btn:p.me?'LEAVE':'',act:()=>openMenu('LEAVE THE SEAT?','Another graduate can take it at once',[{name:'No, I stay',btn:'STAY',act:closeMenu},{name:'Yes, I leave the seat',btn:'LEAVE',act:()=>{ schSend({a:'unseat'}); closeMenu(); }}])}:{name:'The Principal\'s seat is open',sub:m.certs.length>=p.need?'You run both schools for a week and answer every application':`You need ${p.need} certificates. You have ${m.certs.length}.`,btn:'TAKE IT',off:m.certs.length<p.need,act:()=>schSend({a:'seat'})}; };
+function schSeatMenu(){ openMenu('THE PRINCIPAL','The Principal accepts the students of both schools',()=>[{...schSeat(),btn:schSeat().btn||'OK',act:schSeat().btn?schSeat().act:closeMenu}]); }
+function prinApp(){ const m=SCHL.me, P=SCHL.pr; if(!m||!m.pr||!m.pr.me) return null; if(!P) return {wait:1}; return {end:m.pr.end,day:P.day,why:P.why,pay:naira(P.day.pay),list:P.list.map(a=>{ const c=schC(a.k); return {u:a.u,n:a.n,what:`${c.e} ${c.n}`,where:a.s==='vip'?`${VIP_NAME} · fee ${naira(c.vip)}`:`Government school · fee ${naira(c.fee)}`,more:`${a.certs?a.certs+' certificate'+(a.certs>1?'s':''):'No certificate yet'}${a.no?` · refused ${a.no} time${a.no>1?'s':''}`:''}`,last:a.no>=2}; }),say:(u,ok,why)=>schSend({a:'say',u,ok:ok?1:0,why})}; }
 function schWork(){ if(!schIn()) return; const m=SCHL.me; if(!m.certs.length) return toast('You need a certificate for this work. The registrar can help you.',3); if(m.worked) return toast('You have worked today. Come back tomorrow.',2.6);
   openMenu('GRADUATE WORK','One day of work a day: decide three small cases',m.certs.map(c=>({name:`${schC(c.id).e} ${c.title}`,sub:`Pays up to ${naira(c.pay)} · ${c.n} day${c.n===1?'':'s'} worked${c.next?` · promotion at ${c.next}`:' · the top'}`,btn:'WORK',act:()=>{ closeMenu(); schSend({a:'work',k:c.id}); }}))); }
-function schGo(uni){ const L=SCHL.doors.filter(d=>!uni||d.uni).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z)), d=L[0]; if(d) mapView.setDest(d.x,d.z,{name:d.name,x:d.x,z:d.z}); }
+function schGo(w){ if(w===1) w='uni'; const L=SCHL.doors.filter(d=>schFits(d,w)&&(w!=='gov'||!CAMPUS.gov||d.kind==='gov')).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z)), d=L[0]; if(d) mapView.setDest(d.x,d.z,{name:d.name,x:d.x,z:d.z}); }
 function schAsk(m){ openMenu(m.kind==='class'?`QUESTION ${m.i} OF ${m.n}`:`CASE ${m.i} OF ${m.n}`,m.q,m.o.map((o,k)=>({name:o,sub:'',btn:'PICK',act:()=>{ closeMenu(); SCHL.q=null; schSend({a:'ans',i:m.i,o:k}); }})),true); SCHL.q=m; }
 const eduHUD=()=>{ const n=document.getElementById('rkn'); if(n) n.classList.toggle('edu',!!(SCHL.me&&SCHL.me.certs.length)); };
 function schOn(m){
   if(m.t==='schnew'){ if(!ON||m.n!==ON.myName) toast(`🎓 ${m.n} don graduate in ${m.c}! Lagos, clap for them.`,5); return; }
-  if(m.t==='schme'){ SCHL.me=m.m; eduHUD(); if(PH) PH.event('school'); if(MENU.open&&MENU.title==='REGISTRAR') menuUI(); if(ROOM&&ROOM.name==='int_school'&&mode==='interior') schSigns(ROOM); return; }
+  if(m.t==='schme'){ SCHL.me=m.m; eduHUD(); if(m.m.pr&&m.m.pr.me&&!SCHL.pr) schSend({a:'office'}); if(!(m.m.pr&&m.m.pr.me)) SCHL.pr=null; if(PH) PH.event('school'); if(MENU.open&&MENU.title==='REGISTRAR') menuUI(); if(isSch(ROOM)&&mode==='interior') schSigns(ROOM); return; }
+  if(m.t==='schpr'){ SCHL.pr=m; if(PH) PH.event('prin',m.list.length); return; }
+  if(m.t==='schnewap'){ toast(`📨 ${m.n} wants to study ${schC(m.k).n}${m.s==='vip'?' at '+VIP_NAME:''}. Open the Principal app.`,4.5); return; }
+  if(m.t==='schprin'){ if(!ON||m.n!==ON.myName) toast(`🏫 ${m.n} is the new Principal of the two schools.`,4.5); return; }
+  if(m.t==='schans'){ const c=schC(m.k), w=m.by?`Principal ${m.by}`:'The school board'; toast(m.ok?`🎉 ${w} accepted you for ${c.n}! Pay the fee to start.`:`${w} said no to ${c.n}: ${m.why}.`,5); if(PH) PH.event('sms',{id:'school',n:'Admissions',c:'#16284f',e:'🏫',x:m.ok?`Congratulations! You are admitted to study ${c.n} at ${m.s==='vip'?VIP_NAME:'the government school'}. Pay ${naira(m.s==='vip'?c.vip:c.fee)} in the School app within 7 days.`:`We are sorry. ${c.n}: ${m.why}. You can apply again in 10 minutes.`}); return; }
   if(m.t==='err'||m.t==='ok'){ toast(m.m,3.6); if(m.t==='err'&&CBW.on&&CBW.sch) cbWorkStop(false,true); return; }
-  if(m.t==='schsit'){ const M=ROOM&&ROOM.marks, c=schC(m.k); if(!M||ROOM.name!=='int_school'||mode!=='interior') return schSend({a:'up'}); return cbWorkStart(m.ms,{s:m.kind==='class'?M.my_seat:M.work_desk,sch:m.kind,msg:m.kind==='class'?`${c.e} ${c.n}. Listen well: three questions dey come. Move and you lose the class.`:`${c.e} You sit down to work. Three cases to decide. Move and you stop.`}); }
+  if(m.t==='schsit'){ const M=ROOM&&ROOM.marks, c=schC(m.k); if(!M||!isSch(ROOM)||mode!=='interior') return schSend({a:'up'}); return cbWorkStart(m.ms,{s:m.kind==='class'?M.my_seat:M.work_desk,sch:m.kind,msg:m.kind==='class'?`${c.e} ${c.n}. Listen well: three questions dey come. Move and you lose the class.`:`${c.e} You sit down to work. Three cases to decide. Move and you stop.`}); }
   if(m.t==='schq'){ setTimeout(()=>{ if(CBW.on&&CBW.sch) schAsk(m); },m.i>1?1500:0); return; }
   if(m.t==='schr'){ toast(m.ok?'✅ Correct!':`❌ No. The answer is: ${m.right}`,2.6); return; }
   if(m.t==='schend'){ const c=schC(m.k); CBW.sent=true; setTimeout(()=>{ if(CBW.on&&CBW.sch) cbWorkStop(false,true);
@@ -13551,14 +13580,17 @@ function gradWear(hp,fwd,cam){ if(!GRW.cap){ const g=new THREE.Group(), blk=new 
   const g=GRW.cap; g.position.copy(hp); g.rotation.y=Math.atan2(fwd.x,fwd.z); cam.position.copy(hp).addScaledVector(fwd,2.05).add(new THREE.Vector3(0,.02,0)); cam.lookAt(hp.x,hp.y-.03,hp.z); return g; }
 async function schCert(k,first){ const c=schC(k), q=SCHL.me&&SCHL.me.certs.find(x=>x.id===k)||{t:Date.now(),title:'',pay:0}; let photo=null; try{ photo=await portrait(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1,gradWear); }catch(e){} portraitDone();
   if(!GRAD) GRAD=createGrad({$,naira}); if(document.pointerLockElement) document.exitPointerLock(); closePhone(); for(const x in K) K[x]=false;
-  await GRAD.show({name:(ON&&ON.myName||PROFILE.name||'').replace(/_/g,' '),school:c.uni?'Naija Streets University':SCHL.at&&!SCHL.at.uni?SCHL.at.name:'Naija Streets School',course:c.n,days:c.days,title:q.title,t:q.t,no:Math.floor(q.t/1000)%99999,first,photo,
+  await GRAD.show({name:(ON&&ON.myName||PROFILE.name||'').replace(/_/g,' '),school:q.s==='vip'?VIP_NAME:c.uni?'Naija Streets University':SCHL.at&&!SCHL.at.uni&&SCHL.at.kind!=='vip'?SCHL.at.name:'Naija Streets School',course:c.n,days:c.days,title:q.title,t:q.t,no:Math.floor(q.t/1000)%99999,first,photo,
     gains:[[`+${Math.round((eduMul()-1)*100)}% money`,'every hustle now pays you more'],[`${naira(q.pay)} a day`,'graduate work is open to you, at any school'],['A cap beside your name','every player will see that you are a graduate']]}); }
-function schoolApp(){ const m=SCHL.me, S=[]; const way=uni=>({btn:'WAY',act:()=>{ schGo(uni); closePhone(); }});
-  if(!(ON&&ON.signedIn)||!m) return {sections:[{h:'',rows:[{name:'Sign in to go to school',sub:'Your certificates are kept in your account',btn:'SIGN IN',act:()=>{ closePhone(); if(ON) ON.openPanel(); }}]}]};
-  if(m.c){ const c=schC(m.c); S.push({h:'Your course',rows:[{name:`${c.e} ${c.n}`,sub:`${m.n} of ${c.days} classes · ${m.today?'done today, come back tomorrow':'class is open today'}`,...way(c.uni)}]}); }
-  if(m.certs.length) S.push({h:'Graduate work',rows:[{name:'💼 Work desk',sub:m.worked?'You have worked today':'One day of work is open today',...way(0)}]},{h:`Your certificates · hustle pays ${Math.round((eduMul()-1)*100)}% more`,rows:m.certs.map(q=>({name:`🎓 ${schC(q.id).n}`,sub:`${q.title} · ${naira(q.pay)} a day · ${m.worked?'worked today':'work is open today, at any school'}`,btn:'SEE',act:()=>schCert(q.id,false)}))});
-  const L=m.list.filter(c=>c.id!==m.c&&!m.certs.some(q=>q.id===c.id)); if(L.length) S.push({h:'Courses',rows:L.map(c=>({name:`${c.e} ${c.n}`,sub:`${naira(c.fee)} · ${c.days} classes · earn ${naira(c.pay)} a day`,...way(c.uni)}))});
-  return {sections:S}; }
+function schoolApp(k){ const m=SCHL.me, S=[]; const way=w=>({btn:'WAY',act:()=>{ schGo(w); closePhone(); }});
+  if(!(ON&&ON.signedIn)||!m) return {title:'School',sections:[{h:'',rows:[{name:'Sign in to go to school',sub:'Your certificates are kept in your account',btn:'SIGN IN',act:()=>{ closePhone(); if(ON) ON.openPanel(); }}]}]};
+  if(k==='vip'||k==='gov') return {title:k==='vip'?VIP_NAME:'Government school',sections:[{h:k==='vip'?`Private · +${pct(m.vip)}% pay for each certificate`:`Government · +${pct(m.gov)}% pay for each certificate`,rows:schRows(k)},{h:'',rows:[{name:'Go to the school',sub:k==='vip'?VIP_NAME:GOV_NAME,...way(k)}]}]};
+  if(m.c){ const c=schC(m.c); S.push({h:'Your course',rows:[{name:`${c.e} ${c.n}`,sub:`${m.n} of ${c.days} classes · ${m.today?'done today, come back tomorrow':'class is open today'}`,...way(schWhere(m.c,m.sc))}]}); }
+  else if(m.ap&&['wait','ok'].includes(m.ap.st)){ const c=schC(m.ap.k), fee=m.ap.s==='vip'?c.vip:c.fee, ok=m.ap.st==='ok'; S.push({h:'Your application',rows:[{name:`${c.e} ${c.n}`,sub:ok?`🎉 Accepted! Pay ${naira(fee)} to start`:m.pr&&m.pr.on&&!m.pr.me?`Principal ${m.pr.n} is reading it`:'The school board will answer in about a minute',btn:ok?'PAY':'CANCEL',off:ok&&CASH.n<fee,act:()=>schSend(ok?{a:'enrol',k:m.ap.k}:{a:'unapply'})}]}); }
+  S.push({h:'Choose your school',rows:[{name:'🏫 Government school',sub:`Low fees · +${pct(m.gov)}% pay for each certificate`,btn:'OPEN',open:['school','gov']},{name:`👑 ${VIP_NAME}`,sub:`Private, ten times the fee · +${pct(m.vip)}% pay`,btn:'OPEN',open:['school','vip']}]});
+  if(m.certs.length) S.push({h:'Graduate work',rows:[{name:'💼 Work desk',sub:m.worked?'You have worked today':'One day of work is open today',...way('')}]},{h:`Your certificates · hustle pays ${pct(eduMul()-1)}% more`,rows:m.certs.map(q=>({name:`🎓 ${schC(q.id).n}`,sub:`${q.title} · ${q.s==='gov'?'Government':q.s==='vip'?'Private':'Old school'} +${q.up??50}% · ${naira(q.pay)} a day`,btn:'SEE',act:()=>schCert(q.id,false)}))});
+  S.push({h:'The Principal',rows:[{...schSeat()}]});
+  return {title:'School',sections:S}; }
 const DAY_BONUS=r=>30000*(1+r);
 // what to do with your money next (shown when today's work is done)
 function lifeGoal(){ const h=homeNow(), r=RENT_OPTS[0][1];

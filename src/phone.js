@@ -219,6 +219,7 @@ const ICONS = {
   orders: ['linear-gradient(180deg,#d6479f,#7c1f5c)', '#fff', SV('<path d="M5 2.5h14v19l-2.4-1.6-2.3 1.6-2.3-1.6-2.3 1.6-2.3-1.6L5 21.5z" fill="#fff" stroke="none"/><path d="M8 7.5h8M8 11h8M8 14.5h5" stroke="#a02c78" stroke-width="1.7" stroke-linecap="round"/>')],
   daily: ['linear-gradient(180deg,#ffc93c,#e5860a)', '#fff', SV('<rect x="3.2" y="10" width="17.6" height="11" rx="1.6" fill="#fff" stroke="none"/><rect x="2" y="6.6" width="20" height="4.4" rx="1.3" fill="#fff" stroke="none"/><path d="M12 6.6V21" stroke="#d6402b" stroke-width="2.6"/><path d="M12 6.4C8 6.6 6 4.8 7.2 3.2 8.6 1.6 11.4 3.4 12 6.4 12.6 3.4 15.4 1.6 16.8 3.2 18 4.8 16 6.6 12 6.4z" fill="none" stroke="#d6402b" stroke-width="1.8"/>')],
   services: ['linear-gradient(180deg,#1fc7b8,#0c7f77)', '#fff', SV('<circle cx="8" cy="7.2" r="3.4" fill="#fff" stroke="none"/><path d="M1.8 20c0-4.4 2.6-7 6.2-7s6.2 2.6 6.2 7z" fill="#fff" stroke="none"/><path d="M19.6 3v9" stroke="#ffe08a" stroke-width="1.9" stroke-linecap="round"/><path d="M17.2 12h4.8l1 7.6h-6.8z" fill="#ffe08a" stroke="none"/>')],
+  prin: ['linear-gradient(180deg,#2b4688,#101d3d)', '#f0cf7c', SV('<path d="M12 2l2.6 5 5.4.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.4-.8z" fill="#f0cf7c"/><rect x="5" y="19" width="14" height="2.4" rx="1.2" fill="#f0cf7c"/>')],
   school: ['linear-gradient(180deg,#ffb84d,#e0701a)', '#fff', SV('<path d="M12 5 1.5 10 12 15l10.5-5z" fill="#fff"/><path d="M6 13v4c2 2 10 2 12 0v-4l-6 3z" fill="#fff" opacity=".85"/><path d="M21 11v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')],
   mega: ['linear-gradient(180deg,#d9a531,#7a4a00)', '#fff', SV('<path d="M5 20V6l8-3v17M13 9l6 2v9M3 20h18" stroke="#fff"/><path d="M8 8.500h2M8 12h2M8 15.500h2M15.500 13.500h1.500M15.500 16.500h1.500" stroke="#ffe9a8"/>')],
   ranks: ['linear-gradient(180deg,#8a5cf6,#4c1d95)', '#fff', SV('<circle cx="12" cy="6" r="3" fill="#ffd54a" stroke="none"/><path d="M12 9v4M5 17v-4h14v4" stroke="#fff"/><circle cx="5" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="12" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="19" cy="18.5" r="2.4" fill="#fff" stroke="none"/><path d="M12 13v4"/>')],
@@ -365,19 +366,19 @@ export function createPhone(api) {
 
   // every app: its name and, in plain words, what it is for. They stand in groups on the home screen
   const go = k => () => openApp(k), A1 = {
-    hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Learn a course, get a certificate, earn more'], laptop: ['Laptop', 'Online street story. Risky money!'],
+    hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Apply to a school, get a certificate, earn more'], prin: ['Principal', 'Accept the students of both schools'], laptop: ['Laptop', 'Online street story. Risky money!'],
     wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'Apply to work at the Central Bank'],
     home: ['Furniture', 'Buy furniture and see what is in your store'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
     maps: ['Map', 'Every place in Lagos, and the way to it', () => { api.openMap(); }], ride: ['Taxi', 'Oya Ride: book a car or okada'], weather: ['Weather', 'Rain or sun today'],
     love: ['Love', 'Find a date, your partner, your wedding'], photos: ['Photos', 'The pictures you snapped'], politics: ['Politics', 'Join a party, vote, run for office'],
     sos: ['Police', 'Call 112 for help', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], settings: ['Settings', 'Your name and wallpaper'],
     orders: ['Orders', 'Customers call you: sew, cook, paint, repair, snap'], daily: ['Daily Gift', 'A gift every day, and three small tasks'],
-  }, GROUPS = [['Every day', ['daily', 'orders']], ['Work and earn', ['hustle', 'ranks', 'mega', 'services', 'work', 'farm', 'school', 'laptop', 'cbn']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
-  const appOf = k => [k, A1[k][0], A1[k][2] || go(k)], shown = k => k !== 'rent' || (api.rent && api.rent());
+  }, GROUPS = [['Every day', ['daily', 'orders']], ['Work and earn', ['hustle', 'ranks', 'mega', 'services', 'work', 'farm', 'school', 'prin', 'laptop', 'cbn']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
+  const appOf = k => [k, A1[k][0], A1[k][2] || go(k)], shown = k => k === 'prin' ? !!(api.prin && api.prin()) : k !== 'rent' || (api.rent && api.rent());
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
   const badges = {};
   function appIcon([k, label, fn]) { const b = btn('iph-ic', [icon(k), h('span', null, label)], e => { const r = b.getBoundingClientRect(), s = scr.getBoundingClientRect(); R.origin = `${r.left - s.left + r.width / 2}px ${r.top - s.top + r.height / 3}px`; api.click && api.click(); fn(); }, label); b.dataset.g = k;
-    if (k === 'gist' || k === 'msg' || k === 'daily') { const bd = h('div', 'iph-badge'); bd.hidden = true; b.append(bd); (badges[k] = badges[k] || []).push(bd); } return b; }
+    if (k === 'gist' || k === 'msg' || k === 'daily' || k === 'prin') { const bd = h('div', 'iph-badge'); bd.hidden = true; b.append(bd); (badges[k] = badges[k] || []).push(bd); } return b; }
   let widT, widW, widC, widWi, widB, w2s = () => { };
   function buildHome() {
     home.textContent = '';
@@ -419,7 +420,7 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, orders: ordersApp, daily: dailyApp, school: schoolApp, ranks: ranksApp, mega: megaApp, services: servicesApp, allapps: allApps })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, orders: ordersApp, daily: dailyApp, school: schoolApp, prin: prinApp, ranks: ranksApp, mega: megaApp, services: servicesApp, allapps: allApps })[k](arg); }
 
   // what each app is for: tap one to open it
   function allApps() { const b = frameApp('Your apps', { light: true });
@@ -593,10 +594,15 @@ export function createPhone(api) {
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'politics') openApp('politics'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
-  function schoolApp() {   // School: your course, certificates, the courses (the game makes the rows)
-    const d = api.school(), b = frameApp('School', { light: true }); R.view.querySelector('h1').style.color = '#d9680f';
-    for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), h('small', null, r.sub)); row.append(tx, btn('fm-btn', [r.btn], () => r.act())); L.append(row); } b.append(L); } }
+  function schoolApp(k) {   // School: your course, the two schools, applying (the game makes the rows)
+    R.scK = k || ''; const d = api.school(R.scK), b = k ? frameApp(d.title, { light: true, back: ['School', () => openApp('school')] }) : frameApp('School', { light: true }); R.view.querySelector('h1').style.color = k === 'vip' ? '#16284f' : '#d9680f'; rowsOf(d, b); }
+  function prinApp() {   // Principal: only on the phone of the player who has the seat
+    const d = api.prin(), b = frameApp('Principal', { light: true }); R.view.querySelector('h1').style.color = '#16284f'; if (!d || d.wait) { b.append(h('div', 'iph-note', d ? 'Loading…' : 'You are not the Principal now.')); return; }
+    const H = h('div', 'cb-hero wk'); H.style.background = 'linear-gradient(140deg,#16284f,#0b1530)'; H.append(h('small', null, 'Applications waiting'), h('b', null, String(d.list.length)), h('small', null, `Today: ${d.day.done} answered · ${d.day.no} of ${d.day.max} refusals · ${d.day.paid ? d.pay + ' paid' : 'answer one to earn ' + d.pay}`)); b.append(H);
+    if (!d.list.length) b.append(h('div', 'iph-note', 'Nobody is waiting. New applications come here at once.'));
+    for (const a of d.list) { const L = h('div', 'iph-list'), row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, a.n.replace(/_/g, ' ')), h('small', 'wrap', `${a.what} · ${a.where}`), h('small', null, a.more)); row.append(tx); L.append(row);
+      const g = h('div', 'sk-row'); if (R.prNo === a.u) { for (const [k, t] of Object.entries(d.why)) g.append(btn('fm-btn no', [t], () => { R.prNo = 0; d.say(a.u, false, k); })); g.append(btn('fm-btn', ['BACK'], () => { R.prNo = 0; openApp('prin'); })); }
+      else { g.append(btn('fm-btn', ['ACCEPT'], () => d.say(a.u, true))); if (!a.last) g.append(btn('fm-btn no', ['REFUSE'], () => { R.prNo = a.u; openApp('prin'); })); } L.append(g); b.append(L); } }
   // sacking: SACK opens the reasons under the name; a reason sends it
   function sackBtn(L, row, key, why, send) {
     const b = btn('fm-btn no', [R.sack === key ? 'CANCEL' : 'SACK'], () => { R.sack = R.sack === key ? null : key; openApp(R.app, R.rkP); }); row.append(b); L.append(row);
@@ -1020,7 +1026,7 @@ export function createPhone(api) {
     if (kind === 'polup') { if (R.open && R.app === 'politics') openApp('politics'); return; }
     if (kind === 'photo') { S.photos.unshift({ id: 'ph' + Date.now().toString(36), t: Date.now(), src: d.src, where: 'Flex Card' }); if (S.photos.length > 24) S.photos.length = 24; save(); return; }   // the Love app changed from outside (a player answered)
     if (kind === 'hustle') { if (R.open && R.app === 'hustle') openApp('hustle'); return; }
-    if (kind === 'school') { if (R.open && R.app === 'school') openApp('school'); return; }
+    if (kind === 'school' || kind === 'prin') { if (kind === 'prin') R.badge.prin = d | 0; const on = shown('prin') ? 1 : 0; if (on !== (R.prOn || 0)) { R.prOn = on; badges.prin = []; buildHome(); } setBadges(); if (R.open && R.app === 'school') openApp('school', R.scK); if (R.open && R.app === 'prin') openApp('prin'); return; }
     if (kind === 'mega') { if (R.open && R.app === 'mega') openApp('mega', R.mgK); return; }
     if (kind === 'ranks') { if (R.open && R.app === 'ranks') openApp('ranks', R.rkP); return; }
     if (kind === 'orders' || kind === 'daily') { R.badge.daily = kind === 'daily' ? d : R.badge.daily; setBadges(); if (R.open && R.app === kind) openApp(kind); return; }
