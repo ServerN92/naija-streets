@@ -11,30 +11,31 @@ const CSS = `
 .gd{position:fixed;inset:0;z-index:90;pointer-events:none;font-family:var(--fb,system-ui)}
 .gd-dim{position:fixed;inset:0;pointer-events:auto}
 .gd-dim.full{background:rgba(4,5,9,.62)}
-.gd-ring{position:fixed;border:3px solid #F2B705;border-radius:14px;pointer-events:none;box-sizing:border-box;transition:left .32s cubic-bezier(.2,.9,.3,1),top .32s cubic-bezier(.2,.9,.3,1),width .32s cubic-bezier(.2,.9,.3,1),height .32s cubic-bezier(.2,.9,.3,1),border-radius .32s}
+.gd-ring{position:fixed;border:2px solid #F2B705;border-radius:14px;pointer-events:none;box-sizing:border-box;transition:left .32s cubic-bezier(.2,.9,.3,1),top .32s cubic-bezier(.2,.9,.3,1),width .32s cubic-bezier(.2,.9,.3,1),height .32s cubic-bezier(.2,.9,.3,1),border-radius .32s}
 .gd-ring.dim{box-shadow:0 0 18px 2px rgba(242,183,5,.55)}
 .gd-shade{position:fixed;background:rgba(4,5,9,.62);pointer-events:none;transition:all .32s cubic-bezier(.2,.9,.3,1)}
-.gd-ring::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:3px solid #F2B705;animation:gdPulse 1.5s ease-out infinite}
+.gd-ring::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:2px solid #F2B705;animation:gdPulse 2.2s ease-out infinite}
 @keyframes gdPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
-.gd-card{position:fixed;left:0;top:0;width:min(340px,calc(100vw - 24px));box-sizing:border-box;background:linear-gradient(180deg,#1d2029,#12141a);color:#F7EFDF;border:1.5px solid rgba(242,183,5,.6);border-radius:16px;padding:13px 16px 15px;box-shadow:0 18px 50px rgba(0,0,0,.6);pointer-events:auto;animation:gdIn .3s cubic-bezier(.2,.9,.3,1);-webkit-user-select:none;user-select:none}
+.gd-card{position:fixed;left:0;top:0;width:min(312px,calc(100vw - 24px));box-sizing:border-box;background:rgba(16,19,26,.94);color:#FFF7E6;border:0;border-radius:18px;padding:12px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09);pointer-events:auto;animation:gdIn .3s cubic-bezier(.2,.9,.3,1);-webkit-user-select:none;user-select:none}
 @keyframes gdIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-.gd-top{display:flex;align-items:center;gap:8px;min-height:22px}
-.gd-tag{font-family:var(--fd,Impact,sans-serif);font-size:11px;letter-spacing:.04em;background:#F2B705;color:#0E1014;border-radius:6px;padding:3px 7px 2px}
-.gd-step{font-size:14px;color:#BDB5A6;font-weight:700}
-.gd-dots{display:flex;gap:5px;margin-left:auto}.gd-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}.gd-dots i.on{background:#F2B705}
-.gd-card h3{font-family:var(--fd,Impact,sans-serif);font-weight:400;font-size:19px;line-height:1.1;margin:9px 0 6px;color:#F2B705}
-.gd-card p{font-size:17px;line-height:1.36;margin:0 0 13px;font-weight:500}
+.gd-top{display:flex;align-items:center;gap:10px}
+.gd-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F2B705;color:#12151c}.gd-ic svg{width:22px;height:22px}
+.gd-hd{min-width:0;flex:1}
+.gd-tag{display:block;font-size:12px;line-height:1.1;color:#BDB5A6;font-weight:600}
+.gd-dots{display:flex;gap:4px;margin:0 auto 0 10px}.gd-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:width .2s}.gd-dots i.on{width:16px;background:#F2B705}
+.gd-card h3{font-family:var(--fd,Impact,sans-serif);font-weight:400;font-size:17px;line-height:1.12;margin:2px 0 0;color:#FFF7E6}
+.gd-card p{font-size:15.5px;line-height:1.36;margin:10px 0 11px;font-weight:500;color:#E9E1D0}
 .gd-card kbd{font-family:var(--fd,Impact,sans-serif);font-size:12px;line-height:1.35;background:#F7EFDF;color:#0E1014;border-radius:5px;padding:2px 6px 1px;box-shadow:0 2px 0 #9b927f;margin:0 1px;white-space:nowrap;display:inline-block;vertical-align:1px}
 .gd-card .tb{display:inline-block;font-family:var(--fd,Impact,sans-serif);font-size:11.5px;line-height:1.35;background:#F2B705;color:#0E1014;border-radius:999px;padding:2px 8px 1px;white-space:nowrap;vertical-align:1px}
 .gd-card .tg{display:inline-block;font-family:var(--fd,Impact,sans-serif);font-size:11.5px;line-height:1.35;background:rgba(12,14,18,.9);color:#F7EFDF;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:1px 8px 0;white-space:nowrap;vertical-align:1px}
 .gd-row{display:flex;gap:8px;align-items:center}
-.gd-row button{border:none;cursor:pointer;min-height:44px;border-radius:11px;font:inherit}
-.gd-next{margin-left:auto;font-family:var(--fd,Impact,sans-serif)!important;font-size:15px!important;background:#F2B705;color:#0E1014;padding:10px 18px 9px}
+.gd-row button{border:none;cursor:pointer;min-height:44px;border-radius:999px;font:inherit}
+.gd-next{margin-left:auto;font-family:var(--fd,Impact,sans-serif)!important;font-size:14px!important;background:#F2B705;color:#12151c;padding:10px 20px 9px}
 .gd-prev{background:rgba(255,255,255,.1);color:#F7EFDF;font-weight:700!important;font-size:15px!important;padding:10px 14px}
-.gd-skip{background:none!important;color:#BDB5A6;font-weight:700!important;font-size:14px!important;text-decoration:underline;padding:8px 2px!important;min-height:0!important}
+.gd-skip{background:none!important;color:#BDB5A6;font-weight:700!important;font-size:14px!important;padding:8px 4px!important}
 .gd-bar{position:absolute;left:16px;right:16px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}.gd-bar i{display:block;height:100%;background:#F2B705;transform-origin:0 50%;animation:gdBar linear forwards}
 @keyframes gdBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.gd-arr{position:absolute;width:16px;height:16px;background:#1d2029;border:1.5px solid rgba(242,183,5,.6);transform:rotate(45deg);box-sizing:border-box}
+.gd-arr{position:absolute;width:14px;height:14px;background:rgba(16,19,26,.94);border:0;border-radius:3px;transform:rotate(45deg);box-sizing:border-box}
 .gd-keys{display:flex;align-items:flex-end;gap:14px;margin:4px 0 12px}
 .gd-wasd{display:grid;grid-template-columns:repeat(3,30px);gap:4px}.gd-wasd kbd{display:grid!important;place-items:center;height:28px;padding:0!important;font-size:14px!important}.gd-wasd kbd:nth-child(1){grid-column:2;grid-row:1}.gd-wasd kbd:nth-child(2){grid-column:1;grid-row:2}.gd-wasd kbd:nth-child(3){grid-column:2;grid-row:2}.gd-wasd kbd:nth-child(4){grid-column:3;grid-row:2}
 .gd-shift kbd{height:28px;display:grid!important;place-items:center;padding:0 10px!important;font-size:12px!important}
@@ -56,22 +57,23 @@ const fmt = s => s.replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>').replace(/\{([^}]+)\
 
 /* ---- every tip. ctx: where it may show (play = walking about in the game). when: the moment it is for.
    Tours (tour:true) darken the screen and wait for NEXT; the others are small cards that go by themselves. */
+const IC = { phone: 'phone', camera: 'camera', gist: 'phone', map: 'map', jail: 'shield', wanted: 'shield', fight: 'fist', drive: 'car', skate: 'walk', board: 'walk', ride: 'key', job: 'box', gps: 'map', weapon: 'fist', shop: 'bag', inside: 'door', farm: 'leaf', farm_yard: 'leaf', farm_lorry: 'key', farm_water: 'drop', moves: 'walk' };   // the card's icon (src/pins.js)
 const TIPS = [
   { id: 'welcome', tour: true, ctx: 'play', when: (s, g) => s.mode === 'walk' && g.played > 2.5,
     steps: [
-      { t: 'Welcome to Mushin!', vis: 'move', k: 'Walk with [W] [A] [S] [D]. Hold [Shift] to run. Move your mouse to look around.',
-        m: 'Put your left thumb on the left side and drag to walk. Push far to run. Swipe on the right side to look around.', posM: 'top' },
-      { t: 'The E button', k: 'When a yellow sign like this shows, press [E]. It opens doors, starts cars and okada, buys things and talks to people.',
-        m: 'When the yellow {E} button shows, tap it. It opens doors, starts cars and okada, buys things and talks to people.', atK: '#prompt', atM: '#tE|#prompt' },
-      { t: 'Your map', at: '#mmWrap', k: 'Click the map or press [M] to see all of Lagos. Pick any place and press SET GPS: a red line shows you the way.',
-        m: 'Tap the map to see all of Lagos. Pick any place and tap SET GPS: a red line shows you the way.' },
-      { t: 'Your phone', at: '#phoneBtn', k: 'Click here or press [P]. Book a ride, find work, call people, snap photos and see the Gist. A red number here means something new.',
-        m: 'Tap here for your phone. Book a ride, find work, call people, snap photos and see the Gist. A red number here means something new.' },
-      { t: 'Your bag', at: '#bagBtn', k: 'Click here or press [B]. Get cash at an ATM or a POS, then spray it, give it or pay it back in. Robbers can take only the cash in your hand.',
-        m: 'Tap here for your bag. Get cash at an ATM or a POS, then spray it, give it or pay it back in. Robbers can take only the cash in your hand.' },
-      { t: 'Your money', at: '#cash', k: 'This is your money. Open Work and earn on your phone to make more. Spend it on rides, cars, the hotel and the market.' },
-      { t: 'Settings and tips', at: '#setBtn', k: 'Graphics, sound and all the keys are here. You can also see these tips again from here.',
-        m: 'Graphics, sound and moving your buttons are here. You can also see these tips again from here.', last: "OYA, LET'S GO!" },
+      { t: 'Welcome to Mushin!', ic: 'walk', vis: 'move', k: '[W] [A] [S] [D] to walk, hold [Shift] to run. Move the mouse to look around.',
+        m: 'Left thumb: drag to walk, push far to run. Right side: swipe to look around.', posM: 'top' },
+      { t: 'The E button', ic: 'door', k: 'When a sign like this shows, press [E]: open doors, start cars, buy things, talk to people.',
+        m: 'When the {E} button shows, tap it: open doors, start cars, buy things, talk to people.', atK: '#prompt', atM: '#tE|#prompt' },
+      { t: 'Your map', ic: 'map', at: '#mmWrap', k: 'Click it or press [M]. Pick a place, press SET GPS, then follow the red line.',
+        m: 'Tap it to see all of Lagos. Pick a place, tap SET GPS, then follow the red line.' },
+      { t: 'Your phone', ic: 'phone', at: '#phoneBtn', k: 'Click it or press [P]: rides, work, calls, photos and Gist. A red number means something new.',
+        m: 'Tap it for rides, work, calls, photos and Gist. A red number means something new.' },
+      { t: 'Your bag', ic: 'bag', at: '#bagBtn', k: 'Click it or press [B]. Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.',
+        m: 'Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.' },
+      { t: 'Your money', ic: 'cash', at: '#cash', k: 'Open Work and earn on your phone to make more. Spend it on rides, cars, houses and food.' },
+      { t: 'Settings and tips', ic: 'gear', at: '#setBtn', k: 'Graphics, sound, all the keys, and these tips again.',
+        m: 'Graphics, sound, your buttons, and these tips again.', last: "OYA, LET'S GO!" },
     ] },
   { id: 'phone', tour: true, ctx: 'phone', when: s => s.phoneHome,
     steps: [
@@ -112,8 +114,8 @@ const TIPS = [
     m: 'He sells weapons. Buy what you fit afford, then tap the weapon name under your money to change.' },
   { id: 'inside', ctx: 'play', when: s => s.mode === 'interior' && !s.jail, t: 'Inside', k: 'Walk to things and press [E] when the sign shows: bed, TV, kitchen, wardrobe and more. Go back to the door and press [E] to go outside.',
     m: 'Walk to things and tap {E} when it shows: bed, TV, kitchen, wardrobe and more. Go back to the door and tap {E} to go outside.' },
-  { id: 'dance', ctx: 'play', when: s => s.danceSt, at: '#dnBtn', t: 'Dance Street', k: 'Go to the front of the stage and press [E] to dance for the people. Tap the arrows on the beat, win fans, win new dance moves. Your moves are here, or press [V].',
-    m: 'Go to the front of the stage and tap {E} to dance for the people. Tap the arrows on the beat, win fans, win new dance moves. Your moves are here.' },
+  { id: 'dance', ctx: 'play', when: s => s.danceSt, t: 'Dance Street', k: 'Go to the front of the stage and press [E] to dance. Tap the arrows on the beat and win fans.',
+    m: 'Go to the front of the stage and tap {E} to dance. Tap the arrows on the beat and win fans.' },
   { id: 'farm', ctx: 'play', when: s => s.farmGate, t: 'Farm Settlement', k: 'Anybody fit farm! Talk to the farm officer by the gate (press [E]) and collect your free farm: land, a cow and three hens.',
     m: 'Anybody fit farm! Talk to the farm officer by the gate (tap {E}) and collect your free farm: land, a cow and three hens.' },
   { id: 'farm_yard', ctx: 'play', t: 'Your farm', k: 'Your cow eats the grass in the pen and your hens eat grain. Water the bare grass ([E]) so it grows back, throw grain at the coop. Fed animals leave milk and eggs on the ground: walk over them to pick. No food for 2 minutes and they get thin; 2:20 and they die!',
@@ -176,14 +178,13 @@ export function createGuide(api) {
     makeGhosts(st);
     const title = typeof st.t === 'function' ? st.t(api.state()) : st.t;
     card.innerHTML = '';
-    const top = el('div', 'gd-top'); top.append(el('span', 'gd-tag', tour ? (tip.id === 'welcome' ? 'HOW TO PLAY' : 'YOUR PHONE') : 'TIP'));
-    if (n > 1) { top.append(el('span', 'gd-step', `${G.step + 1} / ${n}`)); const dots = el('div', 'gd-dots'); for (let i = 0; i < n; i++) dots.append(el('i', i === G.step ? 'on' : '')); top.append(dots); }
-    card.append(top, el('h3', null, title));
+    const top = el('div', 'gd-top'), hd = el('div', 'gd-hd'); top.append(el('span', 'gd-ic', api.icon ? api.icon(st.ic || IC[tip.id] || 'flag') : ''), hd);
+    hd.append(el('span', 'gd-tag', tour ? (tip.id === 'welcome' ? 'How to play' : 'Your phone') : 'Tip'), el('h3', null, title)); card.append(top);
     if (st.vis === 'move' && !touch()) card.append(el('div', 'gd-keys', '<div class="gd-wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div class="gd-shift"><kbd>SHIFT</kbd></div><svg class="gd-mouse" viewBox="0 0 30 44" fill="none" stroke="#F7EFDF" stroke-width="2.2"><rect x="2" y="2" width="26" height="40" rx="13"/><path d="M15 2v14"/><rect x="13" y="8" width="4" height="7" rx="2" fill="#F2B705" stroke="none"/></svg>'));
     card.append(el('p', null, textOf(st)));
     const row = el('div', 'gd-row');
     if (tour) {
-      const skip = el('button', 'gd-skip', 'Skip'); skip.type = 'button'; skip.onclick = () => finish(true); row.append(skip);
+      const skip = el('button', 'gd-skip', 'Skip'); skip.type = 'button'; skip.onclick = () => finish(true); row.append(skip); { const dots = el('div', 'gd-dots'); for (let i = 0; i < n; i++) dots.append(el('i', i === G.step ? 'on' : '')); row.append(dots); }
       if (G.step > 0) { const pv = el('button', 'gd-prev', 'Back'); pv.type = 'button'; pv.onclick = () => go(-1); row.append(pv); }
       const nx = el('button', 'gd-next', G.step === n - 1 ? (st.last || 'GOT IT') : 'NEXT'); nx.type = 'button'; nx.onclick = () => go(1); row.append(nx);
     } else {

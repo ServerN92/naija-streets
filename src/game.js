@@ -13,59 +13,59 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=dff2e050da';
-import * as C2 from './char2.js?v=dff2e050da';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=dff2e050da';
-import { createPhone } from './phone.js?v=dff2e050da';
-import { createGuide } from './guide.js?v=dff2e050da';
+import * as CLOCK from './clock.js?v=c4a0429078';
+import * as C2 from './char2.js?v=c4a0429078';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=c4a0429078';
+import { createPhone } from './phone.js?v=c4a0429078';
+import { createGuide } from './guide.js?v=c4a0429078'; import * as PIN from './pins.js?v=c4a0429078';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=dff2e050da';
-import { createHair } from './hair.js?v=dff2e050da';
-import { createFaces } from './face.js?v=dff2e050da';
-import { createHome } from './home.js?v=dff2e050da';
-import * as INTERIOR from './interior.js?v=dff2e050da';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=dff2e050da';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=dff2e050da';
-import { STAND, createDealer } from './dealer.js?v=dff2e050da';
-import { createMega } from './mega.js?v=dff2e050da';
-import { createFans } from './fans.js?v=dff2e050da';
-import { createGrad, drawCap } from './grad.js?v=dff2e050da';
-import { createTidy } from './tidy.js?v=dff2e050da'; import { createServicesApp } from './services.js?v=dff2e050da'; import { createCraftApp } from './craft.js?v=dff2e050da';
-import * as RESTOX from './resto.js?v=dff2e050da';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=dff2e050da';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=dff2e050da';
-import { createTailor } from './tailor.js?v=dff2e050da';
-import * as BATHX from './bath.js?v=dff2e050da';
+import { createFootball } from './football.js?v=c4a0429078';
+import { createHair } from './hair.js?v=c4a0429078';
+import { createFaces } from './face.js?v=c4a0429078';
+import { createHome } from './home.js?v=c4a0429078';
+import * as INTERIOR from './interior.js?v=c4a0429078';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=c4a0429078';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=c4a0429078';
+import { STAND, createDealer } from './dealer.js?v=c4a0429078';
+import { createMega } from './mega.js?v=c4a0429078';
+import { createFans } from './fans.js?v=c4a0429078';
+import { createGrad, drawCap } from './grad.js?v=c4a0429078';
+import { createTidy } from './tidy.js?v=c4a0429078'; import { createServicesApp } from './services.js?v=c4a0429078'; import { createCraftApp } from './craft.js?v=c4a0429078';
+import * as RESTOX from './resto.js?v=c4a0429078';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=c4a0429078';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=c4a0429078';
+import { createTailor } from './tailor.js?v=c4a0429078';
+import * as BATHX from './bath.js?v=c4a0429078';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=dff2e050da';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=dff2e050da';
-import { createWorkRooms } from './work.js?v=dff2e050da';
-import { createHomeRooms } from './homes.js?v=dff2e050da';
-import { createLounge, LOUNGE } from './lounge.js?v=dff2e050da';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=dff2e050da';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=dff2e050da';
-import { createDance } from './dance.js?v=dff2e050da';
-import { createSecret } from './secret.js?v=dff2e050da';
-import { createSeller } from './seller.js?v=dff2e050da';
-import { createBag } from './bag.js?v=dff2e050da';
-import { createFarm } from './farm.js?v=dff2e050da';
-import { createCrops } from './farmcrops.js?v=dff2e050da'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=dff2e050da'; import { createFarmBody } from './farmbody.js?v=dff2e050da';
-import { createAnimals } from './animals.js?v=dff2e050da';
-import { createNature } from './nature.js?v=dff2e050da';
-import { createBusiness } from './business.js?v=dff2e050da';
-import { createOnline } from './online.js?v=dff2e050da';
-import { createPolice } from './police.js?v=dff2e050da';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=dff2e050da';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=dff2e050da';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=dff2e050da';
-import { createHomeLife } from './homelife.js?v=dff2e050da';
-import { createShisha } from './shisha.js?v=dff2e050da';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=c4a0429078';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=c4a0429078';
+import { createWorkRooms } from './work.js?v=c4a0429078';
+import { createHomeRooms } from './homes.js?v=c4a0429078';
+import { createLounge, LOUNGE } from './lounge.js?v=c4a0429078';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=c4a0429078';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=c4a0429078';
+import { createDance } from './dance.js?v=c4a0429078';
+import { createSecret } from './secret.js?v=c4a0429078';
+import { createSeller } from './seller.js?v=c4a0429078';
+import { createBag } from './bag.js?v=c4a0429078';
+import { createFarm } from './farm.js?v=c4a0429078';
+import { createCrops } from './farmcrops.js?v=c4a0429078'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=c4a0429078'; import { createFarmBody } from './farmbody.js?v=c4a0429078';
+import { createAnimals } from './animals.js?v=c4a0429078';
+import { createNature } from './nature.js?v=c4a0429078';
+import { createBusiness } from './business.js?v=c4a0429078';
+import { createOnline } from './online.js?v=c4a0429078';
+import { createPolice } from './police.js?v=c4a0429078';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c4a0429078';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c4a0429078';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=c4a0429078';
+import { createHomeLife } from './homelife.js?v=c4a0429078';
+import { createShisha } from './shisha.js?v=c4a0429078';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='dff2e050da';
-import { createWetBridge } from './wet.js?v=dff2e050da';
-import { createJets } from './jets.js?v=dff2e050da';
+const BUILD='c4a0429078';
+import { createWetBridge } from './wet.js?v=c4a0429078';
+import { createJets } from './jets.js?v=c4a0429078';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -101,6 +101,43 @@ const isTouch = matchMedia('(pointer: coarse)').matches || matchMedia('(any-poin
 const DPR = Math.min(window.devicePixelRatio||1, 3);
 const IOS=/iP(hone|ad|od)/.test(navigator.platform)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);   // Safari on iPhone/iPad: the tightest memory of all
 
+// the iPhone edition (/iphone/): the same Lagos, drawn lighter. Everything it does differently asks for IPH; no other phone or computer is touched
+const IPH=!!window.NS_IPHONE;
+if(IPH){ const C=THREE.ShaderChunk, sw=(k,a,b)=>{ if(C[k].includes(a)) C[k]=C[k].replace(a,b); else console.warn('iphone shader',k); };
+  // most of Lagos is dull (walls, ground, cloth): only the shiny things work out a reflection for every pixel, the rest take the light of the sky
+  sw('lights_physical_pars_fragment','reflectedLight.directSpecular += irradiance * BRDF_GGX(','if( material.roughness < .6 ) reflectedLight.directSpecular += irradiance * BRDF_GGX(');
+  sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
+if(IPH) Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
+const THIN=IPH?import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; }):null;
+// fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
+async function thin(geo,tris,err=.02){ const MS=THIN&&await THIN, I=geo.index, P=geo.attributes.position; if(!MS||!I||I.count<tris*3.6||!(P.array instanceof Float32Array)||P.isInterleavedBufferAttribute) return geo;
+  try{ const [r]=MS.simplify(I.array instanceof Uint32Array?I.array:Uint32Array.from(I.array),P.array,3,tris*3,err); if(r.length>=90&&r.length<I.count) geo.setIndex(new THREE.BufferAttribute(P.count<65536?Uint16Array.from(r):Uint32Array.from(r),1)); }catch(e){ console.warn('thin',e); } return geo; }
+// only the points the triangles still use (after thinning most are left over)
+function keepUsed(g){ const I=g.index, P=g.attributes.position; if(!I||!P||g.morphAttributes.position||Object.values(g.attributes).some(a=>a.isInterleavedBufferAttribute||a.array.length<a.count*a.itemSize)) return g; const ix=I.array, map=new Int32Array(P.count).fill(-1); let n=0; for(const v of ix) if(map[v]<0) map[v]=n++; if(n>P.count*.9) return g;
+  const old=g.attributes, out={}; for(const k in old){ const a=old[k], z=a.itemSize, A=a.array, B=new A.constructor(n*z); for(let v=0;v<map.length;v++){ const m=map[v]; if(m>=0) for(let j=0;j<z;j++) B[m*z+j]=A[v*z+j]; } out[k]=new THREE.BufferAttribute(B,z,a.normalized); }
+  const J=n<65536?new Uint16Array(ix.length):new Uint32Array(ix.length); for(let i=0;i<ix.length;i++) J[i]=map[ix[i]]; g.dispose(); for(const k in out) g.setAttribute(k,out[k]); g.setIndex(new THREE.BufferAttribute(J,1)); return g; }
+// the thinning itself runs beside the game (src/slim.js), so no frame waits for it; one job at a time
+const SLIM={w:null,ok:false,busy:false,cb:null,id:0};
+if(IPH) try{ const w=new Worker(new URL('./slim.js?v=c4a0429078',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+function slimAsk(jobs,cb){ SLIM.busy=true; SLIM.cb=cb; SLIM.w.postMessage({jobs},jobs.map(j=>j.ix.buffer).concat(jobs.map(j=>j.pos.buffer)).filter((b,k,L)=>L.indexOf(b)===k)); }
+// one kind of car, once its wheels have been found on the full shape (when the first one comes near): the body, the wheels and the parked copy
+function slimCar(){ for(const k in MODELS){ const M=MODELS[k]; if(!M||M.slim!==1||!M.geo||!M.geo.index||(WHEEL[k]&&!SPLIT[k])) continue; M.slim=2; const S=SPLIT[k], all=M.geo.index.count/3, kept=M.geo.attributes, L=S?[[S.body,.003],...(S.steer?[[S.steer,.001]]:[]),...S.wheels.map(w=>[w.geo,.001])]:[]; L.push([M.geo,.003]);
+    const go=L.map(([g,err])=>{ const t=g.index.count/3, n=Math.max(60,Math.floor(t*Math.min(1,8000/all))); return n<t*.9&&g.attributes.position.array instanceof Float32Array&&g.attributes.position.array.length>=g.attributes.position.count*3?{g,n,err}:null; }).filter(Boolean); const P=new Map(), cp=a=>{ let c=P.get(a); if(!c) P.set(a,c=a.slice()); return c; };
+    const put=out=>{ go.forEach((j,q)=>{ if(out[q]&&out[q].length>=30) j.g._cut=out[q]; }); for(const [g] of L) g.dispose();   // (they share their points: all of them let go before any gets its own)
+      const Q=L.map(q=>q[0]), step=()=>{ const g=Q.shift(); if(!g){ for(const a in kept) kept[a]._keep=false; return; } if(g._cut){ g.setIndex(new THREE.BufferAttribute(g._cut,1)); g._cut=null; } keepUsed(g); setTimeout(step,30); }; step(); };
+    if(go.length) slimAsk(go.map(j=>({ix:Uint32Array.from(j.g.index.array),pos:cp(j.g.attributes.position.array),n:j.n,err:j.err})),put); else put([]); return true; } return false; }
+// what stands in view and is still heavy (your own body, a district's joined pieces) is thinned in place, one piece at a time while you play
+function thinSeen(root){ let best=null, n=4000; root.traverseVisible(o=>{ const g=o.geometry; if(!o.isMesh||!g||!g.index||g.groups.length||(g._thin===g.index&&g._thin)) return; const t=g.index.count/3; if(t<=n||g.drawRange.start||g.drawRange.count<g.index.count||!g.attributes.position||g.attributes.position.count<9) return; if([].concat(o.material).some(m=>m.alphaTest||m.transparent||m.alphaHash)) return; n=t; best=o; });
+  if(!best) return false; const g=best.geometry, I=g.index, P=g.attributes.position; g._thin=I; if(I.array.length!==I.count) return true;
+  const raw=P.array instanceof Float32Array&&!P.isInterleavedBufferAttribute, V=raw?P.array.slice():new Float32Array(P.count*3); if(!raw) for(let i=0;i<P.count;i++){ V[i*3]=P.getX(i); V[i*3+1]=P.getY(i); V[i*3+2]=P.getZ(i); } if(V.length<P.count*3) return true;
+  const sk=best.isSkinnedMesh; slimAsk([{ix:Uint32Array.from(I.array),pos:V,n:Math.floor(n*(sk?.42:.4)),err:sk?.0012:.012,opt:sk?[]:['ErrorAbsolute']}],([r])=>{ if(!r||g.index!==I||g._thin!==I||I.array.length!==I.count) return;   // (the clothes changed meanwhile: leave it)
+    if(r.length>=90&&r.length<I.count*.9){ I.array.fill(0); I.array.set(r); I.needsUpdate=true; g.setDrawRange(0,r.length); } }); return true; }
+if(IPH){ const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
+// bump, shade and shine pictures are left out: on a phone's screen they are heat and memory, not something you see. (The cars whose paint is found through their shine picture keep it.)
+const PAINTSHINE=/^(sedan2|okada2|bluecar2|benz2|v_accord|v_v190|v_rolls)/;
+function plainMat(m){ if(!IPH||!m||!m.isMeshStandardMaterial||m._plain) return; m._plain=true; const off=k=>{ const t=m[k]; if(!t) return; m[k]=null; const im=t.image; if(im&&!t.isCompressedTexture){ if(im.close) try{ im.close(); }catch(e){} } else if(t.isCompressedTexture) t.mipmaps=[]; };
+  off('normalMap'); off('bumpMap'); off('aoMap'); if(PAINTSHINE.test(m.name)) return; if(m.roughnessMap||m.metalnessMap){ const same=m.map&&(m.map===m.roughnessMap||m.map===m.metalnessMap); if(m.metalnessMap) m.metalness=Math.min(m.metalness,.1); if(m.roughnessMap) m.roughness=Math.min(m.roughness,.8); if(same){ m.roughnessMap=m.metalnessMap=null; } else { const r=m.roughnessMap; off('metalnessMap'); if(m.roughnessMap===r) m.roughnessMap=null; } } }
+
 /* ================= renderer ================= */
 // quality presets. pr = target pixel ratio (dynamic resolution may lower it to keep 60 fps)
 const QUAL={
@@ -128,9 +165,10 @@ try{ if(localStorage.getItem('naija-eco')!=='2'){ if(!LIFE_NEW) for(const k of [
 const FARM_BACK=(()=>{ try{ if(localStorage.getItem('naija-start2')) return false; localStorage.setItem('naija-start2','1'); const f=JSON.parse(localStorage.getItem('naija-farm')||'null'); localStorage.removeItem('naija-farm'); return !!(f&&f.got); }catch(e){ return false; } })();
 // this phone's own number: spreads players over the rooming houses and the farm yards (so new players are not all in one place)
 const RID=(()=>{ try{ let r=+localStorage.getItem('naija-rid'); if(!(r>0)){ r=1+Math.floor(Math.random()*1e9); localStorage.setItem('naija-rid',String(r)); } return r; }catch(e){ return 1+Math.floor(Math.random()*1e9); } })();
-if(!QUAL[qKey]) qKey=isTouch?(GPU_TIER==='high'?'medium':'low'):GPU_TIER; const Q=QUAL[qKey];   // a phone starts on Low (Medium on the strongest chips): heat and battery come first
+if(IPH) qKey='low'; if(!QUAL[qKey]) qKey=isTouch?(GPU_TIER==='high'?'medium':'low'):GPU_TIER; const Q=QUAL[qKey];   // a phone starts on Low (Medium on the strongest chips): heat and battery come first
 if(isTouch&&Q===QUAL.low){ Object.assign(Q,{px:1.0e6,npc:6,npcR:26,peds:14,cars:18,draw:190,lod0:38}); }
 if(IOS){ Q.px=Math.min(Q.px,0.9e6); Q.tex=Math.min(Q.tex,512); }
+if(IPH) Object.assign(Q,{px:.8e6,draw:170,lod0:28,peds:12,cars:14,npc:5,npcR:22,tex:512,aniso:2});
 // Safari kills a tab that runs out of memory and opens it again. If the last start on this phone never reached two minutes
 // in Lagos, this start is lighter still (smaller pictures, fewer people and cars, a nearer horizon) instead of dying again.
 const BOOT=(()=>{ try{ const k='naija-boot', v=JSON.parse(localStorage.getItem(k)||'null'), t=Date.now(), n=v&&t-v.t<15*60e3?v.n:0; localStorage.setItem(k,JSON.stringify({t,n:n+1})); return n; }catch(e){ return 0; } })();
@@ -139,9 +177,10 @@ const LOWMEM=(IOS&&Math.max(screen.width,screen.height)<=667)||(+navigator.devic
 // 'naija-live' beats while you play. Still there at the next start = the phone closed the page by itself: go straight back in, where you
 // stopped (AUTO). And if it died before your eyes (not while you were in another app), this phone plays in light mode for three days.
 const AUTO=(()=>{ const o={go:false,light:false}; if(!isTouch) return o; try{ const now=Date.now(), L=JSON.parse(localStorage.getItem('naija-live')||'null'); localStorage.removeItem('naija-live');
-  if(L&&now-L.t<30*60e3){ o.go=BOOT<3&&!!PROFILE; if(!L.h&&!L.c) localStorage.setItem('naija-light',String(now)); } o.light=now-(+localStorage.getItem('naija-light')||0)<3*864e5; }catch(e){} return o; })();
+  if(L&&now-L.t<30*60e3){ o.go=BOOT<3&&!!PROFILE; if(!L.h&&!L.c){ localStorage.setItem('naija-light',String(now)); if(L.m!==undefined){ const C=JSON.parse(localStorage.getItem('naija-closed')||'[]'); C.unshift({t:L.t,m:L.m,p:String(L.p||'').slice(0,40),e:IPH?1:0}); localStorage.setItem('naija-closed',JSON.stringify(C.slice(0,5))); } } } o.light=now-(+localStorage.getItem('naija-light')||0)<3*864e5; }catch(e){} return o; })();
 let pageGone=false; addEventListener('pageshow',()=>{ pageGone=false; });   // (leaving on purpose: 'hidden' comes after 'pagehide' and must not write the mark again)
-const liveBeat=(h,c)=>{ if(isTouch&&GAME_ON&&!pageGone) try{ localStorage.setItem('naija-live',JSON.stringify({t:Date.now(),h:h?1:0,c:c?1:0})); }catch(e){} };
+const liveBeat=(h,c)=>{ if(isTouch&&GAME_ON&&!pageGone) try{ localStorage.setItem('naija-live',JSON.stringify({t:Date.now(),h:h?1:0,c:c?1:0,...(IOS?{m:Math.round((Date.now()-liveBeat.t0)/6e4),p:liveBeat.at?liveBeat.at():''}:{})})); }catch(e){} };
+liveBeat.t0=Date.now();
 const SAFE=isTouch&&(BOOT>=1||LOWMEM||AUTO.light);
 if(SAFE) Object.assign(Q,{px:Math.min(Q.px,.6e6),prMin:.5,prTop:Math.min(Q.prTop||Q.pr,1),pr:Math.min(Q.pr,1),tex:256,npc:3,npcR:20,peds:8,cars:8,draw:150,spots:8});
 addEventListener('pagehide',()=>{ pageGone=true; try{ localStorage.removeItem('naija-boot'); if(!ctxLost) localStorage.removeItem('naija-live'); }catch(e){} });   // leaving on purpose is not a crash   // iPhones: a few less pixels and smaller painted textures, for the heat and the memory   // phones on Low: a little fewer pixels, real bodies and cars than a laptop on Low
@@ -189,6 +228,15 @@ scene.fog = new THREE.FogExp2(0xe0a77c, 0.0019);
 const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.3, 9000);
 // build a new thing's shaders ahead of showing it (in the background where the browser can): a new district, person or
 // car no longer freezes the game for a moment the first time it comes on screen
+// iPhone edition: a drawing program the phone has not built yet (a new kind of surface coming into view) used to stop the whole game while
+// it was built, 60 to 600 ms each time. Now it is built beside the game, and the thing is drawn from the moment its program is ready.
+const SOON={q:[],n:0};
+if(IPH){ const draw=renderer.renderBufferDirect;
+  const kindOf=(m,o,g)=>(o.isInstancedMesh?1:0)|(o.instanceColor?2:0)|(o.isSkinnedMesh?4:0)|(g.morphAttributes.position?8:0)|(g.attributes.color?g.attributes.color.itemSize===4?16:32:0)|(g.attributes.tangent?64:0)|(m.map?128:0)|(m.emissiveMap?256:0)|(m.alphaTest>0?512:0)|(m.transparent?1024:0)|(m.vertexColors?2048:0)|(m.normalMap?4096:0)|(m.side<<13)|(m.roughnessMap?32768:0);
+  renderer.renderBufferDirect=function(cam,sc,geo,mat,ob,gr){ if(GAME_ON&&sc&&sc.isScene&&ob.parent&&!mat.isShaderMaterial&&renderer.getRenderTarget()===null){ const k=kindOf(mat,ob,geo); let R=mat._rd; if(!R) R=mat._rd=new Map(); const st=R.get(k); if(st!==2){ if(st===undefined){ R.set(k,1); SOON.q.push({mat,ob,cam,sc,k,p:null,t:performance.now()}); } return; } }
+    return draw.call(this,cam,sc,geo,mat,ob,gr); };
+  SOON.tick=()=>{ const Q=SOON.q; let k=0, made=0; const now=performance.now(); for(const e of Q){ if(!e.p&&made<3){ made++; try{ renderer.compile({traverse(f){ f(e.ob); },traverseVisible(){}},e.cam,e.sc); e.p=renderer.properties.get(e.mat).currentProgram||1; }catch(x){ e.p=1; } SOON.n++; }
+      if(e.p&&(e.p===1||e.p.isReady()||now-e.t>5000)) e.mat._rd.set(e.k,2); else Q[k++]=e; } Q.length=k; }; }
 const precompile=o=>{ try{ return renderer.compileAsync?renderer.compileAsync(o,camera,scene).catch(()=>{}):Promise.resolve(); }catch(e){ return Promise.resolve(); } };
 camera.layers.enable(1);
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -536,7 +584,7 @@ if(isTouch){ DRACO.setWorkerLimit(2); KTX2.setWorkerLimit(2); let q1=0, q2=0; se
 // cannot hold that: iPhones kill the page and reload it, every phone runs hot. So every texture a model brings is shrunk
 // as it arrives, to a size the quality level can afford (phones 1024, desktop 2048 on Medium, untouched on High). The
 // shrinking only touches the pictures: the model's parts, names and positions stay exactly as exported.
-const TEXCAP=SAFE?256:IOS?512:Q===QUAL.low?1024:Q===QUAL.medium?2048:0;   // iPhones: 512 (their tabs are killed past ~1.5 GB, pictures included)
+const TEXCAP=SAFE?256:IPH?384:IOS?512:Q===QUAL.low?1024:Q===QUAL.medium?2048:0;   // iPhones: 512 (their tabs are killed past ~1.5 GB, pictures included)
 const TEXKEYS=['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','alphaMap','specularMap','bumpMap','transmissionMap','thicknessMap','sheenColorMap','clearcoatMap'];
 // once a model's picture is on the graphics chip, the page's own copy is dead weight (Safari keeps every decoded picture
 // in the tab's memory as well): let it go. Model pictures never change after loading, so nothing needs it back.
@@ -595,8 +643,8 @@ if(isTouch) GLL.register(P=>{ const li=P.loadImageSource; if(!li) return {name:'
   P.loadImageSource=function(i,l){ return (n<3?(n++,Promise.resolve()):new Promise(f=>line.push(f))).then(()=>li.call(P,i,l)).then(t=>{ try{ smallPic(t); }catch(e){} return t; }).finally(free); }; return {name:'NS_small'}; });
 function smallPic(t){ if(!TEXCAP||!t||t.isCompressedTexture||!(t.image instanceof HTMLImageElement)) return; const im=t.image, w=im.naturalWidth, h=im.naturalHeight; if(!(w>TEXCAP||h>TEXCAP)) return;
   const k=TEXCAP/Math.max(w,h), [c,g]=cv(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k))); g.imageSmoothingQuality='high'; g.drawImage(im,0,0,c.width,c.height); t.source.data=c; im.removeAttribute('src'); c._own=1; }
-function capTextures(root){ if(!TEXCAP||!root) return root; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) capTexture(m[k],k); } }); return root; }
-async function capTexturesA(root){ if(!TEXCAP||!root) return; const ts=[]; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) ts.push([m[k],k]); } });
+function capTextures(root){ if(IPH&&root) root.traverse(o=>{ if(o.isMesh) for(const m of [].concat(o.material)) plainMat(m); }); if(!TEXCAP||!root) return root; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) capTexture(m[k],k); } }); return root; }
+async function capTexturesA(root){ if(IPH&&root) root.traverse(o=>{ if(o.isMesh) for(const m of [].concat(o.material)) plainMat(m); }); if(!TEXCAP||!root) return; const ts=[]; root.traverse(o=>{ if(!o.isMesh) return; for(const m of (Array.isArray(o.material)?o.material:[o.material])){ if(!m) continue; for(const k of TEXKEYS) if(m[k]) ts.push([m[k],k]); } });
   let t0=performance.now(); for(const [t,k] of ts){ capTexture(t,k); if(performance.now()-t0>6){ await new Promise(f=>setTimeout(f,0)); t0=performance.now(); } } }
 // once a model is built, its loader's caches (every raw buffer of the file, kept for nothing) are let go
 const freeParser=g=>{ const P=g&&g.parser; if(!P) return; try{ if(P.cache&&P.cache.removeAll) P.cache.removeAll(); const B=P.extensions&&P.extensions.KHR_binary_glTF; if(B) B.body=null; }catch(e){} g.parser=null; };
@@ -724,6 +772,7 @@ const loadModelEntry=async([key,[file,front,size,lod]])=>{
     const bld=front==='h'; mat.side=bld&&li>0?THREE.FrontSide:THREE.DoubleSide; mat.roughness=bld?.9:(front==='tl'?.6:.55); mat.metalness=bld?0:(front==='tl'?.3:.15);
     if(li===0) Object.assign(out,{geo,mat,W:sz.x,D:sz.z,H:sz.y,cx0:T.cx,cz0:T.cz,sc0:T.sc}); else Object.assign(out,{geo1:geo,mat1:mat}); });
   if(isTouch) for(const g of parsed) g.scene.traverse(o=>{ if(o.isMesh) geoGone(o.geometry); });
+  if(IPH&&front!=='h'&&front!=='tl'){ if(out.geo1){ await thin(out.geo1,2200,.04); keepUsed(out.geo1); } if(out.geo&&out.geo.index){ for(const k in out.geo.attributes) out.geo.attributes[k]._keep=true; out.slim=1; } }   // (the full shape is thinned later, once its wheels are measured: slimCar)
   return [key,out]; };
 const modelJobs=Object.entries(MODEL_FILES).map(loadModelEntry);
 modelJobs.forEach(p=>p.catch(()=>{}));
@@ -2061,7 +2110,7 @@ function setColliders(geos,x,z,ry,{cs=.25,y0=.3,y1=1.7,h=3,out=null}={}){ const 
   return nb; }
 const SETS=[];
 // a set at (x,z) turned ry: loads when you come within `near` metres; `onLoad(set)` adds the extras (people, doors, planes)
-function addSet(name,x,z,ry,{near=900,detailDist=170,lift,onLoad,cut}={}){ if(isTouch) near=Math.min(near,Math.max(detailDist+180,Q.draw*1.8)); if(SAFE) near=Math.min(near,Math.max(detailDist+100,240));   // phones see ~200 m: a district they cannot see is not held in memory
+function addSet(name,x,z,ry,{near=900,detailDist=170,lift,onLoad,cut}={}){ if(isTouch) near=Math.min(near,Math.max(detailDist+180,Q.draw*1.8)); if(SAFE||IPH) near=Math.min(near,Math.max(detailDist+100,240));   // phones see ~200 m: a district they cannot see is not held in memory
   const S={name,x,z,ry,near,detailDist,lift,onLoad,cut,state:0,root:new THREE.Group(),far:null,near_:null,json:null};
   S.root.position.set(x,0,z); S.root.rotation.y=ry; scene.add(S.root); SETS.push(S); return S; }
 // inside a building the player's numbers are the room's own (near 0,0): the town must keep streaming round the door you came in,
@@ -2077,7 +2126,7 @@ function setsUpdate(dt){ const W=worldAt(); if(mode==='interior') dt=0; for(cons
 // Phones: a district far behind you gives back its shapes and pictures (an iPhone tab dies past ~1.5 GB, and walking the
 // whole map used to load every district at once). Its shell stays: the meshes, the materials and whatever its extras did
 // to them (signs hidden, race lights), its walls and its people. Coming back, the shapes and pictures go into the same shell.
-const SET_FREE=isTouch?1.5:0, SET_KEEP=/^set_(raceway|stadium|pitch_)/, SET_EMPTY=new THREE.BufferGeometry();
+const SET_FREE=IPH?1.25:isTouch?1.5:0, SET_KEEP=/^set_(raceway|stadium|pitch_)/, SET_EMPTY=new THREE.BufferGeometry();
 SET_EMPTY.setAttribute('position',new THREE.BufferAttribute(new Float32Array(0),3));
 const setGone=(g,R)=>{ g.scene.traverse(o=>{ if(o.isMesh) geoGone(o.geometry); }); for(const w of R.geos) geoGone(w); };   // the file's own shapes and the pieces they were joined from
 const setMeshes=S=>{ const out=[]; for(const g of [S.far,S.near_]) if(g) g.traverse(o=>{ if(o.isMesh) out.push(o); }); return out; };
@@ -2098,6 +2147,15 @@ const setPt=(S,lx,lz)=>{ const c=Math.cos(S.ry), s=Math.sin(S.ry); return {x:S.x
 // the palm on the airport road's median (the Sketchfab palm from the user's Naija Ground, tools/blender_airroad.py):
 // trunk and leaves in one geometry (two materials), a light copy further away -> CullSet levels
 const PALM={p:null};
+// a picture of a model from 8 sides, taken once by the game itself (what tools/impostor.py does for the city's trees): one card per tree
+function cardOf({geo,mat},N=8,FP=128){ const P=geo.attributes.position; let rad=0, top=0; for(let i=0;i<P.count;i++){ rad=Math.max(rad,Math.hypot(P.getX(i),P.getZ(i))); top=Math.max(top,P.getY(i)); }
+  const W=2*rad*1.02, H=top*1.02, fh=FP*Math.min(2,Math.max(1,Math.round(H/W))), rt=new THREE.WebGLRenderTarget(FP*N,fh,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,colorSpace:THREE.SRGBColorSpace}); rt.texture.anisotropy=Math.min(4,maxAniso);
+  const flat=[].concat(mat).map(m=>new THREE.MeshBasicMaterial({map:m.map,color:m.color,alphaTest:m.alphaTest?.35:0,side:THREE.DoubleSide})), sc=new THREE.Scene(), me=new THREE.Mesh(geo,flat.length>1?flat:flat[0]); me.frustumCulled=false; sc.add(me);   // (its own colours only: the sun is added where it stands)
+  const cam=new THREE.OrthographicCamera(-W/2,W/2,H,0,.1,rad*8), was=renderer.getRenderTarget(), col=renderer.getClearColor(new THREE.Color()), al=renderer.getClearAlpha(), ac=renderer.autoClear;
+  renderer.autoClear=false; renderer.setClearColor(0x3a4a22,0); renderer.setRenderTarget(rt); renderer.clear();
+  for(let k=0;k<N;k++){ const a=k/N*Math.PI*2; cam.position.set(Math.sin(a)*rad*3,0,Math.cos(a)*rad*3); cam.lookAt(0,0,0); rt.viewport.set(k*FP,0,FP,fh); renderer.setRenderTarget(rt); renderer.render(sc,cam); }
+  rt.viewport.set(0,0,FP*N,fh); renderer.setRenderTarget(was); renderer.setClearColor(col,al); renderer.autoClear=ac; for(const m of flat) m.dispose();
+  const q=new THREE.PlaneGeometry(W,H).translate(0,H/2,0); q.computeBoundingSphere(); const M=treeMat({map:rt.texture},N); M.color.setScalar(.66); return {geo:q,mat:M}; }   // (a flat card catches more sun than leaves that shade each other)
 function palmLevels(){ if(PALM.p) return PALM.p;
   const one=n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||4e5; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ g.scene.updateMatrixWorld(true); const geos=[], mats=[];
       g.scene.traverse(o=>{ if(!o.isMesh) return; let w=floatGeo((o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone())); w.applyMatrix4(o.matrixWorld);
@@ -2107,7 +2165,9 @@ function palmLevels(){ if(PALM.p) return PALM.p;
         if(/Leaf/i.test(m.name)){ m.transparent=false; m.alphaTest=.5; m.depthWrite=true; m.side=THREE.DoubleSide; m.alphaToCoverage=false; } else m.side=THREE.FrontSide;
         geos.push(w); mats.push(m); });
       const geo=mergeGeometries(geos,true); geo.computeBoundingSphere(); return {geo,mat:mats}; }); };
-  PALM.p=Promise.all([one('ns_palm'),one('ns_palm_lod1')]).then(([a,b])=>[{geo:a.geo,mat:a.mat,dist:Q.lod0*1.5,shadow:true},{geo:b.geo,mat:b.mat,dist:Q.draw*1.1,shadow:false}]);
+  // iPhone edition: the full palm close by, then one picture of it (the light file is thin on leaves and its trunk has holes)
+  if(IPH) PALM.p=one('ns_palm').then(a=>{ const c=cardOf(a,8,160); return [{geo:a.geo,mat:a.mat,dist:13,shadow:false},{geo:c.geo,mat:c.mat,dist:Q.draw*1.1,shadow:false}]; });
+  else PALM.p=Promise.all([one('ns_palm'),one('ns_palm_lod1')]).then(([a,b])=>[{geo:a.geo,mat:a.mat,dist:Q.lod0*1.5,shadow:true},{geo:b.geo,mat:b.mat,dist:Q.draw*1.1,shadow:false}]);
   PALM.p.catch(()=>{ PALM.p=null; }); return PALM.p; }
 // a Blender model with its own materials (the NAIJA AIR A350): one group, cloned for every copy
 const PLANE={p:null,g:null};
@@ -2367,10 +2427,10 @@ const OJK={   // what age does to each kind of surface
   sign:`vec2 q=vec2(abs(vOn.x)>.5?vOw.z:vOw.x,vOw.y); float st=oN(vec2(q.x*6.,q.y*.8)); diffuseColor.rgb*=.66+.2*oF(q*1.2); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.11,.05),.5*smoothstep(.62,.9,st));`,
   pave:`float a=oF(vOw.xz*.6), b=oN(vOw.xz*7.); vec2 t=vOw.xz*vec2(5.,10.); t.x+=mod(floor(t.y),2.)*.5; vec2 e=abs(fract(t)-.5); float nr=1.-smoothstep(8.,26.,length(vViewPosition)); diffuseColor.rgb=mix(vec3(.36,.335,.31),vec3(.40,.21,.15),step(.6,oH(floor(t/vec2(4.,8.)))))*(.75+.35*oH(floor(t))*nr); diffuseColor.rgb*=1.-.5*nr*smoothstep(.40,.48,max(e.x,e.y*.96)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.135,.072),.2+.55*smoothstep(.35,.75,a*.8+b*.2));`,
   road:`float a=oF(vOw.xz*.35), b=oN(vOw.xz*1.7+4.), g=oN(vOw.xz*26.), nr=1.-smoothstep(10.,30.,length(vViewPosition)); diffuseColor.rgb*=.78+.42*a; diffuseColor.rgb*=1.-.35*smoothstep(.6,.85,b); float zz=abs(vOw.z-OJZ), rt=exp(-pow((zz-.85+.25*(a-.5))*4.,2.)); diffuseColor.rgb*=1.-.26*rt; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.27,.17),.35*smoothstep(.45,.7,oF(vOw.xz*.9+30.)));  float wt=smoothstep(.66,.74,oF(vOw.xz*.42+60.)); diffuseColor.rgb*=1.-.45*wt; vec2 lc=floor(vOw.xz*4.); float lt=oH(lc), la=oH(lc+31.)*6.28; vec2 lf=fract(vOw.xz*4.)-.5; lf=mat2(cos(la),-sin(la),sin(la),cos(la))*lf; if(lt>.984&&max(abs(lf.x)*1.7,abs(lf.y))+.12*g<.24) diffuseColor.rgb=mix(diffuseColor.rgb,lt>.9965?vec3(.42,.42,.40):lt>.991?vec3(.03,.05,.12):vec3(.24,.17,.11),.8);`};
-function ojaMat(m,kinds,rough){ if(!m||m.userData.oja) return; m.userData.oja=true; const old=m.onBeforeCompile, key=m.customProgramCacheKey?m.customProgramCacheKey():''; const body=kinds.map(k=>'{ '+OJK[k].replaceAll('OJZ','('+(OJA?OJA.B.z:-1442).toFixed(1)+')')+' }').join('\n');
+function ojaMat(m,kinds,rough){ if(!m||m.userData.oja) return; m.userData.oja=true; const old=m.onBeforeCompile, key=m.customProgramCacheKey?m.customProgramCacheKey():''; const L=IPH?Object.keys(OJK):kinds, bits=L.reduce((n,k,i)=>n|(kinds.includes(k)?1<<i:0),0), body=L.map((k,i)=>(IPH?`if((uOK&${1<<i})!=0)`:'')+'{ '+OJK[k].replaceAll('OJZ','('+(OJA?OJA.B.z:-1442).toFixed(1)+')')+' }').join('\n');   // (iPhone edition: one drawing program with a switch, not one for every kind of surface)
   m.onBeforeCompile=(sh,r)=>{ if(old) old.call(m,sh,r); sh.vertexShader='varying vec3 vOw; varying vec3 vOn;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vOw=(modelMatrix*vec4(transformed,1.)).xyz; vOn=normalize(mat3(modelMatrix)*normal);');
-    sh.fragmentShader=OJN+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+body); };
-  m.customProgramCacheKey=()=>key+'|oja_'+kinds.join('_'); if(rough) m.roughness=rough; m.metalness=Math.min(m.metalness||0,.1); m.needsUpdate=true; }
+    if(IPH) sh.uniforms.uOK={value:bits}; sh.fragmentShader=(IPH?'uniform int uOK;\n':'')+OJN+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+body); };
+  m.customProgramCacheKey=()=>key+'|oja_'+(IPH?'all':kinds.join('_')); if(rough) m.roughness=rough; m.metalness=Math.min(m.metalness||0,.1); m.needsUpdate=true; }
 const OJ_PAINT=['#e8d3a6','#d8b98a','#bcd0c0','#e2c0a8','#cfd4cc','#e6c980','#c8b8a4'];
 function ojaWorn(S){ const near=o=>{ o.geometry.computeBoundingBox(); return o.geometry.boundingBox; };
   for(const grp of [S.far,S.near_]) if(grp) grp.traverse(o=>{ if(!o.isMesh||Array.isArray(o.material)) return; const m=o.material, n=m.name||'';
@@ -2452,7 +2512,8 @@ function solidsAt(r,solids){ const M=r.M, c=Math.cos(r.ry), s=Math.sin(r.ry);
   for(const [x0,x1,y0,y1,h] of solids){ const lx=((x0+x1)/2-M.cx0)*M.sc0, lz=(-(y0+y1)/2-M.cz0)*M.sc0, hw=(x1-x0)/2*M.sc0*r.sc, hd=(y1-y0)/2*M.sc0*r.sc;
     addOB(r.x+(lx*c+lz*s)*r.sc,r.z+(-lx*s+lz*c)*r.sc,hw,hd,-r.ry,h*r.sc); } }
 // a glowing ring on the ground where you press E to go in
-function doorRing(x,z){ const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,40),new THREE.MeshBasicMaterial({color:0xF2B705,transparent:true,opacity:.7,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.set(x,groundY(x,z)+.04,z); ring.layers.set(1); scene.add(ring); return ring; }
+const DMARK={list:[],t:0};   // every place marked in the street (doorMark, below)
+function doorRing(x,z,kind='door',col='#F2B705'){ return doorMark(x,z,col,null,kind); }
 const DOORS=[];   // places you walk into: {x,z,r,label,act}
 const VENUES={hotels:[],clubs:[],carstand:null};
 if(HOUSES&&SITES.station){ const M=MODELS.station, r=M.marks?placeVenue(SITES.station,'station',[[-12,12,-7,7,9]],{max:1}):placeModelOn(SITES.station,'station','POLICE STATION','#1d3a8a');
@@ -2506,8 +2567,8 @@ const APT={door:{x:0,z:0},front:{x:0,z:0},ry:0};
     for(const sx of [-1.95,1.95]){ const b=new THREE.Mesh(new THREE.BoxGeometry(.14,.5,2),MAT.conc); b.position.set(sx,2.95,1); g.add(b); } }   // cantilever brackets, nothing for the camera to sit in
   const dk=APT.own||1, door=new THREE.Mesh(APT.own?new THREE.BoxGeometry(1.2*dk,2.3*dk,.06):new THREE.BoxGeometry(1.5,2.6,.12),new THREE.MeshStandardMaterial({color:0x5b3a22,roughness:.5,emissive:0xffb873,emissiveIntensity:0}));
   if(APT.own) door.position.set(0,(.5+1.15)*dk,.06*dk); else door.position.set(0,1.3,.08); g.add(door); APT.doorMesh=door;
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,48),new THREE.MeshBasicMaterial({color:0xF2B705,transparent:true,opacity:.8,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.set(APT.front.x,.05,APT.front.z); ring.layers.set(1); scene.add(ring); APT.ring=ring;
-  const lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('YOUR HOUSE'),transparent:true,depthTest:true,fog:false})); lab.scale.set(4.2,.8,1); lab.position.set(APT.door.x+f[0]*1.6,5.2,APT.door.z+f[1]*1.6); lab.layers.set(1); scene.add(lab); APT.label=lab; }
+  doorRing(APT.front.x,APT.front.z,'home');
+  const lab=PIN.plate('Your house','#F2B705',.62); lab.position.set(APT.door.x+f[0]*1.6,4.6,APT.door.z+f[1]*1.6); lab.layers.set(1); scene.add(lab); APT.label=lab; }
 
 function box(w,h,d,x,y,z,rz=0,ry=0){ const g=new THREE.BoxGeometry(w,h,d); if(rz) g.rotateZ(rz); if(ry) g.rotateY(ry); g.translate(x,y,z); return g; }
 function mergeList(list){ const arr=list.map(g=>{ const n=g.index?g.toNonIndexed():g; for(const k of Object.keys(n.attributes)) if(!['position','normal','uv'].includes(k)) n.deleteAttribute(k); return n; }); return mergeGeometries(arr,false); }
@@ -3445,7 +3506,7 @@ if(homeNow()==='flat'){ const k=kerbSpot(APT.front.x+APT.nx*1.5,APT.front.z+APT.
 else { let p=null; for(const [a,b] of [[.4,-1.3],[-1.4,-1.25],[2.2,-1.3],[.4,1.4]]){ const x=HOME0.x+HOME_F[0]*a+HOME_SD[0]*b, z=HOME0.z+HOME_F[1]*a+HOME_SD[1]*b; if(!roadAt(x,z,.05)&&!resolveCircle({x,z},.55)){ p={x,z}; break; } }
   if(!p){ const k=kerbSpot(HOME0.x,HOME0.z,2.2); p=k||{x:HOME0.x+2,z:HOME0.z}; }
   Object.assign(myCar,{x:p.x,z:p.z,h:Math.atan2(-HOME_F[1],HOME_F[0]),y:0,keep:1}); }   // your okada parked by your tent
-function resumeOkada(all){ if(!all&&(!RESUME||!RESUME.car)) return; if(RESUME&&RESUME.car>1){ const v=carOf(OWNED[RESUME.car-2]), k=v&&kerbSpot(player.x,player.z,4.8); if(k&&Math.hypot(k.x-player.x,k.z-player.z)<40){ carPut(v,k); if(!all) return; } } const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw); for(const [a,b] of [[0,1.8],[0,-1.8],[2.2,1.4],[-2.2,1.4]]){ const x=player.x+fx*a+fz*b, z=player.z+fz*a-fx*b; if(!resolveCircle({x,z},.6)){ Object.assign(myCar,{x,z,h:Math.atan2(-fz,fx),y:0}); break; } } }
+function resumeOkada(all){ if(!all&&(!RESUME||!RESUME.car)) return; if(RESUME&&RESUME.car>1){ const v=carOf(OWNED[RESUME.car-2]), k=v&&kerbSpot(player.x,player.z,4.8); if(k&&Math.hypot(k.x-player.x,k.z-player.z)<40){ carPut(v,k); if(!all) return; } } const dq=dsAt(0,0); if(Math.hypot(player.x-dq.x,player.z-dq.z)<34)for(const x of [6,-6,9,-9,12]){ const k=dsAt(x,DST.hd+2.5); if(!resolveCircle({x:k.x,z:k.z},.6)){ Object.assign(myCar,{x:k.x,z:k.z,h:-DST.ry,y:0}); return; } } /* outside the gate of Dance Street, never on the stage */ const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw); for(const [a,b] of [[0,1.8],[0,-1.8],[2.2,1.4],[-2.2,1.4]]){ const x=player.x+fx*a+fz*b, z=player.z+fz*a-fx*b; if(!resolveCircle({x,z},.6)){ Object.assign(myCar,{x,z,h:Math.atan2(-fz,fx),y:0}); break; } } }
 /* ---- the dealers sell every ordinary car in the game, in any colour. Tokunbo ones stand outside, brand new ones inside, and
    the catalogue at each dealer has them all. (Work vehicles, police and army ones are not for sale.) */
 const DEAL=[...NEWV.filter(N=>N.price),{k:'sedan',n:'Area Saloon',c:'Everyday',price:7000000},{k:'car2',n:'Island Breeze',c:'Mid',price:14000000},{k:'benz',n:'Oga Benz',c:'Luxury',price:90000000}], DEAL_K=Object.fromEntries(DEAL.map(N=>[N.k,N]));
@@ -4351,12 +4412,12 @@ const mapView=new MapView({list:placeList,icons:{placeType,iconSvg,iconImg},root
 const BEACON=(()=>{ const geo=new THREE.CylinderGeometry(.85,.85,80,16,8,true).translate(0,40,0), pos=geo.attributes.position, col=new Float32Array(pos.count*4);
   for(let i=0;i<pos.count;i++){ col[i*4]=1; col[i*4+1]=.23; col[i*4+2]=.19; col[i*4+3]=Math.pow(1-pos.getY(i)/80,1.3); } geo.setAttribute('color',new THREE.BufferAttribute(col,4));   // red, fading out going up
   const g=new THREE.Group(), beam=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.6,depthWrite:false,fog:false,toneMapped:false,side:THREE.DoubleSide}));
-  const ring=new THREE.Mesh(new THREE.RingGeometry(1.5,1.95,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:GPS_RED,transparent:true,opacity:.85,depthWrite:false,fog:false,toneMapped:false,side:THREE.DoubleSide}));
+  const ring=PIN.glow(GPS_RED,4);
   ring.position.y=.07; beam.layers.set(1); ring.layers.set(1); g.add(beam,ring); g.visible=false; scene.add(g); return {g,beam,ring}; })();
 function updateBeacon(){ const d=mapView.dest, t=d&&!(d.place&&d.place.job)?d:mapView.pin;
   if(!t||mode==='interior'||!started){ BEACON.g.visible=false; return; } const me=mapView.getPlayer(), dd=Math.hypot(t.x-me.x,t.z-me.z);
   BEACON.g.visible=dd>6; if(!BEACON.g.visible) return; BEACON.g.position.set(t.x,groundY(t.x,t.z),t.z);
-  BEACON.beam.material.opacity=Math.min(.7,.2+dd/150); BEACON.ring.scale.setScalar(1+.12*Math.sin(T0*4)); }
+  BEACON.beam.material.opacity=Math.min(.7,.2+dd/150); BEACON.ring.material.opacity=.75+.15*Math.sin(T0*1.8); }
 let mmCW=0; addEventListener('resize',()=>{ mmCW=0; });
 function drawMinimap(){ if(!mmCW) mmCW=mm.clientWidth||190; const S=mm.width, R0=S/2, k=clamp(150/Math.max(60,mmCW),1,1.9), sc=R0/(k>1.3?110:150), px=mode==='drive'?drive.v.x:player.x, pz=mode==='drive'?drive.v.z:player.z;
   miniTile(px,pz);
@@ -5011,7 +5072,7 @@ function updateTraffic(dt){ blindTick(dt); jctScan(); for(const v of vehicles) i
 function frontTurn(c,type,st){ for(const wh of c.wheels||[]) if(wh.front&&!wh.bar) wh.piv.rotation.y=st; if(c.steerG) c.steerG.userData.inner.rotation.y=st*(BIKE[type]?.75:1.15); }   // the front wheels and the handlebar
 function condWave(v,dt){ for(const q of v.c.seats) if(q.st.k==='stand'&&q.h.mesh){ const h=q.h; if(!h.fr){ if(!h.id) h.id=(CROWD.seat.stand.find(e=>e.g===h.mesh.geometry)||{}).id; if(!h.id) return; h.fr=moveFrames(h.id,'conductor'); if(!h.fr) return; h.g0=h.mesh.geometry; h.ct=Math.random(); h.go=0; }
     const slow=Math.abs(v.speed)<7.5; h.ct+=dt*.85; if(h.go<=0&&slow&&h.ct%1<.05) h.go=1; if(!slow&&h.ct%1<.05) h.go=0; h.mesh.geometry=h.go>0?h.fr.g[Math.floor((h.ct%1)*h.fr.g.length)]:h.g0; } }
-const HI_D=Q===QUAL.low?(isTouch?24:34):Q===QUAL.medium?50:70, OCC_D=Q===QUAL.low?30:Q===QUAL.medium?45:60, DRV_D=Q===QUAL.low?20:Q===QUAL.medium?30:45;
+const HI_D=IPH?15:Q===QUAL.low?(isTouch?24:34):Q===QUAL.medium?50:70, OCC_D=Q===QUAL.low?30:Q===QUAL.medium?45:60, DRV_D=Q===QUAL.low?20:Q===QUAL.medium?30:45;
 function bumpPothole(v,fx,fz,sp,isPlayer){ if(v.phCool>0||sp<1.5) return null; const L=v.c.def.L*.32;
   for(const s of [1,-1]){ const p=potholeAt(v.x+fx*L*s,v.z+fz*L*s); if(p){ v.phCool=.32; v.bobV-=p.depth*Math.min(sp,14)*(BIKE[v.type]?.13:.085)*(isPlayer?1.6:1); v.pitchV=(v.pitchV||0)+s*p.depth*Math.min(sp,12)*.012; return p; } } return null; }
 function syncCar(v,dt){ const c=v.c, fx=Math.cos(v.h), fz=-Math.sin(v.h), d2=(v.x-camera.position.x)**2+(v.z-camera.position.z)**2, far=Q.draw+40; c.g.visible=d2<far*far&&mode!=='interior'; if(!c.g.visible) return;
@@ -5197,7 +5258,7 @@ function updateWorld(dt){ WU.time.value=(WU.time.value+dt*.6)%1000; if(WU._n){ W
     c.copy(R).multiplyScalar(a).addScaledVector(U,b).addScaledVector(L,d); sun.target.position.copy(c); sun.position.copy(c).addScaledVector(L,260); }
   aviMat.emissiveIntensity=ENV.lamp>.3?(Math.sin(T0*3)>.2?3:.3):.6;
   for(const S of [PH_MAT,PH_EARTH]) S.dry.color.setScalar(1-ENV.wet*.3);
-  APT.ring.material.opacity=.45+.35*Math.sin(T0*3); APT.ring.scale.setScalar(1+.08*Math.sin(T0*3)); doorMarksTick(dt); }
+  doorMarksTick(dt); }
 const _up=new THREE.Vector3(0,1,0); const _shL=new THREE.Vector3(), _shR=new THREE.Vector3(), _shU=new THREE.Vector3(), _shC=new THREE.Vector3();
 // Low quality has no real-time sun shadows; soft dark spots under people and vehicles keep them standing on the ground
 const BLOBS=(()=>{ if(Q.shadows) return null; const [c,g]=cv(64,64); const gr=g.createRadialGradient(32,32,2,32,32,31); gr.addColorStop(0,'rgba(0,0,0,.55)'); gr.addColorStop(.6,'rgba(0,0,0,.32)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64);
@@ -5669,11 +5730,12 @@ const CQ=2.5;   // crowd points are stored as 16-bit numbers within ±2.5 m (sca
 // the cast's texture read back once (a small copy), so the cut-down crowd body can carry its colours on its points
 const CPX=isTouch?256:512;   // (only one colour per corner is read from it)
 function crowdTexPix(map){ const W=Math.min(CPX,(map.image&&map.image.width>1&&map.image.width)||512), H=Math.min(CPX,(map.image&&map.image.height>1&&map.image.height)||512), rt=new THREE.WebGLRenderTarget(W,H);
-  const m=new THREE.ShaderMaterial({uniforms:{t:{value:map}},vertexShader:'varying vec2 vu; void main(){ vu=uv; gl_Position=vec4(position.xy,0.,1.); }',
+  const m=(IPH&&crowdTexPix.m)||new THREE.ShaderMaterial({uniforms:{t:{value:map}},vertexShader:'varying vec2 vu; void main(){ vu=uv; gl_Position=vec4(position.xy,0.,1.); }',
     fragmentShader:'uniform sampler2D t; varying vec2 vu; void main(){ vec4 c=texture2D(t,vu); gl_FragColor=vec4(pow(max(c.rgb,vec3(0.)),vec3(1./2.2)),1.); }',depthTest:false,depthWrite:false});
+  if(IPH){ crowdTexPix.m=m; m.uniforms.t.value=map; }
   const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m), sc=new THREE.Scene(), cam=new THREE.Camera(); q.frustumCulled=false; sc.add(q);
   const prev=renderer.getRenderTarget(), buf=new Uint8Array(W*H*4); renderer.setRenderTarget(rt); renderer.render(sc,cam); renderer.readRenderTargetPixels(rt,0,0,W,H,buf); renderer.setRenderTarget(prev);
-  rt.dispose(); m.dispose(); q.geometry.dispose(); return {W,H,buf}; }
+  rt.dispose(); if(IPH) m.uniforms.t.value=null; else m.dispose(); q.geometry.dispose(); return {W,H,buf}; }
 // colours per point: each little triangle of the cast's atlas is sampled a bit inside, and points at the same place share the mean
 function crowdColors(B,MS,map){ const T=crowdTexPix(map); map.updateMatrix(); const e=map.matrix.elements, n=B.n, remap=MS.generatePositionRemap(B.P,3), acc=new Float32Array(n*4), idx=B.idx, UV=B.UV;
   const wrap=map.wrapS===THREE.RepeatWrapping, px=(t,N)=>wrap?((Math.floor(t*N)%N)+N)%N:clamp(Math.floor(t*N),0,N-1);   // printed cloth repeats
@@ -7965,7 +8027,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
-GD=createGuide({ touch:()=>touchUI, click:()=>phoneBeep(1500,.02,.12), closeSettings:()=>{ $('#settings').hidden=true; },
+GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.02,.12), closeSettings:()=>{ $('#settings').hidden=true; },
   unlock:()=>{ if(document.pointerLockElement) document.exitPointerLock(); }, calm:()=>{ for(const kk in K) K[kk]=false; joy.x=joy.y=0; },
   state:()=>({ on:started&&!busy&&!FIGHT.dead&&$('#rotate').hidden&&$('#loading').hidden, mode, veh:mode==='drive'&&drive.v?drive.v.type:null, ride:mode==='drive'&&!!drive.ride,
     foe:!$('#foe').hidden, stars:starCount(), jail:!$('#jailBox').hidden, armed:Object.keys(ARMS.own).some(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]), board:ARMS.cur==='board',
@@ -8143,7 +8205,7 @@ function updateRide(dt){ const R=RIDE, v=R.v; if(!v) return; R.t+=dt;
   if(PHONE.open) phoneLive(); }
 
 /* ================= OYA WORK: delivery jobs on your phone =================
-   Pick a job, collect the package at the yellow ring, drop it at the next one before the time runs out (walk, drive,
+   Pick a job, collect the package at the yellow glow, drop it at the next one before the time runs out (walk, drive,
    take an okada or a ride: anything goes). Late, and the customer pays only part. Busted or wasted, and the package is gone. */
 const JOB={state:null,offers:null,offT:-99,pick:null,drop:null,pay:0,limit:0,t:0,what:'',who:'',ring:null,label:null,shownT:null};
 const JOB_WHAT=['a parcel','phone parts','a bag of rice','office documents','a crate of drinks','aso-ebi fabric','generator parts','a birthday cake','a carton of indomie','medicine for a pharmacy'];
@@ -8155,10 +8217,10 @@ function jobOffers(){ if(JOB.offers&&T0-JOB.offT<120) return JOB.offers; const a
     const fast=MR()<.3, pay=Math.round((30000+d*60)*(fast?1.7:1)/500)*500, limit=Math.round((d*1.35/(fast?7.5:5.5)+45)/5)*5;
     out.push({a,b,d,pay,limit,fast,what:mpick(JOB_WHAT),who:mpick(JOB_WHO)}); }
   JOB.offers=out; JOB.offT=T0; return out; }
-function jobRing(x,z,col,text){ if(!JOB.ring){ const m=new THREE.Mesh(new THREE.RingGeometry(1.5,1.85,40),new THREE.MeshBasicMaterial({color:0xf2b705,transparent:true,opacity:.8,depthWrite:false,fog:false,side:THREE.DoubleSide})); m.rotation.x=-Math.PI/2; scene.add(m); JOB.ring=m; }
+function jobRing(x,z,col,text){ if(!JOB.ring){ const m=PIN.glow(0xf2b705,3.6); scene.add(m); JOB.ring=m; }
   JOB.ring.material.color.set(col); JOB.ring.position.set(x,groundY(x,z)+.05,z); JOB.ring.visible=true;
   if(JOB.label){ JOB.label.parent&&JOB.label.parent.remove(JOB.label); JOB.label.material.map.dispose(); JOB.label.material.dispose(); }
-  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(text,col===0xf2b705?'#F2B705':'#3fc27a','#0E1014'),fog:false,depthTest:false})); sp.scale.set(2.2,.42,1); sp.position.set(x,groundY(x,z)+2.6,z); sp.layers.set(1); scene.add(sp); JOB.label=sp; }
+  const sp=PIN.plate(text==='PICK UP'?'Pick up':'Drop off',col,.42); sp.material.depthTest=false; sp.position.set(x,groundY(x,z)+2.6,z); sp.layers.set(1); scene.add(sp); JOB.label=sp; }
 function jobRoute(){ const k=JOB.state==='pick'?JOB.pick:JOB.drop; if(k) mapView.setDest(k.x,k.z,{name:k.name,job:true}); }
 function takeJob(o){ if(JOB.state) return; const pa=kerbPoint(o.a.x,o.a.z), pb=kerbPoint(o.b.x,o.b.z);
   Object.assign(JOB,{state:'pick',pick:{x:pa.x,z:pa.z,name:o.a.name},drop:{x:pb.x,z:pb.z,name:o.b.name},pay:o.pay,limit:o.limit,t:0,what:o.what,who:o.who,fast:o.fast,offers:null});
@@ -8615,7 +8677,7 @@ const DEALER={x:0,z:0,ry:0,ped:null,deadT:0,open:false,stall:null};
     for(const [lx,lz] of [[-.62,-.28],[.62,-.28],[-.62,.28],[.62,.28]]){ const l=new THREE.Mesh(new THREE.BoxGeometry(.06,.8,.06),wood); l.position.set(lx,.4,lz); g.add(l); }
     const pole=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.3,6),new THREE.MeshStandardMaterial({color:0x888888})); pole.position.set(.5,1.15,0); g.add(pole);
     const um=new THREE.Mesh(new THREE.ConeGeometry(1.25,.5,10,1,true),new THREE.MeshStandardMaterial({color:0xc0392b,side:THREE.DoubleSide,roughness:.8})); um.position.set(.5,2.3,0); g.add(um);
-    const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.12,36),new THREE.MeshBasicMaterial({color:0xd0573e,transparent:true,opacity:.7,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.set(0,.04,-1.1); g.add(ring);
+    const ring=PIN.glow(0xf08a4e,2.2); ring.position.set(0,.05,-1.1); g.add(ring);
     if(DEN.ok){ um.visible=pole.visible=false; }   // under his zinc roof, no umbrella
     g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); const fx=Math.sin(best.ry), fz=Math.cos(best.ry);
     g.position.set(best.x+fx*.9,0,best.z+fz*.9); g.rotation.y=best.ry; scene.add(g); DEALER.stall=g;
@@ -9285,7 +9347,7 @@ const CHOP=(()=>{ if(!UB) return null; const cand=[]; for(const e of ROADS){ if(
   for(const [,e] of cand){ const A=nodes[e.a]; for(const t of [e.len*.5,e.len*.3,e.len*.7]) for(const sd of [1,-1]){ const off=e.hw+6.8, x=A.x+e.fx*t-e.fz*off*sd, z=A.z+e.fz*t+e.fx*off*sd;
       if(!onLand(x,z,8)||resolveCircle({x,z},6.2)||nearOtherRoad(x,z,null,1)) continue; return {x,z,ry:Math.atan2(-e.fz*sd,e.fx*sd)+Math.PI,t:-99}; } }
   return null; })();
-if(CHOP){ const ring=new THREE.Mesh(new THREE.RingGeometry(5.2,5.8,40),new THREE.MeshBasicMaterial({color:0xf2b705,transparent:true,opacity:.7,depthWrite:false})); ring.rotation.x=-Math.PI/2; ring.position.set(CHOP.x,.05,CHOP.z); ring.visible=false; scene.add(ring);
+if(CHOP){ const ring=PIN.glow(0xf2b705,12); ring.position.set(CHOP.x,.06,CHOP.z); ring.visible=false; scene.add(ring);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('UNDER BRIDGE SPARE PARTS','#F2B705','#0E1014',1280,170),fog:false})); sp.scale.set(7,.93,1); sp.position.set(CHOP.x,4.2,CHOP.z); scene.add(sp);
   if(MODELS.ub_container){ new CullSet(modelLevels(MODELS.ub_container,Q.lod0,Q.draw*.9),[{x:CHOP.x+Math.cos(CHOP.ry)*8,y:0,z:CHOP.z-Math.sin(CHOP.ry)*8,ry:CHOP.ry,sc:1,col:new THREE.Color('#5a5f63')}],{shadowDist:Q.shR,name:'ub_chop'}); }
   PLACES.push({name:'Under Bridge spare parts',sub:'Under Bridge',kind:'service',x:CHOP.x,z:CHOP.z}); }
@@ -9421,7 +9483,7 @@ if(CHAIR.ok){ const g=new THREE.Group(), wood=new THREE.MeshStandardMaterial({co
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.4,6),new THREE.MeshStandardMaterial({color:0x777777})); pole.position.set(.6,1.2,0); g.add(pole);
   const um=new THREE.Mesh(new THREE.ConeGeometry(1.35,.5,10,1,true),new THREE.MeshStandardMaterial({color:0x1f6b3a,side:THREE.DoubleSide,roughness:.8})); um.position.set(.6,2.4,0); g.add(um);
   const crate=new THREE.Mesh(new THREE.BoxGeometry(.6,.45,.45),new THREE.MeshStandardMaterial({color:0x7a6a3a,roughness:.9})); crate.position.set(-1.25,.22,.1); g.add(crate);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.12,36),new THREE.MeshBasicMaterial({color:0xd0573e,transparent:true,opacity:.7,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.set(0,.04,-1.1); g.add(ring);
+  const ring=PIN.glow(0xf08a4e,2.2); ring.position.set(0,.05,-1.1); g.add(ring);
   g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); const fx=Math.sin(CHAIR.ry), fz=Math.cos(CHAIR.ry);
   g.position.set(CHAIR.x+fx*.9,0,CHAIR.z+fz*.9); g.rotation.y=CHAIR.ry; scene.add(g); CHAIR.stall=g;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('CHAIRMAN · ANY ANY','#F2B705','#0E1014',1024,170),fog:false})); sp.scale.set(4.2,.7,1); sp.position.set(g.position.x,3.3,g.position.z); scene.add(sp);
@@ -10628,7 +10690,7 @@ const HOTEL={place:null,door:null};
 { if(HOTEL_SITE){ const best={name:'Mushin Grand Hotel',sub:'Hotel and lounge bar',kind:'place',x:HOTEL_SITE.x,z:HOTEL_SITE.z}; PLACES.push(best); HOTEL.place=best;
     HOTEL.door={...HOTEL_SITE.door};
     const d=HOTEL.door, lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel('MUSHIN GRAND HOTEL','#6b1f2a','#F7EFDF'),fog:false})); lab.scale.set(6,1.15,1); lab.position.set(d.x,SLAB+4.6,d.z); lab.layers.set(1); scene.add(lab);
-    const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.15,40),new THREE.MeshBasicMaterial({color:0xF2B705,transparent:true,opacity:.7,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.set(d.x,groundY(d.x,d.z)+.04,d.z); ring.layers.set(1); scene.add(ring); HOTEL.ring=ring; } }
+    doorRing(d.x,d.z,'bed'); } }
 const nearHotel=()=>!!HOTEL.door&&Math.hypot(player.x-HOTEL.door.x,player.z-HOTEL.door.z)<2.2;
 // get your own room ready when you come near it, so the door opens at once
 function hotelPrefetch(dt){ if(!MYROOM.loading&&MANIFEST['assets/models/room.glb']&&Math.hypot(player.x-APT.front.x,player.z-APT.front.z)<60) loadMyRoom(); }
@@ -11505,12 +11567,15 @@ function openCarCatalog(at){ const rows=[]; for(const c of ['Everyday','Mid','SU
   openMenu('CAR CATALOGUE','Tap a car to see it and try its colours. Delivered outside',rows); CST.q=DEAL.map(N=>N.k).filter(k=>!CST.th[k]); }
 if(VENUES.carstand){ const V=VENUES.carstand, q=V.at(3.6,2.4); DOORS.push({x:q.x,z:q.z,r:1.4,label:'Car catalogue: every car, any colour',act:()=>openCarCatalog(V.door)}); }
 // ---- where to go in: a pulsing ring and a bobbing arrow at every door you can walk into (hotels, clubs, police, car stand)
-const DMARK={list:[],arrowG:(()=>{ const g=new THREE.ConeGeometry(.32,.62,4); g.rotateX(Math.PI); g.rotateY(Math.PI/4); return g; })(),t:0};
-function doorMark(x,z,col,text,txt2){ const y=groundY(x,z), c=new THREE.Color(col), g=new THREE.Group(); g.position.set(x,y,z); g.layers.set(1);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(1.05,1.35,48),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.8,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.y=Math.max(0,SLAB-y)+.08; ring.renderOrder=2;   // on top of the pavement ring.layers.set(1); g.add(ring);
-  const arrow=new THREE.Mesh(DMARK.arrowG,new THREE.MeshBasicMaterial({color:c,fog:false})); arrow.position.y=2.5; arrow.layers.set(1); g.add(arrow);
-  let lab=null; if(text){ lab=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(text,col,'#0E1014'),transparent:true,fog:false})); lab.scale.set(4.6,.86,1); lab.position.y=3.5; lab.layers.set(1); g.add(lab); }
-  scene.add(g); const m={x,z,g,ring,arrow,lab,text,col}; DMARK.list.push(m); return m; }
+
+function doorMark(x,z,col,text,kind){ const y=groundY(x,z), g=new THREE.Group(); g.position.set(x,y,z); g.layers.set(1);
+  { const o=DMARK.list.find(m=>!m.text&&!m.near&&Math.hypot(m.x-x,m.z-z)<3&&x<1e6); if(o){ if(!text&&!kind) kind=o.kind; scene.remove(o.g); DMARK.list.splice(DMARK.list.indexOf(o),1); } }   // one icon at one door
+  kind=kind||PIN.iconFor(text,'door'); const ring=PIN.glow(col); ring.position.y=Math.max(0,SLAB-y)+.08; g.add(ring);   // on top of the pavement
+  const arrow=PIN.pin(kind,col); arrow.position.y=2.05; g.add(arrow);
+  let lab=null; if(text){ lab=PIN.plate(plateText(text),col); lab.position.y=3.12; g.add(lab); }
+  scene.add(g); g.visible=false; const m={x,z,g,ring,arrow,lab,text,col,kind}; DMARK.list.push(m); return m; }
+// "ENTER · CLUB QUILOX" is just the name now: the icon says it is a door
+function plateText(t){ t=String(t).replace(/^ENTER · /,''); return t===t.toUpperCase()?t.toLowerCase().replace(/(^|[\s·(-])([a-z])/g,(q,a,b)=>a+b.toUpperCase()).replace(/\b(Gra|Cbn|Efcc|Dj|Ii|Iii|Vip)\b/g,q=>q.toUpperCase()):t; }
 // the ring sits on whatever is under the door: a hotel's raised forecourt, steps, the pavement (once, when you first come near)
 const _dmRay=new THREE.Raycaster(); _dmRay.layers.enableAll();
 function doorMarkFloor(m){ try{ _dmRay.set(new THREE.Vector3(m.x,m.g.position.y+1.6,m.z),new THREE.Vector3(0,-1,0)); _dmRay.far=2.4; const hits=[], tmp=new THREE.Mesh();
@@ -11522,15 +11587,16 @@ let CRAFT=null;   // customer orders and the daily gifts: src/craft.js
 let JETS=null;   // private jets and the Billionaires Club: src/jets.js
 let MEGAB=null;   // the huge businesses: src/mega.js
 const DTK={t:0}, NMB={g:null}; function dealTick(dt){ if((DTK.t-=dt)>0) return; DTK.t=.4; const p=mode==='drive'&&drive.v?drive.v:player, V=VENUES.carstand; if(V) V.G.visible=mode!=='interior'&&Math.hypot(V.x-p.x,V.z-p.z)<Q.draw+140; { const A=GRA.sites.motors; if(NMB.g) NMB.g.visible=!!(A.S&&A.S.state===2)&&mode!=='interior'&&Math.hypot(A.x-p.x,A.z-p.z)<Q.draw+260; } DLR.tick(ENV.lamp||0); if(MEGAB) MEGAB.tick(p.x,p.z,mode!=='interior',Q.draw+60,ENV.sign||0); for(const v of DEAL_TAGS) if(v.tag) v.tag.visible=!!v.forSale&&Math.hypot(v.x-p.x,v.z-p.z)<60; }
-function doorMarkText(m,text){ if(!m.lab||m.text===text) return; m.text=text; const old=m.lab.material.map; m.lab.material.map=texLabel(text,m.col,'#0E1014'); m.lab.material.needsUpdate=true; if(old) old.dispose(); }
-function doorMarksTick(dt){ DMARK.t+=dt; dealTick(dt); const k=Math.sin(DMARK.t*3), px=mode==='drive'&&drive.v?drive.v.x:player.x, pz=mode==='drive'&&drive.v?drive.v.z:player.z;
+function doorMarkText(m,text){ if(!m.lab||m.text===text) return; m.text=text; PIN.setPlate(m.lab,plateText(text)); }
+function doorMarksTick(dt){ DMARK.t+=dt; dealTick(dt); const k=Math.sin(DMARK.t*1.8), px=mode==='drive'&&drive.v?drive.v.x:player.x, pz=mode==='drive'&&drive.v?drive.v.z:player.z;
   if((DMARK.lab=(DMARK.lab||0)-dt)<=0){ DMARK.lab=1; for(const h of HOTELS) if(h.mark) doorMarkText(h.mark,STAY&&STAY.h===h.i?`YOUR HOTEL · ROOM ${roomNo(stayTier().f,STAY.n)}`:h.markTxt); }
-  for(const m of DMARK.list){ const d=Math.hypot(m.x-px,m.z-pz); m.g.visible=d<120&&mode!=='interior'; if(!m.g.visible) continue;
+  const far=mode==='drive'?62:40; for(const m of DMARK.list){ const d=Math.hypot(m.x-px,m.z-pz), f=mode==='interior'?0:PIN.fadeAt(d,far,14); m.g.visible=f>0; if(!m.g.visible) continue;
     if(!m.fixed&&d<90){ m.fixed=true; doorMarkFloor(m); }
-    if(m.near){ const sh=d>m.near; m.arrow.visible=sh; if(m.lab) m.lab.visible=sh; }
-    m.ring.material.opacity=.5+.3*k; m.ring.scale.setScalar(1+.07*k); m.arrow.position.y=2.45+.22*Math.sin(DMARK.t*2.4); m.arrow.rotation.y=DMARK.t*1.6; } }
+    const n=m.near?clamp((d-m.near)/2,0,1):clamp((d-1.2)/2,.35,1), v=f*n; m.arrow.visible=v>.02; m.arrow.material.opacity=v; m.arrow.position.y=2.05+.05*Math.sin(DMARK.t*1.8); PIN.sizePin(m.arrow,d);
+    if(m.lab){ m.lab.visible=v>.02; m.lab.material.opacity=v; m.lab.position.y=m.arrow.position.y+m.arrow.scale.y+.3; const q=m.lab.userData, z=Math.min(2.2,Math.max(1,(d+4)/12)); m.lab.scale.set(q.h*z*m.lab.material.map.userData.r,q.h*z,1); }
+    m.ring.material.opacity=f*(.62+.14*k); } }
 for(const h of HOTELS){ h.markTxt=h.i?'ENTER · '+h.name.toUpperCase():null; h.mark=doorMark(h.door.x,h.door.z,'#F2B705',h.markTxt); if(!h.i) h.mark.lab=null; }   // Eko Grand has its own name board
-for(const c of VENUES.clubs) doorMark(c.door.x,c.door.z,'#c86bff','ENTER · '+c.name.toUpperCase());
+for(const c of VENUES.clubs) doorMark(c.door.x,c.door.z,'#c86bff',null,'music');
 if(STATION.r&&STATION.r.M.marks) doorMark(STATION.front.x,STATION.front.z,'#4c7dff',null);
 if(VENUES.carstand) doorMark(VENUES.carstand.door.x,VENUES.carstand.door.z,'#2fbf71',null);
 // ---- Ikeja GRA, outside: doors, door marks, places on the map, people at the gates, the pool bar, golf, cars
@@ -12413,7 +12479,7 @@ if(LIFEC){ const C=LIFEC; if(C.tentDoor) LIFE_MK.tent=doorMark(C.tentDoor.x,C.te
   if(C.door) LIFE_MK.toilet=doorMark(C.door.x,C.door.z,'#4fa3e0','PUBLIC TOILET · ₦250');
   if(C.buy) LIFE_MK.shop=doorMark(C.buy.x,C.buy.z,'#e8590c','CLOTHES · BEND-DOWN BOUTIQUE'); }
 if(ROOMLET) LIFE_MK.room=doorMark(ROOMLET.door.x,ROOMLET.door.z,'#2fbf71','ROOM TO LET');
-for(const m of Object.values(LIFE_MK)){ m.near=6; if(m.lab){ m.lab.scale.set(3.3,.62,1); m.lab.position.y=2.9; } m.arrow.scale.setScalar(.75); }
+for(const m of Object.values(LIFE_MK)){ m.near=6; }
 // a place on the map that is yours: which house (for LIVE HERE), its picture, and if you live in it now (k '' = not yours any more)
 function homeKeyNow(){ const h=homeNow(); return h==='est'?'est:'+LIFE.estHome:h==='room'?LIFE.let?'let:'+LIFE.let:'face':h; }   // (a function, not a const: the estates ask for it before this line runs, and a const stopped the game from opening for people with a mansion)
 function mineAs(p,k,ic){ p.hk=k||''; p.ic=k?ic:''; p.live=!!k&&homeKeyNow()===k; return p; }
@@ -12638,7 +12704,7 @@ var LET_PIC={zinc:'room',wood:'room',single:'room',double:'room',self:'home',min
 function letPlaces(){ const c=curLet(); for(const L of LETS.list) if(L.pl){ const my=(L===c&&roomOn())||letMine(L.id); L.pl.name=my?'Your '+L.T.n.toLowerCase()+' · '+L.area:`${L.T.n} to let · ${L.area}`; L.pl.kind=my?'home':'place'; L.pl.minor=!my; mineAs(L.pl,my&&'let:'+L.id,(LET_PIC||{})[L.t]||'home'); L.pl.sub=my?letMine(L.id)?'You bought it':'You rent it':`${naira(L.T.p)} a day · ${L.T.sub}`; }
   const m=LETR.mk; if(m){ const on=c&&roomOn(); m.x=on?c.door.x:1e7; m.z=on?c.door.z:1e7; m.g.position.set(m.x,0,m.z); if(on) doorMarkText(m,letMine(c.id)?'YOUR HOUSE':LIFE.ntc>0?'RENT DUE · NOTICE '+ntcLeft().toUpperCase():'YOUR HOUSE · RENT '+rentLeft().toUpperCase()); } }
 if(LETS.list.length){ const K=createLetRooms({THREE,merge:mergeGeometries,glb:()=>Promise.reject()}), post=new THREE.MeshStandardMaterial({color:0x5a4330,roughness:.9}), wc={zinc:[],wood:[]};
-  LETR.mk=doorMark(1e7,1e7,'#2fbf71','YOUR HOUSE'); LETR.mk.near=6; LETR.mk.lab.scale.set(3.3,.62,1); LETR.mk.lab.position.y=2.9; LETR.mk.arrow.scale.setScalar(.75);
+  LETR.mk=doorMark(1e7,1e7,'#2fbf71','YOUR HOUSE'); LETR.mk.near=6;
   for(const L of LETS.list){ PLACES.push(L.pl={name:'',sub:'',kind:'place',minor:true,x:L.door.x,z:L.door.z}); DOORS.push({x:L.door.x,z:L.door.z,r:1.7,label:()=>{ const j=SERV.jobAt('let:'+L.id); return j?`Go in and clean for ${j.em} 🧹`:!letIn(L)&&visitLabel('let:'+L.id)||letLabel(L); },act:()=>{ const j=SERV.jobAt('let:'+L.id); if(j) return enterLet(L,false,j.em); if(letIn(L)) return enterLet(L); if(visitOf('let:'+L.id)) visitGo('let:'+L.id,n=>enterLet(L,false,n)); else letMenu(L); }}); DOORS.push({x:L.man.x,z:L.man.z,r:1.5,label:()=>`${L.lord} · ${letHere(L)&&!letMine(L.id)?'pay rent':L.T.n+' to let'}`,act:()=>letMenu(L)});
     lifeSpot(L.cast,{x:L.man.x,z:L.man.z,ry:L.man.ry},L.cast==='baba'?['idle_baba','talk','idle_baba','phone']:['idle_2','talk','phone']); addOB(L.brd.x,L.brd.z,.62,.08,-L.brd.ry,1.9);
     if(L.T.wc){ const q=L.wcs.find(w=>!roadAt(w.x,w.z,.6)&&!resolveCircle({x:w.x,z:w.z},1.15))||L.wcs[0]; L.wc=q; wc[L.T.wc].push({x:q.x,y:0,z:q.z,ry:q.ry,sc:1}); addOB(q.x,q.z,.8,.85,-q.ry,2.3); const f={x:q.x+Math.sin(q.ry)*1.45,z:q.z+Math.cos(q.ry)*1.45}; DOORS.push({x:f.x,z:f.z,r:1.3,label:()=>letHere(L)||letMine(L.id)?'Your outside toilet':'Outside toilet · tenants only',act:()=>letWc(L)}); } }
@@ -12924,14 +12990,8 @@ function faintTick(dt){ if(LIFE.eat<1){ FAINT.starve=0; FAINT.walk=0; FAINT.n=0;
   toast(FAINT.n===1?'You don faint! Hunger don finish you. Chop something sharp sharp: a buka, Mama Put, or cook for house.':mpick(['You faint again! Food, food, food!','Your eye don dark again. You need food now now!','"Somebody help am! E don faint!" Go chop!']),4); }
 const CARE_CARD={open:false};
 function careHelp(){ const c=$('#careCard'); if(CARE_CARD.open){ careClose(); return; }
-  c.innerHTML=`<h4>YOUR BODY · KEEP THE FOUR RINGS GREEN</h4>
-    <p>🍲 <b>EAT</b> · 100% is full belly, and it goes down as you play. At 0% your health drops and you <b>faint</b> as you walk. Chop at a buka, Mama Put (₦1,000) or cook at home.</p>
-    <p>😴 <b>SLEEP</b> · at 0% you can't run. Sleep in your tent (mosquitoes!), a room or a bed.</p>
-    <p>🚽 <b>TOILET</b> · at 0% you can't run, and if you hold it too long… e go happen 🤣. Public toilet ₦250.</p>
-    <p>🚿 <b>BATH</b> · at 0% you <b>smell</b>, dirt show for your body, people avoid you and buy less. Bucket bath ₦500 by the toilet, free in your rented room, or your shower.</p>
-    <p>✨ <b>All four green</b>: you're FRESH, +10% on your work pay.</p>
-    <p>💸 <b>No money?</b> Church and mosque share free food once a day, or beg at a bus stop.</p>
-    <small>Tap anywhere to close</small>`;
+  const row=(k,h,t)=>`<div class="cr"><i>${PIN.iconSvg(k)}</i><span><b>${h}</b>${t}</span></div>`;
+  c.innerHTML=`<h4>Your body: keep the four rings green</h4>${row('food','Eat','Empty: you faint. Buka, Mama Put ₦1,000, or cook at home.')}${row('bed','Sleep',"Empty: you can't run. Tent, room or bed.")}${row('wc','Toilet','Empty: e go happen 🤣. Public toilet ₦250.')}${row('drop','Bath','Empty: you smell, people run. Bucket bath ₦500 or your shower.')}${row('cash','All green','+10% on your work pay. No money? Church and mosque share free food.')}`;
   c.hidden=false; c.classList.remove('out','show'); void c.offsetWidth; c.classList.add('show'); CARE_CARD.open=true; CARE_CARD.at=performance.now();
   const at=CARE_CARD.at; setTimeout(()=>{ if(CARE_CARD.open&&CARE_CARD.at===at) careClose(); },12000); }   // (it goes by itself: it covers the news at the top)
 function careClose(){ const c=$('#careCard'); if(!CARE_CARD.open) return; CARE_CARD.open=false; c.classList.remove('show'); c.classList.add('out'); setTimeout(()=>{ if(!CARE_CARD.open) c.hidden=true; },380); }
@@ -13016,12 +13076,11 @@ if(LAND){ for(const g of LAND.guards) lifeSpot('police_m',{...g},['idle_1','talk
   if(LAND.office) DOORS.push({x:LAND.office.x,z:LAND.office.z,r:2.2,label:()=>LT.held.length?`Impound office · get your okada back (${naira(LT.fee)})`:'Airport impound office',act:impoundMenu}); }
 // ---- inside the hotel: a gold trail on the floor to where you should go next (reception, the lift, your room's door)
 const GUIDE={scene:null,key:'',path:[],t:0,re:0,
-  ring:(()=>{ const m=new THREE.Mesh(new THREE.RingGeometry(.55,.75,40),new THREE.MeshBasicMaterial({color:0xF2B705,transparent:true,opacity:.85,depthWrite:false,fog:false})); m.rotation.x=-Math.PI/2; return m; })(),
-  arrow:new THREE.Mesh(DMARK.arrowG,new THREE.MeshBasicMaterial({color:0xF2B705,fog:false})),
+  ring:PIN.glow(0xF2B705,1.7), arrow:PIN.pin('flag',0xF2B705,.5),
   chev:(()=>{ const sh=new THREE.Shape(); sh.moveTo(-.3,-.16); sh.lineTo(0,.1); sh.lineTo(.3,-.16); sh.lineTo(.3,.04); sh.lineTo(0,.3); sh.lineTo(-.3,.04); sh.closePath();   // a bold chevron pointing the way
     const g=new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI/2); g.rotateY(Math.PI); const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0xFFC21A,transparent:true,opacity:.92,depthWrite:false,fog:false,side:THREE.DoubleSide}),48); m.count=0; m.frustumCulled=false; m.renderOrder=3; return m; })(),
-  lab:new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,fog:false,depthTest:false})), txt:''};
-GUIDE.arrow.scale.setScalar(.7); GUIDE.lab.scale.set(2.3,.43,1); GUIDE.lab.renderOrder=5;
+  lab:PIN.plate(' ',0xF2B705,.32), txt:''};
+for(const o of [GUIDE.ring,GUIDE.arrow,GUIDE.lab]) o.layers.enableAll(); GUIDE.lab.material.depthTest=false; GUIDE.lab.renderOrder=5;
 function guideTarget(){ if(mode!=='interior'||!ROOM||!ROOM.marks) return null; const R=ROOM, M=R.marks, mine=STAY&&STAY.h===H.cur;
   if(R.name==='int_hotel_lobby'||R.name==='int_eko_lobby') return mine?{m:M.lift,txt:`LIFT TO FLOOR ${stayTier().f}`}:{m:M.desk,txt:'RECEPTION · BOOK A ROOM'};
   if(/^hot_corr/.test(R.name)){ if(mine&&stayTier().f===H.floor&&M['door_'+STAY.n]) return {m:M['door_'+STAY.n],txt:`ROOM ${roomNo(H.floor,STAY.n)} · YOUR ROOM`}; return {m:M.lift,txt:mine?`LIFT TO FLOOR ${stayTier().f}`:'LIFT TO THE LOBBY'}; }
@@ -13038,9 +13097,9 @@ function guideTick(dt){ const G=GUIDE, T=guideTarget(), R=ROOM;
   if(!T||!T.m){ G.ring.visible=G.arrow.visible=G.lab.visible=false; G.chev.count=0; G.key=''; return; }
   if(G.scene!==R.scene){ G.scene=R.scene; for(const o of [G.ring,G.arrow,G.chev,G.lab]) R.scene.add(o); }
   const at=R.nearFree(T.m.x,T.m.z), key=R.name+'|'+T.txt;
-  if(G.key!==key){ G.key=key; G.re=0; if(G.txt!==T.txt){ G.txt=T.txt; const old=G.lab.material.map; G.lab.material.map=texLabel(T.txt,'#F2B705','#0E1014'); G.lab.material.needsUpdate=true; if(old) old.dispose(); } }
-  G.t+=dt; G.ring.visible=G.arrow.visible=G.lab.visible=true; G.ring.position.set(at.x,.05,at.z); G.ring.scale.setScalar(1+.08*Math.sin(G.t*3)); G.ring.material.opacity=.6+.25*Math.sin(G.t*3);
-  G.arrow.position.set(at.x,1.75+.15*Math.sin(G.t*2.4),at.z); G.arrow.rotation.y=G.t*1.6; G.lab.position.set(at.x,2.35,at.z);
+  if(G.key!==key){ G.key=key; G.re=0; if(G.txt!==T.txt){ G.txt=T.txt; PIN.setPlate(G.lab,plateText(T.txt)); PIN.setPin(G.arrow,PIN.iconFor(T.txt,'door')); } }
+  G.t+=dt; G.ring.visible=G.arrow.visible=G.lab.visible=true; G.ring.position.set(at.x,.05,at.z); G.ring.material.opacity=.7+.14*Math.sin(G.t*1.8);
+  G.arrow.position.set(at.x,1.8+.03*Math.sin(G.t*1.8),at.z); G.lab.position.set(at.x,2.62,at.z);
   const far=Math.hypot(player.x-at.x,player.z-at.z); if((G.re-=dt)<=0){ G.re=.5; G.path=far>1.6?guidePath(R,player.x,player.z,at.x,at.z):[]; }
   // chevrons every 0.9 m along the route, a wave of light running toward the target
   let n=0, acc=.9; const P=G.path; for(let i=1;i<P.length&&n<48;i++){ const a=P[i-1], b=P[i], L=Math.hypot(b.x-a.x,b.z-a.z); if(!L) continue; const ux=(b.x-a.x)/L, uz=(b.z-a.z)/L;
@@ -13570,7 +13629,7 @@ let CAMPK=null; for(const k in CAMPUS){ const C=CAMPUS[k]; if(!C||!C.s.gate) con
 const campusTick=()=>{ for(const k in CAMPUS) if(CAMPUS[k]&&CAMPUS[k].tick) CAMPUS[k].tick(); }, isSch=R=>!!R&&(R.name==='int_school'||R.name==='int_school_vip');
 for(const sc of SCHOOLS) if(sc.gate&&!sc.door){ const u=(sc.x-sc.gate.mx), w=(sc.z-sc.gate.mz), l=Math.hypot(u,w)||1, x=sc.gate.mx+u/l*2.4, z=sc.gate.mz+w/l*2.4; if(!resolveCircle({x,z},.4)) SCHL.doors.push({x,z,ry:Math.atan2(-u,-w),name:sc.name,uni:0}); }
 if(UNI_SITE&&UNI_SITE.model==='uni'){ const b=UNI_SITE, f=FACE_DIR(b), hd=MODELS.uni.D*b.sc/2; for(let d=1.2;d<9;d+=.4){ const x=b.cx+f[0]*(hd+d), z=b.cz+f[1]*(hd+d); if(resolveCircle({x,z},.5)) continue; SCHL.doors.push({x,z,ry:Math.atan2(f[0],f[1]),name:'University of Lagos',uni:1}); break; } }
-for(const d of SCHL.doors){ doorRing(d.x,d.z); DOORS.push({x:d.x,z:d.z,r:2.2,label:'Enter '+d.name,act:()=>enterSchool(d)}); }
+for(const d of SCHL.doors){ doorRing(d.x,d.z,'school'); DOORS.push({x:d.x,z:d.z,r:2.2,label:'Enter '+d.name,act:()=>enterSchool(d)}); }
 carsHome(); resumeOkada();   // your cars at home; and if you were on your okada (or in your car), it is right beside you
 async function enterSchool(d){ if(busy) return; const R=await intGet(d.kind==='vip'?'int_school_vip':'int_school','Opening the school…'); if(!R) return; SCHL.at=d; setupSchool(R); R.label=d.name; schSigns(R); goRoom(R,'spawn',SCHL.me&&SCHL.me.c?SCHL.me.today?'You don do today\'s class. Come back tomorrow.':`${schC(SCHL.me.c).n}: your seat dey wait for you.`:`${d.name}. The registrar is in front of you.`); }
 function schSigns(R){ const m=SCHL.me, V=R.name==='int_school_vip'; setSign(R.signs.sign_course,(m&&m.c?schC(m.c).n:SCHL.at.name).toUpperCase(),...(V?['#16284f','#f0cf7c']:['#1d3a8a','#ffffff'])); setSign(R.signs.sign_reg,V?'ADMISSIONS':'REGISTRAR · APPLY HERE',...(V?['#16284f','#f0cf7c']:['#1d3a8a','#ffffff'])); setSign(R.signs.sign_work,'GRADUATE WORK DESK',...(V?['#16284f','#f0cf7c']:['#14532d','#ffffff'])); if(R.signs.sign_prin) setSign(R.signs.sign_prin,m&&m.pr&&m.pr.n?`PRINCIPAL ${m.pr.n.toUpperCase()}`:'PRINCIPAL · THE SEAT IS OPEN','#16284f','#f0cf7c'); }
@@ -13756,7 +13815,7 @@ function hustleApp(){ const J=myJob(), rows=[];
 // coming back: where you are and what to do now
 function welcomeBack(){ const S=stepOf(), J=myJob(), back=RESUME&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<40;
   const where=back?`You dey ${locationName()}, where you stop.`:LEFT_WANTED?'Police been dey find you when you comot, so you sleep for house (and dem know your face better now).':`You wake up for ${homeNow()==='tent'?'your tent under the '+(LIFEC?LIFEC.fo.name:'bridge'):homeNow()==='room'?'your room':'your house'}.`;
-  toast(`Welcome back! ${where} ${J?(S?`${J.e} Next: ${S.t}. Follow the yellow arrow.`:`${J.e} ${jobTitle(J.id)}: keep the money coming.`):'Pick your hustle: tap the line at the top.'}`,7); }
+  toast(`Welcome back! ${where} ${J?(S?`${J.e} Next: ${S.t}. Follow the yellow marker.`:`${J.e} ${jobTitle(J.id)}: keep the money coming.`):'Pick your hustle: tap the line at the top.'}`,7); }
 
 /* ================= the yellow arrow: where to go now =================
    A new player always sees where the next thing is: a yellow arrow standing over the place, and a marker on the screen
@@ -13791,25 +13850,26 @@ function wayTarget0(){ if(!started||busy||mode==='interior'||mode==='enter'||JAI
   if(S.ev==='sachet'&&!(LIFE.hk>0)){ const k=KIOSK_NEAR(x,z); if(k){ const fr=kioskFront(k); return {x:fr.x,z:fr.z,y:3,t:'Kiosk · buy another bag'}; } }
   if(S.ev==='ticket'){ const L=SPOTS.filter(sp=>sp.type==='stop').map(sp=>({x:sp.x,z:sp.z,y:3,t:'Bus stop · stop the danfos for the ticket'})); if(SITES.park) L.push({x:SITES.park.cx,z:SITES.park.cz,y:4,t:'Mushin Motor Park · the loading bays'}); const q=nearestOf(L,x,z); if(q) return q; }   // agberos collect at the park and at every bus stop
   return null; }
-function wayMake(){ const m=new THREE.MeshBasicMaterial({color:0xF2B705,fog:false}), g=new THREE.Group();
-  const cone=new THREE.Mesh(new THREE.ConeGeometry(.42,.8,18),m); cone.rotation.x=Math.PI; cone.position.y=.4; const stem=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.7,12),m); stem.position.y=1.1; g.add(cone,stem);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.8,1.05,32),new THREE.MeshBasicMaterial({color:0xF2B705,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.y=.06;
+function wayMake(){ const g=PIN.pin('flag',0xF2B705,.85), ring=PIN.glow(0xF2B705,2.8); ring.position.y=.07;
   const root=new THREE.Group(); root.add(g,ring); root.userData={g,ring}; root.visible=false; scene.add(root); WAY.mk=root;
-  const el=document.createElement('div'); el.id='gMark'; el.hidden=true; const ar=document.createElement('i'); ar.textContent='▼'; const lb=document.createElement('span'); el.append(ar,lb); document.body.append(el); WAY.el=el; WAY.ar=ar; WAY.lb=lb; }
+  const el=document.createElement('div'); el.id='gMark'; el.hidden=true; const ar=document.createElement('i'), lb=document.createElement('span'), ic=document.createElement('b'), pl=document.createElement('div'); ar.innerHTML='<svg viewBox="0 0 16 10"><path d="M1.500 1.500h13L8 9z" fill="currentColor"/></svg>'; pl.append(ic,lb); el.append(ar,pl); WAY.ic=ic; document.body.append(el); WAY.el=el; WAY.ar=ar; WAY.lb=lb; }
 const _gv=new THREE.Vector3();
 function wayTick(dt){ if(!WAY.mk) wayMake(); const M=WAY.mk, el=WAY.el;
   if((WAY.t-=dt)<=0){ WAY.t=.3; WAY.tg=WAY.on?wayTarget():null; }
   const T=WAY.tg, f=mode==='drive'&&drive.v?drive.v:player, hide=!T||PHONE.open||MENU.open||WARD.open||BL.edit||mapView.isOpen||!$('#settings').hidden;
   if(!T){ M.visible=false; el.hidden=true; return; }
   const tx=T.ped?T.ped.x:T.x, tz=T.ped?T.ped.z:T.z, d=Math.hypot(tx-f.x,tz-f.z);
-  M.visible=d<90&&d>.8; if(M.visible){ M.position.set(tx,0,tz); const {g,ring}=M.userData; g.position.y=(d<12?Math.min(T.y||3,2.1):(T.y||3))+Math.abs(Math.sin(T0*3.4))*.35; g.rotation.y+=dt*2.2; const k=(T0*.9)%1; ring.scale.setScalar(.7+k*.8); ring.material.opacity=.85*(1-k); }
+  { const kd=PIN.iconFor(T.t); if(kd!==WAY.kind){ WAY.kind=kd; PIN.setPin(M.userData.g,kd); WAY.ic.innerHTML=PIN.iconSvg(kd); } }
+  const f0=PIN.fadeAt(d,90,20), nr=clamp((d-1.1)/1.6,0,1); M.visible=f0>0&&nr>0; if(M.visible){ M.position.set(tx,groundY(tx,tz),tz); const {g,ring}=M.userData; g.position.y=(T.ped?2.05:Math.min(T.y||3,2.1))+.06*Math.sin(T0*2); g.material.opacity=f0*nr; PIN.sizePin(g,d); ring.material.opacity=f0*(.7+.14*Math.sin(T0*2)); 
+    for(const m of DMARK.list) if(m.g.visible&&Math.abs(m.x-tx)<3&&Math.abs(m.z-tz)<3){ g.visible=false; break; } else g.visible=true; }
   if(hide||d<6){ el.hidden=true; return; }
   _gv.set(tx,(T.y||3)+.8,tz).project(camera); let x=_gv.x, y=_gv.y; const behind=_gv.z>1; if(behind){ x=-x; y=-y; }
-  const W=innerWidth, H=innerHeight, mx=1-170/W, myT=-.12, myB=-(1-120/H), out=behind||Math.abs(x)>mx||y>myT||y<myB;
-  if(out){ const k=Math.max(Math.abs(x)/mx,y>0?y/myT:y/myB,1e-3); x/=k; y/=k; }   // onto the edge of the screen, toward it (never up in the corner over the money and the map)
+  // on the place when you can see it; else at the side, toward it, clear of the money, the task and the map
+  const W=innerWidth, H=innerHeight, mx=Math.max(.3,1-(touchUI?360:420)/W), top=!behind&&Math.abs(x)<.4?.28:touchUI?-.3:-.12, myB=-(1-120/H), out=behind||Math.abs(x)>mx||y>top||y<myB, dx0=x, dy0=y;
+  if(out){ if(behind) x=x<0?-mx:mx; x=clamp(x,-mx,mx); y=clamp(behind?top:y,myB,top); }
   const sx=(x*.5+.5)*W, sy=(-y*.5+.5)*H; el.style.transform=`translate(${Math.round(sx)}px,${Math.round(sy)}px) translate(-50%,-100%)`;
-  const key=(out?Math.round(Math.atan2(-y,x)*12):'d')+'|'+Math.round(d/5)+'|'+T.t;
-  if(key!==WAY.key){ WAY.key=key; WAY.ar.style.transform=out?`rotate(${Math.atan2(-y,x)*180/Math.PI-90}deg)`:''; WAY.lb.textContent=`${T.t} · ${d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m'}`; el.classList.toggle('out',out); }
+  const key=(out?Math.round(Math.atan2(-dy0,dx0)*12):'d')+'|'+Math.round(d/5)+'|'+T.t;
+  if(key!==WAY.key){ WAY.key=key; WAY.ar.style.transform=out?`rotate(${Math.atan2(-dy0,dx0)*180/Math.PI-90}deg)`:''; WAY.lb.textContent=`${T.t} · ${d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m'}`; el.classList.toggle('out',out); }
   el.hidden=false; }
 // ---- the road guide: arrows on the road along your GPS route, the next ~140 m ahead of you: green when it is the way to
 // your work (your task, a delivery, your passengers, the farm buyer), red when it is a place you chose. (Off with the arrow.)
@@ -14538,10 +14598,14 @@ function simulate(dt){ TIDY.pre(); if(BAGX) BAGX.pre(); if(FARM&&FARM.pre) FARM.
   trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); if(SECRET) SECRET.pre(); if(FARM) FARM.update(dt); if(SECRET) SECRET.update(dt); if(GOLDS) GOLDS.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); if(BAGX) BAGX.update(dt); dsUpdate(dt); cbnUpdate(dt); TIDY.tick(dt); SERV.tick(dt); if(CRAFT&&started) CRAFT.tick(dt); hustleTick(dt); if(started){ wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
 // dynamic resolution: if frames run long, draw fewer pixels; if the browser itself caps at 30 fps (iOS Low Power Mode),
 // one test step down shows no gain, so the original sharpness is restored and kept
-let capped30=false, probe=null;
-const FPS={cap:isTouch?30:60}; try{ const f=localStorage.getItem('naija-fps'); if(f==='30'||f==='60') FPS.cap=+f; }catch(e){}
+let capped30=false, probe=null; const THINQ={t:4};
+const FPS={cap:isTouch?30:60}; try{ const f=localStorage.getItem('naija-fps'); if(f==='30'||f==='60') FPS.cap=+f; }catch(e){} if(IPH) FPS.cap=30;
 function fpsSettings(){ document.querySelectorAll('#fpsSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.f===FPS.cap))); }
 document.querySelectorAll('#fpsSeg button').forEach(b=>b.addEventListener('click',()=>{ FPS.cap=+b.dataset.f; try{ localStorage.setItem('naija-fps',String(FPS.cap)); }catch(e){} slowN=0; fpsSettings(); })); fpsSettings();
+{ const E=window.__nsEdition, s=$('#edSeg'), b=$('#edBtn'), n=$('#edNote'); if(IPH) for(const q of ['#qual','#qualNote','#fpsSeg','#fpsNote']){ const e=$(q); if(e) e.hidden=true; }
+  if(E&&s&&b&&n&&(E.phone||IPH)){ s.hidden=n.hidden=false; b.textContent=IPH?'Play the full version':'Play the iPhone version'; n.textContent=IPH?'You are on the iPhone version: lighter trees, cars and people, 30 pictures a second, so the phone stays cool. Your life and money are the same in both.':'If the game closes by itself on this iPhone, the iPhone version is lighter. Your life and money are the same in both.';
+    liveBeat.at=()=>(($('#loc')||{}).textContent||''); try{ const C=JSON.parse(localStorage.getItem('naija-closed')||'[]'); if(C.length){ const d=document.createElement('p'); d.className='note'; d.textContent='The game closed by itself on this phone: '+C.map(c=>new Date(c.t).toLocaleString('en-NG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' after '+c.m+' min'+(c.p?' at '+c.p:'')+(c.e?' (iPhone version)':' (full version)')).join('; ')+'. (Kept only on this phone.)'; n.after(d); } }catch(e){}
+    b.addEventListener('click',()=>{ try{ lifeSave(true); }catch(e){} E.pick(IPH?'normal':'iphone'); }); } }
 let SHARP=false, slowN=0; try{ SHARP=localStorage.getItem('naija-sharp')==='1'; }catch(e){}
 const prFloor=()=>Math.max(Q.prMin,Q.pr*.75);   // never softer than three quarters of the full picture
 function tuneResolution(avg,ivs){ const goal=capped30||FPS.cap===30?33.4:16.7;
@@ -14568,8 +14632,8 @@ function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-last
   T0+=dt; warm++;
   try{ simulate(dt); }catch(e){ reportErr(e); }
   if(ON&&started) try{ ON.frame(dt); if(BAGX) BAGX.late(dt); }catch(e){ reportErr(e); }
-  try{ frTick(); visitTick(dt); crowdTick(dt); sanity(); if(isTouch&&(PICS.t-=dt)<=0){ PICS.t=1.5; sweepPics(); } }catch(e){}
-  try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(FILM.post) try{ FILM.post(dt); }catch(e){ console.warn('film post',e); FILM.post=null; } if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
+  try{ frTick(); visitTick(dt); crowdTick(dt); sanity(); if(isTouch&&(PICS.t-=dt)<=0){ PICS.t=1.5; sweepPics(); } if(IPH&&started&&SLIM.ok&&!SLIM.busy&&(THINQ.t-=dt)<=0) THINQ.t=slimCar()||thinSeen(scene)?.4:2; }catch(e){}
+  try{ if(mode!=='interior') updateCulls(); if(PH&&PH.camHook(camera)) camera.updateMatrixWorld(); FACES.tick(dt,camera,player); renderFrame(dt); if(SOON.q.length) SOON.tick(); if(FILM.post) try{ FILM.post(dt); }catch(e){ console.warn('film post',e); FILM.post=null; } if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
   if(started&&!ctxLost&&!document.hidden&&!FILM.step){ if(raw>250){ perfAcc=perfN=0; perfIv.length=0; return; }   // back from another app: don't count that gap
     perfAcc+=raw; perfN++; perfIv.push(raw); if(perfN>=40){ const avg=perfAcc/perfN; perfAcc=perfN=0; prCool-=.7; tuneResolution(avg,perfIv); perfIv.length=0; } } }
 // the farm: its own module, given what it needs from the game
@@ -14612,7 +14676,7 @@ const farmSpots=[];
 const FARM_YARDS=[{x:1350,z:-1550},{x:1335,z:-1450},{x:1385,z:-1360},{x:1575,z:-1400}];
 { let S={}; try{ S=JSON.parse(localStorage.getItem('naija-farm'))||{}; }catch(e){} let i=S.slot; if(!(i>=0&&i<FARM_YARDS.length)){ i=S.got?0:RID%FARM_YARDS.length; S.slot=i; try{ localStorage.setItem('naija-farm',JSON.stringify(S)); }catch(e){} } FARMZ.yard=FARM_YARDS[i]; }
 const farmMe={o:null,D:null};
-FARM=createFarm({ crops:createCrops, kit:createKit, bodyMoves:createFarmBody, UNIT:FARM_UNIT, low:qKey==="low", lite:qKey!=="high", url:p=>{ const k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
+FARM=createFarm({ pins:PIN, crops:createCrops, kit:createKit, bodyMoves:createFarmBody, UNIT:FARM_UNIT, low:qKey==="low", lite:qKey!=="high", url:p=>{ const k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
   // the farmer's body and walk
   body:()=>{ if(!hero||mode!=='walk') return null; if(farmMe.o!==hero.cObj){ farmMe.o=hero.cObj; farmMe.D=homeInfo(); } return {obj:hero.cObj,D:farmMe.D,rest:hero.rest,yaw:player.yaw,y:player.y}; },
   walkTo:(x,z,sp,max)=>{ FWALK.go={x,z,sp,t:0,max:max||9,d:9}; FWALK.st=''; }, walkState:()=>FWALK.go?'':FWALK.st, walkStop:()=>{ FWALK.go=null; FWALK.st=''; }, push:()=>{ const [a,b]=inputVec(); return Math.hypot(a,b); },
