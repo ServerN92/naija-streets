@@ -47,7 +47,9 @@ export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
       }
       case 'spray': {
         if (!amount(m.n)) return; const t = now(); if (t - (C.bgT || 0) < BAG.gap) return; if (!C.p || !C.p.has || C.p.v) return err('Come down from the motor first.'); if (m.n > d.cash) return err('You do not have that much cash in hand. Withdraw at an ATM or a POS.');
-        C.bgT = t; d.cash -= m.n; save(); log('spray', C.user.name, m.n, C.p.in || 'outside'); ctx.near(C, { t: 'bgspray', i: C.p.id, n: m.n }); ctx.send(C, { t: 'bgsprayed', n: m.n }); return me(C);
+        C.bgT = t; if (d.day !== today()) { d.day = today(); d.gave = 0; }
+        const E = ctx.star ? ctx.star(C) : null, tip = E ? Math.min(m.n, Math.max(0, most(C) - d.gave)) : 0;   // sprayed on somebody who dances at Dance Street: it is theirs (inside the day's limit for giving)
+        once(() => { d.cash -= m.n; d.gave += tip; save(); if (tip) ctx.give(E, tip, 'sprayed on you'); }); if (tip) { ctx.send(E, { t: 'dn', a: 'tip', n: tip, from: C.user.name }); log('tip', C.user.name, '->', E.user.name, tip); } save(); log('spray', C.user.name, m.n, C.p.in || 'outside'); ctx.near(C, { t: 'bgspray', i: C.p.id, n: m.n }); ctx.send(C, { t: 'bgsprayed', n: m.n }); return me(C);
       }
       case 'give': {   // to somebody next to you: hand to hand
         if (!amount(m.n)) return; const E = ctx.beside(C, m.i, BAG.near); if (!E) return err('Stand next to the person first.'); if (m.n > d.cash) return err('You do not have that much cash in hand.');

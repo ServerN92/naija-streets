@@ -112,6 +112,8 @@ const TIPS = [
     m: 'He sells weapons. Buy what you fit afford, then tap the weapon name under your money to change.' },
   { id: 'inside', ctx: 'play', when: s => s.mode === 'interior' && !s.jail, t: 'Inside', k: 'Walk to things and press [E] when the sign shows: bed, TV, kitchen, wardrobe and more. Go back to the door and press [E] to go outside.',
     m: 'Walk to things and tap {E} when it shows: bed, TV, kitchen, wardrobe and more. Go back to the door and tap {E} to go outside.' },
+  { id: 'dance', ctx: 'play', when: s => s.danceSt, at: '#dnBtn', t: 'Dance Street', k: 'Go to the front of the stage and press [E] to dance for the people. Tap the arrows on the beat, win fans, win new dance moves. Your moves are here, or press [V].',
+    m: 'Go to the front of the stage and tap {E} to dance for the people. Tap the arrows on the beat, win fans, win new dance moves. Your moves are here.' },
   { id: 'farm', ctx: 'play', when: s => s.farmGate, t: 'Farm Settlement', k: 'Anybody fit farm! Talk to the farm officer by the gate (press [E]) and collect your free farm: land, a cow and three hens.',
     m: 'Anybody fit farm! Talk to the farm officer by the gate (tap {E}) and collect your free farm: land, a cow and three hens.' },
   { id: 'farm_yard', ctx: 'play', t: 'Your farm', k: 'Your cow eats the grass in the pen and your hens eat grain. Water the bare grass ([E]) so it grows back, throw grain at the coop. Fed animals leave milk and eggs on the ground: walk over them to pick. No food for 2 minutes and they get thin; 2:20 and they die!',
