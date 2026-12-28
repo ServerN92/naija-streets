@@ -1,3 +1,7 @@
+// Two kinds of school: government (the ordinary fee, +30% on your pay) and private (ten times the fee, +50%). You apply
+// from the phone or at the registrar; the principal (a player with two certificates, one week at a time) admits you, and
+// only then you pay. When the principal is away or slow, the school board answers, so nobody waits long, and nobody is
+// refused more than twice. Certificates from before the two schools keep their +50%.
 // School. You pay a course once, go to class once a day (Lagos day), sit through the lesson and answer three short
 // questions; two right and the class counts. All classes done: the certificate, for life. With a certificate you can do
 // one day of professional work a day (three small cases to decide; it pays by your answers and by how long you have done
@@ -5,21 +9,39 @@
 // people who read Business or Law. The server keeps the days, the questions and the answers, so nobody can fake any of it.
 import { COURSES } from './courses.js';
 export { COURSES };
-export const SCH = { classMs: 40e3, workMs: 60e3, open: 15 * 60e3, ask: 3, pass: 2, again: 60e3, steps: [0, 5, 15, 30], mul: [1, 1.3, 1.7, 2.2], boost: .5, cbn: 1.5 };
+export const SCH = { classMs: 40e3, workMs: 60e3, open: 15 * 60e3, ask: 3, pass: 2, again: 60e3, steps: [0, 5, 15, 30], mul: [1, 1.3, 1.7, 2.2], boost: .5, cbn: 1.5, gov: .3, vip: .5, vipFee: 10,
+  prin: { certs: 2, days: 7, away: 3 * 864e5, rest: 864e5, pay: 2000000, share: .05, slow: 5 * 60e3, gone: 45e3, noMax: 2, noDay: 10, again: 10 * 60e3, letter: 7 * 864e5, list: 40 },
+  why: { full: 'The class is full', busy: 'Come back with more time to study', dress: 'Dress well and come again', rude: 'Bad behaviour' } };
 const dayKey = t => new Date(t + 3600e3).toISOString().slice(0, 10);
 export function createSchool({ db, now = () => Date.now(), rnd = Math.random, log = () => {}, ctx }) {
   const raw = db.raw;
   raw.exec('CREATE TABLE IF NOT EXISTS school(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, data TEXT NOT NULL);');
+  raw.exec(`CREATE TABLE IF NOT EXISTS school_app(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, k TEXT NOT NULL, s TEXT NOT NULL, t INTEGER NOT NULL, st TEXT NOT NULL, why TEXT NOT NULL DEFAULT '', no INTEGER NOT NULL DEFAULT 0, by INTEGER NOT NULL DEFAULT 0);
+    CREATE INDEX IF NOT EXISTS school_app_st ON school_app(st,t);
+    CREATE TABLE IF NOT EXISTS school_seat(id INTEGER PRIMARY KEY CHECK(id=1), data TEXT NOT NULL);`);
+  const A = { get: raw.prepare('SELECT * FROM school_app WHERE uid=?'), put: raw.prepare('INSERT INTO school_app(uid,k,s,t,st,why,no,by) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET k=excluded.k, s=excluded.s, t=excluded.t, st=excluded.st, why=excluded.why, no=excluded.no, by=excluded.by'),
+    wait: raw.prepare("SELECT a.*, u.name FROM school_app a JOIN users u ON u.id=a.uid WHERE a.st='wait' ORDER BY a.t LIMIT ?"), seat: raw.prepare('SELECT data FROM school_seat WHERE id=1'), sit: raw.prepare('INSERT INTO school_seat(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data') };
+  const setApp = a => A.put.run(a.uid, a.k, a.s, a.t, a.st, a.why || '', a.no | 0, a.by | 0);
+  const P = { uid: 0, n: '', since: 0, seen: 0, day: '', done: 0, no: 0, paid: '', rest: {} }; try { Object.assign(P, JSON.parse(A.seat.get()?.data || '{}')); } catch (e) { /* an empty seat */ }
+  const keep = () => A.sit.run(JSON.stringify(P));
   const S = { get: raw.prepare('SELECT data FROM school WHERE uid=?'), put: raw.prepare('INSERT INTO school(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data') };
-  const get = uid => { let d = null; try { const r = S.get.get(uid); d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { c: '', n: 0, day: '', certs: {}, work: {}, wday: '', ...(d || {}) }; };
+  const get = uid => { let d = null; try { const r = S.get.get(uid); d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { c: '', n: 0, day: '', certs: {}, cs: {}, sc: '', work: {}, wday: '', ...(d || {}) }; };
   const put = (uid, d) => S.put.run(uid, JSON.stringify(d));
   const has = k => typeof k === 'string' && Object.hasOwn(COURSES, k);
   const level = n => { let r = 0; SCH.steps.forEach((s, i) => { if (n >= s) r = i; }); return r; };
   const payOf = (k, n, right) => Math.round(COURSES[k].pay * SCH.mul[level(n)] * (.4 + .2 * right) / 1000) * 1000;
-  const LIST = Object.entries(COURSES).map(([id, c]) => ({ id, n: c.n, e: c.e, days: c.days, fee: c.fee, pay: c.pay, uni: c.uni ? 1 : 0 }));
+  const LIST = Object.entries(COURSES).map(([id, c]) => ({ id, n: c.n, e: c.e, days: c.days, fee: c.fee, vip: c.fee * SCH.vipFee, pay: c.pay, uni: c.uni ? 1 : 0 }));
+  // what the certificates add to your pay: the best three count (one from before the two schools keeps its half)
+  const plus = (d, k) => d.cs[k] === 'gov' ? SCH.gov : SCH.vip;
+  const sum = d => Object.keys(d.certs).filter(has).map(k => plus(d, k)).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+  const mul = uid => 1 + sum(get(uid));
+  const feeOf = (k, s) => COURSES[k].fee * (s === 'vip' ? SCH.vipFee : 1);
+  const isSchool = s => s === 'gov' || s === 'vip';
+  function appOf(uid) { const a = A.get.get(uid); return a && has(a.k) && !(a.st === 'ok' && now() - a.t > SCH.prin.letter) ? a : null; }
+  const prinInfo = uid => ({ n: P.n, on: P.uid && ctx.online && ctx.online.has(P.uid) ? 1 : 0, me: P.uid === uid && uid ? 1 : 0, end: P.uid ? P.since + SCH.prin.days * 864e5 : 0, need: SCH.prin.certs });
   function me(C, d = get(C.user.id)) {
-    const t = now(), D = dayKey(t); ctx.send(C, { t: 'schme', m: { c: d.c, n: d.n, today: d.day === D ? 1 : 0, worked: d.wday === D ? 1 : 0, boost: SCH.boost, list: LIST,
-      certs: Object.keys(d.certs).filter(has).map(id => { const n = d.work[id] || 0, L = level(n); return { id, t: d.certs[id], n, title: COURSES[id].titles[L], pay: payOf(id, n, SCH.ask), next: SCH.steps[L + 1] || 0 }; }) } }); }
+    const t = now(), D = dayKey(t); ctx.send(C, { t: 'schme', m: { c: d.c, sc: d.sc, n: d.n, ap: (a => a ? { k: a.k, s: a.s, st: a.st, why: SCH.why[a.why] || '', t: a.t, wait: a.st === 'no' ? Math.max(0, a.t + SCH.prin.again - t) : 0 } : null)(appOf(C.user.id)), pr: prinInfo(C.user.id), sum: sum(d), gov: SCH.gov, vip: SCH.vip, today: d.day === D ? 1 : 0, worked: d.wday === D ? 1 : 0, boost: SCH.boost, list: LIST,
+      certs: Object.keys(d.certs).filter(has).map(id => { const n = d.work[id] || 0, L = level(n); return { id, s: d.cs[id] || '', up: Math.round(plus(d, id) * 100), t: d.certs[id], n, title: COURSES[id].titles[L], pay: payOf(id, n, SCH.ask), next: SCH.steps[L + 1] || 0 }; }) } }); }
   // the graduate sign everybody sees by the name: the best title they hold, and how many certificates
   const sign = d => { const L = Object.keys(d.certs).filter(has); if (!L.length) return ''; const b = L.reduce((a, k) => { const v = level(d.work[k] || 0), w = level(d.work[a] || 0); return v > w || (v === w && COURSES[k].pay > COURSES[a].pay) ? k : a; }); return `${COURSES[b].titles[level(d.work[b] || 0)]}|${L.length}`; };
   function wear(C, d) { if (!C.p) return; const e = sign(d); if ((C.p.ed || '') !== e) { C.p.ed = e; C.p.lv++; C.p.ver++; } }
@@ -32,7 +54,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
     if (s.kind === 'class') {
       if (d.c !== s.k || d.day === D) return me(C, d);
       if (s.right < SCH.pass) { C.schNo = t; me(C, d); return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 0, right: s.right, of: SCH.ask }); }
-      d.day = D; d.n++; const done = d.n >= COURSES[s.k].days; if (done) { d.certs[s.k] = t; d.c = ''; d.n = 0; log('school grad', C.user.name, s.k); }
+      d.day = D; d.n++; const done = d.n >= COURSES[s.k].days; if (done) { d.certs[s.k] = t; if (d.sc) d.cs[s.k] = d.sc; else delete d.cs[s.k]; d.c = ''; d.sc = ''; d.n = 0; log('school grad', C.user.name, s.k); }
       put(uid, d); me(C, d); if (done) { wear(C, d); if (ctx.broadcast) ctx.broadcast({ t: 'schnew', n: C.user.name, c: COURSES[s.k].n }); } return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 1, right: s.right, of: SCH.ask, done: done ? 1 : 0, left: done ? 0 : COURSES[s.k].days - d.n });
     }
     if (!d.certs[s.k] || d.wday === D) return me(C, d);
@@ -41,19 +63,66 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
     if (ctx.worked) ctx.worked(C, s.k);
     ctx.send(C, { t: 'schend', kind: 'work', k: s.k, ok: 1, right: s.right, of: SCH.ask, pay, up });
   }
+  // ---- the principal's office
+  function office(C) { ctx.send(C, { t: 'schpr', why: SCH.why, day: { done: P.day === dayKey(now()) ? P.done : 0, no: P.day === dayKey(now()) ? P.no : 0, max: SCH.prin.noDay, paid: P.paid === dayKey(now()) ? 1 : 0, pay: SCH.prin.pay },
+    list: A.wait.all(SCH.prin.list).filter(a => a.uid !== P.uid && has(a.k)).map(a => { const d = get(a.uid); return { u: a.uid, n: a.name, k: a.k, s: a.s, t: a.t, no: a.no, certs: Object.keys(d.certs).filter(has).length }; }) }); }
+  const prinC = () => P.uid && ctx.online ? ctx.online.get(P.uid) : null;
+  const refresh = () => { const C = prinC(); if (C && C.user) office(C); };
+  function vacate(why) { const old = P.uid; if (!old) return; P.rest = { [old]: now() }; Object.assign(P, { uid: 0, n: '', since: 0, seen: 0 }); keep(); log('school principal left', old, why); const C = ctx.online && ctx.online.get(old); if (C && C.user) { me(C); ctx.send(C, { t: 'note', m: '🏫 ' + why }); } }
+  function answer(a, ok, why, by) {
+    setApp({ ...a, st: ok ? 'ok' : 'no', why: ok ? '' : why, no: ok ? 0 : a.no + 1, by, t: now() }); log('school answer', a.uid, a.k, a.s, ok ? 'yes' : 'no', by || 'board');
+    const C = ctx.online && ctx.online.get(a.uid); if (C && C.user) { me(C); ctx.send(C, { t: 'schans', ok: ok ? 1 : 0, k: a.k, s: a.s, why: ok ? '' : SCH.why[why] || '', by: by ? P.n : '' }); }
+  }
+  function tick() {
+    const t = now(), on = !!prinC();
+    if (P.uid) { if (on) { if (t - P.seen > 5 * 60e3) { P.seen = t; keep(); } } if (t - P.since > SCH.prin.days * 864e5) vacate('Your week as Principal is over. Thank you! The seat is open for another graduate.'); else if (!on && t - P.seen > SCH.prin.away) vacate('You were away too long, so the Principal seat is open again.'); }
+    let n = 0; for (const a of A.wait.all(200)) { if (!has(a.k)) continue; const slow = P.uid && prinC() && a.uid !== P.uid && a.no < SCH.prin.noMax ? SCH.prin.slow : SCH.prin.gone; if (t - a.t >= slow) { answer(a, true, '', 0); n++; } } if (n) refresh();
+  }
   function handle(C, m) {
     const uid = C.user.id, d = get(uid), t = now(), D = dayKey(t), err = s => ctx.err(C, 'sch', s);
     switch (m.a) {
       case 'me': return me(C, d);
       case 'enrol': {
         if (!has(m.k)) return; const c = COURSES[m.k];
-        if (d.certs[m.k]) return err(`You have the ${c.n} certificate already.`);
         if (d.c) return err(`Finish ${COURSES[d.c] ? COURSES[d.c].n : 'your course'} first.`);
-        if (!ctx.spend(C, c.fee, 'school ' + m.k)) return err(`The fee is ₦${c.fee.toLocaleString('en-NG')}. You don't have it.`);
-        d.c = m.k; d.n = 0; put(uid, d); log('school enrol', C.user.name, m.k); me(C, d);
+        const a = appOf(uid); if (!a || a.st !== 'ok' || a.k !== m.k) return err('You must apply first. The principal has to accept you.');
+        const fee = feeOf(a.k, a.s); if (!ctx.spend(C, fee, 'school ' + a.s + ' ' + m.k)) return err(`The fee is ₦${fee.toLocaleString('en-NG')}. You don't have it.`);
+        d.c = m.k; d.sc = a.s; d.n = 0; put(uid, d); setApp({ ...a, st: 'in', t, no: 0 }); log('school enrol', C.user.name, m.k, a.s); me(C, d);
+        if (a.by && a.by === P.uid && a.by !== uid && ctx.credit) ctx.credit(a.by, Math.round(fee * SCH.prin.share), 'principal share', `🏫 ${C.user.name} paid the fee for ${c.n}. Your share is in your bank.`);
         return ctx.ok(C, 'sch', `Welcome to ${c.n}! ${c.days} classes, one a day. Take your seat for the first one.`);
       }
-      case 'quit': if (!d.c) return; d.c = ''; d.n = 0; C.sch = null; put(uid, d); me(C, d); return ctx.ok(C, 'sch', 'You left the course.');
+      case 'apply': {
+        if (!has(m.k) || !isSchool(m.s)) return; const c = COURSES[m.k], a = appOf(uid);
+        if (d.c) return err(`Finish ${COURSES[d.c] ? COURSES[d.c].n : 'your course'} first.`);
+        if (d.certs[m.k] && !(d.cs[m.k] === 'gov' && m.s === 'vip')) return err(`You have the ${c.n} certificate already.`);
+        if (a && a.st === 'wait') return err('Your application is with the principal already.');
+        if (a && a.st === 'no' && t - a.t < SCH.prin.again) return err(`You can apply again in ${Math.ceil((SCH.prin.again - t + a.t) / 60e3)} minutes.`);
+        setApp({ uid, k: m.k, s: m.s, t, st: 'wait', no: a && a.st === 'no' ? a.no : 0 }); log('school apply', C.user.name, m.k, m.s); me(C, d); refresh();
+        const p = prinC(); if (p && p.user && P.uid !== uid) ctx.send(p, { t: 'schnewap', n: C.user.name, k: m.k, s: m.s });
+        return ctx.ok(C, 'sch', p && P.uid !== uid ? `Your application is with Principal ${P.n}. You will hear soon.` : 'Your application is in. The school board will answer in about a minute.');
+      }
+      case 'unapply': { const a = appOf(uid); if (!a || (a.st !== 'wait' && a.st !== 'ok')) return; setApp({ ...a, st: 'off', t }); me(C, d); refresh(); return; }
+      case 'seat': {
+        if (P.uid === uid) return err('You are the Principal already.');
+        if (P.uid) return err(`${P.n} is the Principal now. The seat opens again when the week is over.`);
+        if (Object.keys(d.certs).filter(has).length < SCH.prin.certs) return err(`A Principal needs ${SCH.prin.certs} certificates.`);
+        if (P.rest[uid] && t - P.rest[uid] < SCH.prin.rest) return err('You just left the seat. Give another graduate one day first.');
+        Object.assign(P, { uid, n: C.user.name, since: t, seen: t, day: '', done: 0, no: 0 }); keep(); log('school principal', C.user.name);
+        if (ctx.broadcast) ctx.broadcast({ t: 'schprin', n: C.user.name }); if (ctx.online) for (const D of ctx.online.values()) { if (D.user) me(D); } else me(C, d);
+        office(C); return ctx.ok(C, 'sch', 'You are the Principal of both schools for one week. Open the Principal app on your phone.');
+      }
+      case 'unseat': if (P.uid === uid) vacate('You left the Principal seat.'); return;
+      case 'office': if (P.uid !== uid) return err('Only the Principal can open this.'); return office(C);
+      case 'say': {
+        if (P.uid !== uid) return err('Only the Principal can do that.');
+        const a = Number.isInteger(m.u) ? A.get.get(m.u) : null; if (!a || a.st !== 'wait' || a.uid === uid || !has(a.k)) { office(C); return err('That application has an answer already.'); }
+        if (P.day !== D) Object.assign(P, { day: D, done: 0, no: 0 });
+        if (!m.ok) { if (!Object.hasOwn(SCH.why, String(m.why))) return err('Choose a reason.'); if (a.no >= SCH.prin.noMax) return err('This person was refused twice. The school board will admit them.'); if (P.no >= SCH.prin.noDay) return err('You have refused enough people today.'); P.no++; }
+        P.done++; answer(a, !!m.ok, m.why, uid);
+        if (P.paid !== D) { P.paid = D; if (ctx.credit) ctx.credit(uid, SCH.prin.pay, 'principal pay', '🏫 Your Principal pay for today is in your bank.'); }
+        keep(); return office(C);
+      }
+      case 'quit': if (!d.c) return; d.c = ''; d.sc = ''; d.n = 0; C.sch = null; put(uid, d); me(C, d); return ctx.ok(C, 'sch', 'You left the course.');
       case 'class':
         if (!has(d.c)) return err('Join a course at the registrar first.');
         if (d.day === D) return err('You have done today\'s class. Come back tomorrow.');
@@ -76,5 +145,5 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   }
   const rank = (uid, k) => { const d = get(uid); return d.certs[k] ? level(d.work[k] || 0) : -1; };
   function demote(uid, k, to) { const d = get(uid), n = SCH.steps[Math.max(0, Math.min(SCH.steps.length - 1, to))]; if ((d.work[k] || 0) > n) { d.work[k] = n; put(uid, d); } const C = ctx.online && ctx.online.get(uid); if (C && C.user) { wear(C, d); me(C, d); } }
-  return { rank, demote, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, certs: uid => Object.keys(get(uid).certs) };
+  return { rank, demote, mul, tick, principal: () => P.uid, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, put, certs: uid => Object.keys(get(uid).certs) };
 }
