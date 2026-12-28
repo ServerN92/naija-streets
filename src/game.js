@@ -13,56 +13,57 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=ff64119e87';
-import * as C2 from './char2.js?v=ff64119e87';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=ff64119e87';
-import { createPhone } from './phone.js?v=ff64119e87';
-import { createGuide } from './guide.js?v=ff64119e87';
+import * as CLOCK from './clock.js?v=2de5677c38';
+import * as C2 from './char2.js?v=2de5677c38';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=2de5677c38';
+import { createPhone } from './phone.js?v=2de5677c38';
+import { createGuide } from './guide.js?v=2de5677c38';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=ff64119e87';
-import { createHair } from './hair.js?v=ff64119e87';
-import { createFaces } from './face.js?v=ff64119e87';
-import { createHome } from './home.js?v=ff64119e87';
-import * as INTERIOR from './interior.js?v=ff64119e87';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=ff64119e87';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=ff64119e87';
-import { STAND, createDealer } from './dealer.js?v=ff64119e87';
-import { createMega } from './mega.js?v=ff64119e87';
-import { createFans } from './fans.js?v=ff64119e87';
-import { createGrad, drawCap } from './grad.js?v=ff64119e87';
-import { createTidy } from './tidy.js?v=ff64119e87'; import { createServicesApp } from './services.js?v=ff64119e87'; import { createCraftApp } from './craft.js?v=ff64119e87';
-import * as RESTOX from './resto.js?v=ff64119e87';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=ff64119e87';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=ff64119e87';
-import { createTailor } from './tailor.js?v=ff64119e87';
-import * as BATHX from './bath.js?v=ff64119e87';
+import { createFootball } from './football.js?v=2de5677c38';
+import { createHair } from './hair.js?v=2de5677c38';
+import { createFaces } from './face.js?v=2de5677c38';
+import { createHome } from './home.js?v=2de5677c38';
+import * as INTERIOR from './interior.js?v=2de5677c38';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=2de5677c38';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=2de5677c38';
+import { STAND, createDealer } from './dealer.js?v=2de5677c38';
+import { createMega } from './mega.js?v=2de5677c38';
+import { createFans } from './fans.js?v=2de5677c38';
+import { createGrad, drawCap } from './grad.js?v=2de5677c38';
+import { createTidy } from './tidy.js?v=2de5677c38'; import { createServicesApp } from './services.js?v=2de5677c38'; import { createCraftApp } from './craft.js?v=2de5677c38';
+import * as RESTOX from './resto.js?v=2de5677c38';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=2de5677c38';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=2de5677c38';
+import { createTailor } from './tailor.js?v=2de5677c38';
+import * as BATHX from './bath.js?v=2de5677c38';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=ff64119e87';
-import { createWorkRooms } from './work.js?v=ff64119e87';
-import { createHomeRooms } from './homes.js?v=ff64119e87';
-import { createLounge, LOUNGE } from './lounge.js?v=ff64119e87';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=ff64119e87';
-import { createSecret } from './secret.js?v=ff64119e87';
-import { createSeller } from './seller.js?v=ff64119e87';
-import { createBag } from './bag.js?v=ff64119e87';
-import { createFarm } from './farm.js?v=ff64119e87';
-import { createCrops } from './farmcrops.js?v=ff64119e87'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=ff64119e87'; import { createFarmBody } from './farmbody.js?v=ff64119e87';
-import { createAnimals } from './animals.js?v=ff64119e87';
-import { createNature } from './nature.js?v=ff64119e87';
-import { createBusiness } from './business.js?v=ff64119e87';
-import { createOnline } from './online.js?v=ff64119e87';
-import { createPolice } from './police.js?v=ff64119e87';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=ff64119e87';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=ff64119e87';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=ff64119e87';
-import { createHomeLife } from './homelife.js?v=ff64119e87';
-import { createShisha } from './shisha.js?v=ff64119e87';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=2de5677c38';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=2de5677c38';
+import { createWorkRooms } from './work.js?v=2de5677c38';
+import { createHomeRooms } from './homes.js?v=2de5677c38';
+import { createLounge, LOUNGE } from './lounge.js?v=2de5677c38';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=2de5677c38';
+import { createSecret } from './secret.js?v=2de5677c38';
+import { createSeller } from './seller.js?v=2de5677c38';
+import { createBag } from './bag.js?v=2de5677c38';
+import { createFarm } from './farm.js?v=2de5677c38';
+import { createCrops } from './farmcrops.js?v=2de5677c38'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=2de5677c38'; import { createFarmBody } from './farmbody.js?v=2de5677c38';
+import { createAnimals } from './animals.js?v=2de5677c38';
+import { createNature } from './nature.js?v=2de5677c38';
+import { createBusiness } from './business.js?v=2de5677c38';
+import { createOnline } from './online.js?v=2de5677c38';
+import { createPolice } from './police.js?v=2de5677c38';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=2de5677c38';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=2de5677c38';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=2de5677c38';
+import { createHomeLife } from './homelife.js?v=2de5677c38';
+import { createShisha } from './shisha.js?v=2de5677c38';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='ff64119e87';
-import { createWetBridge } from './wet.js?v=ff64119e87';
-import { createJets } from './jets.js?v=ff64119e87';
+const BUILD='2de5677c38';
+import { createWetBridge } from './wet.js?v=2de5677c38';
+import { createJets } from './jets.js?v=2de5677c38';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -3986,7 +3987,7 @@ function updateEnv(dt,force=false){
   veil.material.color.copy(scene.fog.color); veil.material.opacity=Math.min(.86,w.haze*.74+w.rain*.42+w.storm*.28+Math.max(0,w.cloud-.5)*.35+0);   // (at night the dome of HEAV is there)  it used to tint the black sky a deep moonlit blue
   veil.visible=veil.material.opacity>.02&&mode!=='interior'; veil.position.copy(camera.position);
   renderer.toneMappingExposure=(Math.max(mixK('exp',dw,nw),LK.night.exp*lo)*(1-w.dim*.22*(1-Math.max(nw,lo)))+ENV.flash*.35)*PIC.b;   // (and how bright the player wants it)
-  if(mode==='interior'&&ROOM&&(ROOM.day||ROOM===INT||/^(let_|hot_|int_faceme$)/.test(ROOM.name||''))) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
+  if(mode==='interior'&&ROOM&&(ROOM.day||ROOM===INT||/^(let_|hot_|int_faceme$|int_est_|int_lux)/.test(ROOM.name||''))) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
   WU.sunDirection.value.copy(lightDir).normalize(); mixC(WU.waterColor.value,'water',dw,nw); WU.sunColor.value.setRGB(1-nw*.55,1-nw*.5,1-nw*.3).multiplyScalar(1-w.dim*.8);
   ENV.lamp=Math.max(mixK('lamp',dw,nw), dark>.55?2.4*(dark-.55)/.45:0); ENV.win=Math.max(mixK('win',dw,nw),dark*.9); ENV.sign=Math.max(mixK('sign',dw,nw),dark*.6);
   ENV.head=Math.max(mixK('head',dw,nw),dark*2); ENV.tail=Math.max(mixK('tail',dw,nw),dark*1.6); ENV.spot=Math.max(mixK('spot',dw,nw),dark*120); ENV.night=nw>.5;
@@ -11672,14 +11673,34 @@ function garPark(p,all){ const S=garSpot(p.mega), L=vehicles.filter(v=>(v.mine||
   for(const v of L.sort((a,b)=>(a===myCar)-(b===myCar))){ if(inBay(v)>=0||(!all&&!(v.at0&&Math.hypot(v.x-v.at0.x,v.z-v.at0.z)<1))) continue; const i=[1,0,2].find(i=>!used.has(i)); if(i==null) break; used.add(i); Object.assign(v,{x:bay[i].x,z:bay[i].z,y:0,h:carYaw(p.ry-Math.PI/2),speed:0}); n++; } return n; }
 const LUXK_BAYS=[-3.4,0,3.4];
 function garHome(){ const p=estLive()&&EST.byId[LIFE.estHome]; if(p&&GARAGE_OF[p.st]) garPark(p,false); }
-function luxTick(dt){ if(LUXO.on) LUXO.kit.tick(dt,ENV.lamp); }
+function luxTick(dt){ if(VIL) VIL.tick(ENV.lamp); if(LUXO.on) LUXO.kit.tick(dt,ENV.lamp); }
 function poolMenu(p){ openMenu('SWIMMING POOL',`House ${p.id} · choose the style you want`,()=>POOL_KINDS.map((P,k)=>{ const on=poolStyle(p)===k; return {name:P.n,sub:P.s,price:on?0:P.p,btn:on?'You have it':undefined,off:on,act:()=>{ closeMenu(); burst(.5,300,.3,.5); fadeSwap(()=>{ (LIFE.pool||(LIFE.pool={}))[p.id]=k; luxShow(); lifeSave(true); }); toast(`The builders don finish! Your ${P.n} pool is ready. Walk up the steps and jump in.`,4.5); }}; })); }
-function estStyle(k,g0,g1){ const lite=isTouch&&Q===QUAL.low, P=estClear(k,estGeo(g0.scene)), P1=g1?estClear(k,estGeo(g1.scene)):null, L1=estMerge([P.GR]), L0=lite?L1:estMerge([P.GR,P.GD]), L2=P1&&estMerge([P1.GR]), GT=estMerge([P.GT]);   // (a phone on Low: the plain house up close too; the detailed one is 40-115k corners)
+// the glass villa (src/villa.js) stands where the old S1 house was: the old walls go, the plot, its wall and gate stay
+let VIL=null; function villaCut(P){ for(const B of [P.GR,P.GD]) for(const q in B) B[q]=B[q].map(g=>{ const p=g.attributes.position, keep=[]; for(let i=0;i<p.count;i+=3){ const y=Math.max(p.getY(i),p.getY(i+1),p.getY(i+2)); if(!(y>.05&&VILLA_CUT.some(([a,b,c,d])=>{ for(let j=0;j<3;j++){ const x=p.getX(i+j), z=p.getZ(i+j); if(!(x>a&&x<b&&z>c&&z<d)) return false; } return true; }))) keep.push(i,i+1,i+2); }
+  if(keep.length===p.count) return g; if(!keep.length) return null; const o=new THREE.BufferGeometry(); for(const [n,t] of Object.entries(g.attributes)){ const s=t.itemSize, A=new t.array.constructor(keep.length*s); keep.forEach((v,i)=>{ for(let e=0;e<s;e++) A[i*s+e]=t.array[v*s+e]; }); o.setAttribute(n,new THREE.BufferAttribute(A,s,t.normalized)); } return o; }).filter(Boolean); return P; }
+function villaPorch(d){ const H=new Float32Array(EPS.W*EPS.D), x0=d[0]-7, z0=d[1]-1; for(let j=0;j<EPS.D;j++) for(let i=0;i<EPS.W;i++){ const x=x0+(i+.5)*EPS.C, z=z0+(j+.5)*EPS.C; for(const [a,b,c,e,y] of VIL.floors) if(x>a&&x<b&&z>c&&z<e) H[j*EPS.W+i]=Math.max(H[j*EPS.W+i],y); } return {H,x0,z0}; }
+function villaPut(k,lite){ VIL=VIL||createVilla({THREE,merge:mergeGeometries,low:isTouch,aniso:Math.min(8,maxAniso)}); const it=()=>EST.plots.filter(p=>p.st===k).map(p=>({x:p.x,y:0,z:p.z,ry:p.ry,sc:1,plot:p})), dn=isTouch?60:Math.min(120,Q.lod0*1.3), F=VIL.far();
+  if(lite) new CullSet([{...F,dist:Q.draw*1.3,shadow:true}],it(),{shadowDist:Q.shR,name:'villa_'+k}); else { new CullSet([{...VIL.near(false),dist:dn,shadow:true},{...F,dist:Q.draw*1.3,shadow:false}],it(),{shadowDist:Q.shR,name:'villa_'+k}); new CullSet([{...VIL.near(true),dist:dn,shadow:false}],it(),{name:'villa_glass_'+k}); } }
+// inside that house: its own compound through the windows (pool, paving, wall, garden, terrace) and timber on the stairs
+const VILV={}, VIEWM={}; function villaDress(R,p,fl){ const D=R.dress, k=p&&p.st; if(!D||!VILLA[k]||fl===3||D.villa) return; D.villa=1;
+  if(fl===0){ const L=villaSteps(R); if(L.length>3){ const l=VIL&&VIL.treads(L); if(l) D.low.add(new THREE.Mesh(l.geo,l.mat)); } }
+  const base=VILV[k]; if(!base||!VIL||(isTouch&&Q===QUAL.low)) return; const G=new THREE.Group(), kid=D.high.children, i=kid.indexOf(D.pano); G.position.set(0,-VIL.floorY(fl),VIL.zOff); if(i>=0){ D.pano.scale.set(1.5,1,1.5); if(kid[i+1]) kid[i+1].visible=false; }
+  const own=(m,q)=>{ const f=m.onBeforeCompile; m.onBeforeCompile=(s,r)=>{ if(f) f.call(m,s,r); s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*.6;'); }; m.customProgramCacheKey=()=>'villaview_'+q; return m; };
+  const add=(geo,mat)=>{ const o=new THREE.Mesh(geo,mat); G.add(o); return o; }, V=VIEWM[k]||(VIEWM[k]={yard:own(estYard(k),'yard'),by:new Map()}), lit=m=>{ if(m===ESTM.mat.solid||m.uniforms||/uYt/.test(String(m.onBeforeCompile))) return V.yard; if(!V.by.has(m)){ const c=m.clone(); if(m.onBeforeCompile) c.onBeforeCompile=m.onBeforeCompile; V.by.set(m,own(c,'m'+V.by.size)); } return V.by.get(m); };
+  add(base.geo,base.mat.map((m,j)=>j===0?V.yard:lit(m))); if(base.gt) add(base.gt.geo,base.gt.mat.map(lit)); for(const g of [false,true]){ const l=VIL.view(fl,g); if(l) add(l.geo,l.mat); }
+  const q=poolStyle(p), S=poolSpot(p.mega), P=(V.pool&&V.pool.k===q?V.pool:V.pool={k:q,l:luxKit().pool(q).level()}).l, po=add(P.geo,P.mat.map(lit)); po.position.set(S.x,0,S.z); po.scale.set(S.k||1,1,S.k||1);
+  palmLevels().then(L=>{ const l=L[0], T=ESTM.J.styles[k].palms, I=new THREE.InstancedMesh(l.geo,[].concat(l.mat).length>1?l.mat:[].concat(l.mat)[0],T.length), m=new THREE.Matrix4(); T.forEach(([,x,z,y,ry,sc],j)=>I.setMatrixAt(j,m.compose(new THREE.Vector3(x,y||0,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ry),new THREE.Vector3().setScalar(sc||1)))); I.frustumCulled=false; G.add(I); }).catch(()=>{});
+  G.traverse(o=>{ o.matrixAutoUpdate=true; }); D.high.add(G); }
+// the flat tops of the steps in the inside model, with the way each goes up
+function villaSteps(R){ const by=new Map(), v=[0,1,2].map(()=>new THREE.Vector3()), n=new THREE.Vector3(), e=new THREE.Vector3(); R.scene.updateMatrixWorld(true); R.scene.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh||!o.geometry.attributes.position||o.geometry.attributes.position.count>4e5) return; for(let a=o;a;a=a.parent) if(a===R.dress.low||a===R.dress.high) return; const p=o.geometry.attributes.position, ix=o.geometry.index, c=ix?ix.count:p.count;
+    for(let i=0;i<c;i+=3){ for(let j=0;j<3;j++) v[j].fromBufferAttribute(p,ix?ix.getX(i+j):i+j).applyMatrix4(o.matrixWorld); const y=v[0].y; if(y<.15||y>3.4||Math.abs(v[1].y-y)>.004||Math.abs(v[2].y-y)>.004) continue; if(v.some(q=>q.x<-2.62||q.x>.8||q.z<-2.9||q.z>3.95)) continue; n.subVectors(v[1],v[0]).cross(e.subVectors(v[2],v[0])); if(n.y<.02) continue; const key=Math.round(y*50), b=by.get(key)||[1e9,-1e9,1e9,-1e9,y]; for(const q of v){ b[0]=Math.min(b[0],q.x); b[1]=Math.max(b[1],q.x); b[2]=Math.min(b[2],q.z); b[3]=Math.max(b[3],q.z); } by.set(key,b); } });
+  const L=[...by.values()].filter(b=>b[1]-b[0]>.2&&b[3]-b[2]>.2).sort((a,b)=>a[4]-b[4]); return L.map((b,i)=>{ const a=L[i-1], c=L[i+1]||b, f=a||b, t=a?b:c, dx=(t[0]+t[1]-f[0]-f[1])/2, dz=(t[2]+t[3]-f[2]-f[3])/2; return [...b,Math.abs(dx)>Math.abs(dz)?Math.sign(dx):0,Math.abs(dx)>Math.abs(dz)?0:Math.sign(dz)||1]; }); }
+function estStyle(k,g0,g1){ const vil=!!VILLA[k], cut=P=>vil?villaCut(P):P, lite=isTouch&&Q===QUAL.low, P=cut(estClear(k,estGeo(g0.scene))), P1=g1?cut(estClear(k,estGeo(g1.scene))):null, L1=estMerge([P.GR]), L0=lite?L1:estMerge([P.GR,P.GD]), L2=P1&&estMerge([P1.GR]), GT=estMerge([P.GT]);   // (a phone on Low: the plain house up close too; the detailed one is 40-115k corners)
   const plots=EST.plots.filter(p=>p.st===k); if(!L0||!plots.length) return; const items=()=>plots.map(p=>({x:p.x,y:0,z:p.z,ry:p.ry,sc:1,plot:p,col:new THREE.Color(['#ffffff','#f6e7cb','#e8d2ae','#dfe5ea','#eac9b1','#d9e2cd'][(p.id.charCodeAt(0)+(+p.id.slice(1))*5)%6])}));
   const YM=estYard(k); for(const L of new Set([L0,L1,L2])) if(L) L.mat=L.mat.map(m=>m===ESTM.mat.solid?YM:m);
   const lv=[{...L0,dist:Math.min(150,Q.lod0*1.5),shadow:true},{...L1,dist:Q.draw*.8,shadow:false}]; if(L2) lv.push({...L2,dist:Q.draw*1.3,shadow:false});
   new CullSet(lv,items(),{shadowDist:Q.shR,name:'est_'+k});
-  const S=ESTM.styles[k]={k,boxes:[],gboxes:[],porch:estPorch(k,P)}; setColliders(EST_KINDS.flatMap(q=>P.GR[q]||[]),0,0,0,{cs:.35,out:S.boxes});
+  const S=ESTM.styles[k]={k,boxes:[],gboxes:[],porch:vil?null:estPorch(k,P)}; if(vil){ VILV[k]=L0; L0.gt=GT; villaPut(k,lite); S.porch=villaPorch(ESTM.J.styles[k].door); S.boxes.push(...VILLA_BOX); } setColliders(EST_KINDS.flatMap(q=>P.GR[q]||[]),0,0,0,{cs:.35,out:S.boxes});
   if(GT){ const C=new CullSet([{...GT,dist:Q.draw*.7,shadow:true}],items(),{shadowDist:Q.shR,name:'est_gt_'+k}); for(const it of C.items) it.plot.gateIt=it;
     setColliders(EST_KINDS.flatMap(q=>P.GT[q]||[]),0,0,0,{cs:.35,out:S.gboxes}); }
   if(isTouch) for(const p of [P,P1]) if(p) for(const B of [p.GR,p.GD,p.GT]) for(const q in B) B[q].forEach(geoGone); }
@@ -11877,7 +11898,7 @@ function boxArms(dt){ if(!BOXC.st||!hero||mode!=='walk') return; if(BOXC.b!==her
   for(const [n,s] of [['Left',-1],['Right',1]]){ const a=b(new RegExp(n+'Arm$'),n[0].toLowerCase()+'u'), l=b(new RegExp(n+'ForeArm$'),n[0].toLowerCase()+'l'), q=b(new RegExp(n+'Hand$'),n[0].toLowerCase()+'h'); if(!a||!l||!q) continue;
     const S=a.getWorldPosition(_cv()), G=H.clone().addScaledVector(r,s*.315).addScaledVector(u,.13).addScaledVector(f,-.05), h0=q.getWorldPosition(_cv()); G.lerpVectors(h0,G,w); ik2(a,l,q,G,S.clone().addScaledVector(r,s*.9).addScaledVector(u,-.4).addScaledVector(f,-.25)); } }
 HOMEX=createHome({ resto:RESTOX, bath:bathKit(), bathT:BATHX, ground:groundY, lift:boxLift, carrying:boxOn, lower:()=>{ boxDone(); setTimeout(()=>{ burst(.16,190,.16,1.6); },420); }, thud:v=>burst(.07+v*.03,150,.05+.05*v,1.4), bathSpots:(...a)=>bathSpots(...a), bought:()=>lifePlaces(),
-  cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, luxSpots:(M,spot,host)=>{ if(!host) spot(M.mirror,'Change clothes',()=>openWard(-Math.PI/2),1.5);
+  cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, villaDress, luxSpots:(M,spot,host)=>{ if(!host) spot(M.mirror,'Change clothes',()=>openWard(-Math.PI/2),1.5);
     for(const k of ['jewel_0','jewel_1']) spot(M[k],'Look at the jewellery',()=>toast(mpick(['Gold watches, diamond rings, coral beads. Which one today?','Everything dey shine. Na your sweat buy am!','The gold alone fit buy another car.']),3),1.1);
     spot(M.seat,'Sit down',()=>doAct({kind:'sit',x:-7.4,z:-5.35,y:.48,yaw:0,at:{x:M.seat.x,z:M.seat.z},soft:true}),.9); spot(M.tub,'Soak in the hot tub',()=>hotelBath(true),1.3); }, THREE, scene, camera, canvas:cvs, interior:INTERIOR, earn:n=>{ addCash(n,'tok'); cashHUD(); }, touch:()=>touchUI,
   glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
