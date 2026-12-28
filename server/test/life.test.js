@@ -102,3 +102,10 @@ test('the pool style built at a house is kept, anything else is dropped', () => 
   assert.deepEqual(lifeOk({ pool: { A07: 3, D27: 0, A08: 9, B01: '2', C02: 1.5, hack: 1, __proto__x: 2 } }).pool, { A07: 3, D27: 0 });
   assert.deepEqual(lifeOk({}).pool, {}); assert.deepEqual(lifeOk({ pool: [1, 2] }).pool, {});
 });
+
+test('luxury bathrooms, wall writing and the restaurant are kept, and cleaned', () => {
+  const d = lifeOk({ bath: { A04: { w: 2, b: 1, s: 9, x: 2 }, nope: { w: 2 } }, words: { A04: [[0, 1, 1.5, 2, 'N', 'Jollof is life', 'ffffff', 0, 1, 1], [0, 1, 1.5, 2, 'N', 'f.u.c.k NEPA', 'ffffff', 0, 1, 0]] }, resto: 1 });
+  assert.deepEqual(d.bath, { A04: { w: 2, b: 1 } });
+  assert.equal(d.words.A04.length, 1); assert.equal(d.words.A04[0][5], 'Jollof is life');
+  assert.equal(d.resto, 1);
+});

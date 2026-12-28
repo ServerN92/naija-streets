@@ -15,8 +15,8 @@ export function createHome(A) {
   const H = { cat: [], by: {}, cats: [], atlas: null, catP: null, int: null, intP: null, mdl: new Map(), tpl: new Map(), boxP: null, cur: null, out: [], seen: new Set(), t: 0, dirty: 0 };
   const DELIVER_MS = 3 * 60e3, SHOP_MS = 5 * 60e3, MAX_ITEMS = 150, MAX_ALL = 300;
   const appPrice = it => Math.round(it.price * 1.2 / 500) * 500, delFee = it => Math.round((150000 + it.price * .08) / 500) * 500, appTotal = it => appPrice(it) + delFee(it);
-  const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury' };
-  const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; if (!l.paint || typeof l.paint !== 'object') l.paint = {}; if (!Array.isArray(l.tok)) l.tok = []; if (!Array.isArray(l.tokb)) l.tokb = []; return l; };
+  const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury', shop: 'Restaurant' }, { RESTO, RESTO_PRICE, WLET, WSIZE, WMAX, WLEN, DESIGNS, badWall, cleanWall, wordTex } = A.resto, BOX_S = .48;   // (a box one person can carry)
+  const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; if (!l.paint || typeof l.paint !== 'object') l.paint = {}; if (!l.words || typeof l.words !== 'object' || Array.isArray(l.words)) l.words = {}; if (!Array.isArray(l.tok)) l.tok = []; if (!Array.isArray(l.tokb)) l.tokb = []; return l; };
   // your store is one invisible place on the phone: what you pack in one house can come out in another (kept per house in the record, as before)
   const stored = () => { const st = L().store, ok = new Set(A.houses().map(h => h.id)); return Object.entries(st).filter(([k]) => ok.has(k)).flatMap(([, x]) => x); };
   const takeStored = (id, first) => { const st = L().store; for (const k of [first, ...Object.keys(st)]) { const i = (st[k] || []).indexOf(id); if (i >= 0) { st[k].splice(i, 1); if (!st[k].length) delete st[k]; return k; } } return null; };
@@ -36,7 +36,29 @@ export function createHome(A) {
     const p = A.glb('fur_' + id).then(g => { const root = g.scene; root.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) { if (m.map) m.map.colorSpace = THREE.SRGBColorSpace; if (m.transparent || m.opacity < 1) { m.depthWrite = false; m.side = THREE.DoubleSide; } } }); return root; });
     p.catch(e => { console.warn('furniture model', id, e); H.mdl.delete(id); }); H.mdl.set(id, p); return p;
   }
+  for (const [k, [name, w, d, hh]] of Object.entries(A.bathT.BATH_SIZE)) for (let t = 0; t < 3; t++) { const id = `bf_${k}${t}`; H.by[id] = { id, name, cat: 'fix', price: 0, kind: 'floor', w, d, h: hh, tris: 2500 }; H.mdl.set(id, { then: (ok, no) => Promise.resolve().then(() => A.bath.model(id)).then(ok, no) }); }
   const boxModel = () => model('box');
+  // the bathrooms: everything stands where the house was built with it (src/bath.js); a shower that has no place of its own goes against
+  // clean wall, away from the doors, and never on top of what you put there already
+  const bathOf = ctx => (ctx.host ? ctx.host.bath : (L().bath || {})[ctx.house]) || {};
+  function bathFit(ctx) {
+    A.bath.clear(ctx.R, ctx.rooms); const T = bathOf(ctx), tier = k => T[k === 'B' ? 'b' : k] || 0, id = k => `bf_${k}${tier(k)}`, D = { open: ctx.info.open.filter(o => o[0] === ctx.fl) }, put = [];
+    const deco = (ctx.host ? ctx.host.deco : L().deco[ctx.house] || []).filter(q => q[1] === ctx.fl && H.by[q[0]] && H.by[q[0]].kind !== 'rug').map(q => ({ it: H.by[q[0]], x: q[2], z: q[3], r: q[4] })), sham = { ...ctx, items: [...deco] };
+    const front = (I, d = .4) => ({ x: I.x + Math.sin(I.r) * (I.it.d / 2 + d), z: I.z + Math.cos(I.r) * (I.it.d / 2 + d) }), add = (k, x, z, yaw) => { const I = { k, id: id(k), it: H.by[id(k)], x, z, r: yaw }; I.at = front(I); put.push(I); sham.items.push(I); return I; };
+    const list = A.bathT.BATHS[`${ctx.st}_${ctx.fl}`] || []; for (const q of list) if (q.t !== 's' || !list.some(o => o !== q && Math.hypot(o.x - q.x, o.z - q.z) < .92)) { const o = q.t === 's' ? .02 : q.t === 't' ? 0 : .035; add(q.t, q.x + Math.sin(q.r) * o, q.z + Math.cos(q.r) * o, q.r); }
+    const doors = D.open.filter(o => o[5] < .1).map(o => o[1] === 'x' ? { x: (o[3] + o[4]) / 2, z: o[2] } : { x: o[2], z: (o[3] + o[4]) / 2 });
+    for (const q of ctx.rooms) { if (q[2] !== 'bath' && q[2] !== 'toilet') continue; const r = { x0: Math.min(q[3], q[5]), z0: Math.min(q[4], q[6]), x1: Math.max(q[3], q[5]), z1: Math.max(q[4], q[6]) }, runs = ['N', 'S', 'W', 'E'].flatMap(s => IN.freeRuns(D, r, s)), have = k => put.some(p => p.k === k && p.x > r.x0 && p.x < r.x1 && p.z > r.z0 && p.z < r.z1);
+      if (T.m) ctx.R.homeG.add(A.bath.marbleRoom(r, ['N', 'S', 'W', 'E'].flatMap(s => IN.freeRuns({ open: D.open.filter(o => !(o[5] > 1.3)) }, r, s)), T.m));
+      for (const k of q[2] === 'bath' ? ['s', 'w'] : ['w']) { if (have(k)) continue; const it = H.by[id(k)]; let best = null;
+        for (const R of runs) { const yaw = { N: 0, S: Math.PI, W: Math.PI / 2, E: -Math.PI / 2 }[R.side], nx = Math.round(Math.sin(yaw)), nz = Math.round(Math.cos(yaw)), a = R.u + it.w / 2, b = R.v - it.w / 2; if (b < a) continue;
+          for (let i = 0, n = Math.max(1, Math.round((b - a) / .2)); i <= n; i++) { const u = a + (b - a) * i / n, I = { it, x: R.ax ? u : R.c + nx * (it.d / 2 + .1), z: R.ax ? R.c + nz * (it.d / 2 + .1) : u, r: yaw }, near = Math.min(9, ...doors.map(d => Math.hypot(d.x - I.x, d.z - I.z))); if (near < 1.15) continue;
+            const f = front(I); if (!canPlace(sham, I, I.x, I.z, yaw) || !canPlace(sham, { it: H.by.bf_b0 }, f.x, f.z, yaw)) continue; const sc = Math.min(near, 3) + (i === 0 || i === n ? 1 : 0); if (!best || sc > best.sc) best = { x: I.x, z: I.z, r: yaw, sc }; } }
+        if (best) add(k, best.x, best.z, best.r); } }
+    for (const I of put) spawn(ctx, [I.id, ctx.fl, I.x, I.z, I.r], true); ctx.bath = put; return put; }
+  // silver and gold: one price for all the bathrooms of the house
+  function bathShop() { const ctx = H.cur; if (!ctx || ctx.kind !== 'est' || ctx.host) return; if (DM.on) dmEnd(); const all = L().bath = L().bath || {}, now = () => all[ctx.house] || {}, N = A.bathT.TIER;
+    const buy = (k, n, t, cost) => () => { if (!A.pay(cost)) { A.toast(`You need ${A.naira(cost)} for this.`, 2.6); return; } all[ctx.house] = { ...now(), [k]: t }; A.save(true); A.closeMenu(); A.fade(() => { if (H.cur === ctx) prep(ctx.R, ctx); }); A.toast(`${N[t]} ${n.toLowerCase()} don enter every bathroom for this house!`, 3.4); };
+    A.openMenu('LUXURY BATHROOM', 'For all the bathrooms in this house', () => A.bathT.BATH_PARTS.flatMap(([k, n, s, g]) => { const t = now()[k] || 0, out = []; if (t < 1) out.push({ name: `Silver ${n.toLowerCase()}`, sub: 'Polished silver, grey marble', btn: `Buy ${A.naira(s)}`, act: buy(k, n, 1, s) }); if (t < 2) out.push({ name: `Gold ${n.toLowerCase()}`, sub: 'Gold finish, black and white marble', btn: `Buy ${A.naira(g)}`, act: buy(k, n, 2, g) }); if (t === 2) out.push({ name: `Gold ${n.toLowerCase()}`, sub: 'You have this already. The best!', btn: 'Yours', off: 1, act: () => {} }); return out; })); }
   const thumbCss = (it, px) => { const a = H.atlas; if (!a || it.ti == null) return ''; const c = a.cols, r = a.rows || Math.ceil(H.cat.length / c), x = it.ti % c, y = Math.floor(it.ti / c);
     return `background:url(${A.assetUrl(a.file)}) ${-x * px}px ${-y * px}px/${c * px}px ${r * px}px no-repeat`; };
 
@@ -62,13 +84,18 @@ export function createHome(A) {
       const at = A.doorOut(house); if (!at) continue;
       list.forEach((bi, k) => { const sx = Math.cos(at.ry), sz = -Math.sin(at.ry), fx = Math.sin(at.ry), fz = Math.cos(at.ry), off = 1.8 + (k % 4) * 1.3, row = Math.floor(k / 4) * 1.3,   // beside the path to the door, not on it
         x = at.x + sx * off + fx * (.6 + row), z = at.z + sz * off + fz * (.6 + row), b = L().boxes[bi], it = H.by[b[0]];
-        const rec = { mesh: new THREE.Group(), door: { x, z, r: 1.5, label: `Carry the box inside (${it ? it.name : 'furniture'})`, act: () => carryIn(b) } };
-        rec.mesh.position.set(x, 0, z); rec.mesh.rotation.y = at.ry + (k % 2 ? .3 : -.2); A.scene.add(rec.mesh); A.addDoor(rec.door); H.out.push(rec);
+        const rec = { mesh: new THREE.Group(), door: { x, z, r: 1.5, label: () => A.carrying && A.carrying() ? '' : `Lift the box (${it ? it.name : 'furniture'})`, act: () => carryIn(b, rec, at) } };
+        rec.mesh.position.set(x, A.ground ? A.ground(x, z) : 0, z); rec.mesh.scale.setScalar(BOX_S); rec.mesh.rotation.y = at.ry + (k % 2 ? .3 : -.2); A.scene.add(rec.mesh); A.addDoor(rec.door); H.out.push(rec);
         boxModel().then(m => { rec.mesh.add(m.clone(true)); }).catch(() => {}); });
     }
   }
-  function carryIn(b) { if (!L().boxes.includes(b)) return; A.fade(() => { b[3] = 'in'; A.save(true); boxesChanged(); });
-    A.toast('You carry the heavy box inside. Open am inside your house.', 3.5); }
+  // you bend, lift the box and walk it to your door in your arms; inside, you put it down (the lifting itself: boxLift in game.js)
+  function carryIn(b, rec, at) { if (!L().boxes.includes(b)) return; if (!A.lift) return putIn(b); const hs = A.houses().find(h => h.id === b[1]);
+    H.carry = b; A.lift({ mesh: rec.mesh, model: () => boxModel().then(m => { const o = m.clone(true); o.scale.setScalar(BOX_S); return o; }), door: at,
+      took: () => { rec.mesh.visible = false; A.toast(`E heavy small! Carry am enter ${hs ? hs.short : 'your house'}.`, 3); }, lost: () => { H.carry = null; H.dirty = 1; A.toast('You drop the box. E still dey by your door.', 3); } }); }
+  function putIn(b) { if (!b || !L().boxes.includes(b)) return; b[3] = 'in'; A.save(true); boxesChanged(); }
+  // you walked in with a box in your arms: it goes on the floor
+  function arrived(ctx) { const b = H.carry; if (!b || ctx.host || b[1] !== ctx.house) return; H.carry = null; putIn(b); if (A.lower) A.lower(); }
 
   // ---------------------------------------------------------------- inside your house
   const roomsOf = (info, fl) => (info ? info.rooms.filter(r => r[0] === fl && r[2] !== 'stair' && r[2] !== 'void') : []);
@@ -132,16 +159,16 @@ export function createHome(A) {
   }
   function addSpot(ctx, at, label, act, r = 1.4) { if (!at) return null; const s = { x: at.x, z: at.z, r, label, act, home: true }; ctx.R.spots = ctx.R.spots || []; ctx.R.spots.push(s); return s; }
   function prep(R, ctx) {
-    if (!R.homeInit) { R.homeInit = true; R.homeG = new THREE.Group(); R.scene.add(R.homeG); if (ctx.kind === 'est') { R.scene.background = new THREE.Color(0xc9dcea); R.camDist = 3.0; const b = R.cam; if (b) R.cam = { ...b, x0: b.x0 + .55, x1: b.x1 - .55, z0: b.z0 + .55, z1: b.z1 - .55 }; }   /* the camera stays in front of the curtains */ }
+    if (!R.homeInit) { R.homeInit = true; R.homeG = new THREE.Group(); R.scene.add(R.homeG); if (ctx.kind !== 'flat') { R.scene.background = new THREE.Color(0xc9dcea); R.camDist = 3.0; const b = R.cam; if (b) R.cam = { ...b, x0: b.x0 + .55, x1: b.x1 - .55, z0: b.z0 + .55, z1: b.z1 - .55 }; }   /* the camera stays in front of the curtains */ }
     if (R.grid && !R.homeBase) R.homeBase = R.grid.grid.slice();
     for (const o of [...R.homeG.children]) R.homeG.remove(o);
     R.spots = (R.spots || []).filter(s => !s.home);
     Object.assign(ctx, { R, items: [], boxes: [], base: R.homeBase || null, rooms: roomsOf(ctx.info, ctx.fl) });
     if (R.grid && ctx.base) R.grid.grid.set(ctx.base);
     H.cur = ctx; const M = R.marks || {};
-    if (ctx.kind === 'est') {
+    if (ctx.kind !== 'flat') {
       IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]);
-      R.label = `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
+      R.label = ctx.kind === 'shop' ? 'Your restaurant' : `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
       { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host) { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
@@ -150,6 +177,8 @@ export function createHome(A) {
       const Lp = ctx.fl === 3 ? { at: M.lift } : ctx.info.lifts && ctx.info.lifts[ctx.fl]; if (Lp) { M.lift = Lp.at; if (ctx.fl !== 3) R.homeG.add(Lp.mesh || (Lp.mesh = A.luxKit().liftMesh(Lp))); addSpot(ctx, Lp.at, 'Take the lift', () => liftMenu(ctx), 1.1); }
       if (ctx.fl === 3) { A.luxSpots(M, (m, label, act, r) => addSpot(ctx, m, label, act, r), ctx.host); for (const [id, x, z, r] of A.LUX.fixed) spawn(ctx, [id, 3, x, z, r], true); }
     }
+    if (A.bathSpots && ctx.kind !== 'shop') A.bathSpots(ctx, ctx.kind === 'est' && ctx.fl !== 3 ? bathFit(ctx) : [], (at, label, act, r) => addSpot(ctx, at, label, act, r));
+    drawWords(ctx); arrived(ctx);
     for (const rec of (ctx.host ? ctx.host.deco : L().deco[ctx.house] || [])) if (rec[1] === ctx.fl) spawn(ctx, rec);   // a visitor sees the owner's things, never their own
     if (ctx.fl === 0 && !ctx.host) insideBoxes(ctx);
     H.ui.arr.hidden = !!R.visit;   // a visitor does not move the host's furniture
@@ -164,7 +193,7 @@ export function createHome(A) {
     const M = ctx.R.marks || {}, d = M.door || ctx.R.marks && ctx.R.marks.spawn || { x: 0, z: 0, yaw: 0 }, fx = Math.sin(d.yaw || 0), fz = Math.cos(d.yaw || 0);
     list.forEach((b, k) => { const it = H.by[b[0]], off = (k - (list.length - 1) / 2) * 1.35; let x = d.x + fx * 2.1 + fz * off, z = d.z + fz * 2.1 - fx * off;
       if (ctx.R.nearFree) { const q = ctx.R.nearFree(x, z); x = q.x; z = q.z; }
-      const mesh = new THREE.Group(); mesh.position.set(x, 0, z); mesh.rotation.y = (d.yaw || 0) + (k % 2 ? .25 : -.15); ctx.R.homeG.add(mesh); boxModel().then(m => mesh.add(m.clone(true))).catch(() => {});
+      const mesh = new THREE.Group(); mesh.position.set(x, 0, z); mesh.scale.setScalar(BOX_S); mesh.rotation.y = (d.yaw || 0) + (k % 2 ? .25 : -.15); ctx.R.homeG.add(mesh); boxModel().then(m => mesh.add(m.clone(true))).catch(() => {});
       const B = { b, mesh, x, z }; B.spot = addSpot(ctx, { x, z }, `Open the box (${it ? it.name : 'furniture'})`, () => openBox(ctx, B), 1.5); ctx.boxes.push(B); });
   }
   function openBox(ctx, B) {
@@ -174,7 +203,7 @@ export function createHome(A) {
     A.toast('You open the box. Now put am where you want!', 3); dmStart({ place: id, at: { x: B.x, z: B.z } });
   }
   // the owner moved something while you are there: put their house in order again
-  function hostSet(d) { const c = H.cur; if (!c || !c.host || A.room() !== c.R || c.host.n !== d.n) return; const k = JSON.stringify([d.deco, d.paint]); if (k === c.host.key) return; c.host.deco = d.deco; c.host.paint = d.paint; c.host.key = k; prep(c.R, c); }
+  function hostSet(d) { const c = H.cur; if (!c || !c.host || A.room() !== c.R || c.host.n !== d.n) return; const k = JSON.stringify([d.deco, d.paint, d.words, d.bath]); if (k === c.host.key) return; c.host.deco = d.deco; c.host.paint = d.paint; c.host.words = d.words || []; c.host.bath = A.bathT.bathOk(d.bath); c.host.key = k; prep(c.R, c); }
   async function enterEst(p, fl = 0, at = null, host = null) {
     if (A.busy()) return; await Promise.all([loadCat(), loadInt()]).catch(() => {}); const info0 = withLift(H.int && H.int[p.st]), info = info0 && fl === 3 ? A.LUX : info0;
     if (!info) { A.toast('Your house no open now. Try again small time.'); return; }
@@ -186,8 +215,36 @@ export function createHome(A) {
     R.onEnter = () => { R.onEnter = null; prep(R, ctx); };   // (goRoom calls it once the room is yours, under the fade)
     A.goRoom(R, at || 'door', fl === 0 && !at ? (host ? `Welcome to ${host.n}'s house. Feel at home!` : L().boxes.some(b => b[1] === p.id && b[3] === 'in' && ready(b)) ? 'Welcome home! Your furniture box dey wait for you.' : 'Welcome home!') : null);
   }
+  // your restaurant: one big hall with its kitchen, empty when you buy it
+  async function enterResto() {
+    if (A.busy() || !L().resto) return; await loadCat().catch(() => {}); const R = await A.intGet('int_resto', 'Opening your restaurant…'); if (!R) return; if (DM.on) dmEnd(); R.visit = '';
+    const ctx = { kind: 'shop', house: 'resto', p: null, st: 'RESTO', fl: 0, info: RESTO, info0: RESTO, name: 'Your restaurant', host: null }; R.onEnter = () => { R.onEnter = null; prep(R, ctx); };
+    const empty = !(L().deco.resto || []).length; A.goRoom(R, 'door', L().boxes.some(b => b[1] === 'resto' && b[3] === 'in' && ready(b)) ? 'Your box dey wait for you inside.' : empty ? 'Your own restaurant! Order cooker, tables and more: Naija Home on your phone, or press Arrange, then Buy more.' : 'Welcome, Oga! Business time.');
+  }
+  function restoMenu() { const l = L(); if (l.resto) return enterResto();
+    A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty. You buy the cooker, tables and signs, and arrange and paint it your way.', [{ name: 'Your own restaurant', sub: 'Yours for good', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
   function enterFlat(R, host = null) { Promise.all([loadCat()]).then(() => { if (A.room() !== R) return; if (!R.grid) return; prep(R, { kind: 'flat', house: 'flat', fl: 0, info: null, name: 'Your flat', host }); }).catch(() => {}); }
-  function leave() { const ctx = H.cur; if (!ctx) return; if (DM.on) dmEnd(); const o = ctx.kind === 'est' ? A.estOut(ctx.p) : null; H.cur = null; H.ui.arr.hidden = true; if (o) A.leaveRoom(o); }
+  function leave() { const ctx = H.cur; if (!ctx) return; if (DM.on) dmEnd(); const o = ctx.kind === 'est' ? A.estOut(ctx.p) : ctx.kind === 'shop' ? A.doorOut('resto') : null; H.cur = null; H.ui.arr.hidden = true; if (o) A.leaveRoom(o); }
+
+  // ---------------------------------------------------------------- writing on the walls: [floor, x, y, z, side, text, colour, letters, size, light]
+  const YAW = { N: 0, S: Math.PI, W: Math.PI / 2, E: -Math.PI / 2 };
+  function drawWords(ctx) { for (const w of ctx.words || []) if (w.o.parent) { w.o.parent.remove(w.o); w.o.material.map.dispose(); w.o.material.dispose(); w.o.geometry.dispose(); } ctx.words = []; if (!ctx.R.dress) return; for (const rec of (ctx.host ? ctx.host.words || [] : L().words[ctx.house] || [])) if (rec[0] === ctx.fl) addWord(ctx, rec); }
+  function addWord(ctx, rec) {
+    const [, x, y, z, side, text, col, f, sz, glow] = rec, { t, k } = wordTex(THREE, text, col, f, glow), h = WSIZE[sz] ? WSIZE[sz][1] : .42, m = glow ? new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: t, transparent: true, depthWrite: false, roughness: .85 });
+    m.polygonOffset = true; m.polygonOffsetFactor = -2; const o = new THREE.Mesh(new THREE.PlaneGeometry(h * k, h), m); o.renderOrder = 2; o.rotation.y = YAW[side] || 0; const ax = side === 'N' || side === 'S';
+    // it hangs on its wall, so it goes down with the wall when you look in from above
+    const w = (ctx.R.walls || []).filter(w => w.alongX === ax && Math.abs((ax ? w.cz : w.cx) - (ax ? z : x)) < .3 && Math.abs((ax ? w.cx : w.cz) - (ax ? x : z)) < w.len / 2 + .1).sort((a, b) => a.len - b.len)[0], P = w ? w.o : ctx.R.homeG; o.position.set(x, y - (w ? w.o.position.y : 0), z); P.add(o);
+    const W = { rec, o, w: h * k, h }; o.userData.word = W; ctx.words.push(W); return W; }
+  function wordAt(e) { floorAt(e); const ctx = H.cur, h = ray.intersectObjects((ctx.words || []).filter(w => !w.o.parent || w.o.parent.visible).map(w => w.o), false)[0]; return h ? h.object.userData.word : null; }
+  function writeAt(e) {
+    const ctx = H.cur, w = DM.write; if (!ctx || !ctx.R.dress) return; const old = wordAt(e); if (old) { DM.word = old; ui(); return; } floorAt(e); const h = IN.pick(ctx.R, ray); if (!h || !h.side || !h.p) { if (DM.word) { DM.word = null; ui(); } return; }
+    const list = L().words[ctx.house] = L().words[ctx.house] || [], mv = DM.word, text = mv ? mv.rec[5] : w.design ? '@' + w.design : cleanWall(w.text); if (!text) { A.toast('Type your words first, or pick a design.', 2.5); return; }
+    if (!mv && badWall(text)) { A.toast('That word no fit go for wall. Write something better.', 3); return; } if (!mv && list.length >= WMAX) { A.toast(`One house fit carry ${WMAX} writings. Remove one first.`, 3); return; }
+    const [, , , , , , c, f, sz, gl] = mv ? mv.rec : [0, 0, 0, 0, 0, 0, w.c, w.f, w.s, w.g ? 1 : 0], { t, k } = wordTex(THREE, text, c, f, 0); t.dispose(); const hh = WSIZE[sz][1], r = h.room, ax = h.side === 'N' || h.side === 'S', half = hh * k / 2 + .06, a0 = (ax ? r.x0 : r.z0) + half, a1 = (ax ? r.x1 : r.z1) - half;
+    if (a1 < a0) { A.toast('Too long for this wall. Use a smaller size.', 2.6); return; } const u = Math.min(a1, Math.max(a0, ax ? h.p.x : h.p.z)), y = Math.min(3.1 - hh / 2, Math.max(.2 + hh / 2, h.p.y)), out = .014, dx = h.side === 'W' ? out : h.side === 'E' ? -out : 0, dz = h.side === 'N' ? out : h.side === 'S' ? -out : 0;
+    const rec = [ctx.fl, r2(ax ? u : h.p.x) + dx, r2(y), r2(ax ? h.p.z : u) + dz, h.side, text, c, f, sz, gl].map(v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v); if (mv) wordOff(mv, true); list.push(rec); DM.word = addWord(ctx, rec); if (A.thud) A.thud(.3); A.save(); ui();
+  }
+  function wordOff(w, quiet) { const ctx = H.cur, list = L().words[ctx.house] || [], i = list.indexOf(w.rec); if (i >= 0) list.splice(i, 1); if (!list.length && !quiet) delete L().words[ctx.house]; ctx.words.splice(ctx.words.indexOf(w), 1); if (w.o.parent) w.o.parent.remove(w.o); w.o.material.map.dispose(); w.o.material.dispose(); if (DM.word === w) DM.word = null; if (!quiet) { A.save(); ui(); } }
 
   // ---------------------------------------------------------------- design mode
   const DM = { on: false, sel: null, drag: null, pan: null, f: { x: 0, z: 0 }, yaw: 0, pitch: .98, dist: 9, pts: new Map(), pinch: null, keep: null, mark: null };
@@ -212,6 +269,8 @@ export function createHome(A) {
   function turnSel(d = 1) { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; const nr = I.r + d * Math.PI / 4; restamp(ctx, I); const q = nearValid(ctx, I, I.x, I.z, nr);
     if (!q || Math.hypot(q.x - I.x, q.z - I.z) > 1.2) { A.toast('E no fit turn there. Move am small first.', 2.2); restamp(ctx); return; }
     Object.assign(I, { x: q.x, z: q.z, r: nr }); I.o.position.set(q.x, I.o.position.y, q.z); I.o.rotation.y = nr; restamp(ctx); markFor(I); saveLayout(ctx); }
+  // any angle: the slider under the buttons. It turns where it stands; if a wall is in the way it stays at the last angle that fits
+  function turnTo(deg) { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; const nr = Math.round(deg * Math.PI / 180 * 1000) / 1000; restamp(ctx, I); const ok = canPlace(ctx, I, I.x, I.z, nr); if (ok) { I.r = nr; I.o.rotation.y = nr; } restamp(ctx); I.bad = !ok; markFor(I); I.bad = false; return ok; }
   function dmStart(opt = {}) {
     const ctx = H.cur; if (!ctx || DM.on) return; DM.on = true; ctx.R.sims = true; const P = A.player; DM.keep = { x: P.x, z: P.z, yaw: P.yaw };
     DM.f = opt.at ? { ...opt.at } : { x: P.x, z: P.z }; DM.yaw = A.camState.yaw; DM.dist = ctx.kind === 'flat' ? 6.5 : 9; DM.pitch = ctx.kind === 'flat' ? 1.1 : .98;
@@ -219,8 +278,8 @@ export function createHome(A) {
     select(null); if (opt.place) placeNew(opt.place, DM.f); else ui();
   }
   function dmEnd() {
-    const ctx = H.cur; if (!DM.on) return; DM.on = false; DM.paint = null; DM.undo = null; DM.drag = DM.pan = DM.pinch = null; DM.pts.clear(); select(null);
-    if (ctx) { ctx.R.sims = false; for (const w of ctx.R.walls || []) { w.k = 1; w.o.scale.y = 1; w.o.visible = true; } if (ctx.kind === 'flat') hideHigh(ctx, false); restamp(ctx); saveLayout(ctx);
+    const ctx = H.cur; if (!DM.on) return; DM.on = false; DM.paint = null; DM.undo = null; DM.write = DM.word = null; DM.drag = DM.pan = DM.pinch = null; DM.pts.clear(); select(null);
+    if (ctx) { ctx.R.sims = false; for (const I of ctx.items) if (I.ly) { I.o.position.y -= I.ly; I.ly = 0; } for (const w of ctx.R.walls || []) { w.k = 1; w.o.scale.y = 1; w.o.visible = true; } if (ctx.kind === 'flat') hideHigh(ctx, false); restamp(ctx); saveLayout(ctx);
       const P = A.player, k = DM.keep || { x: P.x, z: P.z, yaw: P.yaw }, q = ctx.R.nearFree ? ctx.R.nearFree(k.x, k.z) : k; Object.assign(P, { x: q.x, z: q.z, yaw: k.yaw, speed: 0 }); A.camState.yaw = k.yaw; }
     const rig = A.rigRoot(); if (rig) rig.visible = true; H.ui.dm.hidden = true; H.ui.arr.hidden = !ctx || !!ctx.R.visit; document.body.classList.remove('homedm');
   }
@@ -230,9 +289,10 @@ export function createHome(A) {
   function cam() {
     if (!DM.on || !H.cur) return false; const R = H.cur.R, b = R.bounds || { x0: -20, x1: 20, z0: -20, z1: 20 };
     DM.f.x = Math.max(b.x0, Math.min(b.x1, DM.f.x)); DM.f.z = Math.max(b.z0, Math.min(b.z1, DM.f.z));
-    const t = new THREE.Vector3(DM.f.x, .3, DM.f.z), cp = Math.cos(DM.pitch);
-    A.camera.position.set(t.x + Math.sin(DM.yaw) * cp * DM.dist, t.y + Math.sin(DM.pitch) * DM.dist, t.z + Math.cos(DM.yaw) * cp * DM.dist); A.camera.lookAt(t);
+    DM.low = (DM.low || 0) + ((DM.write ? 1 : 0) - (DM.low || 0)) * .1; const pit = DM.pitch + (.4 - DM.pitch) * DM.low, t = new THREE.Vector3(DM.f.x, .3, DM.f.z), cp = Math.cos(pit);   // writing looks at the walls from lower down
+    A.camera.position.set(t.x + Math.sin(DM.yaw) * cp * DM.dist, t.y + Math.sin(pit) * DM.dist, t.z + Math.cos(DM.yaw) * cp * DM.dist); A.camera.lookAt(t);
     if (A.camera.fov !== 50) { A.camera.fov = 50; A.camera.updateProjectionMatrix(); }
+    const dt = Math.min(.05, (performance.now() - (DM.pt || 0)) / 1000); DM.pt = performance.now(); for (const I of H.cur.items) { const up = DM.drag && DM.drag.I === I && DM.drag.moved ? .2 : 0, ly = I.ly || 0; if (!up && !ly) { if (I.o.rotation.z) I.o.rotation.z = 0; continue; } I.vy = up ? 0 : (I.vy || 0) + 9 * dt; let n = up ? ly + (up - ly) * Math.min(1, dt * 11) : Math.max(0, ly - I.vy * dt); if (!up && n <= 0) { I.vy = 0; n = 0; if (A.thud) A.thud(Math.min(1, I.it.w * I.it.d)); } I.o.position.y += n - ly; I.ly = n; I.o.rotation.z = up ? Math.sin(performance.now() / 170) * .012 : 0; }
     A.player.x = DM.f.x; A.player.z = DM.f.z;   // the walls between the camera and this spot drop
     return true;
   }
@@ -240,7 +300,7 @@ export function createHome(A) {
     if (!DM.on) return; e.preventDefault(); try { H.ui.pad.setPointerCapture(e.pointerId); } catch (_) {}
     DM.pts.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button });
     if (DM.pts.size === 2) { DM.drag = DM.pan = null; const [a, c] = [...DM.pts.values()]; DM.pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), ang: Math.atan2(c.y - a.y, c.x - a.x), dist: DM.dist, yaw: DM.yaw }; return; }
-    if (DM.paint) { DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false }; return; }
+    if (DM.paint || DM.write) { DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false }; return; }
     const I = pickAt(e), f = floorAt(e);
     if (I && f && e.button !== 2) { select(I); restamp(H.cur, I); DM.drag = { I, ox: f.x - I.x, oz: f.z - I.z, x: I.x, z: I.z, moved: false }; return; }
     DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false };
@@ -262,7 +322,7 @@ export function createHome(A) {
     const D = DM.drag; if (D) { DM.drag = null; const ctx = H.cur, I = D.I;
       if (D.moved && !I.bad && D.nx != null) { I.x = D.nx; I.z = D.nz; saveLayout(ctx); } else if (D.moved) { I.o.position.set(I.x, I.o.position.y, I.z); A.toast('E no fit stay there. Find free floor.', 2); }
       I.bad = false; restamp(ctx); markFor(I); return; }
-    if (DM.paint) { if (DM.pan && !DM.pan.moved) paintAt(e); DM.pan = null; return; }
+    if (DM.paint || DM.write) { if (DM.pan && !DM.pan.moved) { if (DM.write) writeAt(e); else paintAt(e); } DM.pan = null; return; }
     if (DM.pan && !DM.pan.moved && !pickAt(e)) select(null); DM.pan = null;
   }
   // painting: pick a colour and a finish, then tap a wall (that wall) or the floor (the whole room)
@@ -288,7 +348,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
 #homeDM .store{display:flex;gap:8px;overflow-x:auto;max-width:94vw;padding:6px;background:rgba(14,16,20,.82);border-radius:14px}
 #homeDM .store.paint{flex-direction:column;gap:6px;align-items:center;overflow:visible}#homeDM .store.paint .fins,#homeDM .store.paint .sws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:620px}#homeDM .store.paint .fin{width:auto;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:13px}#homeDM .store.paint .fin.on{background:#F2B705;color:#0E1014}#homeDM .store.paint .sw{width:32px;height:32px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.35);font-size:16px}#homeDM .store.paint .sw.on{border-color:#F2B705;box-shadow:0 0 0 2px #F2B705}#homeDM .store.paint .pn{color:#fff;font:600 12px system-ui,sans-serif}
 @media (max-height:520px),(max-width:560px){#homeDM .store.paint .fins,#homeDM .store.paint .sws{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:min(620px,90vw);padding:2px;scrollbar-width:none}#homeDM .store.paint .fin,#homeDM .store.paint .sw{flex:0 0 auto}#homeDM .store.paint .pn{display:none}}
-#homeDM .store b{display:block;color:#b4532a;font-size:11px}#homeDM .store button{flex:0 0 auto;width:84px;background:#fff;border:0;border-radius:10px;padding:4px;font:600 11px system-ui,sans-serif;color:#111}#homeDM .store i{display:block;width:76px;height:76px;margin:0 auto 2px}`;
+#homeDM .store input[type=text]{width:min(420px,86vw);box-sizing:border-box;border:0;border-radius:9px;padding:9px 12px;font:600 16px system-ui,sans-serif;color:#111;background:#fff}#homeDM .ang{display:flex;align-items:center;gap:10px;color:#fff;font:700 14px system-ui,sans-serif;padding:4px 8px}#homeDM .ang input{width:min(320px,48vw);height:28px;accent-color:#F2B705}#homeDM .ang output{min-width:42px;text-align:right}#homeDM .ang.no output{color:#ff8a80}#homeDM .store b{display:block;color:#b4532a;font-size:11px}#homeDM .store button{flex:0 0 auto;width:84px;background:#fff;border:0;border-radius:10px;padding:4px;font:600 11px system-ui,sans-serif;color:#111}#homeDM .store i{display:block;width:76px;height:76px;margin:0 auto 2px}`;
   { const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   H.ui = {};
@@ -310,11 +370,21 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
       const W = H.ui.store, sl = W.querySelector('.sws'), sx = sl ? sl.scrollLeft : 0; W.textContent = ''; W.hidden = false; const row = el('div', 'fins'); FINISHES.forEach((n, i) => { const x = el('button', 'fin' + (p.f === i && p.c ? ' on' : ''), n); x.type = 'button'; x.addEventListener('click', e => { e.stopPropagation(); p.f = i; if (!p.c) p.c = PAINTS[0][1]; ui(); }); row.append(x); });
       const sw = el('div', 'sws'); for (const [n, c] of [...PAINTS, ['First colour', '']]) { const x = el('button', 'sw' + (p.c === c ? ' on' : '')); x.type = 'button'; x.title = n; x.setAttribute('aria-label', n); if (c) x.style.background = '#' + c; else x.textContent = '↺'; x.addEventListener('click', e => { e.stopPropagation(); p.c = c; ui(); }); sw.append(x); }
       const nm = PAINTS.find(q => q[1] === p.c); W.append(row, sw, el('small', 'pn', nm ? `${nm[0]} · ${FINISHES[p.f]}` : 'First colour')); W.classList.add('paint'); sw.scrollLeft = sx; return; }
+    if (DM.write) { const w = DM.write, sel = DM.word; storeOpen = false; H.ui.hint.textContent = sel ? 'Tap another place on a wall to move it there' : 'Type or pick a design, then tap a wall';
+      if (sel) { b('🗑 Remove', () => wordOff(sel)); b('＋ New one', () => { DM.word = null; ui(); }); } else { b(`Size: ${WSIZE[w.s][0]}`, () => { w.s = (w.s + 1) % WSIZE.length; ui(); }); b(w.g ? '💡 Light: on' : '💡 Light: off', () => { w.g = !w.g; ui(); }); } b('✓ Finish writing', () => { DM.write = DM.word = null; ui(); }, 'ok');
+      const W = H.ui.store; W.textContent = ''; W.hidden = !!sel; W.classList.add('paint'); if (sel) return;
+      const t = el('input'); t.type = 'text'; t.maxLength = WLEN; t.placeholder = 'Write anything, like: Mama Put Kitchen'; t.value = w.text; t.setAttribute('aria-label', 'Words for the wall'); for (const ev of ['keydown', 'keyup', 'keypress', 'pointerdown']) t.addEventListener(ev, e => { e.stopPropagation(); if (e.key === 'Enter') t.blur(); }); t.addEventListener('input', () => { w.text = t.value; if (w.design) { w.design = ''; for (const q of W.querySelectorAll('.dz.on')) q.classList.remove('on'); } });
+      const F = el('div', 'fins'); WLET.forEach(([n], i) => { const x = el('button', 'fin' + (w.f === i && !w.design ? ' on' : ''), n); x.type = 'button'; x.style.font = WLET[i][1].replace(/\d+px/, '14px'); x.addEventListener('click', e => { e.stopPropagation(); w.f = i; w.design = ''; ui(); }); F.append(x); });
+      for (const k of Object.keys(DESIGNS)) { const x = el('button', 'fin dz' + (w.design === k ? ' on' : '')), c = el('canvas'); c.width = c.height = 200; c.style.cssText = 'width:24px;height:24px;display:block'; const g = c.getContext('2d'), q = w.design === k ? '0E1014' : 'ffffff'; g.fillStyle = g.strokeStyle = '#' + q; DESIGNS[k](g, q); x.append(c); x.type = 'button'; x.title = k; x.setAttribute('aria-label', k); x.addEventListener('click', e => { e.stopPropagation(); w.design = w.design === k ? '' : k; ui(); }); F.append(x); }
+      const S = el('div', 'sws'); for (const [n, c] of PAINTS) { const x = el('button', 'sw' + (w.c === c ? ' on' : '')); x.type = 'button'; x.title = n; x.setAttribute('aria-label', n); x.style.background = '#' + c; x.addEventListener('click', e => { e.stopPropagation(); w.c = c; ui(); }); S.append(x); } W.append(t, F, S); return; }
     H.ui.store.classList.remove('paint');
     b('⟲ Turn', () => turnSel(1), null, !sel); b('📦 Pack away', packSel, null, !sel); b(`🧺 Your store (${st.length})`, () => { storeOpen = storeOpen === 'store' ? false : 'store'; ui(); }, null, !st.length);
-    if (H.cur.R.dress) b('🎨 Paint walls', () => { select(null); DM.paint = { c: PAINTS[16][1], f: 0, all: false }; ui(); });
+    if (H.cur.kind === 'est' && !H.cur.host && !sel) b('🛁 Luxury bathroom', bathShop);
+    if (H.cur.R.dress && !sel) b('🎨 Paint walls', () => { select(null); DM.paint = { c: PAINTS[16][1], f: 0, all: false }; ui(); }), b('✍️ Write on wall', () => { select(null); storeOpen = false; DM.write = DM.lastW = DM.lastW || { text: '', c: PAINTS[11][1], f: 0, s: 1, g: false, design: '' }; ui(); });
     b('🛒 Buy more', () => { storeOpen = storeOpen === 'shop' ? false : 'shop'; ui(); }); b('✓ Done', dmEnd, 'ok');
     H.ui.store.textContent = ''; H.ui.store.hidden = !storeOpen;
+    if (sel) { storeOpen = false; const W = H.ui.store; W.hidden = false; const row = el('div', 'ang'), g = el('input'), o = el('output'), deg = () => ((Math.round(sel.r * 180 / Math.PI) % 360) + 360) % 360; g.type = 'range'; g.min = 0; g.max = 359; g.step = 1; g.value = deg(); g.setAttribute('aria-label', 'Turn to any angle'); o.textContent = deg() + '°';
+      g.addEventListener('input', () => { const ok = turnTo(+g.value); o.textContent = g.value + '°'; row.classList.toggle('no', !ok); }); g.addEventListener('change', () => { saveLayout(H.cur); ui(); }); row.append(el('span', null, 'Any angle'), g, o); W.append(row); return; }
     if (storeOpen === 'store') { const seen = {}; for (const id of st) seen[id] = (seen[id] || 0) + 1;
       for (const [id, n] of Object.entries(seen)) { const it = H.by[id]; if (!it) continue; const x = el('button'), im = el('i'); im.style.cssText = thumbCss(it, 76); x.append(im, el('span', null, it.name + (n > 1 ? ` ×${n}` : ''))); x.type = 'button';
         x.addEventListener('click', e => { e.stopPropagation(); storeOpen = false; placeNew(id, { ...DM.f }); }); H.ui.store.append(x); } }
@@ -412,7 +482,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     return { cats: H.cats.map(k => ({ k, name: CAT_NAME[k] || k })), items: H.cat.map(it => ({ id: it.id, name: it.name, cat: it.cat, shop: it.price, app: appPrice(it), fee: delFee(it), total: appTotal(it), css: px => thumbCss(it, px), w: it.w, d: it.d })),
       houses: houses.map(h => ({ id: h.id, name: h.name, short: h.short })), boxes };
   }
-  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
+  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, enterResto, restoMenu, drop: () => { H.carry = null; H.dirty = 1; }, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
     shopItems: () => H.cat, byId: id => H.by[id], thumbCss, appPrice, delFee, appTotal,
     test: w => { const ctx = H.cur; if (w && w.place && ctx) placeNew(w.place, w.at || { ...DM.f }); if (w && w.drag && ctx) { const I = ctx.items[w.drag.i | 0]; if (I && canPlace(ctx, I, w.drag.x, w.drag.z, I.r)) { restamp(ctx, I); Object.assign(I, { x: w.drag.x, z: w.drag.z }); I.o.position.set(I.x, I.o.position.y, I.z); restamp(ctx); saveLayout(ctx); } }
       return { cur: ctx && { house: ctx.house, fl: ctx.fl, items: ctx.items.map(I => [I.id, r2(I.x), r2(I.z), r2(I.r)]), boxes: ctx.boxes.length, spots: (ctx.R.spots || []).filter(s => s.home).map(s => s.label) }, dm: DM.on, sel: DM.sel && DM.sel.id, f: DM.f, out: H.out.length, outAt: H.out[0] ? { x: r2(H.out[0].mesh.position.x), z: r2(H.out[0].mesh.position.z) } : null, cat: H.cat.length,

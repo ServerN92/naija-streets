@@ -13,50 +13,54 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=98ff6cbed4';
-import * as C2 from './char2.js?v=98ff6cbed4';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=98ff6cbed4';
-import { createPhone } from './phone.js?v=98ff6cbed4';
-import { createGuide } from './guide.js?v=98ff6cbed4';
+import * as CLOCK from './clock.js?v=7c6a7bf6b1';
+import * as C2 from './char2.js?v=7c6a7bf6b1';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=7c6a7bf6b1';
+import { createPhone } from './phone.js?v=7c6a7bf6b1';
+import { createGuide } from './guide.js?v=7c6a7bf6b1';
 import { createSound } from './sound.js?v=d66ddc5a2a';
-import { createFootball } from './football.js?v=98ff6cbed4';
-import { createHair } from './hair.js?v=98ff6cbed4';
-import { createFaces } from './face.js?v=98ff6cbed4';
-import { createHome } from './home.js?v=98ff6cbed4';
-import * as INTERIOR from './interior.js?v=98ff6cbed4';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=98ff6cbed4';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=98ff6cbed4';
-import { STAND, createDealer } from './dealer.js?v=98ff6cbed4';
-import { createMega } from './mega.js?v=98ff6cbed4';
-import { createFans } from './fans.js?v=98ff6cbed4';
-import { createGrad, drawCap } from './grad.js?v=98ff6cbed4';
-import { createTidy } from './tidy.js?v=98ff6cbed4'; import { createServicesApp } from './services.js?v=98ff6cbed4'; import { createCraftApp } from './craft.js?v=98ff6cbed4';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=98ff6cbed4';
-import { createWorkRooms } from './work.js?v=98ff6cbed4';
-import { createHomeRooms } from './homes.js?v=98ff6cbed4';
-import { createLounge, LOUNGE } from './lounge.js?v=98ff6cbed4';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=98ff6cbed4';
-import { createSecret } from './secret.js?v=98ff6cbed4';
-import { createSeller } from './seller.js?v=98ff6cbed4';
-import { createBag } from './bag.js?v=98ff6cbed4';
-import { createFarm } from './farm.js?v=98ff6cbed4';
-import { createCrops } from './farmcrops.js?v=98ff6cbed4'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=98ff6cbed4'; import { createFarmBody } from './farmbody.js?v=98ff6cbed4';
-import { createAnimals } from './animals.js?v=98ff6cbed4';
-import { createNature } from './nature.js?v=98ff6cbed4';
-import { createBusiness } from './business.js?v=98ff6cbed4';
-import { createOnline } from './online.js?v=98ff6cbed4';
-import { createPolice } from './police.js?v=98ff6cbed4';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=98ff6cbed4';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=98ff6cbed4';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=98ff6cbed4';
-import { createHomeLife } from './homelife.js?v=98ff6cbed4';
-import { createShisha } from './shisha.js?v=98ff6cbed4';
+import { createFootball } from './football.js?v=7c6a7bf6b1';
+import { createHair } from './hair.js?v=7c6a7bf6b1';
+import { createFaces } from './face.js?v=7c6a7bf6b1';
+import { createHome } from './home.js?v=7c6a7bf6b1';
+import * as INTERIOR from './interior.js?v=7c6a7bf6b1';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=7c6a7bf6b1';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=7c6a7bf6b1';
+import { STAND, createDealer } from './dealer.js?v=7c6a7bf6b1';
+import { createMega } from './mega.js?v=7c6a7bf6b1';
+import { createFans } from './fans.js?v=7c6a7bf6b1';
+import { createGrad, drawCap } from './grad.js?v=7c6a7bf6b1';
+import { createTidy } from './tidy.js?v=7c6a7bf6b1'; import { createServicesApp } from './services.js?v=7c6a7bf6b1'; import { createCraftApp } from './craft.js?v=7c6a7bf6b1';
+import * as RESTOX from './resto.js?v=7c6a7bf6b1';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=7c6a7bf6b1';
+import * as BATHX from './bath.js?v=7c6a7bf6b1';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=7c6a7bf6b1';
+import { createWorkRooms } from './work.js?v=7c6a7bf6b1';
+import { createHomeRooms } from './homes.js?v=7c6a7bf6b1';
+import { createLounge, LOUNGE } from './lounge.js?v=7c6a7bf6b1';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=7c6a7bf6b1';
+import { createSecret } from './secret.js?v=7c6a7bf6b1';
+import { createSeller } from './seller.js?v=7c6a7bf6b1';
+import { createBag } from './bag.js?v=7c6a7bf6b1';
+import { createFarm } from './farm.js?v=7c6a7bf6b1';
+import { createCrops } from './farmcrops.js?v=7c6a7bf6b1'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=7c6a7bf6b1'; import { createFarmBody } from './farmbody.js?v=7c6a7bf6b1';
+import { createAnimals } from './animals.js?v=7c6a7bf6b1';
+import { createNature } from './nature.js?v=7c6a7bf6b1';
+import { createBusiness } from './business.js?v=7c6a7bf6b1';
+import { createOnline } from './online.js?v=7c6a7bf6b1';
+import { createPolice } from './police.js?v=7c6a7bf6b1';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=7c6a7bf6b1';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=7c6a7bf6b1';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=7c6a7bf6b1';
+import { createHomeLife } from './homelife.js?v=7c6a7bf6b1';
+import { createShisha } from './shisha.js?v=7c6a7bf6b1';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='98ff6cbed4';
-import { createWetBridge } from './wet.js?v=98ff6cbed4';
-import { createJets } from './jets.js?v=98ff6cbed4';
+const BUILD='7c6a7bf6b1';
+import { createWetBridge } from './wet.js?v=7c6a7bf6b1';
+import { createJets } from './jets.js?v=7c6a7bf6b1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -2962,11 +2966,11 @@ function hcClean(o){ const r={}; if(o&&typeof o==='object'&&!Array.isArray(o)) f
 function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.isArray(d.own)?d.own.filter(k=>typeof k==='string'&&/^[a-z_]{2,12}$/.test(k)):[]; if(!own.includes('rags')) own.unshift('rags');
   const est=Array.isArray(d.est)?[...new Set(d.est.filter(k=>typeof k==='string'&&!!EST.byId[k]))]:[], estAll=Array.isArray(d.estAll)?[...new Set(d.estAll.filter(k=>EST.list.some(E=>E.id===k)))]:[];   // estate houses (ids like A07) and whole estates you own
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
-  const {deco,store,boxes,paint,tok,tokb}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; for(const k of MEN_OLD) if(hair[k]){ if(!hair.p_chidi) hair.p_chidi=hair[k]; delete hair[k]; } const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
+  const {deco,store,boxes,paint,tok,tokb,words,bath,resto}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; for(const k of MEN_OLD) if(hair[k]){ if(!hair.p_chidi) hair.p_chidi=hair[k]; delete hair[k]; } const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
   const LID=k=>typeof k==='string'&&/^[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k), letOwn=Array.isArray(d.letOwn)?[...new Set(d.letOwn.filter(LID))].slice(0,40):[];   // the house you rent (or live in) from the TO LET ones, the ones you bought
-  return {v:LIFE_V,cars:carsClean(d.cars),pool:poolClean(d.pool),hc:hcClean(d.hc),let:LID(d.let)?d.let:'',letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
+  return {v:LIFE_V,cars:carsClean(d.cars),pool:poolClean(d.pool),hc:hcClean(d.hc),let:LID(d.let)?d.let:'',letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,words,bath,resto,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
-function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.byId[k], deco={}, store={};
+function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||k==='resto'||!!EST.byId[k], deco={}, store={};
   if(d.deco&&typeof d.deco==='object'&&!Array.isArray(d.deco)) for(const [k,L] of Object.entries(d.deco).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue;
     deco[k]=L.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&FID.test(r[0])&&[2,3,4].every(i=>Number.isFinite(+r[i]))).slice(0,150).map(r=>[r[0],clamp(r[1]|0,0,3),+(+r[2]).toFixed(2),+(+r[3]).toFixed(2),+(+r[4]).toFixed(3)]); }
   if(d.store&&typeof d.store==='object'&&!Array.isArray(d.store)) for(const [k,L] of Object.entries(d.store).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue; store[k]=L.filter(x=>typeof x==='string'&&FID.test(x)).slice(0,200); }
@@ -2974,7 +2978,9 @@ function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||!!EST.b
   let n=0; for(const k of Object.keys(deco)){ deco[k]=deco[k].slice(0,Math.max(0,300-n)); n+=deco[k].length; if(!deco[k].length) delete deco[k]; }   // 300 pieces in all your houses
   const paint={}; if(d.paint&&typeof d.paint==='object'&&!Array.isArray(d.paint)) for(const [k,P] of Object.entries(d.paint).slice(0,60)){ if(!HID(k)||!P||typeof P!=='object') continue; const Q=Object.entries(P).filter(([a,c])=>/^[0-3]:[a-z0-9_]{1,12}(:[NSWE])?$/.test(a)&&typeof c==='string'&&/^[0-9a-f]{6}[0-5]$/.test(c)).slice(0,160); if(Q.length) paint[k]=Object.fromEntries(Q); }   // your wall colours
   const tok=Array.isArray(d.tok)?d.tok.filter(q=>Array.isArray(q)&&typeof q[0]==='string'&&FID.test(q[0])&&Number.isFinite(q[1])&&Number.isFinite(q[2])).slice(0,20).map(q=>[q[0],clamp(Math.round(q[1]),0,2e7),Math.round(q[2])]):[], tokb=Array.isArray(d.tokb)?d.tokb.filter(q=>typeof q==='string'&&/^\d{1,8}:[a-z0-9_]{2,24}$/.test(q)).slice(0,12):[];   // Tokunbo Market: what you are selling, what you bought in this round
-  return {deco,store,boxes,paint,tok,tokb}; }
+  const words={}; if(d.words&&typeof d.words==='object'&&!Array.isArray(d.words)) for(const [k,W] of Object.entries(d.words).slice(0,60)){ if(!HID(k)||!Array.isArray(W)) continue; const Q=W.filter(w=>Array.isArray(w)&&[1,2,3].every(i=>Number.isFinite(w[i]))&&/^[NSWE]$/.test(w[4])&&typeof w[5]==='string'&&w[5]&&w[5].length<=RESTOX.WLEN&&!RESTOX.badWall(w[5])&&/^[0-9a-f]{6}$/.test(w[6])).slice(0,RESTOX.WMAX).map(w=>[clamp(w[0]|0,0,3),w[1],w[2],w[3],w[4],w[5],w[6],clamp(w[7]|0,0,3),clamp(w[8]|0,0,3),w[9]?1:0]); if(Q.length) words[k]=Q; }   // your writing on the walls
+  const bath={}; if(d.bath&&typeof d.bath==='object') for(const [k,v] of Object.entries(d.bath).slice(0,60)){ const q=EST.byId[k]&&BATHX.bathOk(v); if(q) bath[k]=q; }   // silver and gold bathrooms
+  return {deco,store,boxes,paint,tok,tokb,words,bath,resto:d.resto?1:0}; }
 function relClean(r){ if(!r||typeof r!=='object'||typeof r.id!=='string'||!/^[a-z]{2,12}$/.test(r.id)) return null; const ask=r.ask&&Number.isFinite(+r.ask.n)?{n:clamp(+r.ask.n,0,500000),until:+r.ask.until||0}:null; return {id:r.id,love:clamp(+r.love||0,0,100),since:r.since|0,dates:clamp(r.dates|0,0,1e5),last:+r.last||0,ask,nx:0}; }
 function relNoClean(o){ const out={}; if(o&&typeof o==='object') for(const [k,v] of Object.entries(o).slice(0,12)) if(/^[a-z]{2,12}$/.test(k)) out[k]=v|0; return out; }
 const lifeRead=k=>{ try{ return lifeClean(JSON.parse(localStorage.getItem(k)||'null')); }catch(e){ return null; } };
@@ -3752,7 +3758,7 @@ function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   else { a.walk.timeScale=clamp(Math.max(speed,1)/1.1,.9,CARRY.p?2.5:1.8); a.run.timeScale=clamp(Math.max(speed,3)/2.4,1.3,2.2); }
   if(hero.look){ const L=hero.look, O=L.off, ov=hero.ov; let y=((O[L.idle]||0)*idleW*(1-fw)+(O.fight_idle||0)*idleW*fw+((O.walk||0)*(1-k2)+(O.walk2||0)*k2)*w.walk+(O.run||0)*w.run)*base; if(ov) y+=(ov.mix?ov.yo:(O[ov.name]||0))*ow;   // keep this body's feet on the floor
     hero.cObj.position.y=L.y0+y; }
-  hero.mixer.update(hd); phoneInHand(); heroWeapon(); carryArms(); heroCarried(); }
+  hero.mixer.update(hd); phoneInHand(); heroWeapon(); carryArms(); boxArms(hd); heroCarried(); }
 const HERO_RIDE={okada:{x:-.08,y:.08,z:0,ry:0},bike2:{x:0,y:.08,z:0,ry:0},sbike:{x:0,y:.1,z:0,ry:0},car2:{x:0,y:.02,z:0,ry:0},benz:{x:0,y:.04,z:0,ry:0},tanker:{x:0,y:.04,z:0,ry:0},keke:{x:-.16,y:-.03,z:0,ry:0},danfo:{x:0,y:.04,z:0,ry:0},bus:{x:0,y:.04,z:0,ry:0},police:{x:0,y:.04,z:0,ry:0},sedan:{x:0,y:.02,z:0,ry:0}};
 function updateEnter(dt){ hero.carT+=dt; hero.mixer.update(dt); const [f]=inputVec(); const dur=hero.act.car.getClip().duration/hero.act.car.timeScale;
   if(hero.carT>dur*.86||(hero.carT>.7&&(Math.abs(f)>.5||K[' ']))) finishEnter(); }
@@ -4332,7 +4338,7 @@ let locTick=0, mmTick=0, lastPrompt='', routeTick=0, lastMode=''; const SPEEDO=$
 function updateHUD(dt){ if(!started) return;
   locTick-=dt; if(locTick<=0){ locTick=.3; $('#loc').textContent=locationName(); }
   clockTick-=dt; if(clockTick<=0){ clockTick=.5; updateClockHUD(); }
-  let txt=''; EHOLD.c=null; if(!busy){ if(rogNear()) txt=rogWord(); else if(mode==='walk'){ if(DEALER.open||MENU.open||WARD.open) txt=''; else if(BT.st==='carry'&&BT.carrier) txt='Kick to get free'; else if(KID.tied>0) txt='Work the rope loose'; else if(RWY.on||trainNear()) txt=trainWord(); else if(MG.on) txt='Come down from the gun'; else if(mgNear()) txt='Man the machine gun'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(nearBox()) txt='Take back your things'; else if(nearHostage()) txt='Untie the hostage'; else if(capoNear()) txt=`Talk to the Capo (${CULTS[capoNear().side].name})`; else if(CROOK.demand&&CROOK.demand.a.state==='crook') txt='Give them your money'; else if(gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(rideHere()) txt=rideWord(); else if(frNear()) txt=`Ride with ${frNear().n} 🤝`; else if(GOLDS&&GOLDS.near()) txt=GOLDS.prompt(); else if(BAGX&&BAGX.near()) txt=BAGX.prompt(); else if(SECRET&&SECRET.near()) txt=SECRET.prompt(); else if(FARM&&FARM.near()) txt=FARM.prompt(); else if(BIZ&&BIZ.near()) txt=BIZ.prompt(); else if(UNION&&UNION.near()) txt=UNION.prompt(); else if(POLICE&&POLICE.near()) txt=POLICE.prompt(); else if(nearDealer()) txt='Talk to Oga Shege (black market)'; else if(nearChair()) txt='Talk to Chairman (black market)'; else if(nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(CRAFT&&CRAFT.near()) txt=CRAFT.word(); else if(FANS&&FANS.near()&&!nearDoor()) txt=FANS.word(); else if(robNear()) txt=`The man's money · ${naira(robNear().cash)} · give it back or keep it`; else if(agbCollectNear()) txt=`Collect the danfo's ticket · ${naira(AGB_FEE/2)} for you, ${naira(AGB_FEE/2)} for ${UNION.chairName()}`; else if(nearDoor()) txt=LIFE.flat?'Enter your house':visitLabel('flat')?visitLabel('flat'):'Flat for sale · '+naira(FLAT_PRICE); else if(nearHotel()) txt='Enter Mushin Grand Hotel'; else if(asoNear()) txt=`Sell aso-ebi · ₦200,000 (${LIFE.aso} left)`; else if(hawkNear()) txt=`Sell pure water · ₦500 (${LIFE.hk} left)`; else if(begStop()) txt='Beg for money (your pocket dry)'; else if(dateNear()) txt=`💕 Your date: ${DATES[LOVE.date.kind].n} with ${myLove()?myLove().n:''}`; else if(romKissNear()) txt=`Kiss ${ROM.partner} 💋`; else if(loverNear()) txt=lovePrompt(loverNear()); else if(LIFE.hk<20&&kioskAt()&&!doorNear()) txt='Kiosk · buy a bag of pure water (₦1,500)'; else if(!doorNear()&&stallNear()) txt=`${stallNear().m.name} · buy foodstuff`; else if(doorNear()){ const d=doorNear(); txt=typeof d.label==='function'?d.label():d.label; } else if(stationNear()>=0) txt=trainWord(); else if(ARMS.cur==='board'&&mySkate&&mySkate.carried) txt='Ride your skateboard'; else { const v=nearestVehicle(); if(v){ const nm=(VT[v.type]||{name:'car'}).name; txt=v===RIDE.v?rideWord():v.forSale?`Buy this ${v.forSale.name} · ${naira(v.forSale.price)}`:v.impounded?`Impounded ${nm} · pay at the office`:v.ai?`Enter this ${nm} as a passenger`:(v===myCar?'Ride your okada':v===mySkate?(touchUI?'Ride your skateboard':'Ride your skateboard  ·  G: pick it up'):v.mine?`Drive your ${nm}`:`Drive the ${nm}`); } } }
+  let txt=''; EHOLD.c=null; if(!busy){ if(rogNear()) txt=rogWord(); else if(mode==='walk'){ if(DEALER.open||MENU.open||WARD.open) txt=''; else if(BT.st==='carry'&&BT.carrier) txt='Kick to get free'; else if(KID.tied>0) txt='Work the rope loose'; else if(RWY.on||trainNear()) txt=trainWord(); else if(MG.on) txt='Come down from the gun'; else if(mgNear()) txt='Man the machine gun'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(nearBox()) txt='Take back your things'; else if(nearHostage()) txt='Untie the hostage'; else if(capoNear()) txt=`Talk to the Capo (${CULTS[capoNear().side].name})`; else if(CROOK.demand&&CROOK.demand.a.state==='crook') txt='Give them your money'; else if(gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(rideHere()) txt=rideWord(); else if(frNear()) txt=`Ride with ${frNear().n} 🤝`; else if(GOLDS&&GOLDS.near()) txt=GOLDS.prompt(); else if(BAGX&&BAGX.near()) txt=BAGX.prompt(); else if(SECRET&&SECRET.near()) txt=SECRET.prompt(); else if(FARM&&FARM.near()) txt=FARM.prompt(); else if(BIZ&&BIZ.near()) txt=BIZ.prompt(); else if(UNION&&UNION.near()) txt=UNION.prompt(); else if(POLICE&&POLICE.near()) txt=POLICE.prompt(); else if(nearDealer()) txt='Talk to Oga Shege (black market)'; else if(nearChair()) txt='Talk to Chairman (black market)'; else if(nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(CRAFT&&CRAFT.near()) txt=CRAFT.word(); else if(FANS&&FANS.near()&&!nearDoor()) txt=FANS.word(); else if(robNear()) txt=`The man's money · ${naira(robNear().cash)} · give it back or keep it`; else if(agbCollectNear()) txt=`Collect the danfo's ticket · ${naira(AGB_FEE/2)} for you, ${naira(AGB_FEE/2)} for ${UNION.chairName()}`; else if(nearDoor()) txt=LIFE.flat?'Enter your house':visitLabel('flat')?visitLabel('flat'):'Flat for sale · '+naira(FLAT_PRICE); else if(nearHotel()) txt='Enter Mushin Grand Hotel'; else if(asoNear()) txt=`Sell aso-ebi · ₦200,000 (${LIFE.aso} left)`; else if(hawkNear()) txt=`Sell pure water · ₦500 (${LIFE.hk} left)`; else if(begStop()) txt='Beg for money (your pocket dry)'; else if(dateNear()) txt=`💕 Your date: ${DATES[LOVE.date.kind].n} with ${myLove()?myLove().n:''}`; else if(romKissNear()) txt=`Kiss ${ROM.partner} 💋`; else if(loverNear()) txt=lovePrompt(loverNear()); else if(LIFE.hk<20&&kioskAt()&&!doorNear()) txt='Kiosk · buy a bag of pure water (₦1,500)'; else if(!doorNear()&&stallNear()) txt=`${stallNear().m.name} · buy foodstuff`; else if(doorNear()){ const d=doorNear(); txt=typeof d.label==='function'?d.label():d.label; } else if(SWIM.on&&!isMx()) txt='Change your swimwear'; else if(stationNear()>=0) txt=trainWord(); else if(ARMS.cur==='board'&&mySkate&&mySkate.carried) txt='Ride your skateboard'; else { const v=nearestVehicle(); if(v){ const nm=(VT[v.type]||{name:'car'}).name; txt=v===RIDE.v?rideWord():v.forSale?`Buy this ${v.forSale.name} · ${naira(v.forSale.price)}`:v.impounded?`Impounded ${nm} · pay at the office`:v.ai?`Enter this ${nm} as a passenger`:(v===myCar?'Ride your okada':v===mySkate?(touchUI?'Ride your skateboard':'Ride your skateboard  ·  G: pick it up'):v.mine?`Drive your ${nm}`:`Drive the ${nm}`); } } }
     else if(mode==='drive'){ if(JR.on) txt=JR.st==='end'?'':'Skip the ride to the station'; else if(rbNear()) txt=rbPrompt(); else if(mechNear()) txt=`${mechNear().name} · fix, service or spray this motor`; else if(landPayNear()) txt='Pay ₦1,500 · airport toll'; else if(!drive.ride&&gateNear()) txt=cardOn()&&!starCount()?"Show Chairman's card · police checkpoint":`Pay ${naira(GATE.fee)} · police checkpoint`; else if(!drive.ride&&nearChop()) txt='Sell this motor to the chop shop'; else if(!drive.ride&&nearToll()) txt=`Pay ${naira(nearToll().fee||TOLL_FEE)} to pass`; else if(!drive.ride&&agbPayNear()) txt=agbPayWord(); else if(!drive.ride&&FANS&&FANS.near()) txt=FANS.word(); else if(drive.ride&&RIDE.v===drive.v&&RIDE.state==='riding'&&!RIDE.leg&&Math.abs(drive.speed)>=3) txt=RIDE.stop?'':'Tell am to stop'; else if(Math.abs(drive.speed)<3) txt=drive.ride?'Get down here':drive.v.type==='skate'?'Step off':'Get out'; } else if(mode==='interior'){ if(WARD.open||MENU.open) txt=''; else if(HL.act) txt=homePrompt(); else if(CBW.on) txt=cbWorkPrompt(); else if(roomSpot()) txt=spotLabel(roomSpot()); else if(nearExit()&&T0-enteredAt>.8) txt='Go back outside'; else if(nearWard()) txt='Change clothes'; else txt=homePrompt(); } }
   if(txt!==lastPrompt){ lastPrompt=txt; $('#prompt').hidden=!txt; $('#promptTxt').textContent=txt; if(touchUI&&!BL.edit) $('#tE').hidden=true; }   // (on a phone the prompt itself is the E button: one E, only when there is something to do)
   if(mode==='drive'){ if(SPEEDO.hidden) SPEEDO.hidden=false; const k=Math.round(Math.abs(drive.speed)*3.6); if(k!==SPEEDO.k){ SPEEDO.k=k; SPD.textContent=k; } } else if(!SPEEDO.hidden) SPEEDO.hidden=true;
@@ -4553,7 +4559,7 @@ $('#rotateOk').addEventListener('click',()=>{ rotateSeen=true; checkRotate(); })
 let enteredAt=0;
 async function fadeSwap(fn){ busy=true; $('#fade').classList.add('on'); await new Promise(r=>setTimeout(r,380)); fn(); await frameWait(); $('#fade').classList.remove('on'); busy=false; }
 function action(){ if(busy||!started||CLIMB.on) return; if(MENU.open) return closeMenu(); if(rogNear()) return rogPay();
-  if(mode==='walk'){ if(CB.act) return cbPress(); if(DEALER.open) return closeShop(); if(WARD.open) return closeWard(); if(BT.st==='carry'&&BT.carrier) return btStruggle(); if(KID.tied>0) return kidStruggle(); if(RWY.on||trainNear()) return trainAction(); if(MG.on) return mgOff(); { const mv=mgNear(); if(mv) return mgOn(mv); } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(nearBox()) return takeBox(); if(nearHostage()) return freeHostage(); { const B=capoNear(); if(B) return capoMenu(B); } if(CROOK.demand&&crookPay()) return; if(gateNear()) return gatePay(); if(rideHere()) return rideEnter(); { const f=frNear(); if(f) return frRideStart(f); } if(GOLDS&&GOLDS.action()) return; if(BAGX&&BAGX.action()) return; if(SECRET&&SECRET.action()) return; if(FARM&&FARM.action()) return; if(BIZ&&BIZ.action()) return; if(UNION&&UNION.action()) return; if(POLICE&&POLICE.action()) return; if(nearDealer()) return openShop(); if(nearChair()) return openChair(); { const tg=nearToll(); if(tg) return payToll(tg); } { const rb=robNear(); if(rb) return robChoose(rb); } if(CRAFT&&CRAFT.near()) return CRAFT.talk(); if(FANS&&FANS.near()&&!nearDoor()) return FANS.menu(); { const av=agbCollectNear(); if(av) return agbCollect(av); } if(nearDoor()) return LIFE.flat?enterApt():visitLabel('flat')?visitGo('flat',(n,d)=>enterApt(n,d)):flatMenu(); if(nearHotel()) return enterLobby(0); if(asoSell()) return; if(hawkSell()) return; if(begStop()) return begStart(); if(dateNear()) return doDate(); { const RK=romKissNear(); if(RK) return romKiss(RK); } { const LV=loverNear(); if(LV) return loveAct(LV); } if(LIFE.hk<20&&kioskAt()&&!doorNear()) return kioskBuy(); { const dr=doorNear(); if(dr) return dr.act(); } { const st=stallNear(); if(st) return foodMarket(st); } if(JACK.go||(hero&&hero.ov&&hero.ov.name==='threaten')) return; if(stationNear()>=0) return void trainAction(); if(ARMS.cur==='board'&&mySkate&&mySkate.carried) return boardRide(); const v=nearestVehicle(); if(v&&v===RIDE.v){ if(RIDE.state==='waiting'||Math.abs(v.speed)<1.5) rideEnter(); return; } if(v&&v.forSale) return buyLotCar(v); if(v&&v.impounded){ toast(`Impounded. Pay ${naira(LT.fee)} at the impound office (by the gate) to collect it.`,3); return; } if(v&&v.ai){ v.ai.wait=Math.max(v.ai.wait||0,1); return hitchAsk(v); } if(v) return enterCar(v); }
+  if(mode==='walk'){ if(CB.act) return cbPress(); if(DEALER.open) return closeShop(); if(WARD.open) return closeWard(); if(BT.st==='carry'&&BT.carrier) return btStruggle(); if(KID.tied>0) return kidStruggle(); if(RWY.on||trainNear()) return trainAction(); if(MG.on) return mgOff(); { const mv=mgNear(); if(mv) return mgOn(mv); } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(nearBox()) return takeBox(); if(nearHostage()) return freeHostage(); { const B=capoNear(); if(B) return capoMenu(B); } if(CROOK.demand&&crookPay()) return; if(gateNear()) return gatePay(); if(rideHere()) return rideEnter(); { const f=frNear(); if(f) return frRideStart(f); } if(GOLDS&&GOLDS.action()) return; if(BAGX&&BAGX.action()) return; if(SECRET&&SECRET.action()) return; if(FARM&&FARM.action()) return; if(BIZ&&BIZ.action()) return; if(UNION&&UNION.action()) return; if(POLICE&&POLICE.action()) return; if(nearDealer()) return openShop(); if(nearChair()) return openChair(); { const tg=nearToll(); if(tg) return payToll(tg); } { const rb=robNear(); if(rb) return robChoose(rb); } if(CRAFT&&CRAFT.near()) return CRAFT.talk(); if(FANS&&FANS.near()&&!nearDoor()) return FANS.menu(); { const av=agbCollectNear(); if(av) return agbCollect(av); } if(nearDoor()) return LIFE.flat?enterApt():visitLabel('flat')?visitGo('flat',(n,d)=>enterApt(n,d)):flatMenu(); if(nearHotel()) return enterLobby(0); if(asoSell()) return; if(hawkSell()) return; if(begStop()) return begStart(); if(dateNear()) return doDate(); { const RK=romKissNear(); if(RK) return romKiss(RK); } { const LV=loverNear(); if(LV) return loveAct(LV); } if(LIFE.hk<20&&kioskAt()&&!doorNear()) return kioskBuy(); { const dr=doorNear(); if(dr) return dr.act(); } if(SWIM.on&&!isMx()) return void swimMenu(); { const st=stallNear(); if(st) return foodMarket(st); } if(JACK.go||(hero&&hero.ov&&hero.ov.name==='threaten')) return; if(stationNear()>=0) return void trainAction(); if(ARMS.cur==='board'&&mySkate&&mySkate.carried) return boardRide(); const v=nearestVehicle(); if(v&&v===RIDE.v){ if(RIDE.state==='waiting'||Math.abs(v.speed)<1.5) rideEnter(); return; } if(v&&v.forSale) return buyLotCar(v); if(v&&v.impounded){ toast(`Impounded. Pay ${naira(LT.fee)} at the impound office (by the gate) to collect it.`,3); return; } if(v&&v.ai){ v.ai.wait=Math.max(v.ai.wait||0,1); return hitchAsk(v); } if(v) return enterCar(v); }
   else if(mode==='drive'){ if(JR.on) return jrEnd(); if(landPayNear()) return landPay(); if(BT.st==='ride'&&drive.v===BT.v){ toast('Your hands are tied in the back of the truck.',1.6); return; } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(!drive.ride&&gateNear()) return gatePay(); if(!drive.ride&&nearChop()) return chopSell(); { const tg=nearToll(); if(tg&&!drive.ride) return payToll(tg); } { const ag=!drive.ride&&agbPayNear(); if(ag) return agbPay(ag); } if(!drive.ride&&FANS&&FANS.near()) return FANS.menu();
     if(!drive.ride&&(drive.v.fh||0)>1.2){ toast('You no fit come down for the flyover. Drive off am first.',2); return; } if(drive.v&&drive.v.fr){ if(Math.abs(drive.speed)<3) frRideEnd(); else toast('Tell your friend to stop first',1.8); return; } if(drive.ride){ if(Math.abs(drive.speed)<3) rideExit(true); else if(RIDE.v===drive.v&&RIDE.state==='riding'&&!RIDE.leg){ RIDE.stop=true; toast(RIDE.car==='danfo'?'"Owa o! Driver, I go come down here."':'"Oga driver, abeg stop, I wan come down."',2.2); } else toast('Tell am to stop first, or skip the ride on your phone'); return; } if(Math.abs(drive.speed)<3) exitCar(); else toast('Slow down first'); }
   else if(mode==='interior'){ if(MENU.open) closeMenu(); else if(WARD.open) closeWard(); else if(HL.act) homeAction(); else if(CBW.on) cbWorkStop(true); else if(TIDY.busy()) TIDY.stop(); else if(roomSpot()&&T0-enteredAt>.6) roomSpot().act(); else if(nearExit()&&T0-enteredAt>.8) exitApt(); else if(nearWard()) openWard(); else homeAction(); } }
@@ -4671,7 +4677,7 @@ function updateWalk(dt,inside){
   let mx=fx*f+rx*s, mz=fz*f+rz*s, jd=0;
   const jg=JACK.go; if(jg&&!inside){ jg.t+=dt; const dx=jg.x-player.x, dz=jg.z-player.z; jd=Math.hypot(dx,dz); if(jd<.2||jg.t>1.6||FIGHT.ko){ JACK.go=null; if(jg.ride){ if(RIDE.v===jg.v&&!FIGHT.ko){ rideEnter(); if(mode!=='walk') return; } /* seated: this step must not put the body back on the road */ } else jackThreaten(jg.v); jd=0; } else { mx=dx/jd; mz=dz/jd; } }   // walking up to the driver's door
   const fg=FWALK.go; if(fg&&!inside){ if(Math.hypot(f,s)>.35||FIGHT.ko){ FWALK.go=null; FWALK.st='cut'; } else { fg.t+=dt; const dx=fg.x-player.x, dz=fg.z-player.z, e=Math.hypot(dx,dz); if(e<.14||fg.t>fg.max){ FWALK.go=null; FWALK.st=e<.4?'done':'late'; } else { mx=dx/e; mz=dz/e; fg.d=e; } } }
-  const len=Math.hypot(mx,mz), jl=Math.hypot(joy.x,joy.y), run=(K.shift||touchRun||jl>.88)&&!easeFull(); let target=len>.12?(run?RUN_V:WALK_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0; if(CARRY.p) target=Math.min(target,RUN_V*.55); if(jd) target=Math.min(RUN_V*.75,jd*6); if(FWALK.go&&!inside) target=Math.min(FWALK.go.sp,Math.max(.45,FWALK.go.d*4)); else if(FWALK.slow&&!inside) target=Math.min(target,RUN_V*.62);
+  const len=Math.hypot(mx,mz), jl=Math.hypot(joy.x,joy.y), run=(K.shift||touchRun||jl>.88)&&!easeFull(); let target=len>.12?(run?RUN_V:WALK_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0; if(CARRY.p) target=Math.min(target,RUN_V*.55); if(BOXC.st) target=BOXC.st==='hold'?Math.min(target,WALK_V):0; if(jd) target=Math.min(RUN_V*.75,jd*6); if(FWALK.go&&!inside) target=Math.min(FWALK.go.sp,Math.max(.45,FWALK.go.d*4)); else if(FWALK.slow&&!inside) target=Math.min(target,RUN_V*.62);
   if(T0-HUNT.grab<.25&&!inside) target=Math.min(target,1.1);   // an officer holds your shirt
   if(CR.on&&!CR.sp) target=Math.min(target,CR_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len));   // crouched: you creep (at the speed the move was made for)
   if(CR.pr) target=CR.pr===2?Math.min(target,PRONE_V*Math.min(1,jl>0?Math.max(.45,jl/.8):len)):0;   // lying down you crawl, slowly
@@ -7101,6 +7107,7 @@ function homeSpots(H){ const {named,boxOf,facing,free,nearFree,parts}=H, V=THREE
     if(ok(scr)){ const d=ctr(scr).sub(c); d.y=0; n=Math.abs(d.x)>Math.abs(d.z)?new V(Math.sign(d.x),0,0):new V(0,0,Math.sign(d.z)); }
     const at=nearFree(c.x+n.x*.95,c.z+n.z*.95), tray=bb(/^Shower_Tray$/); out.spots.push({kind:'bath',x:c.x,z:c.z,y:ok(tray)?tray.max.y:0,yaw:Math.atan2(n.x,n.z),at,r:.8,n});
     out.shower={c,top:Math.min(2.1,sh.max.y),sz:size(sh)}; }
+  const bn=bb(/^Basin$/); if(ok(bn)){ const c=ctr(bn), n=facing(bn).n, q={x:c.x+n.x*(facing(bn).d+.24),z:c.z+n.z*(facing(bn).d+.24)}; out.basin={x:q.x,z:q.z,yaw:Math.atan2(-n.x,-n.z),at:nearFree(q.x+n.x*.12,q.z+n.z*.12)}; }   // brush your teeth here
   // the bed: lie along it, head to the headboard
   const mt=bb(/^Mattress$/), hb=bb(/^Bed_Headboard$/); if(ok(mt)){ const c=ctr(mt), s=size(mt), alongX=s.x>s.z, dir=alongX?new V(1,0,0):new V(0,0,1);
     if(ok(hb)){ const h=ctr(hb); if((alongX?h.x-c.x:h.z-c.z)<0) dir.negate(); }
@@ -7143,7 +7150,7 @@ const SIT_VAR=(()=>{ const U=(f,s=0)=>[s,1,f], V=(k,a,b,t=3.4)=>[{t:0,d:{...k,..
 const sleepClip=(M,D)=>{ const a=M.g.animations.find(x=>x.name==='sleep'), k=a?C2.retargetClip(a,M.S,D,{hipsH:M.H}):null; if(k) k.name='home_sleep'; return k; };
 const moves5=()=>CB.job||(CB.job=fetchBuf(purl('moves5')).then(b=>GLL.parseAsync(b,'')).then(g=>{ const S=C2.skeletonInfo(g.scene); return {g,S,H:S.lp.get('Hips')?S.lp.get('Hips').y:1}; }));
 // what you do in any other house (a rented one, an estate house): the things you hold belong to the room you are in
-function doAct(s){ if(HL.act||busy||mode!=='interior') return; if(!V2.movesDone&&!V2.movesBad){ const R0=ROOM; v2Moves().catch(()=>{ V2.movesBad=true; }).then(()=>{ if(ROOM===R0&&Math.hypot(player.x-s.x,player.z-s.z)<2) doAct(s); }); return; } if(HL.clips&&!HL.clips.sitIn&&V2.movesDone) HL.clips=null; /* the seated moves come first */ const F=homeFx(); if(ROOM.scene&&F.plate.parent!==ROOM.scene) ROOM.scene.add(F.plate); homeStart(s); }
+function doAct(s){ if(HL.act||busy||mode!=='interior') return; if(!V2.movesDone&&!V2.movesBad){ const R0=ROOM; v2Moves().catch(()=>{ V2.movesBad=true; }).then(()=>{ if(ROOM===R0&&Math.hypot(player.x-s.x,player.z-s.z)<2) doAct(s); }); return; } if(HL.clips&&!HL.clips.sitIn&&V2.movesDone) HL.clips=null; /* the seated moves come first */ homeFx(); homeStart(s); }
 // the bed in a room we only know by the place you stand (the mark looks at it): its edges, its top and where the pillow end is
 function bedAt(R,m,head){ const rc=new THREE.Raycaster(), dn=new THREE.Vector3(0,-1,0), fx=Math.sin(m.yaw||0), fz=Math.cos(m.yaw||0), O=[]; R.scene.traverse(o=>{ if(o.isMesh&&o.visible&&!o.isSkinnedMesh) O.push(o); });
   const top=(x,z)=>{ rc.set(new THREE.Vector3(x,1.35,z),dn); rc.far=1.4; const h=rc.intersectObjects(O,false)[0]; return h?h.point.y:0; }, ok=y=>y>.16&&y<1.12; let a=-1,b=-1;
@@ -7200,7 +7207,7 @@ function homeFx(){ const R=INT.home||{}; if(HL.fx&&HL.fx.scene===INT.scene) retu
     g.position.set(R.pot.x,R.burnY,R.pot.z); g.visible=false; S.add(g); fx.fire=g; fx.fireL=new THREE.PointLight(0xff9a40,0,2.5,2); fx.fireL.position.set(R.pot.x,R.burnY+.15,R.pot.z); S.add(fx.fireL); }
   const steamM=new THREE.SpriteMaterial({map:soft,color:0xffffff,transparent:true,opacity:0,depthWrite:false}); fx.steam=[];
   for(let i=0;i<14;i++){ const s=new THREE.Sprite(steamM.clone()); s.visible=false; S.add(s); fx.steam.push({s,t:Math.random(),src:null}); }
-  if(R.shower){ const n=260, P=new Float32Array(n*6), geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(P,3)); const w=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.55,depthWrite:false}));
+  { const n=260, P=new Float32Array(n*6), geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(P,3)); const w=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.55,depthWrite:false}));
     w.frustumCulled=false; w.visible=false; S.add(w); fx.water={w,P,n,seed:new Float32Array(n*3).map(()=>Math.random())}; }
   { const g=new THREE.Group(), plate=new THREE.Mesh(new THREE.CylinderGeometry(.14,.11,.025,24),new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:.3}));
     const rice=new THREE.Mesh(new THREE.SphereGeometry(.1,18,10,0,Math.PI*2,0,Math.PI/2.2),new THREE.MeshStandardMaterial({color:0xd8571e,roughness:.85})); rice.scale.y=.45; rice.position.y=.012;
@@ -7233,7 +7240,7 @@ function steamAt(src,dt,rate){ const F=HL.fx; if(!F) return; for(const p of F.st
     p.src=src; p.t+=dt*rate; if(p.t>1){ p.t-=1; p.ox=(Math.random()-.5)*src.w; p.oz=(Math.random()-.5)*src.w; } const k=p.t; p.s.visible=true;
     p.s.position.set(src.x+(p.ox||0)*(1+k),src.y+k*src.h,src.z+(p.oz||0)*(1+k)); const sc=src.s0+k*src.s1; p.s.scale.set(sc,sc,sc); p.s.material.opacity=Math.sin(k*Math.PI)*src.a; } }
 function steamOff(src){ const F=HL.fx; if(!F) return; for(const p of F.steam) if(p.src===src||!src){ p.src=null; p.s.visible=false; } }
-function showerWater(on,dt){ const F=HL.fx, W=F&&F.water, R=INT.home; if(!W) return; W.w.visible=on; if(!on) return; const c=R.shower.c, top=R.shower.top-.08, P=W.P;
+function showerWater(on,dt){ const F=HL.fx, W=F&&F.water, R=INT.home, sw=HL.act&&HL.act.s.sw; if(!W) return; W.w.visible=on; if(!on) return; const c=sw||R.shower.c, top=(sw||R.shower).top-.08, P=W.P;
   for(let i=0;i<W.n;i++){ const a=W.seed[i*3]*6.283, r=Math.sqrt(W.seed[i*3+1])*.22, ph=(W.seed[i*3+2]+T0*1.9)%1, y=top-ph*top, x=c.x+Math.cos(a)*r*(1+ph*.6), z=c.z+Math.sin(a)*r*(1+ph*.6);
     P[i*6]=x; P[i*6+1]=y; P[i*6+2]=z; P[i*6+3]=x; P[i*6+4]=Math.max(.02,y-.09); P[i*6+5]=z; } W.w.geometry.attributes.position.needsUpdate=true; }
 function handBone(side='Right'){ let hb=null; hero.cObj.traverse(o=>{ if(!hb&&o.isBone&&new RegExp(side+'Hand$').test(o.name)) hb=o; }); return hb; }
@@ -7373,18 +7380,100 @@ function bathUndress(B,on){ if(!B) return; const id=WARD.cur;
       for(const m of meshes){ const n=nmOf(m); B.saved.push({m,geo:m.geometry,vis:m.visible});
         if(/hair|eyelash|beard|helmet|hat|cap|glass|mask|brow/i.test(n)) continue; if(single||/body/i.test(n)) m.geometry=headCut(m,true,.25); else m.visible=false; }
       hero.root.add(B.dbl); B.action.reset().play(); }
-    const S=INT.scene, mk=(cols,rows,w,h)=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mosaicTex(B.skin,cols,rows),transparent:true,depthWrite:false,depthTest:false,toneMapped:false})); s.scale.set(w*B.scale,h*B.scale,1); s.renderOrder=9; s.layers.enableAll(); S.add(s); B.sprites.push(s); return s; };
+    { try{ B.sw=SWM().wear(B.body,B.swim&&B.swim!=='none'?B.swim:B.f?'two':'short',SWD.col); }catch(e){ console.warn('bath clothes',e); } if(B.sw&&B.swim&&B.swim!=='none') return; }   // always dressed, also under the blur
+    const S=ROOM&&ROOM.scene||INT.scene, mk=(cols,rows,w,h)=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mosaicTex(B.skin,cols,rows),transparent:true,depthWrite:false,depthTest:false,toneMapped:false})); s.scale.set(w*B.scale,h*B.scale,1); s.renderOrder=9; s.layers.enableAll(); S.add(s); B.sprites.push(s); return s; };
     B.groin=mk(4,4,.22,.22); if(B.f) B.chest=mk(7,4,.46,.27);
     const bone=re=>{ let b=null; B.body.traverse(o=>{ if(!b&&o.isBone&&re.test(o.name)) b=o; }); return b; }; B.hips=bone(/Hips$/); B.sp1=bone(/Spine1$/); B.sp2=bone(/Spine2$/); }
-  else { if(B.own) C2.setOutfit(hero.cObj,fitOf(id)); else { for(const s of B.saved){ s.m.geometry=s.geo; s.m.visible=s.vis; } B.saved=[]; if(B.dbl.parent) B.dbl.parent.remove(B.dbl); B.mixer.stopAllAction(); }
+  else { if(B.sw){ B.sw.off(); B.sw=null; } if(B.own) C2.setOutfit(hero.cObj,fitOf(id)); else { for(const s of B.saved){ s.m.geometry=s.geo; s.m.visible=s.vis; } B.saved=[]; if(B.dbl.parent) B.dbl.parent.remove(B.dbl); B.mixer.stopAllAction(); }
     for(const s of B.sprites){ if(s.parent) s.parent.remove(s); s.material.map.dispose(); s.material.dispose(); } B.sprites=[]; } }
 function bathTick(B,A){ if(!B) return; if(B.mixer&&A.action){ B.action.time=A.action.time; B.mixer.update(0); }
   B.body.updateMatrixWorld(true); const yaw=rig.root.rotation.y, f=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)), s=B.scale;
   if(B.hips&&B.groin){ B.hips.getWorldPosition(B.groin.position); B.groin.position.addScaledVector(f,.1*s).y-=.1*s; }
   if(B.chest&&B.sp1&&B.sp2){ const a=B.sp1.getWorldPosition(new THREE.Vector3()), b=B.sp2.getWorldPosition(new THREE.Vector3()); B.chest.position.copy(a).lerp(b,.5).addScaledVector(f,.2*s).y-=.03*s; } }
 
+// ---- bath and pool clothes (src/swim.js): kept on this device, used in the shower and when you swim
+const SWD={col:0,pick:'',w:null,on:null,k:null}; try{ const s=JSON.parse(localStorage.getItem('naija-swim')||'null'); if(s&&typeof s==='object'){ SWD.f=s.f; SWD.m=s.m; SWD.col=clamp(s.c|0,0,SWIM_COL.length-1); } }catch(e){}
+const isMx=()=>{ const P=v2Of(WARD.cur); return !P||P.mx||P.npc; };
+const SWM=()=>SWD.k||(SWD.k=createSwim({THREE,nameOf:nmOf,setOutfit:C2.setOutfit}));
+const swimStyles=()=>SWIM_STYLES[isF()?'f':'m'], swimStyle=()=>{ const v=SWD[isF()?'f':'m']; return v==='none'||swimStyles().some(q=>q[0]===v)?v:swimStyles()[0][0]; };
+function swimSet(st,col){ if(st) SWD[isF()?'f':'m']=st; if(col!=null) SWD.col=col%SWIM_COL.length; try{ localStorage.setItem('naija-swim',JSON.stringify({f:SWD.f,m:SWD.m,c:SWD.col})); }catch(e){} }
+const swimColRow=()=>({name:'Colour: '+SWIM_COL[SWD.col][0],sub:'Press to change',css:'background:#'+SWIM_COL[SWD.col][1],btn:'Change',act:()=>{ swimSet(null,SWD.col+1); swimOff(); menuUI(); }});
+function bathMenu(s){ const go=st=>()=>{ if(st!=='none') swimSet(st); SWD.pick=st; closeMenu(); homeStart({...s,go:1}); };
+  openMenu(s.tub?'BATHTUB':'TAKE A SHOWER','What do you wear?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You wore this last time':'',btn:s.tub?'Soak':'Shower',act:go(k)})),{name:'As before',sub:'Covered with the blur',btn:s.tub?'Soak':'Shower',act:go('none')},swimColRow()]); }
+function swimMenu(){ const set=st=>()=>{ swimSet(st); swimOff(); closeMenu(); }; openMenu('SWIMWEAR','What do you wear to swim?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You are wearing this':'',btn:'Wear',act:set(k)})),{name:'My normal clothes',sub:swimStyle()==='none'?'You are wearing this':'Swim as you are',btn:'Wear',act:set('none')},swimColRow()]); }
+function swimOff(){ if(!SWD.w) return; const b=SWD.on; SWD.w.off(); SWD.w=null; SWD.on=null; if(b&&hero&&b===hero.cObj) C2.setOutfit(b,fitOf(WARD.cur)); }
+// in the water you change by yourself, and back again when you have climbed out
+function swimWearTick(){ if(!hero) return; const own=(P=>P&&!P.mx&&!P.npc)(v2Of(WARD.cur)), want=SWIM.on&&own&&mode==='walk'&&swimStyle()!=='none'; if(SWD.w&&SWD.on!==hero.cObj){ SWD.w.off(); SWD.w=null; }
+  if(want&&!SWD.w&&SWD.bad!==hero.cObj){ const b=hero.cObj; C2.setOutfit(b,-1); let w=null; try{ w=SWM().wear(b,swimStyle(),SWD.col); }catch(e){ console.warn('swimwear',e); } if(w&&w.meshes.length){ SWD.w=w; SWD.on=b; } else { SWD.bad=b; C2.setOutfit(b,fitOf(WARD.cur)); } }
+  else if(SWD.w&&!SWIM.on){ SWD.out=(SWD.out||T0); if(T0-SWD.out>4||mode!=='walk'){ SWD.out=0; swimOff(); } } else SWD.out=0; }
+// ---- brushing your teeth: paste on the brush, left side, right side, front, then bend, spit, rinse and smile
+const TEETH=()=>[0,1].map(i=>({t:i*1.2,d:{Spine:[0,1,.1+i*.012],Spine1:[0,1,.08+i*.012],Spine2:[0,1,.05+i*.012],Neck:[0,1,.12+i*.01],Head:[0,1,.1+i*.01],LeftArm:[.3,-.95,.05+i*.02],LeftForeArm:[.05,-.72,.5+i*.03],LeftHand:[0,-.75,.5+i*.03],RightArm:[-.42,-.62,.62+i*.01],RightForeArm:[.42,.72,.42+i*.01],RightHand:[.7,.5,.1+i*.01]}}));
+const BRT=[2,4.6,7.2,9.2,10.4,12.2], BR_SAY=['Putting toothpaste','Brushing the left side','Brushing the right side','Brushing the front','Spitting','Rinsing your mouth'];
+const brStage=t=>{ let i=0; while(i<6&&t>=BRT[i]) i++; return i; };
+function brushStart(A){ const g=new THREE.Group(), E=INT_ENV.t, M=(c,r=.4,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,envMap:E,envMapIntensity:.6,...o}), Me=(geo,m,x=0,y=0,z=0)=>{ const q=new THREE.Mesh(geo,m); q.position.set(x,y,z); q.castShadow=true; return q; };
+  g.add(Me(new THREE.CapsuleGeometry(.0065,.15,4,8),M(0x2f7fd0),0,.04,0),Me(new THREE.BoxGeometry(.011,.03,.008),M(0xffffff),0,.127,0),Me(new THREE.BoxGeometry(.01,.026,.013),M(0xdff3ff,.8),0,.127,.01)); const paste=Me(new THREE.CapsuleGeometry(.0045,.018,3,8),M(0x7fe0d0,.25),0,.127,.02); paste.visible=false; g.add(paste);
+  const tube=new THREE.Group(); tube.add(Me(new THREE.CylinderGeometry(.017,.004,.11,14),M(0xf4f6f8,.35),0,.0,0),Me(new THREE.CylinderGeometry(.0175,.0175,.03,14),M(0xd22b2b,.35),0,.035,0),Me(new THREE.CylinderGeometry(.009,.009,.018,10),M(0xffffff,.4),0,.066,0));
+  const f=new THREE.Group(); for(let i=0;i<22;i++){ const a=i*2.4, s=new THREE.Mesh(new THREE.IcosahedronGeometry(.0025+.003*((i*37)%7)/7,1),M(0xffffff,.3,{emissive:0x8aa0a8,emissiveIntensity:.2})); s.position.set(Math.cos(a)*.021*((i*13)%9)/9,-.004-.014*((i*7)%5)/5,.003*((i*5)%3)); f.add(s); }
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(.007,.005,.17,8),new THREE.MeshStandardMaterial({color:0xcfe8f2,roughness:.05,transparent:true,opacity:.65,envMap:E})), sp=new THREE.Group(); for(let i=0;i<10;i++) sp.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.006+(i%3)*.002,1),f.children[0].material));
+  A.bk={g,paste,tube,f,st,sp}; const S=ROOM&&ROOM.scene||INT.scene; for(const o of [g,tube,f,st,sp]){ o.visible=false; S.add(o); } A.brush=g; }
+function brushEnd(A){ uncurl(A); const K=A.bk; if(K) for(const o of [K.g,K.tube,K.f,K.st,K.sp]){ if(o.parent) o.parent.remove(o); o.traverse(q=>{ if(q.isMesh){ q.geometry.dispose(); q.material.dispose(); } }); } A.brush=A.bk=null; }
+function bendBone(b,axis,a){ if(!b||Math.abs(a)<.001) return; const p=b.parent.getWorldQuaternion(new THREE.Quaternion()), R=new THREE.Quaternion().setFromAxisAngle(axis,a); b.quaternion.premultiply(p).premultiply(R).premultiply(p.invert()); b.updateMatrixWorld(true); }
+// fingers closed round a thing (k 0 open .. 1 fist); hand: +y along the fingers, +z out of the palm, the thumb at +x (right) or -x (left)
+const FING_X=new THREE.Vector3(1,0,0);
+function curl(A,side,k){ const F=A.fing||(A.fing={}); if(!F[side]){ F[side]=[]; hero.cObj.traverse(o=>{ const m=o.isBone&&nmOf(o).match(new RegExp(side+'Hand(Index|Middle|Ring|Pinky|Thumb)([123])$')); if(m) F[side].push([o,o.quaternion.clone(),m[1]==='Thumb'?[.25,.35,.35][m[2]-1]:[1.05,1.35,.8][m[2]-1]]); }); }
+  for(const [o,q,a] of F[side]) o.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(FING_X,a*k)); }
+function uncurl(A){ for(const k in A.fing||{}) for(const [o,q] of A.fing[k]) o.quaternion.copy(q); A.fing=null; }
+function handBasis(thumb,fing,left){ const x=thumb.clone().normalize().multiplyScalar(left?-1:1), y=fing.clone().addScaledVector(x,-fing.dot(x)).normalize(), z=new THREE.Vector3().crossVectors(x,y); return {y,z,q:new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))}; }
+function brushTick(A,dt){ const K=A.bk; if(!K) return; const B=A.bn||(A.bn={}), c=hero.cObj, b=(re,k)=>boneOf(c,re,B,k), hd=b(/Head$/,'hd'), top=b(/HeadTop_End$/,'ht'), ru=b(/RightArm$/,'ru'), rl=b(/RightForeArm$/,'rl'), rh=b(/RightHand$/,'rh'), lu=b(/LeftArm$/,'lu'), ll=b(/LeftForeArm$/,'ll'), lh=b(/LeftHand$/,'lh'), s1=b(/Spine$/,'s0'), s2=b(/Spine1$/,'s1'); if(!hd||!ru||!rl||!rh) return; c.updateMatrixWorld(true);
+  const t=A.brT, g=brStage(t), V=()=>new THREE.Vector3(), yaw=rig.root.rotation.y, f=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)), u=new THREE.Vector3(0,1,0), r=V().crossVectors(f,u), on=clamp(A.t/.5,0,1), done=g>=6;
+  A.bend=lerpA2(A.bend||0,g===4?.62:g===5?(Math.sin((t-10.4)*3.5)>.1?.35:.62):0,Math.min(1,dt*6)); const ax=V().crossVectors(u,f); bendBone(s1,ax,A.bend*.6); bendBone(s2,ax,A.bend*.5);
+  const H=hd.getWorldPosition(V()), hh=top?top.getWorldPosition(V()).distanceTo(H):.2, hf=f.clone().applyAxisAngle(ax,A.bend), hu=u.clone().applyAxisAngle(ax,A.bend), M=H.clone().addScaledVector(hu,hh*(A.s.mu||.2)).addScaledVector(hf,hh*(A.s.mf||.56));
+  // hold(): the fist's middle at c, the thumb side along d, the fingers along y
+  const hold=(L,c,d,y,x,k)=>{ const a=L?lu:ru, b2=L?ll:rl, h=L?lh:rh; if(!a||!b2||!h) return; const B=handBasis(d,y,L), S=a.getWorldPosition(V()), w=c.clone().addScaledVector(B.y,-.085).addScaledVector(B.z,-.028);
+    ik2(a,b2,h,h.getWorldPosition(V()).lerp(w,x),S.addScaledVector(r,L?-.4:.4).addScaledVector(u,-.6).addScaledVector(f,.1)); const q=h.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(B.q); h.quaternion.slerp(q,x); h.updateMatrixWorld(true); curl(A,L?'Left':'Right',k*x); };
+  const w=t*16, chest=H.clone().addScaledVector(u,-.24).addScaledVector(f,.29), up=u.clone().multiplyScalar(.7).addScaledVector(f,.7); let dir, c0, want;
+  if(g===0){ const k=clamp((t-.5)/1.1,0,1); dir=r.clone().multiplyScalar(-1).addScaledVector(u,.12).normalize(); c0=chest.clone().addScaledVector(r,.1); want=u; const tip=c0.clone().addScaledVector(dir,.107).addScaledVector(u,.03), td=r.clone().multiplyScalar(.45).addScaledVector(u,-.85).normalize(), tc=tip.clone().addScaledVector(td,-.085-(1-clamp(t/.6,0,1))*.05);
+    hold(true,tc,td,f.clone().addScaledVector(r,.5),on,.75+.2*k); K.tube.visible=t>.15; K.tube.position.copy(tc); K.tube.quaternion.setFromUnitVectors(u,td); K.paste.visible=k>.05; K.paste.scale.set(1,Math.max(.1,k),1); }
+  else if(g<4){ K.tube.visible=false; if(A.fing&&A.fing.Left) curl(A,'Left',.2); const sd=g===1?-1:g===2?1:0, sw=Math.sin(w)*(sd?.014:.003), sv=sd?Math.cos(w)*.003:Math.sin(w*.9)*.01, tip=M.clone().addScaledVector(r,sd*.014+(sd?0:sw)).addScaledVector(u,sv+(sd?.002:0)).addScaledVector(f,sd?-.012:.01);
+    dir=(sd<0?r.clone().multiplyScalar(-.72).addScaledVector(f,-.7):sd>0?r.clone().multiplyScalar(-.42).addScaledVector(f,-.9):r.clone().multiplyScalar(-.96).addScaledVector(f,-.24)).addScaledVector(u,.12).normalize(); if(sd) tip.addScaledVector(dir,sw); c0=tip.clone().addScaledVector(dir,-.107); want=sd?u:f.clone().multiplyScalar(-1); K.paste.scale.setScalar(clamp(1-(t-2)/1.5,.01,1)); }
+  else { c0=H.clone().addScaledVector(r,.22).addScaledVector(u,-.4).addScaledVector(f,.28); dir=u.clone().addScaledVector(r,-.4).normalize(); want=f; if(g===5){ const cup=Math.sin((t-10.4)*3.5)>.1; A.cup=lerpA2(A.cup||0,cup?1:0,Math.min(1,dt*9)); const low=A.s.tap?V().set(A.s.tap.x,A.s.tap.y-.15,A.s.tap.z):chest, hi=M.clone().addScaledVector(u,-.05).addScaledVector(f,.03); hold(true,low.lerp(hi,A.cup),f,r.clone().addScaledVector(f,-.15),.96,.3); } }
+  hold(false,c0,dir,g===0?f.clone().addScaledVector(u,.3):g<4?up:f,on,.95);
+  K.g.position.copy(rh.getWorldPosition(V())); { const B=handBasis(dir,g===0?f.clone().addScaledVector(u,.3):g<4?up:f,false); K.g.position.addScaledVector(B.y,.085).addScaledVector(B.z,.028).addScaledVector(dir,-.02); }
+  K.g.quaternion.setFromUnitVectors(u,dir); { const z=V().set(0,0,1).applyQuaternion(K.g.quaternion), fl=want.clone().addScaledVector(dir,-want.dot(dir)).normalize(); K.g.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(z,fl)); } K.g.visible=A.t>.25;
+  const fk=g<1||g>5?0:g<4?clamp((t-2.6)/4,0,1):g===4?1-clamp((t-9.6)/.6,0,.75):.25*(1-clamp((t-10.4)/1.2,0,1)); K.f.visible=fk>.02; K.f.scale.setScalar(Math.max(.01,.35+.65*fk)*(fk>0?1:0)); K.f.position.copy(M).addScaledVector(hf,.027).addScaledVector(hu,-.01); K.f.quaternion.copy(rig.root.quaternion);
+  const tp=A.s.tap, run=tp&&(t<.7||g>=4&&g<6); K.st.visible=!!run; if(run) K.st.position.set(tp.x,tp.y-.09,tp.z);
+  K.sp.visible=g===4&&t>9.6; if(K.sp.visible){ const q=(t-9.6)/.5, to=tp?V().set(tp.x,tp.y-.2,tp.z):M.clone().addScaledVector(u,-.4); K.sp.children.forEach((o,i)=>{ const k=clamp(q-i*.06,0,1); o.position.copy(M).lerp(to,k*.9); o.position.y=M.y+(to.y-M.y)*k*k; o.position.x+=((i*7)%5-2)*.004; o.visible=k<1||q<1.4; }); }
+  if(A.leaving) return; A.brT+=dt; A.sn=(A.sn||0)-dt; if(g>0&&g<4&&A.sn<=0){ A.sn=.19; burst(.05,5200,.018,2); } if(run&&A.sn<=0){ A.sn=.12; burst(.14,2600,.012,.7); } if(g===4&&!A.spat&&t>9.6){ A.spat=1; burst(.12,1500,.06,1); }
+  if(done&&!A.told){ A.told=1; LIFE.dirt=Math.max(0,LIFE.dirt-.15); LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['Teeth white like NEPA bulb! Fresh breath.','You don brush. Smile, make dem see am!']),3); } if(A.brT>13.6) homeStop(); }
+const lerpA2=(a,b,k)=>a+(b-a)*k;
+// ---- washing: the water, soap and foam, then the water takes the foam away
+const WASH=[3,9.5,14,16.5], WASH_SAY=['Water dey hot. Wetting your body','Soaping your body','Rinsing the soap','Fresh and clean'];
+const SOAK=()=>[0,1].map(i=>({t:i*3,d:{Spine:[0,.8,-.5],Spine1:[0,.86,-.45],Spine2:[0,.92,-.3],Neck:[0,1,.05],Head:[0,1,.12],LeftUpLeg:[.08,.66,.75],LeftLeg:[0,-.86,.36],RightUpLeg:[-.08,.58,.81],RightLeg:[0,-.82,.44],LeftArm:[.06,-.72,.69],LeftForeArm:[-.22,-.02,.97+i*.02],RightArm:[-.06,-.72,.69],RightForeArm:[.22,-.02,.97+i*.02]}}));
+let BKIT=null; function bathKit(){ return BKIT||(BKIT=BATHX.createBathKit({THREE,merge:mergeGeometries,Reflector,nameOf:nmOf,env:()=>{ if(!INT_ENV.t) INT_ENV.t=pmrem.fromScene(new RoomEnvironment(),.04).texture; return INT_ENV.t; }})); }
+const washT=A=>A.s.tub?12:WASH[3]; const washStage=t=>t<WASH[0]?0:t<WASH[1]?1:t<WASH[2]?2:3;
+function washTick(A,dt){ const S=ROOM&&ROOM.scene||INT.scene, L=camera.layers.mask, c=A.s.sw||A.s.tub||INT.home.shower.c, fl=A.s.sw?.075:.03, t=A.bathT; if(!A.fm) A.fm=A.s.tub?bathKit().tubFoam(S,A.s.tub.x,A.s.tub.y,A.s.tub.z,A.s.tub.r,L):A.bathB?bathKit().foam(A.bathB.body,S,L):null; if(!A.st) A.st={};
+  if(A.s.tub){ if(A.fm) A.fm.tick(clamp(t/3,.35,1)); steamAt(Object.assign(A.st,{x:c.x,y:c.y+.05,z:c.z,w:.8,h:.9,s0:.3,s1:.6,a:.2}),dt,.3); return; }
+  const g=washStage(t), water=g===0||g===2; showerWater(water,dt); if(A.wa!==water){ A.wa=water; homeLoop('shower',water); }
+  if(A.fm) A.fm.tick(clamp((t-WASH[0])/(WASH[1]-WASH[0]-.6),0,1),clamp((t-WASH[1])/(WASH[2]-WASH[1]-.4),0,1),c,fl);
+  if(g===1&&!A.sg){ A.sg=new THREE.Mesh(new THREE.BoxGeometry(.105,.045,.07,2,2,2),new THREE.MeshStandardMaterial({color:0xf3c53a,roughness:.95})); A.sg.layers.mask=L; holdProp(A.sg,'Right',[0,.085,.035]); } if(g!==1&&A.sg){ dropProp(A.sg); A.sg=null; }
+  if(g===1){ A.rb=(A.rb||0)-dt; if(A.rb<=0){ A.rb=.3; burst(.12,2400,.02,.8); } }
+  if(A.s.sw&&!A.gw) A.gw=bathKit().wetGlass(S,A.s.sw.cx,A.s.sw.cz,A.s.sw.r,L); if(A.gw) A.gw.set(clamp(t/7,0,.95));
+  steamAt(Object.assign(A.st,{x:c.x,y:.9,z:c.z,w:.55,h:1.3,s0:.35,s1:.85,a:.12+.14*clamp(t/6,0,1)}),dt,.35); }
+function washEnd(A){ if(A.fm){ A.fm.end(); A.fm=null; } if(A.gw){ A.gw.end(); A.gw=null; } if(A.sg){ dropProp(A.sg); A.sg=null; } }
+// the mirrors reflect you when you stand by the basin (not on the lowest picture setting)
+const MIRT={t:0}; function mirrorTick(dt){ MIRT.t-=dt; if(MIRT.t>0||!BKIT) return; MIRT.t=.15; const g=mode==='interior'&&ROOM&&ROOM.homeG; BKIT.mirrorTick(g||null,rig?rig.root.position:player,!!g&&Q!==QUAL.low&&!(HOMEX&&HOMEX.busyDM&&HOMEX.busyDM()),camera.layers.mask); }
+// the spots in a house's bathrooms: src/home.js puts the fittings, this gives them their use
+function bathSpots(ctx,fit,spot){ const near=q=>ctx.R.nearFree?ctx.R.nearFree(q.x,q.z):q;
+  for(const p of fit){ const at=near(p.at), fx=Math.sin(p.r), fz=Math.cos(p.r), clean=()=>LIFE.dirt<.15?' (you dey clean already)':'';
+    if(p.k==='s') spot(at,()=>'Take a shower'+clean(),()=>doAct({kind:'bath',x:p.x-fx*.02,z:p.z-fz*.02,y:.07,yaw:p.r,at,sw:{x:p.x-fx*.08,z:p.z-fz*.08,top:2.1,cx:p.x,cz:p.z,r:p.r}}),.8);
+    if(p.k==='t') spot(at,()=>'Soak in the bathtub'+clean(),()=>doAct({kind:'bath',x:p.x-Math.cos(p.r)*.3,z:p.z+Math.sin(p.r)*.3,y:0,yaw:p.r+Math.PI/2,at,tub:{x:p.x,z:p.z,r:p.r,y:p.id.endsWith('0')?.4:.48}}),1);
+    if(p.k==='b'||p.k==='B'){ const rm=(ctx.rooms||[]).find(q=>p.x>Math.min(q[3],q[5])&&p.x<Math.max(q[3],q[5])&&p.z>Math.min(q[4],q[6])&&p.z<Math.max(q[4],q[6])), sd=rm&&((rm[3]+rm[5])/2-p.x)*Math.cos(p.r)-((rm[4]+rm[6])/2-p.z)*Math.sin(p.r)<0?-1:1;   // the side with more room: the camera looks from there
+      const o=p.k==='B'?.36*sd:0, bx=p.x+Math.cos(p.r)*o, bz=p.z-Math.sin(p.r)*o; spot(near({x:p.at.x+Math.cos(p.r)*o,z:p.at.z-Math.sin(p.r)*o}),'Brush your teeth',()=>doAct({kind:'teeth',x:bx+fx*.5,z:bz+fz*.5,yaw:p.r+Math.PI,at,side:sd,tap:{x:bx-fx*.06,y:1.02,z:bz-fz*.06}}),.75); }
+    if(p.k==='w'&&!ctx.host) spot(at,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',hotelEase,.65); }
+  if(ctx.kind==='flat'&&INT.home&&INT.home.basin){ const b=INT.home.basin; spot(b.at,'Brush your teeth',()=>doAct({kind:'teeth',...b}),.75); } }
+
 // ---- starting and stopping
-function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=null, A={kind:s.kind,s,t:0,lock:true,camH:1.0,yaw:s.yaw||0,at:s.at};
+function homeStart(s){ if(s.kind==='bath'&&!s.go) return bathMenu(s); const C=homeClips(), R=INT.home||{}, F=homeFx(); { const Sc=ROOM&&ROOM.scene||INT.scene; for(const o of [F.plate,F.water&&F.water.w,...F.steam.map(p=>p.s)]) if(o&&o.parent!==Sc) Sc.add(o); } let clip=null, A={kind:s.kind,s,t:0,lock:true,camH:1.0,yaw:s.yaw||0,at:s.at};
   if(s.kind==='music'){ const on=!HL.music; homeMusic(on); toast(on?mpick(['Music don start! Press E anywhere to dance.','Afrobeat dey play. Shake body!']):'Music off'); return; }
   if(s.kind==='clean') return void tidyMenu();
   if(s.kind==='cook'&&s.live) HL.dish=s.live; else if(s.kind==='cook'){ if(HL.food) return; if(!HL.dish) return void cookMenu(k=>{ HL.dish=k; homeStart(s); }); }
@@ -7401,7 +7490,8 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
     if(eat){ const tb=R.table, p=new THREE.Vector3(s.x+s.n.x*.42,tb?tb.max.y+.012:.78,s.z+s.n.z*.42); if(tb){ p.x=clamp(p.x,tb.min.x+.15,tb.max.x-.15); p.z=clamp(p.z,tb.min.z+.15,tb.max.z-.15); }
       HLIFE().eat(A,{dish:HL.food,at:p,T:10}); A.eatT=0; A.prompt=()=>A.eatT<10?`Eating… ${Math.round(A.eatT*10)}%`:'Stand up'; } }
   else if(s.kind==='cook'){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; { const d=HL.dish||'jollof', W=s.W, r=W?.13:clamp(R.potR+.012,.12,.17), y=W?W.y+.045:R.burnY+.018; HLIFE().cook(A,W?{x:W.x,y,z:W.z,r,h:.15,dish:d,ring:true,table:W.table,burn:W.y+.008}:{x:R.pot.x,y,z:R.pot.z,r,h:R.potTop+.02-y,dish:d,burn:R.burnY}); } A.cookT=0; homeLoop('fry',true); A.prompt=()=>`Cooking ${DISHES[HL.dish||'jollof'].n.toLowerCase()}… ${Math.round(A.cookT/14*100)}%`; }
-  else if(s.kind==='bath'){ clip=C.bath; A.p1=new THREE.Vector3(s.x,s.y,s.z); A.camH=1.35; A.fade=true; A.bathT=0; A.prompt=()=>A.bathT<12?`Bathing… ${Math.round(A.bathT/12*100)}%`:'Come out'; }
+  else if(s.kind==='bath'){ clip=s.tub?C.soak||(C.soak=C2.poseClip(C.info,'home_soak',SOAK())):C.bath; A.p1=new THREE.Vector3(s.x,s.tub?.38-homeMeasure(clip,0).hips.y:s.y,s.z); A.camH=s.tub?.75:1.35; A.fade=true; A.bathT=0; A.prompt=()=>A.bathT<washT(A)?(s.tub?'Soaking in hot water':WASH_SAY[washStage(A.bathT)])+`… ${Math.round(A.bathT/washT(A)*100)}%`:'Come out'; }
+  else if(s.kind==='teeth'){ clip=C.teeth||(C.teeth=C2.poseClip(C.info,'home_teeth',TEETH())); A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.45; A.brT=0; brushStart(A); A.post=dt=>brushTick(A,dt); A.prompt=()=>brStage(A.brT)<6?`${BR_SAY[brStage(A.brT)]}… ${Math.round(A.brT/12.2*100)}%`:'Finish'; }
   else if(s.kind==='bed'){ clip=C.sleep; const m=homeMeasure(clip,Math.min(.5,clip.duration*.3)), a=new THREE.Vector3(m.head.x-m.hips.x,0,m.head.z-m.hips.z);
     const d=s.dir, yaw=Math.atan2(d.x,d.z)-Math.atan2(a.x,a.z), cs=Math.cos(yaw), sn=Math.sin(yaw), u=[1e9,-1e9], v=[1e9,-1e9];
     for(const q of m.pts){ const x=q.x*cs+q.z*sn, z=-q.x*sn+q.z*cs, au=x*d.x+z*d.z, av=x*d.z-z*d.x; u[0]=Math.min(u[0],au); u[1]=Math.max(u[1],au); v[0]=Math.min(v[0],av); v[1]=Math.max(v[1],av); }
@@ -7412,11 +7502,11 @@ function homeStart(s){ const C=homeClips(), R=INT.home, F=homeFx(); let clip=nul
   if(!clip) return;
   A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.action.setEffectiveWeight(0); A.clip=clip; if(A.seq){ A.action.setLoop(THREE.LoopOnce,1); A.action.clampWhenFinished=true; }
   A.p0=new THREE.Vector3(player.x,player.y,player.z); A.y0=player.yaw; HL.act=A; if(s.sh) shMe(A);
-  const CAMY={tv:.95,cook:.75,bath:Math.PI,bed:Math.PI+.9,dance:Math.PI+.3};   // where the camera looks from: beside you to the TV and the pot, in front for the rest
+  const CAMY={tv:.95,cook:.75,bath:s.tub?Math.PI*.72:Math.PI,teeth:Math.PI*.62*(s.side||1),bed:Math.PI+.9,dance:Math.PI+.3};   // where the camera looks from: beside you to the TV and the pot, in front for the rest
   const front=()=>{ camState.yaw=A.yaw+(CAMY[s.kind]!==undefined?CAMY[s.kind]:Math.PI+.55); camState.pitch=s.kind==='bed'?.55:s.kind==='cook'?.32:.18; if(A.look){ camState.yaw=A.camYaw; camState.pitch=A.camPitch; } camState.last=T0; };
   if(A.fade){ const go=()=>fadeSwap(()=>{ if(HL.act!==A) return; A.t=1; A.faded=true; rig.root.position.copy(A.p1); rig.root.rotation.y=A.yaw; A.action.setEffectiveWeight(1); for(const k of ['idle','walk','walk2','run']) if(hero.act[k]) hero.act[k].setEffectiveWeight(0); front();
-      if(s.kind==='bath'){ homeLoop('shower',true); bathUndress(A.bathB,true); } });
-    if(s.kind==='bath'){ const pr=A.prompt; A.prompt=()=>'Getting ready…'; bathBody().then(B=>{ if(HL.act!==A) return; A.bathB=B; A.prompt=pr; go(); }).catch(e=>{ console.warn('bath',e); A.prompt=pr; go(); }); } else go(); }
+      if(s.kind==='bath'){ if(!s.tub) homeLoop('shower',true); if(s.tub&&A.bathB&&A.bathB.mixer) A.bathB.action=A.bathB.mixer.clipAction(C2.poseClip(A.bathB.info,'home_soak',SOAK())); bathUndress(A.bathB,true); } });
+    if(s.kind==='bath'){ const pr=A.prompt; A.prompt=()=>'Getting ready…'; bathBody().then(B=>{ if(HL.act!==A) return; A.bathB=B; if(B) B.swim=SWD.pick; A.prompt=pr; go(); }).catch(e=>{ console.warn('bath',e); A.prompt=pr; go(); }); } else go(); }
   else front(); }
 function seqTo(A,clip,seq){ if(A.action&&A.clip===clip&&seq==='loop'){ A.seq=seq; return; }   /* already doing it: starting it again stopped it, and they stood up */ if(A.prev) A.prev.stop(); A.prev=A.action; A.xf=0; A.action=hero.mixer.clipAction(clip); A.action.reset().play(); A.clip=clip; A.seq=seq; A.xs=0;
   if(seq!=='loop'){ A.action.setLoop(THREE.LoopOnce,1); A.action.clampWhenFinished=true; } else A.action.setLoop(THREE.LoopRepeat,Infinity); }
@@ -7425,7 +7515,7 @@ function homeStop(){ const A=HL.act; if(!A||A.leaving) return; if(A.ask&&A.ask()
   if(A.seq){ if(A.seq!=='out'){ const C=homeClips(); dropProp(HL.fx.spoon); if(!HL.food) HL.fx.plate.visible=false; seqTo(A,C.sitOut,'out'); } return; }   // stand up first; you are free when it ends
   A.leaving=true; A.lt=0; homeFinish(A); }
 function homeFinish(A){
-  const done=()=>{ const F=HL.fx; if(A.chop) A.chop(); HLIFE().end(); if(A.sm) A.sm.end(); A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
+  const done=()=>{ const F=HL.fx; if(A.brush) brushEnd(A); washEnd(A); if(A.chop) A.chop(); HLIFE().end(); if(A.sm) A.sm.end(); A.action.stop(); if(A.prev){ A.prev.stop(); A.prev=null; } if(A.bathB){ bathUndress(A.bathB,false); A.bathB=null; } dropProp(F.spoon); if(A.kind!=='dine'||!HL.food) F.plate.visible=false; homeLoop('fry',false); homeLoop('shower',false); showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; if(F.fireL) F.fireL.intensity=0;
     if(A.kind==='tv') HL.tvT=8; if(A.kind==='cook') HL.dish=null;
     const R=ROOM===INT?INT.home:ROOM, q=R&&R.nearFree&&!(ROOM.free||INT.free)(A.at.x,A.at.z)?R.nearFree(A.at.x,A.at.z):A.at;   // never left standing inside the furniture
     Object.assign(player,{x:q.x,z:q.z,y:0,speed:0}); player.yaw=A.kind==='dance'?A.yaw:A.kind==='bed'?rig.root.rotation.y:A.yaw+Math.PI*(A.kind==='bath'?0:0); rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw;
@@ -7474,8 +7564,8 @@ function updateHomeAct(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.lea
       A.chop=()=>{ A.chop=null; A.ate=1; FIGHT.hp=Math.min(100,FIGHT.hp+D.hp); careEat(D.k); toast(mpick([`Belle don full! That ${D.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.2); }; }
     else if(A.cookT>=23&&A.chop) homeStop(); }
   if(A.kind==='bath'&&A.faded) bathTick(A.bathB,A);
-  if(A.kind==='bath'&&A.t>=1&&!A.leaving){ A.bathT+=dt; showerWater(true,dt); const R=INT.home; steamAt({x:R.shower.c.x,y:1.2,z:R.shower.c.z,w:.4,h:1.1,s0:.3,s1:.7,a:.22},dt,.35);
-    if(A.bathT>=12&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
+  if(A.kind==='bath'&&A.t>=1&&!A.leaving){ A.bathT+=dt; washTick(A,dt);
+    if(A.bathT>=washT(A)&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='done'){ A.leaving=true; A.lt=0; homeFinish(A); }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='sleep'){ A.sleepT+=dt; if(A.sleepT>=4&&!A.told){ A.told=1; FIGHT.hp=100; const bad=TIDY.mode()==='mine'&&TIDY.pct(TIDY.key())<30; careSleep(bad?.3:0); toast(bad?'Dust and mosquito no let you sleep well. Clean your house!':'You sleep well. Body don rest!',3.5); } }
   if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), next=C.dance[HL.danceI++%C.dance.length]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); na.reset().play(); A.action.crossFadeTo(na,.5,false); A.action=na; A.clip=next; } A.danceT=0; } }
@@ -8114,7 +8204,7 @@ function holdOf(id){ const H=HOLD[id]; if(H.q) return H; const X=new THREE.Vecto
 function boneOf(root,re,cache,key){ if(cache&&cache[key]&&cache[key].parent) return cache[key]; let b=null; root.traverse(o=>{ if(!b&&o.isBone&&re.test(o.name)) b=o; }); if(cache) cache[key]=b; return b; }
 const _wv=new THREE.Vector3(), _wv2=new THREE.Vector3(), _wq=new THREE.Quaternion(), _ws=new THREE.Vector3();
 // the hero's weapon: in the right hand (blades, baton), on the back (AK), or in both hands while aiming (placed each frame)
-function heroWeapon(){ if(!hero) return; const id=ARMS.cur==='board'?'fists':ARMS.cur, want=(mode==='walk'||mode==='interior')&&!HL.act&&!TIDY.busy()&&!CB.act?id:'fists';
+function heroWeapon(){ if(!hero) return; const id=ARMS.cur==='board'?'fists':ARMS.cur, want=(mode==='walk'||mode==='interior')&&!HL.act&&!TIDY.busy()&&!CB.act&&!BOXC.st?id:'fists';
   boardHand(ARMS.cur==='board'&&mode==='walk'&&!HL.act&&!CARRY.p);
   if(ARMS.heldId!==want||ARMS.heldOn!==hero.cObj||!ARMS.held){ if(ARMS.held&&ARMS.held.parent) ARMS.held.parent.remove(ARMS.held); ARMS.held=null; ARMS.heldId=want; ARMS.heldOn=hero.cObj; ARMS.bones={};
     if(want!=='fists'){ if(!ARMS.lib[want]){ loadWeapon(want).then(()=>{ ARMS.heldId=null; }); return; } ARMS.held=cloneWeapon(want); } }
@@ -10498,9 +10588,9 @@ function hotelPrefetch(dt){ if(!MYROOM.loading&&MANIFEST['assets/models/room.glb
    desk, beds, lamps, signs), so the game puts people, lights, words and the E spots there. */
 const INTS={}, INT_ENV={t:null};
 // the Central Bank, the police station and the EFCC are built by src/work.js, not downloaded
-const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|lounge|lux|school)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
+const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|lounge|lux|school|resto)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
 const loungeKit=()=>WORKR.lounge||(WORKR.lounge=createLounge(letKit().parts));   // the hotels' lounge bar (lounge.js)
-async function workLoad(name){ if(name==='int_lux'){ const {scene:g,extra}=luxKit().build(), R=buildSimsRoom(name,{scene:g}); R.scene.add(extra); R.day=true; if(isTouch){ let t=0; R.tick=dt=>{ if((t-=dt)>0) return; t=.4; const L=R.lights; for(const l of L) l.d2=(l.position.x-player.x)**2+(l.position.z-player.z)**2; const near=new Set([...L].sort((a,b)=>a.d2-b.d2).slice(0,4)); for(const l of L) l.visible=near.has(l); }; }   /* a phone lights only the four lamps nearest you */ if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; } const wk=workKit(), R=buildSimsRoom(name,await (name==='int_gbedu'?(WORKR.club||(WORKR.club=createClubRoom(letKit().parts,HOTR.kit.bits))).build():name==='int_lounge'?loungeKit().build():wk.build(name))); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
+async function workLoad(name){ if(name==='int_resto') return buildSimsRoom(name,RESTOX.restoShell(THREE,mergeGeometries)); if(name==='int_lux'){ const {scene:g,extra}=luxKit().build(), R=buildSimsRoom(name,{scene:g}); R.scene.add(extra); R.day=true; if(isTouch){ let t=0; R.tick=dt=>{ if((t-=dt)>0) return; t=.4; const L=R.lights; for(const l of L) l.d2=(l.position.x-player.x)**2+(l.position.z-player.z)**2; const near=new Set([...L].sort((a,b)=>a.d2-b.d2).slice(0,4)); for(const l of L) l.visible=near.has(l); }; }   /* a phone lights only the four lamps nearest you */ if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; } const wk=workKit(), R=buildSimsRoom(name,await (name==='int_gbedu'?(WORKR.club||(WORKR.club=createClubRoom(letKit().parts,HOTR.kit.bits))).build():name==='int_lounge'?loungeKit().build():wk.build(name))); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
 function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; if(name==='int_faceme') return I.p=homeKit().face().then(g=>{ const R=buildSimsRoom(name,g); R.scene.traverse(o=>{ if(o.userData.noCast) o.castShadow=false; }); return I.room=R; }).catch(e=>{ console.warn('face room',e); I.p=null; throw e; }); if(isWorkRoom(name)) return I.p=workLoad(name).then(R=>I.room=R).catch(e=>{ console.warn('work room',name,e); I.p=null; throw e; }); const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
   I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=/^int_(cabin|billion|jet_)/.test(name); g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); const room=sims?buildSimsRoom(name,g):buildRoom(name,g); return (renderer.compileAsync?renderer.compileAsync(room.scene,camera).catch(()=>{}):Promise.resolve()).then(()=>{ I.room=room; return room; }); }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
 async function intGet(name,msg){ const I=INTS[name]; if(I&&I.room) return I.room; if(msg) toast(msg,4); busy=true; let R=null; try{ R=await intLoad(name); }catch(e){} busy=false; if(!R) toast('E no open now. Try again small time.'); return R; }
@@ -11710,7 +11800,33 @@ function hairSit(o){ if(!hero||mode!=='interior'||HL.act) { if(o.done) o.done();
     if(!A.mid&&A.ht>=A.hd*.5){ A.mid=true; if(o.mid) o.mid(); }
     if(A.ht>=A.hd){ A.tick=null; A.hold=false; A.prompt=null; homeStop(); setTimeout(()=>{ if(o.done) o.done(); },700); } }; }
 // ---- Naija Home (src/home.js): the furniture you buy and arranging it in your house (estate mansions and your flat)
-HOMEX=createHome({ cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, luxSpots:(M,spot,host)=>{ if(!host) spot(M.mirror,'Change clothes',()=>openWard(-Math.PI/2),1.5);
+// ---- your own restaurant (src/resto.js): the food plaza by the road; behind the door every owner has their own
+const RESTO_AT={x:-1692,z:-460,ry:0};
+{ const S=RESTO_AT, y=groundY(S.x,S.z), c=Math.cos(S.ry), s=Math.sin(S.ry), at=(a,b)=>({x:S.x+a*c+b*s,z:S.z-a*s+b*c}), d=at(0,4.9); S.door=d;
+  addOB(at(0,-.2).x,at(0,-.2).z,6.6,3.4,-S.ry,5,y); for(const u of [-5.9,5.9]){ const q=at(u,4); addOB(q.x,q.z,.45,.45,-S.ry,1.2,y); }
+  worldGroup(S.x,S.z,G=>{}); { const m=new THREE.Group(); m.position.set(S.x,y,S.z); m.rotation.y=S.ry; scene.add(m); let on=false; S.tick=()=>{ const q=Math.hypot(player.x-S.x,player.z-S.z)<Math.min(420,Q.draw); m.visible=q; if(q&&!on){ on=true; m.add(RESTOX.restoFront(THREE,mergeGeometries)); } }; }
+  doorMark(d.x,d.z,'#e8742c',null); DOORS.push({x:d.x,z:d.z,r:2.3,label:()=>LIFE.resto?'Enter your restaurant':`Eko Food Plaza · own a restaurant (${naira(RESTOX.RESTO_PRICE)})`,act:()=>HOMEX.restoMenu()});
+  PLACES.push({name:'Eko Food Plaza',sub:'Buy your own restaurant and set it up your way',kind:'food',x:d.x,z:d.z}); }
+// ---- a box in your arms: you bend your knees, take it, stand up with it and walk it home
+const BOXC={st:'',t:0,o:null,d:null};
+const boxOn=()=>!!BOXC.st;
+function boxLift(d){ if(BOXC.st||CARRY.p||busy||mode!=='walk'||!hero||SWIM.on) return; if(PHONE.open) closePhone(); heroQuiet(); const p=d.mesh.position, a=Math.atan2(p.x-player.x,p.z-player.z); Object.assign(BOXC,{st:'down',t:0,d,o:null,b:hero.cObj,z0:hero.cObj.position.z}); player.speed=0; BOXC.y0=player.yaw; BOXC.y1=a; BOXC.px=player.x; BOXC.pz=player.z; BOXC.qx=p.x-Math.sin(a)*.58; BOXC.qz=p.z-Math.cos(a)*.58;
+  d.model().then(o=>{ if(BOXC.d!==d) return; BOXC.o=new THREE.Group(); BOXC.o.add(o); BOXC.o.visible=false; scene.add(BOXC.o); }).catch(()=>{}); }
+function boxDone(lost){ const d=BOXC.d; if(BOXC.b) BOXC.b.position.z=BOXC.z0; if(BOXC.o) scene.remove(BOXC.o); Object.assign(BOXC,{st:'',o:null,d:null,b:null}); if(lost&&d&&d.lost) d.lost(); }
+function boxCheck(){ if(!BOXC.st) return; if(mode==='drive'||mode==='race'||FIGHT.dead||FIGHT.ko||SWIM.on||CARRY.p||(hero&&hero.ov&&(hero.ov.atk||/hit|fall|down|stun|thr_|jump/.test(hero.ov.name)))||(mode==='walk'&&!busy&&BOXC.d.door&&Math.hypot(player.x-BOXC.d.door.x,player.z-BOXC.d.door.z)>70)||(mode==='interior'&&!busy)) boxDone(true); }
+function boxArms(dt){ if(!BOXC.st||!hero||mode!=='walk') return; if(BOXC.b!==hero.cObj) return void boxDone(true); const B=ARMS.bones||(ARMS.bones={}), c=hero.cObj, b=(re,k)=>boneOf(c,re,B,k), sm=x=>{ x=clamp(x,0,1); return x*x*(3-2*x); }; BOXC.t+=dt; let T=BOXC.t;
+  if(BOXC.st==='down'){ const k=sm(T/.45); player.x=BOXC.px+(BOXC.qx-BOXC.px)*k; player.z=BOXC.pz+(BOXC.qz-BOXC.pz)*k; player.yaw=lerpA(BOXC.y0,BOXC.y1,k); rig.root.position.x=player.x; rig.root.position.z=player.z; rig.root.rotation.y=player.yaw; if(T>.85&&BOXC.o){ BOXC.st='up'; T=BOXC.t=0; BOXC.d.took(); burst(.12,420,.05,2); } else if(T>4){ boxDone(true); return; } }
+  else if(BOXC.st==='up'&&T>.75){ BOXC.st='hold'; BOXC.t=0; }
+  const low=BOXC.st==='down'?sm((T-.1)/.65):BOXC.st==='up'?1-sm(T/.7):0, w=BOXC.st==='down'?sm((T-.1)/.55):1, {f,u,r}=carryFrame(), base=new THREE.Vector3(player.x,player.y||0,player.z);
+  c.updateMatrixWorld(true); const LF=b(/LeftFoot$/,'lf'), RF=b(/RightFoot$/,'rf'), feet=[LF,RF].map(q=>q&&{p:q.getWorldPosition(_cv()),q:q.getWorldQuaternion(new THREE.Quaternion())});
+  c.position.z=BOXC.z0-.12*low; if(low>.001){ c.position.y-=.36*low; c.updateMatrixWorld(true); [['Left',LF,feet[0],-1],['Right',RF,feet[1],1]].forEach(([n,q,F,s])=>{ const a=b(new RegExp(n+'UpLeg$'),n+'ul'), l=b(new RegExp(n+'Leg$'),n+'ll'); if(!a||!l||!q) return; const P=a.getWorldPosition(_cv()); ik2(a,l,q,F.p,P.addScaledVector(f,1).addScaledVector(r,s*.18).addScaledVector(u,-.2)); q.quaternion.copy(q.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(F.q)); q.updateMatrixWorld(true); }); }
+  for(const [re,k,a0,a1] of [[/Spine$/,'sp0',-.42,.05],[/Spine1$/,'sp1',-.4,.07],[/Neck$/,'nk',.3,-.04]]){ const s=b(re,k); if(!s) continue; const a=low*a0+(1-low)*w*a1; _iq.setFromAxisAngle(r,a); s.getWorldQuaternion(_iq2); _iq.multiply(_iq2); s.parent.getWorldQuaternion(_iq2); s.quaternion.copy(_iq2.invert().multiply(_iq)); s.updateMatrixWorld(true); }
+  const bob=BOXC.st==='hold'&&player.speed>.2?Math.abs(Math.sin(T*5.4))*.018:0, H=base.clone().addScaledVector(f,.58-.14*(1-low)).addScaledVector(u,(.9+bob)*(1-low));
+  if(BOXC.o){ BOXC.o.visible=BOXC.st!=='down'; BOXC.o.position.copy(H); BOXC.o.rotation.set(0,player.yaw+(BOXC.st==='up'?lerpA(BOXC.d.mesh.rotation.y-player.yaw,0,sm(T/.5)):0),0); }
+  for(const [n,s] of [['Left',-1],['Right',1]]){ const a=b(new RegExp(n+'Arm$'),n[0].toLowerCase()+'u'), l=b(new RegExp(n+'ForeArm$'),n[0].toLowerCase()+'l'), q=b(new RegExp(n+'Hand$'),n[0].toLowerCase()+'h'); if(!a||!l||!q) continue;
+    const S=a.getWorldPosition(_cv()), G=H.clone().addScaledVector(r,s*.315).addScaledVector(u,.13).addScaledVector(f,-.05), h0=q.getWorldPosition(_cv()); G.lerpVectors(h0,G,w); ik2(a,l,q,G,S.clone().addScaledVector(r,s*.9).addScaledVector(u,-.4).addScaledVector(f,-.25)); } }
+HOMEX=createHome({ resto:RESTOX, bath:bathKit(), bathT:BATHX, ground:groundY, lift:boxLift, carrying:boxOn, lower:()=>{ boxDone(); setTimeout(()=>{ burst(.16,190,.16,1.6); },420); }, thud:v=>burst(.07+v*.03,150,.05+.05*v,1.4), bathSpots:(...a)=>bathSpots(...a), bought:()=>lifePlaces(),
+  cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, luxSpots:(M,spot,host)=>{ if(!host) spot(M.mirror,'Change clothes',()=>openWard(-Math.PI/2),1.5);
     for(const k of ['jewel_0','jewel_1']) spot(M[k],'Look at the jewellery',()=>toast(mpick(['Gold watches, diamond rings, coral beads. Which one today?','Everything dey shine. Na your sweat buy am!','The gold alone fit buy another car.']),3),1.1);
     spot(M.seat,'Sit down',()=>doAct({kind:'sit',x:-7.4,z:-5.35,y:.48,yaw:0,at:{x:M.seat.x,z:M.seat.z},soft:true}),.9); spot(M.tub,'Soak in the hot tub',()=>hotelBath(true),1.3); }, THREE, scene, camera, canvas:cvs, interior:INTERIOR, earn:n=>{ addCash(n,'tok'); cashHUD(); }, touch:()=>touchUI,
   glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||8000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')); },
@@ -11720,8 +11836,8 @@ HOMEX=createHome({ cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, luxSpots:(M,spot,
   toast, naira, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, openMenu, closeMenu, life:()=>LIFE, save:now=>lifeSave(now),
   addDoor:d=>DOORS.push(d), delDoor:d=>{ const i=DOORS.indexOf(d); if(i>=0) DOORS.splice(i,1); },
   doAct:s=>doAct(s), shisha:()=>SHX(), smoke:(h,host)=>shMenu(h,host), houses:()=>{ const out=[]; for(const p of EST.plots) if(estOwns(p.id)) out.push({id:p.id,kind:'est',st:p.st,p,name:`${p.name} · house ${p.id}, ${p.E.name}`,short:`your ${p.name} (${p.id})`});
-    if(LIFE.flat) out.push({id:'flat',kind:'flat',name:'Your flat · Mushin',short:'your flat'}); return out; },
-  doorOut:id=>{ if(id==='flat') return {x:APT.door.x+APT.nx*1.3,z:APT.door.z+APT.nz*1.3,ry:APT.ry}; const p=EST.byId[id]; if(!p) return null; const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13];
+    if(LIFE.flat) out.push({id:'flat',kind:'flat',name:'Your flat · Mushin',short:'your flat'}); if(LIFE.resto) out.push({id:'resto',kind:'shop',name:'Your restaurant · Eko Food Plaza',short:'your restaurant'}); return out; },
+  doorOut:id=>{ if(id==='resto') return {...RESTO_AT.door,ry:RESTO_AT.ry}; if(id==='flat') return {x:APT.door.x+APT.nx*1.3,z:APT.door.z+APT.nz*1.3,ry:APT.ry}; const p=EST.byId[id]; if(!p) return null; const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13];
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
   estOut:p=>{ const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13], w=EST.pt(p,d[0],d[1]+2.3); return {x:w.x,z:w.z,ry:p.ry}; } });
 HAIRX=createHair({ THREE, shaped:(root,m,body)=>{ const u=root.userData; if(u.build&&u.manJ) C2.shapeManMesh(m,u.manJ,u.build,body.matrix); }, skin:(root,m,m0)=>{ if(m){ if(m.map&&m0.map) m.map.skinMean=skinMean(m0.map); HERO_MATS.push(m); } if(root&&root.userData.tone) toneBody(root,...root.userData.tone); },   // (a haircut painted on the head keeps the night light and the skin tone)
@@ -12517,7 +12633,7 @@ function lifeTick(dt){ if(!started) return; toiletTick(dt);
   else if(!LIFE_SYNC.intro&&(LIFE_SYNC.introT=(LIFE_SYNC.introT||0)+dt)>6){ LIFE_SYNC.intro=1; LIFE.seen=1; lifeSave(); if(homeNow()==='tent'&&!LIFE.rented) toast(`New life: you dey sleep for tent under the bridge, with torn clothes and ${naira(CASH.n)}. Hustle: buy clothes, rent a room, then buy back your flat.${FARM_BACK?' Your farm don go back to the farm officer: collect am again.':''}`,9); else if(FARM_BACK) toast('Start over: your farm don go back to the farm officer. Go collect am again and start small.',7); }
   rentTick(dt);
   if(TL.inside!=='me'&&!(HL.act&&HL.act.kind==='bath')){ LIFE.ease=Math.min(1,LIFE.ease+dt/EASE_S); }
-  careTick(dt);
+  careTick(dt); boxCheck(); swimWearTick(); mirrorTick(dt); RESTO_AT.tick();
   if(LIFE.ease>=.75&&!LIFE_SYNC.warn75){ LIFE_SYNC.warn75=true; toast('You go need toilet soon. Public toilet dey by your tent (₦250), or use the one for your house.',4.5); }
   if(LIFE.ease>=1){ LIFE_SYNC.warnT-=dt; if(LIFE_SYNC.warnT<=0){ LIFE_SYNC.warnT=55; toast(mpick(['Toilet dey catch you! You no fit run. Find a toilet sharp sharp.','Ah! Belle dey turn. Find toilet before wahala!']),4); } }
   if((LIFE_SYNC.ensureT-=dt)<=0){ LIFE_SYNC.ensureT=1; lifeWear(); if(LIFE_MK.room&&roomOn()) doorMarkText(LIFE_MK.room,roomText()); }
@@ -13897,7 +14013,7 @@ function efccStop(){ if(mode!=='drive'||!drive.v) return; const d=yhL(); YHS.sto
 function efccArrest(why){ const d=yhL(); YHS.stop=null; toast(`EFCC: ${why||'"Your things no match your income."'} "You are under arrest."`,4);
   setTimeout(()=>{ yhDo('caught'); },600); }
 function yhSeized(cash){ const cars=OWNED.length, houses=LIFE.est.length+(LIFE.estAll.length?27:0)+(LIFE.flat?1:0);
-  OWNED.length=0; saveOwned(); if(mode==='drive'&&drive.v&&drive.v.own) exitCar(); carsHome(); LIFE.est=[]; LIFE.estAll=[]; LIFE.estHome=null; LIFE.flat=false; LIFE.yh.heat=0; lifeSave(true); if(typeof estOwned==='function') estOwned(); if(typeof lifePlaces==='function') lifePlaces();
+  OWNED.length=0; saveOwned(); if(mode==='drive'&&drive.v&&drive.v.own) exitCar(); carsHome(); LIFE.est=[]; LIFE.estAll=[]; LIFE.estHome=null; LIFE.flat=false; LIFE.resto=0; LIFE.yh.heat=0; lifeSave(true); if(typeof estOwned==='function') estOwned(); if(typeof lifePlaces==='function') lifePlaces();
   bigMsg('SEIZED 🚨','jam','EFCC: cash, cars, houses'); toast(`EFCC seize everything: ${naira(cash)} cash${cars?`, ${cars} car${cars>1?'s':''}`:''}${houses?`, ${houses} house${houses>1?'s':''}`:''}. Sold off. You dey custody: ${YH_C.jailS/60} minutes, unless a friend pays ₦5,000,000 bail (Bank app · EFCC bail).`,9);
   if(LIFE.rel){ const L=myLove(); if(L) setTimeout(()=>breakfast(L,`${L.n}: "EFCC?! So na yahoo you dey do? I no fit. Bye." 💔`),3000); }
   if(PH) PH.event('sms',{id:'mama',n:'Mama',c:'#7a4b2a',e:'👩🏾',x:'I see am for news. EFCC. My son. I don tell you. God go help you.'});
@@ -13986,7 +14102,7 @@ const richAt=w=>{ let i=0; while(i<RICH.length-1&&w>=RICH[i+1][2]) i++; return i
 const RL={me:null,list:null,ask:0,best:null};
 function carWorth(o){ const N=DEAL_K[o.type], a=[...OLD_LOT,...OLD_SHOW,...LOT_CARS].find(c=>c.name===o.name); return a?a.price:N?Math.round(N.price*(/tokunbo\)/.test(o.name||'')?.7:1)):(OLD_LOT.find(c=>c.type===o.type)||{price:8e6}).price; }
 function letWorth(id){ const L=LETS.list.find(q=>q.id===id); return L?L.T.buy:(LET_TYPES[String(id).split(':')[0]]||{buy:0}).buy; }
-function propWorth(){ let n=0; for(const o of OWNED) n+=carWorth(o); for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } n+=EST.PRICE*LIFE.estAll.length; for(const id of LIFE.letOwn||[]) n+=letWorth(id); if(LIFE.flat) n+=FLAT_PRICE; return Math.round(n); }
+function propWorth(){ let n=0; for(const o of OWNED) n+=carWorth(o); for(const id of LIFE.est){ const p=EST.byId[id]; if(p) n+=p.price; } n+=EST.PRICE*LIFE.estAll.length; for(const id of LIFE.letOwn||[]) n+=letWorth(id); if(LIFE.flat) n+=FLAT_PRICE; if(LIFE.resto) n+=RESTOX.RESTO_PRICE; return Math.round(n); }
 function netWorth(){ return ON&&ON.signedIn&&RL.me?RL.me.w:CASH.n+propWorth(); }
 function richUp(k){ const [t,c,n]=RICH[k]; bigMsg(`${t.toUpperCase()}! 💰`,'jam',k>=3?'Everybody for Lagos don hear am':`You don pass ${nairaShort(n)}. Next: ${RICH[k+1][0]}`); }
 function richOn(m){ if(m.t==='rme'){ RL.me={w:m.w,k:m.k}; if(m.up) richUp(m.k); }
@@ -14532,7 +14648,7 @@ function hostsOf(k){ if(!ON||!ON.signedIn) return []; const out=[], add=(n,how,t
 const visitOf=k=>{ const h=hostsOf(k)[0]; return h?h.n:null; };
 const visitLabel=k=>{ const L=hostsOf(k), h=L[0], J=SERV.S.deal, mine=J&&J.k==='clean'&&J.h&&J.h.k===k; if(mine) return L.some(q=>q.n===J.u)?`Go in and clean for ${J.u} 🧹`:`Clean for ${J.u} · wait, they must be home first`; if(!h) return ''; return h.how==='party'?`Join ${h.n}'s party · go inside 🎉`:h.how==='knock'?`Knock on ${h.n}'s door 🚪`:L.length>1?`Visit a friend here (${L.length} are home) 🤝`:`Visit ${h.n} · go inside 🤝`; };
 // go in to them: first the server gives the owner's furniture (or says you may not), then the door opens
-function visitGo(k,open){ const L=hostsOf(k), go=async h=>{ if(h.how==='knock'){ ON.send({t:'vs',a:'knock',u:h.n,e:'their front door'}); return; } let d=null; if(k==='flat'||k.startsWith('est:')){ d=await visitLook(h.n,k); if(!d||d.no){ toast(`${h.n} no open the door. Try again small time.`,3); return; } d={n:h.n,deco:d.deco||[],paint:d.paint||{},key:JSON.stringify([d.deco,d.paint])}; } VISIT.how=h.how; open(h.n,d); };
+function visitGo(k,open){ const L=hostsOf(k), go=async h=>{ if(h.how==='knock'){ ON.send({t:'vs',a:'knock',u:h.n,e:'their front door'}); return; } let d=null; if(k==='flat'||k.startsWith('est:')){ d=await visitLook(h.n,k); if(!d||d.no){ toast(`${h.n} no open the door. Try again small time.`,3); return; } d={n:h.n,deco:d.deco||[],paint:d.paint||{},words:d.words||[],bath:BATHX.bathOk(d.bath),key:JSON.stringify([d.deco,d.paint,d.words,d.bath])}; } VISIT.how=h.how; open(h.n,d); };
   if(L.length===1) return void go(L[0]); if(L.length) openMenu('WHO YOU COME SEE?','More than one person dey house',L.map(h=>({name:h.n,sub:h.how==='party'?`Party: ${h.ti}`:'Your friend, at home now',btn:h.how==='knock'?'Knock':'Go in',act:()=>{ closeMenu(); go(h); }}))); }
 function visitLook(n,k){ return new Promise(r=>{ if(!ON||!ON.send({t:'vs',a:'look',u:n,k})) return r(null); const q={n,k,r}; VSN.looks.push(q); setTimeout(()=>{ const i=VSN.looks.indexOf(q); if(i>=0){ VSN.looks.splice(i,1); r(null); } },5000); }); }
 // every house of yours, with its address
@@ -14601,7 +14717,7 @@ function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
 function onlineWalk(){
   if(TIDY.busy()) return {x:player.x,y:0,z:player.z,r:player.yaw,a:'sw',s:0,v:'',q:ONME.q};
   { const H=HL.act, r=rig.root, at=a=>({x:r.position.x,y:r.position.y,z:r.position.z,r:r.rotation.y,a,s:0,v:'',q:ONME.q}), C=HL.clips, dn=c=>'d'+(Math.max(0,C&&C.dance?C.dance.indexOf(c):0)%3+1);   // busy at home, on a chair, on the dance floor or in the water
-    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k); }
+    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k); }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y}; }
   const sp=player.speed; let a='i';
