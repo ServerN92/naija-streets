@@ -11,7 +11,7 @@ export function createSecret(api) {
   const { THREE, scene } = api, F = api.farm.guest, V3 = THREE.Vector3, TAU = Math.PI * 2;
   let sd = 4211; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, rr = (a, b) => a + (b - a) * R(), rnd = (a, b) => a + Math.random() * (b - a), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const S = { d: null, t: 0, o: [], ot: 0, here: null, site: null };
-  const list = api.sites.filter(([x, z]) => api.free(x, z)).map(([x, z, ry], i) => { const c = Math.cos(ry), s = Math.sin(ry); return { i, x, z, ry, W: (u, v) => ({ x: x + c * u + s * v, z: z - s * u + c * v }), L: (px, pz) => { const dx = px - x, dz = pz - z; return { u: dx * c - dz * s, v: dx * s + dz * c }; } }; });
+  const list = api.sites.map((q, i) => [...q, i]).filter(([x, z]) => api.free(x, z)).map(([x, z, ry, i]) => { const c = Math.cos(ry), s = Math.sin(ry); return { i, x, z, ry, W: (u, v) => ({ x: x + c * u + s * v, z: z - s * u + c * v }), L: (px, pz) => { const dx = px - x, dz = pz - z; return { u: dx * c - dz * s, v: dx * s + dz * c }; } }; });
   for (const p of list) api.noWild(p.x, p.z, p.ry, 8.6, 8.6);
 
   // ---------------------------------------------------------------- the bush round every clearing: a wall of leaves with one narrow, bent way in
@@ -70,7 +70,7 @@ export function createSecret(api) {
     if (m.t === 'err') { api.toast(m.m, 3.6); return; }
     if (m.t === 'gwo') { S.o = m.l; S.ot = performance.now(); return; }
     if (m.t === 'gwcut') { api.beep(880, .12, .12); api.toast(`🌿 ${m.n} bags of gold! They are in your hiding hole (${m.bags} in all).`, 5); return; }
-    const a = crop(), was = a && a.ask, dead = a && a.dead, aw = a && a.away; S.d = m; S.t = performance.now(); const c = m.c;
+    const a = crop(), was = a && a.ask, dead = a && a.dead, aw = a && a.away; S.d = m; S.t = performance.now(); if (going) { const old = performance.now() - going > 8000; if (old) going = 0; else lead(); } const c = m.c;
     if (c && c.dead && !dead && a) { F.stop(); api.beep(180, .5, .2); api.toast('💀 ' + WHY[c.dead], 6); }
     else if (c && c.ask && c.ask !== was) { api.beep(990, .1, .16); setTimeout(() => api.beep(990, .1, .16), 190); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch (e) { } api.toast(`${ASK[c.ask][0]} ${ASK[c.ask][1]}!`, 3.4); }
     else if (c && !c.dead && c.away > 0 && !(aw > 0)) api.toast('⚠️ You are leaving your plants. Go back in 2 minutes or all is lost!', 4);
@@ -105,7 +105,7 @@ export function createSecret(api) {
   // ---------------------------------------------------------------- the button
   const okFarmer = () => Math.max(api.pts(), S.d ? S.d.pts : 0) >= (S.d ? S.d.need : 15);
   function startMenu(p) { const d = S.d; api.openMenu('THE SECRET FARM', 'A hidden place. One rare crop, worth more than any other. It is against the law.', () => [{ name: '🌱 Plant the secret seeds', sub: `${d.left} of 3 left today. About 18 minutes, and you must stay with them`, btn: api.naira(d.seed), off: d.left < 1 || api.cash() < d.seed, act: () => { api.closeMenu(); if (F.held()) return api.toast('Put down what you are carrying first.'); plantWork(p); } }, ...HOW.map(([name, sub]) => ({ name, sub, btn: '·', off: true }))]); }
-  function pitMenu(p) { const d = S.d, c = mine(p); api.openMenu('THE HIDING HOLE', d ? `${d.bags} bag${d.bags === 1 ? '' : 's'} of gold inside` : '', () => [{ name: `🌿 ${d ? d.bags : 0} bags`, sub: 'Only a seller can sell them. The hole keeps them safe', btn: '·', off: true }, ...(c && !c.dead ? [{ name: 'Dig out the plants', sub: 'You lose the crop and the seeds', btn: 'DIG', act: () => { api.closeMenu(); digWork(p); } }] : []), { name: 'Harvests', sub: d ? `${d.done} brought in · ${d.lost} lost` : '', btn: '·', off: true }, ...HOW.map(([name, sub]) => ({ name, sub, btn: '·', off: true }))]); }
+  function pitMenu(p) { const d = S.d, c = mine(p); api.openMenu('THE HIDING HOLE', d ? `${d.bags} bag${d.bags === 1 ? '' : 's'} of gold inside` : '', () => [...(api.seller() && !(d && d.bags) ? [] : [{ name: `🌿 ${d ? d.bags : 0} bags`, sub: 'Leave them for a seller and you get paid. The hole keeps them safe', btn: '·', off: true }]), ...api.hole(p.i, d ? d.bags : 0), ...(c && !c.dead ? [{ name: 'Dig out the plants', sub: 'You lose the crop and the seeds', btn: 'DIG', act: () => { api.closeMenu(); digWork(p); } }] : []), { name: 'Harvests', sub: d ? `${d.done} brought in · ${d.lost} lost` : '', btn: '·', off: true }, ...HOW.map(([name, sub]) => ({ name, sub, btn: '·', off: true }))]); }
   function look() { S.here = null; const p = S.site; if (!p || !api.walking() || F.busy()) return; const w = api.player(), l = p.L(w.x, w.z), set = (t, act) => { S.here = { t, act }; };
     if (Math.hypot(l.u - PIT.u, l.v - PIT.v) < 1.5) return set(api.signed() ? 'Look in the hiding hole' : 'Sign in to use the hiding hole', () => api.signed() ? pitMenu(p) : api.signIn());
     if (Math.abs(l.u) > 5.6 || Math.abs(l.v - BV) > 3.4) return; const c = mine(p), o = other(p);
@@ -122,12 +122,14 @@ export function createSecret(api) {
     el.hidden = false; const q = b + s + Math.round(k * 60) + hot; if (q === sig) return; sig = q; el.className = 'gwcard' + (hot ? ' hot' : ''); el.children[0].textContent = b; el.children[1].textContent = s; el.children[2].firstChild.style.width = Math.round(k * 100) + '%'; }
 
   // ---------------------------------------------------------------- the first word about it, and the way there
-  const home = () => { let n = 7; for (const ch of api.me().toLowerCase()) n = (n * 31 + ch.charCodeAt(0)) % 9973; return list[n % list.length]; }, way = () => { const c = crop() || home(); api.closePhone(); api.gps(c.x, c.z, 'Hidden place in the bush'); };
+  const home = () => { let n = 7; for (const ch of api.me().toLowerCase()) n = (n * 31 + ch.charCodeAt(0)) % 9973; return list[n % list.length]; }, free = () => { const i0 = list.indexOf(home()), full = (S.d && S.d.full) || []; for (let i = 0; i < list.length; i++) { const p = list[(i0 + i) % list.length]; if (!full.includes(p.i)) return p; } return null; };
+  // the way: your own crop, or a place where nobody is growing now (the server is asked first, so it is true at this moment)
+  let going = 0; const lead = () => { going = 0; const c = crop() || free(); if (!c) return api.toast('All six hidden places are taken now. Wait small and try again.', 4); api.gps(c.x, c.z, 'Hidden place in the bush'); api.toast(crop() ? '📍 Back to your plants.' : '📍 A free hidden place. Go alone.', 3); }, way = () => { api.closePhone(); going = performance.now(); if (!api.send({ t: 'gw', a: 'me' })) lead(); };
   let told = false; try { told = localStorage.getItem('naija-secret') === '1'; } catch (e) { }
   api.farm.extra(() => !api.signed() || !S.d || !okFarmer() || !list.length ? [] : [{ h: 'Secret farm', rows: [{ name: crop() ? `🌿 Your hidden crop ${Math.round(grow(crop(), age()) * 100)}%` : '🌿 The hidden place', sub: `${S.d.bags} bags in the hiding hole · nobody must know`, btn: 'WAY', act: way }] }]);
 
   let t1 = 0, asked = '', clock = 0;
-  function pre() { const p = api.player(); let b = null, bd = 1e9; if (api.outside() && api.started()) for (const q of list) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; b = q; } } S.near = b; S.dist = bd; S.site = bd < 17 ? b : null; F.on(bd < 60); }
+  function pre() { const p = api.player(); let b = null, bd = 1e9; if (api.outside() && api.started()) for (const q of list) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; b = q; } } S.near = b; S.dist = bd; S.site = bd < 17 ? b : null; F.on(bd < 60 || !!S.hold); }
   function update(dt) {
     if (!api.started() || !list.length) return; clock += dt; const p = S.near;
     if ((t1 -= dt) <= 0) { t1 = 1; if (!told && api.signed() && S.d && okFarmer()) { told = true; try { localStorage.setItem('naija-secret', '1'); } catch (e) { } api.sms('I hear say you sabi farm well well. One crop dey wey pay pass everything, but nobody must know. Open your farm app, "Secret farm", follow the road alone. Delete this message.'); } }
