@@ -751,8 +751,8 @@ export function createFarm(api) {
   // a job is a list of steps: walk there, chop, sow, pour, pick, take, put... The hands are steered on every body (src/farmbody.js),
   // and the plants, the soil and the baskets change as the hands do it. Push the walking stick to stop.
   let WORK = null, WO = null, lastO = null;
-  const WORK_TXT = { water: '💧 Watering', plant: '🌱 Planting', harvest: '🧺 Harvesting', grass: '💧 Watering the grass', grain: '🌽 Feeding the hens', pack: '📦 Loading the lorry', load: '📦 Loading the lorry', store: '🏚️ Storing', take: '🧺 Taking it', lift: '🧺 Lifting it', drop: '🧺 Putting it down', milk: '🥛 Milking', eggs: '🥚 Picking eggs' };
-  const WORK_BAR = { water: 1, plant: 1, harvest: 1, grass: 1, grain: 1, milk: 1, eggs: 1 }, sfxT = { chop: 'plant', pour: 'water', pick: 'harvest', sow: 'grain', milk: 'water', put: 'pack', take: 'harvest' };
+  const WORK_TXT = { water: '💧 Watering', plant: '🌱 Planting', harvest: '🧺 Harvesting', grass: '💧 Watering the grass', grain: '🌽 Feeding the hens', pack: '📦 Loading the lorry', load: '📦 Loading the lorry', store: '🏚️ Storing', take: '🧺 Taking it', lift: '🧺 Lifting it', drop: '🧺 Putting it down', milk: '🥛 Milking', eggs: '🥚 Picking eggs', gplant: '🌱 Planting', gwater: '💧 Watering', gspray: '🪲 Spraying', gcut: '🌿 Harvesting', gdig: '⛏️ Digging out' };
+  const WORK_BAR = { water: 1, plant: 1, harvest: 1, grass: 1, grain: 1, milk: 1, eggs: 1, gplant: 1, gwater: 1, gspray: 1, gcut: 1, gdig: 1 }, sfxT = { chop: 'plant', pour: 'water', pick: 'harvest', sow: 'grain', milk: 'water', put: 'pack', take: 'harvest' };
   const workFrac = () => { const w = WORK; if (!w) return 0; let a = 0, b = 0; w.steps.forEach((q, i) => { const d = q.go ? q.est || .8 : q.d; b += d; if (i < w.i) a += d; else if (i === w.i) a += Math.min(d, w.t); }); return b ? Math.min(1, a / b) : 0; };
   function work(kind, steps, fn, o = {}) { if (WORK || !steps) return; WORK = { kind, steps, fn, i: 0, t: 0, fresh: true, tool: 'none', ...o }; here = null; if (o.view != null) { const y = api.camYaw(), a = o.view + .8, b = o.view - .8, df = q => Math.abs(Math.atan2(Math.sin(q - y), Math.cos(q - y))); WORK.cam = df(a) < df(b) ? a : b; } }
   function stopWork() { const w = WORK; if (!w) return; WORK = null; if (w.back) w.back(); api.walkStop(); if (WO) { lastO = null; scene.remove(WO); WO = null; } if (w.cow && w.cow.mode === 'held') { w.cow.mode = 'idle'; w.cow.t = 2; } if (workSign) workSign.visible = false; plDirty = true; }
@@ -794,11 +794,12 @@ export function createFarm(api) {
   function target(name, t, crop) {
     if (name === 'canC') return { tool: 'can', v: { h: 0, lean: .03, tw: 0, cf: .06, cr: .3, cu: .4, cp: 0, cy: 0, lw: 0 } };
     if (name === 'pour') { const a = wav(t, 4.4); return { tool: 'can', pour: true, v: { h: .05, lean: .24, tw: -a * .42, cf: .36, cr: .05 - a * .1, cu: .66, cp: .62, cy: -a * .75, lw: 1 } }; }
+    if (name === 'spray') { const a = wav(t, 3.1); return { tool: 'can', v: { h: .02, lean: .1, tw: -a * .4, cf: .4, cr: .04 - a * .08, cu: .92, cp: .12, cy: -a * .7, lw: 1 } }; }
     if (name === 'hoeC') return { tool: 'hoe', v: { h: 0, lean: 0, tw: 0, bf: .24, br: .1, bu: .82, ph: .25 } };
     if (name === 'chop') { const k = t / .8, up = smooth(k / .42), dn = smooth((k - .42) / .2), bk = smooth((k - .75) / .25); return { tool: 'hoe', fast: 30, v: { h: .02 + .13 * dn - .08 * bk, lean: -.06 * up + .62 * dn - .2 * bk, tw: 0, bf: .24 + .06 * dn, br: .06, bu: .86 + .2 * up - .3 * dn, ph: .7 - .85 * up + 2.35 * dn - .35 * bk } }; }
     if (name === 'seed') return { tool: 'seed', v: { h: .36, lean: .78, tw: 0, rf: .62 + wav(t, 9, .05), rr: .06 + wav(t, 7, .1), ru: .27 + wav(t, 11, .025) } };
     if (name === 'hip') return { tool: 'hip', v: { h: 0, lean: 0, tw: 0, rf: .1, rr: .28, ru: .78, rw: 0 } };
-    if (name === 'pick' || name === 'pull') { const c = (t * 2.1) % 1, go = c < .5 ? smooth(c / .5) : 1 - smooth((c - .5) / .4), hi = { maize: 1.05, tomato: .62, pepper: .5 }[crop] ?? .3, lo = name === 'pull'; return { tool: 'hip', fast: 22, v: { h: lo ? .22 + .08 * go : hi < .8 ? .12 : 0, lean: lo ? .55 + .2 * go : hi < .8 ? .4 : .1, tw: -.12 * go, rf: .24 + .44 * go, rr: .02 + .2 * go * Math.sin(Math.floor(t * 2.1) * 2.3) + .05, ru: (lo ? .62 : .82) + (hi - (lo ? .62 : .82)) * go, rw: 1, gr: go } }; }
+    if (name === 'pick' || name === 'pull') { const c = (t * 2.1) % 1, go = c < .5 ? smooth(c / .5) : 1 - smooth((c - .5) / .4), hi = { maize: 1.05, gold: .98, tomato: .62, pepper: .5 }[crop] ?? .3, lo = name === 'pull'; return { tool: 'hip', fast: 22, v: { h: lo ? .22 + .08 * go : hi < .8 ? .12 : 0, lean: lo ? .55 + .2 * go : hi < .8 ? .4 : .1, tw: -.12 * go, rf: .24 + .44 * go, rr: .02 + .2 * go * Math.sin(Math.floor(t * 2.1) * 2.3) + .05, ru: (lo ? .62 : .82) + (hi - (lo ? .62 : .82)) * go, rw: 1, gr: go } }; }
     if (name === 'milk') { const a = wav(t, 8.4); return { tool: 'milk', fast: 26, v: { h: .47, lean: .3, tw: 0, rf: .56, rr: .07, ru: .56 + a * .035, lf: .56, lr: -.07, lu: .56 - a * .035 } }; }
     if (name === 'eggs') { const c = (t * 2.3) % 1, go = c < .5 ? smooth(c / .5) : 1 - smooth((c - .5) / .5); return { tool: 'tray', v: { h: .3, lean: .5, tw: 0, of: .3, or: -.26, ou: .74, rf: .34 + .36 * go, rr: .02 + .16 * go * Math.sin(Math.floor(t * 2.3) * 2) , ru: .84 - .29 * go, rw: 1 } }; }
     if (name === 'sow') { const c = (t / .7) % 1, fl = c < .4 ? 0 : smooth((c - .4) / .2) * (1 - smooth((c - .75) / .25)); return { tool: 'bowl', fast: 24, v: { h: 0, lean: .1 + .08 * fl, tw: .1 - .3 * fl, of: .3, or: -.13, ou: .9, rf: .3 + .36 * fl, rr: -.04 + .3 * fl, ru: 1.0 + .16 * fl } }; }
@@ -928,6 +929,7 @@ export function createFarm(api) {
 
   function howMenu() { api.openMenu('HOW TO FARM', 'Follow the yellow arrow: it always stands over your next job', () => HOWTO.map(([n, sub]) => ({ name: n, sub, btn: '·', off: true, act: () => { } }))); }
   // ---------------------------------------------------------------- the phone app (Oya Farm)
+  let more = null;
   function app() {
     if (!S.got) return { title: 'Oya Farm', sections: [{ rows: [{ name: 'Get your free farm', sub: 'Go to the Farm Settlement (north-east Mushin, by the lagoon) and talk to the farm officer.', btn: 'SHOW WAY', act: () => api.gps(OFFICE.x, OFFICE.z, { name: 'Farm Settlement' }) }] }] };
     const bedRows = S.beds.slice(0, S.open).map((s, i) => { const st = bedState(i), C = s.crop && CROPS[s.crop];
@@ -954,6 +956,7 @@ export function createFarm(api) {
         { name: '🧺 You carry', sub: S.carry ? list(S.carry) : 'Pick up at your store', btn: S.carry ? 'SHOW BUYER' : 'SHOW STORE', act: () => S.carry ? api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer' }) : api.gps(W(SIN.u, SIN.v).x, W(SIN.u, SIN.v).z, { name: 'Your farm store' }) }] },
       { h: 'Prices today', rows: Object.keys(GOODS).map(k => ({ name: `${GOODS[k].em} ${GOODS[k].n}`, sub: `per ${GOODS[k].unit}`, btn: naira(price(k)), off: true })) },
       { h: 'How to farm', rows: HOWTO.map(([n, sub]) => ({ name: n, sub })) },
+      ...(more ? more() : []),
       { rows: [{ name: 'Show the way to your farm', btn: 'GPS', act: () => api.gps(W(0, GATE_V).x, W(0, GATE_V).z, { name: 'Your farm' }) }] },
       { h: 'Credits', rows: [{ name: 'Cows and hens: 3D scans from Sketchfab (CC BY 4.0)', sub: 'Zebu by rt699448 · Holstein and hen by Hdjusj', btn: '·', off: true }] }] };
   }
@@ -961,8 +964,11 @@ export function createFarm(api) {
 
   // ---------------------------------------------------------------- every frame
   let t1 = 0, lodT = 0, nestN = 0;
+  // the secret farm (src/secret.js) uses the same plants, tools and hands, far from this yard
+  let away = false; const guest = { crops, kit, work, stop: stopWork, busy: () => !!WORK, held: () => !!S.hold, basket: o => { if (WO && WO !== o) scene.remove(WO); WO = o; if (o) scene.add(o); }, on: v => { if (v === away) return; if (!v && WORK) stopWork(); away = v; if (v) here = null; if (hudEl) hudEl.hidden = true; } };
   function update(dt) {
     if (!api.started()) return;
+    if (away) { clock += dt; crops.tick(dt); workTick(dt); if (WORK) hud(); else if (hudEl && !hudEl.hidden) hudEl.hidden = true; pose(dt); kit.tick(dt); if (saveT > 0 && (saveT -= dt) <= 0) flush(); return; }
     const p = api.player(), dFarm = Math.hypot(p.x - YC.x, p.z - YC.z);
     if (!loading && (dFarm < 700 || S.carry || S.trip || npcNear(p)[1] < 700)) load();
     if ((t1 -= dt) <= 0) { t1 = .5; tickBeds(); tickHand(.5); ordersTick(); if (built) { signsTick(dFarm); tickTurfRain(); turfShow(); refreshSoft(); if (!lorry || !api.lorryAlive(lorry)) { if (dFarm > 90 || !lorry) spawnLorry(); } } }
@@ -1044,7 +1050,7 @@ export function createFarm(api) {
     return 0;
   }
   return {
-    update, test, app, pre: body.restore, busy: () => !!WORK,
+    update, test, app, guest, extra: f => { more = f; }, pre: body.restore, busy: () => !!WORK,
     prompt: () => here ? here.t : null, action: () => { if (!here) return false; here.act(); return true; },
     near: () => !!here, claimed: () => S.got, inYard: () => { const p = api.player(), l = L(p.x, p.z); return S.got && Math.abs(l.u) < YARD.u && Math.abs(l.v) < YARD.v; },
     nearSettlement: () => { const p = api.player(); return Math.hypot(p.x - SG.x, p.z - SG.z) < 40; },
