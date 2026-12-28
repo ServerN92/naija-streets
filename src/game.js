@@ -13,57 +13,57 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=184b50be4b';
-import * as C2 from './char2.js?v=184b50be4b';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=184b50be4b';
-import { createPhone } from './phone.js?v=184b50be4b';
-import { createGuide } from './guide.js?v=184b50be4b'; import * as PIN from './pins.js?v=184b50be4b';
+import * as CLOCK from './clock.js?v=f470bdf4ba';
+import * as C2 from './char2.js?v=f470bdf4ba';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=f470bdf4ba';
+import { createPhone } from './phone.js?v=f470bdf4ba';
+import { createGuide } from './guide.js?v=f470bdf4ba'; import * as PIN from './pins.js?v=f470bdf4ba';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=184b50be4b';
-import { createHair } from './hair.js?v=184b50be4b';
-import { createFaces } from './face.js?v=184b50be4b';
-import { createHome } from './home.js?v=184b50be4b';
-import * as INTERIOR from './interior.js?v=184b50be4b';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=184b50be4b';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=184b50be4b';
-import { STAND, createDealer } from './dealer.js?v=184b50be4b';
-import { createMega } from './mega.js?v=184b50be4b';
-import { createFans } from './fans.js?v=184b50be4b';
-import { createGrad, drawCap } from './grad.js?v=184b50be4b';
-import { createTidy } from './tidy.js?v=184b50be4b'; import { createServicesApp } from './services.js?v=184b50be4b'; import { createCraftApp } from './craft.js?v=184b50be4b';
-import * as RESTOX from './resto.js?v=184b50be4b';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=184b50be4b';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=184b50be4b';
-import { createTailor } from './tailor.js?v=184b50be4b';
-import * as BATHX from './bath.js?v=184b50be4b';
+import { createFootball } from './football.js?v=f470bdf4ba';
+import { createHair } from './hair.js?v=f470bdf4ba';
+import { createFaces } from './face.js?v=f470bdf4ba';
+import { createHome } from './home.js?v=f470bdf4ba';
+import * as INTERIOR from './interior.js?v=f470bdf4ba';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=f470bdf4ba';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=f470bdf4ba';
+import { STAND, createDealer } from './dealer.js?v=f470bdf4ba';
+import { createMega } from './mega.js?v=f470bdf4ba';
+import { createFans } from './fans.js?v=f470bdf4ba';
+import { createGrad, drawCap } from './grad.js?v=f470bdf4ba';
+import { createTidy } from './tidy.js?v=f470bdf4ba'; import { createServicesApp } from './services.js?v=f470bdf4ba'; import { createCraftApp } from './craft.js?v=f470bdf4ba';
+import * as RESTOX from './resto.js?v=f470bdf4ba';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=f470bdf4ba';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=f470bdf4ba';
+import { createTailor } from './tailor.js?v=f470bdf4ba';
+import * as BATHX from './bath.js?v=f470bdf4ba';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=184b50be4b';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=184b50be4b';
-import { createWorkRooms } from './work.js?v=184b50be4b';
-import { createHomeRooms } from './homes.js?v=184b50be4b';
-import { createLounge, LOUNGE } from './lounge.js?v=184b50be4b';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=184b50be4b';
-import { createSecret } from './secret.js?v=184b50be4b';
-import { createSeller } from './seller.js?v=184b50be4b';
-import { createBag } from './bag.js?v=184b50be4b';
-import { createFarm } from './farm.js?v=184b50be4b';
-import { createCrops } from './farmcrops.js?v=184b50be4b'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=184b50be4b'; import { createFarmBody } from './farmbody.js?v=184b50be4b';
-import { createAnimals } from './animals.js?v=184b50be4b';
-import { createNature } from './nature.js?v=184b50be4b';
-import { createBusiness } from './business.js?v=184b50be4b';
-import { createOnline } from './online.js?v=184b50be4b';
-import { createPolice } from './police.js?v=184b50be4b';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=184b50be4b';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=184b50be4b';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=184b50be4b';
-import { createHomeLife } from './homelife.js?v=184b50be4b';
-import { createShisha } from './shisha.js?v=184b50be4b';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=f470bdf4ba';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=f470bdf4ba';
+import { createWorkRooms } from './work.js?v=f470bdf4ba';
+import { createHomeRooms } from './homes.js?v=f470bdf4ba';
+import { createLounge, LOUNGE } from './lounge.js?v=f470bdf4ba';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=f470bdf4ba';
+import { createSecret } from './secret.js?v=f470bdf4ba';
+import { createSeller } from './seller.js?v=f470bdf4ba';
+import { createBag } from './bag.js?v=f470bdf4ba';
+import { createFarm } from './farm.js?v=f470bdf4ba';
+import { createCrops } from './farmcrops.js?v=f470bdf4ba'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=f470bdf4ba'; import { createFarmBody } from './farmbody.js?v=f470bdf4ba';
+import { createAnimals } from './animals.js?v=f470bdf4ba';
+import { createNature } from './nature.js?v=f470bdf4ba';
+import { createBusiness } from './business.js?v=f470bdf4ba';
+import { createOnline } from './online.js?v=f470bdf4ba';
+import { createPolice } from './police.js?v=f470bdf4ba';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=f470bdf4ba';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=f470bdf4ba';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=f470bdf4ba';
+import { createHomeLife } from './homelife.js?v=f470bdf4ba';
+import { createShisha } from './shisha.js?v=f470bdf4ba';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-const BUILD='184b50be4b';
-import { createWetBridge } from './wet.js?v=184b50be4b';
-import { createJets } from './jets.js?v=184b50be4b';
+const BUILD='f470bdf4ba';
+import { createWetBridge } from './wet.js?v=f470bdf4ba';
+import { createJets } from './jets.js?v=f470bdf4ba';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -116,7 +116,7 @@ function keepUsed(g){ const I=g.index, P=g.attributes.position; if(!I||!P||g.mor
   const J=n<65536?new Uint16Array(ix.length):new Uint32Array(ix.length); for(let i=0;i<ix.length;i++) J[i]=map[ix[i]]; g.dispose(); for(const k in out) g.setAttribute(k,out[k]); g.setIndex(new THREE.BufferAttribute(J,1)); return g; }
 // the thinning itself runs beside the game (src/slim.js), so no frame waits for it; one job at a time
 const SLIM={w:null,ok:false,busy:false,cb:null,id:0};
-if(IPH) try{ const w=new Worker(new URL('./slim.js?v=184b50be4b',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+if(IPH) try{ const w=new Worker(new URL('./slim.js?v=f470bdf4ba',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
 function slimAsk(jobs,cb){ SLIM.busy=true; SLIM.cb=cb; SLIM.w.postMessage({jobs},jobs.map(j=>j.ix.buffer).concat(jobs.map(j=>j.pos.buffer)).filter((b,k,L)=>L.indexOf(b)===k)); }
 // one kind of car, once its wheels have been found on the full shape (when the first one comes near): the body, the wheels and the parked copy
 function slimCar(){ for(const k in MODELS){ const M=MODELS[k]; if(!M||M.slim!==1||!M.geo||!M.geo.index||(WHEEL[k]&&!SPLIT[k])) continue; M.slim=2; const S=SPLIT[k], all=M.geo.index.count/3, kept=M.geo.attributes, L=S?[[S.body,.003],...(S.steer?[[S.steer,.001]]:[]),...S.wheels.map(w=>[w.geo,.001])]:[]; L.push([M.geo,.003]);
@@ -4554,7 +4554,14 @@ function goFull(){ if(!FS.want||!fsReq||fsOn()||standalone()) return; try{ const
 function setFull(on){ FS.want=on; try{ localStorage.setItem('naija-fs',on?'on':'off'); }catch(e){} document.querySelectorAll('#fs button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.f==='on')===on)));
   if(on) goFull(); else if(fsOn()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){} } }
 document.querySelectorAll('#fs button').forEach(b=>{ b.addEventListener('click',()=>setFull(b.dataset.f==='on')); b.setAttribute('aria-pressed',String((b.dataset.f==='on')===FS.want)); });
-function fsSettings(){ const box=$('#fsSet'); if(!box) return; box.hidden=!touchUI||standalone(); if(!fsReq){ $('#fs').hidden=true; $('#fsNote').textContent='On iPhone: tap Share, then "Add to Home Screen", and open Naija Streets from there for full screen.'; } }
+function fsSettings(){ const box=$('#fsSet'); if(!box) return; box.hidden=!touchUI||standalone(); if(!fsReq){ $('#fs').hidden=true; $('#fsNote').textContent='An iPhone shows its bar on every website. Add the game to your Home Screen to play without it.'; $('#fsHow2').hidden=false; } }
+// iPhone: no website may hide Safari's bar (only a video can), so the way is the Home Screen. That app keeps its own saves, apart from Safari's: say so.
+{ const phone=/iP(hone|od)/.test(navigator.userAgent), inApp=phone&&!/Safari\//.test(navigator.userAgent)||/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Snapchat/i.test(navigator.userAgent), card=$('#fsCard'), b1=$('#fsHow'), b2=$('#fsHow2');
+  const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500L12 3l4 3.500M8 10H5.500v11h13V10H16"/></svg>';
+  const open=()=>{ const inn=!!(ON&&ON.signedIn), st=(n,t)=>`<div class="st"><i>${n}</i><span>${t}</span></div>`;
+    card.innerHTML=`<div><h3>Play full screen on your iPhone</h3>${inApp?st('!','First open <b>naijastreet.app</b> in Safari. It does not work inside another app.'):''}${st(1,'Tap Share '+share+' in the browser bar. If you don\'t see it, tap <b>•••</b> first.')}${st(2,'Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. If you see <b>Open as Web App</b>, leave it on.')}${st(3,'Open <b>Naija Streets</b> from your Home Screen. The bar is gone.')}<p class="wn">${inn?'Sign in there once with your username and password. Your money, cars and houses come with your account.':'It starts empty: sign in there and your things come back. Playing Solo? Make a free account here first, or your progress stays behind. (Very big Solo money is cut down.)'}</p><button type="button">OK</button></div>`; card.hidden=false; };
+  card.addEventListener('click',e=>{ if(e.target===card||e.target.closest('button')) card.hidden=true; });
+  for(const b of [b1,b2]) b.addEventListener('click',open); b1.hidden=!phone||!!fsReq||standalone(); }
 addEventListener('pointerdown',()=>{ if(started&&touchUI) goFull(); },{passive:true});   // swiped out of full screen by mistake: the next tap brings it back
 // ---- your own button layout (phones): drag each button where your thumb likes it, size and see-through; kept on this
 // phone for upright and sideways separately (positions are the button centres as parts of the screen)
