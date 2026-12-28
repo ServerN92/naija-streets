@@ -86,7 +86,7 @@ const RULES = [
   T(p => p.kind === 'sport', 'ball', 'sport'), T(nm(/raceway/i), 'race', 'fun'), T(nm(/golf/i), 'golf', 'fun'), T(nm(/pool/i), 'pool', 'fun'),
   T(any(/hospital|clinic|LUTH gate/i), 'hospital', 'hospital'), T(any(/school|university/i), 'school', 'school'),
   T(sub(/^Train/), 'train', 'travel'), T(nm(/toll/i), 'toll', 'travel'), T(nm(/airport/i), 'plane', 'travel'), T(nm(/motor park|agbero|park union/i), 'bus', 'travel'), T(nm(/bridge|flyover/i), 'bridge', 'travel'), T(nm(/expressway|carriageway/i), 'road', 'travel'),
-  T(nm(/^POS$/), 'pos', 'bank'), T(any(/\bbank\b/i), 'bank', 'bank'), T(any(/barb|kings court/i), 'barber', 'salon'), T(any(/salon|hair|glow luxe/i), 'hair', 'salon'),
+  T(nm(/^(POS|ATM)$/), 'pos', 'bank'), T(any(/\bbank\b/i), 'bank', 'bank'), T(any(/barb|kings court/i), 'barber', 'salon'), T(any(/salon|hair|glow luxe/i), 'hair', 'salon'),
   T(any(/toilet/i), 'toilet', 'toilet'), T(any(/bath/i), 'bath', 'toilet'), T(sub(/^Neighbourhood$/), 'area', 'area'), T(() => true, 'place', 'more')];
 // the shop fronts on the streets go by what their board says
 const FRONT = [[/BARB/, 'barber'], [/PHONE|ACCESS/, 'phone'], [/PHARM/, 'pill'], [/POS|BUREAU/, 'pos'], [/GENERATOR/, 'power'], [/VULCAN/, 'tyre'], [/PRINT|BOOK/, 'book'], [/HAIR|BEAUTY/, 'hair'], [/LAUNDRY/, 'wash'], [/AMALA|JOLLOF|SUYA|KITCHEN|BUKA|PEPPER/, 'plate'], [/TEXTILE|FASHION|FABRIC/, 'clothes'], [/ELECTRON/, 'tv'], [/BUILDING/, 'brick'], [/SPARE/, 'tyre'], [/MARKET|MART|PROVISION/, 'shop']];

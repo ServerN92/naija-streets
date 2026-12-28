@@ -225,7 +225,7 @@ test('the motor park over the line: the board at sign-in, join in the yard, a da
 
 test('players fight over the line: a blow in reach lands and the other is told; far ones do not; a knock-out takes from the pocket', async () => {
   const [a] = await account('Fighter_A'), [b, bme] = await account('Fighter_B');
-  b.send({ t: '$', d: 100000, s: 1, e: 'pv1' }); await b.next('$');
+  b.send({ t: '$', d: 100000, s: 1, e: 'pv1' }); await b.next('$'); b.send({ t: 'bg', a: 'out', n: 40000, at: 'atm' }); await b.next('bgout');   // a robber gets a part of the cash in the hand
   a.send({ t: 'p', x: 50, y: 0, z: 50, r: 0, a: 'i', s: 0, v: '', q: 0 }); b.send({ t: 'p', x: 50, y: 0, z: 51.2, r: Math.PI, a: 'i', s: 0, v: '', q: 0 });
   await new Promise(r => setTimeout(r, 250));
   a.send({ t: 'hit', i: bme.id, k: 'jab' }); const h = await b.next('hurt'); assert.equal(h.n, 'Fighter_A'); assert.ok(h.d >= 8 && h.d <= 10);

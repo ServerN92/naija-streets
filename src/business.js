@@ -175,7 +175,9 @@ export function createBusiness(api) {
     const stock = b.kind === 'pos' ? `cash in the box ${naira(M.float)} · POS wallet ${naira(M.wallet)} · ${M.net ? 'network OK' : 'network don jam'}` : b.kind === 'barber' ? `supplies ${M.sup}/${M.supCap} cuts · fuel ${(+M.fuel).toFixed(1)}/${M.tank} L · ${M.light ? 'NEPA light dey' : 'no light'}` : `${Object.values(M.st).reduce((s, x) => s + (x | 0), 0)}/${M.cap} plates in the pots`;
     return [(M.n || `YOUR ${KD.word}`).toUpperCase(), `${M.open ? 'Open' : 'Closed'} · ${stock} · ${who} · today ${M.today.sold} sold, ${naira(M.today.earned)}`];
   }
-  function rows() {
+  // cash for your bag at any POS stand, somebody's or still for sale
+  function rows() { const L = rows0(), b = CUR; if (b && b.kind === 'pos' && VIEW === 'main' && RK.pos && api.cashOut && api.signedIn()) L.unshift({ name: '💵 Withdraw cash', sub: 'From your bank into your hand · charge 1%', btn: 'WITHDRAW', act() { api.closeMenu ? api.closeMenu() : 0; api.cashOut(b.id); } }); return L; }
+  function rows0() {
     const b = CUR, P = b.pub || {}, R = RK[b.kind], KD = KINDS[b.kind]; if (!R) return [{ name: 'Connecting…', btn: '…', off: true, act() {} }];
     const cash = api.cash(), items = R.items, keys = Object.keys(items);
     if (!P.o) return [{ name: `Buy this ${KD.word}`, sub: 'You can own 2 businesses. Sell it back any time for half.', btn: naira(R.price), off: cash < R.price, rank: api.bizRank ? api.bizRank() : 0, act() { send('buy'); } }];

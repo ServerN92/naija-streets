@@ -454,5 +454,8 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     return { id: b.id, kind: b.kind, owner: b.owner, oname: b.oname, name: b.name };
   }
   const all = () => [...B.values()].map(b => ({ id: b.id, kind: b.kind, owner: b.owner, oname: b.oname, name: b.name, till: b.till }));
-  return { worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
+  // somebody takes cash out at a POS stand: null, or why not; and the charge goes to the owner of the stand
+  const cashDesk = id => { const b = B.get(id); return !b || b.kind !== 'pos' ? 'Go to a POS stand first.' : b.owner && !isOpen(b) ? (network(b.id, now(), !!b.d.up.sim) ? 'This POS is closed right now. Try an ATM.' : 'Network don jam. Try an ATM.') : null; };
+  function cashFee(C, id, fee) { const b = B.get(id), t = now(); if (!b || !b.owner || !(fee > 0)) return; b.till += fee; rollDay(b, t); b.d.day.sold++; b.d.day.earned += fee; b.d.tot.sold++; b.d.tot.earned += fee; b.d.last.push([t, 'withdraw', fee, C.user.name]); if (b.d.last.length > 12) b.d.last.splice(0, b.d.last.length - 12); touch(b); pushAll(); }
+  return { cashDesk, cashFee, worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
 }
