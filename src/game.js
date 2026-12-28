@@ -33,6 +33,7 @@ import { createGrad, drawCap } from './grad.js?v=726413c30b';
 import { createTidy } from './tidy.js?v=726413c30b'; import { createServicesApp } from './services.js?v=726413c30b'; import { createCraftApp } from './craft.js?v=726413c30b';
 import * as RESTOX from './resto.js?v=726413c30b';
 import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=726413c30b';
+import { createTailor } from './tailor.js?v=726413c30b';
 import * as BATHX from './bath.js?v=726413c30b';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=726413c30b';
@@ -7379,7 +7380,8 @@ function bathUndress(B,on){ if(!B) return; const id=WARD.cur;
       for(const m of meshes){ const n=nmOf(m); B.saved.push({m,geo:m.geometry,vis:m.visible});
         if(/hair|eyelash|beard|helmet|hat|cap|glass|mask|brow/i.test(n)) continue; if(single||/body/i.test(n)) m.geometry=headCut(m,true,.25); else m.visible=false; }
       hero.root.add(B.dbl); B.action.reset().play(); }
-    { try{ B.sw=SWM().wear(B.body,B.swim&&B.swim!=='none'?B.swim:B.f?'two':'short',SWD.col); }catch(e){ console.warn('bath clothes',e); } if(B.sw&&B.swim&&B.swim!=='none') return; }   // always dressed, also under the blur
+    // always dressed in the bath: what was picked, and if that can't be made the next one. The blur below is only for when nothing could be made
+    for(const st of new Set([B.swim&&B.swim!=='none'?B.swim:B.f?'lagos':'short',...(B.f?['lagos','two']:['short'])])){ try{ B.sw=SWM().wear(B.body,st,SWD.col); }catch(e){ console.warn('bath clothes',st,e); B.sw=null; } if(B.sw&&B.sw.meshes.length) return; if(B.own) C2.setOutfit(B.body,-1); }
     const S=ROOM&&ROOM.scene||INT.scene, mk=(cols,rows,w,h)=>{ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mosaicTex(B.skin,cols,rows),transparent:true,depthWrite:false,depthTest:false,toneMapped:false})); s.scale.set(w*B.scale,h*B.scale,1); s.renderOrder=9; s.layers.enableAll(); S.add(s); B.sprites.push(s); return s; };
     B.groin=mk(4,4,.22,.22); if(B.f) B.chest=mk(7,4,.46,.27);
     const bone=re=>{ let b=null; B.body.traverse(o=>{ if(!b&&o.isBone&&re.test(o.name)) b=o; }); return b; }; B.hips=bone(/Hips$/); B.sp1=bone(/Spine1$/); B.sp2=bone(/Spine2$/); }
@@ -7391,14 +7393,14 @@ function bathTick(B,A){ if(!B) return; if(B.mixer&&A.action){ B.action.time=A.ac
   if(B.chest&&B.sp1&&B.sp2){ const a=B.sp1.getWorldPosition(new THREE.Vector3()), b=B.sp2.getWorldPosition(new THREE.Vector3()); B.chest.position.copy(a).lerp(b,.5).addScaledVector(f,.2*s).y-=.03*s; } }
 
 // ---- bath and pool clothes (src/swim.js): kept on this device, used in the shower and when you swim
-const SWD={col:0,pick:'',w:null,on:null,k:null}; try{ const s=JSON.parse(localStorage.getItem('naija-swim')||'null'); if(s&&typeof s==='object'){ SWD.f=s.f; SWD.m=s.m; SWD.col=clamp(s.c|0,0,SWIM_COL.length-1); } }catch(e){}
+const SWD={col:-1,pick:'',w:null,on:null,k:null}; try{ const s=JSON.parse(localStorage.getItem('naija-swim')||'null'); if(s&&typeof s==='object'){ SWD.f=s.b||s.f==='none'?s.f:undefined; SWD.m=s.m; SWD.col=s.b?clamp(s.c|0,-1,SWIM_COL.length-1):-1; } }catch(e){}
 const isMx=()=>{ const P=v2Of(WARD.cur); return !P||P.mx||P.npc; };
-const SWM=()=>SWD.k||(SWD.k=createSwim({THREE,nameOf:nmOf,setOutfit:C2.setOutfit}));
+const SWM=()=>SWD.k||(SWD.k=createSwim({THREE,nameOf:nmOf,setOutfit:C2.setOutfit,tailor:createTailor({THREE,nameOf:nmOf})}));
 const swimStyles=()=>SWIM_STYLES[isF()?'f':'m'], swimStyle=()=>{ const v=SWD[isF()?'f':'m']; return v==='none'||swimStyles().some(q=>q[0]===v)?v:swimStyles()[0][0]; };
-function swimSet(st,col){ if(st) SWD[isF()?'f':'m']=st; if(col!=null) SWD.col=col%SWIM_COL.length; try{ localStorage.setItem('naija-swim',JSON.stringify({f:SWD.f,m:SWD.m,c:SWD.col})); }catch(e){} }
-const swimColRow=()=>({name:'Colour: '+SWIM_COL[SWD.col][0],sub:'Press to change',css:'background:#'+SWIM_COL[SWD.col][1],btn:'Change',act:()=>{ swimSet(null,SWD.col+1); swimOff(); menuUI(); }});
+function swimSet(st,col){ if(st) SWD[isF()?'f':'m']=st; if(col!=null) SWD.col=col>=SWIM_COL.length?-1:col; try{ localStorage.setItem('naija-swim',JSON.stringify({f:SWD.f,m:SWD.m,c:SWD.col,b:1})); }catch(e){} }
+const swimColRow=()=>({name:'Colour: '+(SWIM_COL[SWD.col]||['As designed'])[0],sub:'Press to change',css:SWD.col<0?'background:linear-gradient(135deg,#0d2b52 34%,#16161a 34% 66%,#0a6b45 66%)':'background:#'+SWIM_COL[SWD.col][1],btn:'Change',act:()=>{ swimSet(null,SWD.col+1); swimOff(); menuUI(); }});
 function bathMenu(s){ const go=st=>()=>{ if(st!=='none') swimSet(st); SWD.pick=st; closeMenu(); homeStart({...s,go:1}); };
-  openMenu(s.tub?'BATHTUB':'TAKE A SHOWER','What do you wear?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You wore this last time':'',btn:s.tub?'Soak':'Shower',act:go(k)})),{name:'As before',sub:'Covered with the blur',btn:s.tub?'Soak':'Shower',act:go('none')},swimColRow()]); }
+  openMenu(s.tub?'BATHTUB':'TAKE A SHOWER','What do you wear?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You wore this last time':'',btn:s.tub?'Soak':'Shower',act:go(k)})),swimColRow()]); }
 function swimMenu(){ const set=st=>()=>{ swimSet(st); swimOff(); closeMenu(); }; openMenu('SWIMWEAR','What do you wear to swim?',()=>[...swimStyles().map(([k,n])=>({name:n,sub:k===swimStyle()?'You are wearing this':'',btn:'Wear',act:set(k)})),{name:'My normal clothes',sub:swimStyle()==='none'?'You are wearing this':'Swim as you are',btn:'Wear',act:set('none')},swimColRow()]); }
 function swimOff(){ if(!SWD.w) return; const b=SWD.on; SWD.w.off(); SWD.w=null; SWD.on=null; if(b&&hero&&b===hero.cObj) C2.setOutfit(b,fitOf(WARD.cur)); }
 // in the water you change by yourself, and back again when you have climbed out

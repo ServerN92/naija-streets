@@ -1,11 +1,12 @@
 /* ================= SWIMWEAR =================
    Bath and pool clothes, cut from the person's own body so they fit everybody: a strip of the body's surface is lifted a few
    millimetres off the skin, moves with the same bones, and its edges are drawn exactly (the shader leaves out what is past the cut).
-   Men: shorts, shorts and singlet. Women: a covered set from their own wardrobe in the colour picked, with bare feet. Nothing to download. */
-export const SWIM_STYLES = { f: [['two', 'Two-piece: bra top and short pant'], ['sport', 'Tank top and leggings'], ['tee', 'T-shirt and joggers']], m: [['short', 'Shorts only'], ['vest', 'Shorts and singlet']] };
+   Men: shorts, shorts and singlet. Women: three bikinis (src/tailor.js) or a covered set from
+   their own wardrobe in the colour picked, with bare feet. Nothing to download. */
+export const SWIM_STYLES = { f: [['lagos', 'Lagos bikini: Ankara print, high waist'], ['balcony', 'Balcony bikini: satin and gold rings'], ['riviera', 'Riviera bikini: gold cords and bows'], ['two', 'Two-piece: bra top and short pant'], ['sport', 'Tank top and leggings'], ['tee', 'T-shirt and joggers']], m: [['short', 'Shorts only'], ['vest', 'Shorts and singlet']] };
 export const SWIM_COL = [['Ocean blue', '1f6fb2', 'f4f7fa'], ['Naija green', '0b7a3e', 'ffffff'], ['Red', 'c22f2a', 'ffd9a0'], ['Black', '1b1c20', 'd8ac52'], ['Sun yellow', 'f0b71f', '20242c'], ['Pink', 'e0568f', 'fff0f5'], ['Orange', 'e5702a', 'fff3e0'], ['White', 'f3f1ea', '1f6fb2']];
 const NUM = v => (Number.isFinite(v) ? v : 0).toFixed(4);
-export function createSwim({ THREE, nameOf, setOutfit }) {
+export function createSwim({ THREE, nameOf, setOutfit, tailor }) {
   const V = THREE.Vector3;
   // where every point of the body is in metres, standing straight: x to the body's left, y up from the hips, z forward
   function measure(m) {
@@ -53,6 +54,7 @@ export function createSwim({ THREE, nameOf, setOutfit }) {
     return { job, meshes: back.map(b => b[0]), off() { for (const [o, key, v] of back) { if (o[key] !== v) { const x = o[key]; o[key] = v; if (key === 'geometry') x.dispose(); } } for (const m of dye.values()) m.dispose(); back.length = 0; } }; }
   // put it on: root must be in its bare skin (outfit -1). Gives the way to take it off again.
   function wear(root, style, col) {
+    if (tailor && tailor.has(style)) return tailor.wear(root, style, SWIM_COL[col] ? '#' + SWIM_COL[col][1] : '');
     if (style === 'two' || style === 'sport' || style === 'tee') return dressed(root, style === 'tee' ? 4 : 6, col, style === 'two');
     const body = []; root.traverse(o => { if (o.isSkinnedMesh && o.visible && /^body/.test(nameOf(o)) && o.geometry.index) body.push(o); }); root.updateMatrixWorld(true);
     const L = [], ms = [], swaps = []; for (const m of body) { const q = measure(m); if (q) { q.m = m; L.push(q); } } if (!L.length) return null;
