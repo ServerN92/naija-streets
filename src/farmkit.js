@@ -1,7 +1,7 @@
 /* Things in the farmer's hands and on the shelves (used by src/farm.js): raffia baskets heaped with each crop, milk churns,
    egg trays, the watering can, hoe, milking pail, grain bowl, and one pool of flying bits (water, soil, seed, grain, milk).
    All made here in code, one small painted picture for the weave: nothing to download. */
-export const UNIT = { tomato: 6, pepper: 6, maize: 8, cassava: 6, yam: 5, milk: 2, egg: 12 };   // how much one basket / churn / tray holds
+export const UNIT = { tomato: 6, pepper: 6, maize: 8, cassava: 6, yam: 5, milk: 2, egg: 12, gold: 10 };   // how much one basket / churn / tray holds
 
 export function createKit(THREE, scene, low) {
   const V3 = THREE.Vector3, TAU = Math.PI * 2; let sd = 5; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, rr = (a, b) => a + (b - a) * R();
@@ -24,6 +24,7 @@ export function createKit(THREE, scene, low) {
     p.add(new THREE.TorusGeometry(RT, .013, 6, N).rotateX(Math.PI / 2), '#a8824c', at(0, HB, 0), 8); p.add(new THREE.TorusGeometry(.245, .009, 5, N).rotateX(Math.PI / 2), '#7d5a30', at(0, .12, 0), 8); }
   const dome = (i, n, top) => { const a = i * 2.39996, q = Math.sqrt((i + .5) / n) * (RT - .045); return [Math.cos(a) * q, HB - .02 + top * (1 - Math.pow(q / RT, 2)), Math.sin(a) * q]; };
   const HEAP = {
+    gold(p, t) { const n = low ? 20 : 40; for (let i = 0; i < n; i++) { const [x, y, z] = dome(i, n, t); p.add(CONE, ['#8f9a3a', '#c9a632', '#6f8a34'][i % 3], at(x, y, z, rr(-1, 1), rr(0, 6), rr(-1, 1), rr(.026, .034), rr(.05, .07), rr(.026, .034))); } },
     tomato(p, t) { const n = low ? 24 : 44; for (let i = 0; i < n; i++) { const [x, y, z] = dome(i, n, t), r = rr(.034, .044); p.add(S8, R() < .84 ? '#c22616' : '#dc6a22', at(x, y, z, R(), R() * 6, 0, r, r * .84, r)); if (!low) p.add(CONE, '#4f7a2a', at(x, y + r * .8, z, 0, 0, 0, .012, .006, .012)); } },
     pepper(p, t) { p.add(S8, '#8f1a10', at(0, HB - .03, 0, 0, 0, 0, RT - .04, t * .9 + .02, RT - .04)); const n = low ? 40 : 92; for (let i = 0; i < n; i++) { const [x, y, z] = dome(i, n, t); p.add(CONE, ['#c41c10', '#d42a14', '#e0861c', '#a81610', '#5d8a2a'][Math.floor(R() * 4.3)], at(x, y + rr(-.004, .012), z, rr(.9, 2.2), R() * 6.3, 0, .024, .046, .024)); } },
     maize(p, t) { p.add(S8, '#9aa04a', at(0, HB - .03, 0, 0, 0, 0, RT - .05, t * .7 + .02, RT - .05)); const n = low ? 9 : 14; for (let i = 0; i < n; i++) { const [x, y, z] = dome(i, n, t), a = rr(0, 6.3); p.add(TUB, '#e9b530', at(x * .8, y + .012, z * .8, 1.45 + rr(-.2, .2), a, 0, .03, .105, .03)); for (let k = 0; k < 3; k++) p.add(LEAF, k ? '#a9b765' : '#c6c987', at(x * .8 - Math.sin(a) * .05, y + .002 + k * .006, z * .8 - Math.cos(a) * .05, 1.4 + k * .1, a + (k - 1) * .35, 0, .055, .17, 1)); } },

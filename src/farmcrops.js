@@ -4,7 +4,7 @@
    their leaves and lose colour, watered ones stand up again; everything moves in the wind; fruit goes from green to ripe
    and disappears plant by plant as it is picked. Leaves are painted here, on one picture (no files to download).
    Each plant (instance) carries A = (growth 0..1, thirst 0..1, picked 0..1, its own number). */
-export const PER_ROW = { tomato: 5, pepper: 5, maize: 6, cassava: 4, yam: 4 };
+export const PER_ROW = { tomato: 5, pepper: 5, maize: 6, cassava: 4, yam: 4, gold: 4 };
 export const ROWS = [-1.22, -.52, .52, 1.22];         // four ridges along the bed, a walking furrow in the middle
 export const BED = { w: 4.0, d: 3.5 };
 
@@ -106,7 +106,18 @@ export function createCrops(THREE, o = {}) {
     for (const s of [1, -1]) { const N = fine ? 26 : 14, P = Array.from({ length: N + 1 }, (_, i) => { const t = i / N, a = w0 + s * t * 15 + (s < 0 ? 2 : 0), r = .034 + .02 * Math.sin(t * 9); return v(Math.cos(a) * r, .02 + H * (s > 0 ? 1 : .82) * t, Math.sin(a) * r); }); B.span = .08; B.tube(P, .0065, .004, B.col('#5d7d33'), B.col('#87a84e'), 4, [0, .72], [0, .2]);
       const n = fine ? 26 : 13; for (let i = 0; i < n; i++) { const t = (i + .4) / n, p0 = P[Math.min(N, Math.round(t * N))], big = .75 + .5 * Math.sin(Math.PI * t); B.birth = i < 2 ? 0 : .03 + t * .68; B.span = .22; B.card(p0, w0 + i * 2.4 * s + rr(-.4, .4), rr(-.1, .5), .19 * big, .088 * big, 'yam', { bend: rr(.9, 1.5), seg: 2, fold: .18, col: [rr(.9, 1.1), rr(.95, 1.15), 1], sway: [.3, 1] }); } }
     return B.geo(); }
-  const MK = { maize, tomato, pepper, cassava, yam };
+  // the secret farm's plant (src/secret.js): a tall fir-shaped bush of fingered leaves, golden heads at the end of every branch
+  function gold(fine) { const B = PB(), H = 1.5, w0 = rr(0, 6), S0 = Array.from({ length: 6 }, (_, i) => v(Math.sin(i * 1.7 + w0) * .014, H * i / 5, Math.cos(i * 2.1 + w0) * .014)), at = t => { const q = t * 5, i = Math.min(4, Math.floor(q)); return S0[i].clone().lerp(S0[i + 1], q - i); };
+    B.span = .16; B.tube(S0, .02, .007, B.col('#5f7d36'), B.col('#86a64e'), fine ? 6 : 4, [0, .56], [0, .5]);
+    const lf = (y, a, b, L, up, k = 1) => { const d = v(Math.sin(a), 0, Math.cos(a)), e = y.clone().addScaledVector(d, L * .45).add(v(0, L * up * .5, 0)); B.kind = 0; B.birth = b; B.span = .22; const pv = B.pv.length; B.card(e.clone().addScaledVector(d, -.12 * k), a, rr(-.05, .4), .34 * k, .165 * k, 'cassava', { bend: rr(.5, 1.1), seg: fine ? 3 : 2, fold: .14, col: [rr(.78, .95), rr(1.0, 1.2), rr(.72, .92)], sway: [.5, 1.1], roll: rr(-.3, .3) }); for (let i = pv; i < B.pv.length; i += 3) { B.pv[i] = y.x; B.pv[i + 1] = y.y; B.pv[i + 2] = y.z; } };
+    const head = (y, r, h, b) => { B.kind = 1; B.birth = b; B.span = .26; const P = fine ? [[0, 1], [.34, .86], [.24, .8], [.6, .64], [.46, .58], [.84, .42], [.66, .35], [1, .17], [.78, .08], [.9, -.04], [.4, -.16], [0, -.2]] : [[0, 1], [.42, .74], [.28, .66], [.82, .42], [.52, .32], [1, .1], [0, -.18]]; B.lathe(y, y.clone().add(v(0, h * .1, 0)), P.map(([a, c]) => [a * r, c * h]), B.col(['#c99a2a', '#a9a03c', '#b8892c'][Math.floor(R() * 3)]), fine ? 7 : 6, rr(-.2, .2), rr(0, 6), .7, B.col('#9a7a2a'));
+      for (let j = 0; j < (fine ? 6 : 3); j++) { B.kind = 0; B.birth = b + .02; B.span = .2; B.card(y.clone().add(v(0, h * (fine ? .1 : .2) * j, 0)), j * 2.2 + w0, .8, r * 2.9, r * .62, 'pepper', { bend: .3, seg: 1, fold: 0, col: [.9, 1.1, .8], sway: [.8, 1] }); } };
+    lf(v(0, .05, 0), w0, 0, .1, .8, .5); lf(v(0, .06, 0), w0 + 3.1, 0, .1, .8, .5);
+    const n = fine ? 9 : 6; for (let i = 0; i < n; i++) { const t = .1 + i / n * .74, y = at(t), len = (.46 - .36 * t) * rr(.9, 1.1), b = .06 + t * .46; for (const s of [0, 1]) { const a = w0 + i * 1.57 + s * Math.PI + rr(-.2, .2), d = v(Math.sin(a), 0, Math.cos(a)), e = y.clone().addScaledVector(d, len).add(v(0, len * .62, 0));
+        B.kind = 0; B.birth = b; B.span = .24; B.tube([y, y.clone().lerp(e, .55).add(v(0, -.02, 0)), e], .007, .0035, B.col('#6b8c3c'), undefined, 3, [b, b + .16], [.2, .7]); lf(y.clone().lerp(e, .45), a + rr(.7, 1.1), b + .06, .2, .4, .8); lf(y.clone().lerp(e, .5), a - rr(.7, 1.1), b + .07, .2, .4, .8); lf(e, a, b + .1, .16, .7, .85); if (fine) lf(e, a + 2.4, b + .12, .1, .9, .6);
+        head(e, .034, .13, .6 + t * .1); } }
+    for (let i = 0; i < 4; i++) lf(at(.9), w0 + i * 1.57, .5 + i * .02, .16, .8, .7); head(at(1), .055, .3, .62); return B.geo(); }
+  const MK = { maize, tomato, pepper, cassava, yam, gold };
   // how tall and wide a plant stands at each point of its life
   const SH = 'float gz=a.x; float hs=mix(.30,1.,smoothstep(0.,.72,gz)), ws=mix(.42,1.,smoothstep(0.,.6,gz));';
   function shade(m, inst, depth) {
