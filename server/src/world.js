@@ -173,7 +173,8 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const k = Number.isInteger(o.k) && o.k >= 0 && o.k < 7 ? o.k : -1;   // skin tone (-1: the person's own)
     const h = typeof o.h === 'string' && /^[a-z0-9_]{2,24}$/.test(o.h) ? o.h : '';   // a hairstyle from the salon
     const z = typeof o.z === 'string' && /^[a-z]{2,10}$/.test(o.z) ? o.z : '';   // body type ('' = as made)
-    return c ? { c, f, g, k, h, z } : null;
+    const d = g === 'f' && typeof o.d === 'string' && /^[a-z]{3,12}\.[0-5]\.[0-59]$/.test(o.d) ? o.d : '';   // a gown from the royal collection: which one, its colour, its umbrella
+    return c ? { c, f, g, k, h, z, ...(d ? { d } : {}) } : null;
   }
 
   // ---- signing in
@@ -470,7 +471,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {
         ids.add(Q.id); let s = S.get(Q.id);
-        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '', bg: Q.bg || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
+        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', d: (Q.look && Q.look.d) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '', bg: Q.bg || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
         if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q, Q.rd | 0, Q.in || '']); s.v = Q.ver; }
       }
       for (const id of S.keys()) if (!ids.has(id)) { l.push(id); S.delete(id); }

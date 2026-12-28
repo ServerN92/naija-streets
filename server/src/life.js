@@ -25,7 +25,7 @@ export function lifeOk(d, now = Date.now()) {
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
     flat: d.flat === true,
-    own,
+    own, ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
     ease: Math.round(num(d.ease, 0, 1) * 1000) / 1000,
     eat: Math.round(num(d.eat, 0, 1) * 1000) / 1000,       // the care bars: hunger and tiredness (0 fine .. 1 full)
     sleep: Math.round(num(d.sleep, 0, 1) * 1000) / 1000,
@@ -64,6 +64,11 @@ function panOk(d) {
   if (!d.pan || typeof d.pan !== 'object' || Array.isArray(d.pan)) return {};   // a life from before kitchens: the game gives the starting food
   const pan = {}; for (const [k, v] of Object.entries(d.pan).slice(0, 20)) if (FOOD.has(k) && typeof v === 'number' && v >= 1) pan[k] = Math.min(20, Math.floor(v));
   return { pan };
+}
+function gownsOk(d) {
+  const M = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 60)) if (/^[a-z]{3,12}$/.test(k) && Number.isInteger(v) && (v & 63)) r[k] = v & 63; return r; };
+  const gw = M(d.gw), q = /^([a-z]{3,12})\.([0-5])\.[0-59]$/.exec(typeof d.gon === 'string' ? d.gon : '');
+  return { gw, gu: M(d.gu), gon: q && (gw[q[1]] || 0) >> +q[2] & 1 ? q[0] : '' };
 }
 function hairOk(d) {
   const ID = /^[a-z0-9_]{2,24}$/, PID = /^p_[a-z]{2,12}$/, hair = {};
