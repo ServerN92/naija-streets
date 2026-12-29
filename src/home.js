@@ -152,6 +152,8 @@ export function createHome(A) {
         const f = { x: S.fx * c + S.fz * s, z: -S.fx * s + S.fz * c }, fr = { x: p.x + f.x * .62, z: p.z + f.z * .62 }, open = !R.free || R.free(fr.x, fr.z), at = open ? fr : R.nearFree ? R.nearFree(p.x - f.x * .5, p.z - f.z * .5) : fr;
         const sp = addSpot(ctx, at, 'Sit down', () => A.doAct({ kind: 'sit', x: p.x, z: p.z, y: S.y, yaw: Math.atan2(f.x, f.z), at, soft: open }), .8); if (sp) sp.act2 = 1; } }
   }
+  // the seats of one piece where it stands now (src/restosale.js)
+  function seatsAt(I) { const c = Math.cos(I.r), s = Math.sin(I.r); return seatsOf(I.it, H.tpl.get(I.id) || I.o).filter(S => !S.bed).map(S => ({ x: I.x + S.x * c + S.z * s, z: I.z - S.x * s + S.z * c, y: S.y, fx: S.fx * c + S.fz * s, fz: -S.fx * s + S.fz * c })); }
   function saveLayout(ctx) {
     if (ctx.host) return;
     const l = L(), keep = (l.deco[ctx.house] || []).filter(r => r[1] !== ctx.fl);
@@ -170,7 +172,7 @@ export function createHome(A) {
       IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]); if (ctx.kind === 'est' && A.villaDress) A.villaDress(R, ctx.p, ctx.fl);
       R.label = ctx.kind === 'shop' ? 'Your restaurant' : `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
-      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host) { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
+      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host && ctx.kind !== 'shop') { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
       if (M.down) addSpot(ctx, M.down, 'Go downstairs', () => enterEst(ctx.p, ctx.fl - 1, 'up', ctx.host), 1.3);
       // the lift to the private floor (src/lux.js)
@@ -222,7 +224,7 @@ export function createHome(A) {
     const empty = !(L().deco.resto || []).length; A.goRoom(R, 'door', L().boxes.some(b => b[1] === 'resto' && b[3] === 'in' && ready(b)) ? 'Your box dey wait for you inside.' : empty ? 'Your own restaurant! Order cooker, tables and more: Naija Home on your phone, or press Arrange, then Buy more.' : 'Welcome, Oga! Business time.');
   }
   function restoMenu() { const l = L(); if (l.resto) return enterResto();
-    A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty. You buy the cooker, tables and signs, and arrange and paint it your way.', [{ name: 'Your own restaurant', sub: 'Yours for good', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
+    A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty: you buy the cooker, tables and signs and arrange it your way. Then cook, open the door, and customers come, eat and pay you.', [{ name: 'Your own restaurant', sub: 'Yours for good · up to 200 customers a day', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
   function enterFlat(R, host = null) { Promise.all([loadCat()]).then(() => { if (A.room() !== R) return; if (!R.grid) return; prep(R, { kind: 'flat', house: 'flat', fl: 0, info: null, name: 'Your flat', host }); }).catch(() => {}); }
   function leave() { const ctx = H.cur; if (!ctx) return; if (DM.on) dmEnd(); const o = ctx.kind === 'est' ? A.estOut(ctx.p) : ctx.kind === 'shop' ? A.doorOut('resto') : null; H.cur = null; H.ui.arr.hidden = true; if (o) A.leaveRoom(o); }
 
@@ -482,7 +484,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     return { cats: H.cats.map(k => ({ k, name: CAT_NAME[k] || k })), items: H.cat.map(it => ({ id: it.id, name: it.name, cat: it.cat, shop: it.price, app: appPrice(it), fee: delFee(it), total: appTotal(it), css: px => thumbCss(it, px), w: it.w, d: it.d })),
       houses: houses.map(h => ({ id: h.id, name: h.name, short: h.short })), boxes };
   }
-  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, enterResto, restoMenu, drop: () => { H.carry = null; H.dirty = 1; }, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
+  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, enterResto, restoMenu, seatsAt, here: () => H.cur, drop: () => { H.carry = null; H.dirty = 1; }, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
     shopItems: () => H.cat, byId: id => H.by[id], thumbCss, appPrice, delFee, appTotal,
     test: w => { const ctx = H.cur; if (w && w.place && ctx) placeNew(w.place, w.at || { ...DM.f }); if (w && w.drag && ctx) { const I = ctx.items[w.drag.i | 0]; if (I && canPlace(ctx, I, w.drag.x, w.drag.z, I.r)) { restamp(ctx, I); Object.assign(I, { x: w.drag.x, z: w.drag.z }); I.o.position.set(I.x, I.o.position.y, I.z); restamp(ctx); saveLayout(ctx); } }
       return { cur: ctx && { house: ctx.house, fl: ctx.fl, items: ctx.items.map(I => [I.id, r2(I.x), r2(I.z), r2(I.r)]), boxes: ctx.boxes.length, spots: (ctx.R.spots || []).filter(s => s.home).map(s => s.label) }, dm: DM.on, sel: DM.sel && DM.sel.id, f: DM.f, out: H.out.length, outAt: H.out[0] ? { x: r2(H.out[0].mesh.position.x), z: r2(H.out[0].mesh.position.z) } : null, cat: H.cat.length,

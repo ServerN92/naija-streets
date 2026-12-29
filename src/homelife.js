@@ -209,5 +209,5 @@ export function createHomeLife({ THREE, C2, body, info, room, free }) {
   function worktop(x, z, yaw, me) { const rc = new THREE.Raycaster(), dn = v3(0, -1, 0), no = new Set(); me.traverse(o => no.add(o)); const O = nearby(v3(x, .7, z), 3.5, o => no.has(o)); const top = (x, z) => { rc.set(v3(x, 1.32, z), dn); rc.far = 1.4; const h = rc.intersectObjects(O, false)[0]; return h ? h.point.y : 0; }; let best = null;
     for (let i = 0; i < (yaw == null ? 16 : 5); i++) { const a = yaw == null ? i * Math.PI / 8 : yaw + [0, .25, -.25, .5, -.5][i], sx = Math.sin(a), sz = Math.cos(a); for (let q = .2; q < (yaw == null ? 3 : 1.3); q += .06) { const y = top(x + sx * q, z + sz * q); if (y > .7 && y < 1.08) { const px = x + sx * (q + .2), pz = z + sz * (q + .2), y2 = top(px, pz), y3 = top(px + sx * .1, pz + sz * .1); if (Math.abs(y2 - y) < .06 && Math.abs(y3 - y) < .08) { const sc = q + (i % 4 && yaw == null ? .6 : 0) + (yaw != null ? i * .1 : 0); if (!best || sc < best.sc) best = { sc, x: px, z: pz, y: Math.max(y, y2, y3), yaw: a }; } break; } if (y > .3) break; } if (yaw != null && best) break; }
     return best; }
-  return { cook, eat, bed, end, worktop, get S() { return S; }, puff, tick: steamTick };
+  return { cook, eat, bed, end, worktop, makePlate, makePot, get S() { return S; }, puff, tick: steamTick };
 }
