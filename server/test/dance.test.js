@@ -5,13 +5,13 @@ import { openDb } from '../src/db.js';
 import { createDance, DN, MOVES, beats, judge } from '../src/dance.js';
 import { createBag } from '../src/bag.js';
 const M = 1e6, I = id => MOVES.findIndex(m => m.id === id);
-function setup(open = true) {
+function setup(open = true, all = false) {
   let t = Date.UTC(2026, 11, 29, 9), rnd = () => .5; const db = openDb(':memory:'), sent = [], online = new Map();
   const mk = (name, cash = 0) => { const id = db.addUser({ name, salt: Buffer.alloc(16), hash: Buffer.alloc(32), now: t, cash: 0 }), C = { user: { id, name }, cash, p: { id: id * 7, x: DN.at[0], z: DN.at[1], has: true, in: '', v: '', gn: 0 } }; online.set(id, C); return C; };
   const ctx = { online, send: (C, o) => sent.push([C.user.name, o]), err: (C, w, m) => sent.push([C.user.name, { t: 'err', w, m }]), spend: (C, n) => { if (C.cash < n) return false; C.cash -= n; return true; }, give: (C, n) => { C.cash += n; }, near() {}, tier: () => 3,
     beside: (C, i, r) => [...online.values()].find(D => D !== C && D.p.id === i && (D.p.in || '') === (C.p.in || '') && Math.hypot(D.p.x - C.p.x, D.p.z - C.p.z) <= r) || null };
   const T = { mk, sent, online, db, adv: ms => { t += ms; T.d.tick(); }, rnd: f => { rnd = f; }, go: (C, a, o = {}) => T.d.handle(C, { a, ...o }), of: C => T.d.of(C.user.id), all: (C, a) => sent.filter(([n, o]) => n === C.user.name && o.a === a).map(q => q[1]), last: (C, a) => T.all(C, a).at(-1), err: C => (sent.filter(([n, o]) => n === C.user.name && o.t === 'err').at(-1) || [0, { m: '' }])[1].m };
-  T.again = () => { T.d = createDance({ db, now: () => t, rand: () => rnd(), open, ctx }); T.bag = createBag({ db, now: () => t, ctx: { ...ctx, star: C => T.d.star(C) } }); T.d.tick(); }; T.again();
+  T.again = () => { T.d = createDance({ db, now: () => t, rand: () => rnd(), open, all, ctx }); T.bag = createBag({ db, now: () => t, ctx: { ...ctx, star: C => T.d.star(C) } }); T.d.tick(); }; T.again();
   T.play = (C, good = true) => { const L = T.all(C, 'go').at(-1).L; T.go(C, 'end', { l: good ? L.map(q => [q[0] + .02, q[1]]) : [] }); };
   T.wait = () => T.adv(DN.lead + DN.len * 1000);
   return T;
@@ -48,7 +48,7 @@ test('street dancers: a harder one brings more, the king counts as a win once a 
   const T = setup(), a = T.mk('Ada'); T.go(a, 'npc', { lv: 7 }); T.go(a, 'npc', { lv: '0' }); assert.equal(T.d.slots.size, 0); for (let i = 0; i < 2; i++) { T.go(a, 'npc', { lv: 2 }); T.wait(); T.play(a); } assert.equal(T.of(a).wins, 1); assert.equal(T.of(a).fans, 2 * DN.npc[2].f); T.go(a, 'npc', { lv: 0 }); T.wait(); T.play(a, false); assert.equal(T.last(a, 'end').w, 2);
 });
 test('the owner gives and takes moves; the ones that are not ready stay out', () => {
-  const T = setup(), a = T.mk('Ada'); T.d.admin(a.user.id, 'salsa', true); assert.ok(T.d.may(a.user.id, 'd2')); assert.equal(T.last(a, 'new').how, 'chosen'); assert.throws(() => T.d.admin(a.user.id, 'salsa', true)); T.d.admin(a.user.id, 'salsa', false); assert.ok(!T.d.may(a.user.id, 'd2')); for (const x of ['street', 'groove', 'zz', '__proto__', null]) assert.throws(() => T.d.admin(a.user.id, x, true));
+  const T = setup(), a = T.mk('Ada'); T.d.admin(a.user.id, 'salsa', true); assert.ok(T.d.may(a.user.id, 'd2')); assert.equal(T.last(a, 'new').how, 'chosen'); assert.throws(() => T.d.admin(a.user.id, 'salsa', true)); T.d.admin(a.user.id, 'salsa', false); assert.ok(!T.d.may(a.user.id, 'd2')); for (const x of ['groove', 'zz', '__proto__', null]) assert.throws(() => T.d.admin(a.user.id, x, true));
 });
 test('teaching: in the hall, side by side, paid at once, one student a week', () => {
   const T = setup(), a = T.mk('Ada'), b = T.mk('Bola', 3 * M), c = T.mk('Chi', 9 * M); T.d.admin(a.user.id, 'salsa', true); const o = { id: 'salsa', p: 2 * M, i: b.p.id }; T.go(a, 'teach', o); assert.match(T.err(a), /inside/); for (const q of [a, b, c]) { q.p.in = 'Dance Hall_tyfa@347,-1694'; q.p.x = q.p.z = 0; }
@@ -61,6 +61,11 @@ test('money sprayed on a dancer is theirs, inside the day limit; without a dance
 test('Monday: the best dancer of the week is king', () => {
   const T = setup(), a = T.mk('Ada'), b = T.mk('Bola'); const d = T.of(a); for (let i = 0; i < 3; i++) { for (let k = 0; k < 8; k++) { T.go(a, 'solo'); T.wait(); T.play(a); } T.adv(864e5 - 8 * (DN.lead + DN.len * 1000)); } assert.ok(d.wf >= DN.kingLeast, String(d.wf)); T.go(b, 'top'); assert.equal(T.last(b, 'top').l[0].n, 'Ada'); assert.equal(T.last(b, 'top').king, null);
   T.adv(7 * 864e5); T.go(b, 'top'); assert.equal(T.last(b, 'top').king.n, 'Ada'); assert.equal(T.last(b, 'top').l.length, 0); T.go(a, 'me'); assert.equal(T.last(a, 'me').king, true); assert.equal(T.last(a, 'me').wf, 0);
+});
+test('every player has every emote (29 Dec 2026), only the ones that exist, and the shared clock answers', () => {
+  const T = setup(false, true), a = T.mk('Ada'); for (let i = 1; i <= MOVES.length; i++) assert.ok(T.d.may(a.user.id, 'd' + i), 'd' + i); for (const x of ['d0', 'd', 'd' + (MOVES.length + 1), 'd999', 'd-1']) assert.ok(!T.d.may(a.user.id, x), x);
+  assert.equal(MOVES.length, 17); T.go(a, 'me'); assert.ok(T.last(a, 'me').mv.length === 17 && T.last(a, 'me').mv.every(m => m.own === 'free')); T.go(a, 'clk', { c: 5 }); assert.deepEqual(T.last(a, 'clk'), { t: 'dn', a: 'clk', c: 5, s: Date.UTC(2026, 11, 29, 9) }); T.go(a, 'clk', { c: 'x' }); assert.equal(T.last(a, 'clk').c, 0);
+  T.go(a, 'solo'); T.wait(); T.play(a); assert.equal(T.of(a).fans, DN.solo, 'having them all does not bring more fans'); assert.ok(!T.last(a, 'new'));
 });
 test('while the moves are closed: people dance and win fans, but nobody can win, learn, get or see a move', () => {
   const T = setup(false), a = T.mk('Ada'), b = T.mk('Bola'); T.of(a).fans = 5000; T.of(a).own.salsa = 'won'; T.go(a, 'solo'); T.wait(); T.play(a); assert.equal(T.of(a).fans, 5000 + DN.solo); assert.ok(!T.last(a, 'new'));

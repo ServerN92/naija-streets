@@ -114,6 +114,8 @@ const TIPS = [
     m: 'He sells weapons. Buy what you fit afford, then tap the weapon name under your money to change.' },
   { id: 'inside', ctx: 'play', when: s => s.mode === 'interior' && !s.jail, t: 'Inside', k: 'Walk to things and press [E] when the sign shows: bed, TV, kitchen, wardrobe and more. Go back to the door and press [E] to go outside.',
     m: 'Walk to things and tap {E} when it shows: bed, TV, kitchen, wardrobe and more. Go back to the door and tap {E} to go outside.' },
+  { id: 'emote', ctx: 'play', at: '#dnBtn', when: s => s.syncOn, t: 'Emotes', k: 'Press [V] or this button and pick a dance. Pick the same one as people near you and you join them on the same beat.',
+    m: 'Tap this button and pick a dance. Pick the same one as people near you and you join them on the same beat.' },
   { id: 'dance', ctx: 'play', when: s => s.danceSt, t: 'Dance Street', k: 'Go to the front of the stage and press [E] to dance. Tap the arrows on the beat and win fans.',
     m: 'Go to the front of the stage and tap {E} to dance. Tap the arrows on the beat and win fans.' },
   { id: 'farm', ctx: 'play', when: s => s.farmGate, t: 'Farm Settlement', k: 'Anybody fit farm! Talk to the farm officer by the gate (press [E]) and collect your free farm: land, a cow and three hens.',

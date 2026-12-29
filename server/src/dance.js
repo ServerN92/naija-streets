@@ -1,18 +1,28 @@
 // Dance Street: who owns which dance move, fans, battles, teaching, the king of the week.
 // A move is never for sale in a shop. It is given by the owner of the game, won with fans or battles, or taught by a player who has it.
 // A round is a list of beats made here; the phone sends back when the player tapped, and the points are counted here.
-// The dance moves are closed until the owner of the game has picked them: no menu, nothing to win, teach or give. Everybody dances the Party Groove.
-// To open them: true here, and MOVES_ON = true in src/dance.js. Fans and wins from before then count at once.
-export const MOVES_OPEN = false;
+// 29 Dec 2026, the owner of the game: every player has all the emotes (EVERYBODY). Winning, teaching and giving moves stay closed (MOVES_OPEN), there is nothing left to win.
+export const EVERYBODY = true, MOVES_OPEN = false;
 const DAY = 864e5, WEEK = 7 * DAY;
 // the order is the code other players see: d1 is the first, d2 the second... New moves go at the end. off: not in the game yet
 export const MOVES = [
   { id: 'groove', n: 'Party Groove', free: 1 },
   { id: 'salsa', n: 'Salsa Steps', fans: 300 },
   { id: 'maca', n: 'Macarena', fans: 100 },
-  { id: 'street', n: 'Street Legwork', legend: 1, wins: 15, off: 1 },
-  { id: 'shuffle', n: 'Quick Shuffle', wins: 5, off: 1 },
-  { id: 'soft', n: 'Soft Groove', fans: 1000, off: 1 },
+  { id: 'street', n: 'Street Legwork', legend: 1, wins: 15 },
+  { id: 'shuffle', n: 'Quick Shuffle', wins: 5 },
+  { id: 'soft', n: 'Soft Groove', fans: 1000 },
+  { id: 'clean', n: 'Clean Steps', wins: 5 },
+  { id: 'bigboy', n: 'Big Boy Bounce', wins: 5 },
+  { id: 'smooth', n: 'Smooth Operator', wins: 5 },
+  { id: 'kungfu', n: 'Kungfu Kick', wins: 5 },
+  { id: 'redcap', n: 'Red Cap Hop', wins: 5 },
+  { id: 'turn', n: 'Sweet Turn', wins: 5 },
+  { id: 'squad', n: 'Squad Groove', wins: 5 },
+  { id: 'bridge', n: 'Bridge Breeze', wins: 5 },
+  { id: 'sway', n: 'Sway and Drop', wins: 5 },
+  { id: 'glide', n: 'Street Glide', wins: 5 },
+  { id: 'legclass', n: 'Legwork Class', wins: 5 },
 ];
 export const DN = {
   at: [361, -1682], r: 30, hall: 'Dance Hall_', bpm: 112, len: 28, lead: 4000, late: 7000, vote: 10000, ask: 25000,
@@ -36,7 +46,7 @@ export function judge(notes, taps) {
   return Math.max(0, Math.min(100, Math.round((s - T.filter(q => !q[2]).length * .3) / notes.length * 100)));
 }
 
-export function createDance({ db, now = () => Date.now(), log = () => {}, rand = Math.random, open = MOVES_OPEN, ctx }) {
+export function createDance({ db, now = () => Date.now(), log = () => {}, rand = Math.random, open = MOVES_OPEN, all = EVERYBODY, ctx }) {
   const raw = db.raw; raw.exec('CREATE TABLE IF NOT EXISTS dancer(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, fans INTEGER NOT NULL DEFAULT 0, week INTEGER NOT NULL DEFAULT 0, wf INTEGER NOT NULL DEFAULT 0, wins INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS danceking(week INTEGER PRIMARY KEY, uid INTEGER, name TEXT, fans INTEGER)');
   const S = { get: raw.prepare('SELECT * FROM dancer WHERE uid=?'), put: raw.prepare('INSERT INTO dancer(uid,fans,week,wf,wins,data) VALUES(?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET fans=excluded.fans,week=excluded.week,wf=excluded.wf,wins=excluded.wins,data=excluded.data'),
     top: raw.prepare('SELECT d.uid,d.wf,d.fans,u.name FROM dancer d JOIN users u ON u.id=d.uid WHERE d.week=? AND d.wf>0 ORDER BY d.wf DESC,d.fans DESC,d.uid LIMIT 8'), king: raw.prepare('SELECT * FROM danceking WHERE week=?'), crown: raw.prepare('INSERT OR IGNORE INTO danceking(week,uid,name,fans) VALUES(?,?,?,?)') };
@@ -46,7 +56,7 @@ export function createDance({ db, now = () => Date.now(), log = () => {}, rand =
   function get(uid) { let d = D.get(uid); if (!d) { const r = S.get.get(uid); let x = {}; try { x = r ? JSON.parse(r.data) : {}; } catch (e) {} d = { ...fresh(), ...x }; if (r) Object.assign(d, { fans: r.fans, week: r.week, wf: r.wf, wins: r.wins }); D.set(uid, d); }
     if (d.day !== dy()) Object.assign(d, { day: dy(), df: 0, pair: {}, clap: {}, boss: 0 }); if (d.week !== wk()) { d.week = wk(); d.wf = 0; } return d; }
   const put = (uid, d) => { const { fans, week, wf, wins, ...x } = d; S.put.run(uid, fans, week, wf, wins, JSON.stringify(x)); };
-  const has = (d, i) => !!MOVES[i] && !MOVES[i].off && !!(MOVES[i].free || open && Object.hasOwn(d.own, MOVES[i].id)), count = d => MOVES.filter((m, i) => has(d, i)).length;
+  const has = (d, i) => !!MOVES[i] && !MOVES[i].off && !!(MOVES[i].free || all || open && Object.hasOwn(d.own, MOVES[i].id)), count = d => MOVES.filter((m, i) => has(d, i)).length;
   const title = d => { let t = TITLES[0][1]; for (const [n, w] of TITLES) if (d.fans >= n) t = w; return t; };
   const send = (C, o) => ctx.send(C, { t: 'dn', ...o }), err = (C, s) => ctx.err(C, 'dn', s), kingNow = () => S.king.get(wk() - 1);
   // where somebody can dance for people: the ground outside, or the hall (each copy of the hall is its own place)
@@ -54,7 +64,7 @@ export function createDance({ db, now = () => Date.now(), log = () => {}, rand =
   const here = k => [...ctx.online.values()].filter(C => C.user && venue(C) === k), tell = (k, o) => { for (const C of here(k)) send(C, o); };
   function me(C) {
     const uid = C.user.id, d = get(uid), K = kingNow(); send(C, { a: 'me', fans: d.fans, wf: d.wf, wins: d.wins, ti: title(d), df: d.df, most: DN.dayMost, king: !!K && K.uid === uid, taught: d.taught + DN.teach > now() ? d.taught + DN.teach - now() : 0,
-      mv: MOVES.filter(m => open || m.free).map((m, i) => ({ id: m.id, n: m.n, own: has(d, i) ? (m.free ? 'free' : d.own[m.id]) : '', fans: m.fans || 0, wins: m.wins || 0, legend: m.legend || 0, off: m.off || 0 })), prices: DN.prices, npc: DN.npc.map(q => ({ n: q.n, f: q.f, win: q.win || 0 })), boss: d.boss });
+      mv: MOVES.filter(m => open || all || m.free).map((m, i) => ({ id: m.id, n: m.n, own: has(d, i) ? (m.free || all ? 'free' : d.own[m.id]) : '', fans: m.fans || 0, wins: m.wins || 0, legend: m.legend || 0, off: m.off || 0 })), prices: DN.prices, npc: DN.npc.map(q => ({ n: q.n, f: q.f, win: q.win || 0 })), boss: d.boss });
   }
   function board(C) { const K = kingNow(); send(C, { a: 'top', l: S.top.all(wk()).map(r => ({ n: r.name, f: r.wf })), king: K && K.uid ? { n: K.name, f: K.fans } : null }); }
   function give(uid, i, how) { const m = MOVES[i], d = get(uid); if (!open || !m || m.free || m.off || has(d, i)) return false; d.own[m.id] = how; put(uid, d); const C = ctx.online.get(uid); if (C && C.user) { send(C, { a: 'new', id: m.id, n: m.n, how }); me(C); } log('move', uid, m.id, how); return true; }
@@ -73,7 +83,7 @@ export function createDance({ db, now = () => Date.now(), log = () => {}, rand =
   function stop(s, why) { slots.delete(s.k); tell(s.k, { a: 'stop', why }); for (const C of [s.A, s.B]) if (C && C.user && gone(s, C)) send(C, { a: 'stop', why }); }
   function finish(s) {
     slots.delete(s.k); const acc = C => s.taps.get(C) || 0, a = acc(s.A), dA = get(s.A.user.id);
-    if (s.kind === 'solo') { const base = a < 30 ? 0 : Math.round(a / 100 * DN.solo * Math.min(1.5, 1 + .1 * (count(dA) - 1))), f = fans(s.A.user.id, base), c = a < 30 ? 0 : Math.min(DN.clapMost, s.claps.size * DN.clap); if (c) fans(s.A.user.id, c, false); tell(s.k, { a: 'end', kind: 'solo', A: nm(s.A), sa: a, fa: f + c, claps: s.claps.size }); return me(s.A); }
+    if (s.kind === 'solo') { const base = a < 30 ? 0 : Math.round(a / 100 * DN.solo * Math.min(1.5, 1 + .1 * (all ? 0 : count(dA) - 1))), f = fans(s.A.user.id, base), c = a < 30 ? 0 : Math.min(DN.clapMost, s.claps.size * DN.clap); if (c) fans(s.A.user.id, c, false); tell(s.k, { a: 'end', kind: 'solo', A: nm(s.A), sa: a, fa: f + c, claps: s.claps.size }); return me(s.A); }
     if (s.kind === 'npc') { const Q = DN.npc[s.lv], b = Q.a[0] + Math.round(rand() * (Q.a[1] - Q.a[0])), w = a > b ? 1 : a < b ? 2 : 0; let f = 0, won = 0; if (w === 1) { if (Q.win && !dA.boss) { dA.boss = 1; dA.wins++; won = 1; } f = fans(s.A.user.id, Q.f); } tell(s.k, { a: 'end', kind: 'npc', A: nm(s.A), B: { i: 0, n: Q.n }, sa: a, sb: b, w, fa: f, won }); return me(s.A); }
     const b = acc(s.B), dB = get(s.B.user.id), V = [...s.votes.values()], share = V.length ? V.filter(v => v === 1).length / V.length : .5, ta = Math.round(a + DN.crowd * share), tb = Math.round(b + DN.crowd * (1 - share)), w = ta > tb ? 1 : ta < tb ? 2 : 0, ua = s.A.user.id, ub = s.B.user.id;
     const n = dA.pair[ub] | 0, ok = n < DN.pairDay && (dB.pair[ua] | 0) < DN.pairDay && Math.min(a, b) >= 20; dA.pair[ub] = n + 1; dB.pair[ua] = (dB.pair[ua] | 0) + 1; let fa = 0, fb = 0;
@@ -86,6 +96,7 @@ export function createDance({ db, now = () => Date.now(), log = () => {}, rand =
     const uid = C.user.id, t = now(), k = venue(C), d = get(uid); if (!open && (m.a === 'teach' || m.a === 'learn')) return;
     switch (m.a) {
       case 'me': return me(C);
+      case 'clk': return send(C, { a: 'clk', c: Number.isFinite(m.c) ? m.c : 0, s: t });   // the shared clock: friends who dance together are on the same beat
       case 'top': return board(C);
       case 'solo': case 'npc': { if (!k) return err(C, 'Come to Dance Street first.'); if (slots.has(k)) return err(C, 'Somebody is on the floor now. Cheer them, your turn is next.'); if (slotOf(C)) return; const lv = m.lv; if (m.a === 'npc' && !DN.npc[Number.isInteger(lv) ? lv : -1]) return; start(k, m.a, C, null, lv); return; }
       case 'ask': {

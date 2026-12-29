@@ -14,7 +14,7 @@ const TAG_FAR = 80, CHAT_MAX = 40;
 const TS = matchMedia && matchMedia('(pointer:coarse)').matches ? 1.2 : 1;   // names a little bigger on phones
 const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl']);
 const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault',
-  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', d1: 'on_dance0', d2: 'on_dance1', d3: 'on_dance2', s1: 'on_crawl', s2: 'on_tread' };   // the on_ moves are made the first time somebody does them (api.extra)
+  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread' };   // the on_ moves are made the first time somebody does them (api.extra)
 const FALLBACK = { jump3: 'jump', jump_run: 'jump', cr_idle: 'idle', cr_walk: 'walk', cr_slide: 'run', prone_idle: 'lie', prone_fwd: 'lie', vault: 'jump', fight_idle: 'idle', text: 'idle', hit_head: 'idle', punch: 'idle', kick: 'idle', lie: 'idle', walk2: 'walk', run: 'walk' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const $ = s => document.querySelector(s);
@@ -217,7 +217,8 @@ export function createOnline(api) {
   function pose(R, s, dt) {
     const C = R.cast, a = s.a, sp = Math.abs(s.s);
     R.code = a;
-    let name = CLIP[a] || (/^sh\d/.test(a) ? 'on_sit' : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
+    const dn = /^d\d+$/.test(a);
+    let name = CLIP[a] || (dn ? 'on_dance' + (a.slice(1) - 1) : /^sh\d/.test(a) ? 'on_sit' : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
     if (a === 'w') ts = clamp(Math.max(sp, .5) / (C.wv || 1.4), .6, 1.6);
     else if (a === 'w2') ts = clamp(Math.max(sp, .4) / (C.w2v || .9), .6, 1.3);
     else if (a === 'r') ts = clamp(Math.max(sp, 2.5) / (C.rv || 4.5), .7, 1.5);
@@ -227,6 +228,7 @@ export function createOnline(api) {
     else if (a === 'pu' || a === 'ki') ts = 1.25;
     const again = ONCE.has(a) && s.q !== R.q; R.q = s.q;
     play(R, name, ts, again);
+    if (dn && s.q && R.cn === name && api.beat) api.beat(R.cur, s.q);   // an emote: q is when it began, so everybody in the dance is on the same beat
     const off = (R.X.off[R.cn] || 0); R.oy += (off - R.oy) * Math.min(1, dt * 6); R.inner.position.y = R.oy;
   }
 
@@ -610,7 +612,7 @@ export function createOnline(api) {
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },
     hit: (id, k) => send({ t: 'hit', i: id, k }),
     // everybody near you: where they are, what they are doing ('k': lying down), their stars and badge
-    nearby: () => { const out = []; for (const R of RS.values()) { const s = R.s; if (!s || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z, a: s.a, v: s.v, w: R.w | 0, b: R.b || '', jb: R.jb || '', pt: R.pt || '', ed: R.ed || '', g: R.g || 'm' }); } return out; },
+    nearby: () => { const out = []; for (const R of RS.values()) { const s = R.s; if (!s || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z, r: s.r, a: s.a, q: s.q | 0, v: s.v, w: R.w | 0, b: R.b || '', jb: R.jb || '', pt: R.pt || '', ed: R.ed || '', g: R.g || 'm' }); } return out; },
     bodies: () => [...RS.values()].filter(R => R.root && R.root.visible && R.inner && !R.seat).map(R => ({ id: R.id, jb: R.jb || '', bg: R.bg || '', inner: R.inner, f: R.f, body: R.bodyI && R.bodyI.inner === R.inner ? R.bodyI : (R.bodyI = { cast: R.cast, inner: R.inner, root: R.root }), yaw: R.s ? R.s.r : 0, y: R.s ? R.s.y : 0, x: R.s ? R.s.x : 0, z: R.s ? R.s.z : 0 })),   // who can be seen on foot (the sellers' side bags)
     spot: id => { const R = RS.get(id); return R && R.s ? { x: R.s.x, y: R.s.y, z: R.s.z } : null; },
     get myId() { return S.me ? S.me.id : -1; },
