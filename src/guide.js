@@ -69,7 +69,7 @@ const TIPS = [
         m: 'Tap it to see all of Lagos. Pick a place, tap SET GPS, then follow the red line.' },
       { t: 'Your phone', ic: 'phone', at: '#phoneBtn', k: 'Click it or press [P]: rides, work, calls, photos and Gist. A red number means something new.',
         m: 'Tap it for rides, work, calls, photos and Gist. A red number means something new.' },
-      { t: 'Your bag', ic: 'bag', at: '#bagBtn', k: 'Click it or press [B]. Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.',
+      { t: 'Your backpack', ic: 'bag', at: '#bagBtn', k: 'Click it or press [B]. Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.',
         m: 'Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.' },
       { t: 'Your money', ic: 'cash', at: '#cash', k: 'Open Work and earn on your phone to make more. Spend it on rides, cars, houses and food.' },
       { t: 'Settings and tips', ic: 'gear', at: '#setBtn', k: 'Graphics, sound, all the keys, and these tips again.',

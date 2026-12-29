@@ -91,6 +91,18 @@ export function createHair(A) {
         L.push({ geo, mat: m, ground }); }); return L; });
     p.catch(() => H.glbs.delete(name)); H.glbs.set(name, p); return p;
   }
+  // his beard goes with his mouth: the same smile and jaw his face was given (tools/character/anim/face_moves.py), from the corner of his mouth
+  const MOUTH = { p_chidi: [.026, 1.72673, .16603] };
+  function smiling(root, pid, geo, body) {
+    const M = MOUTH[pid]; let face = null; if (M) root.traverse(o => { if (!face && o.isMesh && !o.userData.beardx && o.morphTargetDictionary && o.morphTargetDictionary.smile != null) face = o; }); if (!face) return null;
+    const [cx, cy, cz] = M, P = geo.attributes.position, n = P.count, D = new Float32Array(n * 3), J = new Float32Array(n * 3), k = 1 / body.scale.x, sq = v => v * v, sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    for (let i = 0; i < n; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), ax = Math.abs(x), s = x < 0 ? -1 : 1, fr = Math.max(0, Math.min(1, (z - cz + .045) / .03));
+      const a = Math.exp(-sq((ax - cx) / .017) - sq((y - cy) / .016)) * fr, b = Math.exp(-sq((ax - cx - .016) / .02) - sq((y - cy - .032) / .018)) * fr, c = Math.exp(-sq(ax / .013) - sq((y - cy) / .011)) * fr;
+      D[i * 3] = s * (.0045 * a + .0008 * b) * Math.min(1, ax / .006) * k; D[i * 3 + 1] = (.0068 * a + .0032 * b - .0009 * c) * k; D[i * 3 + 2] = (-.0022 * a + .0022 * b - .0008 * c) * k;
+      const lip = Math.sqrt(Math.max(0, 1 - sq(ax / cx))), f2 = sm(cz - .065, cz - .01, z) * sm(cy - .066, cy - .044, y), low = y < cy - .001, w = low ? (lip + (1 - lip) * sm(0, .024, cy - .001 - y)) * f2 : 0;   // (under the mouth it goes down with the jaw)
+      J[i * 3 + 1] = (-.0062 * w + (low ? 0 : .0007 * lip * (1 - sm(0, .012, y - cy)) * f2)) * k; J[i * 3 + 2] = -.0016 * w * k; }
+    const L = [], T = face.morphTargetDictionary; for (const q in T) L[T[q]] = new THREE.BufferAttribute(q === 'smile' ? D : q === 'mouth_open' ? J : new Float32Array(n * 3), 3); geo.morphAttributes.position = L; geo.morphTargetsRelative = true; return face;
+  }
   async function applyBeard(root, pid, id) {
     if (!root) return false; await load().catch(() => null); if (!H.J) return false; root.userData.beard = id || null;
     let L = null; if (id && beardsOf(pid).some(b => b.id === id)) { try { L = await beardGlb(`beard_${id}_${pid}`); } catch (e) { console.warn('beard', id, e); } }
@@ -99,8 +111,9 @@ export function createHair(A) {
     const bones = body.skeleton.bones, hi = bones.findIndex(b => /Head$/.test(b.name)), ni = bones.findIndex(b => /Neck$/.test(b.name));
     for (const d of L) { const geo = d.geo.clone(), n = geo.attributes.position.count, W = geo.attributes._headw, JI = new Uint16Array(n * 4), JW = new Float32Array(n * 4);
       for (let i = 0; i < n; i++) { const w = W ? W.getX(i) : 1; JI[i * 4] = hi; JI[i * 4 + 1] = ni; JW[i * 4] = w; JW[i * 4 + 1] = 1 - w; }
+      const face = smiling(root, pid, geo, body);
       geo.applyMatrix4(body.matrix.clone().invert()); geo.setAttribute('skinIndex', new THREE.BufferAttribute(JI, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(JW, 4));
-      const m = new THREE.SkinnedMesh(geo, d.mat); m.name = 'beard~' + (d.ground ? 'ground' : 'hair'); m.userData.beardx = 1; m.frustumCulled = false; m.castShadow = !d.ground; m.receiveShadow = true; m.renderOrder = d.ground ? 1 : 0; m.layers.mask = body.layers.mask; body.parent.add(m); m.bind(body.skeleton, new THREE.Matrix4()); if (A.shaped) A.shaped(root, m, body); }
+      const m = new THREE.SkinnedMesh(geo, d.mat); m.name = 'beard~' + (d.ground ? 'ground' : 'hair'); if (face) m.morphTargetInfluences = face.morphTargetInfluences; m.userData.beardx = 1; m.frustumCulled = false; m.castShadow = !d.ground; m.receiveShadow = true; m.renderOrder = d.ground ? 1 : 0; m.layers.mask = body.layers.mask; body.parent.add(m); m.bind(body.skeleton, new THREE.Matrix4()); if (A.shaped) A.shaped(root, m, body); }
     return true;
   }
   // everything the barber gave this person: hair and beard
