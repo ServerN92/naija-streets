@@ -69,9 +69,9 @@ export function createOnline(api) {
       case 'guest': S.st = 'guest'; if (m.n != null) S.n = m.n; cnt(m); if (m.m && saved) { save(null); api.toast(m.m, 3); } ui(); break;
       case 'me': signedIn(m); break;
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
-      case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); for (const R of RS.values()) R.retagNow = true; frUI(); break;
+      case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); break;
       case 'frreq': api.toast(`👥 ${m.n} wants to be your friend. Tap the friends button to accept.`, 4); break;
-      case 'err': if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showErr(m.w, m.m); break;
+      case 'err': if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showErr(m.w, m.m); break;
       case 'ok': if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
@@ -82,10 +82,11 @@ export function createOnline(api) {
       case 'romme': case 'romask': case 'romok': case 'rompart': case 'romno': case 'romend': case 'kissfx': api.rom && api.rom(m); break;
       case 'polme': api.pol && api.pol(m); break;
       case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
+      case 'gc': case 'gclog': case 'gcsay': api.gc && api.gc(m); break;
       case 'dn': api.dn && api.dn(m); break;
       case 'dl': case 'dlnew': case 'dlgot': case 'dlend': api.dl && api.dl(m); break;
       case 'gw': case 'gwo': case 'gwcut': api.gw && api.gw(m); break;
-      case 'rs': case 'rscook': case 'rspay': case 'rsgo': case 'rsoff': case 'rstill': case 'rswait': api.rs && api.rs(m); break;
+      case 'rs': case 'rscook': case 'rspay': case 'rsgo': case 'rsoff': case 'rstill': case 'rswait': case 'rssit': case 'rsbill': case 'rsnew': api.rs && api.rs(m); break;
       case 'svme': case 'svjob': case 'svleft': case 'svpaid': case 'svask': case 'svgo': case 'svspots': case 'svdid': case 'svend': api.sv && api.sv(m); break;
       case 'crme': case 'crmeet': case 'crdone': case 'dyme': case 'dyopen': case 'dyok': case 'dygot': api.craft && api.craft(m); break;
       case 'schme': case 'schsit': case 'schq': case 'schr': case 'schend': case 'schnew': case 'schpr': case 'schnewap': case 'schprin': case 'schans': api.sch && api.sch(m); break;
@@ -164,8 +165,8 @@ export function createOnline(api) {
   }
   function joined(j) {
     let R = RS.get(j.i);
-    if (!R) { R = { id: j.i, n: j.n, c: j.c, f: j.f | 0, k: Number.isInteger(j.k) ? j.k : -1, h: j.h || '', z: j.z || '', dr: j.d || '', g: j.g, b: j.b || '', w: j.w | 0, rk: j.rk | 0, jb: j.jb || '', sm: j.sm | 0, pt: j.pt || '', po: j.po || '', rt: j.rt | 0, ed: j.ed || '', bg: j.bg || '', buf: [], root: null, cast: null, mixer: null, acts: {}, cur: null, cn: '', q: -1, d: 1e9, oy: 0, acc: 0, car: null, ck: '', seat: false, tag: null, bub: null, bubT: 0, slot: RS.size }; RS.set(j.i, R); R.tag = tagSprite(j.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt, R.ed); scene.add(R.tag); }
-    else { const k = Number.isInteger(j.k) ? j.k : -1, changed = R.c !== j.c || R.f !== (j.f | 0) || R.k !== k || R.z !== (j.z || ''), retag = R.w !== (j.w | 0) || R.b !== (j.b || '') || R.rk !== (j.rk | 0) || R.jb !== (j.jb || '') || R.pt !== (j.pt || '') || R.po !== (j.po || '') || R.rt !== (j.rt | 0) || R.ed !== (j.ed || ''); R.rt = j.rt | 0; R.bg = j.bg || ''; R.ed = j.ed || ''; R.rk = j.rk | 0; R.jb = j.jb || ''; R.pt = j.pt || ''; R.po = j.po || ''; R.sm = j.sm | 0; R.n = j.n; R.c = j.c; R.f = j.f | 0; R.k = k; R.z = j.z || ''; R.dr = j.d || ''; R.g = j.g; R.b = j.b || ''; R.w = j.w | 0; const nh = j.h || ''; if (changed) dropBody(R); else if (nh !== R.h && R.inner && api.hair) { R.h = nh; api.hair(R.inner, R.c, nh); } R.h = nh;
+    if (!R) { R = { id: j.i, n: j.n, c: j.c, f: j.f | 0, k: Number.isInteger(j.k) ? j.k : -1, h: j.h || '', z: j.z || '', dr: j.d || '', jw: j.jw || '', g: j.g, b: j.b || '', w: j.w | 0, rk: j.rk | 0, jb: j.jb || '', sm: j.sm | 0, pt: j.pt || '', po: j.po || '', rt: j.rt | 0, ed: j.ed || '', bg: j.bg || '', buf: [], root: null, cast: null, mixer: null, acts: {}, cur: null, cn: '', q: -1, d: 1e9, oy: 0, acc: 0, car: null, ck: '', seat: false, tag: null, bub: null, bubT: 0, slot: RS.size }; RS.set(j.i, R); R.tag = tagSprite(j.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt, R.ed); scene.add(R.tag); }
+    else { const k = Number.isInteger(j.k) ? j.k : -1, changed = R.c !== j.c || R.f !== (j.f | 0) || R.k !== k || R.z !== (j.z || ''), retag = R.w !== (j.w | 0) || R.b !== (j.b || '') || R.rk !== (j.rk | 0) || R.jb !== (j.jb || '') || R.pt !== (j.pt || '') || R.po !== (j.po || '') || R.rt !== (j.rt | 0) || R.ed !== (j.ed || ''); R.rt = j.rt | 0; R.bg = j.bg || ''; R.ed = j.ed || ''; R.rk = j.rk | 0; R.jb = j.jb || ''; R.pt = j.pt || ''; R.po = j.po || ''; R.sm = j.sm | 0; R.n = j.n; R.c = j.c; R.f = j.f | 0; R.k = k; R.z = j.z || ''; R.dr = j.d || ''; R.jw = j.jw || ''; R.g = j.g; R.b = j.b || ''; R.w = j.w | 0; const nh = j.h || ''; if (changed) dropBody(R); else if (nh !== R.h && R.inner && api.hair) { R.h = nh; api.hair(R.inner, R.c, nh); } R.h = nh;
       if (retag && R.tag) { const vis = R.tag.visible, pos = R.tag.position.clone(); R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt, R.ed); R.tag.position.copy(pos); R.tag.visible = vis; scene.add(R.tag); } }
     if (!R.root) makeBody(R);
   }
@@ -177,7 +178,7 @@ export function createOnline(api) {
     b.push(s); if (b.length > 10) b.splice(0, b.length - 10);
   }
   function gone(id) { const R = RS.get(id); if (!R) return; RS.delete(id); dropBody(R); dropCar(R); if (R.stk) { R.stk.remove(); R.stk = null; } for (const sp of [R.tag, R.bub, R.glow]) if (sp) { sp.removeFromParent(); sp.material.map.dispose(); sp.material.dispose(); } }
-  function dropAll() { for (const id of [...RS.keys()]) gone(id); }
+  function dropAll() { api.gc && api.gc({ t: 'gcout' }); for (const id of [...RS.keys()]) gone(id); }
 
   async function makeBody(R) {
     if (R.loading) return; R.loading = true;
@@ -193,7 +194,7 @@ export function createOnline(api) {
   }
   function letGo(R) { if (R.grip) { api.gripOff(R.grip); R.grip = null; } }   // hands off the handlebar or the steering wheel
   function dropBody(R) {
-    if (!R.root) return; letGo(R); if (R.gw && api.gowns) api.gowns().otherOff(R); if (R.root.parent) R.root.parent.remove(R.root);
+    if (!R.root) return; letGo(R); if (R.gw && api.gowns) api.gowns().otherOff(R); if (R.jx && api.jewels) api.jewels().otherOff(R); if (R.root.parent) R.root.parent.remove(R.root);
     R.mixer.stopAllAction(); R.mixer.uncacheRoot(R.inner); R.inner.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); });
     R.root = null; R.inner = null; R.mixer = null; R.cast = null; R.seat = false;
   }
@@ -390,7 +391,7 @@ export function createOnline(api) {
         }
       }
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
-      if (R.mixer) { R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { const G = R.gw || R.dr ? api.gowns && api.gowns() : null, on = G && G.other(R, api.gownMax()), foot = !s.v && !s.rd; if (on) G.otherPre(R); R.mixer.update(R.acc); if (on) { G.otherLive(R, foot ? s.y : -1e4, R.acc, foot && /^(i|w|w2)$/.test(s.a), !s.in); if (foot) R.inner.position.y = R.oy + (R.gw.slim ? 0 : R.gw.lift); } R.acc = 0; } if (inside && api.smokes) api.smokes(R, s, dt); }
+      if (R.mixer) { if ((R.jw || R.jx) && api.jewels) api.jewels().other(R, api.gownMax() + 1); R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { const G = R.gw || R.dr ? api.gowns && api.gowns() : null, on = G && G.other(R, api.gownMax(), R.jw && api.jewelKinds ? api.jewelKinds(R.jw) : ''), foot = !s.v && !s.rd; if (on) G.otherPre(R); R.mixer.update(R.acc); if (on) { G.otherLive(R, foot ? s.y : -1e4, R.acc, foot && /^(i|w|w2)$/.test(s.a), !s.in); if (foot) R.inner.position.y = R.oy + (R.gw.slim ? 0 : R.gw.lift); } R.acc = 0; } if (inside && api.smokes) api.smokes(R, s, dt); }
       // the name, the same size on screen near or far
       const tagOn = R.d < TAG_FAR && (fr || !inside || (nb <= 5 && R.d < 9)), sc = clamp(R.d / 11, .34, 5);   // in a full room: your friends' names and the nearest few
       if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt, R.ed); R.tag.visible = vis; scene.add(R.tag); }
@@ -427,11 +428,11 @@ export function createOnline(api) {
     const show = CH.open ? CH.lines.slice(-12) : CH.lines.filter(l => now - l.t < 20000).slice(-5);
     box.textContent = '';
     for (const l of show) {
-      const d = document.createElement('div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : '') + (l.mine ? ' mine' : '');
+      const d = document.createElement('div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : l.ch === 'r' ? ' room' : '') + (l.mine ? ' mine' : '');
       const b = document.createElement('b'); b.textContent = l.n; b.style.color = nameCol(l.n);
       if (CH.open && !l.mine) { b.className = 'mutable'; b.title = 'Tap to mute'; b.addEventListener('click', () => muteAsk(l.n)); }
       const sp = document.createElement('span'); sp.textContent = l.m;
-      if (l.ch === 'a') { const k = document.createElement('i'); k.textContent = 'ALL'; d.appendChild(k); }
+      if (l.ch === 'a' || l.ch === 'r') { const k = document.createElement('i'); k.textContent = l.ch === 'a' ? 'ALL' : 'ROOM'; d.appendChild(k); }
       d.append(b, sp); box.appendChild(d);
     }
     box.hidden = !show.length;
@@ -449,10 +450,10 @@ export function createOnline(api) {
     const inp = $('#chatIn'); setTimeout(() => inp.focus(), 30); chatSeg();
   }
   function closeChat() { CH.open = false; const b = $('#chatBar'); if (b) b.hidden = true; const inp = $('#chatIn'); if (inp) inp.blur(); drawChat(); api.typing(false); }
-  function chatSeg() { for (const b of document.querySelectorAll('#chatSeg button')) b.setAttribute('aria-pressed', String(b.dataset.ch === CH.ch)); $('#chatIn').placeholder = CH.ch === 'a' ? 'Talk to all Lagos…' : 'Talk to people near you…'; }
+  function chatSeg() { for (const b of document.querySelectorAll('#chatSeg button')) b.setAttribute('aria-pressed', String(b.dataset.ch === CH.ch)); $('#chatIn').placeholder = CH.ch === 'a' ? 'Talk to all Lagos…' : CH.ch === 'r' ? 'Talk in the chat room…' : 'Talk to people near you…'; }
   function sendChat() {
     const inp = $('#chatIn'), m = inp.value.trim(); if (!m) { closeChat(); return; }
-    if (send({ t: 'say', m: m.slice(0, 120), ch: CH.ch })) inp.value = '';
+    if (send(CH.ch === 'r' ? { t: 'gc', a: 'say', m: m.slice(0, 120) } : { t: 'say', m: m.slice(0, 120), ch: CH.ch })) inp.value = '';
     else api.toast('Not connected right now.', 2);
   }
   setInterval(() => { if (!CH.open && CH.lines.length) drawChat(); }, 2000);
@@ -522,7 +523,7 @@ export function createOnline(api) {
     for (const n of FRS.out) rq.append(frRow(n, 'request sent', false, [['CANCEL', '', () => send({ t: 'fr', a: 'cancel', u: n })]]));
     if (FRS.f.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = `Your friends (${FRS.f.length})`; ls.append(h); }
     for (const f of FRS.f) {
-      const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : f.h ? 'at home: you fit visit' : 'online';
+      const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : /^resto@/.test(f.h || '') ? 'in their restaurant: you can visit' : f.h ? 'at home: you fit visit' : 'online';
       ls.append(frRow(f.n, where, !!f.on, [['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
     }
     const rk = api.roomKey ? api.roomKey() : '', near = [...RS.values()].filter(R => R.s && !isFr(R.n) && !has(FRS.out, R.n) && !has(FRS.in, R.n) && (rk ? R.s.in === rk : !R.s.in && R.d < 40)).sort((a, b) => a.d - b.d).slice(0, 30);
@@ -592,12 +593,17 @@ export function createOnline(api) {
       const W = R.car && R.car.def ? R.car.def.W / 2 + 2.2 : 3.6, d = Math.hypot(s.x - x, s.z - z); if (d < Math.max(W, 3.2) + 1 && d < bd) { bd = d; best = { id: R.id, n: R.n, type: s.v, vc: s.vc, x: s.x, y: s.y, z: s.z, h: s.r }; } } return best; },
     friendPose: id => { const R = RS.get(id); if (!R || !R.s || !R.s.v || R.s.in || !isFr(R.n)) return null; return R.s; },
     isFriend: isFr, get myId() { return S.me ? S.me.id : 0; },
+    // the chat room of a building (src/chatroom.js): its words in the list, the third choice in the chat bar, who is a friend (1) or was asked (2), who is muted
+    roomSaid: (n, m) => { CH.lines.push({ n, m, ch: 'r', mine: !!S.me && n === S.me.name, t: performance.now() }); if (CH.lines.length > CHAT_MAX) CH.lines.shift(); if (!CH.mute.has(n.toLowerCase())) drawChat(); },
+    roomSeg: on => { const q = document.querySelector('#chatSeg button[data-ch=r]'); if (q) q.hidden = !on; if (!on) { if (CH.ch === 'r') { CH.ch = 'n'; chatSeg(); } if (CH.lines.some(l => l.ch === 'r')) { CH.lines = CH.lines.filter(l => l.ch !== 'r'); drawChat(); } } },
+    friendState: n => (isFr(n) ? 1 : has(FRS.out, n) ? 2 : 0), isMuted: n => CH.mute.has(n.toLowerCase()), mute: n => muteAsk(n), nameCol,
     mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
     friendHomes: key => (S.me ? FRS.f.filter(f => f.on && f.h && f.h === `${key}@${f.n}`).map(f => f.n) : []),   // the friends who are home in that house now
-    friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h })) : []),
+    friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h && !/^resto@/.test(f.h) })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
     shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
     someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
+    bodyOf: n => { for (const R of RS.values()) if (R.n === n && R.inner && R.s) return R; return null; },   // the body drawn for a player you see
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },

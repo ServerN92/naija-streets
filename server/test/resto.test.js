@@ -48,3 +48,45 @@ test('they sell while you are away, for some hours, and the till keeps it', () =
   T.C.p.in = 'Your restaurant_ab@0,0'; T.go(2); T.R.handle(T.C, { a: 'till' }); assert.equal(T.C.cash, cash + all); assert.equal(T.last('rs').till, 0); T.go(3000); assert.equal(T.last('rs').till, 0, 'inside and closed: nothing sells');
   T.R.hello(T.C); T.skip(36e5); T.R.handle(T.C, { a: 'me' }); assert.ok(T.last('rs').till > 0, 'the game was closed inside the restaurant: they carry on too'); T.R.handle(T.C, { a: 'away' }); const k = T.last('rs').till; T.skip(36e5); T.R.handle(T.C, { a: 'me' }); assert.equal(T.last('rs').till, k);
 });
+// ---- friends who visit
+import { createVisits } from '../src/visit.js';
+function visit(o = {}) {
+  const T = setup(o.deco), got = [], did = [], D = { user: { id: 77, name: 'Bola' }, cash: 1e6, p: { in: 'resto@Ada' } }, X = { user: { id: 78, name: 'Stranger' }, cash: 1e6, p: { in: 'resto@Ada' } }, seen = [], friends = new Set([77]);
+  T.C.p.in = 'resto@Ada'; const online = new Map([[T.id, T.C], [77, D], [78, X]]); let t = Date.UTC(2026, 11, 28, 11);
+  const box = c => (c === D ? got : c === X ? seen : T.sent), R = createResto({ db: T.db, now: () => t, rand: () => .5, ctx: { online, life: u => T.life[u], paid: () => RS.price, user: n => ({ Ada: { id: T.id, name: 'Ada' }, Bola: { id: 77, name: 'Bola' } })[n] || null, mayBeIn: (r, uid) => (uid === T.id || friends.has(uid) ? 'resto' : false),
+    send: (c, m) => box(c).push(m), err: (c, w, m) => box(c).push({ t: 'err', m }), give: (c, n) => { c.cash += n; }, spend: (c, n) => { if (c.cash < n) return false; c.cash -= n; return true; }, did: (c, n) => did.push(n) } });
+  const last = (L, k) => [...L].reverse().find(q => q.t === k), pot = k => { R.handle(T.C, { a: 'cook', k }); t += RS.cook; R.handle(T.C, { a: 'done' }); };
+  return { ...T, R, D, X, got, seen, did, online, friends, last, pot, own: m => R.handle(T.C, m), bola: m => R.handle(D, { u: 'Ada', ...m }), go: s => { for (let i = 0; i < s; i++) { t += 1000; R.tick(); } } };
+}
+test('a friend sits, orders, pays when the plate comes; the owner gets exactly that', () => {
+  const T = visit(); T.bola({ a: 'in' }); const v = T.last(T.got, 'rs'); assert.equal(v.host, 'Ada'); for (const k of ['m', 'tm', 'till', 'n']) assert.equal(v[k], undefined, 'the owner\'s money stays private: ' + k);
+  T.bola({ a: 'sit', s: 0 }); assert.match(T.last(T.got, 'err').m, /closed/); T.pot('jollof'); T.own({ a: 'open', n: 4 }); T.bola({ a: 'order', k: 'jollof', p: 120000 }); assert.match(T.last(T.got, 'err').m, /Sit down/);
+  T.bola({ a: 'sit', s: 2 }); assert.equal(T.last(T.got, 'rssit').s, 2); T.bola({ a: 'order', k: 'yam', p: 90000 }); assert.match(T.last(T.got, 'err').m, /finished/); T.bola({ a: 'order', k: 'jollof', p: 1 }); assert.match(T.last(T.got, 'err').m, /price/); T.bola({ a: 'order', k: '__proto__', p: 1 });
+  T.bola({ a: 'order', k: 'jollof', p: 120000 }); T.bola({ a: 'order', k: 'jollof', p: 120000 }); assert.match(T.last(T.got, 'err').m, /already/); assert.equal(T.D.cash, 1e6, 'nothing is paid yet'); const g = T.last(T.sent, 'rs').g.find(q => q.f === 'Bola'); assert.equal(g.s, 2);
+  T.go(4); T.own({ a: 'take' }); const was = T.C.cash; T.own({ a: 'serve', i: g.i }); T.own({ a: 'serve', i: g.i }); assert.equal(T.D.cash, 1e6 - 120000); assert.equal(T.C.cash, was + 120000); assert.equal(T.last(T.got, 'rsbill').n, 120000); assert.deepEqual(T.did, [120000]); assert.equal(T.C.rsd.st.jollof, 9); assert.equal(T.C.rsd.n, 0, 'not one of the 200 customers');
+  T.go(15); assert.ok(!T.last(T.sent, 'rs').g.some(q => q.f)); assert.equal(T.D.cash, 1e6 - 120000); T.bola({ a: 'order', k: 'jollof', p: 120000 }); assert.ok(T.last(T.sent, 'rs').g.some(q => q.f), 'a second plate without standing up');
+});
+test('leaving, closing, no money, no service: nobody pays for nothing', () => {
+  const T = visit(); T.pot('eba'); T.own({ a: 'open', n: 4 }); const order = () => { T.bola({ a: 'sit', s: 1 }); T.bola({ a: 'order', k: 'eba', p: 110000 }); return T.last(T.sent, 'rs').g.find(q => q.f); };
+  let g = order(); T.go(4); T.own({ a: 'take' }); T.D.p.in = ''; T.own({ a: 'serve', i: g.i }); assert.equal(T.D.cash, 1e6); assert.equal(T.C.rsd.st.eba, 10); T.go(1); assert.equal(T.C.rs.fs.size, 0);
+  T.D.p.in = 'resto@Ada'; g = order(); T.D.cash = 5; T.go(4); T.own({ a: 'take' }); T.own({ a: 'serve', i: g.i }); assert.equal(T.D.cash, 5); assert.equal(T.C.rsd.st.eba, 10); assert.match(T.last(T.got, 'err').m, /not enough/); T.D.cash = 1e6;
+  order(); const rep = T.C.rsd.rep; T.C.rs.next = Infinity; for (const q of [...T.C.rs.g.values()]) if (!q.u) T.C.rs.g.delete(q.i); T.go(RS.fwait / 1000 + 1); assert.match(T.last(T.got, 'err').m, /did not pay/); assert.equal(T.C.rsd.rep, rep, 'a friend cannot spoil your name');
+  order(); T.own({ a: 'close' }); assert.equal(T.D.cash, 1e6); assert.equal(T.last(T.got, 'rs').on, 0); assert.ok(T.last(T.got, 'rsoff'));
+});
+test('a chair has one person; strangers and unfriended people get nothing', () => {
+  const T = visit(); T.pot('beans'); T.own({ a: 'open', n: 4 }); T.R.handle(T.X, { u: 'Ada', a: 'in' }); T.R.handle(T.X, { u: 'Ada', a: 'sit', s: 0 }); assert.equal(T.seen.length, 0);
+  for (const s of [-1, 4, 1.5, '1', null]) T.bola({ a: 'sit', s }); assert.equal(T.C.rs.fs.size, 0); T.friends.add(78); for (let s = 0; s < 3; s++) { T.R.handle(T.X, { u: 'Ada', a: 'sit', s }); } assert.equal(T.C.rs.fs.size, 1); T.bola({ a: 'sit', s: 2 }); assert.match(T.last(T.got, 'err').m, /taken/); T.bola({ a: 'sit', s: 3 });
+  T.go(80); assert.ok([...T.C.rs.g.values()].every(g => g.u || g.s < 2), 'customers do not take the friends\' chairs'); T.friends.delete(77); T.go(1); assert.equal(T.C.rs.fs.size, 1); T.bola({ a: 'up' }); T.bola({ a: 'zzz' }); T.R.handle(T.D, { u: 'Nobody', a: 'in' });
+});
+test('the waiter serves friends too and takes the usual share', () => {
+  const T = visit(); T.C.cash = 1e8; for (const w of ['ck', 'wt']) T.own({ a: 'hire', w }); T.own({ a: 'open', n: 4 }); T.go(24); T.bola({ a: 'sit', s: 3 }); const k = Object.keys(T.C.rsd.st)[0]; T.C.rsd.st[k] = 20; T.bola({ a: 'order', k, p: RS.dishes[k] }); T.go(60); assert.equal(T.D.cash, 1e6 - RS.dishes[k]); assert.equal(T.sent.find(o => o.f === 'Bola' && o.t === 'rspay').n, RS.dishes[k] - Math.round(RS.dishes[k] * .15 / 1000) * 1000);
+});
+test('the door: friends may look in while the owner is there, others only at a party', () => {
+  let t = 1e6; const out = [], mk = (id, name, hm) => ({ user: { id, name }, p: { hm, in: hm }, ws: { send() {} } }), A = mk(1, 'Ada', 'resto@Ada'), B = mk(2, 'Bola', ''), X = mk(3, 'Xela', ''), online = new Map([[1, A], [2, B], [3, X]]);
+  const L = { 1: { resto: 1, deco: { resto: [['cooker', 0, 1, 1, 0]] }, paint: { resto: { a: 1 } } } }, V = createVisits({ now: () => t, ctx: { online, send: (c, o) => out.push([c.user.id, o]), err: () => {}, ok: () => {}, are: (a, b) => a + b === 3, user: n => [...online.values()].map(c => c.user).find(u => u.name === n) || null, life: u => L[u], clean: s => s } });
+  const look = c => { V.handle(c, { a: 'look', u: 'Ada', k: 'resto' }); return out.at(-1)[1]; }; assert.equal(look(B).deco.length, 1); assert.equal(look(X).no, 1); assert.equal(V.mayBeIn('resto@Ada', 2), 'resto'); assert.equal(V.mayBeIn('resto@Ada', 3), false);
+  A.p.hm = ''; assert.equal(look(B).no, 1); A.p.hm = 'resto@Ada'; V.handle(A, { a: 'party', h: { k: 'resto', x: 1, z: 1, l: 'x' } }); assert.equal(look(X).deco.length, 1); V.handle(B, { a: 'party', h: { k: 'resto', x: 1, z: 1, l: 'x' } }); assert.equal(V.houseOk(B, { k: 'resto', x: 1, z: 1 }), null);
+});
+test('a friend who waits is served before the customers', () => {
+  const T = visit(); T.pot('jollof'); T.own({ a: 'open', n: 4 }); T.C.rs.next = Infinity; for (let i = 1; i < 4; i++) T.C.rs.g.set(100 + i, { i: 100 + i, k: 'jollof', s: i, st: 'wait', t: 0, by: Infinity, fast: 0 }); T.bola({ a: 'sit', s: 0 }); T.bola({ a: 'order', k: 'jollof', p: 120000 }); T.own({ a: 'take' }); assert.equal([...T.C.rs.g.values()].find(g => g.u).st, 'tray'); assert.equal([...T.C.rs.g.values()].filter(g => g.st === 'tray').length, 3);
+});

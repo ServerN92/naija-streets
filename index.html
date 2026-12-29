@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="955cab0dd3">
+<meta name="ns-build" content="6cdc722b15">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -615,7 +615,7 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 .chatlog .cl{background:rgba(12,14,18,.55);border-radius:8px;padding:4px 9px;text-shadow:0 1px 2px #000;overflow-wrap:anywhere;align-self:flex-start;max-width:100%;box-sizing:border-box}
 .chatlog .cl b{margin-right:6px}.chatlog .cl b.mutable{cursor:pointer;text-decoration:underline dotted}
 .chatlog .cl i{font-style:normal;font-size:11px;font-weight:700;background:var(--danfo);color:var(--ink);border-radius:4px;padding:1px 4px;margin-right:6px;vertical-align:1px}
-.chatlog .cl.mine{background:rgba(22,160,107,.35)}
+.chatlog .cl.mine{background:rgba(22,160,107,.35)}.chatlog .cl.room i{background:#34d17c}.seg button[hidden]{display:none}
 .chatbar{position:absolute;left:50%;top:calc(10px + var(--st));transform:translateX(-50%);width:min(620px,calc(100vw - 24px - var(--sl) - var(--sr)));box-sizing:border-box;display:flex;gap:8px;align-items:center;background:rgba(12,14,18,.94);border:1px solid var(--line);border-radius:14px;padding:8px;pointer-events:auto;z-index:8}
 .chatbar .seg{flex:none;padding:2px}.chatbar .seg button{min-height:40px;padding:6px 10px;font-size:14px}
 .chatbar input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--cream);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;min-height:44px;box-sizing:border-box;-webkit-user-select:text;user-select:text}
@@ -717,7 +717,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
   <div class="toast romcard" id="romCard" hidden role="dialog" aria-label="Love request"></div>
   <div class="chatlog" id="chatLog" hidden aria-live="polite"></div>
   <form class="chatbar" id="chatBar" hidden autocomplete="off">
-    <div class="seg" id="chatSeg" role="group" aria-label="Who hears you"><button type="button" data-ch="n" aria-pressed="true">Near</button><button type="button" data-ch="a" aria-pressed="false">All Lagos</button></div>
+    <div class="seg" id="chatSeg" role="group" aria-label="Who hears you"><button type="button" data-ch="n" aria-pressed="true">Near</button><button type="button" data-ch="a" aria-pressed="false">All Lagos</button><button type="button" data-ch="r" aria-pressed="false" hidden>Room</button></div>
     <input id="chatIn" maxlength="120" placeholder="Talk to people near you…" enterkeyhint="send" autocomplete="off" spellcheck="true">
     <button type="submit" class="go">SEND</button><button type="button" class="x" id="chatX" aria-label="Close the chat">✕</button>
   </form>
@@ -1034,7 +1034,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=955cab0dd3"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=6cdc722b15"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

@@ -25,7 +25,7 @@ export function lifeOk(d, now = Date.now()) {
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
     flat: d.flat === true,
-    own, ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
+    own, ...jewelsOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
     ease: Math.round(num(d.ease, 0, 1) * 1000) / 1000,
     eat: Math.round(num(d.eat, 0, 1) * 1000) / 1000,       // the care bars: hunger and tiredness (0 fine .. 1 full)
     sleep: Math.round(num(d.sleep, 0, 1) * 1000) / 1000,
@@ -65,10 +65,17 @@ function panOk(d) {
   const pan = {}; for (const [k, v] of Object.entries(d.pan).slice(0, 20)) if (FOOD.has(k) && typeof v === 'number' && v >= 1) pan[k] = Math.min(20, Math.floor(v));
   return { pan };
 }
+// the men's outfits of the royal collection (the same ids as src/gowns.js); every other id is a gown
+export const MEN_WEAR = new Set('mlounge mchampion mgiant mstreet magbada masooke msenator mchief mbenin mkente memir mdelta mmaharaja msheikh mcoronation mguard madmiral mascot mhighland mtuxedo mgroom mboss msavile mopera mdiamond mgalaxy mdragon mfire mwinter'.split(' '));
+// the watches and jewellery (the same ids as src/jewels.js): piece.kind.who (m men, f women, b both)
+export const JEWELS = new Map('classic.watch.b diver.watch.m racer.watch.m pearlw.watch.f president.watch.m moon.watch.b octagon.watch.m tank.watch.f serpent.watch.f engine.watch.m iced.watch.b cuban.neck.m rope.neck.m cross.neck.m eagle.neck.m icecuban.neck.m crownp.neck.m heart.neck.f pearls.neck.f beads.neck.b sapphire.neck.f cascade.neck.f collar.neck.f studs.ear.b hoops.ear.f pearle.ear.f icehoops.ear.f blued.ear.f chandelier.ear.f band.ring.b signet.ring.m eternity.ring.f solitaire.ring.f champ.ring.m royal.ring.f bangles.wrist.f coralw.wrist.b cubanw.wrist.m tennis.wrist.b cuff.wrist.f'.split(' ').map(s => { const [id, kind, who] = s.split('.'); return [id, { kind, who }]; }));
+// what is worn, 'iced0-cuban2': known pieces, one of each kind, that this person may wear
+export function jewelsWorn(s, may = () => true) { const r = [], K = new Set(); for (const p of (typeof s === 'string' && s.length < 90 ? s : '').split('-').slice(0, 5)) { const q = /^([a-z]{3,12})([0-2])$/.exec(p), J = q && JEWELS.get(q[1]); if (J && !K.has(J.kind) && may(q[1], +q[2], J)) { K.add(J.kind); r.push(p); } } return r.join('-'); }
+function jewelsOk(d) { const jw = {}; if (d.jw && typeof d.jw === 'object' && !Array.isArray(d.jw)) for (const k of JEWELS.keys()) { const v = d.jw[k]; if (Number.isInteger(v) && (v & 7)) jw[k] = v & 7; } return { jw, jon: jewelsWorn(d.jon, (id, m) => (jw[id] || 0) >> m & 1) }; }
 function gownsOk(d) {
   const M = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 60)) if (/^[a-z]{3,12}$/.test(k) && Number.isInteger(v) && (v & 63)) r[k] = v & 63; return r; };
   const gw = M(d.gw), q = /^([a-z]{3,12})\.([0-5])\.[0-59]$/.exec(typeof d.gon === 'string' ? d.gon : '');
-  return { gw, gu: M(d.gu), gon: q && (gw[q[1]] || 0) >> +q[2] & 1 ? q[0] : '' };
+  return { gw, gu: M(d.gu), ...(d.gf && typeof d.gf === 'object' ? { gf: M(d.gf) } : {}), gon: q && (gw[q[1]] || 0) >> +q[2] & 1 ? q[0] : '' };
 }
 function hairOk(d) {
   const ID = /^[a-z0-9_]{2,24}$/, PID = /^p_[a-z]{2,12}$/, hair = {};
@@ -140,7 +147,7 @@ function relOk(r, now) {
 function relNoOk(o) { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 12)) if (/^[a-z]{2,12}$/.test(k) && Number.isFinite(+v)) out[k] = (+v) | 0; return out; }
 // the house you were inside when you left, and whose (the game checks again that you may go in)
 function inOk(q) {
-  if (!q || typeof q !== 'object' || typeof q.k !== 'string' || !/^(flat|face|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null;
+  if (!q || typeof q !== 'object' || typeof q.k !== 'string' || !/^(flat|face|resto|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null;
   const c = (v, m) => Math.round(Math.min(m, Math.max(-m, +v || 0)) * 100) / 100;
   return { k: q.k, n: typeof q.n === 'string' && /^[\w .'-]{1,32}$/.test(q.n) ? q.n : '', x: c(q.x, 99), z: c(q.z, 99), r: c(q.r, 7) };
 }

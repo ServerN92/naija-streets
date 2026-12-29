@@ -183,7 +183,7 @@ export function createHome(A) {
     H.cur = ctx; const M = R.marks || {};
     if (ctx.kind !== 'flat') {
       IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]); if (ctx.kind === 'est' && A.villaDress) A.villaDress(R, ctx.p, ctx.fl);
-      R.label = ctx.kind === 'shop' ? 'Your restaurant' : `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
+      R.label = ctx.kind === 'shop' ? ctx.name : `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
       { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host && ctx.kind !== 'shop') { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
@@ -231,10 +231,10 @@ export function createHome(A) {
     A.goRoom(R, at || 'door', fl === 0 && !at ? (host ? `Welcome to ${host.n}'s house. Feel at home!` : L().boxes.some(b => b[1] === p.id && b[3] === 'in' && ready(b)) ? 'Welcome home! Your furniture box dey wait for you.' : 'Welcome home!') : null);
   }
   // your restaurant: one big hall with its kitchen, empty when you buy it
-  async function enterResto() {
-    if (A.busy() || !L().resto) return; await loadCat().catch(() => {}); const R = await A.intGet('int_resto', 'Opening your restaurant…'); if (!R) return; if (DM.on) dmEnd(); R.visit = '';
-    const ctx = { kind: 'shop', house: 'resto', p: null, st: 'RESTO', fl: 0, info: RESTO, info0: RESTO, name: 'Your restaurant', host: null }; R.onEnter = () => { R.onEnter = null; prep(R, ctx); };
-    const empty = !(L().deco.resto || []).length; A.goRoom(R, 'door', L().boxes.some(b => b[1] === 'resto' && b[3] === 'in' && ready(b)) ? 'Your box dey wait for you inside.' : empty ? 'Your own restaurant! Order cooker, tables and more: Naija Home on your phone, or press Arrange, then Buy more.' : 'Welcome, Oga! Business time.');
+  async function enterResto(host = null) {   // (host: the friend you visit, with their things)
+    if (A.busy() || (!host && !L().resto)) return; await loadCat().catch(() => {}); const R = await A.intGet('int_resto', host ? `Going in to ${host.n}…` : 'Opening your restaurant…'); if (!R) return; if (DM.on) dmEnd(); R.visit = host ? host.n : '';
+    const ctx = { kind: 'shop', house: 'resto', p: null, st: 'RESTO', fl: 0, info: RESTO, info0: RESTO, name: host ? `${host.n}'s restaurant` : 'Your restaurant', host }; R.onEnter = () => { R.onEnter = null; prep(R, ctx); };
+    const empty = !(L().deco.resto || []).length; A.goRoom(R, 'door', host ? `Welcome to ${host.n}'s restaurant. Sit down at a table to order.` : L().boxes.some(b => b[1] === 'resto' && b[3] === 'in' && ready(b)) ? 'Your box dey wait for you inside.' : empty ? 'Your own restaurant! Order cooker, tables and more: Naija Home on your phone, or press Arrange, then Buy more.' : 'Welcome, Oga! Business time.');
   }
   function restoMenu() { const l = L(); if (l.resto) return enterResto();
     A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty: you buy the cooker, tables and signs and arrange it your way. Then cook, open the door, and customers come, eat and pay you.', [{ name: 'Your own restaurant', sub: 'Yours for good · up to 200 customers a day', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
