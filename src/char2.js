@@ -492,7 +492,7 @@ export function sizeReady(tpl, D) {   // at load, on the resting body: where the
 const SIZED = new WeakMap();   // shared mesh -> { size: its own mesh }
 function sizedGeo(o, base, J, kind) {
   let M = SIZED.get(base); if (!M) SIZED.set(base, M = {}); if (M[kind]) return M[kind];
-  const shell = g => { const n = new THREE.BufferGeometry(); n.setIndex(g.index); for (const k in g.attributes) n.setAttribute(k, g.attributes[k]); for (const r of g.groups) n.addGroup(r.start, r.count, r.materialIndex); return n; };
+  const shell = g => { const n = new THREE.BufferGeometry(); n.setIndex(g.index); for (const k in g.attributes) n.setAttribute(k, g.attributes[k]); for (const r of g.groups) n.addGroup(r.start, r.count, r.materialIndex); n.morphAttributes = g.morphAttributes; n.morphTargetsRelative = g.morphTargetsRelative; return n; };   // the blink and the smile go along
   const F = base.userData.fits, n = shell(base); let N = null; if (F) { N = { all: n }; for (const k in F) if (k !== 'all') N[k] = shell(F[k]); for (const k in N) N[k].userData.fits = N; }
   for (const g of N ? Object.values(N) : [n]) g.userData.sizeOf = base;
   const was = o.geometry; o.geometry = n; const ok = shapeManMesh(o, J, kind); o.geometry = was; delete n.userData.manBase;

@@ -190,6 +190,7 @@ export function createOnline(api) {
     const inner = api.clone(C.tpl); if (api.size) api.size(inner, id, R.z); R.rest = api.restOf ? api.restOf(inner) : null; api.setOutfit(inner, R.f >= 0 ? R.f : 0); if (api.tone) api.tone(inner, id, R.k); if (api.hair) api.hair(inner, id, R.h);   // their skin tone, their hair and beard
     const root = new THREE.Group(); root.rotation.order = 'YXZ'; root.add(inner); root.visible = false; scene.add(root);
     let hips = null; inner.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (!hips && o.isBone && /Hips$/.test(o.name)) hips = o; });
+    if (api.face) api.face(inner);   // they blink
     Object.assign(R, { cast: C, X, root, inner, hips, mixer: new THREE.AnimationMixer(inner), acts: {}, cur: null, cn: '', q: -1 });
   }
   function letGo(R) { if (R.grip) { api.gripOff(R.grip); R.grip = null; } }   // hands off the handlebar or the steering wheel

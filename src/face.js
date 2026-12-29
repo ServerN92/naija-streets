@@ -15,7 +15,7 @@ export function createFaces(THREE) {
     const D = head.morphTargetDictionary;
     inner.traverse(o => { if (o !== head && o.isMesh && o.morphTargetDictionary && o.morphTargetDictionary.blink === D.blink && o.morphTargetInfluences.length === head.morphTargetInfluences.length) o.morphTargetInfluences = head.morphTargetInfluences; });   // a face in several parts (skin, teeth, lashes) moves as one
     L.push({ m: head, inf: head.morphTargetInfluences, b: D.blink, o: D.mouth_open, s: D.smile, root: inner, ctx, bone, look: opt.look !== false,
-      nb: .5 + Math.random() * 4, bt: -1, mo: 0, ph: Math.random() * 50, sm: Math.random() < .35 ? .2 + Math.random() * .25 : 0, g: 0, gq: null, gb: null });
+      nb: .5 + Math.random() * 4, bt: -1, mo: 0, ph: Math.random() * 50, sm: opt.smile != null ? opt.smile : Math.random() < .35 ? .2 + Math.random() * .25 : 0, g: 0, gq: null, gb: null });
   }
   function talk(inner, sec = 1.5) { if (inner) inner.userData.talkT = Math.max(inner.userData.talkT || 0, sec); }
   function live(r) { let o = r; while (o.parent) o = o.parent; return o.isScene; }
