@@ -11,27 +11,28 @@
    The houses: the estate mansions (their insides: assets/models/int_est_<type>_<floor>.glb, int_est.json, from
    lib/int_export.py: empty, kitchen and bathrooms fitted; stairs go up and down floors). */
 export function createHome(A) {
-  const { THREE } = A;
+  const { THREE } = A, { SUITE_ITEMS, SUITE_CATS, createSuiteShop } = A.suites;
   const H = { cat: [], by: {}, cats: [], atlas: null, catP: null, int: null, intP: null, mdl: new Map(), tpl: new Map(), boxP: null, cur: null, out: [], seen: new Set(), t: 0, dirty: 0 };
   const DELIVER_MS = 3 * 60e3, SHOP_MS = 5 * 60e3, MAX_ITEMS = 150, MAX_ALL = 300;
   const appPrice = it => Math.round(it.price * 1.2 / 500) * 500, delFee = it => Math.round((150000 + it.price * .08) / 500) * 500, appTotal = it => appPrice(it) + delFee(it);
-  const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury', shop: 'Restaurant' }, { RESTO, RESTO_PRICE, WLET, WSIZE, WMAX, WLEN, DESIGNS, badWall, cleanWall, wordTex } = A.resto, BOX_S = .48;   // (a box one person can carry)
+  const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury', shop: 'Restaurant', ...SUITE_CATS }, { RESTO, RESTO_PRICE, WLET, WSIZE, WMAX, WLEN, DESIGNS, badWall, cleanWall, wordTex } = A.resto, BOX_S = .48;   // (a box one person can carry)
   const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; if (!l.paint || typeof l.paint !== 'object') l.paint = {}; if (!l.words || typeof l.words !== 'object' || Array.isArray(l.words)) l.words = {}; if (!Array.isArray(l.tok)) l.tok = []; if (!Array.isArray(l.tokb)) l.tokb = []; return l; };
   // your store is one invisible place on the phone: what you pack in one house can come out in another (kept per house in the record, as before)
   const stored = () => { const st = L().store, ok = new Set(A.houses().map(h => h.id)); return Object.entries(st).filter(([k]) => ok.has(k)).flatMap(([, x]) => x); };
   const takeStored = (id, first) => { const st = L().store; for (const k of [first, ...Object.keys(st)]) { const i = (st[k] || []).indexOf(id); if (i >= 0) { st[k].splice(i, 1); if (!st[k].length) delete st[k]; return k; } } return null; };
   const putStored = (id, house) => { const st = L().store; const k = (st[house] || []).length < 200 ? house : A.houses().map(h => h.id).find(q => (st[q] || []).length < 200); if (!k) return false; (st[k] = st[k] || []).push(id); return true; };
-  const r2 = v => Math.round(v * 100) / 100, { PAINTS, FINISHES } = A.interior, IN = A.interior.createInterior(A), RUG_Y = .018;
+  const r2 = v => Math.round(v * 100) / 100, { PAINTS, FINISHES } = A.interior, IN = A.interior.createInterior(A), RUG_Y = .018, SU = createSuiteShop({ THREE, interior: IN, detail: matchMedia("(pointer:coarse)").matches ? .55 : .85 }), yOf = it => it.suite ? SU.yOf(it) : it.kind === 'rug' ? RUG_Y : 0, solid = it => it.kind !== 'rug' && it.kind !== 'ceil' && it.kind !== 'wall' && it.kind !== 'set';
 
   // ---------------------------------------------------------------- the catalogue and the models
   function loadCat() {
     if (H.catP) return H.catP;
-    H.catP = A.json('assets/models/furniture.json').then(J => { H.cat = J.items; H.atlas = J.atlas || null; for (const it of J.items) H.by[it.id] = it; H.cats = [...new Set(J.items.map(i => i.cat))]; return J; });
+    H.catP = A.json('assets/models/furniture.json').then(J => { H.cat = J.items = [...J.items.filter(i => !i.suite), ...SUITE_ITEMS]; H.atlas = J.atlas || null; for (const it of J.items) H.by[it.id] = it; H.cats = [...new Set(J.items.map(i => i.cat))]; return J; });
     H.catP.catch(e => { console.warn('furniture', e); H.catP = null; }); return H.catP;
   }
   function loadInt() { if (H.intP) return H.intP; H.intP = A.json('assets/models/int_est.json').then(J => (H.int = J)); H.intP.catch(() => { H.intP = null; }); return H.intP; }
   function model(id) {
     if (A.shisha().SETS[id]) return Promise.resolve(A.shisha().model(id));   // built by the game, nothing to download (src/shisha.js)
+    if (SU.has(id)) return SU.model(id);   // the collections, also built here (src/suiteshop.js)
     if (H.mdl.has(id)) return H.mdl.get(id);
     const p = A.glb('fur_' + id).then(g => { const root = g.scene; root.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; for (const m of [].concat(o.material)) { if (m.map) m.map.colorSpace = THREE.SRGBColorSpace; if (m.transparent || m.opacity < 1) { m.depthWrite = false; m.side = THREE.DoubleSide; } } }); return root; });
     p.catch(e => { console.warn('furniture model', id, e); H.mdl.delete(id); }); H.mdl.set(id, p); return p;
@@ -43,7 +44,7 @@ export function createHome(A) {
   const bathOf = ctx => (ctx.host ? ctx.host.bath : (L().bath || {})[ctx.house]) || {};
   function bathFit(ctx) {
     A.bath.clear(ctx.R, ctx.rooms); const T = bathOf(ctx), tier = k => T[k === 'B' ? 'b' : k] || 0, id = k => `bf_${k}${tier(k)}`, D = { open: ctx.info.open.filter(o => o[0] === ctx.fl) }, put = [];
-    const deco = (ctx.host ? ctx.host.deco : L().deco[ctx.house] || []).filter(q => q[1] === ctx.fl && H.by[q[0]] && H.by[q[0]].kind !== 'rug').map(q => ({ it: H.by[q[0]], x: q[2], z: q[3], r: q[4] })), sham = { ...ctx, items: [...deco] };
+    const deco = (ctx.host ? ctx.host.deco : L().deco[ctx.house] || []).filter(q => q[1] === ctx.fl && H.by[q[0]] && solid(H.by[q[0]])).map(q => ({ it: H.by[q[0]], x: q[2], z: q[3], r: q[4] })), sham = { ...ctx, items: [...deco] };
     const front = (I, d = .4) => ({ x: I.x + Math.sin(I.r) * (I.it.d / 2 + d), z: I.z + Math.cos(I.r) * (I.it.d / 2 + d) }), add = (k, x, z, yaw) => { const I = { k, id: id(k), it: H.by[id(k)], x, z, r: yaw }; I.at = front(I); put.push(I); sham.items.push(I); return I; };
     const list = A.bathT.BATHS[`${ctx.st}_${ctx.fl}`] || []; for (const q of list) if (q.t !== 's' || !list.some(o => o !== q && Math.hypot(o.x - q.x, o.z - q.z) < .92)) { const o = q.t === 's' ? .02 : q.t === 't' ? 0 : .035; add(q.t, q.x + Math.sin(q.r) * o, q.z + Math.cos(q.r) * o, q.r); }
     const doors = D.open.filter(o => o[5] < .1).map(o => o[1] === 'x' ? { x: (o[3] + o[4]) / 2, z: o[2] } : { x: o[2], z: (o[3] + o[4]) / 2 });
@@ -59,7 +60,7 @@ export function createHome(A) {
   function bathShop() { const ctx = H.cur; if (!ctx || ctx.kind !== 'est' || ctx.host) return; if (DM.on) dmEnd(); const all = L().bath = L().bath || {}, now = () => all[ctx.house] || {}, N = A.bathT.TIER;
     const buy = (k, n, t, cost) => () => { if (!A.pay(cost)) { A.toast(`You need ${A.naira(cost)} for this.`, 2.6); return; } all[ctx.house] = { ...now(), [k]: t }; A.save(true); A.closeMenu(); A.fade(() => { if (H.cur === ctx) prep(ctx.R, ctx); }); A.toast(`${N[t]} ${n.toLowerCase()} don enter every bathroom for this house!`, 3.4); };
     A.openMenu('LUXURY BATHROOM', 'For all the bathrooms in this house', () => A.bathT.BATH_PARTS.flatMap(([k, n, s, g]) => { const t = now()[k] || 0, out = []; if (t < 1) out.push({ name: `Silver ${n.toLowerCase()}`, sub: 'Polished silver, grey marble', btn: `Buy ${A.naira(s)}`, act: buy(k, n, 1, s) }); if (t < 2) out.push({ name: `Gold ${n.toLowerCase()}`, sub: 'Gold finish, black and white marble', btn: `Buy ${A.naira(g)}`, act: buy(k, n, 2, g) }); if (t === 2) out.push({ name: `Gold ${n.toLowerCase()}`, sub: 'You have this already. The best!', btn: 'Yours', off: 1, act: () => {} }); return out; })); }
-  const thumbCss = (it, px) => { const a = H.atlas; if (!a || it.ti == null) return ''; const c = a.cols, r = a.rows || Math.ceil(H.cat.length / c), x = it.ti % c, y = Math.floor(it.ti / c);
+  const thumbCss = (it, px) => { const a = it.at || H.atlas; if (!a || it.ti == null) return ''; const c = a.cols, r = a.rows || Math.ceil(H.cat.length / c), x = it.ti % c, y = Math.floor(it.ti / c);
     return `background:url(${A.assetUrl(a.file)}) ${-x * px}px ${-y * px}px/${c * px}px ${r * px}px no-repeat`; };
 
   // ---------------------------------------------------------------- buying
@@ -107,22 +108,34 @@ export function createHome(A) {
   function stamp(G, I) { const it = I.it, c = Math.cos(I.r), s = Math.sin(I.r), hw = it.w / 2 - .06, hd = it.d / 2 - .06, ex = Math.abs(c * hw) + Math.abs(s * hd), ez = Math.abs(s * hw) + Math.abs(c * hd);
     const i0 = Math.max(0, Math.floor((I.x - ex - G.x0) / G.CS)), i1 = Math.min(G.gw - 1, Math.floor((I.x + ex - G.x0) / G.CS)), j0 = Math.max(0, Math.floor((I.z - ez - G.z0) / G.CS)), j1 = Math.min(G.gd - 1, Math.floor((I.z + ez - G.z0) / G.CS));
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const dx = G.x0 + (i + .5) * G.CS - I.x, dz = G.z0 + (j + .5) * G.CS - I.z, lx = dx * c - dz * s, lz = dx * s + dz * c; if (Math.abs(lx) <= hw && Math.abs(lz) <= hd) G.grid[j * G.gw + i] = 1; } }
-  function restamp(ctx, skip = null) { const G = ctx.R.grid; if (!G || !ctx.base) return; G.grid.set(ctx.base); for (const I of ctx.items) if (I !== skip && I.it.kind !== 'rug') stamp(G, I); ctx.acts = 0; }
+  function restamp(ctx, skip = null) { const G = ctx.R.grid; if (!G || !ctx.base) return; G.grid.set(ctx.base); for (const I of ctx.items) if (I !== skip && solid(I.it)) stamp(G, I); ctx.acts = 0; }
   const inRect = (I, x, z, pad = 0) => { const c = Math.cos(I.r), s = Math.sin(I.r), dx = x - I.x, dz = z - I.z; return Math.abs(dx * c - dz * s) < I.it.w / 2 - .04 + pad && Math.abs(dx * s + dz * c) < I.it.d / 2 - .04 + pad; };
   function canPlace(ctx, I, x, z, r) {
+    if (I.it.kind === 'wall') { const q = SU.onWall(ctx.R.dress, I.it, x, z); return !!q && Math.hypot(q.x - x, q.z - z) < .06 && !ctx.items.some(O => O !== I && O.it.kind === 'wall' && Math.hypot(O.x - x, O.z - z) < (O.it.w + I.it.w) / 2 && Math.abs(Math.sin(O.r - q.r)) < .1); }
     const it = I.it, c = Math.cos(r), s = Math.sin(r), hw = it.w / 2 - .05, hd = it.d / 2 - .05, nu = Math.max(1, Math.ceil(hw * 2 / .2)), nv = Math.max(1, Math.ceil(hd * 2 / .2)), G = ctx.R.grid;
     for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) { const lu = -hw + 2 * hw * a / nu, lv = -hd + 2 * hd * b / nv, px = x + lu * c + lv * s, pz = z - lu * s + lv * c;
       if (!inside(ctx, px, pz)) return false;
-      if (it.kind === 'rug') continue;
+      if (!solid(it)) continue;
       if (G && cellOf(G, ctx.base, px, pz)) return false;
-      for (const O of ctx.items) if (O !== I && O.it.kind !== 'rug' && inRect(O, px, pz)) return false; }
+      for (const O of ctx.items) if (O !== I && solid(O.it) && inRect(O, px, pz)) return false; }
     return true;
   }
   async function spawn(ctx, rec, fix = false) {
-    const it = H.by[rec[0]]; if (!it) return null; let tpl; try { tpl = await model(it.id); } catch (e) { return null; } if (H.cur !== ctx) return null; H.tpl.set(it.id, tpl);
-    const o = tpl.clone(true); o.position.set(rec[2], it.kind === 'rug' ? RUG_Y : 0, rec[3]); o.rotation.y = rec[4]; ctx.R.homeG.add(o);
-    const I = { id: it.id, it, o, x: rec[2], z: rec[3], r: rec[4], fl: rec[1], fix }; o.traverse(m => { m.userData.home = I; }); ctx.items.push(I); restamp(ctx, DM.drag && DM.drag.I); return I;
+    const it = H.by[rec[0]]; if (!it) return null; if (it.kind === 'set') return spawnSet(ctx, rec, it); let tpl; try { tpl = await model(it.id); } catch (e) { return null; } if (H.cur !== ctx) return null; H.tpl.set(it.id, tpl);
+    const o = tpl.clone(true); o.position.set(rec[2], yOf(it), rec[3]); o.rotation.y = rec[4]; ctx.R.homeG.add(o);
+    const I = { id: it.id, it, o, x: rec[2], z: rec[3], r: rec[4], fl: rec[1], fix }; o.traverse(m => { m.userData.home = I; }); ctx.items.push(I); restamp(ctx, DM.drag && DM.drag.I); if (it.suite) hung(ctx); return I;
   }
+  // a floor, curtains or wall frames for one room: built to the size of that room
+  async function spawnSet(ctx, rec, it) { const D = ctx.R.dress, r = D && IN.roomAt(D, rec[2], rec[3]); if (!r) return null; let q; try { q = await SU.set(it.id, D, r); } catch (e) { console.warn('set', e); return null; } if (H.cur !== ctx) return null;
+    const I = { id: it.id, it, o: q.g, x: r2((r.x0 + r.x1) / 2), z: r2((r.z0 + r.z1) / 2), r: 0, fl: rec[1], room: r.id, parts: q.parts }; ctx.R.homeG.add(q.g); ctx.items.push(I); hung(ctx); return I; }
+  const wallOf = (ctx, x, z, ax) => (ctx.R.walls || []).filter(w => w.alongX === ax && Math.abs((ax ? w.cz : w.cx) - (ax ? z : x)) < .45 && Math.abs((ax ? w.cx : w.cz) - (ax ? x : z)) < w.len / 2 + .1).sort((a, b) => a.len - b.len)[0] || null;
+  // what hangs on a wall goes down with it when you look in from above; the lamps, fans and pictures the house came with make room for yours
+  function hung(ctx) { const D = ctx.R.dress; ctx.hang = []; if (!D) return; const top = new Set(), pics = new Set(), W = [];
+    for (const I of ctx.items) { const rm = I.room || (I.it.kind === 'ceil' && (IN.roomAt(D, I.x, I.z) || {}).id); if (I.it.kind === 'ceil') top.add(rm); if (I.it.kind === 'wall') { W.push(I); ctx.hang.push([I.o, wallOf(ctx, I.x, I.z, Math.abs(Math.cos(I.r)) > .5)]); } if (I.parts) { if (/frames$/.test(I.id)) pics.add(rm); for (const [o, x, z, ax] of I.parts) ctx.hang.push([o, wallOf(ctx, x, z, ax)]); } }
+    const m = new THREE.Matrix4(), p = new THREE.Vector3(), O = new THREE.Matrix4().makeScale(0, 0, 0), gone = (x, y, z) => { const r = IN.roomAt(D, x, z), id = r && r.id; return (y > 2.9 && top.has(id)) || (y > 1 && y < 2.6 && (pics.has(id) || W.some(I => Math.hypot(I.x - x, I.z - z) < I.it.w / 2 + .6))); };
+    for (const f of D.fans) f.off = gone(f[0], 3.4, f[2]);
+    for (const g of D.high.children) { if (!g.isInstancedMesh || (D.blades || []).includes(g) || g.geometry.type === 'CircleGeometry') continue; const B = g.userData.all || (g.userData.all = g.instanceMatrix.array.slice()); for (let i = 0; i < g.count; i++) { m.fromArray(B, i * 16); if (!g.geometry.boundingBox) g.geometry.computeBoundingBox(); g.geometry.boundingBox.getCenter(p).applyMatrix4(m); g.setMatrixAt(i, gone(p.x, p.y, p.z) ? O : m); } g.instanceMatrix.needsUpdate = true; } }
+  function hangTick(ctx) { for (const [o, w] of ctx.hang || []) { const v = !w || !ctx.R.sims || w.k > .5; if (o.visible !== v) o.visible = v; } }
   // where you can sit on a piece: found once per model by looking straight down on it (seat height, 38 to 58 cm); the backrest is the
   // highest side, and you face away from it. A bed: the top of the mattress.
   const SEATS = new Map(), _rc = new THREE.Raycaster(), _dn = new THREE.Vector3(0, -1, 0);
@@ -253,29 +266,34 @@ export function createHome(A) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hitV = new THREE.Vector3();
   function floorAt(e) { const r = A.canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, A.camera); return ray.ray.intersectPlane(plane, hitV) ? { x: hitV.x, z: hitV.z } : null; }
   function pickAt(e) { const ctx = H.cur; if (!ctx) return null; const r = A.canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, A.camera);
-    const hits = ray.intersectObjects(ctx.R.homeG.children, true); for (const h of hits) { const I = h.object.userData.home; if (I && !I.fix && ctx.items.includes(I)) return I; } return null; }
+    const hits = ray.intersectObjects(ctx.R.homeG.children, true); for (const h of hits) { const I = h.object.userData.home; if (I && !I.fix && I.it.kind !== 'set' && I.o.visible && ctx.items.includes(I)) return I; } return null; }
   function markFor(I) { if (!DM.mark) { DM.mark = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2fbf71, transparent: true, opacity: .35, depthWrite: false })); DM.mark.renderOrder = 3; }
     const m = DM.mark; if (!I) { if (m.parent) m.parent.remove(m); return; } if (m.parent !== H.cur.R.homeG) H.cur.R.homeG.add(m);
     m.scale.set(I.it.w + .12, 1, I.it.d + .12); m.position.set(I.o.position.x, .02, I.o.position.z); m.rotation.y = I.o.rotation.y; m.material.color.set(I.bad ? 0xe03131 : 0x2fbf71); }
   function select(I) { DM.sel = I; markFor(I); ui(); }
-  function nearValid(ctx, I, x, z, r) { if (canPlace(ctx, I, x, z, r)) return { x, z }; for (let d = .25; d < 8; d += .25) for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; if (canPlace(ctx, I, px, pz, r)) return { x: px, z: pz }; } return null; }
+  function nearValid(ctx, I, x, z, r) { if (I.it.kind === 'wall') { const q = SU.onWall(ctx.R.dress, I.it, x, z); return q && canPlace(ctx, I, q.x, q.z, q.r) ? q : null; } if (canPlace(ctx, I, x, z, r)) return { x, z }; for (let d = .25; d < 8; d += .25) for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; if (canPlace(ctx, I, px, pz, r)) return { x: px, z: pz }; } return null; }
   async function placeNew(id, at) {
     const ctx = H.cur; if (!ctx) return; const it = H.by[id]; if (!it) return; if (ctx.items.filter(I => !I.fix).length >= MAX_ITEMS) { A.toast('The house don full! Pack something away first.'); return; }
     if (!stored().includes(id)) return;
     if (Object.values(L().deco).reduce((a, x) => a + x.length, 0) >= MAX_ALL) { A.toast(`You don put ${MAX_ALL} pieces for all your houses. Pack something away first.`, 3.5); return; }
-    const probe = { it, x: 0, z: 0, r: DM.yaw + Math.PI }, r = Math.round(probe.r / (Math.PI / 4)) * (Math.PI / 4); const q = nearValid(ctx, probe, at.x, at.z, r);
+    if ((it.kind === 'set' || it.kind === 'wall') && !ctx.R.dress) { A.toast('This one is made for the estate houses.', 3); return; }
+    if (it.kind === 'set') { const rm = IN.roomAt(ctx.R.dress, at.x, at.z); if (!rm) { A.toast('Move the picture to the room you want first.', 3); return; } const from = takeStored(id, ctx.house); if (from == null) return; const part = id.split('_')[1], old = ctx.items.find(I => I.room === rm.id && I.id.split('_')[1] === part); if (old) unset(old, true);
+      const I = await spawnSet(ctx, [id, ctx.fl, (rm.x0 + rm.x1) / 2, (rm.z0 + rm.z1) / 2, 0], it); if (!I) { putStored(id, from); return; } saveLayout(ctx); if (A.thud) A.thud(.5); ui(); return; }
+    const probe = { it, x: 0, z: 0, r: DM.yaw }, r = Math.round(probe.r / (Math.PI / 4)) * (Math.PI / 4); const q = nearValid(ctx, probe, at.x, at.z, r);
     if (!q) { A.toast('No space for am here. Clear small space or try another room.', 3); return; }
-    const from = takeStored(id, ctx.house); if (from == null) return; const I = await spawn(ctx, [id, ctx.fl, r2(q.x), r2(q.z), r]); if (!I) { putStored(id, from); return; } saveLayout(ctx); select(I); DM.f = { x: q.x, z: q.z };
+    const from = takeStored(id, ctx.house); if (from == null) return; const I = await spawn(ctx, [id, ctx.fl, r2(q.x), r2(q.z), it.kind === 'wall' ? q.r : r]); if (!I) { putStored(id, from); return; } saveLayout(ctx); select(I); DM.f = { x: q.x, z: q.z };
   }
-  function packSel() { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; if (!putStored(I.id, ctx.house)) { A.toast('Your store don full. Sell something for Tokunbo Market first.', 3); return; } ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); select(null); restamp(ctx); saveLayout(ctx); A.toast(`${I.it.name} packed into your store. You fit bring am out for any of your houses.`, 2.4); }
-  function turnSel(d = 1) { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; const nr = I.r + d * Math.PI / 4; restamp(ctx, I); const q = nearValid(ctx, I, I.x, I.z, nr);
+  function unset(I, quiet) { const ctx = H.cur, i = ctx.items.indexOf(I); if (i < 0) return; if (!putStored(I.id, ctx.house)) { A.toast('Your store don full.', 3); return; } ctx.items.splice(i, 1); ctx.R.homeG.remove(I.o); hung(ctx); if (!quiet) { saveLayout(ctx); ui(); A.toast(`${I.it.name} dey your store now.`, 2.2); } }
+  const setsHere = () => { const ctx = H.cur, D = ctx.R.dress, r = D && IN.roomAt(D, DM.f.x, DM.f.z); return r ? ctx.items.filter(I => I.room === r.id) : []; };
+  function packSel() { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; if (!putStored(I.id, ctx.house)) { A.toast('Your store don full. Sell something for Tokunbo Market first.', 3); return; } ctx.items.splice(ctx.items.indexOf(I), 1); ctx.R.homeG.remove(I.o); select(null); restamp(ctx); if (I.it.suite) hung(ctx); saveLayout(ctx); A.toast(`${I.it.name} packed into your store. You fit bring am out for any of your houses.`, 2.4); }
+  function turnSel(d = 1) { const ctx = H.cur, I = DM.sel; if (!ctx || !I || I.it.kind === 'wall') return; const nr = I.r + d * Math.PI / 4; restamp(ctx, I); const q = nearValid(ctx, I, I.x, I.z, nr);
     if (!q || Math.hypot(q.x - I.x, q.z - I.z) > 1.2) { A.toast('E no fit turn there. Move am small first.', 2.2); restamp(ctx); return; }
-    Object.assign(I, { x: q.x, z: q.z, r: nr }); I.o.position.set(q.x, I.o.position.y, q.z); I.o.rotation.y = nr; restamp(ctx); markFor(I); saveLayout(ctx); }
+    Object.assign(I, { x: q.x, z: q.z, r: nr }); I.o.position.set(q.x, I.o.position.y, q.z); I.o.rotation.y = nr; restamp(ctx); markFor(I); saveLayout(ctx); ui(); }
   // any angle: the slider under the buttons. It turns where it stands; if a wall is in the way it stays at the last angle that fits
   function turnTo(deg) { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; const nr = Math.round(deg * Math.PI / 180 * 1000) / 1000; restamp(ctx, I); const ok = canPlace(ctx, I, I.x, I.z, nr); if (ok) { I.r = nr; I.o.rotation.y = nr; } restamp(ctx); I.bad = !ok; markFor(I); I.bad = false; return ok; }
   function dmStart(opt = {}) {
     const ctx = H.cur; if (!ctx || DM.on) return; DM.on = true; ctx.R.sims = true; const P = A.player; DM.keep = { x: P.x, z: P.z, yaw: P.yaw };
-    DM.f = opt.at ? { ...opt.at } : { x: P.x, z: P.z }; DM.yaw = A.camState.yaw; DM.dist = ctx.kind === 'flat' ? 6.5 : 9; DM.pitch = ctx.kind === 'flat' ? 1.1 : .98;
+    DM.f = opt.at ? { ...opt.at } : { x: P.x, z: P.z }; DM.yaw = A.camState.yaw + Math.PI; DM.dist = ctx.kind === 'flat' ? 6.5 : 9; DM.pitch = ctx.kind === 'flat' ? 1.1 : .98;
     const rig = A.rigRoot(); if (rig) rig.visible = false; H.ui.dm.hidden = false; H.ui.arr.hidden = true; document.body.classList.add('homedm'); if (ctx.kind === 'flat') hideHigh(ctx, true);
     select(null); if (opt.place) placeNew(opt.place, DM.f); else ui();
   }
@@ -291,8 +309,8 @@ export function createHome(A) {
   function cam() {
     if (!DM.on || !H.cur) return false; const R = H.cur.R, b = R.bounds || { x0: -20, x1: 20, z0: -20, z1: 20 };
     DM.f.x = Math.max(b.x0, Math.min(b.x1, DM.f.x)); DM.f.z = Math.max(b.z0, Math.min(b.z1, DM.f.z));
-    DM.low = (DM.low || 0) + ((DM.write ? 1 : 0) - (DM.low || 0)) * .1; const pit = DM.pitch + (.4 - DM.pitch) * DM.low, t = new THREE.Vector3(DM.f.x, .3, DM.f.z), cp = Math.cos(pit);   // writing looks at the walls from lower down
-    A.camera.position.set(t.x + Math.sin(DM.yaw) * cp * DM.dist, t.y + Math.sin(pit) * DM.dist, t.z + Math.cos(DM.yaw) * cp * DM.dist); A.camera.lookAt(t);
+    DM.low = (DM.low || 0) + ((DM.write || DM.paint ? 1 : 0) - (DM.low || 0)) * .1; const pit = DM.pitch + (.4 - DM.pitch) * DM.low, t = new THREE.Vector3(DM.f.x, .3 + .5 * DM.low, DM.f.z), cp = Math.cos(pit), dist = DM.dist + (Math.min(DM.dist, 6.5) - DM.dist) * DM.low;   // writing looks at the walls from lower down
+    A.camera.position.set(t.x + Math.sin(DM.yaw) * cp * dist, t.y + Math.sin(pit) * dist, t.z + Math.cos(DM.yaw) * cp * dist); A.camera.lookAt(t);
     if (A.camera.fov !== 50) { A.camera.fov = 50; A.camera.updateProjectionMatrix(); }
     const dt = Math.min(.05, (performance.now() - (DM.pt || 0)) / 1000); DM.pt = performance.now(); for (const I of H.cur.items) { const up = DM.drag && DM.drag.I === I && DM.drag.moved ? .2 : 0, ly = I.ly || 0; if (!up && !ly) { if (I.o.rotation.z) I.o.rotation.z = 0; continue; } I.vy = up ? 0 : (I.vy || 0) + 9 * dt; let n = up ? ly + (up - ly) * Math.min(1, dt * 11) : Math.max(0, ly - I.vy * dt); if (!up && n <= 0) { I.vy = 0; n = 0; if (A.thud) A.thud(Math.min(1, I.it.w * I.it.d)); } I.o.position.y += n - ly; I.ly = n; I.o.rotation.z = up ? Math.sin(performance.now() / 170) * .012 : 0; }
     A.player.x = DM.f.x; A.player.z = DM.f.z;   // the walls between the camera and this spot drop
@@ -301,10 +319,10 @@ export function createHome(A) {
   function onDown(e) {
     if (!DM.on) return; e.preventDefault(); try { H.ui.pad.setPointerCapture(e.pointerId); } catch (_) {}
     DM.pts.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button });
-    if (DM.pts.size === 2) { DM.drag = DM.pan = null; const [a, c] = [...DM.pts.values()]; DM.pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), ang: Math.atan2(c.y - a.y, c.x - a.x), dist: DM.dist, yaw: DM.yaw }; return; }
+    if (DM.pts.size === 2) { if (DM.drag && !DM.drag.moved && !DM.drag.was) { restamp(H.cur); select(null); } DM.drag = DM.pan = null; const [a, c] = [...DM.pts.values()]; DM.pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), ang: Math.atan2(c.y - a.y, c.x - a.x), dist: DM.dist, yaw: DM.yaw }; return; }
     if (DM.paint || DM.write) { DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false }; return; }
     const I = pickAt(e), f = floorAt(e);
-    if (I && f && e.button !== 2) { select(I); restamp(H.cur, I); DM.drag = { I, ox: f.x - I.x, oz: f.z - I.z, x: I.x, z: I.z, moved: false }; return; }
+    if (I && f && e.button !== 2) { const was = DM.sel === I; select(I); restamp(H.cur, I); DM.drag = { I, ox: f.x - I.x, oz: f.z - I.z, x: I.x, z: I.z, moved: false, was }; return; }
     DM.pan = { x: e.clientX, y: e.clientY, f: { ...DM.f }, yaw: DM.yaw, rot: e.button === 2 || e.shiftKey, moved: false };
   }
   function onMove(e) {
@@ -312,7 +330,7 @@ export function createHome(A) {
     if (DM.pinch && DM.pts.size >= 2) { const [a, c] = [...DM.pts.values()], d = Math.hypot(a.x - c.x, a.y - c.y), ang = Math.atan2(c.y - a.y, c.x - a.x);
       DM.dist = Math.max(4, Math.min(16, DM.pinch.dist * DM.pinch.d / Math.max(20, d))); DM.yaw = DM.pinch.yaw - (ang - DM.pinch.ang); return; }
     const D = DM.drag;
-    if (D) { const f = floorAt(e); if (!f) return; const nx = Math.round((f.x - D.ox) * 20) / 20, nz = Math.round((f.z - D.oz) * 20) / 20; D.moved = true;
+    if (D) { const f = floorAt(e); if (!f) return; let nx = Math.round((f.x - D.ox) * 20) / 20, nz = Math.round((f.z - D.oz) * 20) / 20; D.moved = true; if (D.I.it.kind === 'wall') { const q = SU.onWall(H.cur.R.dress, D.I.it, nx, nz); if (!q) return; nx = q.x; nz = q.z; D.I.r = D.I.o.rotation.y = q.r; }
       D.I.o.position.set(nx, D.I.o.position.y, nz); D.I.bad = !canPlace(H.cur, D.I, nx, nz, D.I.r); D.nx = nx; D.nz = nz; markFor(D.I); return; }
     const P = DM.pan; if (!P) return; const dx = e.clientX - P.x, dy = e.clientY - P.y; if (Math.abs(dx) + Math.abs(dy) > 4) P.moved = true;
     if (P.rot) { DM.yaw = P.yaw - dx * .008; return; }
@@ -322,7 +340,8 @@ export function createHome(A) {
   function onUp(e) {
     if (!DM.on) return; DM.pts.delete(e.pointerId); if (DM.pts.size < 2) DM.pinch = null;
     const D = DM.drag; if (D) { DM.drag = null; const ctx = H.cur, I = D.I;
-      if (D.moved && !I.bad && D.nx != null) { I.x = D.nx; I.z = D.nz; saveLayout(ctx); } else if (D.moved) { I.o.position.set(I.x, I.o.position.y, I.z); A.toast('E no fit stay there. Find free floor.', 2); }
+      if (D.moved && I.bad && D.nx != null && I.it.kind !== 'wall') { const s = nearValid(ctx, I, D.nx, D.nz, I.r); if (s && Math.hypot(s.x - D.nx, s.z - D.nz) <= 1.01) { D.nx = s.x; D.nz = s.z; I.bad = false; I.o.position.set(s.x, I.o.position.y, s.z); } }   // a little off: it settles in the nearest free spot
+      if (D.moved && !I.bad && D.nx != null) { I.x = D.nx; I.z = D.nz; saveLayout(ctx); if (I.it.suite) hung(ctx); } else if (D.moved) { I.o.position.set(I.x, I.o.position.y, I.z); A.toast('E no fit stay there. Find free floor.', 2); }
       I.bad = false; restamp(ctx); markFor(I); return; }
     if (DM.paint || DM.write) { if (DM.pan && !DM.pan.moved) { if (DM.write) writeAt(e); else paintAt(e); } DM.pan = null; return; }
     if (DM.pan && !DM.pan.moved && !pickAt(e)) select(null); DM.pan = null;
@@ -339,16 +358,18 @@ export function createHome(A) {
   function onWheel(e) { if (!DM.on) return; e.preventDefault(); DM.dist = Math.max(4, Math.min(16, DM.dist * (e.deltaY > 0 ? 1.1 : .91))); }
 
   // ---------------------------------------------------------------- the buttons
-  const CSS = `#homeArr{position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(50% - 100px);z-index:9;background:#F2B705;color:#0E1014;border:0;border-radius:14px;padding:10px 14px;font:800 15px "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  const CSS = `#homeArr{position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(50% - 100px);z-index:14;background:#F2B705;color:#0E1014;border:0;border-radius:14px;padding:10px 14px;font:800 15px "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #homeDM{position:fixed;inset:0;z-index:9;touch-action:none}
-body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint,body.homedm #xhair,body.homedm #speedo{display:none!important}#homeDM .pad{position:absolute;inset:0;touch-action:none}
-#homeDM .dock{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;max-width:96vw}
+body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint,body.homedm #xhair,body.homedm #speedo{display:none!important}body.homedm .toast{top:calc(132px + var(--st,0px))}#homeDM .pad{position:absolute;inset:0;touch-action:none}
+#homeDM .dock{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;width:96vw;pointer-events:none}#homeDM .dock>*{pointer-events:auto}
 #homeDM .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:96vw}
 #homeDM .bar button{background:rgba(14,16,20,.88);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;font:700 15px "Barlow Semi Condensed",system-ui,sans-serif;min-width:64px}
 #homeDM .bar button.ok{background:#2fbf71;color:#08130c;border:0}#homeDM .bar button:disabled{opacity:.4}
 #homeDM .hint{position:absolute;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(14,16,20,.75);color:#fff;border-radius:10px;padding:6px 12px;font:600 13px system-ui,sans-serif;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #homeDM .store{display:flex;gap:8px;overflow-x:auto;max-width:94vw;padding:6px;background:rgba(14,16,20,.82);border-radius:14px}
 #homeDM .store.paint{flex-direction:column;gap:6px;align-items:center;overflow:visible}#homeDM .store.paint .fins,#homeDM .store.paint .sws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:620px}#homeDM .store.paint .fin{width:auto;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:13px}#homeDM .store.paint .fin.on{background:#F2B705;color:#0E1014}#homeDM .store.paint .sw{width:32px;height:32px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.35);font-size:16px}#homeDM .store.paint .sw.on{border-color:#F2B705;box-shadow:0 0 0 2px #F2B705}#homeDM .store.paint .pn{color:#fff;font:600 12px system-ui,sans-serif}
+#homeDM .cats{display:flex;gap:6px;overflow-x:auto;max-width:94vw;scrollbar-width:none}#homeDM .cats .fin{flex:0 0 auto;border:0;padding:7px 12px;border-radius:99px;background:rgba(14,16,20,.86);color:#fff;font:700 14px "Barlow Semi Condensed",system-ui,sans-serif}#homeDM .cats .fin.on{background:#F2B705;color:#0E1014}
+@media (max-width:560px) and (orientation:portrait){#homeDM .hint{top:calc(max(12px,env(safe-area-inset-top)) + 70px);white-space:normal;text-align:center;width:max-content;max-width:86vw}#homeDM .bar{gap:6px}#homeDM .bar button{padding:9px 11px;font-size:14px;min-width:0}}
 @media (max-height:520px),(max-width:560px){#homeDM .store.paint .fins,#homeDM .store.paint .sws{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:min(620px,90vw);padding:2px;scrollbar-width:none}#homeDM .store.paint .fin,#homeDM .store.paint .sw{flex:0 0 auto}#homeDM .store.paint .pn{display:none}}
 #homeDM .store input[type=text]{width:min(420px,86vw);box-sizing:border-box;border:0;border-radius:9px;padding:9px 12px;font:600 16px system-ui,sans-serif;color:#111;background:#fff}#homeDM .ang{display:flex;align-items:center;gap:10px;color:#fff;font:700 14px system-ui,sans-serif;padding:4px 8px}#homeDM .ang input{width:min(320px,48vw);height:28px;accent-color:#F2B705}#homeDM .ang output{min-width:42px;text-align:right}#homeDM .ang.no output{color:#ff8a80}#homeDM .store b{display:block;color:#b4532a;font-size:11px}#homeDM .store button{flex:0 0 auto;width:84px;background:#fff;border:0;border-radius:10px;padding:4px;font:600 11px system-ui,sans-serif;color:#111}#homeDM .store i{display:block;width:76px;height:76px;margin:0 auto 2px}`;
   { const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
@@ -356,17 +377,17 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   H.ui = {};
   H.ui.arr = el('button', null, '🛋 Arrange'); H.ui.arr.id = 'homeArr'; H.ui.arr.type = 'button'; H.ui.arr.hidden = true; H.ui.arr.addEventListener('click', e => { e.stopPropagation(); dmStart(); }); H.ui.arr.addEventListener('pointerdown', e => e.stopPropagation());
   H.ui.dm = el('div'); H.ui.dm.id = 'homeDM'; H.ui.dm.hidden = true; H.ui.pad = el('div', 'pad'); H.ui.hint = el('div', 'hint'); H.ui.store = el('div', 'store'); H.ui.bar = el('div', 'bar');
-  H.ui.dock = el('div', 'dock'); H.ui.dock.append(H.ui.store, H.ui.bar); H.ui.dm.append(H.ui.pad, H.ui.hint, H.ui.dock); document.body.append(H.ui.arr, H.ui.dm);
+  H.ui.dock = el('div', 'dock'); H.ui.cats = el('div'); H.ui.cats.hidden = true; H.ui.dock.append(H.ui.cats, H.ui.store, H.ui.bar); H.ui.dm.append(H.ui.pad, H.ui.hint, H.ui.dock); document.body.append(H.ui.arr, H.ui.dm);
   H.ui.pad.addEventListener('pointerdown', onDown); H.ui.pad.addEventListener('pointermove', onMove); for (const ev of ['pointerup', 'pointercancel']) H.ui.pad.addEventListener(ev, onUp);
   H.ui.pad.addEventListener('wheel', onWheel, { passive: false }); H.ui.pad.addEventListener('contextmenu', e => e.preventDefault());
-  for (const ev of ['pointerdown', 'pointerup', 'click', 'touchstart']) for (const n of [H.ui.bar, H.ui.store]) n.addEventListener(ev, e => e.stopPropagation(), { passive: ev !== 'touchstart' });
+  for (const ev of ['pointerdown', 'pointerup', 'click', 'touchstart']) for (const n of [H.ui.bar, H.ui.store, H.ui.cats]) n.addEventListener(ev, e => e.stopPropagation(), { passive: ev !== 'touchstart' });
   let storeOpen = false;
   function ui() {
     if (!H.cur) return; const sel = DM.sel, st = stored();
     H.ui.hint.textContent = sel ? `${sel.it.name}: drag to move it` : (A.touch() ? 'Drag the floor to look around · two fingers to turn and zoom · tap a piece to pick it' : 'Drag the floor to look around · right-drag to turn · wheel to zoom · click a piece to pick it');
     H.ui.bar.textContent = '';
     const b = (t, fn, cls, off) => { const x = el('button', cls || null, t); x.type = 'button'; x.disabled = !!off; x.addEventListener('click', e => { e.stopPropagation(); fn(); }); H.ui.bar.append(x); return x; };
-    if (storeOpen === 'store' && !st.length) storeOpen = false;
+    if (storeOpen === 'store' && !st.length) storeOpen = false; H.ui.cats.hidden = true;
     if (DM.paint) { const p = DM.paint; storeOpen = false; H.ui.hint.textContent = p.c ? 'Tap a wall to paint it · tap the floor to paint the whole room · drag to look around' : 'Tap a wall or the floor to put back the first colour';
       b(p.all ? '▣ Whole room' : '▢ One wall', () => { p.all = !p.all; ui(); }); b('↶ Undo', paintUndo, null, !(DM.undo && DM.undo.length)); b('✓ Finish painting', () => { DM.paint = null; ui(); }, 'ok');
       const W = H.ui.store, sl = W.querySelector('.sws'), sx = sl ? sl.scrollLeft : 0; W.textContent = ''; W.hidden = false; const row = el('div', 'fins'); FINISHES.forEach((n, i) => { const x = el('button', 'fin' + (p.f === i && p.c ? ' on' : ''), n); x.type = 'button'; x.addEventListener('click', e => { e.stopPropagation(); p.f = i; if (!p.c) p.c = PAINTS[0][1]; ui(); }); row.append(x); });
@@ -380,17 +401,21 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
       for (const k of Object.keys(DESIGNS)) { const x = el('button', 'fin dz' + (w.design === k ? ' on' : '')), c = el('canvas'); c.width = c.height = 200; c.style.cssText = 'width:24px;height:24px;display:block'; const g = c.getContext('2d'), q = w.design === k ? '0E1014' : 'ffffff'; g.fillStyle = g.strokeStyle = '#' + q; DESIGNS[k](g, q); x.append(c); x.type = 'button'; x.title = k; x.setAttribute('aria-label', k); x.addEventListener('click', e => { e.stopPropagation(); w.design = w.design === k ? '' : k; ui(); }); F.append(x); }
       const S = el('div', 'sws'); for (const [n, c] of PAINTS) { const x = el('button', 'sw' + (w.c === c ? ' on' : '')); x.type = 'button'; x.title = n; x.setAttribute('aria-label', n); x.style.background = '#' + c; x.addEventListener('click', e => { e.stopPropagation(); w.c = c; ui(); }); S.append(x); } W.append(t, F, S); return; }
     H.ui.store.classList.remove('paint');
-    b('⟲ Turn', () => turnSel(1), null, !sel); b('📦 Pack away', packSel, null, !sel); b(`🧺 Your store (${st.length})`, () => { storeOpen = storeOpen === 'store' ? false : 'store'; ui(); }, null, !st.length);
+    b('⟲ Turn', () => turnSel(1), null, !sel || sel.it.kind === 'wall'); b('📦 Pack away', packSel, null, !sel); b(`🧺 Your store (${st.length})`, () => { storeOpen = storeOpen === 'store' ? false : 'store'; ui(); }, null, !st.length);
     if (H.cur.kind === 'est' && !H.cur.host && !sel) b('🛁 Luxury bathroom', bathShop);
     if (H.cur.R.dress && !sel) b('🎨 Paint walls', () => { select(null); DM.paint = { c: PAINTS[16][1], f: 0, all: false }; ui(); }), b('✍️ Write on wall', () => { select(null); storeOpen = false; DM.write = DM.lastW = DM.lastW || { text: '', c: PAINTS[11][1], f: 0, s: 1, g: false, design: '' }; ui(); });
+    if (!sel && setsHere().length) b('⬇ Take down', () => A.openMenu('TAKE DOWN', 'What dresses this room goes back to your store', setsHere().map(I => ({ name: I.it.name, sub: 'You can put it in another room', btn: 'Take down', act: () => { A.closeMenu(); unset(I); } }))));
     b('🛒 Buy more', () => { storeOpen = storeOpen === 'shop' ? false : 'shop'; ui(); }); b('✓ Done', dmEnd, 'ok');
     H.ui.store.textContent = ''; H.ui.store.hidden = !storeOpen;
+    if (sel && sel.it.kind === 'wall') { storeOpen = false; H.ui.store.hidden = true; return; }
     if (sel) { storeOpen = false; const W = H.ui.store; W.hidden = false; const row = el('div', 'ang'), g = el('input'), o = el('output'), deg = () => ((Math.round(sel.r * 180 / Math.PI) % 360) + 360) % 360; g.type = 'range'; g.min = 0; g.max = 359; g.step = 1; g.value = deg(); g.setAttribute('aria-label', 'Turn to any angle'); o.textContent = deg() + '°';
       g.addEventListener('input', () => { const ok = turnTo(+g.value); o.textContent = g.value + '°'; row.classList.toggle('no', !ok); }); g.addEventListener('change', () => { saveLayout(H.cur); ui(); }); row.append(el('span', null, 'Any angle'), g, o); W.append(row); return; }
     if (storeOpen === 'store') { const seen = {}; for (const id of st) seen[id] = (seen[id] || 0) + 1;
       for (const [id, n] of Object.entries(seen)) { const it = H.by[id]; if (!it) continue; const x = el('button'), im = el('i'); im.style.cssText = thumbCss(it, 76); x.append(im, el('span', null, it.name + (n > 1 ? ` ×${n}` : ''))); x.type = 'button';
         x.addEventListener('click', e => { e.stopPropagation(); storeOpen = false; placeNew(id, { ...DM.f }); }); H.ui.store.append(x); } }
-    if (storeOpen === 'shop') for (const it of H.cat) { const x = el('button'), im = el('i'); im.style.cssText = thumbCss(it, 76); x.append(im, el('span', null, it.name), el('b', null, A.naira(appTotal(it)))); x.type = 'button';
+    if (storeOpen === 'shop') { const row = el('div', 'cats'); for (const k of H.cats) { const x = el('button', 'fin' + (DM.cat === k ? ' on' : ''), CAT_NAME[k] || k); x.type = 'button'; x.addEventListener('click', e => { e.stopPropagation(); DM.cat = DM.cat === k ? '' : k; ui(); }); row.append(x); } H.ui.cats.textContent = ''; H.ui.cats.append(row); row.scrollLeft = DM.catX || 0; row.addEventListener('scroll', () => { DM.catX = row.scrollLeft; }); }
+    H.ui.cats.hidden = storeOpen !== 'shop';
+    if (storeOpen === 'shop') for (const it of H.cat) { if (DM.cat && it.cat !== DM.cat) continue; const x = el('button'), im = el('i'); im.style.cssText = thumbCss(it, 76); x.append(im, el('span', null, it.name), el('b', null, A.naira(appTotal(it)))); x.type = 'button';
       x.addEventListener('click', e => { e.stopPropagation(); const ctx = H.cur; if (!ctx) return;
         A.openMenu(it.name, `${A.naira(appPrice(it))} + ${A.naira(delFee(it))} delivery. The box go reach your door in about 3 minutes. (At the showroom in Ikeja GRA: ${A.naira(it.price)}, no delivery fee.)`,
           [{ name: 'Deliver to this house', sub: ctx.name, btn: `Order · ${A.naira(appTotal(it))}`, off: A.cash() < appTotal(it), act: () => { const r = order(it.id, ctx.house, 'app'); if (r.ok) A.closeMenu(); } }]); });
@@ -401,7 +426,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   function tick(dt) {
     if (H.cur && !H.cur.acts && !DM.on && H.cur.R && A.room() === H.cur.R) { try { actSpots(H.cur); } catch (e) { H.cur.acts = 1; console.warn('seats', e); } }
     const ctx = H.cur; if (ctx && (A.room() !== ctx.R || A.mode() !== 'interior')) { if (DM.on) dmEnd(); H.cur = null; H.ui.arr.hidden = true; }
-    if (H.cur) IN.tick(H.cur.R, dt);
+    if (H.cur) { IN.tick(H.cur.R, dt); if (H.cur.hang) hangTick(H.cur); }
     if ((H.t -= dt) > 0 && !H.dirty) return; H.t = 1;
     if (!H.catP && (H.warm = (H.warm || 0) + 1) > 12) loadCat();   // the catalogue (7 KB) comes early: names for the delivery news
     const now = Date.now(), l = L();
@@ -430,7 +455,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
       for (const [k, m] of Object.entries(R.marks)) {
         if (!k.startsWith('slot_')) continue; const id = k.slice(5), it = H.by[id]; if (!it) continue;
         const I = { it, x: m.x, z: m.z, r: m.yaw || 0 };
-        if (G && it.kind !== 'rug') stamp(G, I);
+        if (G && solid(it)) stamp(G, I);
         model(id).then(tpl => { const o = tpl.clone(true); o.position.set(I.x, it.kind === 'rug' ? RUG_Y : 0, I.z); o.rotation.y = I.r; R.scene.add(o); }).catch(() => {});
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(it), depthWrite: false, transparent: true })); sp.scale.set(1.25, .31, 1);
         sp.position.set(I.x, (it.kind === 'rug' ? .35 : Math.min(it.h, 2.3)) + .42, I.z); sp.renderOrder = 2; R.scene.add(sp); R.nhTags.push(sp);

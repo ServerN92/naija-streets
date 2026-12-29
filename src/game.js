@@ -23,6 +23,7 @@ import { createFootball } from './football.js?v=955cab0dd3';
 import { createHair } from './hair.js?v=955cab0dd3';
 import { createFaces } from './face.js?v=955cab0dd3';
 import { createHome } from './home.js?v=955cab0dd3';
+import * as SUITEX from './suiteshop.js?v=955cab0dd3';
 import * as INTERIOR from './interior.js?v=955cab0dd3';
 import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=955cab0dd3';
 import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=955cab0dd3';
@@ -3511,9 +3512,9 @@ function resumeOkada(all){ if(!all&&(!RESUME||!RESUME.car)) return; if(RESUME&&R
 /* ---- the dealers sell every ordinary car in the game, in any colour. Tokunbo ones stand outside, brand new ones inside, and
    the catalogue at each dealer has them all. (Work vehicles, police and army ones are not for sale.) */
 const DEAL=[...NEWV.filter(N=>N.price),{k:'sedan',n:'Area Saloon',c:'Everyday',price:7000000},{k:'car2',n:'Island Breeze',c:'Mid',price:14000000},{k:'benz',n:'Oga Benz',c:'Luxury',price:90000000}], DEAL_K=Object.fromEntries(DEAL.map(N=>[N.k,N]));
-const DEAL_COL=[['Black','#111214'],['White','#f1f1ee'],['Silver','#aeb4ba'],['Grey','#5d6166'],['Red','#c4101a'],['Wine','#7a0f12'],['Navy blue','#1d3557'],['Blue','#1446a0'],['Racing green','#1f5a3c'],['Yellow','#f2b705'],['Orange','#d9611c'],['Gold','#c79a2e']];
+const DEAL_COL=[['Black','#111214'],['White','#f1f1ee'],['Silver','#aeb4ba'],['Grey','#5d6166'],['Red','#c4101a'],['Wine','#7a0f12'],['Navy blue','#1d3557'],['Blue','#1446a0'],['Racing green','#1f5a3c'],['Yellow','#f2b705'],['Orange','#d9611c'],['Gold','#c79a2e'],['Pink','#ea5a9c'],['Rose gold','#c98b77']];
 const dealCar=(k,i,used)=>{ const N=DEAL_K[k]; return {type:k,color:DEAL_COL[i%DEAL_COL.length][1],name:N.n+(used?' (tokunbo)':' (brand new)'),price:Math.round(N.price*(used?.7:1)/1000)*1000}; };
-const LOT_CARS=[['sedan',2],['v_corolla',4],['v_camry',0],['v_accord',1],['v_v190',5],['car2',7],['v_hilux',3]].map(([k,i])=>dealCar(k,i,true)).concat({type:'danfo',color:'#e8b923',name:'Danfo bus (tokunbo)',price:15000000});
+const LOT_CARS=[['sedan',2],['v_corolla',4],['v_camry',0],['v_accord',1],['v_rangerover',1],['v_gwagon',0],['v_hilux',3]].map(([k,i])=>dealCar(k,i,k!=='v_gwagon')).concat({type:'danfo',color:'#e8b923',name:'Danfo bus (tokunbo)',price:15000000});
 const SHOW_CARS=[['v_urus',9],['v_f40',4],['v_landcruiser',1],['benz',0]].map(([k,i])=>dealCar(k,i,false));
 // what they sold before (Dec 2026): people still own these, so they keep their worth
 const OLD_LOT=[{type:'sedan',color:'#c9ccd1',name:'Toyota Corolla 2010 (tokunbo)',price:6000000},{type:'suv',color:'#1d1f22',name:'Toyota Highlander 2012 (tokunbo)',price:16000000},
@@ -4052,7 +4053,7 @@ function updateEnv(dt,force=false){
   veil.material.color.copy(scene.fog.color); veil.material.opacity=Math.min(.86,w.haze*.74+w.rain*.42+w.storm*.28+Math.max(0,w.cloud-.5)*.35+0);   // (at night the dome of HEAV is there)  it used to tint the black sky a deep moonlit blue
   veil.visible=veil.material.opacity>.02&&mode!=='interior'; veil.position.copy(camera.position);
   renderer.toneMappingExposure=(Math.max(mixK('exp',dw,nw),LK.night.exp*lo)*(1-w.dim*.22*(1-Math.max(nw,lo)))+ENV.flash*.35)*PIC.b;   // (and how bright the player wants it)
-  if(mode==='interior'&&ROOM&&(ROOM.day||ROOM===INT||/^(let_|hot_|int_faceme$|int_est_|int_lux)/.test(ROOM.name||''))) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
+  const litIn=mode==='interior'&&ROOM&&(ROOM.day||ROOM===INT||/^(let_|hot_|int_faceme$|int_est_|int_lux)/.test(ROOM.name||'')); if(litIn) renderer.toneMappingExposure=LK.day.exp*PIC.b;   // a lit room looks the same by day and by night
   WU.sunDirection.value.copy(lightDir).normalize(); mixC(WU.waterColor.value,'water',dw,nw); WU.sunColor.value.setRGB(1-nw*.55,1-nw*.5,1-nw*.3).multiplyScalar(1-w.dim*.8);
   ENV.lamp=Math.max(mixK('lamp',dw,nw), dark>.55?2.4*(dark-.55)/.45:0); ENV.win=Math.max(mixK('win',dw,nw),dark*.9); ENV.sign=Math.max(mixK('sign',dw,nw),dark*.6);
   ENV.head=Math.max(mixK('head',dw,nw),dark*2); ENV.tail=Math.max(mixK('tail',dw,nw),dark*1.6); ENV.spot=Math.max(mixK('spot',dw,nw),dark*120); ENV.night=nw>.5;
@@ -4062,7 +4063,7 @@ function updateEnv(dt,force=false){
   lampHeadMat.emissiveIntensity=ENV.lamp; EXPWAY_HEAD.emissiveIntensity=ENV.lamp*1.4; POOLS.off=!(ENV.lamp>1); STARS2.visible=ENV.lamp>.3; STARS2.material.uniforms.uK.value=Math.min(1,ENV.lamp/3);
   CM.head.emissiveIntensity=ENV.head; CM.tail.emissiveIntensity=ENV.tail; APT.doorMesh.material.emissiveIntensity=Math.min(1.2,ENV.win*.8);
   HEAV.tick(e,nw,w);
-  if(bloom){ bloom.strength=mixK('b0',dw,nw)+ENV.flash; bloom.radius=mixK('b1',dw,nw); bloom.threshold=mixK('b2',dw,nw); }
+  if(bloom){ const L=litIn&&LK.day; bloom.strength=L?L.b0:mixK('b0',dw,nw)+ENV.flash; bloom.radius=L?L.b1:mixK('b1',dw,nw); bloom.threshold=L?L.b2:mixK('b2',dw,nw); }   // no night glow on pale floors in a lit room
   // clouds and rain
   cloudMat.userData.cover.value=Math.min(1,.42+w.cloud*.62); cloudMat.opacity=(cloudMat.map.image&&cloudMat.map.image.width>4?.97:0)*(1-HDRSKY.userData.k*.85);   // the Blender sky brings its own clouds
   cloudMat.color.setRGB(1,1,1).multiplyScalar((1-nw*.9)*(1-w.dim*.55)+.06).lerp(_c1.copy(sun.color),dw<.5&&nw<.5?.35:0); if(nw>0) cloudMat.color.lerp(_c2.setRGB(.034,.047,.080).multiplyScalar(.75+.6*HEAV.moonK),nw);   // moonlit, not brown
@@ -4466,6 +4467,7 @@ function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ cons
   if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.1:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
     if(T0-camState.last>1.0){ const want=Math.atan2(Math.cos(v.h),-Math.sin(v.h)), k=Math.abs(drive.speed)>1?2.6:.6; camState.yaw=lerpA(camState.yaw,want,1-Math.exp(-k*dt)); camState.pitch+=(.2-camState.pitch)*(1-Math.exp(-2*dt)); } }
   else { camFollow(dt); _t.set(player.x+FIGHT.cx,player.y+(WARD.open?1.02:HL.act?HL.act.camH:CB.act&&CB.act.camH?CB.act.camH:1.55-.42*CR.w-.5*CR.pw),player.z+FIGHT.cz); dist=WARD.open?2.3:DNC&&DNC.busy()?dsFrame(_t):mode==='interior'?ROOM.camDist:gunOut()&&ARMS.aim?2.1:4.3; }
+  if(WARD.open&&WARD.low){ const top=.085, H=1.98/Math.max(.2,WARD.top-top); WARD.H=H; dist=H/(2*Math.tan((mode==='interior'?66:58)*Math.PI/360)); _t.y=player.y+.93-(.5-(top+WARD.top)/2)*H; }
   const look=mode==='interior'&&!WARD.open&&HL.act&&!HL.act.leaving&&HL.act.look; if(look){ _t.copy(look); dist=HL.act.camD; }   // cooking and sleeping are seen from their best side
   const sims=mode==='interior'&&ROOM.sims&&!WARD.open; if(sims){ _t.y=player.y+.9; camState.pitch=clamp(camState.pitch,.55,1.2); }   // the Sims view: high, looking down; the walls in the way drop
   dist*=camState.zoom; const cp=Math.cos(camState.pitch); _d.set(-Math.sin(camState.yaw)*cp,Math.sin(camState.pitch),-Math.cos(camState.yaw)*cp);
@@ -4479,7 +4481,7 @@ function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ cons
   else { const gy=groundY(_c.x,_c.z)+.35; if(_c.y<gy) _c.y=gy; if(_c.y<water.position.y+.7) _c.y=water.position.y+.7; }
   if(camState.shake>0){ camState.shake=Math.max(0,camState.shake-dt*2.5); const s=camState.shake*.25; _c.x+=(MR()-.5)*s; _c.y+=(MR()-.5)*s; _c.z+=(MR()-.5)*s; }
   camera.position.copy(_c); camera.lookAt(_t);
-  const fov=mode==='drive'?60+Math.min(14,Math.abs(drive.speed)*.4):(mode==='interior'?(sims?42:66):gunOut()&&ARMS.aim?50:58); if(Math.abs(camera.fov-fov)>.05){ camera.fov+=(fov-camera.fov)*(1-Math.exp(-3*dt)); camera.updateProjectionMatrix(); } }
+  const fov=WARD.open&&WARD.low?clamp(2*Math.atan(WARD.H/2/Math.max(.5,_c.distanceTo(_t)))*180/Math.PI,mode==='interior'?66:58,88):mode==='drive'?60+Math.min(14,Math.abs(drive.speed)*.4):(mode==='interior'?(sims?42:66):gunOut()&&ARMS.aim?50:58); if(Math.abs(camera.fov-fov)>.05){ camera.fov+=(fov-camera.fov)*(1-Math.exp(-3*dt)); camera.updateProjectionMatrix(); } }
 
 /* ================= input ================= */
 const K={}, joy={x:0,y:0}; let touchRun=false, touchBrake=false, touchUI=false;
@@ -7731,7 +7733,12 @@ function homeLeave(){ if(HL.act){ const A=HL.act; if(A.chop) A.chop(); HLIFE().e
   const F=HL.fx; if(F){ dropProp(F.spoon); F.plate.visible=false; showerWater(false); steamOff(null); if(F.fire) F.fire.visible=false; } }
 
 const WARD={open:false,cur:'me',busy:false,base:null,body:null,px:0};
-addEventListener('resize',()=>{ if(WARD.open) WARD.px=$('#ward').getBoundingClientRect().right; });
+// on a phone held upright the wardrobe is a sheet at the bottom and you stand above it, head to toe; else it is a column on the left
+// how far the camera can step back in front of you; you turn to the side with room for the whole dress
+function wardTurn(y0){ if(mode!=='interior'||!ROOM||!ROOM.camHit) return y0; const o=new THREE.Vector3(player.x,player.y+.9,player.z), v=new THREE.Vector3(), b=ROOM.cam; let best=y0, bd=0;
+  for(const k of [0,1,-1,2,-2,3,-3,4]){ const y=y0+k*Math.PI/4, sx=Math.sin(y), sz=Math.cos(y); v.set(sx,0,sz); const d=Math.min(ROOM.camHit(o,v,3.4)-.2,sx>.01?(b.x1-o.x)/sx:sx<-.01?(b.x0-o.x)/sx:9,sz>.01?(b.z1-o.z)/sz:sz<-.01?(b.z0-o.z)/sz:9); if(d>=3.1) return y; if(d>bd+.15){ bd=d; best=y; } } return best; }
+function wardFit(){ const r=$('#ward').getBoundingClientRect(); WARD.low=innerWidth<=560&&innerHeight>innerWidth; WARD.px=WARD.low?0:r.right; WARD.top=WARD.low?r.top/innerHeight:1; }
+addEventListener('resize',()=>{ if(WARD.open) wardFit(); });
 /* ================= clothes only: you keep your own head; the wardrobe changes what you wear, and its colours =================
    Every look is a Mixamo body on the same skeleton. Your head (the man you start as, or the girl) is cut from your own body by
    its skin weights and fixed to the outfit's head bone; the outfit's own head is cut away. Shirts and trousers are recoloured
@@ -7981,9 +7988,9 @@ function wardUI(){ const box=$('#looks'); box.textContent=''; const f=isF()?1:0,
       r.appendChild(b); } box.appendChild(r); };
   if(mine&&!mx) return;   // our people's outfits keep their own colours
   const robe=isRobe(); row(robe?(f?'Dress colour':'Robe colour'):'Shirt colour',SHIRTS,'s'); if(!robe) row(f?'Trousers / skirt colour':'Trousers colour',TROUSERS,'p'); }
-function openWard(yaw){ if(WARD.open||!hero||busy) return; WARD.open=true; $('#settings').hidden=true; if(document.pointerLockElement) document.exitPointerLock(); wardUI(); $('#ward').hidden=false; $('#lookhint').hidden=true; WARD.px=$('#ward').getBoundingClientRect().right; lastPrompt=null;
-  player.speed=0; player.yaw=yaw??(INT.wardYaw||0); camState.yaw=player.yaw+Math.PI; camState.pitch=.08; camState.last=T0; }   // turn round to face the room, camera in front: a mirror view
-function closeWard(){ if(!WARD.open) return; WARD.open=false; $('#ward').hidden=true; lastPrompt=null; }
+function openWard(yaw){ if(WARD.open||!hero||busy) return; WARD.open=true; $('#settings').hidden=true; if(document.pointerLockElement) document.exitPointerLock(); wardUI(); $('#ward').hidden=false; $('#lookhint').hidden=true; document.body.classList.add('wardon'); wardFit(); lastPrompt=null;
+  player.speed=0; player.yaw=yaw??(INT.wardYaw||0); if(WARD.low) player.yaw=wardTurn(player.yaw); camState.yaw=player.yaw+Math.PI; camState.pitch=.08; camState.last=T0; }   // turn round to face the room, camera in front: a mirror view
+function closeWard(){ if(!WARD.open) return; WARD.open=false; $('#ward').hidden=true; document.body.classList.remove('wardon'); lastPrompt=null; }
 $('#wardDone').addEventListener('click',closeWard);
 
 /* ================= your phone: OYA RIDE =================
@@ -12013,7 +12020,7 @@ var RSALE=createRestoSale({ C2, DISHES, naira, toast, openMenu, closeMenu, menuO
     for(const [n,s] of [['Left',-1],['Right',1]]){ const a=boneOf(c,new RegExp(n+'Arm$'),B,n+'u'), l=boneOf(c,new RegExp(n+'ForeArm$'),B,n+'l'), q=boneOf(c,new RegExp(n+'Hand$'),B,n+'h'); if(!a||!l||!q) continue; const S=a.getWorldPosition(new THREE.Vector3()); ik2(a,l,q,h.clone().addScaledVector(r,s*wd).addScaledVector(u,-.03).addScaledVector(f,-.1),S.clone().addScaledVector(r,s*.7).addScaledVector(u,-.6).addScaledVector(f,-.3)); } },
   hold:(h,w)=>{ if(!hero||HL.act) return; const c=hero.cObj, B=ARMS.bones||(ARMS.bones={}), b=(re,k)=>boneOf(c,re,B,k), {f,u,r}=carryFrame(); c.updateMatrixWorld(true);
     for(const [n,s] of [['Left',-1],['Right',1]]){ const a=b(new RegExp(n+'Arm$'),n[0].toLowerCase()+'u'), l=b(new RegExp(n+'ForeArm$'),n[0].toLowerCase()+'l'), q=b(new RegExp(n+'Hand$'),n[0].toLowerCase()+'h'); if(!a||!l||!q) continue; const S=a.getWorldPosition(_cv()), G=h.clone().addScaledVector(r,s*w).addScaledVector(u,-.03).addScaledVector(f,-.1); ik2(a,l,q,G,S.clone().addScaledVector(r,s*.7).addScaledVector(u,-.6).addScaledVector(f,-.3)); } } });
-HOMEX=createHome({ resto:RESTOX, bath:bathKit(), bathT:BATHX, ground:groundY, lift:boxLift, carrying:boxOn, lower:()=>{ boxDone(); setTimeout(()=>{ burst(.16,190,.16,1.6); },420); }, thud:v=>burst(.07+v*.03,150,.05+.05*v,1.4), bathSpots:(...a)=>bathSpots(...a), bought:()=>lifePlaces(),
+HOMEX=createHome({ suites:SUITEX, resto:RESTOX, bath:bathKit(), bathT:BATHX, ground:groundY, lift:boxLift, carrying:boxOn, lower:()=>{ boxDone(); setTimeout(()=>{ burst(.16,190,.16,1.6); },420); }, thud:v=>burst(.07+v*.03,150,.05+.05*v,1.4), bathSpots:(...a)=>bathSpots(...a), bought:()=>lifePlaces(),
   cook:()=>cookQuick(), LUX:LUX_PLAN, luxKit, villaDress, luxSpots:(M,spot,host)=>{ if(!host) spot(M.mirror,'Change clothes',()=>openWard(-Math.PI/2),1.5);
     for(const k of ['jewel_0','jewel_1']) spot(M[k],'Look at the jewellery',()=>toast(mpick(['Gold watches, diamond rings, coral beads. Which one today?','Everything dey shine. Na your sweat buy am!','The gold alone fit buy another car.']),3),1.1);
     spot(M.seat,'Sit down',()=>doAct({kind:'sit',x:-7.4,z:-5.35,y:.48,yaw:0,at:{x:M.seat.x,z:M.seat.z},soft:true}),.9); spot(M.tub,'Soak in the hot tub',()=>hotelBath(true),1.3); }, THREE, scene, camera, canvas:cvs, interior:INTERIOR, earn:n=>{ addCash(n,'tok'); cashHUD(); }, touch:()=>touchUI,
