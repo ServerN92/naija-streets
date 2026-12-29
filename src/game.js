@@ -8152,7 +8152,7 @@ GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.
   state:()=>({ on:started&&!busy&&!FIGHT.dead&&$('#rotate').hidden&&$('#loading').hidden, mode, veh:mode==='drive'&&drive.v?drive.v.type:null, ride:mode==='drive'&&!!drive.ride,
     foe:!$('#foe').hidden, stars:starCount(), jail:!$('#jailBox').hidden, armed:Object.keys(ARMS.own).some(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]), board:ARMS.cur==='board',
     map:mapView.isOpen, dest:!!mapView.dest, job:!!JOB.state, shop:DEALER.open, phone:PHONE.open, cam:!!(PH&&PH.cam()), phoneHome:PHONE.open&&!PH.app()&&!PH.cam(),
-    danceSt:mode==='walk'&&dsDist()<24,
+    danceSt:mode==='walk'&&dsDist()<24,syncOn:!!(DNC&&DNC.canJoin()),
     farmGate:!!(FARM&&FARM.nearSettlement()&&!FARM.claimed()),
     panel:!$('#settings').hidden||!$('#hus').hidden||!$('#story').hidden||WARD.open||MENU.open||BL.edit }) });
 
@@ -12921,7 +12921,7 @@ $('#care').addEventListener('click',()=>careHelp());
 // phones: the card at the top left is a small pill (medal, money, health; a need shows when it is low). A tap opens all of it, a second
 // tap folds it, and it folds by itself after a while. Open, the medal and the care rings do what they always did.
 { const me=document.querySelector('#hud .me'); let t=0; const fold=o=>{ me.classList.toggle('open',o); $('#rank').setAttribute('aria-expanded',o?'true':'false'); clearTimeout(t); if(o) t=setTimeout(()=>fold(false),9000); };
-  me.addEventListener('click',e=>{ if(!document.body.classList.contains('touchui')) return; if(!me.classList.contains('open')){ e.stopPropagation(); e.preventDefault(); fold(true); } else if(!e.target.closest('#rank,#care')) fold(false); },true); }   // bursting for the toilet, or dead tired: no running
+  me.addEventListener('click',e=>{ if(!document.body.classList.contains('touchui')||e.target.closest('#dnBtn')) return; if(!me.classList.contains('open')){ e.stopPropagation(); e.preventDefault(); fold(true); } else if(!e.target.closest('#rank,#care')) fold(false); },true); }   // bursting for the toilet, or dead tired: no running
 // ---- the care bars: EAT, SLEEP and TOILET fill as you play. Full: hunger wears your health down, tiredness and the toilet stop you running.
 // Eat at a buka, at Mama Put by the bridge, at home or in a restaurant; sleep in your tent (the mosquitoes!), your room or a bed.
 function careTick(dt){ const sl=(HL.act&&HL.act.kind==='bed')||(CB.act&&!CB.act.tick); cantTick(dt); if(!sl) LIFE.sleep=Math.min(1,LIFE.sleep+dt/SLEEP_S); LIFE.eat=Math.min(1,LIFE.eat+dt/EAT_S); hygieneTick(dt); faintTick(dt); freshTick(dt); bellyTick(dt); begTick(dt); tipsTick();
@@ -14910,11 +14910,19 @@ worldGroup(DST.x,DST.z,G=>{ const P=[[-6.2,-3.9],[-4.7,-3.5],[-3.2,-3.8],[3.1,-3
 function dsCrowd(dt,O){ if(!O||(O.t=(O.t||0)-dt)>0) return; O.t=.4; const on=DNC&&DNC.loud(), hot=O.hot>T0; O.crowd.forEach((f,i)=>{ const w=hot&&i%4!==3?2:on&&i%3===0?1:0; if(f.st===w) return; f.st=w; dsClip(f,w===2?dsHail(f):w===1?f.go:f.idle); }); }
 const dsHall=()=>mode==='interior'&&!!ROOM&&ROOM.name==='int_dance', dsPart=()=>dsHall()?DSX.in:DSX.out;
 function dsSlot(i){ if(dsHall()) return {x:[0,-1.35,1.35][i],y:0,z:-1.4,yaw:0}; return dsAt([0,-1.9,1.9][i],-9.7,.8,0); }
-function dsUpdate(dt){ if(DNC) DNC.update(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
-  DS_LIT+=((DNC&&DNC.loud()&&d<30?1.9:0)-DS_LIT)*Math.min(1,dt*2.5); const on=d<Math.min(700,Q.draw*1.5); DSX.B.root.visible=on; if(on) DSX.B.tick(dt,ENV.lamp,d,DSX.bpm); const e=hero?dsEmote():-1; if(e>=0&&player.speed>.4&&!(DNC&&DNC.busy())) heroEnd(); }
+function dsUpdate(dt){ if(DNC) DNC.update(dt); dsTick(); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
+  DS_LIT+=((DNC&&DNC.loud()&&d<30?1.9:0)-DS_LIT)*Math.min(1,dt*2.5); const on=d<Math.min(700,Q.draw*1.5); DSX.B.root.visible=on; if(on) DSX.B.tick(dt,ENV.lamp,d,DSX.bpm); }
+// the emotes made from real dancers' videos: the first three share moves8.glb, each other one has its own file, fetched when somebody picks it (or a friend near you dances it)
+const V8={job:{},done:{},for:null,clip:{}}, V8N=['dance_street','dance_shuffle','dance_groove','dance_sharp','dance_cowprint','dance_blue','dance_kungfu','dance_redcap','dance_spin','dance_squad','dance_bridge','dance_sway','dance_street2','dance_variations'], v8File=k=>k<3?'moves8':V8N[k];
+function v8Moves(k=0){ const f=v8File(k); return V8.done[f]?Promise.resolve(V8.done[f]):V8.job[f]||(V8.job[f]=fetchBuf(purl(f)).then(b=>GLL.parseAsync(b,'')).then(g=>(V8.done[f]={g,S:C2.skeletonInfo(g.scene)})).catch(e=>{ console.warn(f,e); V8.job[f]=null; return null; })); }
+const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}); };
+// when an emote began, in twentieths of a second of the server's clock (1-65535): sent with the move, so friends who do the same emote, and everybody who watches, see one beat
+const dsClock=()=>(DNC?DNC.clock():performance.now())/50, dsNow=()=>(Math.floor(dsClock())&0xffff)||1;
+function dsBeat(a,q){ const d=a.getClip().duration, w=((((dsClock()%65536)-q+65536)%65536)*.05)%d; let e=Math.abs(w-a.time)%d; e=Math.min(e,d-e); if(e>.09) a.time=w; }
+function dsTick(){ const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
 const dsEmote=()=>{ const o=hero&&hero.ov, m=o&&/^emote_(\d+)$/.exec(o.name); return m?+m[1]:-1; };
-async function dsPlay(i,round){ if(!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko||(!round&&(BAGX&&BAGX.busy&&BAGX.busy()))) return false; if(!V2.movesDone) await Promise.race([v2Moves().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]); let C={}; try{ C=homeClips(); }catch(e){} const clip=C.dance&&C.dance[i]; if(!clip) return false; const key='emote_'+i; if(hero.ov&&hero.ov.name===key) return true;
-  hero.act[key]=hero.mixer.clipAction(clip); player.speed=0; return heroDo(key,{lock:false,force:true,to:1e6}); }
+async function dsPlay(i,round,q,who){ if(!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko||(!round&&(BAGX&&BAGX.busy&&BAGX.busy()))) return false; if(!V2.movesDone) await Promise.race([v2Moves().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]); let C={}; try{ C=homeClips(); }catch(e){} let clip=C.dance&&C.dance[i]; if(i>=3){ if(!V8N[i-3]||!C.info||!await v8Moves(i-3)||!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko) return false; if(V8.for!==hero.cObj){ V8.clip={}; V8.for=hero.cObj; } clip=V8.clip[i]=V8.clip[i]||v8Clip(homeClips().info,i-3); } if(!clip) return false; const key='emote_'+i, face=()=>{ if(round) return; if(who){ const p=ON.nearby().find(p=>p.id===who.id); if(p&&p.r!==undefined) player.yaw=p.r; } if(q===undefined||who){ camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; } }; if(hero.ov&&hero.ov.name===key){ if(!round&&(q||!hero.ov.dq)){ hero.ov.dq=q||dsNow(); face(); } return true; }
+  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; if(!round){ hero.ov.dq=q||dsNow(); hero.ov.inW=.3; dsBeat(hero.ov.a,hero.ov.dq); face(); } return true; }
 async function enterDanceHall(){ if(busy) return; const wait=v2Moves().catch(()=>{}), R=await intGet('int_dance','The Dance Hall is opening…'); if(!R) return; busy=true; try{ await Promise.race([wait,new Promise(r=>setTimeout(r,6000))]); }finally{ busy=false; } setupDance(R); R.label='Dance Hall'; goRoom(R,'spawn','The floor is yours. Who wants a battle?'); }
 function setupDance(R){ R.isClub=true; R.music=['afrobeats','amapiano','street']; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene; R.camDist=3.4; R.out=()=>DS_DOOR; S.background=new THREE.Color(0x0b0810); S.environmentIntensity=.42;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=2.1; o.color.set('#f1e2ff'); } else if(o.isDirectionalLight){ o.intensity=.35; o.castShadow=false; } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#17111f'); }
@@ -14924,7 +14932,7 @@ function setupDance(R){ R.isClub=true; R.music=['afrobeats','amapiano','street']
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt,DSX.bpm); dsCrowd(dt,DSX.in); }; }
 DNC=createDance({THREE,naira,toast,big:(a,b)=>bigMsg(a,'rankup',b),beep:(f,d,v)=>phoneBeep(f,d,v),send:o=>!!(ON&&ON.signedIn&&ON.send(o)),signed:()=>!!(ON&&ON.signedIn),signIn:()=>{ if(ON) ON.openPanel(); },pid:()=>ON?ON.myId:-1,touch:()=>touchUI||isTouch,sound:()=>SND,
   can:()=>started&&!busy&&(mode==='walk'||mode==='interior')&&!HL.act,button:()=>started&&!busy&&(mode==='walk'||mode==='interior')&&!mapView.isOpen,closeAll:()=>{ closeMenu(); closePhone(); closeWard(); if(BAGX) BAGX.close(); },menu:openMenu,closeMenu,
-  ready:i=>i<3,play:dsPlay,stop:()=>{ if(dsEmote()>=0) heroEnd(); },dancing:dsEmote,venue:()=>dsHall()?{hall:true}:mode==='walk'&&dsDist()<28?{hall:false}:null,nearby:(r=16)=>ON&&ON.nearby?ON.nearby().filter(q=>!q.v&&Math.hypot(q.x-player.x,q.z-player.z)<r).slice(0,6):[],
+  ready:i=>i<3||!!V8N[i-3],began:()=>hero&&hero.ov&&hero.ov.dq||0,dancers:()=>{ if(!ON||!ON.signedIn||!ON.nearby) return []; const L=[]; for(const q of ON.nearby()){ if(q.v||!q.q||!/^d\d+$/.test(q.a)) continue; q.d=Math.hypot(q.x-player.x,q.z-player.z); if(q.d<14&&Math.abs(q.y-player.y)<3) L.push(q); } return L; },play:dsPlay,stop:()=>{ if(dsEmote()>=0) heroEnd(); },dancing:dsEmote,venue:()=>dsHall()?{hall:true}:mode==='walk'&&dsDist()<28?{hall:false}:null,nearby:(r=16)=>ON&&ON.nearby?ON.nearby().filter(q=>!q.v&&Math.hypot(q.x-player.x,q.z-player.z)<r).slice(0,6):[],
   place:i=>{ const q=dsSlot(i); if(CARRY.p) carryDrop(true); if(ARMS.cur!=='fists') selectWeapon('fists'); Object.assign(player,{x:q.x,y:q.y,z:q.z,yaw:q.yaw,speed:0}); rig.root.position.set(q.x,q.y,q.z); camState.yaw=q.yaw+Math.PI; camState.pitch=.13; camState.last=T0; if(document.pointerLockElement) document.exitPointerLock(); },
   // the last dancer goes down to the people when the next one comes up
   down:()=>{ const [x,z]=dsHall()?[player.x,player.z+1.4]:dsIn(player.x,player.z); if(dsHall()? Math.hypot(player.x,z)>3.6 : !(mode==='walk'&&Math.abs(x)<7.5&&z>-14&&z<-6.4)) return; const q=dsHall()?{x:0,y:0,z:3,yaw:Math.PI}:dsAt((Math.random()-.5)*3,-4.3,0,Math.PI); if(dsEmote()>=0) heroEnd(); Object.assign(player,{x:q.x,y:q.y,z:q.z,yaw:q.yaw,speed:0}); rig.root.position.set(q.x,q.y,q.z); camState.yaw=q.yaw+Math.PI; camState.last=T0; },
@@ -15055,6 +15063,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   else if(k==='cook'||k==='sweep'||k==='bath') c=pc(k);
   else if(k==='bed'){ c=fit('f_lie')||fit('lie'); }
   else if(k==='crawl'||k==='tread'){ c=C2.poseClip(D,'on_'+k,swimKeys()[k]); }
+  else if(/^dance([3-9]|1\d)$/.test(k)&&V8N[k.slice(5)-3]){ const q=k.slice(5)-3; if(await v8Moves(q)) c=v8Clip(D,q); }
   else if(/^dance/.test(k)) c=fit(['dance_1','dance_salsa','dance_macarena'][+k.slice(5)]);
   if(!c) return; X.off[name]=0; X.clips[name]=c; }
 function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
@@ -15064,10 +15073,10 @@ function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
 function onlineWalk(){
   if(TIDY.busy()) return {x:player.x,y:0,z:player.z,r:player.yaw,a:'sw',s:0,v:'',q:ONME.q};
   { const H=HL.act, r=rig.root, at=a=>({x:r.position.x,y:r.position.y,z:r.position.z,r:r.rotation.y,a,s:0,v:'',q:ONME.q}), C=HL.clips, dn=c=>'d'+(Math.max(0,C&&C.dance?C.dance.indexOf(c):0)%3+1);   // busy at home, on a chair, on the dance floor or in the water
-    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:H.rsEat?'ea':'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k); }
+    if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:H.rsEat?'ea':'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(k&&(!H.fade||H.faded)) return {...at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k),...(H.kind==='dance'?{q:0}:{})}; }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
-    { const e=dsEmote(); if(e>=0) return {...at('d'+(e+1)),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
-    if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y}; }
+    { const e=dsEmote(); if(e>=0) return {...at('d'+(e+1)),q:hero.ov.dq||0,x:player.x,y:player.y,z:player.z,r:player.yaw}; }
+    if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y,q:0}; }
   const sp=player.speed; let a='i';
   if(hero&&hero.ov&&hero.ov!==ONME.ov) ONME.q++; ONME.ov=hero?hero.ov:null;
   if(CR.sp&&!ONME.sl) ONME.q++; ONME.sl=!!CR.sp; if(CLIMB.on&&!ONME.cl) ONME.q++; ONME.cl=CLIMB.on;
@@ -15106,7 +15115,7 @@ var GCX=null; try{ GCX=createChatRoom({ send:o=>!!ON&&ON.send(o), toast, touch:i
 try{ ON=createOnline({ THREE, scene, camera,
   started:()=>started, inside:()=>mode==='interior', me:onlineMe, profile:()=>PROFILE,
   look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:HAIRX?HAIRX.code(id):(LIFE.hair&&LIFE.hair[id])||'',z:shapeKey(id)==='neutral'?'':shapeKey(id),d:gownOn()&&!(POLICE&&POLICE.duty())?LIFE.gon:'',jw:jewelOn(),nl:nailOn(),fs:LIFE.son&&!gownOn()&&!(POLICE&&POLICE.duty())&&gownWho()?LIFE.son:''}; }, nails:()=>NLS, shoes:()=>SHU, gowns:()=>GWN, jewels:()=>JWL, jewelKinds, gownMax:()=>isTouch||IPH?1:Q===QUAL.low?2:5, size:(o,id,z)=>sizeBody(o,id,z||'neutral'), face:o=>FACES.on(o,null,{look:false,smile:.32}), hair:(o,id,h)=>{ if(HAIRX) HAIRX.wear(o,id,h); }, tone:(o,id,k)=>toneBody(o,id,k),
-  loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, extra:onlineExtra, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
+  loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, extra:onlineExtra, beat:dsBeat, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
   myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>mode==='interior'?(Q===QUAL.low?8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
