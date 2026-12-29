@@ -218,7 +218,7 @@ export function createOnline(api) {
     const C = R.cast, a = s.a, sp = Math.abs(s.s);
     R.code = a;
     const dn = /^d\d+$/.test(a);
-    let name = CLIP[a] || (dn ? 'on_dance' + (a.slice(1) - 1) : /^sh\d/.test(a) ? 'on_sit' : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
+    let name = CLIP[a] || (dn ? 'on_dance' + (a.slice(1) - 1) : /^sh\d/.test(a) ? 'on_sit' : /^m[123]$/.test(a) ? 'on_spray' + a[1] : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
     if (a === 'w') ts = clamp(Math.max(sp, .5) / (C.wv || 1.4), .6, 1.6);
     else if (a === 'w2') ts = clamp(Math.max(sp, .4) / (C.w2v || .9), .6, 1.3);
     else if (a === 'r') ts = clamp(Math.max(sp, 2.5) / (C.rv || 4.5), .7, 1.5);
@@ -613,7 +613,7 @@ export function createOnline(api) {
     hit: (id, k) => send({ t: 'hit', i: id, k }),
     // everybody near you: where they are, what they are doing ('k': lying down), their stars and badge
     nearby: () => { const out = []; for (const R of RS.values()) { const s = R.s; if (!s || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z, r: s.r, a: s.a, q: s.q | 0, v: s.v, w: R.w | 0, b: R.b || '', jb: R.jb || '', pt: R.pt || '', ed: R.ed || '', g: R.g || 'm' }); } return out; },
-    bodies: () => [...RS.values()].filter(R => R.root && R.root.visible && R.inner && !R.seat).map(R => ({ id: R.id, jb: R.jb || '', bg: R.bg || '', inner: R.inner, f: R.f, body: R.bodyI && R.bodyI.inner === R.inner ? R.bodyI : (R.bodyI = { cast: R.cast, inner: R.inner, root: R.root }), yaw: R.s ? R.s.r : 0, y: R.s ? R.s.y : 0, x: R.s ? R.s.x : 0, z: R.s ? R.s.z : 0 })),   // who can be seen on foot (the sellers' side bags)
+    bodies: () => [...RS.values()].filter(R => R.root && R.root.visible && R.inner && !R.seat).map(R => ({ id: R.id, n: R.n, jb: R.jb || '', bg: R.bg || '', cn: R.cn, inner: R.inner, f: R.f, body: R.bodyI && R.bodyI.inner === R.inner ? R.bodyI : (R.bodyI = { cast: R.cast, inner: R.inner, root: R.root }), yaw: R.s ? R.s.r : 0, y: R.s ? R.s.y : 0, x: R.s ? R.s.x : 0, z: R.s ? R.s.z : 0 })),   // who can be seen on foot (the sellers' side bags)
     spot: id => { const R = RS.get(id); return R && R.s ? { x: R.s.x, y: R.s.y, z: R.s.z } : null; },
     get myId() { return S.me ? S.me.id : -1; },
     get signedIn() { return !!S.me; },
