@@ -1,8 +1,9 @@
 // Watches and jewellery in the saved life: the server knows the same pieces as the game, only owned metals can be worn, one of each kind.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lifeOk, JEWELS as SRV, jewelsWorn } from '../src/life.js';
+import { lifeOk, JEWELS as SRV, jewelsWorn, SHOES as SSH, shoeWorn } from '../src/life.js';
 import { JEWELS, jewelClean, jewelParse } from '../../src/jewels.js';
+import { SHOES, shoeClean } from '../../src/shoes.js';
 import { NSHAPES, NPOLISH, nailClean } from '../../src/nails.js';
 
 test('jewellery: the server and the game have the same 40 pieces', () => {
@@ -33,4 +34,14 @@ test('nails: owned shapes and designs are kept, what is not owned cannot be worn
     r = f({ ns: 999, nf: 1e9 }); assert.ok(r.ns <= 31 && r.nf <= 65535);
   }
   assert.equal(NSHAPES.length, 5); assert.equal(NPOLISH.length, 16);
+});
+
+test('shoes: the server knows the same pairs, owned colours are kept, what is not owned cannot be worn', () => {
+  assert.deepEqual([...SSH].map(([id, x]) => [id, x.who, x.n]), SHOES.map(x => [x.id, x.who, x.cols.length])); for (const x of SHOES) assert.ok(x.price >= 1e5 && x.price <= 1e7);
+  for (const f of [lifeOk, shoeClean]) {
+    const r = f({ sh: { stiletto: 5, slides: 99, nothing: 1, 'BAD<b>': 1, palm: 'x' }, son: 'stiletto2' }); assert.deepEqual(r.sh, { stiletto: 5, slides: 3 }); assert.equal(r.son, 'stiletto2');
+    assert.equal(f({ sh: { stiletto: 5 }, son: 'stiletto1' }).son, '', 'the red ones are not theirs'); for (const bad of ['stiletto9', 'x', '<b>', 5, null, 'constructor0']) assert.equal(f({ sh: { stiletto: 31 }, son: bad }).son, '');
+    const n = f({}); assert.deepEqual([n.sh, n.son], [{}, '']); assert.deepEqual(f({ sh: [1] }).sh, {});
+  }
+  assert.equal(shoeWorn('stiletto0', 'm'), ''); assert.equal(shoeWorn('stiletto0', 'f'), 'stiletto0'); assert.equal(shoeWorn('runner4', 'm'), 'runner4'); assert.equal(shoeWorn({}, 'f'), '');
 });

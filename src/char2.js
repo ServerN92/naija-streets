@@ -501,7 +501,7 @@ function sizedGeo(o, base, J, kind) {
 function sizeMeshes(root) { const J = root.userData.manJ, B = BUILDS[root.userData.build]; if (!J) return;
   root.traverse(o => { if (!o.isSkinnedMesh || o.userData.beardx || o.userData.hairx) return; const nm = o.name + '|' + (o.parent ? o.parent.name : ''); if (/eyes/.test(nm)) return;
     if (/(^|\|)(o[0-9a-z]~|shoe)/.test(nm)) { let on = true; for (let p = o; p && p !== root; p = p.parent) if (!p.visible) on = false; if (!on && B) return; }   // clothes that are not on wait until they are
-    const g = o.geometry, F = g.userData.fits, base = g.userData.sizeOf || (F ? F.all : g), want = B ? sizedGeo(o, base, J, root.userData.build) : base;
+    const g = o.geometry.userData.shoeOf || o.geometry, F = g.userData.fits, base = g.userData.sizeOf || (F ? F.all : g), want = B ? sizedGeo(o, base, J, root.userData.build) : base;
     if (F) { const k = Object.keys(F).find(k => F[k] === g) || 'all', W = want.userData.fits; o.geometry = (W && W[k]) || want; } else o.geometry = want; });
 }
 // one person (a copy) in a size; anything that is not in BUILDS is the body as it was made
