@@ -1,9 +1,10 @@
 // Watches and jewellery in the saved life: the server knows the same pieces as the game, only owned metals can be worn, one of each kind.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lifeOk, JEWELS as SRV, jewelsWorn, SHOES as SSH, shoeWorn } from '../src/life.js';
+import { lifeOk, JEWELS as SRV, jewelsWorn, SHOES as SSH, shoeWorn, LOOKS as SLK, lookWorn } from '../src/life.js';
 import { JEWELS, jewelClean, jewelParse } from '../../src/jewels.js';
 import { SHOES, shoeClean } from '../../src/shoes.js';
+import { LOOKS, lookFix } from '../../src/looks.js';
 import { NSHAPES, NPOLISH, nailClean } from '../../src/nails.js';
 
 test('jewellery: the server and the game have the same 40 pieces', () => {
@@ -44,4 +45,14 @@ test('shoes: the server knows the same pairs, owned colours are kept, what is no
     const n = f({}); assert.deepEqual([n.sh, n.son], [{}, '']); assert.deepEqual(f({ sh: [1] }).sh, {});
   }
   assert.equal(shoeWorn('stiletto0', 'm'), ''); assert.equal(shoeWorn('stiletto0', 'f'), 'stiletto0'); assert.equal(shoeWorn('runner4', 'm'), 'runner4'); assert.equal(shoeWorn({}, 'f'), '');
+});
+
+test('eyebrows and glasses: the server knows the same styles, and only what is owned can be worn, by the right person', () => {
+  assert.deepEqual([...SLK].map(([id, x]) => [id, x.who, x.n]), LOOKS.map(x => [x.id, x.who, x.cols.length])); for (const x of LOOKS) assert.ok(x.price >= 1e5 && x.price <= 1e7);
+  for (const f of [lifeOk, lookFix]) {
+    const r = f({ fx: { arch: 31, captain: 5, slim: 99, nothing: 1, '<b>': 1, racer: 'x' }, bon: 'arch3', eon: 'captain2' }); assert.deepEqual(r.fx, { arch: 31, captain: 5, slim: 3 }); assert.deepEqual([r.bon, r.eon], ['arch3', 'captain2']);
+    assert.equal(f({ fx: { captain: 5 }, eon: 'captain1' }).eon, '', 'that colour is not his'); assert.equal(f({ fx: { arch: 31 }, eon: 'arch0' }).eon, '', 'a brow is not a pair of glasses');
+    for (const bad of ['arch9', 'x', '<b>', 5, null, 'constructor0']) assert.equal(f({ fx: { arch: 31 }, bon: bad }).bon, ''); const n = f({}); assert.deepEqual([n.fx, n.bon, n.eon], [{}, '', '']);
+  }
+  assert.equal(lookWorn('arch0', 'm'), ''); assert.equal(lookWorn('arch0', 'f'), 'arch0'); assert.equal(lookWorn('racer3', 'm'), 'racer3'); assert.equal(lookWorn({}, 'f'), '');
 });

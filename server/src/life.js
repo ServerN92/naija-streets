@@ -25,7 +25,7 @@ export function lifeOk(d, now = Date.now()) {
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
     flat: d.flat === true,
-    own, ...jewelsOk(d), ...nailsOk(d), ...shoesOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
+    own, ...jewelsOk(d), ...nailsOk(d), ...shoesOk(d), ...looksOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
     ease: Math.round(num(d.ease, 0, 1) * 1000) / 1000,
     eat: Math.round(num(d.eat, 0, 1) * 1000) / 1000,       // the care bars: hunger and tiredness (0 fine .. 1 full)
     sleep: Math.round(num(d.sleep, 0, 1) * 1000) / 1000,
@@ -79,6 +79,10 @@ function nailsOk(d) { const I = v => (Number.isInteger(v) ? v : 0), ns = I(d.ns)
 export const SHOES = new Map('ballet.f.4 block.f.4 strappy.f.4 bootie.f.4 stiletto.f.5 platform.f.4 palm.m.4 slides.b.4 runner.b.5 hightop.b.4 loafer.m.4 oxford.m.4 chelsea.m.3'.split(' ').map(s => { const [id, who, n] = s.split('.'); return [id, { who, n: +n }]; }));
 export const shoeWorn = (s, g) => { const q = /^([a-z]{3,10})(\d)$/.exec(typeof s === 'string' ? s : ''), x = q && SHOES.get(q[1]); return x && +q[2] < x.n && (!g || x.who === 'b' || x.who === g) ? q[0] : ''; };
 function shoesOk(d) { const sh = {}, o = d.sh && typeof d.sh === 'object' && !Array.isArray(d.sh) ? d.sh : {}; for (const [k, x] of SHOES) { const v = Number.isInteger(o[k]) ? o[k] & ((1 << x.n) - 1) : 0; if (v) sh[k] = v; } const w = shoeWorn(d.son); return { sh, son: w && (sh[w.slice(0, -1)] || 0) >> +w.slice(-1) & 1 ? w : '' }; }
+// eyebrow styles and glasses (the same ids as src/looks.js): id.who (f brows, m glasses).how many colours; owned: bits; worn: a brow (bon) and glasses (eon)
+export const LOOKS = new Map('feather.f.5 slim.f.5 round.f.5 straight.f.5 arch.f.5 bold.f.5 ombre.f.5 fluffy.f.5 slit.f.5 scholar.m.3 office.m.3 street.m.4 captain.m.4 highlife.m.3 racer.m.4 oga.m.3 bustdown.m.3'.split(' ').map(s => { const [id, who, n] = s.split('.'); return [id, { who, n: +n }]; }));
+export const lookWorn = (s, g) => { const q = /^([a-z]{3,10})(\d)$/.exec(typeof s === 'string' ? s : ''), x = q && LOOKS.get(q[1]); return x && +q[2] < x.n && x.who === g ? q[0] : ''; };
+function looksOk(d) { const fx = {}, o = d.fx && typeof d.fx === 'object' && !Array.isArray(d.fx) ? d.fx : {}; for (const [k, x] of LOOKS) { const v = Number.isInteger(o[k]) ? o[k] & ((1 << x.n) - 1) : 0; if (v) fx[k] = v; } const on = (s, g) => { const w = lookWorn(s, g); return w && (fx[w.slice(0, -1)] || 0) >> +w.slice(-1) & 1 ? w : ''; }; return { fx, bon: on(d.bon, 'f'), eon: on(d.eon, 'm') }; }
 function gownsOk(d) {
   const M = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 60)) if (/^[a-z]{3,12}$/.test(k) && Number.isInteger(v) && (v & 63)) r[k] = v & 63; return r; };
   const gw = M(d.gw), q = /^([a-z]{3,12})\.([0-5])\.[0-59]$/.exec(typeof d.gon === 'string' ? d.gon : '');
