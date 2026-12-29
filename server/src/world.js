@@ -27,7 +27,7 @@ import { createRich, tierOf } from './rich.js';
 import { createFriends } from './friends.js';
 import { createVisits, roomBase } from './visit.js';
 import { createRooms, pubOf } from './rooms.js';
-import { lifeOk, credCap, rankOf, jobBadge, jobRankOf, JOB_PTS } from './life.js';
+import { lifeOk, MEN_WEAR, credCap, rankOf, jobBadge, jobRankOf, JOB_PTS } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
 
 export const PROTO = 2;
@@ -176,7 +176,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const k = Number.isInteger(o.k) && o.k >= 0 && o.k < 7 ? o.k : -1;   // skin tone (-1: the person's own)
     const h = typeof o.h === 'string' && /^[a-z0-9_]{2,24}$/.test(o.h) ? o.h : '';   // a hairstyle from the salon
     const z = typeof o.z === 'string' && /^[a-z]{2,10}$/.test(o.z) ? o.z : '';   // body type ('' = as made)
-    const d = g === 'f' && typeof o.d === 'string' && /^[a-z]{3,12}\.[0-5]\.[0-59]$/.test(o.d) ? o.d : '';   // a gown from the royal collection: which one, its colour, its umbrella
+    const d = typeof o.d === 'string' && /^[a-z]{3,12}\.[0-5]\.[0-59]$/.test(o.d) && MEN_WEAR.has(o.d.split('.')[0]) === (g === 'm') ? o.d : '';   // a gown (or a man's outfit) from the royal collection: which one, its colour, its umbrella
     return c ? { c, f, g, k, h, z, ...(d ? { d } : {}) } : null;
   }
 
