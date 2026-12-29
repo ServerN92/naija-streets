@@ -78,19 +78,19 @@ export function createGowns({ THREE, nameOf, build, setOutfit, light, say }) {
   const load = () => job || (job = Promise.all(['couture', 'fabrics', 'designs', 'kit'].map(n => import(`./couture/${n}.js?v=${build}`))).then(([a, b, c, d]) => CP = a.createCouture({ THREE, nameOf, createFabrics: b.createFabrics, DESIGNS: Object.assign(ALL, c.DESIGNS), addKit: d.addKit, addTailor: K => MT.addTailor(K) })).catch(e => { console.warn('gowns could not load', e); job = null; failT = performance.now(); return null; }));
   const loadMen = () => mjob || (mjob = Promise.all(['mens', 'tailor'].map(n => import(`./couture/${n}.js?v=${build}`))).then(([a, b]) => { for (const k in a.MENS) ALL['m' + k] = a.MENS[k]; MT = b; }).catch(e => { console.warn('the men\'s clothes could not load', e); mjob = null; failT = performance.now(); }));
   const ready = id => { if (GOWN[id].man && !MT) { if (!mjob && performance.now() - failT > 8000) loadMen(); if (!job && !CP && performance.now() - failT > 8000) load(); return false; } if (CP) return true; if (!job && performance.now() - failT > 8000) load(); return false; };
-  function make(root, look, lod) { setOutfit(root, -1); const w = CP.wear(root, look.id, { color: look.c, parasol: look.p === 9 ? look.c : look.p, lod }); if (!w || !w.meshes.length) { if (w) w.off(); return null; } let mk = 0; root.traverse(o => { if (!mk && o.isSkinnedMesh) mk = o.layers.mask; }); if (w.parasol) w.parasol.traverse(o => { o.layers.mask = mk; }); w.sf = 0; w.on = true; return w; }
+  function make(root, look, lod, skip) { setOutfit(root, -1); const w = CP.wear(root, look.id, { color: look.c, parasol: look.p === 9 ? look.c : look.p, lod, skip }); if (!w || !w.meshes.length) { if (w) w.off(); return null; } let mk = 0; root.traverse(o => { if (!mk && o.isSkinnedMesh) mk = o.layers.mask; }); if (w.parasol) w.parasol.traverse(o => { o.layers.mask = mk; }); w.sf = 0; w.on = true; return w; }
   // every frame: the cloth goes along her legs when she sits, lies on the ground she stands on, her arms stay clear of the skirt
   function live(w, root, y, dt, posed, hold) { const b = w.bent(); if (w.slim ? b < .34 : b > .5) w.setSlim(!w.slim); w.floor.value = w.slim ? -1e4 : y; w.sf += ((posed && !w.slim ? 1 : 0) - w.sf) * Math.min(1, dt * 7); const h = hold && posed && !w.slim; if (w.parasol) w.parasol.visible = h; if (w.pose && (w.sf > .02 || h)) w.pose(root, h, w.sf); }
   // ---- the player herself
   const M = { w: null, root: null, key: '', bad: '', wait: 0 };
   const drop = () => { if (!M.w) return; const o = M.w; M.w = null; const r = M.root; M.root = null; M.key = ''; if (r.parent) r.parent.position.y = 0; try { o.off(); } catch (e) { console.warn('gown off', e); } };
-  function mine({ root, look, key, want, fit, y, dt, posed, hold }) {
-    const k = look ? look.id + '.' + look.c + '.' + (look.p === 9 ? look.c : look.p) + '|' + key : '';
+  function mine({ root, look, key, want, fit, y, dt, posed, hold, skip = '' }) {   // skip: the kinds of jewellery she has bought and wears: the outfit leaves its own out
+    const k = look ? look.id + '.' + look.c + '.' + (look.p === 9 ? look.c : look.p) + '|' + key + '|' + skip : '';
     if (M.w && (M.root !== root || M.key !== k)) { const same = M.root === root, was = M.w.on; drop(); if (same && was && !(want && look) && root.userData.outfitChar === '-') setOutfit(root, fit); }
     if (!root) return false;
     if (!want || !look) { if (M.w && M.w.on) { M.w.on = false; M.w.show(false); if (root.parent) root.parent.position.y = 0; if (root.userData.outfitChar === '-') setOutfit(root, fit); } M.wait = 0; return false; }
     if (!M.w) { if (M.bad === k || !ready(look.id)) return false; if (!M.wait) { M.wait = 1; if (say) say(); return false; } if (++M.wait < 4) return false; M.wait = 0;   // (the words come on the screen first: sewing takes a moment)
-      let w = null; try { w = make(root, look, light() ? 1 : 0); } catch (e) { console.warn('gown', look.id, e); } if (!w) { M.bad = k; setOutfit(root, fit); return false; } M.w = w; M.root = root; M.key = k; }
+      let w = null; try { w = make(root, look, light() ? 1 : 0, skip); } catch (e) { console.warn('gown', look.id, e); } if (!w) { M.bad = k; setOutfit(root, fit); return false; } M.w = w; M.root = root; M.key = k; }
     const w = M.w; if (!w.on || root.userData.outfitChar !== '-') { setOutfit(root, -1); w.show(true); w.on = true; }
     live(w, root, y, dt, posed, hold && look.p !== 9); if (root.parent) root.parent.position.y = w.slim ? 0 : w.lift; return true; }
   const pre = () => { if (M.w && M.w.on && M.w.unpose) M.w.unpose(); };   // before the next move is played
@@ -98,8 +98,8 @@ export function createGowns({ THREE, nameOf, build, setOutfit, light, say }) {
   // ---- other players: the nearest few in their gowns, the rest in their everyday clothes
   const O = new Set(); let next = 0;
   const otherOff = R => { if (!R.gw) return; const w = R.gw; R.gw = null; O.delete(R); try { w.off(); } catch (e) {} };
-  function other(R, max) { const L = parse(R.dr); if (R.gw && (!L || R.gwk !== R.dr || R.gwr !== R.inner || R.d > 70)) { const same = R.gwr === R.inner; otherOff(R); if (same && R.inner) setOutfit(R.inner, R.f >= 0 ? R.f : 0); }
-    if (!R.gw && L && R.inner && R.d < 40 && O.size < max && performance.now() > next && R.gwb !== R.dr && ready(L.id)) { next = performance.now() + 1500; let w = null; try { w = make(R.inner, L, 1); } catch (e) { console.warn('gown of ' + R.n, e); } if (w) { R.gw = w; R.gwk = R.dr; R.gwr = R.inner; O.add(R); } else { R.gwb = R.dr; setOutfit(R.inner, R.f >= 0 ? R.f : 0); } }
+  function other(R, max, skip = '') { const L = parse(R.dr); if (R.gw && (!L || R.gwk !== R.dr || R.gws !== skip || R.gwr !== R.inner || R.d > 70)) { const same = R.gwr === R.inner; otherOff(R); if (same && R.inner) setOutfit(R.inner, R.f >= 0 ? R.f : 0); }
+    if (!R.gw && L && R.inner && R.d < 40 && O.size < max && performance.now() > next && R.gwb !== R.dr && ready(L.id)) { next = performance.now() + 1500; let w = null; try { w = make(R.inner, L, 1, skip); } catch (e) { console.warn('gown of ' + R.n, e); } if (w) { R.gw = w; R.gwk = R.dr; R.gws = skip; R.gwr = R.inner; O.add(R); } else { R.gwb = R.dr; setOutfit(R.inner, R.f >= 0 ? R.f : 0); } }
     return !!R.gw; }
   const otherPre = R => { if (R.gw && R.gw.unpose) R.gw.unpose(); };
   const otherLive = (R, y, dt, posed, hold) => { if (R.gw) { const L = parse(R.gwk); live(R.gw, R.inner, y, dt, posed, hold && L.p !== 9); } };
