@@ -1,7 +1,8 @@
 /* ================= SELLING FOOD IN YOUR OWN RESTAURANT =================
    Cook a pot, open the door, and people come in, sit at the tables you placed, order, wait, eat and pay.
    The server (server/src/resto.js) decides who comes, what they want and what they pay; here they get a body, a way to their
-   chair and a plate, and you get a tray in your hands. A cook and a waiter you hire do the same work for a share. Nothing to download: bodies of the town, food of src/homelife.js. */
+   chair and a plate, and you get a tray in your hands. A cook and a waiter you hire do the same work for a share.
+   A friend who visits sees the same room and the same people, sits at a free table, orders from the menu and pays when the plate comes. Nothing to download: bodies of the town, food of src/homelife.js. */
 import * as THREE from 'three';
 
 const COOK = ['ind_cooker', 'cooker', 'charcoal_grill'], TABLES = ['cafe_set', 'booth_set', 'dining_4', 'dining_6', 'kitchen_island'];
@@ -12,12 +13,13 @@ body.homedm #rsBtn,body.homedm #rsHud{display:none!important}`;
 
 export function createRestoSale(A) {
   const V = new Map();   // the customers on the screen: number -> body
-  let S = null, ctx = null, sig = '', t1 = 0, t2 = 0, seats = [], dist = null, G = null, cookAt = null, tray = null, pots = null, want = 0, told = false, pops = [], bodies = null;
+  let S = null, ctx = null, sig = '', t1 = 0, t2 = 0, seats = [], dist = null, G = null, cookAt = null, tray = null, pots = null, want = 0, told = false, pops = [];
+  const F = new Map(); let my = -1, myT = 0, sat = false, bill = null, hisTray = null;   // friends at the tables: order -> plate and sign; my own chair when I am the guest
   const W = {}, STAFF = { ck: 'cook', wt: 'waiter' }; let till = 0, tillT = 6, sure = '', again = 0, again2 = 0;   // the workers on the screen; the money in the till
   { const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
   const mk = (t, id) => { const e = document.createElement(t); e.id = id; e.hidden = true; document.body.append(e); return e; };
-  const btn = mk('button', 'rsBtn'), hud = mk('div', 'rsHud'); btn.type = 'button'; btn.textContent = '🍽 Business'; btn.addEventListener('click', e => { e.stopPropagation(); menu(); }); btn.addEventListener('pointerdown', e => e.stopPropagation());
-  const D = k => A.DISHES[k].n, low = k => D(k).toLowerCase(), send = o => A.send({ t: 'rs', ...o }), on = () => !!(S && S.on && ctx);
+  const btn = mk('button', 'rsBtn'), hud = mk('div', 'rsHud'); btn.type = 'button'; btn.textContent = '🍽 Business'; btn.addEventListener('click', e => { e.stopPropagation(); guest() ? order() : menu(); }); btn.addEventListener('pointerdown', e => e.stopPropagation());
+  const D = k => A.DISHES[k].n, low = k => D(k).toLowerCase(), send = o => A.send({ t: 'rs', ...o }), guest = () => !!(ctx && ctx.host), host = () => ctx.host.n, tell = o => send({ u: host(), ...o }), on = () => !!(S && S.on && ctx);
   const stars = r => (1 + r / 25).toFixed(1), ready = k => Math.max(0, (S.st[k] | 0) - S.g.filter(g => g.k === k && g.st !== 'eat').length);
 
   // ---------------------------------------------------------------- the room: where to cook, where people sit, the way from the door
@@ -68,11 +70,12 @@ export function createRestoSale(A) {
       const dip = { ...lean, RightArm: [-.24, -.8, .56], RightForeArm: [.12, -.12, 1], RightHand: [.05, -.35, 1], Neck: [0, 1, .34], Head: [0, 1, .34] }, bite = { ...lean, RightArm: [-.36, -.62, .7], RightForeArm: [.42, .86, .3], RightHand: [.5, .5, -.5], Neck: [0, 1, .16], Head: [0, 1, .1] };
       C._eat = A.C2.poseClip(A.C2.skeletonInfo(C.tpl), 'npc_eat', [{ t: 0, d: dip }, { t: .5, d: dip }, { t: 1.15, d: bite }, { t: 1.6, d: bite }, { t: 2.3, d: dip }]); } catch (e) { console.warn('eat', id, e); C._eat = null; } return C._eat; }
   function pool() { return A.town().filter(id => { const C = A.casts()[id]; return id !== 'hawker' && C && (C.clips.walk || C.clips.walk2); }); }
-  function pick() { const L = pool(); if (!L.length) return null; if (!bodies || !bodies.length) bodies = L.slice().sort(() => Math.random() - .5); const on = new Set([...[...V.values()].map(v => v.id), ...Object.values(W).map(w => w.id)]); const i = bodies.findIndex(id => L.includes(id) && !on.has(id)); return bodies.splice(Math.max(0, i), 1)[0]; }
+  // the number of the customer says who it is, so friends in the room mostly see the same person on a chair (when that body has loaded on both screens)
+  function pick(i) { const P = new Set(pool()), L = A.townAll(), n = L.length; if (!P.size) return null; const on = new Set([...[...V.values()].map(v => v.id), ...Object.values(W).map(w => w.id)]), st = [7, 5, 11, 3, 1].find(q => n % q || q === 1), k = (i * st + (S.z | 0)) % n; for (let j = 0; j < n; j++) { const id = L[(k + j) % n]; if (P.has(id) && !on.has(id)) return id; } const R = L.filter(id => P.has(id)); return R[i % R.length] || null; }
   function play(v, clip, sp = 1) { if (!clip) return; const a = v.f.mixer.clipAction(clip); a.reset(); a.timeScale = sp; a.play(); if (v.a && v.a !== a) a.crossFadeFrom(v.a, .3, false); v.a = a; }
   function come(g) {
-    const st = seats[g.s]; if (!st) return; const id = pick(); if (!id) return; const C = A.casts()[id], walk = C.clips.walk || C.clips.walk2, way = path(st.at.c).reverse();
-    const f = A.person(ctx.R.scene, id, { ...way[0], yaw: Math.PI }, walk, ctx.R.folk); if (!f) return; const v = { i: g.i, k: g.k, id, f, C, walk, st, way, n: 1, ph: 'in', t: 0, yaw: Math.PI, off: (C.off && (C.off.walk || 0)) || 0 }; f.inner.position.y = C.y0 + v.off; v.a = f.mixer.clipAction(walk); V.set(g.i, v);
+    const st = seats[g.s]; if (!st) return; const id = pick(g.i); if (!id) return; const C = A.casts()[id], walk = C.clips.walk || C.clips.walk2, way = path(st.at.c).reverse();
+    const f = A.person(ctx.R.scene, id, { ...way[0], yaw: Math.PI }, walk, ctx.R.folk, null, g.i * 3 + (S.z | 0)); if (!f) return; const v = { i: g.i, k: g.k, id, f, C, walk, st, way, n: 1, ph: 'in', t: 0, yaw: Math.PI, off: (C.off && (C.off.walk || 0)) || 0 }; f.inner.position.y = C.y0 + v.off; v.a = f.mixer.clipAction(walk); V.set(g.i, v);
     if (g.st === 'eat' || g.of - g.ms > 9000) { v.n = way.length; v.f.root.position.set(st.at.x, 0, st.at.z); }   // they were here before you looked
   }
   function sitDown(v) {   // into the chair: the hips on the seat, whatever the length of the legs
@@ -108,7 +111,38 @@ export function createRestoSale(A) {
       if (g && g.st !== 'eat') { bubble(v, Math.max(0, (g.by - performance.now()) / g.of)); if (v.bub) v.bub.position.set(v.st.x, 1.62 + Math.sin(v.t * 2.2) * .015, v.st.z); }
     }
   }
-  function pop(v, n, tip) { const p = v.f.root.position, s = A.plateSign(`+${A.naira(n)}${tip ? '  tip!' : ''}`, '#34d17c', .2); s.material.depthTest = false; s.position.set(p.x, 1.6, p.z); ctx.R.scene.add(s); pops.push({ s, t: 0 }); }
+  function pop(p, n, tip) { const s = A.plateSign(`+${A.naira(n)}${tip ? '  tip!' : ''}`, '#34d17c', .2); s.material.depthTest = false; s.position.set(p.x, 1.6, p.z); ctx.R.scene.add(s); pops.push({ s, t: 0 }); }
+
+  // ---------------------------------------------------------------- friends at the tables: they have their own body; here come the sign and the plate
+  function friends() {
+    const L = on() ? S.g.filter(g => g.f && seats[g.s]) : []; for (const [i, v] of [...F]) if (!L.some(g => g.i === i)) { drop(v, 'bub'); if (v.plate) v.plate.removeFromParent(); F.delete(i); }
+    for (const g of L) if (!F.has(g.i)) F.set(g.i, { i: g.i, k: g.k, st: seats[g.s], me: guest() && g.f === A.me(), t: 0 });
+  }
+  function friendStep(v, dt) {
+    const g = S && S.g.find(q => q.i === v.i); if (!g) return; v.t += dt; const pl = v.st.pl;
+    if (g.st !== 'eat') { bubble(v, Math.max(0, (g.by - performance.now()) / g.of)); if (v.bub) v.bub.position.set(pl.x, pl.y + .52 + Math.sin(v.t * 2.2) * .012, pl.z); return; }
+    if (!v.ate) { v.ate = true; drop(v, 'bub'); if (!v.me) { v.plate = A.plate(v.k); v.plate.position.set(pl.x, pl.y, pl.z); v.plate.rotation.y = v.st.yaw; ctx.R.scene.add(v.plate); } }
+    if (v.plate && v.plate.userData.food) { const l = Math.max(.12, Math.min(1, (g.by - performance.now()) / 13000)); v.plate.userData.food.scale.set(.5 + .5 * l, l, .5 + .5 * l); }
+  }
+  // ---------------------------------------------------------------- you are the guest: the chair, the menu, the bill
+  const mine = () => (S && S.g ? S.g.find(g => g.f === A.me()) : null), taken = i => S.g.some(g => g.s === i) || (S.sat || []).some(q => q[1] === i && q[0] !== A.me()) || [...V.values()].some(v => v.st === seats[i] && v.ph !== 'out');
+  function sitAt(i) { const s = seats[i]; if (!s || A.acting()) return tell({ a: 'up' }); my = i; myT = 0; sat = false; A.cookAct({ kind: 'sit', x: s.x, z: s.z, y: s.y, yaw: s.yaw, at: { x: s.at.x, z: s.at.z }, soft: false, rs: i }); }
+  function order() {
+    if (!guest()) return; if (!on()) return A.toast(`${host()} has not opened yet. Ask them to open.`, 3); if (my < 0 || !A.act()) return A.toast('Sit down at a free table first.', 2.6);
+    A.openMenu('FOOD MENU', `${host()}'s restaurant · you pay when the food comes`, () => { const g = mine(); if (g) return [{ name: D(g.k), sub: g.st === 'eat' ? 'Enjoy your food' : S.wt ? 'The waiter will bring it' : `${host()} will bring it`, btn: g.st === 'eat' ? 'Eating' : 'Ordered', off: true, act() {} }];
+      const L = S.menu.filter(([k]) => ready(k) > 0); if (!L.length) return [{ name: 'No food is ready yet', sub: S.pot ? `${D(S.pot)} is on the fire. Wait small.` : `Ask ${host()} to cook a pot`, btn: 'Wait', off: true, act() {} }];
+      return L.map(([k, p]) => ({ name: D(k), sub: `${ready(k)} plate${ready(k) > 1 ? 's' : ''} ready`, btn: `Order · ${A.naira(p)}`, off: A.cash() < p, act: () => { A.closeMenu(); A.ding(660); tell({ a: 'order', k, p }); } })); });
+  }
+  function guestTick(dt) {   // are you still on that chair?
+    if (my < 0) return; const a = A.act(); myT += dt; if (a && a.s && a.s.rs === my) { if (!sat && myT > 1.1) { sat = true; if (on()) order(); } if (!a.use) { a.use = () => { if (!on() || mine()) return false; order(); return true; }; a.prompt = () => { const g = mine(); return a.rsEat ? `Eating… ${Math.min(100, Math.round(a.rsEat.t / a.rsEat.T * 100))}%` : g ? (g.st === 'eat' ? 'Stand up' : 'Your food is coming · press to stand up') : on() ? 'See the menu · walk to stand up' : 'Stand up'; }; } if (bill) { A.eat(bill.k, seats[my].pl, 13); bill = null; } }
+    else if (sat || myT > 7) { my = -1; sat = false; bill = null; tell({ a: 'up' }); }
+  }
+  // the owner carries your food: the tray in their hands, on your screen (after the other players have moved)
+  function late() {
+    if (!guest()) { if (hisTray) { hisTray.o.removeFromParent(); hisTray = null; } return; } const L = on() ? S.g.filter(g => g.st === 'tray' && !g.w).map(g => g.k) : [], k = L.join(), R = L.length ? A.bodyOf(host()) : null;
+    if (hisTray && (hisTray.k !== k || !R)) { hisTray.o.removeFromParent(); hisTray = null; } if (!R) return; if (!hisTray) { hisTray = { k, o: trayOf(L), w: {} }; ctx.R.scene.add(hisTray.o); }
+    if (hisTray.w.f !== R.inner) hisTray.w = { f: R.inner, body: { f: { inner: R.inner } } }; const y = R.root.rotation.y, h = new THREE.Vector3(R.root.position.x + Math.sin(y) * .4, 1.03, R.root.position.z + Math.cos(y) * .4); hisTray.o.position.copy(h); hisTray.o.rotation.y = y; A.holdBody(hisTray.w.body, h, .24, y);
+  }
 
   // ---------------------------------------------------------------- the cook and the waiter
   const PREF = { ck: ['p_emeka', 'baba', 'p_tunde', 'p_dayo', 'areaboy', 'p_sule', 'p_ada', 'girl'], wt: ['p_femi', 'p_tunde', 'areaboy', 'p_emeka', 'girl'] };
@@ -173,7 +207,7 @@ export function createRestoSale(A) {
     L.forEach((d, i) => { const p = A.plate(d), a = i * 2.094 + .5, q = L.length > 1 ? .125 : 0; p.scale.setScalar(L.length > 1 ? .78 : 1); p.position.set(Math.sin(a) * q, .01, Math.cos(a) * q); o.add(p); }); return o;
   }
   function setTray() {
-    const L = on() ? S.g.filter(g => g.st === 'tray' && !g.w).map(g => g.k) : [], k = L.join(); if (tray && tray.k === k) return; if (tray) tray.o.removeFromParent(); tray = null; if (!L.length || !ctx) return;
+    const L = on() && !guest() ? S.g.filter(g => g.st === 'tray' && !g.w).map(g => g.k) : [], k = L.join(); if (tray && tray.k === k) return; if (tray) tray.o.removeFromParent(); tray = null; if (!L.length || !ctx) return;
     const o = trayOf(L); ctx.R.scene.add(o); tray = { k, o };
   }
   function arms() { if (!tray || !ctx || A.room() !== ctx.R) return; const p = A.player, f = new THREE.Vector3(Math.sin(p.yaw), 0, Math.cos(p.yaw)), h = new THREE.Vector3(p.x, 1.03, p.z).addScaledVector(f, .4); tray.o.position.copy(h); tray.o.rotation.y = p.yaw; A.hold(h, .24); }
@@ -188,10 +222,11 @@ export function createRestoSale(A) {
     if (!ctx) return; const R = ctx.R, L = (R.spots || []).filter(s => !s.rs), add = (p, label, act, r) => L.push({ x: p.x, z: p.z, r, label, act, rs: 1 });
     if (on()) for (let i = L.length - 1; i >= 0; i--) if (L[i].act2) L.splice(i, 1);   // the chairs are for the customers now
     if (!on() && spots.was) ctx.acts = 0; spots.was = on();
+    if (guest()) { if (on()) seats.forEach((st, i) => { if (!taken(i)) add(st, 'Sit down and order', () => { if (taken(i)) return A.toast('That chair is taken.', 2); tell({ a: 'sit', s: i }); }, 1); }); R.spots = L; return; }
     if (cookAt && S) { const cooks = S.ck ? () => S.pot ? `Your cook is making ${low(S.pot)}` : 'Tell your cook what to make' : 'Cook for customers'; const waiting = () => on() ? S.g.filter(g => g.st === 'wait').length : 0, full = () => S.g.filter(g => g.st === 'tray' && !g.w).length >= S.tray, due = () => waiting() > 0 && !full(), take = () => { A.ding(520); send({ a: 'take' }); };
       if (cookAt.pass) { add(cookAt.pass.at, () => due() ? `Take the food · ${waiting()} order${waiting() > 1 ? 's' : ''}` : on() && full() ? 'Your tray is full · serve them' : 'Food ready to serve', () => due() ? take() : menu(), 1.05); add(cookAt.at, cooks, cookMenu, S.ck ? 1.4 : 1.05); }
       else add(cookAt.at, () => due() ? `Take the food · ${waiting()} order${waiting() > 1 ? 's' : ''}` : S.ck ? cooks() : cooks, () => due() ? take() : cookMenu(), 1.15); }
-    if (on()) for (const g of S.g) { const st = seats[g.s]; if (st && g.st !== 'eat' && !g.w) add(st, g.st === 'tray' ? `Serve ${low(g.k)}` : S.wt ? `Wants ${low(g.k)} · your waiter is coming` : `Wants ${low(g.k)} · take it from the kitchen`, () => { if (g.st !== 'tray') return A.toast('Go to the kitchen and take the food first.', 2.2); const v = V.get(g.i); if (!v || v.ph === 'in') return; A.ding(660); send({ a: 'serve', i: g.i }); }, 1.35); }
+    if (on()) for (const g of S.g) { const st = seats[g.s]; if (st && g.st !== 'eat' && !g.w) add(st, g.st === 'tray' ? `Serve ${low(g.k)}${g.f ? ` to ${g.f}` : ''}` : S.wt ? `${g.f ? g.f + ' wants' : 'Wants'} ${low(g.k)} · your waiter is coming` : `${g.f ? g.f + ' wants' : 'Wants'} ${low(g.k)} · take it from the kitchen`, () => { if (g.st !== 'tray') return A.toast('Go to the kitchen and take the food first.', 2.2); const v = V.get(g.i); if (!g.f && (!v || v.ph === 'in')) return; A.ding(660); send({ a: 'serve', i: g.i }); }, 1.35); }
     R.spots = L;
   }
   function cookMenu() {
@@ -223,29 +258,33 @@ export function createRestoSale(A) {
 
   // ---------------------------------------------------------------- the server's words
   function msg(m) {
-    if (m.t === 'err') return A.toast(m.m, 3.4);
-    if (m.t === 'rs') { const was = S && S.on; S = m; const t = performance.now(); for (const g of m.g) { g.by = t + g.ms; if (g.w) g.at = t + g.at; } if (!ctx) return; if (m.on && !was) { A.toast('Open! Customers are on their way.', 3); A.ding(740); } sync(); if (A.menuOpen()) A.redraw(); }
+    if (m.t === 'err') return A.toast(m.m, 3.4); if (m.host ? !guest() || m.host !== host() : guest() && /^rs(cook|pay|go|off)?$/.test(m.t)) return;   // (only the words of the restaurant you stand in)
+    if (m.t === 'rs') { const was = S && S.on; S = m; const t = performance.now(); for (const g of m.g) { g.by = t + g.ms; if (g.w) g.at = t + g.at; } if (!ctx) return; if (m.on && !was && !guest()) { A.toast('Open! Customers are on their way.', 3); A.ding(740); } sync(); if (A.menuOpen()) A.redraw(); }
     else if (m.t === 'rswait') { till = m.n; tillT = 6; }
     else if (m.t === 'rstill') { A.coin(); A.toast(`You collected ${A.naira(m.n)} from the till.`, 3); }
     else if (m.t === 'rscook') startPot(m.k);
-    else if (m.t === 'rspay') { const v = V.get(m.i); if (v) { pop(v, m.n, m.tip); getUp(v); } A.coin(); }
-    else if (m.t === 'rsgo') { const v = V.get(m.i); if (v) { if (v.ph !== 'in') A.toast('A customer waited too long and left.', 2.4); getUp(v); } }
+    else if (m.t === 'rssit') { if (guest() && seats[m.s]) sitAt(m.s); }
+    else if (m.t === 'rsbill') { bill = m; A.coin(); A.toast(`You paid ${A.naira(m.n)} for ${low(m.k)}. Enjoy your food!`, 3.4); }
+    else if (m.t === 'rsnew') { A.ding(740); A.toast(`${m.n} ordered ${low(m.k)}.`, 3.2); }
+    else if (m.t === 'rspay' && m.f) { const v = F.get(m.i); if (v) pop(v.st.pl, m.n); A.coin(); A.toast(`${m.f} paid you ${A.naira(m.n)}.`, 3.2); }
+    else if (m.t === 'rspay') { const v = V.get(m.i); if (v) { if (!m.host) pop(v.f.root.position, m.n, m.tip); getUp(v); } if (!m.host) A.coin(); }
+    else if (m.t === 'rsgo') { const v = V.get(m.i); if (v) { if (v.ph !== 'in' && !m.host) A.toast('A customer waited too long and left.', 2.4); getUp(v); } }
     else if (m.t === 'rsoff') { if (m.why) A.toast(m.why, 3); }
   }
-  function sync() { if (!ctx) return; staff(); if (on()) for (const g of S.g) if (!V.has(g.i)) come(g); for (const v of [...V.values()]) if (v.ph !== 'out' && !(on() && S.g.some(g => g.i === v.i))) getUp(v); setTray(); setPots(); spots(); }
-  function clear() { fired('ck'); fired('wt'); for (const v of [...V.values()]) gone(v); if (tray) tray.o.removeFromParent(); if (pots) pots.o.removeFromParent(); tray = pots = null; for (const p of pops) p.s.removeFromParent(); pops = []; if (ctx) ctx.R.spots = (ctx.R.spots || []).filter(s => !s.rs); if (S && S.on && ctx && !(S.ck && S.wt && S.aw)) send({ a: 'close' }); if (S) S.on = 0; ctx = null; sig = ''; spots.was = false; btn.hidden = hud.hidden = true; }
+  function sync() { if (!ctx) return; staff(); friends(); if (on()) for (const g of S.g) if (!g.f && !V.has(g.i)) come(g); for (const v of [...V.values()]) if (v.ph !== 'out' && !(on() && S.g.some(g => g.i === v.i))) getUp(v); setTray(); setPots(); spots(); }
+  function clear() { const G0 = guest(); if (G0 && my >= 0) tell({ a: 'up' }); my = -1; sat = false; bill = null; for (const v of F.values()) { drop(v, 'bub'); if (v.plate) v.plate.removeFromParent(); } F.clear(); if (hisTray) { hisTray.o.removeFromParent(); hisTray = null; } fired('ck'); fired('wt'); for (const v of [...V.values()]) gone(v); if (tray) tray.o.removeFromParent(); if (pots) pots.o.removeFromParent(); tray = pots = null; for (const p of pops) p.s.removeFromParent(); pops = []; if (ctx) ctx.R.spots = (ctx.R.spots || []).filter(s => !s.rs); if (!G0 && S && S.on && ctx && !(S.ck && S.wt && S.aw)) send({ a: 'close' }); if (S) S.on = 0; if (G0) S = null; ctx = null; sig = ''; spots.was = false; btn.hidden = hud.hidden = true; }
 
   // ---------------------------------------------------------------- every frame
   function update(dt) {
     if (till && (tillT -= dt) <= 0) { if (!A.here()) A.toast(`🍽 Your workers sold ${A.naira(till)} while you were away. It is in the till at your restaurant.`, 6); till = 0; }
-    const c = A.here(), in2 = c && c.kind === 'shop' && A.room() === c.R; if (!in2) { if (ctx) clear(); return; } if (ctx !== c) { if (ctx) clear(); ctx = c; t1 = 0; told = false; want = 0; }
+    const c = A.here(), in2 = c && c.kind === 'shop' && A.room() === c.R; if (!in2) { if (ctx) clear(); return; } if (ctx !== c) { if (ctx) clear(); ctx = c; t1 = 0; told = false; want = 0; btn.textContent = guest() ? '🍽 Menu' : '🍽 Business'; if (guest()) S = null; }
     if (A.arranging()) { if (tray) tray.o.visible = false; return; } if (tray) tray.o.visible = true;
-    if ((t1 -= dt) <= 0) { t1 = .5; const s = c.items.map(I => `${I.id},${I.x},${I.z},${I.r}`).join(';'); if (s !== sig && c.R.marks.door) { sig = s; fired('ck'); fired('wt'); survey(); if (!seats.length && c.items.some(I => TABLES.includes(I.id)) && again++ < 12) sig = ''; else again = 0; if (A.signed()) { A.saved(); setTimeout(() => send({ a: 'me' }), 1200); } sync(); } else if (!(c.R.spots || []).some(q => q.rs) && S || on() && (c.R.spots || []).some(q => q.act2)) spots();
+    if ((t1 -= dt) <= 0) { t1 = .5; const s = c.items.map(I => `${I.id},${I.x},${I.z},${I.r}`).join(';'); if (s !== sig && c.R.marks.door) { sig = s; fired('ck'); fired('wt'); survey(); if (!seats.length && c.items.some(I => TABLES.includes(I.id)) && again++ < 12) sig = ''; else again = 0; if (guest()) tell({ a: 'in' }); else if (A.signed()) { A.saved(); setTimeout(() => { if (!guest()) send({ a: 'me' }); }, 1200); } sync(); } else if (!(c.R.spots || []).some(q => q.rs) && S || on() && (c.R.spots || []).some(q => q.act2)) spots();
       if (S && ((S.ck && !W.ck) || (S.wt && !W.wt))) staff();   // (the people of the town may still be loading)
-      if (!S && A.signed() && (want -= .5) <= 0) { want = 4; send({ a: 'me' }); } btn.hidden = false; hud.hidden = !on(); if (on()) { const n = S.g.length; hud.innerHTML = `<b>★ ${stars(S.rep)}</b> · ${n} customer${n === 1 ? '' : 's'} · <i>${A.naira(S.m)}</i> today`; if (!S.menu.some(([k]) => ready(k) > 0) && !S.g.some(g => g.st !== 'eat') && t2 <= 0) { t2 = 25; A.toast('No food left. Cook another pot.', 3); } }
+      if (!S && A.signed() && (want -= .5) <= 0) { want = guest() ? 1 : 4; guest() ? tell({ a: 'in' }) : send({ a: 'me' }); } btn.hidden = guest() && !on(); hud.hidden = !on(); if (guest()) { if (S) hud.innerHTML = `<b>★ ${stars(S.rep)}</b> · ${String(host()).replace(/[<&]/g, '')}'s restaurant`; } else if (on()) { const n = S.g.length; hud.innerHTML = `<b>★ ${stars(S.rep)}</b> · ${n} customer${n === 1 ? '' : 's'} · <i>${A.naira(S.m)}</i> today`; if (!S.menu.some(([k]) => ready(k) > 0) && !S.g.some(g => g.st !== 'eat') && t2 <= 0) { t2 = 25; A.toast('No food left. Cook another pot.', 3); } }
       else if (S && S.own && !told && S.need.cook && seats.length) { told = true; A.toast('Press Business: cook a pot, then open for customers.', 4.5); } }
-    t2 -= dt; for (const v of [...V.values()]) step(v, dt); if (W.ck) cookTick(W.ck, dt); if (W.wt) { waitTick(W.wt, dt); staffArms(); }
+    t2 -= dt; if (guest()) guestTick(dt); for (const v of F.values()) friendStep(v, dt); for (const v of [...V.values()]) step(v, dt); if (W.ck) cookTick(W.ck, dt); if (W.wt) { waitTick(W.wt, dt); staffArms(); }
     for (const p of [...pops]) { p.t += dt; p.s.position.y += dt * .35; p.s.material.opacity = Math.min(1, 2.2 - p.t); if (p.t > 2.2) { p.s.removeFromParent(); p.s.material.map.dispose(); p.s.material.dispose(); pops.splice(pops.indexOf(p), 1); } }
   }
-  return { update, arms, msg, menu, workers, carrying: () => !!tray, test: () => ({ S, W, seats, cookAt, V: [...V.values()].map(v => ({ i: v.i, id: v.id, k: v.k, ph: v.ph, x: v.f.root.position.x, y: v.f.root.position.y, z: v.f.root.position.z })), send }) };
+  return { update, late, arms, msg, order, menu, workers, carrying: () => !!tray, test: () => ({ S, W, F, my, seats, cookAt, V: [...V.values()].map(v => ({ i: v.i, id: v.id, k: v.k, ph: v.ph, x: v.f.root.position.x, y: v.f.root.position.y, z: v.f.root.position.z })), send }) };
 }

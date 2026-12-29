@@ -6,7 +6,7 @@
 // Everything here is kept in memory only. When the owner's line goes (a refresh, a bad network) the house waits for them:
 // three minutes to come back, then two more to be inside again; after that it is over.
 export const VS = { invMin: 45, invMax: 20, partyMin: 60, partyMax: 24, awayMs: 3 * 60e3, backMs: 3 * 60e3, holdMs: 2 * 60e3, knockCd: 15e3, partyCd: 60e3, listMax: 30 };
-const KEY = /^(flat|face|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/;
+const KEY = /^(flat|face|resto|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/;
 export const roomBase = r => String(r || '').replace(/:f\d(?=@|$)/, '');   // every floor of a house is the same house
 
 export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
@@ -19,7 +19,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (![h.x, h.z].every(v => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 20000)) return null;
     const L = ctx.life(C.user.id) || {}, has = (a, v) => Array.isArray(a) && a.includes(v), id = h.k.slice(4);
     if (h.k.startsWith('est:') && !has(L.est, id) && !has(L.estAll, id[0])) return null;
-    if (h.k === 'flat' && !L.flat) return null;
+    if ((h.k === 'flat' && !L.flat) || (h.k === 'resto' && !L.resto)) return null;
     return { k: h.k, x: Math.round(h.x), z: Math.round(h.z), l: txt(h.l, 60) || 'Their house', e: txt(h.e, 40) };
   }
   const home = (C, k) => !!C.p && roomBase(C.p.hm) === `${k}@${C.user.name}`;
@@ -82,7 +82,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (m.a === 'kick') { const o = H.get(uid); if (!u || !D || !o || u.id === uid || roomBase(D.p.in) !== roomBase(C.p.hm) || !C.p.hm) return; if (o.pt) o.pt.out.add(u.id); o.inv.delete(u.id); ctx.send(D, { t: 'vsout', n: C.user.name, now: 1 }); push(C); push(D); return; }
     if (m.a === 'look') {   // the owner's furniture and paint, for a visitor who may be there
       if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
-      const id = m.k === 'flat' ? 'flat' : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
+      const id = m.k === 'flat' || m.k === 'resto' ? m.k : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
       ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {}, words: (id && L.words && L.words[id]) || [], bath: (id && L.bath && L.bath[id]) || null });
     }
   }

@@ -143,7 +143,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the secret farm in the bush
   const gold = createGold({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, life: uid => db.lifeGet(uid) } });
   // selling food in your own restaurant
-  const resto = createResto({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, life: uid => db.lifeGet(uid), paid: C => C.rich ? C.rich.base + C.rich.paid : 0, did: (C, n) => { bank.loanCut(C, n); politics.tax(C, n, 'restaurant'); } } });
+  const resto = createResto({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, life: uid => db.lifeGet(uid), paid: C => C.rich ? C.rich.base + C.rich.paid : 0, did: (C, n) => { bank.loanCut(C, n); politics.tax(C, n, 'restaurant'); }, user: n => db.user(n), mayBeIn: (r, uid) => visits.mayBeIn(r, uid) } });
   // the bag of every player, and the cash in it
   const by = (C, D) => D !== C && !!(D.user && D.p && C.p && C.p.has && D.p.has) && (C.p.in || '') === (D.p.in || '') && (!C.p.in || !!(D.seen && D.seen.has(C.p.id)));   // in the same place, and in a building in the same room
   const bag = createBag({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, tier: C => { rich.look(C); return C.rich ? tierOf(C.rich.worth) : 0; },
@@ -156,7 +156,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     beside: (C, i, r) => { for (const D of online.values()) if (by(C, D) && D.p.id === i && Math.hypot(D.p.x - C.p.x, D.p.z - C.p.z) <= r) return D; return null; } } });
   // the seller: takes the bags from the farmers to the clients
   const deal = createDeal({ db, gold, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, credit, life: uid => db.lifeGet(uid) } });
-  const services = createServices({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, user: n => db.user(n), edu: uid => school.mul(uid), house: visits.houseOk, grant: visits.grant, ungrant: visits.ungrant, sacked: uid => work.sacked(uid, 'cleaning'), worked: C => { work.did(C, 'cleaning'); daily.paid(C); } } });
+  const services = createServices({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, user: n => db.user(n), edu: uid => school.mul(uid), house: (C, h) => (h && h.k === 'resto' ? null : visits.houseOk(C, h)), grant: visits.grant, ungrant: visits.ungrant, sacked: uid => work.sacked(uid, 'cleaning'), worked: C => { work.did(C, 'cleaning'); daily.paid(C); } } });
   // coming back every day, and the orders of customers for the five skilled jobs
   const daily = createDaily({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), give } });
   const craft = createCraft({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), give, cert: (uid, k) => school.certs(uid).includes(k), did: (C, c, st, n) => { bank.loanCut(C, n); politics.tax(C, n, c); daily.order(C, c, st, n); } } });

@@ -85,7 +85,7 @@ export function createOnline(api) {
       case 'dn': api.dn && api.dn(m); break;
       case 'dl': case 'dlnew': case 'dlgot': case 'dlend': api.dl && api.dl(m); break;
       case 'gw': case 'gwo': case 'gwcut': api.gw && api.gw(m); break;
-      case 'rs': case 'rscook': case 'rspay': case 'rsgo': case 'rsoff': case 'rstill': case 'rswait': api.rs && api.rs(m); break;
+      case 'rs': case 'rscook': case 'rspay': case 'rsgo': case 'rsoff': case 'rstill': case 'rswait': case 'rssit': case 'rsbill': case 'rsnew': api.rs && api.rs(m); break;
       case 'svme': case 'svjob': case 'svleft': case 'svpaid': case 'svask': case 'svgo': case 'svspots': case 'svdid': case 'svend': api.sv && api.sv(m); break;
       case 'crme': case 'crmeet': case 'crdone': case 'dyme': case 'dyopen': case 'dyok': case 'dygot': api.craft && api.craft(m); break;
       case 'schme': case 'schsit': case 'schq': case 'schr': case 'schend': case 'schnew': case 'schpr': case 'schnewap': case 'schprin': case 'schans': api.sch && api.sch(m); break;
@@ -522,7 +522,7 @@ export function createOnline(api) {
     for (const n of FRS.out) rq.append(frRow(n, 'request sent', false, [['CANCEL', '', () => send({ t: 'fr', a: 'cancel', u: n })]]));
     if (FRS.f.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = `Your friends (${FRS.f.length})`; ls.append(h); }
     for (const f of FRS.f) {
-      const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : f.h ? 'at home: you fit visit' : 'online';
+      const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : /^resto@/.test(f.h || '') ? 'in their restaurant: you can visit' : f.h ? 'at home: you fit visit' : 'online';
       ls.append(frRow(f.n, where, !!f.on, [['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
     }
     const rk = api.roomKey ? api.roomKey() : '', near = [...RS.values()].filter(R => R.s && !isFr(R.n) && !has(FRS.out, R.n) && !has(FRS.in, R.n) && (rk ? R.s.in === rk : !R.s.in && R.d < 40)).sort((a, b) => a.d - b.d).slice(0, 30);
@@ -594,10 +594,11 @@ export function createOnline(api) {
     isFriend: isFr, get myId() { return S.me ? S.me.id : 0; },
     mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
     friendHomes: key => (S.me ? FRS.f.filter(f => f.on && f.h && f.h === `${key}@${f.n}`).map(f => f.n) : []),   // the friends who are home in that house now
-    friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h })) : []),
+    friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h && !/^resto@/.test(f.h) })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
     shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
     someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
+    bodyOf: n => { for (const R of RS.values()) if (R.n === n && R.inner && R.s) return R; return null; },   // the body drawn for a player you see
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },
