@@ -25,7 +25,7 @@ export function lifeOk(d, now = Date.now()) {
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
     flat: d.flat === true,
-    own, ...jewelsOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
+    own, ...jewelsOk(d), ...nailsOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
     ease: Math.round(num(d.ease, 0, 1) * 1000) / 1000,
     eat: Math.round(num(d.eat, 0, 1) * 1000) / 1000,       // the care bars: hunger and tiredness (0 fine .. 1 full)
     sleep: Math.round(num(d.sleep, 0, 1) * 1000) / 1000,
@@ -72,6 +72,9 @@ export const JEWELS = new Map('classic.watch.b diver.watch.m racer.watch.m pearl
 // what is worn, 'iced0-cuban2': known pieces, one of each kind, that this person may wear
 export function jewelsWorn(s, may = () => true) { const r = [], K = new Set(); for (const p of (typeof s === 'string' && s.length < 90 ? s : '').split('-').slice(0, 5)) { const q = /^([a-z]{3,12})([0-2])$/.exec(p), J = q && JEWELS.get(q[1]); if (J && !K.has(J.kind) && may(q[1], +q[2], J)) { K.add(J.kind); r.push(p); } } return r.join('-'); }
 function jewelsOk(d) { const jw = {}; if (d.jw && typeof d.jw === 'object' && !Array.isArray(d.jw)) for (const k of JEWELS.keys()) { const v = d.jw[k]; if (Number.isInteger(v) && (v & 7)) jw[k] = v & 7; } return { jw, jon: jewelsWorn(d.jon, (id, m) => (jw[id] || 0) >> m & 1) }; }
+// nails: the shapes and the designs owned (bits; the short shape and the ten plain colours are free), and what is on them: 'shape.colour'
+export const NAIL = /^([0-4])\.(\d|1[0-5])$/;
+function nailsOk(d) { const I = v => (Number.isInteger(v) ? v : 0), ns = I(d.ns) & 31, nf = I(d.nf) & 65535, q = NAIL.exec(typeof d.non === 'string' ? d.non : ''); return { ns, nf, non: q && (ns | 1) >> +q[1] & 1 && (nf | 1023) >> +q[2] & 1 ? q[0] : '' }; }
 function gownsOk(d) {
   const M = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 60)) if (/^[a-z]{3,12}$/.test(k) && Number.isInteger(v) && (v & 63)) r[k] = v & 63; return r; };
   const gw = M(d.gw), q = /^([a-z]{3,12})\.([0-5])\.[0-59]$/.exec(typeof d.gon === 'string' ? d.gon : '');

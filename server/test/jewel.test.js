@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lifeOk, JEWELS as SRV, jewelsWorn } from '../src/life.js';
 import { JEWELS, jewelClean, jewelParse } from '../../src/jewels.js';
+import { NSHAPES, NPOLISH, nailClean } from '../../src/nails.js';
 
 test('jewellery: the server and the game have the same 40 pieces', () => {
   assert.equal(JEWELS.length, 40); assert.deepEqual([...SRV].map(([id, x]) => [id, x.kind, x.who]).sort(), JEWELS.map(x => [x.id, x.kind, x.who]).sort());
@@ -22,4 +23,14 @@ test('jewellery: owned metals are kept, bad ones are dropped, what is not owned 
 test('jewellery: others see only pieces made for that person', () => {
   const may = g => (id, m, J) => J.who === 'b' || J.who === g;
   assert.equal(jewelsWorn('cuban0-hoops0-iced1', may('m')), 'cuban0-iced1'); assert.equal(jewelsWorn('cuban0-hoops0-iced1', may('f')), 'hoops0-iced1'); assert.equal(jewelsWorn({}), '');
+});
+
+test('nails: owned shapes and designs are kept, what is not owned cannot be worn, the free ones always can', () => {
+  for (const f of [lifeOk, nailClean]) {
+    let r = f({ ns: 8, nf: 1 << 13, non: '3.13' }); assert.deepEqual([r.ns, r.nf, r.non], [8, 8192, '3.13']);
+    assert.equal(f({ non: '0.9' }).non, '0.9', 'short and plain is free'); assert.equal(f({ non: '3.0' }).non, ''); assert.equal(f({ ns: 8, non: '3.12' }).non, '');
+    for (const bad of ['5.1', '0.16', '<b>', 7, null, '0.01']) assert.equal(f({ ns: 31, nf: 65535, non: bad }).non, '');
+    r = f({ ns: 999, nf: 1e9 }); assert.ok(r.ns <= 31 && r.nf <= 65535);
+  }
+  assert.equal(NSHAPES.length, 5); assert.equal(NPOLISH.length, 16);
 });

@@ -28,7 +28,7 @@ import { createFriends } from './friends.js';
 import { createVisits, roomBase } from './visit.js';
 import { createChatRooms } from './chatroom.js';
 import { createRooms, pubOf } from './rooms.js';
-import { lifeOk, MEN_WEAR, jewelsWorn, credCap, rankOf, jobBadge, jobRankOf, JOB_PTS } from './life.js';
+import { lifeOk, MEN_WEAR, jewelsWorn, NAIL, credCap, rankOf, jobBadge, jobRankOf, JOB_PTS } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
 
 export const PROTO = 2;
@@ -180,7 +180,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const z = typeof o.z === 'string' && /^[a-z]{2,10}$/.test(o.z) ? o.z : '';   // body type ('' = as made)
     const d = typeof o.d === 'string' && /^[a-z]{3,12}\.[0-5]\.[0-59]$/.test(o.d) && MEN_WEAR.has(o.d.split('.')[0]) === (g === 'm') ? o.d : '';   // a gown (or a man's outfit) from the royal collection: which one, its colour, its umbrella
     const jw = jewelsWorn(o.jw, (id, m, J) => J.who === 'b' || J.who === g);   // the watch and the jewellery
-    return c ? { c, f, g, k, h, z, ...(d ? { d } : {}), ...(jw ? { jw } : {}) } : null;
+    return c ? { c, f, g, k, h, z, ...(d ? { d } : {}), ...(jw ? { jw } : {}), ...(g === 'f' && typeof o.nl === 'string' && NAIL.test(o.nl) ? { nl: o.nl } : {}) } : null;   // (nl: her nails)
   }
 
   // ---- signing in
@@ -479,7 +479,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
       const S = C.seen, ids = new Set(), j = [], p = [], l = [];
       for (const [, Q] of near) {
         ids.add(Q.id); let s = S.get(Q.id);
-        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', d: (Q.look && Q.look.d) || '', jw: (Q.look && Q.look.jw) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '', bg: Q.bg || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
+        if (!s || s.lv !== Q.lv) { j.push({ i: Q.id, n: Q.name, c: Q.look && Q.look.c, f: Q.look ? Q.look.f : 0, g: Q.look ? Q.look.g : 'm', k: Q.look && Number.isInteger(Q.look.k) ? Q.look.k : -1, h: (Q.look && Q.look.h) || '', z: (Q.look && Q.look.z) || '', d: (Q.look && Q.look.d) || '', jw: (Q.look && Q.look.jw) || '', nl: (Q.look && Q.look.nl) || '', b: Q.bd || '', w: Q.ws || 0, rk: Q.rk || 0, jb: Q.jb || '', sm: Q.sm | 0, pt: Q.pt || '', po: Q.po || '', rt: Q.rt | 0, ed: Q.ed || '', bg: Q.bg || '' }); if (!s) S.set(Q.id, s = { v: -1, lv: Q.lv }); s.lv = Q.lv; }
         if (s.v !== Q.ver) { p.push([Q.id, Q.x, Q.y, Q.z, Q.r, Q.a, Q.s, Q.v, Q.vc, Q.q, Q.rd | 0, Q.in || '']); s.v = Q.ver; }
       }
       for (const id of S.keys()) if (!ids.has(id)) { l.push(id); S.delete(id); }
