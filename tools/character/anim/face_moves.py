@@ -63,7 +63,7 @@ def lash(E,P,c,swing=62):
         if q[:,0].mean()*E.side<0: continue
         wide=np.ptp(q[:,0])>.01; x=q[:,0] if wide else np.full(len(q),q[q[:,2].argmin(),0]); xx=np.clip(x,E.gx[0]+.0012,E.gx[-1]-.0012)
         U=np.interp(xx,E.gx,E.U); L=np.interp(xx,E.gx,E.L); g=np.maximum(U-L,0); y0=q[q[:,2].argmin(),1] if not wide else None
-        up=wide or y0>np.mean((U+L)/2); root=np.c_[xx,U if up else L,np.zeros(len(q))]
+        up=(q[:,1].mean()>np.mean((U+L)/2)) if wide else y0>np.mean((U+L)/2); root=np.c_[xx,U if up else L,np.zeros(len(q))]
         if wide:      # a strip of lashes: its own back edge, all along
             for i in range(len(q)):
                 near=np.where(np.abs(q[:,0]-q[i,0])<.0028)[0]; j=near[q[near,2].argmin()]; root[i,1:]=q[j,1:]
