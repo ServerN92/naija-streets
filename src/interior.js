@@ -9,7 +9,7 @@
 export const PAINTS = [['Warm white', 'f4efe6'], ['Pure white', 'fbfbf9'], ['Cream', 'efe2c6'], ['Sand', 'd9c3a0'], ['Greige', 'c9bfb2'], ['Light grey', 'c8ccd0'], ['Charcoal', '3c4046'], ['Black', '1d1e21'],
   ['Terracotta', 'b8623c'], ['Clay pink', 'd8a28c'], ['Blush', 'edc9c2'], ['Wine', '6b1f2e'], ['Mustard', 'd2a03a'], ['Sun yellow', 'f2cf63'], ['Orange', 'e07b32'], ['Red', 'b5302a'],
   ['Sage', 'a9b79a'], ['Naija green', '1f7a4a'], ['Forest', '24463a'], ['Mint', 'c4e2d1'], ['Sky', 'a9cfe4'], ['Ocean', '2f7290'], ['Navy', '22304f'], ['Royal blue', '3150b8'],
-  ['Lavender', 'c9bfe0'], ['Purple', '5b3b82'], ['Chocolate', '5a3d2b'], ['Gold', 'b8924a']];
+  ['Lavender', 'c9bfe0'], ['Purple', '5b3b82'], ['Chocolate', '5a3d2b'], ['Gold', 'b8924a'], ['Rose pink', 'e79ab8'], ['Hot pink', 'dc4f8c']];
 export const FINISHES = ['Smooth', 'Panels', 'Wood slats', 'Tiles', 'Wallpaper', 'Brick'];
 const WET = { bath: 1, toilet: 1, laundry: 1 }, SIDES = ['N', 'S', 'W', 'E'];
 // what a room looks like before you touch it: [wall colour, finish]
@@ -146,7 +146,7 @@ float h21(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }\
     if (D.fans.length && X.blades) X.blades.traverse(o => { if (!o.isMesh) return; const I = new THREE.InstancedMesh(o.geometry, o.material, D.fans.length); I.userData.base = o.matrixWorld.clone(); I.frustumCulled = false; D.fans.forEach(([x, y, z, k], i) => I.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationY(k)).multiply(o.matrixWorld))); D.high.add(I); (D.blades = D.blades || []).push(I); });
   }
   const mt = new THREE.Matrix4(), mr = new THREE.Matrix4();
-  function tick(R, dt) { const D = R && R.dress; if (!D) return; if (D.high.visible !== !R.sims) D.high.visible = !R.sims; if (D.blades && D.high.visible) { D.a = ((D.a || 0) + dt * 5.5) % 6.2832; for (const I of D.blades) { D.fans.forEach(([x, y, z, k], i) => I.setMatrixAt(i, mt.makeTranslation(x, y, z).multiply(mr.makeRotationY(D.a + k)).multiply(I.userData.base))); I.instanceMatrix.needsUpdate = true; } } }
+  function tick(R, dt) { const D = R && R.dress; if (!D) return; if (D.high.visible !== !R.sims) D.high.visible = !R.sims; if (D.blades && D.high.visible) { D.a = ((D.a || 0) + dt * 5.5) % 6.2832; for (const I of D.blades) { D.fans.forEach((f, i) => I.setMatrixAt(i, f.off ? mt.makeScale(0, 0, 0) : mt.makeTranslation(f[0], f[1], f[2]).multiply(mr.makeRotationY(D.a + f[3])).multiply(I.userData.base))); I.instanceMatrix.needsUpdate = true; } } }
   // which wall or room is under the finger: {room, side} (side null = the floor: the whole room)
   function pick(R, ray) { const D = R.dress; if (!D) return null; const hits = ray.intersectObjects([...(R.walls || []).filter(w => w.o.visible && w.k > .5).map(w => w.o), D.low], true); for (const h of hits) { if (h.object.isInstancedMesh || !h.face || h.object.userData.below) continue; const n = h.face.normal.clone().transformDirection(h.object.matrixWorld), p = h.point; if (Math.abs(n.y) > .5) { const r = p.y < .3 && roomAt(D, p.x, p.z); if (r) return { room: r, side: null }; continue; }
       const r = roomAt(D, p.x + n.x * .2, p.z + n.z * .2); if (r) return { room: r, p, side: Math.abs(n.z) > .5 ? (n.z > 0 ? 'N' : 'S') : n.x > 0 ? 'W' : 'E' }; } return null; }

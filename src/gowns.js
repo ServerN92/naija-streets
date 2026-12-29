@@ -82,15 +82,16 @@ export function createGowns({ THREE, nameOf, build, setOutfit, light, say }) {
   // every frame: the cloth goes along her legs when she sits, lies on the ground she stands on, her arms stay clear of the skirt
   function live(w, root, y, dt, posed, hold) { const b = w.bent(); if (w.slim ? b < .34 : b > .5) w.setSlim(!w.slim); w.floor.value = w.slim ? -1e4 : y; w.sf += ((posed && !w.slim ? 1 : 0) - w.sf) * Math.min(1, dt * 7); const h = hold && posed && !w.slim; if (w.parasol) w.parasol.visible = h; if (w.pose && (w.sf > .02 || h)) w.pose(root, h, w.sf); }
   // ---- the player herself
-  const M = { w: null, root: null, key: '', bad: '', wait: 0 };
+  const M = { w: null, root: null, key: '', bad: '', tries: 0, again: 0, wait: 0 };
   const drop = () => { if (!M.w) return; const o = M.w; M.w = null; const r = M.root; M.root = null; M.key = ''; if (r.parent) r.parent.position.y = 0; try { o.off(); } catch (e) { console.warn('gown off', e); } };
   function mine({ root, look, key, want, fit, y, dt, posed, hold, skip = '' }) {   // skip: the kinds of jewellery she has bought and wears: the outfit leaves its own out
     const k = look ? look.id + '.' + look.c + '.' + (look.p === 9 ? look.c : look.p) + '|' + key + '|' + skip : '';
     if (M.w && (M.root !== root || M.key !== k)) { const same = M.root === root, was = M.w.on; drop(); if (same && was && !(want && look) && root.userData.outfitChar === '-') setOutfit(root, fit); }
     if (!root) return false;
     if (!want || !look) { if (M.w && M.w.on) { M.w.on = false; M.w.show(false); if (root.parent) root.parent.position.y = 0; if (root.userData.outfitChar === '-') setOutfit(root, fit); } M.wait = 0; return false; }
-    if (!M.w) { if (M.bad === k || !ready(look.id)) return false; if (!M.wait) { M.wait = 1; if (say) say(); return false; } if (++M.wait < 4) return false; M.wait = 0;   // (the words come on the screen first: sewing takes a moment)
-      let w = null; try { w = make(root, look, light() ? 1 : 0, skip); } catch (e) { console.warn('gown', look.id, e); } if (!w) { M.bad = k; setOutfit(root, fit); return false; } M.w = w; M.root = root; M.key = k; }
+    if (!M.w) { if (root.userData.outfitChar === '-') setOutfit(root, fit);   // never undressed: her own clothes stay on until the gown is ready
+      if (M.bad === k && (M.tries >= 3 || performance.now() < M.again) || !ready(look.id)) return false; if (!M.wait) { M.wait = 1; if (say) say(); return false; } if (++M.wait < 4) return false; M.wait = 0;   // (the words come on the screen first: sewing takes a moment)
+      let w = null; try { w = make(root, look, light() ? 1 : 0, skip); } catch (e) { console.warn('gown', look.id, e); } if (!w) { M.tries = M.bad === k ? M.tries + 1 : 1; M.bad = k; M.again = performance.now() + 4000; setOutfit(root, fit); return false; } M.bad = ''; M.w = w; M.root = root; M.key = k; }
     const w = M.w; if (!w.on || root.userData.outfitChar !== '-') { setOutfit(root, -1); w.show(true); w.on = true; }
     live(w, root, y, dt, posed, hold && look.p !== 9); if (root.parent) root.parent.position.y = w.slim ? 0 : w.lift; return true; }
   const pre = () => { if (M.w && M.w.on && M.w.unpose) M.w.unpose(); };   // before the next move is played
