@@ -293,9 +293,9 @@ function skinLook(m) {
       .replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;',
         'vec3 irradiance = dotNL * directLight.color; float nlw = dot( geometryNormal, directLight.direction ); vec3 irrW = ( vec3( saturate( ( nlw + .3 ) / 1.3 ) ) + vec3( .17, .04, .0 ) * ( 1. - abs( nlw ) ) ) * directLight.color;')
         .replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', 'reflectedLight.directDiffuse += irrW * BRDF_Lambert( material.diffuseColor );'))   // (the wrap is for the skin's colour only: the shine keeps the true light angle, or edges glow white)
-      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * vec3( 1., .8, .66 ) * pow( 1. - saturate( dot( normalize( normal ), normalize( vViewPosition ) ) ), 3. ) * .35;\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', 'outgoingLight += diffuseColor.rgb * vec3( 1., .8, .66 ) * pow( 1. - saturate( dot( normalize( normal ), normalize( vViewPosition ) ) ), 3. ) * .35;\n#ifdef USE_COLOR\noutgoingLight *= smoothstep( .05, .95, vColor.r );\n#endif\n#include <opaque_fragment>');   // (the inside of a mouth is painted dark: no shine in there either)
   };
-  m.customProgramCacheKey = () => 'skinLook2'; m.needsUpdate = true;
+  m.customProgramCacheKey = () => 'skinLook3'; m.needsUpdate = true;
 }
 
 // a cut-low haircut cap: fine stubble grain instead of flat paint, and a hairline that fades into the skin instead of a
