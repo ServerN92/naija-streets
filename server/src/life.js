@@ -65,10 +65,12 @@ function panOk(d) {
   const pan = {}; for (const [k, v] of Object.entries(d.pan).slice(0, 20)) if (FOOD.has(k) && typeof v === 'number' && v >= 1) pan[k] = Math.min(20, Math.floor(v));
   return { pan };
 }
+// the men's outfits of the royal collection (the same ids as src/gowns.js); every other id is a gown
+export const MEN_WEAR = new Set('mlounge mchampion mgiant mstreet magbada masooke msenator mchief mbenin mkente memir mdelta mmaharaja msheikh mcoronation mguard madmiral mascot mhighland mtuxedo mgroom mboss msavile mopera mdiamond mgalaxy mdragon mfire mwinter'.split(' '));
 function gownsOk(d) {
   const M = o => { const r = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 60)) if (/^[a-z]{3,12}$/.test(k) && Number.isInteger(v) && (v & 63)) r[k] = v & 63; return r; };
   const gw = M(d.gw), q = /^([a-z]{3,12})\.([0-5])\.[0-59]$/.exec(typeof d.gon === 'string' ? d.gon : '');
-  return { gw, gu: M(d.gu), gon: q && (gw[q[1]] || 0) >> +q[2] & 1 ? q[0] : '' };
+  return { gw, gu: M(d.gu), ...(d.gf && typeof d.gf === 'object' ? { gf: M(d.gf) } : {}), gon: q && (gw[q[1]] || 0) >> +q[2] & 1 ? q[0] : '' };
 }
 function hairOk(d) {
   const ID = /^[a-z0-9_]{2,24}$/, PID = /^p_[a-z]{2,12}$/, hair = {};

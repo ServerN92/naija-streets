@@ -83,6 +83,7 @@ test('two players near each other see each other move, far ones do not; chat nea
   const w = await b.next(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Amaka'));
   const ja = w.j.find(j => j.n === 'Amaka'); assert.equal(ja.c, 'p_amaka'); assert.equal(ja.g, 'f'); assert.equal(ja.k, 5); assert.equal(ja.z, 'curvy'); assert.equal(ja.d, 'empress.1.9');   // her skin tone, body type and gown too
   const wa = await a.next(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Bayo')); assert.equal(wa.j.find(j => j.n === 'Bayo').z, '', 'a bad body type is dropped'); assert.equal(wa.j.find(j => j.n === 'Bayo').d, '', 'the gowns are for women'); assert.equal(wa.j.find(j => j.n === 'Bayo').f, 24, 'the newer clothes (numbers past 15) are passed on');
+  b.send({ t: 'look', c: 'p_chidi', f: 24, g: 'm', d: 'mdiamond.2.9' }); const wb = await a.next(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Bayo' && j.d)); assert.equal(wb.j.find(j => j.n === 'Bayo').d, 'mdiamond.2.9', 'his own collection is passed on');
   const st = w.p.find(p => p[0] === ja.i); assert.deepEqual(st.slice(1, 8), [10, 0, 10, 1.5, 'w', 1.6, '']);
   // she drives off in a car
   a.send({ t: 'p', x: 12.345, y: 0.2, z: 11, r: 2, a: 'd', s: 8, v: 'sedan', vc: '#c0102c', q: 1 });
