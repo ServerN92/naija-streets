@@ -67,6 +67,8 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
       record('block', u, (hours ? lasts(hours) : 'for good') + (why ? ': ' + why : ''));
       return { ok: 1 };
     },
+    // the owner has read what was reported about this player
+    seen(u) { const n = world.dm.done(u.id); if (n) record('seen', u, n === 1 ? '1 report' : n + ' reports'); return { ok: 1, n }; },
     unblock(u) { db.setBlock(u.id, 0, 0, null); record('unblock', u, ''); return { ok: 1 }; },
     kick(u) { const did = world.kick(u.id, 'Signed out by the server.'); record('kick', u, did ? '' : 'was offline'); return { ok: 1, did }; },
     // a link for a player who forgot their password; it is shown to the owner once and is not written in the log
@@ -105,7 +107,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
         newToday: S.since.get(t - 864e5).n, new7: S.since.get(t - 7 * 864e5).n,
         active1: S.active.get(t - 864e5).n, active7: S.active.get(t - 7 * 864e5).n, active30: S.active.get(t - 30 * 864e5).n,
         byDay: S.byDay.all(t - 30 * 864e5), chair: parkSt ? { id: parkSt.chair, name: parkSt.cname } : null,
-        ranks: LAW.ranks.map(r => r[1]), biz: world.biz.all(), links: links.list().length, held: ctl.heldCount(), server: ctl.server(),
+        ranks: LAW.ranks.map(r => r[1]), biz: world.biz.all(), links: links.list().length, reports: world.dm ? world.dm.waiting() : 0, held: ctl.heldCount(), server: ctl.server(),
       });
     }
     if (p === 'users') {
@@ -120,6 +122,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
     if (p === 'money') return json(res, 200, ctl.money(url.searchParams.get('days')));
     if (p === 'server') return json(res, 200, ctl.server());
     if (p === 'links') return json(res, 200, { rows: links.list(), log: S.passLogs.all() });
+    if (p === 'reports') return json(res, 200, { rows: world.dm ? world.dm.reports() : [] });
     if (p === 'log') return json(res, 200, { rows: S.logs.all() });
     if (p === 'act' && req.method === 'POST') {
       const b = await readBody(req), u = db.userById(+b.id | 0), fn = ACT[b.a];

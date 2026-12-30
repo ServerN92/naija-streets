@@ -64,7 +64,7 @@ export function createLove({ db, now = () => Date.now(), log = () => {}, ctx }) 
           if (t - (C.romKiss || 0) < LOVE.kissCd) return err('Wait small.'); C.romKiss = t; }
         else { if (d.partner) return err('You have a partner already.'); if (dist(C, D) > LOVE.near) return err('Go closer to that player.');
           if (t - (C.romAsk || 0) < LOVE.askCd) return err('Wait small before you ask again.');
-          if (!adult(e) || !e.on || e.partner || (e.block || []).includes(uid) || (noUntil.get(uid + ':' + D.user.id) || 0) > t) return err(`${D.user.name} can't take requests now.`);
+          if (!adult(e) || !e.on || e.partner || (e.block || []).includes(uid) || (noUntil.get(uid + ':' + D.user.id) || 0) > t || (ctx.refuses && ctx.refuses(D.user.id, uid))) return err(`${D.user.name} can't take requests now.`);
           C.romAsk = t; }
         if (kiss && (!adult(e) || !e.on || e.partner !== uid)) return err(`${D.user.name} can't take requests now.`);
         D.romPend = { from: uid, pid: C.p.id, k: kiss ? 'kiss' : 'rel', t };
@@ -114,5 +114,7 @@ export function createLove({ db, now = () => Date.now(), log = () => {}, ctx }) 
       put(C.user.id, d); put(D.user.id, e); me(C, d); me(D, e);
     }
   }
-  return { hello, handle, setDob, get, tick };
+  // 0: no date of birth yet, 1: under 18, 2: a grown-up
+  const age = uid => { const d = get(uid); return d.adultAt ? (adult(d) ? 2 : 1) : 0; };
+  return { hello, handle, setDob, get, tick, age };
 }
