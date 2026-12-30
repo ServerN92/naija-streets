@@ -49,7 +49,7 @@ const LOOK_IDS = /^p_[a-z]{2,10}$/;
 const r2 = n => Math.round(n * 100) / 100, r3 = n => Math.round(n * 1000) / 1000;
 const num = (v, lim) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= lim;
 
-export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, regPerHour = 20 }) {
+export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, regPerHour = 120 }) {
   const conns = new Set();
   const online = new Map();       // account id -> connection
   const L = {
@@ -57,6 +57,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     ipLogin: new Limits(60, 60 / 600),       // 60 tries / 10 min from one address
     nameLogin: new Limits(8, 8 / 900),       // 8 tries / 15 min at one username
     ipForgot: new Limits(10, 10 / 3600),
+    ipChk: new Limits(120, 120 / 600),       // "is this name free?" while they type
     ipHi: new Limits(60, 3),
   };
   let nextId = 1, lastCount = -1;
@@ -219,14 +220,28 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     C.user = null; if (gone) { friends.bye(uid); visits.bye(uid, nm, hm); } C.p = null; C.seen = null;
   }
 
+  const MAIL_USED = 'That email has an account already. Sign in with it.';
+  // the player as they typed it: a name, or an email that belongs to one account only (old accounts may share one: those use the name)
+  function who(t) { t = String(t || '').trim().slice(0, 120); if (!t.includes('@')) return db.user(t.slice(0, 32)); const L = db.byEmail(t); return L.length === 1 ? L[0] : null; }
+  // is this name (or this email) free? asked while they fill the form
+  function check(C, m) {
+    if (!L.ipChk.take(C.ip)) return send(C, { t: 'chk', ok: 1 });   // too many questions: the form goes on, and `reg` looks again
+    if (m.e !== undefined) { const [e, bad] = checkEmail(m.e); return send(C, { t: 'chk', k: 'e', v: String(m.e).slice(0, 120), ...(bad ? { m: bad } : db.byEmail(e).length ? { m: MAIL_USED, used: 1 } : { ok: 1 }) }); }
+    const v = String(m.u || '').slice(0, 32), [n, bad] = checkName(v); if (bad) return send(C, { t: 'chk', k: 'u', v, m: bad });
+    if (!db.user(n)) return send(C, { t: 'chk', k: 'u', v, ok: 1 });
+    const s = [], b = n.slice(0, 12); for (const x of ['_Lagos', '_9ja', ...Array.from({ length: 12 }, () => String(10 + Math.floor(Math.random() * 989)))]) { const q = (x.length > 4 ? n.slice(0, 10) : b) + x; if (s.length < 3 && !db.user(q) && !checkName(q)[1]) s.push(q); }
+    send(C, { t: 'chk', k: 'u', v, m: 'That name is taken.', s });
+  }
   async function register(C, m) {
     if (!L.ipReg.take(C.ip)) return err(C, 'reg', 'Too many new accounts from here. Try again later.');
-    const [name, e1] = checkName(m.u); if (e1) return err(C, 'reg', e1);
-    const e2 = checkPassText(m.p, name); if (e2) return err(C, 'reg', e2);
-    const [email, e3] = checkEmail(m.e); if (e3) return err(C, 'reg', e3);
-    if (db.user(name)) return err(C, 'reg', 'That username is taken. Try another one.');
+    const no = (f, t) => send(C, { t: 'err', w: 'reg', m: t, f });   // f: which box it is about (u name, p password, e email)
+    const [name, e1] = checkName(m.u); if (e1) return no('u', e1);
+    const e2 = checkPassText(m.p, name); if (e2) return no('p', e2);
+    const [email, e3] = checkEmail(m.e); if (e3) return no('e', e3);   // every account has an email now, and an email has one account
+    const taken = () => db.user(name) ? (no('u', 'That name is taken. Try another one.'), true) : db.byEmail(email).length ? (no('e', MAIL_USED), true) : false;
+    if (taken()) return;
     const { salt, hash } = await hashPass(m.p);
-    if (db.user(name)) return err(C, 'reg', 'That username is taken. Try another one.');
+    if (taken()) return;
     const life = credCap(lifeOk(m.life, now()), null, now());   // the life you lived as a guest comes with you (and the money, up to a limit)
     const cash = life ? Math.max(0, Math.min(START_MAX, Math.floor(+m.cash || 0))) : START_CASH;
     const look = lookOk(m.look);
@@ -238,11 +253,10 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     await signIn(C, db.userById(id));
   }
   async function login(C, m) {
-    const key = String(m.u || '').toLowerCase().slice(0, 32);
+    const u = who(m.u), key = u ? u.name.toLowerCase() : String(m.u || '').toLowerCase().slice(0, 120);   // (one count for the account, whether they type the name or the email)
     if (!L.ipLogin.take(C.ip) || !L.nameLogin.take(key)) return err(C, 'login', 'Too many tries. Wait a few minutes and try again.');
-    const u = db.user(key);
     const good = u ? await checkPass(String(m.p || '').slice(0, 200), u.salt, u.hash) : (await hashPass('x'), false);   // same time either way
-    if (!good) return err(C, 'login', 'Wrong username or password.');
+    if (!good) return err(C, 'login', String(m.u || '').includes('@') ? 'Wrong email or password. You can also use your player name.' : 'Wrong name or password.');
     { const why = db.blocked(u, now()); if (why) return err(C, 'login', why); }
     await signIn(C, u);
   }
@@ -260,7 +274,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   async function forgot(C, m) {
     if (!L.ipForgot.take(C.ip)) return err(C, 'forgot', 'Too many tries. Try again in an hour.');
     if (!mail.on) return err(C, 'forgot', 'Password reset by email is not switched on yet. Ask in the game’s group for help.');
-    const u = db.user(String(m.u || '').slice(0, 32));
+    const u = who(m.u);
     if (u && u.email && !u.banned) {
       const code = newCode(); db.setReset(u.id, codeHash(code), now() + 15 * 60e3);
       mail.send(u.email, u.name, code).catch(e => log('mail failed', e.message));
@@ -269,7 +283,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   async function reset(C, m) {
     if (!L.ipLogin.take(C.ip)) return err(C, 'reset', 'Too many tries. Wait a few minutes and try again.');
-    const u = db.user(String(m.u || '').slice(0, 32)); const r = u && db.reset(u.id);
+    const u = who(m.u); const r = u && db.reset(u.id);
     if (!u || !r || r.exp < now() || r.tries >= 5) return err(C, 'reset', 'That code is wrong or too old. Ask for a new one.');
     db.tryReset(u.id);
     if (!Buffer.from(r.ch).equals(codeHash(String(m.code || '').trim()))) return err(C, 'reset', 'That code is wrong or too old. Ask for a new one.');
@@ -379,9 +393,10 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   function setEmail(C, m) {
     const [email, e] = checkEmail(m.e); if (e) return err(C, 'email', e);
+    if (db.byEmail(email).some(u => u.id !== C.user.id)) return err(C, 'email', 'That email is on another account. Use a different one.');
     db.setEmail(C.user.id, email); C.user.email = email;
     send(C, { t: 'email', email: maskEmail(email) });
-    ok(C, 'email', email ? 'Email saved. Only used to reset your password.' : 'Email removed.');
+    ok(C, 'email', 'Email saved. You can sign in with it now.');
   }
   function logout(C) {
     if (C.th) db.dropSession(C.th);
@@ -396,7 +411,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
 
   // ---- the line from each phone
-  const PRE = { hi: hello, reg: register, login, forgot, reset };
+  const PRE = { hi: hello, reg: register, chk: check, login, forgot, reset };
   function bz(C, m) {
     C.bzLim = C.bzLim || new Bucket(12, 3); if (!C.bzLim.take()) return;
     if (typeof m.id !== 'string' || typeof m.a !== 'string') return;

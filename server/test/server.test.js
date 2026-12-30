@@ -37,7 +37,7 @@ function client() {
 }
 async function account(name, pass = 'secret77', extra = {}) {
   const c = client(); await c.open; c.send({ t: 'hi', v: PROTO }); await c.next('guest');
-  c.send({ t: 'reg', u: name, p: pass, ...extra }); const me = await c.next(m => m.t === 'me' || m.t === 'err');
+  c.send({ t: 'reg', u: name, p: pass, e: name + '@test.ng', ...extra }); const me = await c.next(m => m.t === 'me' || m.t === 'err');
   if (me.t === 'me' && me.cash && !extra.life) { c.send({ t: '$', d: -me.cash, s: 0 }); await c.next('$'); }   // the tests count from nothing (a new life starts with ₦1,000)
   return [c, me];
 }
@@ -60,7 +60,7 @@ test('make an account, bad names and passwords refused, sign in again with the t
   // back with the token
   const t = client(); await t.open; t.send({ t: 'hi', v: PROTO, tok: me.tok }); const me2 = await t.next('me'); assert.equal(me2.name, 'Tunde_1'); assert.equal(me2.cash, 500000); assert.deepEqual(me2.look, { c: 'p_dayo', f: 2, g: 'm', k: -1, h: '', z: '' });
   // signing in again elsewhere kicks the first one
-  const w = client(); await w.open; w.send({ t: 'login', u: 'TUNDE_1', p: 'wrong-one' }); assert.equal((await w.next('err')).m, 'Wrong username or password.');
+  const w = client(); await w.open; w.send({ t: 'login', u: 'TUNDE_1', p: 'wrong-one' }); assert.equal((await w.next('err')).m, 'Wrong name or password.');
   w.send({ t: 'login', u: 'TUNDE_1', p: 'mushin2026' }); const wm = await w.next('me'); assert.equal(wm.name, 'Tunde_1');
   assert.equal((await t.next('kick')).t, 'kick');
   // sign out: that phone's token stops working (the other phone's still works)
@@ -173,13 +173,12 @@ test('a big message closes the line', async () => {
 
 test('forgot password: a code by email sets a new one; wrong codes run out', async () => {
   const [a] = await account('Forgetful', 'longlost1', { e: 'f@mail.ng' }); a.close();
-  const [b] = await account('NoMail', 'longlost1'); b.close();
   const c = client(); await c.open;
   c.send({ t: 'forgot', u: 'nomail' }); await c.next('ok');
   c.send({ t: 'forgot', u: 'forgetful' }); await c.next('ok');
   await new Promise(r => setTimeout(r, 200)); assert.ok(codes.Forgetful && !codes.NoMail);
   c.send({ t: 'reset', u: 'forgetful', code: '000000', p: 'newpass22' }); assert.equal((await c.next('err')).w, 'reset');
-  c.send({ t: 'reset', u: 'forgetful', code: codes.Forgetful, p: 'newpass22' }); assert.equal((await c.next('me')).name, 'Forgetful');
+  c.send({ t: 'reset', u: 'F@mail.ng', code: codes.Forgetful, p: 'newpass22' }); assert.equal((await c.next('me')).name, 'Forgetful');
   c.send({ t: 'reset', u: 'forgetful', code: codes.Forgetful, p: 'again3333' }); assert.equal((await c.next('err')).w, 'reset', 'a code works once');
   c.close();
   const d = client(); await d.open; d.send({ t: 'login', u: 'forgetful', p: 'newpass22' }); assert.equal((await d.next('me')).name, 'Forgetful'); d.close();
@@ -528,4 +527,23 @@ test('private chat over the line: near list, hi, yes, words, and quiet hears nob
   b.send({ t: 'dm', a: 'who', w: 2 }); await b.next(m => m.t === 'dm' && m.who === 2); for (const ch of ['n', 'a']) a.send({ t: 'say', m: 'anybody there ' + ch, ch }); await a.next(m => m.t === 'say' && m.ch === 'a');
   b.send({ t: 'say', m: 'I talk', ch: 'n' }); assert.match((await b.next(m => m.t === 'err' && m.w === 'say')).m, /quiet/); assert.ok(!b.got.some(m => m.t === 'say'), 'quiet hears nobody');
   a.close(); b.close();
+});
+
+test('every account has an email, one each, and you can sign in with it', async () => {
+  const c = client(); await c.open; c.send({ t: 'hi', v: PROTO }); await c.next('guest');
+  const reg = o => c.send({ t: 'reg', u: 'Mail_Ada', p: 'secret77', ...o }), bad = async f => { const e = await c.next('err'); assert.equal(e.w, 'reg'); assert.equal(e.f, f, e.m); };
+  reg({}); await bad('e'); reg({ e: 'not-one' }); await bad('e'); reg({ e: 'ada@mail.ng', p: '123' }); await bad('p');
+  c.send({ t: 'chk', e: 'ada@mail.ng' }); assert.equal((await c.next('chk')).ok, 1);
+  reg({ e: 'Ada@Mail.ng' }); assert.equal((await c.next('me')).name, 'Mail_Ada');
+  const d = client(); await d.open; d.send({ t: 'hi', v: PROTO }); await d.next('guest');
+  d.send({ t: 'chk', e: 'ADA@mail.ng' }); assert.equal((await d.next('chk')).used, 1);
+  d.send({ t: 'chk', u: 'mail_ada' }); const k = await d.next('chk'); assert.ok(!k.ok && k.s.length === 3 && k.s.every(n => n.length <= 16), JSON.stringify(k));
+  d.send({ t: 'chk', u: 'Mail_Bisi' }); assert.equal((await d.next('chk')).ok, 1);
+  d.send({ t: 'reg', u: 'Mail_Bisi', p: 'secret77', e: 'ada@mail.ng' }); assert.equal((await d.next('err')).f, 'e');
+  d.send({ t: 'reg', u: 'Mail_Bisi', p: 'secret77', e: 'bisi@mail.ng' }); await d.next('me');
+  d.send({ t: 'email', e: 'ada@mail.ng' }); assert.equal((await d.next('err')).w, 'email', 'not the email of somebody else');
+  d.send({ t: 'email', e: '' }); assert.equal((await d.next('err')).w, 'email', 'it cannot be taken off');
+  const e = client(); await e.open; e.send({ t: 'login', u: 'ada@MAIL.ng', p: 'wrong-one' }); assert.match((await e.next('err')).m, /Wrong email/);
+  e.send({ t: 'login', u: ' ada@MAIL.ng ', p: 'secret77' }); assert.equal((await e.next('me')).name, 'Mail_Ada');
+  for (const x of [c, d, e]) x.close();
 });
