@@ -1,3 +1,4 @@
+// Players near you, private chats and groups: the card behind the chat button (server: dm.js, groups.js)
 /* Real players around you, private chat and who may reach you (server/src/dm.js keeps them).
    The chat button opens this card: "People" (who is near), "Chats" (those who said yes, and friends), a chat, and "Who can message me".
    A stranger only says hi; the other one accepts, says not now or blocks. On quiet nobody's chat shows at all. */
