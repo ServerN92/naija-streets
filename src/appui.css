@@ -43,8 +43,8 @@ html.app .tbtns .on{color:var(--ink);text-shadow:none}
 .aj{position:absolute;left:calc(40px + var(--sl));bottom:calc(34px + var(--sb));width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.26);background:radial-gradient(circle,rgba(255,255,255,.16) 0 24px,transparent 25px),rgba(0,0,0,.12);pointer-events:none;transition:opacity .15s}
 .touch:has(#joy:not([hidden])) .aj,body:is(.drvpad,.drvwheel,.btnedit,.fbon,.onskate) .aj,body:has(.gd-joy) .aj{opacity:0}   /* the walking lesson draws its own stick */
 /* driving: horn and radio are pictures, the speed stands clear of the GET OUT button */
-html.app .tbtns :is(#tHorn,#tRadio)[data-i]{font-size:0;display:grid;place-items:center;color:#fff}html.app .tbtns :is(#tHorn,#tRadio)[data-i][hidden]{display:none}
-html.app .tbtns :is(#tHorn,#tRadio)[data-i]::before{content:'';width:52%;height:52%;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html.app .tbtns :is(#tHorn,#tRadio)[data-i]{font-size:0;display:flex;align-items:center;justify-content:center;padding:0;color:#fff}html.app .tbtns :is(#tHorn,#tRadio)[data-i][hidden]{display:none}
+html.app .tbtns :is(#tHorn,#tRadio)[data-i]::before{content:'';width:calc(25px*var(--bs));height:calc(25px*var(--bs));background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 html.app body:is(.drvpad,.drvwheel) .prompt{min-height:44px;padding:4px 16px 4px 5px;font-size:16px}html.app body:is(.drvpad,.drvwheel) .prompt kbd{width:34px;height:34px}
 html.app body.touchui:is(.drvpad,.drvwheel) .speedo{bottom:calc(82px + var(--sb))}
 
