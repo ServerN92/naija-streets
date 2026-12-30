@@ -13,63 +13,63 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=37d2f430ee';
-import * as C2 from './char2.js?v=37d2f430ee';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=37d2f430ee';
-import { createPhone } from './phone.js?v=37d2f430ee';
-import { createGuide } from './guide.js?v=37d2f430ee'; import * as PIN from './pins.js?v=37d2f430ee';
+import * as CLOCK from './clock.js?v=af25d0bb55';
+import * as C2 from './char2.js?v=af25d0bb55';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=af25d0bb55';
+import { createPhone } from './phone.js?v=af25d0bb55';
+import { createGuide } from './guide.js?v=af25d0bb55'; import * as PIN from './pins.js?v=af25d0bb55';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=37d2f430ee';
-import { createHair } from './hair.js?v=37d2f430ee';
-import { createFaces } from './face.js?v=37d2f430ee';
-import { createHome } from './home.js?v=37d2f430ee';
-import * as INTERIOR from './interior.js?v=37d2f430ee';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=37d2f430ee';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=37d2f430ee';
-import { STAND, createDealer } from './dealer.js?v=37d2f430ee';
-import { createMega } from './mega.js?v=37d2f430ee';
-import { createFans } from './fans.js?v=37d2f430ee';
-import { createGrad, drawCap } from './grad.js?v=37d2f430ee';
-import { createTidy } from './tidy.js?v=37d2f430ee'; import { createPets, petClean } from './pets.js?v=37d2f430ee'; import { createPetBody } from './petbody.js?v=37d2f430ee'; import { createServicesApp } from './services.js?v=37d2f430ee'; import { createCraftApp } from './craft.js?v=37d2f430ee';
-import * as RESTOX from './resto.js?v=37d2f430ee'; import { createRestoSale } from './restosale.js?v=37d2f430ee'; import { createChatRoom } from './chatroom.js?v=37d2f430ee';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=37d2f430ee';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=37d2f430ee';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=37d2f430ee';
-import * as SHOEB from './shoes.js?v=37d2f430ee'; import * as NAILS from './nails.js?v=37d2f430ee'; import * as LOOKB from './looks.js?v=37d2f430ee'; import { createDress } from './dress.js?v=37d2f430ee';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=37d2f430ee';
-import { createTailor } from './tailor.js?v=37d2f430ee';
-import * as BATHX from './bath.js?v=37d2f430ee';
+import { createFootball } from './football.js?v=af25d0bb55';
+import { createHair } from './hair.js?v=af25d0bb55';
+import { createFaces } from './face.js?v=af25d0bb55';
+import { createHome } from './home.js?v=af25d0bb55';
+import * as INTERIOR from './interior.js?v=af25d0bb55';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=af25d0bb55';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=af25d0bb55';
+import { STAND, createDealer } from './dealer.js?v=af25d0bb55';
+import { createMega } from './mega.js?v=af25d0bb55';
+import { createFans } from './fans.js?v=af25d0bb55';
+import { createGrad, drawCap } from './grad.js?v=af25d0bb55';
+import { createTidy } from './tidy.js?v=af25d0bb55'; import { createPets, petClean } from './pets.js?v=af25d0bb55'; import { createPetBody } from './petbody.js?v=af25d0bb55'; import * as PETWR from './petwear.js?v=af25d0bb55'; import { createServicesApp } from './services.js?v=af25d0bb55'; import { createCraftApp } from './craft.js?v=af25d0bb55';
+import * as RESTOX from './resto.js?v=af25d0bb55'; import { createRestoSale } from './restosale.js?v=af25d0bb55'; import { createChatRoom } from './chatroom.js?v=af25d0bb55';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=af25d0bb55';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=af25d0bb55';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=af25d0bb55';
+import * as SHOEB from './shoes.js?v=af25d0bb55'; import * as NAILS from './nails.js?v=af25d0bb55'; import * as LOOKB from './looks.js?v=af25d0bb55'; import { createDress } from './dress.js?v=af25d0bb55';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=af25d0bb55';
+import { createTailor } from './tailor.js?v=af25d0bb55';
+import * as BATHX from './bath.js?v=af25d0bb55';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=37d2f430ee';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=37d2f430ee';
-import { createWorkRooms } from './work.js?v=37d2f430ee';
-import { createHomeRooms } from './homes.js?v=37d2f430ee';
-import { createLounge, LOUNGE } from './lounge.js?v=37d2f430ee';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=37d2f430ee';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=37d2f430ee';
-import { createDance } from './dance.js?v=37d2f430ee';
-import { createSecret } from './secret.js?v=37d2f430ee';
-import { createSeller } from './seller.js?v=37d2f430ee';
-import { createBag } from './bag.js?v=37d2f430ee';
-import { createFarm } from './farm.js?v=37d2f430ee';
-import { createCrops } from './farmcrops.js?v=37d2f430ee'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=37d2f430ee'; import { createFarmBody } from './farmbody.js?v=37d2f430ee';
-import { createAnimals } from './animals.js?v=37d2f430ee';
-import { createNature } from './nature.js?v=37d2f430ee';
-import { createBusiness } from './business.js?v=37d2f430ee';
-import { createOnline } from './online.js?v=37d2f430ee';
-import { createPolice } from './police.js?v=37d2f430ee';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=37d2f430ee';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=37d2f430ee';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=37d2f430ee';
-import { createHomeLife } from './homelife.js?v=37d2f430ee';
-import { createShisha } from './shisha.js?v=37d2f430ee';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=af25d0bb55';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=af25d0bb55';
+import { createWorkRooms } from './work.js?v=af25d0bb55';
+import { createHomeRooms } from './homes.js?v=af25d0bb55';
+import { createLounge, LOUNGE } from './lounge.js?v=af25d0bb55';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=af25d0bb55';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=af25d0bb55';
+import { createDance } from './dance.js?v=af25d0bb55';
+import { createSecret } from './secret.js?v=af25d0bb55';
+import { createSeller } from './seller.js?v=af25d0bb55';
+import { createBag } from './bag.js?v=af25d0bb55';
+import { createFarm } from './farm.js?v=af25d0bb55';
+import { createCrops } from './farmcrops.js?v=af25d0bb55'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=af25d0bb55'; import { createFarmBody } from './farmbody.js?v=af25d0bb55';
+import { createAnimals } from './animals.js?v=af25d0bb55';
+import { createNature } from './nature.js?v=af25d0bb55';
+import { createBusiness } from './business.js?v=af25d0bb55';
+import { createOnline } from './online.js?v=af25d0bb55';
+import { createPolice } from './police.js?v=af25d0bb55';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=af25d0bb55';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=af25d0bb55';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=af25d0bb55';
+import { createHomeLife } from './homelife.js?v=af25d0bb55';
+import { createShisha } from './shisha.js?v=af25d0bb55';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=37d2f430ee';
-const BUILD='37d2f430ee';
-import { createWetBridge } from './wet.js?v=37d2f430ee';
-import { createJets } from './jets.js?v=37d2f430ee';
+import * as SUITEX from './suiteshop.js?v=af25d0bb55';
+const BUILD='af25d0bb55';
+import { createWetBridge } from './wet.js?v=af25d0bb55';
+import { createJets } from './jets.js?v=af25d0bb55';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -116,7 +116,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=37d2f430ee',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=af25d0bb55',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -3123,7 +3123,7 @@ function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
   const {deco,store,boxes,paint,tok,tokb,words,bath,resto}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; for(const k of MEN_OLD) if(hair[k]){ if(!hair.p_chidi) hair.p_chidi=hair[k]; delete hair[k]; } const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
   const LID=k=>typeof k==='string'&&/^[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k), letOwn=Array.isArray(d.letOwn)?[...new Set(d.letOwn.filter(LID))].slice(0,40):[];   // the house you rent (or live in) from the TO LET ones, the ones you bought
-  return {v:LIFE_V,...petClean(d),...gownClean(d),...jewelClean(d),...NAILS.nailClean(d),...LOOKB.lookFix(d),...SHOEB.shoeClean(d),cars:carsClean(d.cars),pool:poolClean(d.pool),hc:hcClean(d.hc),let:LID(d.let)?d.let:'',letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,words,bath,resto,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
+  return {v:LIFE_V,...petClean(d,PETWR),...gownClean(d),...jewelClean(d),...NAILS.nailClean(d),...LOOKB.lookFix(d),...SHOEB.shoeClean(d),cars:carsClean(d.cars),pool:poolClean(d.pool),hc:hcClean(d.hc),let:LID(d.let)?d.let:'',letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,words,bath,resto,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
 function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||k==='resto'||!!EST.byId[k], deco={}, store={};
   if(d.deco&&typeof d.deco==='object'&&!Array.isArray(d.deco)) for(const [k,L] of Object.entries(d.deco).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue;
@@ -8109,7 +8109,7 @@ function drsPlace(){ if(mode!=='interior'||!ROOM||ROOM.isClub) return null; let 
   else for(const s of ROOM.spots||[]) if(s.label==='Sleep'&&near(s.x,s.z)<bd){ bd=near(s.x,s.z); at={x:s.x,z:s.z}; const m=Object.values(ROOM.marks||{}).find(q=>q&&q.x===s.x&&q.z===s.z), y=m&&Number.isFinite(m.yaw)?m.yaw:null; c=y===null?null:{x:s.x+Math.sin(y),z:s.z+Math.cos(y)}; }
   if(!c){ const b=new THREE.Box3(), v=new THREE.Vector3(); let best=null, d0=6; ROOM.scene.traverse(o=>{ if(!/(^|_)bed(_|$|wood|king|queen)/i.test(o.name)||!o.visible) return; b.setFromObject(o); if(b.isEmpty()) return; b.getCenter(v); const s=b.max.x-b.min.x, t=b.max.z-b.min.z; if(s>3.2||t>3.2||s<.7||t<.7||b.min.y>1.2||b.max.y<-.2) return; const d=near(v.x,v.z); if(d<d0){ d0=d; best={x:v.x,z:v.z}; } }); if(best){ c=best; at=at||{x:player.x,z:player.z}; } }
   if(!c||!at) return drsOpenSide(); const nf=(ROOM===INT?INT.home:ROOM).nearFree, d=Math.max(.2,Math.hypot(at.x-c.x,at.z-c.z)), q=nf?nf(c.x+(at.x-c.x)/d*Math.max(d,1.35),c.z+(at.z-c.z)/d*Math.max(d,1.35)):at; return {x:q.x,z:q.z,yaw:Math.atan2(q.x-c.x,q.z-c.z)-.38}; }
-const DRS=createDress({shoes:SHOEB,looks:LOOKB,shaded:()=>{ const G=gownOn(); return !!G&&OWN_SHADES.has(G.id); },dressed:()=>!!gownOn(),nails:NAILS,THREE,camera,player,moves:createFarmBody,hero:()=>hero,phone:()=>PHONE.mesh,naira,short:nairaShort,toast,woman:isF,full:gownWho,close:closeWard,place:drsPlace,life:()=>LIFE,save:()=>lifeSave(true),cash:()=>CASH.n,
+const DRS=createDress({pets:()=>PETS.dressing,shoes:SHOEB,looks:LOOKB,shaded:()=>{ const G=gownOn(); return !!G&&OWN_SHADES.has(G.id); },dressed:()=>!!gownOn(),nails:NAILS,THREE,camera,player,moves:createFarmBody,hero:()=>hero,phone:()=>PHONE.mesh,naira,short:nairaShort,toast,woman:isF,full:gownWho,close:closeWard,place:drsPlace,life:()=>LIFE,save:()=>lifeSave(true),cash:()=>CASH.n,
   pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; },
   me:()=>{ if(bagMe.o!==hero.cObj){ bagMe.o=hero.cObj; bagMe.D=homeInfo(); } return {obj:hero.cObj,D:bagMe.D,rest:hero.rest,yaw:player.yaw,y:player.y}; },
   clothes:()=>{ const id=WARD.cur, C=V2.casts[id], fi=fitOf(id), gn=!!gownOn(); return ((C&&C.meta&&C.meta.outfits)||[]).map((o,i)=>({o,i})).filter(({o,i})=>o.id!=='police'&&o.id!=='towel'&&(i===fi||onSale(id,o.id))).map(({o,i})=>{ const sw=o.sw||(V2.sw[id]||[])[i]||['#888','#666']; return {id:o.id,i,name:o.name,own:owns(o.id),on:i===fi&&!gn,price:CLOTH_PRICE[o.id]||40000,img:`assets/wear/${isF()?'f':'m'}_${o.id}.webp`,sw:`linear-gradient(${sw[0]} 0 55%,${sw[1]} 55% 100%)`}; }).sort((a,b)=>(b.on-a.on)||(b.own-a.own)||a.price-b.price); },
@@ -14796,7 +14796,7 @@ const SERV=createServicesApp({ tidy:TIDY, naira, toast, openMenu, closeMenu, clo
 for(const n of ['Mama Ngozi','Baba Kunle','Iya Risi','Mr Okoro','Mrs Adeyemi','Mr Bassey','Aunty Joy','Mr Danladi','Dr Eze','Barrister Bello','Mrs Coker','Chief Okafor','Madam Folake','Alhaji Garba','Otunba Williams','Chief Mrs Dike','Alhaji Sani']) TIDY_EMP.add(n);
 /* your dogs and cats: src/pets.js (the bodies: src/petbody.js). They live only inside the houses you own. */
 const petFB=createFarmBody(THREE), petOwned=()=>myHouses().filter(h=>h.k==='flat'||/^est:/.test(h.k)||h.k.startsWith('let:')&&letMine(h.k.slice(4)));
-const PETS=createPets({ THREE, body:createPetBody, farmBody:petFB, player, camera, life:()=>LIFE, save:now=>lifeSave(now), toast, naira, lerpA, openMenu, closeMenu, closePhone:()=>{ if(PHONE.open) closePhone(); }, started:()=>started, busy:()=>busy||MENU.open||PHONE.open||!!HL.act||TIDY.busy(), input:inputVec, beep:()=>phoneBeep(1250,.05,.08),
+const PETS=createPets({ THREE, body:createPetBody, wear:PETWR, dressUp:()=>{ openWard(); DRS.go('pet'); }, farmBody:petFB, player, camera, life:()=>LIFE, save:now=>lifeSave(now), toast, naira, lerpA, openMenu, closeMenu, closePhone:()=>{ if(PHONE.open) closePhone(); }, started:()=>started, busy:()=>busy||MENU.open||PHONE.open||!!HL.act||TIDY.busy(), input:inputVec, beep:()=>phoneBeep(1250,.05,.08),
   load:n=>fetchBuf(murl(n)).then(b=>GLL.parseAsync(b,'')), audio:()=>AC&&master?{ctx:AC,out:master}:null, smoke:(S,k)=>newWisps(7,4,S,k), grid:R=>TIDY.grid(R), bad:s=>RESTOX.badWall(s), card:(t,y,f,no)=>askCard(t,y,f,no), owned:petOwned,
   shells:n=>{ const k=LITEQ?2:LEAN?4:Q===QUAL.low?4:Q===QUAL.medium?6:9; return n>2&&k>4?k-2:k; }, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, friend:n=>{ const o=ON&&ON.nearby?ON.nearby().find(q=>q.n===n):null; return o?{x:o.x,z:o.z,yaw:o.r||0}:null; },
   release:()=>{ closePhone(); if(document.pointerLockElement) document.exitPointerLock(); for(const k in K) K[k]=false; }, quiet:()=>{ if(PHONE.open) closePhone(); crOff(); }, stand:(dt,v)=>{ player.y=0; rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw; if(hero) heroAnim(dt,v); },

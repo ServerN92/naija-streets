@@ -369,7 +369,7 @@ export function createPhone(api) {
   const go = k => () => openApp(k), A1 = {
     hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Apply to a school, get a certificate, earn more'], prin: ['Principal', 'Accept the students of both schools'], laptop: ['Laptop', 'Online street story. Risky money!'],
     wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'Apply to work at the Central Bank'],
-    home: ['Furniture', 'Buy furniture and see what is in your store'], pets: ['Pets', 'Buy a dog or cat for your house, and their food'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
+    home: ['Furniture', 'Buy furniture and see what is in your store'], pets: ['Pets', 'Buy a pet for your house, its food and its clothes'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
     maps: ['Map', 'Every place in Lagos, and the way to it', () => { api.openMap(); }], ride: ['Taxi', 'Oya Ride: book a car or okada'], weather: ['Weather', 'Rain or sun today'],
     love: ['Love', 'Find a date, your partner, your wedding'], photos: ['Photos', 'The pictures you snapped'], politics: ['Politics', 'Join a party, vote, run for office'],
     sos: ['Police', 'Call 112 for help', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], settings: ['Settings', 'Your name and wallpaper'],
@@ -434,7 +434,7 @@ export function createPhone(api) {
   // Customer Orders (the rows: src/craft.js)
   function ordersApp() { const d = api.orders(), b = frameApp('Orders', { light: true }), again = () => { if (R.open && R.app === 'orders') ordersApp(); }; R.view.querySelector('h1').style.color = '#a02c78';
     for (const s of [...d.top, ...d.secs]) { if (s.h) b.append(h('div', 'iph-h', s.h)); if (s.rows) svRows(b, s.rows, again); if (s.note) b.append(h('div', 'iph-note', s.note)); } }
-  // Pets: buy a dog or a cat, food and shampoo, and see how they are (the rows: src/pets.js)
+  // Pets: buy a pet, food and shampoo, and see how they are (the rows: src/pets.js)
   function petsApp() { const d = api.pets(), b = frameApp('Pets', { light: true }), again = () => { if (R.open && R.app === 'pets') petsApp(); }; R.view.querySelector('h1').style.color = '#9a5a1e'; for (const s of d.secs) { if (s.h) b.append(h('div', 'iph-h', s.h)); if (s.rows) svRows(b, s.rows, again); if (s.note) b.append(h('div', 'iph-note', s.note)); } }
   // Daily Gift: seven boxes for the days in a row, then today's three tasks
   function dailyApp() { const d = api.daily(), b = frameApp('Daily Gift'), again = () => { if (R.open && R.app === 'daily') dailyApp(); }, sh = api.nairaShort || api.naira; R.view.querySelector('h1').style.color = '#ffd54a';
