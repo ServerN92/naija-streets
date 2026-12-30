@@ -470,7 +470,7 @@ test('visits: invite a friend, knock at the gate, the owner\'s furniture, an ope
   a.send({ t: 'fr', a: 'add', u: 'Vs_Bisi' }); await b.next('frreq'); b.send({ t: 'fr', a: 'acc', u: 'Vs_Ada' }); await a.next(m => m.t === 'frme' && m.f.length);
   // no house yet: no invitation; strangers are never invited
   a.send({ t: 'vs', a: 'inv', u: 'Vs_Bisi', h: H }); assert.match((await a.next(m => m.t === 'err' && m.w === 'vs')).m, /own house/);
-  a.send({ t: 'life', d: { v: 1, home: 'tent', est: ['A05'], deco: { A05: [['sofa_x', 0, 1, 2, 0]] }, paint: { A05: { '0:living': 'aabbcc1' } } } }); await wait(150);
+  a.send({ t: 'life', d: { v: 1, home: 'tent', est: ['A05'], deco: { A05: [['sofa_x', 0, 1, 2, 0]] }, paint: { A05: { '0:living': 'aabbcc1' } }, pets: [['persian', 'Queen', .1, .2, 0, 'est:A05', 0, 1, 2]] } }); await wait(150);
   a.send({ t: 'vs', a: 'inv', u: 'Vs_Stranger', h: H }); assert.match((await a.next(m => m.t === 'err' && m.w === 'vs')).m, /only your friends/);
   // Bisi knocks, Ada hears it and invites
   b.send({ t: 'vs', a: 'knock', u: 'Vs_Ada', e: 'Pearl Haven Estate' }); assert.equal((await a.next('vsknock')).n, 'Vs_Bisi');
@@ -480,7 +480,7 @@ test('visits: invite a friend, knock at the gate, the owner\'s furniture, an ope
   // the furniture: only while Ada is home, only for the invited
   b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); assert.equal((await b.next('vslook')).no, 1);
   at(a, 1, 'est:A05:f0@Vs_Ada', 1); assert.equal((await b.next(m => m.t === 'frhm' && m.h)).h, 'est:A05@Vs_Ada'); await b.next(m => m.t === 'vs' && m.inv.length && m.inv[0].hm === 1);
-  b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); const lk = await b.next(m => m.t === 'vslook' && !m.no); assert.equal(lk.deco[0][0], 'sofa_x'); assert.equal(lk.paint['0:living'], 'aabbcc1');
+  b.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); const lk = await b.next(m => m.t === 'vslook' && !m.no); assert.equal(lk.deco[0][0], 'sofa_x'); assert.equal(lk.paint['0:living'], 'aabbcc1'); assert.equal(lk.pets.length, 1); assert.equal(lk.pets[0][0], 'persian'); assert.equal(lk.pets[0][1], 'Queen');
   s.send({ t: 'vs', a: 'look', u: 'Vs_Ada', k: 'est:A05' }); assert.equal((await s.next('vslook')).no, 1);
   // before the party a stranger in the room sees nobody; at the party they do
   at(s, 3, 'est:A05:f0@Vs_Ada'); await wait(350); assert.ok(!s.got.some(m => m.t === 'w' && m.j && m.j.some(j => j.n === 'Vs_Ada')), 'a stranger saw into the house');

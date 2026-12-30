@@ -25,6 +25,7 @@ export function lifeOk(d, now = Date.now()) {
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
     flat: d.flat === true,
+    ...petsOk(d),                                         // your dogs and cats, and their food and shampoo
     own, ...jewelsOk(d), ...nailsOk(d), ...shoesOk(d), ...looksOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
     ease: Math.round(num(d.ease, 0, 1) * 1000) / 1000,
     eat: Math.round(num(d.eat, 0, 1) * 1000) / 1000,       // the care bars: hunger and tiredness (0 fine .. 1 full)
@@ -64,6 +65,14 @@ function panOk(d) {
   if (!d.pan || typeof d.pan !== 'object' || Array.isArray(d.pan)) return {};   // a life from before kitchens: the game gives the starting food
   const pan = {}; for (const [k, v] of Object.entries(d.pan).slice(0, 20)) if (FOOD.has(k) && typeof v === 'number' && v >= 1) pan[k] = Math.min(20, Math.floor(v));
   return { pan };
+}
+// pets (the same kinds as src/pets.js): [kind, name, hunger, dirt, follows you, house, floor, x, z], five at most; petb: meals and baths left
+export const PETS = new Set(['bingo', 'ginger', 'tabby', 'midnight', 'siamese', 'lhasa', 'persian', 'golden', 'shepherd', 'rottweiler']);
+export const petName = s => (typeof s === 'string' ? s.slice(0, 60) : '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} .'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
+export function petsOk(d) {
+  const n1 = v => Math.round(Math.min(1, Math.max(0, +v || 0)) * 1000) / 1000, xz = v => Math.round(Math.min(99, Math.max(-99, +v || 0)) * 100) / 100, I = (v, m) => (Number.isFinite(v) ? Math.min(m, Math.max(0, Math.floor(v))) : 0);
+  const pets = (Array.isArray(d.pets) ? d.pets : []).filter(p => Array.isArray(p) && PETS.has(p[0])).slice(0, 5).map(p => [p[0], petName(p[1]) || 'Pet', n1(p[2]), n1(p[3]), p[4] ? 1 : 0, typeof p[5] === 'string' && /^(flat|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2})$/.test(p[5]) ? p[5] : '', I(p[6], 3), xz(p[7]), xz(p[8])]);
+  const b = Array.isArray(d.petb) ? d.petb : []; return { pets, petb: [I(b[0], 99), I(b[1], 99)] };
 }
 // the men's outfits of the royal collection (the same ids as src/gowns.js); every other id is a gown
 export const MEN_WEAR = new Set('mlounge mchampion mgiant mstreet magbada masooke msenator mchief mbenin mkente memir mdelta mmaharaja msheikh mcoronation mguard madmiral mascot mhighland mtuxedo mgroom mboss msavile mopera mdiamond mgalaxy mdragon mfire mwinter'.split(' '));
