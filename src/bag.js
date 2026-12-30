@@ -39,8 +39,8 @@ export function createBag(api) {
 #bagBtn u{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);text-decoration:none;font:400 10px/1 var(--fd);letter-spacing:.04em;background:var(--danfo);color:var(--ink);border-radius:999px;padding:4px 8px 3px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #bagBtn em{position:absolute;right:-6px;top:-6px;font:700 11px/16px system-ui,sans-serif;background:#13803f;color:#fff;border-radius:9px;padding:0 5px;border:1.5px solid #fff}
 /* beside the small map (under it the E button comes on a small phone); a phone held upright has room under the map */
-body.touchui #bagBtn{right:calc(118px + var(--sr,0px));top:calc(64px + var(--st,0px))}
-@media (orientation:portrait){body.touchui #bagBtn{right:calc(18px + var(--sr,0px));top:calc(168px + var(--st,0px))}}
+/* on phones its place is in index.html, with the other buttons */
+
 @media (max-width:760px){body:not(.touchui) #bagBtn{right:calc(136px + var(--sr,0px));top:calc(66px + var(--st,0px))}}
 body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
 #bagUI{position:fixed;z-index:60;right:calc(14px + var(--sr,0px));top:calc(66px + var(--st,0px));width:min(430px,calc(100vw - 28px));max-height:calc(100vh - 80px - var(--st,0px));max-height:calc(100dvh - 80px - var(--st,0px));overflow:auto;box-sizing:border-box;padding:12px;border-radius:18px;background:rgba(16,15,14,.95);border:1.5px solid rgba(242,183,5,.75);color:#fff;font:500 14px/1.25 "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.55);pointer-events:auto;touch-action:pan-y}
