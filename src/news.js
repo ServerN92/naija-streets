@@ -14,14 +14,14 @@ export function createNews(A) {
   const st = mk('style'); st.textContent = CSS; document.head.append(st);
   const tick = (big, small) => { const l = mk('label', 'nwT'), i = mk('input'), s = mk('span', '', big); i.type = 'checkbox'; s.append(mk('small', '', small)); l.append(i, s); return [l, i]; };
   const $ = s => document.querySelector(s);
-  let shown = false, news = null, ask = false, Q = [], cur = null, inAt = 0;
+  let shown = false, no = false, news = null, ask = false, Q = [], cur = null, inAt = 0;
 
   // on the card for a new account: next to the email box, and only while that box is there
   const [T, tI] = tick('Send me game news by email', 'You can stop it any time.'), P = mk('p', 'nwP', KEPT);
-  const form = $('#olForm'), mailF = $('#olMailF');
+  const form = $('#olForm'), mailF = $('#olMailF'); let look = () => {};
   if (form && mailF) {
     const err = $('#olErr'); form.insertBefore(T, err && err.parentNode === form ? err : form.lastElementChild); form.insertBefore(P, T.nextSibling);
-    const look = () => { const on = !mailF.hidden; T.hidden = P.hidden = !on; if (on) shown = true; };
+    look = () => { const on = !mailF.hidden && !no; T.hidden = P.hidden = !on; if (on) shown = true; };
     new MutationObserver(look).observe(mailF, { attributes: true, attributeFilter: ['hidden'] }); look();
   }
   // under your email, when you are signed in
@@ -48,7 +48,7 @@ export function createNews(A) {
   function on(m) {
     if (m.x) { Q = Q.filter(x => x.id !== m.x); if (cur && cur.id === m.x) { cur = null; C.hidden = true; } return; }   // the owner took it back
     if (m.n) for (const n of m.n) if (!Q.some(x => x.id === n.id)) Q.push(n);
-    if (m.news !== undefined) { news = m.news; mI.checked = news === 1; M.hidden = !!m.no; if (news != null) ask = false; }
+    if (m.news !== undefined) { news = m.news; mI.checked = news === 1; M.hidden = no = !!m.no; look(); if (news != null) ask = false; }
     if (m.fresh && shown) { A.send({ t: 'nw', a: 'news', on: tI.checked }); tI.checked = false; }   // a new account: what they chose on the card
     else if (m.ask) ask = true;
     next();
@@ -63,6 +63,8 @@ export function createNews(A) {
     let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* not known */ }
     A.send({ t: 'nw', a: 'dev', os: d.os, dev: d.dev, ver: d.ver, br, scr: d.scr, tz });
   }
-  function bye() { Q = []; ask = false; cur = null; C.hidden = true; }
-  return { on, hello, bye };
+  // an old account just added its email on the card: what they chose next to it
+  function mail() { if (no) return; ask = false; A.send({ t: 'nw', a: 'news', on: tI.checked }); tI.checked = false; }
+  function bye() { no = false; look(); Q = []; ask = false; cur = null; C.hidden = true; }
+  return { on, hello, bye, mail };
 }

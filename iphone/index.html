@@ -24,7 +24,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="8572c57b9c">
+<meta name="ns-build" content="4ae60abd49">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -154,7 +154,7 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .go-solo:hover{border-color:rgba(247,239,223,.55)}
 .go-solo b{font-family:var(--fd);font-weight:400;font-size:18px;line-height:1.05}
 .go-solo small{font-size:13.5px;font-weight:600;color:var(--muted)}
-.go-solo.warn{border-color:var(--rust)}.go-solo.warn small{color:#ffb4a6}
+.go-solo[hidden]{display:none}
 .go-hint{margin:0;min-height:1.2em;color:var(--danfo);font-size:14px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.lb-street,.lb-street::before,.lb-street::after{animation:none}.go-live .dot{animation:none}.ppc img{transition:none}}
 /* a phone held upright: you on the stand on top, the choices under, the two ways to play at the bottom */
@@ -190,6 +190,9 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 #gMark b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F2B705;color:#12151c}#gMark b svg{width:16px;height:16px}
 #gMark span{white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
 #gMark i{color:#F2B705;order:2;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}#gMark i svg{width:13px;height:9px}
+#wayTurn{position:fixed;left:50%;top:calc(9px + var(--st) + var(--gt,0px));transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;align-items:center;gap:9px;padding:4px 15px 4px 4px;border-radius:999px;background:rgba(16,19,26,.82);box-shadow:0 4px 14px rgba(0,0,0,.3);color:#fff7e6;font:700 16px/1.1 "Barlow Semi Condensed",system-ui,sans-serif;white-space:nowrap;--wc:#22c55e}
+#wayTurn[hidden]{display:none}body.touchui #wayTurn{top:calc(121px + var(--st));padding:3px 13px 3px 3px;font-size:15px}body.wayon .toast:not(.carecard):not(.romcard){top:calc(56px + var(--st) + var(--gt,0px))}@media (orientation:landscape){body.touchui #wayTurn{top:calc(8px + var(--st) + var(--gt,0px))}body.touchui.wayon .toast:not(.carecard):not(.romcard){top:calc(49px + var(--st) + var(--gt,0px))}}body.touchui #wayTurn b{width:29px;height:29px}body.touchui #wayTurn b svg{width:21px;height:21px}#wayTurn b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wc);color:#fff}#wayTurn b svg{width:24px;height:24px}#wayTurn em{font-style:normal}#wayTurn i{display:none}
+#wayTurn.near b{animation:wtp .8s ease-in-out infinite alternate}@keyframes wtp{to{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){#wayTurn.near b{animation:none}}
 #gMark.out i{order:0}#gMark.out i svg{width:16px;height:11px}
 .hud > *{z-index:3}
 .tl{position:absolute;left:calc(18px + var(--sl));top:calc(14px + var(--st));display:flex;flex-direction:column;gap:2px;max-width:46vw}
@@ -324,7 +327,7 @@ body.touchui .ward .kb{display:none}
 .fbbtns [data-k=sprint]{right:12px;bottom:106px;width:66px;height:66px}.fbbtns [data-k=tackle]{right:96px;bottom:92px;width:70px;height:70px;font-size:10.5px}.fbbtns [data-k=cam]{right:170px;bottom:128px;width:44px;height:44px;font-size:18px}
 .fbkeys{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:8px;background:rgba(8,10,14,.6);color:#e7e9ee;font:600 12px system-ui;white-space:nowrap}.fbkeys[hidden]{display:none}
 body.fbon .toast{top:calc(54px + var(--st))}
-body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
+body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #wayTurn,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
 .racehud .rp b{font-size:30px;color:#ffd54a}.racehud .rp span{opacity:.7;margin-left:2px}.racehud .rt{display:flex;flex-direction:column;gap:1px;font-size:13px}.racehud .rt div:first-child{color:#ffd54a}
 .racehud .rw{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;padding:6px 14px;border-radius:8px;background:#c0281e;font-size:18px;white-space:nowrap}
 .rkset{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.rkset img{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}.rkset b{display:block;font-size:17px}.rkset small{opacity:.8}
@@ -588,6 +591,20 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 .opanel{position:fixed;inset:0;z-index:56;display:grid;place-items:center;background:rgba(6,7,9,.6);padding:calc(10px + var(--st)) calc(12px + var(--sr)) calc(10px + var(--sb)) calc(12px + var(--sl));pointer-events:auto}
 .obox{position:relative;width:min(380px,100%);box-sizing:border-box;max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;background:rgba(12,14,18,.96);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
 .obox h2{font-family:var(--fd);font-weight:400;font-size:17px;margin:0 40px 4px 0;color:var(--danfo)}
+.obox.ac{width:min(620px,100%)}.obox.ac h2{font-size:21px;line-height:1.1;margin:0}
+.ac-top{display:flex;align-items:center;gap:12px;padding-right:44px}.ac-top>div{flex:1;min-width:0}.ac-top p{margin:3px 0 0;color:var(--muted);font-size:14px;font-weight:600}.ac-top img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--danfo)}.ac-top img[hidden]{display:none}
+.ac-dots{flex:none;display:flex;gap:6px}.ac-dots[hidden]{display:none}.ac-dots i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.ac-dots i.on{background:var(--danfo)}
+.ac-keep{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(47,209,126,.13);color:#9af0bb;font-size:14px;font-weight:600}
+.ac-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}.ac-g>[hidden]{display:none}.ac-g.one{grid-template-columns:1fr}
+.ac-pw{position:relative;display:block}.ac-pw input{padding-right:70px}.ac-pw button{position:absolute;right:3px;top:3px;bottom:3px;min-width:60px;background:none;border:none;color:var(--danfo);font:inherit;font-weight:700}
+.ac-dob{display:grid;grid-template-columns:1fr 1.25fr 1.2fr;gap:6px}.obox select{font:inherit;font-size:17px;color:var(--cream);background:#15181f;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:0 6px;min-height:46px;width:100%;min-width:0;box-sizing:border-box}.obox select:focus{outline:2px solid var(--danfo);outline-offset:1px}
+.ofield small.good{color:#7ee2a0;font-weight:700}.ofield small.bad{color:#ff9b8a;font-weight:700}
+.ac-sug{display:flex;flex-wrap:wrap;gap:6px}.ac-sug[hidden]{display:none}.ac-sug button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,183,5,.5);background:rgba(242,183,5,.1);color:var(--danfo);font:inherit;font-size:14px;font-weight:700}
+.ac-b{display:flex;gap:10px}.ac-b .ogo{flex:1}.ac-back{min-height:50px;padding:0 20px;border-radius:10px;border:none;background:rgba(255,255,255,.1);color:var(--cream);font:inherit;font-weight:700}.ac-back[hidden]{display:none}
+.ac-l{display:flex;justify-content:space-between;gap:12px}.ac-l .olink{padding:6px 0 0;color:var(--cream)}.olink[hidden]{display:none}
+@media (max-aspect-ratio:4/5){.ac-g{grid-template-columns:1fr}}
+@media (max-height:520px) and (min-aspect-ratio:4/5){.obox.ac{padding:10px 16px 8px}.ac-top img{width:40px;height:40px}.obox.ac h2{font-size:18px}.ac-top p{font-size:13px;margin-top:1px}.obox.ac form{margin-top:8px;gap:8px}.ac-keep{margin-top:6px;padding:5px 10px;font-size:13px}.obox.ac input,.obox select{min-height:42px;padding-top:6px;padding-bottom:6px}.obox.ac .ogo,.ac-back{min-height:44px;padding-top:8px;padding-bottom:8px}.ac-l .olink{padding:2px 0 0;min-height:36px}.ac-sug{flex-wrap:nowrap}.ac-sug button{min-height:34px;padding:0 10px;font-size:13px;white-space:nowrap}.ac-sug button:nth-child(n+3){display:none}.ofield small{line-height:1.15}}
+@media (max-height:340px) and (min-aspect-ratio:4/5){.lb-go{align-self:start;gap:7px}.go-live{padding:8px 14px 18px}.go-live b{font-size:19px;white-space:nowrap}.go-solo{padding:6px 14px}.go-fs{min-height:36px;padding:4px}}
 .obox h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 .oclose{position:absolute;right:8px;top:8px;width:44px;height:44px;background:none;border:none;color:var(--cream);font-size:20px}
 .ostat{margin:0 0 12px;color:#7ee2a0;font-weight:700;font-size:14px}
@@ -703,7 +720,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   body.touchui .tr{right:calc(22px + var(--mw) + var(--sr));top:calc(10px + var(--st))}body.touchui #phoneBtn{position:absolute;right:-82px;top:calc(var(--mw) + 10px)}body.touchui #bagBtn{right:calc(16px + var(--sr));top:calc(72px + var(--mw) + var(--st))}
   
   body.touchui.more .tr #setBtn{right:0;top:50px}body.touchui.more .tr #chatBtn{right:0;top:102px}body.touchui.more .tr #frBtn{right:0;top:154px}
-  body.touchui .toast{left:14px;right:76px;top:calc(152px + var(--st));max-width:none;width:fit-content;margin:0;transform:translateX(-120%)}body.touchui .toast.show{transform:none}body.touchui .toast.out{transform:translateX(-120%)}
+  body.touchui .toast{left:14px;right:76px;top:calc(152px + var(--st));max-width:none;width:fit-content;margin:0;transform:translateX(-120%)}body.touchui.wayon .toast:not(.carecard):not(.romcard){top:calc(160px + var(--st))}body.touchui .toast.show{transform:none}body.touchui .toast.out{transform:translateX(-120%)}
 }
 @media (orientation:portrait){body.touchui .vitals2{flex-wrap:wrap;max-width:224px;row-gap:5px}}body.touchui .weap{font-size:12.5px;min-height:30px;padding:4px 11px;white-space:nowrap}body.touchui .stars:not([hidden]){background:rgba(14,17,22,.6);border-radius:999px;padding:2px 8px}
 @media (orientation:portrait){body.touchui:is(.drvpad,.drvwheel) .prompt{bottom:calc(208px + var(--sb))}}
@@ -895,7 +912,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
         <dt>G</dt><dd>Slam the man you are fighting down, or carry someone</dd>
         <dt>H</dt><dd>Horn</dd>
         <dt>B</dt><dd>Your bag: cash in your hand, spray it, give it, and the things you carry</dd>
-        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (OYA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
+        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (NAIJA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
         <dt>1–6 · Tab</dt><dd>Fists, baton, katana, AK-47, grenade, petrol bomb (from Oga Shege)</dd>
         <dt>Right mouse / K</dt><dd>Aim the AK or a throw (left mouse or J fires or throws, R reloads)</dd>
         <dt>G with a weapon</dt><dd>Rob the person in front of you</dd>
@@ -962,22 +979,25 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
 <div class="opanel" id="onlinePanel" hidden role="dialog" aria-modal="true" aria-label="Naija Streets online">
   <div class="obox">
     <button type="button" class="oclose" id="olClose" aria-label="Close">✕</button>
-    <h2>NAIJA STREETS ONLINE</h2>
+    <h2 id="olH">NAIJA STREETS ONLINE</h2>
     <p class="ostat" id="olStat">Connecting to Lagos…</p>
     <div class="okick" id="olKick" hidden><span>You signed in on another phone or tab.</span><button type="button" id="olKickGo">Play here instead</button></div>
     <div id="olGuest">
-      <div class="seg" id="olTabs" role="group" aria-label="Sign in or make an account"><button type="button" data-k="in" aria-pressed="true">Sign in</button><button type="button" data-k="new" aria-pressed="false">New account</button></div>
-      <form id="olForm" autocomplete="on">
-        <label class="ofield"><span>Username</span><input id="olUser" name="username" autocomplete="username" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"></label>
-        <label class="ofield"><span>Password</span><input id="olPass" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="6 or more characters"></label>
-        <label class="ofield" id="olMailF" hidden><span>Email <i>(optional)</i></span><input id="olMail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><small>To send you a code if you forget your password.</small></label>
-        <label class="ofield" id="olDobF" hidden><span>Date of birth</span><input id="olDob" name="bday" type="date" autocomplete="bday" min="1900-01-01"><small>Only to know if you are 18+. Nobody sees it, and it can’t be changed.</small></label>
-        <p class="oerr" id="olErr" hidden></p>
-        <button type="submit" class="ogo" id="olGo">SIGN IN</button>
+      <div class="ac-top"><img id="acFace" alt="" hidden><div><h2 id="acT">Create your account</h2><p id="acS"></p></div><span class="ac-dots" id="acDots" aria-hidden="true"><i></i><i></i></span></div>
+      <p class="ac-keep" id="acKeep" hidden></p>
+      <form id="olForm" autocomplete="on" novalidate>
+        <div class="ac-g">
+          <label class="ofield" id="olLogF" hidden><span>Email or player name</span><input id="olLog" name="username" autocomplete="username" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="you@example.com"></label>
+          <label class="ofield" id="olMailF"><span>Your email</span><input id="olMail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="you@example.com"></label>
+          <div class="ofield" id="olPassF"><label for="olPass">Password</label><span class="ac-pw"><input id="olPass" name="password" type="password" autocomplete="new-password" maxlength="72" placeholder="6 or more characters"><button type="button" id="olEye" aria-pressed="false">Show</button></span></div>
+          <div class="ofield" id="olUserF" hidden><label for="olUser">Your name in the game</label><input id="olUser" name="nickname" autocomplete="off" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"><small id="olUserN" aria-live="polite">Other players see this name.</small><span class="ac-sug" id="olSug" hidden></span></div>
+          <div class="ofield" id="olDobF" hidden role="group" aria-label="Date of birth"><span>Date of birth</span><span class="ac-dob"><select id="olDobD" aria-label="Day" autocomplete="bday-day"></select><select id="olDobM" aria-label="Month" autocomplete="bday-month"></select><select id="olDobY" aria-label="Year" autocomplete="bday-year"></select></span><small>Nobody sees it. It can’t be changed.</small></div>
+        </div>
+        <p class="oerr" id="olErr" role="alert" hidden></p>
+        <div class="ac-b"><button type="button" class="ac-back" id="olBack" hidden>Back</button><button type="submit" class="ogo" id="olGo">NEXT</button></div>
       </form>
-      <button type="button" class="olink" id="olForgot">Forgot password?</button>
       <form id="olForgotF" hidden autocomplete="off">
-        <label class="ofield"><span>Your username</span><input id="olFUser" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off"></label>
+        <label class="ofield"><span>Your email or player name</span><input id="olFUser" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off"></label>
         <button type="submit" class="ogo">EMAIL ME A CODE</button>
       </form>
       <form id="olResetF" hidden autocomplete="off">
@@ -985,6 +1005,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
         <label class="ofield"><span>New password</span><input id="olRPass" type="password" autocomplete="new-password" maxlength="72"></label>
         <button type="submit" class="ogo">SET NEW PASSWORD</button>
       </form>
+      <div class="ac-l"><button type="button" class="olink" id="olSwap">I have an account already</button><button type="button" class="olink" id="olForgot" hidden>Forgot password?</button></div>
     </div>
     <div id="olIn" hidden>
       <p class="ome">Signed in as <b id="olName"></b></p>
@@ -996,7 +1017,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
       <div id="olFrReq"></div>
       <div id="olFrList"></div>
       <p class="onote">Friends always see each other in Lagos, ride together (walk to your friend's motor and press E) and see each other inside the same building.</p>
-      <h3>Email for password reset</h3>
+      <h3>Your email</h3>
       <p class="onote" id="olMailNow"></p>
       <form id="olMailForm" class="oinline"><input id="olMail2" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" aria-label="Email"><button type="submit">SAVE</button></form>
       <h3>Change password</h3>
@@ -1036,12 +1057,12 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
       <div class="lb-fits" id="fits" role="group" aria-label="Clothes" hidden></div>
       </div>
       <section class="lb-go">
-        <label class="pname" id="profNameF" hidden><span>Your name</span><input id="profName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name, e.g. Tunde"></label>
+        <label class="pname" id="profNameF" hidden aria-hidden="true"><span>Your name</span><input id="profName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name, e.g. Tunde"></label>
         <div class="pwho" id="pwho" hidden></div>
         <div class="onl" id="onlRow" hidden>
           <button type="button" class="go-live" id="onlBtn"><span class="gl-top"><i class="dot" aria-hidden="true"></i><b>Lagos Live</b></span><small id="onlSub">Play with real people</small><span class="stripes" aria-hidden="true"></span></button>
         </div>
-        <button type="button" class="go-solo" id="soloBtn"><b>Solo Hustle</b><small id="soloSub">Just you, on this phone. No account needed.</small></button>
+        <button type="button" class="go-solo" id="haveBtn" hidden><b>Sign in</b><small>I have an account already</small></button>
         <button type="button" class="go-fs" id="fsHow" hidden>Play full screen, no address bar</button>
         <p class="go-hint" id="goHint" aria-live="polite"></p>
         <button type="button" class="enter" id="enterBtn" hidden>ENTER LAGOS</button>
@@ -1080,7 +1101,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=8572c57b9c"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=4ae60abd49"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
