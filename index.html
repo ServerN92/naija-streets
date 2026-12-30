@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="ba93b6b742">
+<meta name="ns-build" content="d2b4cb705d">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -758,11 +758,13 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
     <div class="seg" id="edSeg" hidden><button type="button" id="edBtn"></button></div>
     <p class="note" id="edNote" hidden></p>
     <div class="seg" id="qual" role="group" aria-label="Graphics quality">
+      <button type="button" data-q="auto" aria-pressed="false">Auto</button>
+      <button type="button" data-q="lite" aria-pressed="false">Lite</button>
       <button type="button" data-q="low" aria-pressed="false">Low</button>
       <button type="button" data-q="medium" aria-pressed="false">Medium</button>
       <button type="button" data-q="high" aria-pressed="false">High</button>
     </div>
-    <p class="note" id="qualNote">Low is smoothest on older phones. The game restarts to apply a change.</p>
+    <p class="note" id="qualNote">Auto picks the best picture your phone can carry, and changes it while you play. Lite is for small phones. The game restarts when you change this.</p>
     <div class="seg" id="fpsSeg" role="group" aria-label="Frame rate">
       <button type="button" data-f="30" aria-pressed="false">30 fps · cooler phone</button>
       <button type="button" data-f="60" aria-pressed="false">60 fps · smoother</button>
@@ -1032,7 +1034,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=ba93b6b742"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=d2b4cb705d"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
