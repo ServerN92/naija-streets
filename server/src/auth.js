@@ -42,7 +42,7 @@ export function checkPassText(p, name) {
 }
 export function checkEmail(e) {
   e = String(e || '').trim();
-  if (!e) return ['', null];
+  if (!e) return [null, 'Type your email.'];
   if (e.length > 120 || !/^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}$/.test(e)) return [null, 'That email does not look right.'];
   return [e.toLowerCase(), null];
 }

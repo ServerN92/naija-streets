@@ -38,6 +38,42 @@ export function createHair(A) {
   function paintOn(root, d) { root.traverse(o => { if (!o.isMesh || Array.isArray(o.material) || !/_head_\d+$/.test(o.material.name || '')) return; const m0 = o.material.toneOf || o.material;
       d.on = d.on || new Map(); let m = d.on.get(m0); if (!m) { m = m0.clone(); m.map = d.mat.map; m.emissiveMap = d.mat.map; if (d.mat.roughnessMap) m.roughnessMap = d.mat.roughnessMap; m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; d.on.set(m0, m); if (A.skin) A.skin(null, m, m0); }
       o.userData.bareMat = m0; o.material = m; }); if (A.skin) A.skin(root, null); }
+  // a woman's style and the dark cap under it, made to agree with her head (worked out once for each person and style):
+  // where the cap would come through the hair, the hair is lifted a little, smoothly; the cap keeps only what lies under the hair, so no dark band shows on her forehead or neck
+  const FIT = new Map(), GAP = .0045, ROOT = { bone_blonde: 0x6b4a1c, bone_wine: 0x2a060c, bob_brown: 0x3a2010, bob_red: 0x6a1a10, pixie_blue: 0x0c1c4c, knotless: 0x2c180a };
+  // how solid the hair's picture is at a place (many styles are see-through at the front, where the strands end)
+  function solid(d) { if (d.solid !== undefined) return d.solid; d.solid = null; const I = d.mat.map && d.mat.map.image, N = 128; if (I && d.geo.attributes.uv) try { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(I, 0, 0, N, N); const D = g.getImageData(0, 0, N, N).data, fl = d.mat.map.flipY, w = v => Math.min(N - 1, Math.floor((v - Math.floor(v)) * N)); d.solid = (u, v) => D[(w(fl ? 1 - v : v) * N + w(u)) * 4 + 3] > 87; } catch (e) { d.solid = null; } return d.solid; }
+  function seat(key, d0, fit, cap, whole) {
+    if (FIT.has(key)) return FIT.get(key); const hair = d0.geo, HU = hair.attributes.uv, see = solid(d0);
+    const HP = hair.attributes.position, HN = HP.count, HI = hair.index, CP = cap.attributes.position, CN = CP.count, CI = cap.index, k = fit.k, h = new Float32Array(HN * 3);
+    cap.computeBoundingBox(); const b = cap.boundingBox, cx = (b.min.x + b.max.x) / 2, cy = b.min.y * .4 + b.max.y * .6, cz = (b.min.z + b.max.z) / 2;   // the middle of her head
+    for (let i = 0; i < HN; i++) { h[i * 3] = HP.getX(i) * k + fit.a[0] - cx; h[i * 3 + 1] = HP.getY(i) * k + fit.a[2] - cy; h[i * 3 + 2] = HP.getZ(i) * k - fit.a[1] - cz; }
+    // the hair's triangles, sorted by the direction they lie in, seen from the middle of the head
+    const U = 40, V = 20, cell = Array.from({ length: U * V }, () => []), T = HI ? HI.count : HN, at = i => (HI ? HI.getX(i) : i) * 3, uOf = (x, z) => (Math.atan2(x, z) / Math.PI + 1) / 2 * U, vOf = (x, y, z) => Math.acos(Math.max(-1, Math.min(1, y / (Math.hypot(x, y, z) || 1)))) / Math.PI * V;
+    for (let t = 0; t < T; t += 3) { const q = [at(t), at(t + 1), at(t + 2)], u = q.map(j => uOf(h[j], h[j + 2])), v = q.map(j => vOf(h[j], h[j + 1], h[j + 2])); let u0 = Math.min(...u), u1 = Math.max(...u); const v0 = Math.max(0, Math.floor(Math.min(...v) - .3)), v1 = Math.min(V - 1, Math.floor(Math.max(...v) + .3)), all = u1 - u0 > U / 2 || v0 === 0;
+      if (all) { u0 = 0; u1 = U - 1; } else { u0 = Math.floor(u0 - .2); u1 = Math.floor(u1 + .2); }
+      for (let y = v0; y <= v1; y++) for (let x = u0; x <= u1; x++) cell[y * U + (x + U) % U].push(q); }
+    let full = false;   // (is there solid hair in the direction last looked at)
+    const far = (x, y, z) => { let best = 0; full = false; for (const [a, c, d] of cell[Math.min(V - 1, Math.floor(vOf(x, y, z))) * U + Math.min(U - 1, Math.floor(uOf(x, z)))]) {   // how far out the hair is in this direction (0: no hair there)
+      const ax = h[a], ay = h[a + 1], az = h[a + 2], e1x = h[c] - ax, e1y = h[c + 1] - ay, e1z = h[c + 2] - az, e2x = h[d] - ax, e2y = h[d + 1] - ay, e2z = h[d + 2] - az;
+      const px = y * e2z - z * e2y, py = z * e2x - x * e2z, pz = x * e2y - y * e2x, det = e1x * px + e1y * py + e1z * pz; if (Math.abs(det) < 1e-12) continue;
+      const u = -(ax * px + ay * py + az * pz) / det; if (u < 0 || u > 1) continue; const qx = -(ay * e1z - az * e1y), qy = -(az * e1x - ax * e1z), qz = -(ax * e1y - ay * e1x), v = (x * qx + y * qy + z * qz) / det; if (v < 0 || u + v > 1) continue;
+      const t = (e2x * qx + e2y * qy + e2z * qz) / det; if (t <= 0) continue; if (t > best) best = t; if (!full) { const i = a / 3, j = c / 3, m = d / 3, w = 1 - u - v; full = !see || see(HU.getX(i) * w + HU.getX(j) * u + HU.getX(m) * v, HU.getY(i) * w + HU.getY(j) * u + HU.getY(m) * v); } } return best; };
+    // the cap's corners (joined where they are the same place) and the middle of its faces, against the hair
+    const c = new Float32Array(CN * 3), id = new Map(), same = new Int32Array(CN), cover = [], low = [];
+    const check = (x, y, z) => { const r = Math.hypot(x, y, z), f = far(x / r, y / r, z / r); if (f > 0 && f < r + GAP) low.push([x / r, y / r, z / r, Math.min(.03, r + GAP - f)]); return full; };
+    for (let i = 0; i < CN; i++) { const x = c[i * 3] = CP.getX(i) - cx, y = c[i * 3 + 1] = CP.getY(i) - cy, z = c[i * 3 + 2] = CP.getZ(i) - cz, w = `${Math.round(x * 4e3)},${Math.round(y * 4e3)},${Math.round(z * 4e3)}`; if (!id.has(w)) id.set(w, i); same[i] = id.get(w); cover[i] = same[i] === i ? check(x, y, z) : cover[same[i]]; }
+    const M = CI ? CI.count : CN, ci = i => (CI ? CI.getX(i) : i), edge = new Map(), next = new Map();
+    for (let t = 0; t < M; t += 3) { const q = [ci(t), ci(t + 1), ci(t + 2)]; check((c[q[0] * 3] + c[q[1] * 3] + c[q[2] * 3]) / 3, (c[q[0] * 3 + 1] + c[q[1] * 3 + 1] + c[q[2] * 3 + 1]) / 3, (c[q[0] * 3 + 2] + c[q[1] * 3 + 2] + c[q[2] * 3 + 2]) / 3);
+      for (let e = 0; e < 3; e++) { const a = same[q[e]], d = same[q[(e + 1) % 3]], w = a < d ? a + '_' + d : d + '_' + a; edge.set(w, (edge.get(w) || 0) + 1); for (const [m, o] of [[a, d], [d, a]]) { if (!next.has(m)) next.set(m, []); next.get(m).push(o); } } }
+    const out = new Set(), go = []; for (const [w, m] of edge) if (m === 1) for (const i of w.split('_')) if (!cover[+i] && !out.has(+i)) { out.add(+i); go.push(+i); }   // bare from the cap's rim inwards; a bare spot in the middle of the hair keeps its cap (and locs keep it all: their partings are open)
+    while (go.length) for (const j of next.get(go.pop()) || []) if (!cover[j] && !out.has(j)) { out.add(j); go.push(j); }
+    const keep = []; for (let t = 0; t < M; t += 3) { const q = [ci(t), ci(t + 1), ci(t + 2)]; if (whole || !q.some(i => out.has(same[i]))) keep.push(...q); }
+    let geo = null; if (low.length) { geo = hair.clone(); const P = geo.attributes.position, C0 = Math.cos(.16), C1 = Math.cos(.55);
+      for (let i = 0; i < HN; i++) { const x = h[i * 3], y = h[i * 3 + 1], z = h[i * 3 + 2], r = Math.hypot(x, y, z) || 1; let up = 0; for (const L of low) { const d = (x * L[0] + y * L[1] + z * L[2]) / r; if (d <= C1) continue; let w = d >= C0 ? 1 : (d - C1) / (C0 - C1); w = w * w * (3 - 2 * w) * L[3]; if (w > up) up = w; }
+        if (up) { const f = up / r / k; P.setXYZ(i, HP.getX(i) + x * f, HP.getY(i) + y * f, HP.getZ(i) + z * f); } } P.needsUpdate = true; }
+    const under = cap.clone(); under.setIndex(keep); const R = { hair: geo || hair, cap: keep.length ? under : null, low: low.length }; FIT.set(key, R); return R;
+  }
   // one hair mesh, skinned to the person's Head bone (and Spine2 below the neck for long hair)
   function bindOn(root, body, d, fit, long, neck, hairList) {
     const geo = d.geo.clone(), P = geo.attributes.position, n = P.count, k = fit.k, ax = fit.a[0], ay = fit.a[2], az = -fit.a[1];   // Blender x,y,z -> game x,z,-y
@@ -72,12 +108,13 @@ export function createHair(A) {
     if (!body) return false;
     const fit = H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid] ? { k: 1, a: [0, 0, 0] } : s.fits[pid];
     if (d.paint) { paintOn(root, d); return true; }
-    bindOn(root, body, d, fit, !!s.long, per.neck, hairList);
-    // a woman with no hair of her own showing (a gele or scarf person) gets her own dark low cut under a style, so no scalp shows between the strands
-    const base = H.J.caps && H.J.caps.lowcut && H.J.caps.lowcut[pid];
-    let scalp = false; root.traverse(o => { if (/^scalp/.test(o.name) && !o.userData.hairx) scalp = true; });
-    if (!root.userData.male && !cap && base && !scalp) { let b; try { b = await glb(`hair_lowcut_${pid}`); } catch (e) { b = null; }
-      if (b && root.userData.hair === style) bindOn(root, body, b, { k: 1, a: [0, 0, 0] }, false, per.neck, hairList); }
+    // a woman gets her own dark low cut under a style, so no skin shows between the strands: only the part under the hair, in the hair's own dark
+    let under = null; if (!root.userData.male && !cap && H.J.caps && H.J.caps.lowcut && H.J.caps.lowcut[pid]) { try { under = await glb(`hair_lowcut_${pid}`); } catch (e) { under = null; } if (root.userData.hair !== style) return false; }
+    if (!under) { bindOn(root, body, d, fit, !!s.long, per.neck, hairList); return true; }
+    let q = null; try { q = seat(pid + '~' + s.id, d, fit, under.geo, s.id === 'locs'); } catch (e) { console.warn('hair fit', e); q = { hair: d.geo, cap: under.geo }; }
+    own(root, false, true);   // (the whole cap she came with goes: the trimmed one takes its place)
+    bindOn(root, body, { geo: q.hair, mat: d.mat }, fit, !!s.long, per.neck, hairList);
+    if (q.cap) { if (ROOT[s.id] != null && !d.root) { d.root = under.mat.clone(); d.root.color.setHex(ROOT[s.id]); d.root.emissive.copy(d.root.color); } bindOn(root, body, { geo: q.cap, mat: d.root || under.mat }, { k: 1, a: [0, 0, 0] }, false, per.neck, hairList); }
     return true;
   }
   // ---- beards: made on that man's own face (hair/beard_<style>_<pid>.glb: a soft painted ground and the hairs), over a clean-shaven skin.

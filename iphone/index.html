@@ -24,13 +24,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="fd597205bc">
+<meta name="ns-build" content="c68a61164c">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=fd597205bc">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=c68a61164c">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -155,7 +155,7 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .go-solo:hover{border-color:rgba(247,239,223,.55)}
 .go-solo b{font-family:var(--fd);font-weight:400;font-size:18px;line-height:1.05}
 .go-solo small{font-size:13.5px;font-weight:600;color:var(--muted)}
-.go-solo.warn{border-color:var(--rust)}.go-solo.warn small{color:#ffb4a6}
+.go-solo[hidden]{display:none}
 .go-hint{margin:0;min-height:1.2em;color:var(--danfo);font-size:14px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.lb-street,.lb-street::before,.lb-street::after{animation:none}.go-live .dot{animation:none}.ppc img{transition:none}}
 /* a phone held upright: you on the stand on top, the choices under, the two ways to play at the bottom */
@@ -191,6 +191,9 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 #gMark b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F2B705;color:#12151c}#gMark b svg{width:16px;height:16px}
 #gMark span{white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
 #gMark i{color:#F2B705;order:2;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}#gMark i svg{width:13px;height:9px}
+#wayTurn{position:fixed;left:50%;top:calc(9px + var(--st) + var(--gt,0px));transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;align-items:center;gap:9px;padding:4px 15px 4px 4px;border-radius:999px;background:rgba(16,19,26,.82);box-shadow:0 4px 14px rgba(0,0,0,.3);color:#fff7e6;font:700 16px/1.1 "Barlow Semi Condensed",system-ui,sans-serif;white-space:nowrap;--wc:#22c55e}
+#wayTurn[hidden]{display:none}body.touchui #wayTurn{top:calc(121px + var(--st));padding:3px 13px 3px 3px;font-size:15px}body.wayon .toast:not(.carecard):not(.romcard){top:calc(56px + var(--st) + var(--gt,0px))}@media (orientation:landscape){body.touchui #wayTurn{top:calc(8px + var(--st) + var(--gt,0px))}body.touchui.wayon .toast:not(.carecard):not(.romcard){top:calc(49px + var(--st) + var(--gt,0px))}}body.touchui #wayTurn b{width:29px;height:29px}body.touchui #wayTurn b svg{width:21px;height:21px}#wayTurn b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wc);color:#fff}#wayTurn b svg{width:24px;height:24px}#wayTurn em{font-style:normal}#wayTurn i{display:none}
+#wayTurn.near b{animation:wtp .8s ease-in-out infinite alternate}@keyframes wtp{to{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){#wayTurn.near b{animation:none}}
 #gMark.out i{order:0}#gMark.out i svg{width:16px;height:11px}
 .hud > *{z-index:3}
 .tl{position:absolute;left:calc(18px + var(--sl));top:calc(14px + var(--st));display:flex;flex-direction:column;gap:2px;max-width:46vw}
@@ -325,7 +328,7 @@ body.touchui .ward .kb{display:none}
 .fbbtns [data-k=sprint]{right:12px;bottom:106px;width:66px;height:66px}.fbbtns [data-k=tackle]{right:96px;bottom:92px;width:70px;height:70px;font-size:10.5px}.fbbtns [data-k=cam]{right:170px;bottom:128px;width:44px;height:44px;font-size:18px}
 .fbkeys{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:8px;background:rgba(8,10,14,.6);color:#e7e9ee;font:600 12px system-ui;white-space:nowrap}.fbkeys[hidden]{display:none}
 body.fbon .toast{top:calc(54px + var(--st))}
-body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
+body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #wayTurn,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
 .racehud .rp b{font-size:30px;color:#ffd54a}.racehud .rp span{opacity:.7;margin-left:2px}.racehud .rt{display:flex;flex-direction:column;gap:1px;font-size:13px}.racehud .rt div:first-child{color:#ffd54a}
 .racehud .rw{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;padding:6px 14px;border-radius:8px;background:#c0281e;font-size:18px;white-space:nowrap}
 .rkset{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.rkset img{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}.rkset b{display:block;font-size:17px}.rkset small{opacity:.8}
@@ -589,6 +592,20 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 .opanel{position:fixed;inset:0;z-index:56;display:grid;place-items:center;background:rgba(6,7,9,.6);padding:calc(10px + var(--st)) calc(12px + var(--sr)) calc(10px + var(--sb)) calc(12px + var(--sl));pointer-events:auto}
 .obox{position:relative;width:min(380px,100%);box-sizing:border-box;max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;background:rgba(12,14,18,.96);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
 .obox h2{font-family:var(--fd);font-weight:400;font-size:17px;margin:0 40px 4px 0;color:var(--danfo)}
+.obox.ac{width:min(620px,100%)}.obox.ac h2{font-size:21px;line-height:1.1;margin:0}
+.ac-top{display:flex;align-items:center;gap:12px;padding-right:44px}.ac-top>div{flex:1;min-width:0}.ac-top p{margin:3px 0 0;color:var(--muted);font-size:14px;font-weight:600}.ac-top img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--danfo)}.ac-top img[hidden]{display:none}
+.ac-dots{flex:none;display:flex;gap:6px}.ac-dots[hidden]{display:none}.ac-dots i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.ac-dots i.on{background:var(--danfo)}
+.ac-keep{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(47,209,126,.13);color:#9af0bb;font-size:14px;font-weight:600}
+.ac-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}.ac-g>[hidden]{display:none}.ac-g.one{grid-template-columns:1fr}
+.ac-pw{position:relative;display:block}.ac-pw input{padding-right:70px}.ac-pw button{position:absolute;right:3px;top:3px;bottom:3px;min-width:60px;background:none;border:none;color:var(--danfo);font:inherit;font-weight:700}
+.ac-dob{display:grid;grid-template-columns:1fr 1.25fr 1.2fr;gap:6px}.obox select{font:inherit;font-size:17px;color:var(--cream);background:#15181f;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:0 6px;min-height:46px;width:100%;min-width:0;box-sizing:border-box}.obox select:focus{outline:2px solid var(--danfo);outline-offset:1px}
+.ofield small.good{color:#7ee2a0;font-weight:700}.ofield small.bad{color:#ff9b8a;font-weight:700}
+.ac-sug{display:flex;flex-wrap:wrap;gap:6px}.ac-sug[hidden]{display:none}.ac-sug button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,183,5,.5);background:rgba(242,183,5,.1);color:var(--danfo);font:inherit;font-size:14px;font-weight:700}
+.ac-b{display:flex;gap:10px}.ac-b .ogo{flex:1}.ac-back{min-height:50px;padding:0 20px;border-radius:10px;border:none;background:rgba(255,255,255,.1);color:var(--cream);font:inherit;font-weight:700}.ac-back[hidden]{display:none}
+.ac-l{display:flex;justify-content:space-between;gap:12px}.ac-l .olink{padding:6px 0 0;color:var(--cream)}.olink[hidden]{display:none}
+@media (max-aspect-ratio:4/5){.ac-g{grid-template-columns:1fr}}
+@media (max-height:520px) and (min-aspect-ratio:4/5){.obox.ac{padding:10px 16px 8px}.ac-top img{width:40px;height:40px}.obox.ac h2{font-size:18px}.ac-top p{font-size:13px;margin-top:1px}.obox.ac form{margin-top:8px;gap:8px}.ac-keep{margin-top:6px;padding:5px 10px;font-size:13px}.obox.ac input,.obox select{min-height:42px;padding-top:6px;padding-bottom:6px}.obox.ac .ogo,.ac-back{min-height:44px;padding-top:8px;padding-bottom:8px}.ac-l .olink{padding:2px 0 0;min-height:36px}.ac-sug{flex-wrap:nowrap}.ac-sug button{min-height:34px;padding:0 10px;font-size:13px;white-space:nowrap}.ac-sug button:nth-child(n+3){display:none}.ofield small{line-height:1.15}}
+@media (max-height:340px) and (min-aspect-ratio:4/5){.lb-go{align-self:start;gap:7px}.go-live{padding:8px 14px 18px}.go-live b{font-size:19px;white-space:nowrap}.go-solo{padding:6px 14px}.go-fs{min-height:36px;padding:4px}}
 .obox h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 .oclose{position:absolute;right:8px;top:8px;width:44px;height:44px;background:none;border:none;color:var(--cream);font-size:20px}
 .ostat{margin:0 0 12px;color:#7ee2a0;font-weight:700;font-size:14px}
@@ -668,10 +685,54 @@ body.touchui .me:not(.open) .care{position:absolute;left:calc(100% + 6px);top:50
 body.touchui .me:not(.open) .cb{display:block}body.touchui .me:not(.open) .cb .g{box-shadow:0 1px 5px rgba(0,0,0,.5)}
 body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
 @media (max-width:480px){body.touchui .me.open{margin-top:20px;z-index:2}body.touchui .me.open .meb{width:178px}body.touchui .stars{font-size:14px;letter-spacing:1px}body.touchui .hunt{font-size:10px;padding:4px 6px}body.touchui .vitals2{gap:5px}}
+/* ---- phones: every item has its own place. Top left: you. Top right: map, phone, bag, more. Top middle: messages only. Bottom right: thumb buttons. ---- */
+#moreBtn{display:none}
+.bartip{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(8,10,14,.72);color:#fff;text-align:center;touch-action:pan-y}.bartip[hidden]{display:none}
+.bartip div{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:420px;touch-action:pan-y}.bartip svg{width:54px;height:54px;fill:none;stroke:var(--danfo);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:barUp 1.3s ease-in-out infinite}@keyframes barUp{0%{transform:translateY(16px);opacity:.2}60%,100%{transform:translateY(-8px);opacity:1}}
+.bartip b{font-size:22px}.bartip span{font-size:15px;color:#e9e1d0}.bartip p{display:flex;gap:10px;margin:10px 0 0}.bartip button{font:700 15px var(--fb);min-height:44px;padding:0 18px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff}#barHome{background:var(--danfo);color:var(--ink)}
+html.tall{height:auto;overflow-y:auto}html.tall body{height:calc(100vh + 420px);overflow:visible}html.swipe,html.swipe body{touch-action:pan-y}
+body.touchui{--u:64px;--mw:78px}
+body.touchui .tl{top:calc(10px + var(--st));left:calc(14px + var(--sl));gap:0}
+body.touchui .tl .me{order:0;margin-top:0;align-self:flex-start}body.touchui .tl .vitals2{order:1}
+body.touchui .loc{order:2;max-height:0;opacity:0;transition:opacity .4s,max-height .4s;margin-top:0;font-size:12.5px}body.touchui .loc.on{max-height:18px;opacity:.95;margin-top:5px}
+body.touchui .vitals2 .onlN{display:none}body.touchui.more .vitals2 .onlN{display:inline}
+body.touchui #moreBtn{display:grid}body.touchui .tr #frBtn,body.touchui .tr #chatBtn,body.touchui .tr #setBtn{display:none}
+body.touchui.more .tr #frBtn:not([hidden]),body.touchui.more .tr #chatBtn:not([hidden]),body.touchui.more .tr #setBtn{display:grid;position:absolute;width:44px;height:44px;background:rgba(14,17,22,.92)}
+body.touchui.more #clock{visibility:hidden}
+#moreBtn{position:relative}.tr:has(#frBtn:not([hidden]) em:not([hidden]),#chatBtn:not([hidden]) em:not([hidden])) #moreBtn::after{content:'';position:absolute;right:1px;top:1px;width:12px;height:12px;border-radius:50%;background:#e5484d;border:2px solid #fff;box-sizing:border-box}
+body.touchui .iconbtn{width:44px;height:44px}
+body.touchui #mmWrap,body.touchui.vit #mmWrap{left:auto;right:calc(14px + var(--sr));top:calc(10px + var(--st));width:var(--mw);height:var(--mw)}
+body.touchui #clock{position:absolute;right:0;top:49px;padding:0;gap:4px;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 4px rgba(0,0,0,.9)}body.touchui #clock .w{display:none}body.touchui #clock .t{font-size:13px}body.touchui #clock svg{width:16px;height:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+body.touchui #bagBtn{width:44px;height:44px;border-radius:12px}body.touchui #bagBtn svg{width:37px;height:37px}body.touchui #bagBtn u{display:none}
+body.touchui .prompt kbd{width:30px;height:30px;box-sizing:border-box;padding:0;font-size:0;border-radius:50%;background:var(--danfo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312151c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 13V5.500a1.700 1.700 0 0 1 3.400 0V11l4.600.9a2.200 2.200 0 0 1 1.800 2.400l-.5 3.700a3.500 3.500 0 0 1-3.500 3h-2.600a4 4 0 0 1-3.200-1.600L5.500 15c-.9-1.300.8-2.700 1.900-1.600z'/%3E%3C/svg%3E") center/20px no-repeat}
+body.touchui .prompt{font-size:16.5px;border-radius:999px;padding:6px 18px 6px 7px;gap:9px}
+body.touchui .tbtns{grid-template-columns:repeat(3,var(--u));grid-template-rows:repeat(3,var(--u));right:calc(14px + var(--sr))}
+body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:calc(var(--u) * var(--bs))}body.touchui .tbtns .tbig{width:calc(var(--u) * 1.19 * var(--bs));height:calc(var(--u) * 1.19 * var(--bs))}
+#tGrab,#tJump,#tCrouch,#tPunch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}#tGrab[hidden],#tJump[hidden],#tCrouch[hidden],#tPunch[hidden]{display:none}#tCrouch.on,#tGrab.on{color:var(--ink);text-shadow:none}
+#tGrab svg,#tJump svg,#tCrouch svg,#tPunch svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#tGrab .lbl,#tJump .lbl,#tCrouch .lbl,#tPunch .lbl{font-size:9.5px;line-height:1;letter-spacing:.04em;pointer-events:none}
+@media (orientation:landscape){
+  body.touchui .tr{right:calc(22px + var(--mw) + var(--sr));top:calc(10px + var(--st))}body.touchui #phoneBtn{margin-left:52px}body.touchui #bagBtn{right:calc(74px + var(--mw) + var(--sr));top:calc(10px + var(--st))}
+  
+  body.touchui.more .tr #setBtn{right:0;top:50px}body.touchui.more .tr #chatBtn{right:52px;top:50px}body.touchui.more .tr #frBtn{right:104px;top:50px}
+  body.touchui .toast{left:calc((100vw + 196px + var(--sl) - 188px - var(--mw) - var(--sr)) / 2);max-width:calc(100vw - 426px - var(--mw) + 24px - var(--sl) - var(--sr))}
+}
+@media (orientation:landscape) and (max-height:340px){ body.touchui{--u:54px;--mw:72px}body.touchui .tbtns{gap:8px;bottom:calc(8px + var(--sb) / 2)}body.touchui .prompt{bottom:calc(8px + var(--sb) / 2);min-height:42px} }
+@media (orientation:portrait){
+  body.touchui .tr{right:calc(22px + var(--mw) + var(--sr));top:calc(10px + var(--st))}body.touchui #phoneBtn{position:absolute;right:-82px;top:calc(var(--mw) + 10px)}body.touchui #bagBtn{right:calc(16px + var(--sr));top:calc(72px + var(--mw) + var(--st))}
+  
+  body.touchui.more .tr #setBtn{right:0;top:50px}body.touchui.more .tr #chatBtn{right:0;top:102px}body.touchui.more .tr #frBtn{right:0;top:154px}
+  body.touchui .toast{left:14px;right:76px;top:calc(152px + var(--st));max-width:none;width:fit-content;margin:0;transform:translateX(-120%)}body.touchui.wayon .toast:not(.carecard):not(.romcard){top:calc(160px + var(--st))}body.touchui .toast.show{transform:none}body.touchui .toast.out{transform:translateX(-120%)}
+}
+@media (orientation:portrait){body.touchui .vitals2{flex-wrap:wrap;max-width:224px;row-gap:5px}}body.touchui .weap{font-size:12.5px;min-height:30px;padding:4px 11px;white-space:nowrap}body.touchui .stars:not([hidden]){background:rgba(14,17,22,.6);border-radius:999px;padding:2px 8px}
+@media (orientation:portrait){body.touchui:is(.drvpad,.drvwheel) .prompt{bottom:calc(208px + var(--sb))}}
+@media (max-height:340px){#tGas:not(.free){height:calc(82px * var(--bs));bottom:86px}#tRev:not(.free){height:calc(62px * var(--bs));bottom:14px}body.drvround #tGas:not(.free),body.drvround #tRev:not(.free){width:calc(62px * var(--bs));height:calc(62px * var(--bs))}}
+/* a goal you already read: only its picture and how far you are; one tap opens it again */
+.goal.mini{padding:3px;border-radius:50%;background:rgba(12,15,20,.66);gap:0;box-shadow:0 2px 10px rgba(0,0,0,.3)}.goal.mini .gx,.goal.mini .go,.goal.mini .gb{display:none}.goal.mini .gi{width:34px;height:34px;background:radial-gradient(circle,#11151b 0 14px,transparent 14.5px),conic-gradient(#2fd47c calc(var(--gp,0)*1%),rgba(255,255,255,.2) 0);color:#7ff0ae}.goal.mini .gi svg{width:19px;height:19px}.goal.mini::before{content:'';position:absolute;inset:-6px}
 </style>
 </head>
 <body>
 <div id="view"></div>
+<div class="bartip" id="barTip" hidden role="dialog" aria-label="Hide the browser bar"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><b>Swipe up to hide the bar</b><span>One swipe up anywhere, and the game gets the whole screen.</span><p><button type="button" id="barHome">Full screen for good</button><button type="button" id="barNo">Play like this</button></p></div></div>
 <div id="fade"></div>
 <div id="big" class="big" hidden></div>
 <div id="rkUp" class="rkup" role="status" hidden></div>
@@ -703,6 +764,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
     <div class="foe" id="foe" hidden><span id="foeName">AREA BOY</span><div class="hpbar"><i id="foeFill"></i></div></div></div>
   <div class="tr">
     <div class="chip" id="clock" aria-live="off"><svg id="wIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="t" id="clockT">--:--</span><span class="w" id="clockW"></span></div>
+    <button type="button" class="iconbtn" id="moreBtn" aria-label="More: friends, chat, settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
     <button type="button" class="iconbtn" id="frBtn" aria-label="Friends" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.6.1 4.3 1.6 4.9 4.3"/></svg><em hidden></em></button>
     <button type="button" class="iconbtn" id="chatBtn" aria-label="Chat with players" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
     <button type="button" class="iconbtn" id="phoneBtn" aria-label="Your phone" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></button>
@@ -851,7 +913,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
         <dt>G</dt><dd>Slam the man you are fighting down, or carry someone</dd>
         <dt>H</dt><dd>Horn</dd>
         <dt>B</dt><dd>Your bag: cash in your hand, spray it, give it, and the things you carry</dd>
-        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (OYA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
+        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (NAIJA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
         <dt>1–6 · Tab</dt><dd>Fists, baton, katana, AK-47, grenade, petrol bomb (from Oga Shege)</dd>
         <dt>Right mouse / K</dt><dd>Aim the AK or a throw (left mouse or J fires or throws, R reloads)</dd>
         <dt>G with a weapon</dt><dd>Rob the person in front of you</dd>
@@ -918,22 +980,25 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
 <div class="opanel" id="onlinePanel" hidden role="dialog" aria-modal="true" aria-label="Naija Streets online">
   <div class="obox">
     <button type="button" class="oclose" id="olClose" aria-label="Close">✕</button>
-    <h2>NAIJA STREETS ONLINE</h2>
+    <h2 id="olH">NAIJA STREETS ONLINE</h2>
     <p class="ostat" id="olStat">Connecting to Lagos…</p>
     <div class="okick" id="olKick" hidden><span>You signed in on another phone or tab.</span><button type="button" id="olKickGo">Play here instead</button></div>
     <div id="olGuest">
-      <div class="seg" id="olTabs" role="group" aria-label="Sign in or make an account"><button type="button" data-k="in" aria-pressed="true">Sign in</button><button type="button" data-k="new" aria-pressed="false">New account</button></div>
-      <form id="olForm" autocomplete="on">
-        <label class="ofield"><span>Username</span><input id="olUser" name="username" autocomplete="username" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"></label>
-        <label class="ofield"><span>Password</span><input id="olPass" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="6 or more characters"></label>
-        <label class="ofield" id="olMailF" hidden><span>Email <i>(optional)</i></span><input id="olMail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><small>Only used to send you a code if you forget your password.</small></label>
-        <label class="ofield" id="olDobF" hidden><span>Date of birth</span><input id="olDob" name="bday" type="date" autocomplete="bday" min="1900-01-01"><small>Only to know if you are 18+. Nobody sees it, and it can’t be changed.</small></label>
-        <p class="oerr" id="olErr" hidden></p>
-        <button type="submit" class="ogo" id="olGo">SIGN IN</button>
+      <div class="ac-top"><img id="acFace" alt="" hidden><div><h2 id="acT">Create your account</h2><p id="acS"></p></div><span class="ac-dots" id="acDots" aria-hidden="true"><i></i><i></i></span></div>
+      <p class="ac-keep" id="acKeep" hidden></p>
+      <form id="olForm" autocomplete="on" novalidate>
+        <div class="ac-g">
+          <label class="ofield" id="olLogF" hidden><span>Email or player name</span><input id="olLog" name="username" autocomplete="username" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="you@example.com"></label>
+          <label class="ofield" id="olMailF"><span>Your email</span><input id="olMail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="you@example.com"></label>
+          <div class="ofield" id="olPassF"><label for="olPass">Password</label><span class="ac-pw"><input id="olPass" name="password" type="password" autocomplete="new-password" maxlength="72" placeholder="6 or more characters"><button type="button" id="olEye" aria-pressed="false">Show</button></span></div>
+          <div class="ofield" id="olUserF" hidden><label for="olUser">Your name in the game</label><input id="olUser" name="nickname" autocomplete="off" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"><small id="olUserN" aria-live="polite">Other players see this name.</small><span class="ac-sug" id="olSug" hidden></span></div>
+          <div class="ofield" id="olDobF" hidden role="group" aria-label="Date of birth"><span>Date of birth</span><span class="ac-dob"><select id="olDobD" aria-label="Day" autocomplete="bday-day"></select><select id="olDobM" aria-label="Month" autocomplete="bday-month"></select><select id="olDobY" aria-label="Year" autocomplete="bday-year"></select></span><small>Nobody sees it. It can’t be changed.</small></div>
+        </div>
+        <p class="oerr" id="olErr" role="alert" hidden></p>
+        <div class="ac-b"><button type="button" class="ac-back" id="olBack" hidden>Back</button><button type="submit" class="ogo" id="olGo">NEXT</button></div>
       </form>
-      <button type="button" class="olink" id="olForgot">Forgot password?</button>
       <form id="olForgotF" hidden autocomplete="off">
-        <label class="ofield"><span>Your username</span><input id="olFUser" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off"></label>
+        <label class="ofield"><span>Your email or player name</span><input id="olFUser" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off"></label>
         <button type="submit" class="ogo">EMAIL ME A CODE</button>
       </form>
       <form id="olResetF" hidden autocomplete="off">
@@ -941,6 +1006,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
         <label class="ofield"><span>New password</span><input id="olRPass" type="password" autocomplete="new-password" maxlength="72"></label>
         <button type="submit" class="ogo">SET NEW PASSWORD</button>
       </form>
+      <div class="ac-l"><button type="button" class="olink" id="olSwap">I have an account already</button><button type="button" class="olink" id="olForgot" hidden>Forgot password?</button></div>
     </div>
     <div id="olIn" hidden>
       <p class="ome">Signed in as <b id="olName"></b></p>
@@ -952,7 +1018,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
       <div id="olFrReq"></div>
       <div id="olFrList"></div>
       <p class="onote">Friends always see each other in Lagos, ride together (walk to your friend's motor and press E) and see each other inside the same building.</p>
-      <h3>Email for password reset</h3>
+      <h3>Your email</h3>
       <p class="onote" id="olMailNow"></p>
       <form id="olMailForm" class="oinline"><input id="olMail2" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" aria-label="Email"><button type="submit">SAVE</button></form>
       <h3>Change password</h3>
@@ -992,12 +1058,12 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
       <div class="lb-fits" id="fits" role="group" aria-label="Clothes" hidden></div>
       </div>
       <section class="lb-go">
-        <label class="pname" id="profNameF" hidden><span>Your name</span><input id="profName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name, e.g. Tunde"></label>
+        <label class="pname" id="profNameF" hidden aria-hidden="true"><span>Your name</span><input id="profName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name, e.g. Tunde"></label>
         <div class="pwho" id="pwho" hidden></div>
         <div class="onl" id="onlRow" hidden>
           <button type="button" class="go-live" id="onlBtn"><span class="gl-top"><i class="dot" aria-hidden="true"></i><b>Lagos Live</b></span><small id="onlSub">Play with real people</small><span class="stripes" aria-hidden="true"></span></button>
         </div>
-        <button type="button" class="go-solo" id="soloBtn"><b>Solo Hustle</b><small id="soloSub">Just you, on this phone. No account needed.</small></button>
+        <button type="button" class="go-solo" id="haveBtn" hidden><b>Sign in</b><small>I have an account already</small></button>
         <button type="button" class="go-fs" id="fsHow" hidden>Play full screen, no address bar</button>
         <p class="go-hint" id="goHint" aria-live="polite"></p>
         <button type="button" class="enter" id="enterBtn" hidden>ENTER LAGOS</button>
@@ -1007,7 +1073,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=fd597205bc"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=c68a61164c"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1037,7 +1103,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=fd597205bc"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=c68a61164c"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

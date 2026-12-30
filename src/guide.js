@@ -72,7 +72,7 @@ const TIPS = [
   { id: 'camera', ic: 'camera', ctx: 'cam', at: '[data-g=shutter]', t: 'Camera', k: 'Click the big circle or press [Enter] to snap. [Esc] closes.', m: 'Tap the big circle to snap. SELFIE shows your face.' },
   { id: 'gist', ic: 'phone', ctx: 'phone', at: '[data-g=gisttabs]', t: 'Gist', k: 'See what people post. Tap + to post your own photo.' },
   { id: 'phone', ic: 'phone', ctx: 'phone', when: s => s.phoneHome && !s.pointing, at: '.iph-ask', t: 'Your phone', k: 'Tap any app to open it. Not sure what it does? Tap here.' },
-  { id: 'map', ic: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'Click a place, then SET GPS. A line on the road takes you there.', m: 'Tap a place, then SET GPS. A line on the road takes you there.' },
+  { id: 'map', ic: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'Click a place, then SET GPS. Arrows on the road take you there.', m: 'Tap a place, then SET GPS. Arrows on the road take you there.' },
   { id: 'jail', ic: 'shield', ctx: 'play', when: s => s.jail, at: '#jailBox', t: 'Police cell', k: 'Wait for the time to finish. Next time, run before they catch you!' },
   { id: 'fight', ic: 'fist', ctx: 'play', when: s => s.foe, atM: '#tPunch', t: 'Fight!', k: '[J] punch, [K] kick, [L] dodge, [G] slam him down.', m: 'Tap {ATTACK} again and again. {JUMP} dodges, {GRAB} slams him down.' },
   { id: 'drive', ic: 'car', ctx: 'play', when: s => s.veh && s.veh !== 'skate' && !s.ride && !s.pointing, t: s => s.veh === 'okada' ? 'Riding okada' : 'Driving',
@@ -95,7 +95,7 @@ const TIPS = [
   { id: 'm_map', ic: 'map', ctx: 'play', when: (s, g) => free(s, g, 120), at: '#mmWrap', t: 'Your map', k: 'Press [M] to find any place in Lagos.', m: 'Tap it to find any place in Lagos.' },
   { id: 'm_bag', ic: 'bag', ctx: 'play', when: (s, g) => free(s, g, 180), at: '#bagBtn', t: 'Your bag', k: 'Robbers cannot take the cash inside your bag.' },
   { id: 'moves', ic: 'walk', ctx: 'play', when: (s, g) => free(s, g, 240), atM: '#tJump', t: 'More moves', k: '[Space] jumps, [X] crouches. Run and press [X] to slide.', m: '{JUMP} jumps, {CROUCH} crouches. Run and tap it to slide.' },
-  { id: 'm_set', ic: 'gear', ctx: 'play', when: (s, g) => free(s, g, 320), at: '#setBtn', t: 'Settings', k: 'Change graphics, sound and buttons here.' },
+  { id: 'm_set', ic: 'gear', ctx: 'play', when: (s, g) => free(s, g, 320), at: '#setBtn|#moreBtn', t: 'Settings', k: 'Change graphics, sound and buttons here.' },
 ];
 const RUN = 'welcome';   // (the mark every old player carries: they have done the first lessons)
 
@@ -120,7 +120,8 @@ export function createGuide(api) {
   const HUD = document.getElementById('hud'); if (HUD && card.parentNode !== HUD) HUD.append(card);
   card.addEventListener('pointerdown', e => e.stopPropagation());
   card.addEventListener('click', e => { e.stopPropagation(); poke(); });
-  function poke() { api.click && api.click(); G.force = 12; G.gS = 0; card.classList.remove('poke'); void card.offsetWidth; card.classList.add('poke'); if (!G.les) api.go(); }
+  function poke() { api.click && api.click(); if (card.classList.contains('mini')) { G.force = 7; G.gS = 0; card.classList.remove('mini', 'slim'); again('new'); G.plT = 0; return; }   // read it first; a second tap goes there
+     G.force = 12; G.gS = 0; card.classList.remove('poke'); void card.offsetWidth; card.classList.add('poke'); if (!G.les) api.go(); }
   const again = c => { card.classList.remove(c); void card.offsetWidth; card.classList.add(c); };
   const setT = (e, v) => { if (e._v !== v) { e._v = v; e.innerHTML = v; } };
   function drawCard(g, dt) {
@@ -134,14 +135,15 @@ export function createGuide(api) {
     const p = g.of ? Math.min(1, g.n / g.of) : -1; cB.hidden = p < 0; if (p >= 0) cBi.style.width = Math.round(p * 100) + '%';
     setT(cGo, esc(g.btn || '')); cGo.hidden = !g.btn;
     card.classList.toggle('hot', !!g.hot); card.classList.toggle('slim', G.gS > (g.stay || 9) && !G.force || !!g.quiet && G.gS > 4);
+    const mn = touch() && !g.hot && !G.les && G.okT <= 0 && !G.force && (g.quiet || g.btn) && !/^(dest|ride)$/.test(g.id) && G.gS > 5; if (card.classList.contains('mini') !== mn) { card.classList.toggle('mini', mn); G.plT = 0; } card.style.setProperty('--gp', p < 0 ? 0 : Math.round(p * 100));
   }
   // where it stands: between your money and the clock when there is room (a phone held sideways, a computer); else under your money
   let gtV = -1; const gt = v => { v = Math.round(v); if (v !== gtV) { gtV = v; document.body.style.setProperty('--gt', v + 'px'); } };
   function place() {
     if (card.hidden) return; const W = innerWidth, H = innerHeight, me = document.querySelector('.tl .me'), r0 = me && me.getBoundingClientRect(), L = r0 && r0.width ? r0.right : 10; let R = W - 10;
-    for (const s of ['#clock', '#frBtn', '#chatBtn', '#phoneBtn', '#setBtn', '.iph-wrap', '#bagBtn', '#mmWrap']) { const e = document.querySelector(s), r = e && shows(e); if (r && r.top < 90 && r.left > W * .3) R = Math.min(R, r.left); }
+    for (const s of ['#clock', '#moreBtn', '#frBtn', '#chatBtn', '#phoneBtn', '#setBtn', '.iph-wrap', '#bagBtn', '#mmWrap']) { const e = document.querySelector(s), r = e && shows(e); if (r && r.top < 90 && r.left > W * .3) R = Math.min(R, r.left); }
     const room = R - L - 22; let x, y, w;
-    if (W > H && room >= 230) { w = Math.min(390, room); card.style.maxWidth = w + 'px'; const cw = card.offsetWidth; x = Math.max(L + 11, Math.min(R - 11 - cw, W / 2 - cw / 2)); y = r0 ? Math.max(8, Math.min(r0.top, 14)) : 8; gt(y + card.offsetHeight - 2); }
+    if (W > H && room >= 230 && !card.classList.contains('mini')) { w = Math.min(390, room); card.style.maxWidth = w + 'px'; const cw = card.offsetWidth; x = Math.max(L + 11, Math.min(R - 11 - cw, W / 2 - cw / 2)); y = r0 ? Math.max(8, Math.min(r0.top, 14)) : 8; gt(y + card.offsetHeight - 2); }
     else { const tl = document.querySelector('.tl'), b = tl ? tl.getBoundingClientRect() : { left: 10, bottom: 90 }; let e2 = W - 10; y = b.bottom + 7; x = Math.max(8, b.left); for (const s of ['#mmWrap', '#bagBtn', '.iph-wrap']) { const q = shows(document.querySelector(s)); if (q && q.bottom > y && q.top < y + 60 && q.left > W * .4) e2 = Math.min(e2, q.left - 8); } card.style.maxWidth = Math.max(180, Math.min(390, e2 - x)) + 'px'; gt(0); }
     card.style.left = Math.round(x) + 'px'; card.style.top = Math.round(y) + 'px'; }
 
@@ -159,7 +161,7 @@ export function createGuide(api) {
     ring.hidden = hand.hidden = false; ring.classList.remove('soft'); ringOn(e, r);
     const low = H - r.bottom < 62, a = kr ? 58 : low ? (cx > W - 120 ? 62 : -62) : cx > W - 60 ? 14 : -14, hx = cx + (low && !kr ? 0 : 3), hy = low ? cy : cy + Math.min(10, t.height * .22);
     hand.style.left = hx + 'px'; hand.style.top = hy + 'px'; hand.firstChild.style.transform = `rotate(${a}deg)`;
-    say.hidden = !P.say; if (P.say) { setT(say, fmt(P.say)); const sw = say.offsetWidth, sh = say.offsetHeight, up = r.top - sh - 13 > 6, side = !up && r.left > sw + 24; let x = Math.max(8, Math.min(W - sw - 8, r.left + r.width / 2 - sw / 2)), y = up ? r.top - sh - 13 : r.bottom + (low ? 13 : 62); if (side) { x = r.left - sw - 16; y = cy - sh / 2; } say.style.left = Math.round(x) + 'px'; say.style.top = Math.round(Math.max(6, Math.min(H - sh - 6, y))) + 'px'; }
+    const own = card.contains(e); say.hidden = !P.say || own; if (P.say && !own) { setT(say, fmt(P.say)); const sw = say.offsetWidth, sh = say.offsetHeight, up = r.top - sh - 13 > 6, side = !up && r.left > sw + 24; let x = Math.max(8, Math.min(W - sw - 8, r.left + r.width / 2 - sw / 2)), y = up ? r.top - sh - 13 : r.bottom + (low ? 13 : 62); if (side) { x = r.left - sw - 16; y = cy - sh / 2; } say.style.left = Math.round(x) + 'px'; say.style.top = Math.round(Math.max(6, Math.min(H - sh - 6, y))) + 'px'; }
   }
 
   // ---------------------------------------------------------------- the first lessons: walk, then look around

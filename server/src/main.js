@@ -32,7 +32,7 @@ if (process.env.YAHOO_BAIL) YH.bail = +process.env.YAHOO_BAIL;   // (tests)
 if (process.env.POL_TEST === '1') tunePol(process.env);
 if (process.env.BND_GAP_MS) tuneBnd(+process.env.BND_GAP_MS);   // (tests)
 if (process.env.PARK_TEST === '1') { tune(process.env); tunePvp(process.env); console.log('park test settings', process.env.PARK_EVERY_MS, process.env.PARK_RANKS); }
-const world = createWorld({ db, mail, log, regPerHour: +process.env.REG_PER_HOUR || 20 });
+const world = createWorld({ db, mail, log, regPerHour: +process.env.REG_PER_HOUR || 120 });
 const perIp = new Map();
 const phones = createPhones({ db, log });
 const links = createLinks({ db, world, log });

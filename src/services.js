@@ -75,7 +75,7 @@ export function createServicesApp(A) {
   function onMsg(m) {
     if (m.t === 'err' || m.t === 'ok') { A.toast(m.m, 3.4); A.up(); return; }
     if (m.t === 'svme') { const f = !S.me; S.me = m; if (f) S.off = { k: m.k, p: m.p }; if (!m.job) S.job = null; else if (!S.job) S.job = { ...m.job, pay: (m.jobs.find(j => j.k === m.job.k) || { pay: 0 }).pay }; if (!m.work || m.work.st === 'ask') { S.deal = null; S.spots = null; } else if (!S.deal) { S.deal = { ...m.work, side: 'w' }; send({ a: 'askspots' }); } A.up(); }
-    else if (m.t === 'svjob') { S.job = { k: m.k, h: m.h, em: m.em, left: m.n, n: m.n, pay: m.pay }; way(); A.closePhone(); A.toast(`${m.em}: "Come clean my house. ${N(m.pay)} dey wait for you." Follow the red line.`, 5); }
+    else if (m.t === 'svjob') { S.job = { k: m.k, h: m.h, em: m.em, left: m.n, n: m.n, pay: m.pay }; way(); A.closePhone(); A.toast(`${m.em}: "Come clean my house. ${N(m.pay)} dey wait for you." Follow the red arrows.`, 5); }
     else if (m.t === 'svleft') { if (S.job) S.job.left = m.left; }
     else if (m.t === 'svpaid') { const em = S.job ? S.job.em : 'Your oga'; S.job = null; A.big(m.pay); A.toast(`${em}: "Fine work!" You collect ${N(m.pay)}.${m.up ? ` New work open: ${JN[m.up]}!` : ''}`, 5); }
     else if (m.t === 'svask') ask(m);

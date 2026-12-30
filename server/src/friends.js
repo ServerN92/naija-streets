@@ -48,6 +48,7 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
     if (!u || u.banned) return ctx.err(C, 'fr', who ? `No player called "${who}".` : 'Type their username.');
     if (u.id === uid) return ctx.err(C, 'fr', 'That na you o. Add another player.');
     if (m.a === 'add') {
+      if (ctx.refuses && ctx.refuses(u.id, uid) && !S.reqHas.get(u.id, uid)) return ctx.err(C, 'fr', `${u.name} is not taking requests now.`);
       if (are(uid, u.id)) return ctx.err(C, 'fr', `${u.name} is already your friend.`);
       if (S.n.get(uid).n >= FR.max) return ctx.err(C, 'fr', `You have ${FR.max} friends already. Remove one first.`);
       const back = S.reqHas.get(u.id, uid);   // they asked you first: this is a yes
@@ -77,5 +78,8 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
     if (ctx.friended) ctx.friended(uid, u.id);
     log('friends', C.user.name, u.name);
   }
-  return { list: uid => S.of.all(uid), handle, hello, bye, home, are, set, prune: () => S.reqOld.run(since()) };
+  // blocked: no friendship and no request is left between the two
+  function cut(a, b) { S.del.run(a, b); S.del.run(b, a); S.reqDel.run(a, b); S.reqDel.run(b, a); cache.delete(a); cache.delete(b); refresh(a); refresh(b); if (ctx.unfriend) ctx.unfriend(a, b); }
+  const is = (a, b) => !!S.is.get(a, b);   // from the table: right for players who are offline too
+  return { list: uid => S.of.all(uid), handle, cut, is, hello, bye, home, are, set, prune: () => S.reqOld.run(since()) };
 }
