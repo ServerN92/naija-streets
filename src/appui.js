@@ -11,6 +11,7 @@
     grab: svg("<path d='M8 12V5.500a1.500 1.500 0 0 1 3 0V11M11 10.500v-6a1.500 1.500 0 0 1 3 0V11M14 6.500a1.500 1.500 0 0 1 3 0V12M17 9.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.500a7 7 0 0 1-5.600-2.800L4 14.200a1.600 1.600 0 0 1 2.400-2L8 13.500'/>"),
     aim: svg("<circle cx='12' cy='12' r='7'/><path d='M12 2v5M12 17v5M2 12h5M17 12h5'/>"),
     fire: svg("<circle cx='12' cy='12' r='8.500'/><circle cx='12' cy='12' r='3'/>"), throw: svg("<path d='M4 18C6 9 12 6 19 7'/><path d='M14.500 3.500L19 7l-3.500 4.500'/>"),
+    horn: svg("<path d='M4 10v4h3l9 4.500V5.500L7 10zM19 9.500a4 4 0 0 1 0 5'/><path d='M8 14.500V19h2.500v-3.200'/>"), radio: svg("<rect x='3' y='8.500' width='18' height='11.500' rx='2'/><circle cx='8.500' cy='14.300' r='2.600'/><path d='M14.500 12.500h3.500M14.500 16h3.500M6 8.500L17 4'/>"),
     tap: svg("<path d='M9 12.500V5.500a1.700 1.700 0 0 1 3.400 0V11l5 .9a2.200 2.200 0 0 1 1.800 2.500l-.6 3.600a3.600 3.600 0 0 1-3.600 3h-3a4 4 0 0 1-3.300-1.800L5.500 15a1.500 1.500 0 0 1 2.300-1.900z'/><path d='M5.500 7a5.300 5.300 0 0 1 10.400 0'/>"),
     pad: svg("<rect x='2.500' y='7' width='19' height='11' rx='5.500'/><path d='M8 10.500v4M6 12.500h4M15.500 11.500h.01M18 13.500h.01'/>"),
     pic: svg("<rect x='3' y='4.500' width='18' height='12.500' rx='2'/><path d='M9 21h6'/>"), snd: svg("<path d='M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'/>"),
@@ -42,10 +43,10 @@
   }
 
   // ---- buttons ----
-  const NAME = { JUMP: 'jump', CLIMB: 'climb', DODGE: 'dodge', CROUCH: 'crouch', STAND: 'stand', UP: 'stand', SLIDE: 'slide', ATTACK: 'attack', FIRE: 'fire', THROW: 'throw', GRAB: 'grab', ROB: 'grab', AIM: 'aim', 'GRAB / AIM': 'grab', 'ATTACK / FIRE': 'attack' };
+  const NAME = { JUMP: 'jump', CLIMB: 'climb', DODGE: 'dodge', CROUCH: 'crouch', STAND: 'stand', UP: 'stand', SLIDE: 'slide', ATTACK: 'attack', FIRE: 'fire', THROW: 'throw', GRAB: 'grab', ROB: 'grab', AIM: 'aim', 'GRAB / AIM': 'grab', 'ATTACK / FIRE': 'attack', HORN: 'horn', RADIO: 'radio' };
   function buttons() {
     document.documentElement.style.setProperty('--tap', IC.tap);
-    for (const id of ['tJump', 'tCrouch', 'tGrab', 'tPunch']) { const b = document.getElementById(id); if (!b) continue;
+    for (const id of ['tJump', 'tCrouch', 'tGrab', 'tPunch', 'tHorn', 'tRadio']) { const b = document.getElementById(id); if (!b) continue;
       const set = () => { const k = NAME[b.textContent.trim().toUpperCase()]; if (k) { b.dataset.i = k; b.style.setProperty('--ic', IC[k]); } else delete b.dataset.i; };
       new MutationObserver(set).observe(b, { childList: true, characterData: true, subtree: true }); set(); }
     const t = $('#touch'); if (t) t.append(el('div', 'aj'));
