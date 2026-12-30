@@ -498,8 +498,9 @@ function sizedGeo(o, base, J, kind) {
   const was = o.geometry; o.geometry = n; const ok = shapeManMesh(o, J, kind); o.geometry = was; delete n.userData.manBase;
   return M[kind] = ok ? n : base;
 }
+// (worn: a gown, a suit, shoes, jewels and the skin under them are cut on the body in its size already: shaping them again pinches them, and the body stayed like that when they came off)
 function sizeMeshes(root) { const J = root.userData.manJ, B = BUILDS[root.userData.build]; if (!J) return;
-  root.traverse(o => { if (!o.isSkinnedMesh || o.userData.beardx || o.userData.hairx) return; const nm = o.name + '|' + (o.parent ? o.parent.name : ''); if (/eyes/.test(nm)) return;
+  root.traverse(o => { if (!o.isSkinnedMesh || o.userData.beardx || o.userData.hairx || o.userData.jewel || o.userData.worn || o.geometry.userData.worn) return; const nm = o.name + '|' + (o.parent ? o.parent.name : ''); if (/eyes/.test(nm)) return;
     if (/(^|\|)(o[0-9a-z]~|shoe)/.test(nm)) { let on = true; for (let p = o; p && p !== root; p = p.parent) if (!p.visible) on = false; if (!on && B) return; }   // clothes that are not on wait until they are
     const g = o.geometry.userData.shoeOf || o.geometry, F = g.userData.fits, base = g.userData.sizeOf || (F ? F.all : g), want = B ? sizedGeo(o, base, J, root.userData.build) : base;
     if (F) { const k = Object.keys(F).find(k => F[k] === g) || 'all', W = want.userData.fits; o.geometry = (W && W[k]) || want; } else o.geometry = want; });
