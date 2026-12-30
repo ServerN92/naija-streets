@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="f9dc3539cb">
+<meta name="ns-build" content="6bc2957239">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,9 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 #gMark b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F2B705;color:#12151c}#gMark b svg{width:16px;height:16px}
 #gMark span{white-space:nowrap;max-width:44vw;overflow:hidden;text-overflow:ellipsis}
 #gMark i{color:#F2B705;order:2;line-height:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}#gMark i svg{width:13px;height:9px}
+#wayTurn{position:fixed;left:50%;top:calc(9px + var(--st) + var(--gt,0px));transform:translateX(-50%);z-index:9;pointer-events:none;display:flex;align-items:center;gap:9px;padding:4px 15px 4px 4px;border-radius:999px;background:rgba(16,19,26,.82);box-shadow:0 4px 14px rgba(0,0,0,.3);color:#fff7e6;font:700 16px/1.1 "Barlow Semi Condensed",system-ui,sans-serif;white-space:nowrap;--wc:#22c55e}
+#wayTurn[hidden]{display:none}body.touchui #wayTurn{top:calc(121px + var(--st));padding:3px 13px 3px 3px;font-size:15px}body.wayon .toast:not(.carecard):not(.romcard){top:calc(56px + var(--st) + var(--gt,0px))}@media (orientation:landscape){body.touchui #wayTurn{top:calc(8px + var(--st) + var(--gt,0px))}body.touchui.wayon .toast:not(.carecard):not(.romcard){top:calc(49px + var(--st) + var(--gt,0px))}}body.touchui #wayTurn b{width:29px;height:29px}body.touchui #wayTurn b svg{width:21px;height:21px}#wayTurn b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--wc);color:#fff}#wayTurn b svg{width:24px;height:24px}#wayTurn em{font-style:normal}#wayTurn i{display:none}
+#wayTurn.near b{animation:wtp .8s ease-in-out infinite alternate}@keyframes wtp{to{transform:scale(1.1)}}@media (prefers-reduced-motion:reduce){#wayTurn.near b{animation:none}}
 #gMark.out i{order:0}#gMark.out i svg{width:16px;height:11px}
 .hud > *{z-index:3}
 .tl{position:absolute;left:calc(18px + var(--sl));top:calc(14px + var(--st));display:flex;flex-direction:column;gap:2px;max-width:46vw}
@@ -321,7 +324,7 @@ body.touchui .ward .kb{display:none}
 .fbbtns [data-k=sprint]{right:12px;bottom:106px;width:66px;height:66px}.fbbtns [data-k=tackle]{right:96px;bottom:92px;width:70px;height:70px;font-size:10.5px}.fbbtns [data-k=cam]{right:170px;bottom:128px;width:44px;height:44px;font-size:18px}
 .fbkeys{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:8px;background:rgba(8,10,14,.6);color:#e7e9ee;font:600 12px system-ui;white-space:nowrap}.fbkeys[hidden]{display:none}
 body.fbon .toast{top:calc(54px + var(--st))}
-body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
+body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.fbon #wayTurn,body.fbon #loc,body.fbon #tHorn,body.fbon #tRadio,body.fbon #tGrab,body.fbon #tJump,body.fbon #tE,body.fbon #tBrake,body.fbon #tCrouch,body.fbon #tSk1,body.fbon #tSk2,body.fbon #prompt,body.fbon #task,body.fbon #mmWrap,body.fbon #speedo,body.fbon #vitals,body.fbon #stars,body.fbon #job,body.fbon #weap,body.fbon #chatBtn,body.fbon #frBtn,body.fbon #phoneBtn,body.fbon #lookhint,body.fbon #trick{display:none!important}
 .racehud .rp b{font-size:30px;color:#ffd54a}.racehud .rp span{opacity:.7;margin-left:2px}.racehud .rt{display:flex;flex-direction:column;gap:1px;font-size:13px}.racehud .rt div:first-child{color:#ffd54a}
 .racehud .rw{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;padding:6px 14px;border-radius:8px;background:#c0281e;font-size:18px;white-space:nowrap}
 .rkset{display:flex;align-items:center;gap:12px;margin:6px 0 4px}.rkset img{width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}.rkset b{display:block;font-size:17px}.rkset small{opacity:.8}
@@ -714,7 +717,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   body.touchui .tr{right:calc(22px + var(--mw) + var(--sr));top:calc(10px + var(--st))}body.touchui #phoneBtn{position:absolute;right:-82px;top:calc(var(--mw) + 10px)}body.touchui #bagBtn{right:calc(16px + var(--sr));top:calc(72px + var(--mw) + var(--st))}
   
   body.touchui.more .tr #setBtn{right:0;top:50px}body.touchui.more .tr #chatBtn{right:0;top:102px}body.touchui.more .tr #frBtn{right:0;top:154px}
-  body.touchui .toast{left:14px;right:76px;top:calc(152px + var(--st));max-width:none;width:fit-content;margin:0;transform:translateX(-120%)}body.touchui .toast.show{transform:none}body.touchui .toast.out{transform:translateX(-120%)}
+  body.touchui .toast{left:14px;right:76px;top:calc(152px + var(--st));max-width:none;width:fit-content;margin:0;transform:translateX(-120%)}body.touchui.wayon .toast:not(.carecard):not(.romcard){top:calc(160px + var(--st))}body.touchui .toast.show{transform:none}body.touchui .toast.out{transform:translateX(-120%)}
 }
 @media (orientation:portrait){body.touchui .vitals2{flex-wrap:wrap;max-width:224px;row-gap:5px}}body.touchui .weap{font-size:12.5px;min-height:30px;padding:4px 11px;white-space:nowrap}body.touchui .stars:not([hidden]){background:rgba(14,17,22,.6);border-radius:999px;padding:2px 8px}
 @media (orientation:portrait){body.touchui:is(.drvpad,.drvwheel) .prompt{bottom:calc(208px + var(--sb))}}
@@ -906,7 +909,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
         <dt>G</dt><dd>Slam the man you are fighting down, or carry someone</dd>
         <dt>H</dt><dd>Horn</dd>
         <dt>B</dt><dd>Your bag: cash in your hand, spray it, give it, and the things you carry</dd>
-        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (OYA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
+        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (NAIJA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
         <dt>1–6 · Tab</dt><dd>Fists, baton, katana, AK-47, grenade, petrol bomb (from Oga Shege)</dd>
         <dt>Right mouse / K</dt><dd>Aim the AK or a throw (left mouse or J fires or throws, R reloads)</dd>
         <dt>G with a weapon</dt><dd>Rob the person in front of you</dd>
@@ -1095,7 +1098,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=f9dc3539cb"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=6bc2957239"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
