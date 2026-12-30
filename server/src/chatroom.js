@@ -43,7 +43,7 @@ export function createChatRooms({ db, now = () => Date.now(), log = () => {}, ct
     const q = placeOf(C), k = q ? q.k : ''; if ((C.gcAt || '') === k) return; const was = C.gcAt; C.gcAt = k; if (C.gcIn) leave(C); push(C); if (was) around(was, C);
   }
   function close(r, why) { const o = live.get(r.id); S.del.run(r.id); live.delete(r.id); for (const D of ctx.online.values()) if (D.user && D.gcIn === r.id && o && o.mem.has(D.user.id)) { D.gcIn = 0; push(D, why); } around(r.place); }
-  function join(C, r) { if (C.gcIn && C.gcIn !== r.id) leave(C); const o = L(r.id); C.gcIn = r.id; o.mem.add(C.user.id); S.used.run(now(), r.id); ctx.send(C, { t: 'gclog', i: r.id, l: o.log }); around(r.place); }
+  function join(C, r) { if (C.gcIn && C.gcIn !== r.id) leave(C); const o = L(r.id); C.gcIn = r.id; o.mem.add(C.user.id); S.used.run(now(), r.id); ctx.send(C, { t: 'gclog', i: r.id, l: ctx.quiet && ctx.quiet(C.user.id) ? [] : o.log }); around(r.place); }
   function handle(C, m) {
     moved(C); const uid = C.user.id, q = placeOf(C), bad = s => ctx.err(C, 'gc', s);
     if (m.a === 'list') return push(C); if (!q) return bad('Chat rooms are inside buildings. Go in first.');
@@ -63,8 +63,8 @@ export function createChatRooms({ db, now = () => Date.now(), log = () => {}, ct
     const id = inRoom(C), r = id ? S.get.get(id) : null; if (!r) return bad('Join a chat room first.'); const o = L(id);
     if (m.a === 'out') { const p = leave(C, ''); if (p) around(p, C); return; }
     if (m.a === 'say') {
-      if (!ctx.take(C)) return bad('Slow down small.'); const t = ctx.clean(m.m); if (!t) return;
-      o.log.push({ n: C.user.name, m: t }); if (o.log.length > GC.log) o.log.shift(); for (const u of o.mem) { const D = online(u); if (D && D.gcIn === id) ctx.send(D, { t: 'gcsay', i: id, n: C.user.name, m: t }); } return;
+      if (!ctx.take(C)) return bad('Slow down small.'); const t = ctx.clean(m.m); if (!t) return; if (ctx.quiet && ctx.quiet(uid)) return bad('You are on quiet. Change "Who can message me" to talk.'); if (ctx.heard) ctx.heard(uid, t);
+      o.log.push({ n: C.user.name, m: t }); if (o.log.length > GC.log) o.log.shift(); for (const u of o.mem) { const D = online(u); if (D && D.gcIn === id && (u === uid || !ctx.deaf || !ctx.deaf(u, uid))) ctx.send(D, { t: 'gcsay', i: id, n: C.user.name, m: t }); } return;
     }
     if (r.owner !== uid) return bad('Only the boss of this chat room can do that.');
     if (m.a === 'end') return close(r, `The chat room "${r.name}" is closed.`);

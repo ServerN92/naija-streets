@@ -429,8 +429,8 @@ export function createPhone(api) {
   }
   const temp = () => { const hr = api.hour(), base = 27 + 5 * Math.cos((hr - 14) / 24 * 6.283); return Math.round(base - api.rain() * 4); };
   const wxIcon = () => { const w = (api.weather() || '').toLowerCase(), hr = api.hour(); return /storm|thunder/.test(w) ? '⛈️' : /rain/.test(w) ? '🌧️' : /cloud|haz|harmat/.test(w) ? '⛅' : (hr < 6.3 || hr > 18.7) ? '🌙' : '☀️'; };
-  function setBadges() { for (const k in badges) for (const b of badges[k]) { const n = R.badge[k] || 0; b.hidden = !n; b.textContent = n > 9 ? '9+' : n; }
-    const n = Object.values(R.badge).reduce((a, b) => a + b, 0); pbN.hidden = !n; pbN.textContent = n > 99 ? '99+' : n;
+  function setBadges() { for (const k in badges) for (const b of badges[k]) { const n = (R.badge[k] || 0) + (k === 'msg' ? R.dm || 0 : 0); b.hidden = !n; b.textContent = n > 9 ? '9+' : n; }
+    const n = Object.values(R.badge).reduce((a, b) => a + b, R.dm || 0); pbN.hidden = !n; pbN.textContent = n > 99 ? '99+' : n;
     if (pBtn) { pBtn.setAttribute('aria-label', n ? `Your phone, ${n} new` : 'Your phone'); if (n > pbLast) { pBtn.classList.remove('bump'); void pBtn.offsetWidth; pBtn.classList.add('bump'); } } pbLast = n; }
 
   // ---- apps: one screen at a time, with a back button
@@ -824,6 +824,7 @@ export function createPhone(api) {
   function thread(id, n, c, e) { let t = S.threads.find(x => x.id === id); if (!t) { t = { id, n, c, e, m: [], unread: 0, rep: [] }; S.threads.unshift(t); } else if (id === 'bank') { t.n = n; t.c = c; } return t; }
   function sms(id, n, c, e, x) { const t = thread(id, n, c, e); t.m.push({ t: Date.now(), x }); if (t.m.length > 40) t.m.shift(); S.threads = [t, ...S.threads.filter(q => q !== t)];
     if (R.app === 'msg' && R.thread === id) openApp('msg', id); else { t.unread = (t.unread || 0) + 1; R.badge.msg++; notify('msg', n, x); } save(); }
+  const dmKey = () => JSON.stringify(api.chats ? api.chats().map(c => [c.n, c.m, c.un]) : []);
   function msgApp(id) {
     if (id) { const t = S.threads.find(x => x.id === id); R.thread = id; if (!t) return; R.badge.msg = Math.max(0, R.badge.msg - (t.unread || 0)); t.unread = 0; save(); setBadges();
       const b = frameApp(t.n, { back: ['Back', () => { R.thread = null; openApp('msg'); }] }), th = h('div', 'mx-th');
@@ -831,8 +832,13 @@ export function createPhone(api) {
       if (id === 'hustle' && api.goal && api.goal()) th.append(btn('mx-go', ['Show me what to do'], () => api.goalGo()));
       b.append(th); if (t.rep && t.rep.length) { const ch = h('div', 'iph-chips'); t.rep.forEach((r, i) => ch.append(btn('', [r], () => { t.m.push({ t: Date.now(), x: r, me: 1 }); save(); openApp('msg', id); if (t.ans) setTimeout(() => sms(t.id, t.n, t.c, t.e, t.ans[i] || pick(t.ans)), rr(2500, 6000)); }))); b.append(ch); }
       setTimeout(() => { b.scrollTop = b.scrollHeight; }, 30); return; }
-    R.thread = null; const b = frameApp('Messages'), L = h('div', 'iph-list');
-    for (const t of S.threads) { const last = t.m[t.m.length - 1]; const r = btn('iph-li', [], () => openApp('msg', t.id)), tx = h('div', 'tx'); tx.append(h('b', null, t.n), h('small', null, last ? last.x : '')); r.append(av(t), tx, h('span', 'rt', last ? ago(last.t) : '')); if (t.unread) r.append(h('span', 'iph-badge', t.unread)); r.lastChild.style && (r.lastChild.style.position = 'static'); L.append(r); }
+    R.thread = null; const b = frameApp('Messages'), L = h('div', 'iph-list'); R.dmK = dmKey();
+    if (api.online && api.online()) {   // the real players you chat with (src/people.js); a tap opens the chat
+      b.append(h('div', 'iph-h', 'Players')); const Q = h('div', 'iph-list');
+      for (const c of api.chats()) { const r = btn('iph-li', [], () => api.chat('chat', c.n)), tx = h('div', 'tx'); tx.append(h('b', null, c.n), h('small', null, (c.me ? 'You: ' : '') + c.m)); r.append(av({ e: c.n[0].toUpperCase(), c: '#1f9d57', n: c.n }), tx, h('span', 'rt', ago(c.t))); if (c.un) { const g = h('span', 'iph-badge', c.un); g.style.position = 'static'; r.append(g); } Q.append(r); }
+      const f = btn('iph-li', [], () => api.chat('near')), ft = h('div', 'tx'); ft.append(h('b', null, 'People near me'), h('small', null, 'Say hi to real players around you')); f.append(av({ e: '+', c: '#0a84ff', n: '' }), ft, h('span', 'rt', '›')); Q.append(f); b.append(Q, h('div', 'iph-h', 'Lagos people'));
+    }
+    for (const t of S.threads) { const last = t.m[t.m.length - 1]; const r = btn('iph-li', [], () => openApp('msg', t.id)), tx = h('div', 'tx'); tx.append(h('b', null, t.n), h('small', null, !last ? '' : last.x.length > 64 ? last.x.slice(0, 62).trim() + '…' : last.x)); r.append(av(t), tx, h('span', 'rt', last ? ago(last.t) : '')); if (t.unread) r.append(h('span', 'iph-badge', t.unread)); r.lastChild.style && (r.lastChild.style.position = 'static'); L.append(r); }
     b.append(L);
   }
 
@@ -1043,6 +1049,7 @@ export function createPhone(api) {
     const row = (L, e, col, t, x, fn, sw) => { const i = h('i', null, e), q = btn('st-row', [i, h('span', null, t, x ? h('small', null, x) : null), sw === undefined ? h('u', null, '›') : h('span', 'st-sw' + (sw ? ' on' : ''))], () => { api.click && api.click(); fn(); }, t); i.style.background = col; if (sw !== undefined) { q.lastChild.style.flex = 'none'; q.setAttribute('role', 'switch'); q.setAttribute('aria-checked', String(!!sw)); } L.append(q); };
     const H = sec('Help'); row(H, '👉', '#1f9d57', 'What should I do now?', 'Shows your work and where to go', () => { if (api.goal && api.goal()) api.goalGo(); else openApp('hustle'); });
     row(H, '?', '#5b5bd6', 'What is each app for?', '', () => openApp('allapps')); if (api.tips) { const on = api.tips(); row(H, '💡', '#e8a400', 'Tips and the pointing hand', on ? 'On' : 'Off', () => { api.tips(!on); openApp('settings'); }, on); row(H, '↻', '#0a84ff', 'Teach me again from the start', '', () => { api.tips('again'); phToast('Close your phone to start'); }); }
+    if (api.online && api.online()) row(sec('Players'), '💬', '#1f9d57', 'Who can message me?', 'Everybody near, friends only, or quiet', () => api.chat('set'));
     row(sec('The game'), '⚙️', '#6b7280', 'Graphics, sound and buttons', 'Opens the game settings', () => api.gameSettings && api.gameSettings());
     b.append(h('div', 'iph-h', 'Your name on Gist')); const inp = h('input', 'iph-in'); inp.value = S.name || api.playerName() || ''; inp.maxLength = 20; inp.style.background = '#fff'; inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('change', () => { S.name = inp.value.trim(); save(); phToast('Name saved'); }); b.append(inp);
     b.append(h('div', 'iph-h', 'Wallpaper')); const g = h('div', 'px-grid'); g.style.margin = '0';
@@ -1059,6 +1066,7 @@ export function createPhone(api) {
   // ---------------------------------------------------------------- what the game tells the phone
   let cashQ = 0, cashT = null, cashW = '';
   function event(kind, d = {}) {
+    if (kind === 'dm') { if ((R.dm || 0) !== d.n) { R.dm = d.n; setBadges(); } if (R.open && R.app === 'msg' && !R.thread) { const k = dmKey(); if (k !== R.dmK) openApp('msg'); } return; }
     if (kind === 'rich') { if (R.app === 'rich') richList(); return; }
     if (kind === 'cash') { const t = { d: d.d, t: Date.now(), w: d.why || api.where() }; S.tx.unshift(t); if (S.tx.length > 40) S.tx.length = 40; save(); cashQ += d.d; cashW = t.w; clearTimeout(cashT);
       cashT = setTimeout(() => { if (Math.abs(cashQ) >= 100) bkAlert(null, `${cashQ > 0 ? 'Credit' : 'Debit'} Alert! Acct: ••${BK.me ? BK.me.acct.slice(-4) : '4521'}\nAmt: ${api.naira(Math.abs(cashQ))}\nDesc: ${cashW}\nBal: ${api.naira(api.cash())}`); cashQ = 0; }, 2500); if (R.app === 'wallet' && (BK.view === 'home' || !BK.me)) openApp('wallet'); refreshHome(); return; }

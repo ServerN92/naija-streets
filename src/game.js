@@ -31,7 +31,7 @@ import { createMega } from './mega.js?v=74620addb8';
 import { createFans } from './fans.js?v=74620addb8';
 import { createGrad, drawCap } from './grad.js?v=74620addb8';
 import { createTidy } from './tidy.js?v=74620addb8'; import { createPets, petClean } from './pets.js?v=74620addb8'; import { createPetBody } from './petbody.js?v=74620addb8'; import * as PETWR from './petwear.js?v=74620addb8'; import { createServicesApp } from './services.js?v=74620addb8'; import { createCraftApp } from './craft.js?v=74620addb8';
-import * as RESTOX from './resto.js?v=74620addb8'; import { createRestoSale } from './restosale.js?v=74620addb8'; import { createChatRoom } from './chatroom.js?v=74620addb8';
+import * as RESTOX from './resto.js?v=74620addb8'; import { createRestoSale } from './restosale.js?v=74620addb8'; import { createChatRoom } from './chatroom.js?v=74620addb8'; import { createPeople } from './people.js?v=74620addb8';
 import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=74620addb8';
 import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=74620addb8';
 import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=74620addb8';
@@ -8198,7 +8198,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
   cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); } });
+  online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); }, chats:()=>PPL?PPL.chats():[], chat:(v,n)=>{ closePhone(); if(PPL) PPL.show(v,n); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
 GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.02,.12), closeSettings:()=>{ $('#settings').hidden=true; },
    goal:()=>{ const g=goalNow(); return PHONE.open&&g&&!(g.pt&&/#phBody|mj-go|iph-/.test(g.pt.sel))?null:g; }, go:()=>goalGo(),
@@ -8207,7 +8207,7 @@ GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.
     map:mapView.isOpen, dest:!!mapView.dest, job:!!JOB.state, shop:DEALER.open, phone:PHONE.open, cam:!!(PH&&PH.cam()), phoneHome:PHONE.open&&!PH.app()&&!PH.cam(),
     danceSt:mode==='walk'&&dsDist()<24,syncOn:!!(DNC&&DNC.canJoin()),
     farmGate:!!(FARM&&FARM.nearSettlement()&&!FARM.claimed()),
-    panel:!$('#settings').hidden||!$('#hus').hidden||!$('#story').hidden||WARD.open||MENU.open||BL.edit }) });
+    panel:!$('#settings').hidden||!$('#hus').hidden||!$('#story').hidden||WARD.open||MENU.open||BL.edit||!!(PPL&&(PPL.open||!$('#pplHi').hidden))||!!(GCX&&GCX.open) }) });
 
 function togglePhone(){ if(PHONE.open) closePhone(); else openPhone(); }
 function openPhone(){ if(!started||busy||PHONE.open||(mode==='interior'&&(HL.act||!homeHere()&&!ROOM.visit&&!(isSch(ROOM)&&!CBW.on)))||mode==='enter'||(mode==='drive'&&!drive.ride)) return; loadPhone(); PHONE.open=true; closeWard(); $('#settings').hidden=true;
@@ -11042,7 +11042,7 @@ const backOf=m=>m&&{x:m.x,z:m.z,yaw:m.yaw+Math.PI};   // standing at a door, tur
 function fillRoom(R){ if(R.filled||!PEOPLE.n||!R.fill) return; R.filled=true; R.fill(R); }
 
 // a little menu (hotel rooms, drinks): same look as the black market
-function openMenu(title,note,rows,ask=false){ if(CARE_CARD.open) careClose(); if(GCX&&GCX.open) GCX.close(); if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=true; MENU.ask=ask; closePhone(); if(document.pointerLockElement) document.exitPointerLock(); MENU.rows=rows; MENU.title=title; MENU.note=note; menuUI(); $('#menu').hidden=false; lastPrompt=null; }
+function openMenu(title,note,rows,ask=false){ if(CARE_CARD.open) careClose(); if(GCX&&GCX.open) GCX.close(); if(PPL&&PPL.open) PPL.close(); if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=true; MENU.ask=ask; closePhone(); if(document.pointerLockElement) document.exitPointerLock(); MENU.rows=rows; MENU.title=title; MENU.note=note; menuUI(); $('#menu').hidden=false; lastPrompt=null; }
 function closeMenu(){ if(!MENU.open) return; if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=false; $('#menu').hidden=true; lastPrompt=null; }
 function menuUI(){ const b=$('#menuBody'); b.textContent=''; $('#menuTitle').textContent=MENU.title; $('#menuNote').textContent=MENU.ask?MENU.note:(MENU.note?MENU.note+' · ':'')+'You have '+naira(CASH.n); $('#menuNote').style.cssText=MENU.ask?'font-size:18px;line-height:1.3;color:#fff;font-weight:600':'';
   const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
@@ -15389,6 +15389,11 @@ MEGAB=createMega({ THREE, naira, short:nairaShort, small:isTouch, toast, big:big
   for(const [k,n,e,p,a] of T){ if(!a) continue; let s=null; for(const [far,R] of [[4.4,150],[9,150],[9,700]]) for(let r=10;r<R&&!s;r+=3){ const m=Math.max(28,Math.round(r/1.6)); for(let i=0;i<m&&!s;i++){ const t=i/m*6.2832, x=a.x+Math.cos(t)*r, z=a.z+Math.sin(t)*r, w=ok(x,z,far); if(w) s={x,z,w}; } }
     if(!s){ console.warn('no room for the sign of',n); continue; } const A0=nodes[s.w.a], sd=((s.x-A0.x)*-s.w.fz+(s.z-A0.z)*s.w.fx)>=0?1:-1, ry=Math.atan2(s.w.fx,s.w.fz)+sd*.5, g=new THREE.Group(); g.position.set(s.x,groundY(s.x,s.z),s.z); g.rotation.y=ry;   // turned to the traffic
     for(const [q,m] of [[g1,stone],[g2,gold]]){ const o=new THREE.Mesh(q,m); o.layers.set(1); o.castShadow=o.receiveShadow=true; g.add(o); } scene.add(g); addOB(s.x,s.z,1.65,.55,-ry,5.2); MEGAB.site(k,{n,e,p,u:'',ask:0},g,s.x,s.z); PLACES.push({name:n,sub:'Head office · Big Business app',kind:'place',x:s.x,z:s.z,minor:true}); } }
+// the real players around you, private chat, and who may message you (src/people.js; the server keeps it: server/src/dm.js)
+var PPL=null; try{ PPL=createPeople({ send:o=>!!ON&&ON.send(o), toast, touch:isTouch, signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, color:n=>ON?ON.nameCol(n):'#9ad', friends:()=>ON?ON.friends():[],
+  friend:n=>ON?ON.friendState(n):0, addFriend:n=>{ if(ON) ON.send({t:'fr',a:'add',u:n}); }, muted:n=>!!ON&&ON.isMuted(n), mute:n=>{ if(ON) ON.mute(n); }, loud:ch=>{ if(ON) ON.loud(ch); }, hush:()=>{ if(ON) ON.hush(); }, bubble:(i,t)=>{ if(ON) ON.bubble(i,t); },
+  job:i=>{ const jb=ON?ON.jobOf(i):'', big=jobLabel(jb), J=jobOf(jb.split(':')[0]); return big||(J?J.n||J.name||'':''); }, opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); }, count:n=>{ if(PH) PH.event('dm',{n}); },
+  typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('people',e); }
 // chat rooms inside a building (src/chatroom.js; the server keeps them: server/src/chatroom.js)
 var GCX=null; try{ GCX=createChatRoom({ send:o=>!!ON&&ON.send(o), toast, touch:isTouch, me:()=>ON?ON.myName:'', color:n=>ON.nameCol(n), muted:n=>!!ON&&ON.isMuted(n), mute:n=>ON.mute(n), friend:n=>ON?ON.friendState(n):0, addFriend:n=>{ ON.send({t:'fr',a:'add',u:n}); toast(`Friend request sent to ${n}.`,2.5); }, said:(n,m)=>ON.roomSaid(n,m), seg:on=>{ if(ON) ON.roomSeg(on); },
   place:()=>mode!=='interior'||!ROOM?'':ROOM.visit?`${ROOM.visit}'s ${homeKey()==='resto'?'restaurant':'place'}`:homeKey()?(homeKey()==='resto'?'Your restaurant':'Your house'):String(ROOM.label||'This place'), typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('chat room',e); }
@@ -15403,6 +15408,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); }, pol:m=>polOn(m),
+  dm:m=>{ if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
   biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });

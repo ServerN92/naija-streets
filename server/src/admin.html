@@ -73,12 +73,12 @@ const left = t => { const d = t - Date.now(); return d <= 0 ? 'no time' : d < 36
 const date = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'not known';
 const when = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const MB = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB', span = s => s < 3600 ? Math.floor(s / 60) + ' min' : s < 172800 ? Math.floor(s / 3600) + ' hours' : Math.floor(s / 86400) + ' days';
-const I = { home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', players: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/>', passwords: '<circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', health: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' };
+const I = { home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', players: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/>', passwords: '<circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', reports: '<path d="M5 22V3h13l-3 5 3 5H5"/>', health: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' };
 const ic = k => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
-const NAV = [['home', 'Home'], ['players', 'Players'], ['passwords', 'Passwords'], ['money', 'Money'], ['health', 'Game health'], ['history', 'History']], BAR = [...NAV.slice(0, 4), ['more', 'More']];
+const NAV = [['home', 'Home'], ['players', 'Players'], ['passwords', 'Passwords'], ['money', 'Money'], ['reports', 'Reports'], ['health', 'Game health'], ['history', 'History']], BAR = [...NAV.slice(0, 4), ['more', 'More']];
 const TABS = [['about', 'About'], ['money', 'Money'], ['password', 'Password'], ['jobs', 'Jobs and roles'], ['block', 'Block'], ['history', 'History']];
 const JOB = { okada: 'Okada rider', dispatch: 'Dispatch rider', water: 'Pure water hawker', farmer: 'Farmer', agbero: 'Park boy (agbero)', police: 'Police officer' };
-const DID = { cash: 'Money', block: 'Blocked', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player' };
+const DID = { cash: 'Money', block: 'Blocked', seen: 'Report read', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player' };
 const KIND = { play: 'Work and shopping in the game', start: 'New accounts', 'admin give': 'Given by you', 'admin take': 'Seized by you', 'admin set': 'Set by you' };
 let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, MADE = {}, turn = 0, at = '';
 const seenAt = {};   // how far down each page was, so going back lands in the same place
@@ -120,6 +120,7 @@ const V = {
     const row = (dot, h, p, to, go) => '<a href="#' + to + '"><i class="dot ' + dot + '"></i><span class="g"><b>' + h + '</b><br><span class="soft">' + p + '</span></span><span class="go">' + go + '</span></a>', sm = (n, one, many) => n === 1 ? '1 ' + one : n + ' ' + many;
     return '<h1>Home</h1><h2 style="margin-top:20px">Needs you</h2><div class="list">'
       + (s.held ? row('bad', sm(s.held, 'player', 'players') + ' claimed money the game did not pay', 'This can mean cheating', 'money', 'Check') : row('', 'Nobody claimed money they did not earn today', 'The game checks this all the time', 'money', 'See'))
+      + (s.reports ? row('bad', sm(s.reports, 'player report', 'player reports') + ' to read', 'Bad messages sent to other players', 'reports', 'Read') : '')
       + (s.links ? row('wait', sm(s.links, 'password link', 'password links') + ' not used yet', 'Waiting for the player', 'passwords', 'See') : '')
       + (bad.length ? bad.map(x => row('bad', x[1], x[2], 'health', 'Check')).join('') : row('', 'Game server is fine', S[S.length - 1][2], 'health', 'See')) + '</div>'
       + '<div class="figs">' + [[s.online, 'Online now', 'online'], [s.newToday, 'New today', 'new1'], [s.active7, 'Played this week', 'active7'], [s.total, 'All players', 'all']].map(x => '<a class="figs-a" href="#players" data-g="' + x[2] + '"><b>' + NN(x[0]) + '</b><span>' + x[1] + '</span></a>').join('') + '</div>'
@@ -161,8 +162,15 @@ const V = {
       + '<h2>Each version of the game</h2>' + table([['Since'], ['Version'], ['Played', 1], ['Closed', 1], ['Pictures a second', 1]], r.build.map(d => [when(d.t), esc(d.b), d.runs, d.bad, f(d.fps)]), 'Nothing yet.')
       + '<h2>Newest closings</h2>' + table([['When'], ['What'], ['Phone'], ['Screen'], ['Browser'], ['Place'], ['After', 1], ['Quality'], ['Pictures a second', 1]], r.last.map(d => [when(d.t), d.k === 'gpu' ? 'Graphics stopped' : 'Closed', '<b>' + esc(d.dev || d.os) + '</b> ' + esc(d.ver), esc(d.scr), esc(d.br), esc(d.p), f(d.m) + ' min', esc(d.lvl) + ', ' + f(d.ease) + ' of 3', f(d.fps)]), 'Nothing yet.') + '</details>';
   },
+  async reports() {
+    const R = (await api('reports')).rows, wait = R.filter(r => !r.done), old = R.filter(r => r.done), nm = (id, n) => id ? '<a href="#player/' + id + '">' + esc(n) + '</a>' : 'A player who left';
+    const card = r => '<div class="do"><h3>' + nm(r.dst, r.dname) + ' <span class="soft">· ' + esc(r.why) + '</span></h3><p>Reported by ' + nm(r.src, r.sname) + ', ' + ago(r.t) + (r.times > 1 ? '. <b>' + r.times + ' different players have reported them.</b>' : '') + '</p>'
+      + '<div class="list" style="margin-bottom:14px">' + r.log.map(l => '<div><span class="g"><b>' + esc(l.w ? r.dname : r.sname || 'The other player') + '</b>' + (l.p ? ' <span class="soft">(in open chat)</span>' : '') + '<br>' + esc(l.m) + '</span><span class="soft">' + when(l.t) + '</span></div>').join('') + '</div>'
+      + (r.done ? '' : '<div class="line"><a class="b d" href="#player/' + r.dst + '/block">Block this player</a>' + act('seen', 'Done, nothing more to do', { id: r.dst }) + '</div>') + '</div>';
+    return '<h1>Reports</h1><p class="soft">Players sent you these. You see only the messages that were reported.</p>' + (wait.map(card).join('') || '<div class="list"><div class="soft">Nothing to read now.</div></div>') + (old.length ? '<details><summary>Read before (' + old.length + ')</summary>' + old.map(card).join('') + '</details>' : '');
+  },
   async history() { return '<h1>History</h1><p class="soft">Everything done from this page, newest first.</p>' + hist((await api('log')).rows); },
-  async more() { return '<h1>More</h1><div class="list" style="margin-top:18px"><a href="#health">' + ic('health') + '<b class="g">Game health</b></a><a href="#history">' + ic('history') + '<b class="g">History</b></a><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
+  async more() { return '<h1>More</h1><div class="list" style="margin-top:18px"><a href="#health">' + ic('health') + '<b class="g">Game health</b></a><a href="#reports">' + ic('reports') + '<b class="g">Reports</b></a><a href="#history">' + ic('history') + '<b class="g">History</b></a><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
   async player(id, tab) {
     if (!U || U.id !== +id || U.old) U = await api('user?id=' + (+id || 0));
     if (!ST) ST = await api('stats');
@@ -215,7 +223,7 @@ const words = {
   dance: d => ({ b: { on: d.on === '1', m: d.m } }),
   biz: d => { const on = d.on === '1', biz = on ? $('#bizsel').value : d.biz; if (!biz) throw 'Choose a business first.'; return { b: { on, biz }, q: on ? null : ['Take ' + esc(d.what) + ' from ' + esc(U.name) + '?', 'It goes back on sale.', 'Take it', 'd'] }; },
   block: () => { const s = $('#bh'), hours = +s.value; return { b: { hours, why: $('#bw').value }, q: ['Block ' + esc(U.name) + '?', 'They are signed out now. Time: ' + s.selectedOptions[0].textContent.toLowerCase() + '.', 'Block', 'd'] }; },
-  unblock: () => ({ b: {} }), kick: () => ({ b: {}, q: ['Sign ' + esc(U.name) + ' out now?', 'They can sign in again.', 'Sign out', 'd'] }),
+  unblock: () => ({ b: {} }), seen: () => ({ b: {} }), kick: () => ({ b: {}, q: ['Sign ' + esc(U.name) + ' out now?', 'They can sign in again.', 'Sign out', 'd'] }),
   link: d => ({ b: {}, q: d.again ? ['Make a new link for ' + esc(U.name) + '?', 'The link you sent before stops working.', 'Make a new link', 'y'] : null }),
   unlink: d => ({ b: {}, q: ['Cancel the link for ' + esc(d.name || U.name) + '?', 'It stops working. You can make a new one.', 'Cancel link', 'd'] }),
 };
@@ -245,7 +253,7 @@ async function draw(keep) {
   if (!KEY) return login();
   if (!$('main')) { frame(); badge(); }
   const n = ++turn, [v, a, b] = route(), key = location.hash, cur = v === 'player' ? 'players' : v;
-  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (cur === 'health' || cur === 'history')); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (cur === 'health' || cur === 'history' || cur === 'reports')); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
   const open = keep ? [...document.querySelectorAll('main details')].map(d => d.open) : [];
   let h; try { h = await V[v](v === 'players' ? decodeURIComponent(b || '') : a, b); } catch (e) { if (!KEY) return; h = '<h1>Could not open this page</h1><p class="soft">' + esc(e.message) + '</p><button class="b y" data-again>Try again</button>'; }
   if (n !== turn || !KEY) return;   // another page was opened meanwhile

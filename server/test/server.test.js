@@ -518,3 +518,14 @@ test('rooms: in a full club strangers stop at the number, a friend is still seen
   const heard = L.map((c, i) => (c.got.some(m => m.t === 'say') ? i : -1)).filter(i => i >= 0); assert.ok(heard.includes(1) && heard.includes(2)); assert.ok(!heard.includes(4) && !heard.includes(6), 'heard: ' + heard);
   for (const c of L) c.close();
 });
+
+test('private chat over the line: near list, hi, yes, words, and quiet hears nobody', async () => {
+  const [a] = await account('dm_ada', 'secret77', { dob: '1995-05-05' }), [b] = await account('dm_bola', 'secret77', { dob: '1996-05-05' });
+  a.send({ t: 'p', x: 7000, y: 0, z: 7000, r: 0, a: 'i', s: 0 }); b.send({ t: 'p', x: 7010, y: 0, z: 7000, r: 0, a: 'i', s: 0 }); await a.next('w');
+  a.send({ t: 'dm', a: 'near' }); const L = await a.next('dmnear'); assert.deepEqual(L.l.map(x => [x.n, x.d]), [['dm_bola', 10]]);
+  a.send({ t: 'dm', a: 'hi', n: 'dm_bola', g: 1 }); assert.equal((await b.next('dmhi')).n, 'dm_ada'); b.send({ t: 'dm', a: 'yes', n: 'dm_ada' }); await a.next('dmyes');
+  b.send({ t: 'dm', a: 'say', n: 'dm_ada', m: 'how you dey' }); assert.equal((await a.next(m => m.t === 'dmsay' && !m.me)).m, 'how you dey');
+  b.send({ t: 'dm', a: 'who', w: 2 }); await b.next(m => m.t === 'dm' && m.who === 2); for (const ch of ['n', 'a']) a.send({ t: 'say', m: 'anybody there ' + ch, ch }); await a.next(m => m.t === 'say' && m.ch === 'a');
+  b.send({ t: 'say', m: 'I talk', ch: 'n' }); assert.match((await b.next(m => m.t === 'err' && m.w === 'say')).m, /quiet/); assert.ok(!b.got.some(m => m.t === 'say'), 'quiet hears nobody');
+  a.close(); b.close();
+});

@@ -71,8 +71,8 @@ export function createOnline(api) {
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
       case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); break;
       case 'frreq': api.toast(`👥 ${m.n} wants to be your friend. Tap the friends button to accept.`, 4); break;
-      case 'err': if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showErr(m.w, m.m); break;
-      case 'ok': if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
+      case 'err': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showErr(m.w, m.m); break;
+      case 'ok': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
       case 'pk': case 'pkme': case 'pkd': case 'pkt': case 'pkf': api.park && api.park(m); break;
@@ -83,6 +83,7 @@ export function createOnline(api) {
       case 'polme': api.pol && api.pol(m); break;
       case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
       case 'gc': case 'gclog': case 'gcsay': api.gc && api.gc(m); break;
+      case 'dm': case 'dmnear': case 'dmhi': case 'dmyes': case 'dmlog': case 'dmsay': api.dm && api.dm(m); break;
       case 'dn': api.dn && api.dn(m); break;
       case 'dl': case 'dlnew': case 'dlgot': case 'dlend': api.dl && api.dl(m); break;
       case 'gw': case 'gwo': case 'gwcut': api.gw && api.gw(m); break;
@@ -178,7 +179,7 @@ export function createOnline(api) {
     b.push(s); if (b.length > 10) b.splice(0, b.length - 10);
   }
   function gone(id) { const R = RS.get(id); if (!R) return; RS.delete(id); dropBody(R); dropCar(R); if (R.stk) { R.stk.remove(); R.stk = null; } for (const sp of [R.tag, R.bub, R.glow]) if (sp) { sp.removeFromParent(); sp.material.map.dispose(); sp.material.dispose(); } }
-  function dropAll() { api.gc && api.gc({ t: 'gcout' }); for (const id of [...RS.keys()]) gone(id); }
+  function dropAll() { api.gc && api.gc({ t: 'gcout' }); api.dm && api.dm({ t: 'dmout' }); for (const id of [...RS.keys()]) gone(id); }
 
   async function makeBody(R) {
     if (R.loading) return; R.loading = true;
@@ -422,8 +423,10 @@ export function createOnline(api) {
     const mine = S.me && m.i === S.me.id;
     CH.lines.push({ n: m.n, m: m.m, ch: m.ch, mine, t: performance.now() }); if (CH.lines.length > CHAT_MAX) CH.lines.shift();
     drawChat();
-    const R = RS.get(m.i);
-    if (R && m.ch === 'n') { if (R.bub) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); } R.bub = bubbleSprite(m.m); scene.add(R.bub); R.bubT = 7; }
+    if (m.ch === 'n') bubble(m.i, m.m);
+  }
+  function bubble(id, text) { const R = RS.get(id);
+    if (R) { if (R.bub) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); } R.bub = bubbleSprite(text); scene.add(R.bub); R.bubT = 7; }
   }
   const nameCol = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360},75%,68%)`; };
   function drawChat() {
@@ -433,7 +436,7 @@ export function createOnline(api) {
     for (const l of show) {
       const d = document.createElement('div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : l.ch === 'r' ? ' room' : '') + (l.mine ? ' mine' : '');
       const b = document.createElement('b'); b.textContent = l.n; b.style.color = nameCol(l.n);
-      if (CH.open && !l.mine) { b.className = 'mutable'; b.title = 'Tap to mute'; b.addEventListener('click', () => muteAsk(l.n)); }
+      if (CH.open && !l.mine) { b.className = 'mutable'; b.title = 'Mute, block or report'; b.addEventListener('click', () => { if (api.person) { closeChat(); api.person(l.n); } else muteAsk(l.n); }); }
       const sp = document.createElement('span'); sp.textContent = l.m;
       if (l.ch === 'a' || l.ch === 'r') { const k = document.createElement('i'); k.textContent = l.ch === 'a' ? 'ALL' : 'ROOM'; d.appendChild(k); }
       d.append(b, sp); box.appendChild(d);
@@ -449,6 +452,7 @@ export function createOnline(api) {
   }
   function openChat() {
     if (!S.me) { openPanel(); return; }
+    if (api.quiet && api.quiet()) { api.people('set'); return; }   // on quiet: the setting, not the chat
     CH.open = true; $('#chatBar').hidden = false; drawChat(); api.typing(true);
     const inp = $('#chatIn'); setTimeout(() => inp.focus(), 30); chatSeg();
   }
@@ -575,7 +579,7 @@ export function createOnline(api) {
     $('#olFrForm') && $('#olFrForm').addEventListener('submit', e => { e.preventDefault(); const u = $('#olFrIn').value.trim(); if (u.length < 3) return frMsg('Type your friend\'s username.', false); if (send({ t: 'fr', a: 'add', u })) $('#olFrIn').value = ''; });
     $('#frBtn') && $('#frBtn').addEventListener('click', openFriends);
     // chat
-    $('#chatBtn').addEventListener('click', () => { if (CH.open) closeChat(); else openChat(); });
+    $('#chatBtn').addEventListener('click', () => { if (CH.open) closeChat(); else if (api.people) api.people(); else openChat(); });
     $('#chatBar').addEventListener('submit', e => { e.preventDefault(); sendChat(); });
     $('#chatBar').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeChat(); });
     $('#chatX').addEventListener('click', closeChat);
@@ -590,7 +594,8 @@ export function createOnline(api) {
   ui();
 
   return {
-    frame, cash, openPanel, openChat, send, lookNow: lookTick, openFriends,
+    frame, cash, openPanel, openChat, send, bubble, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
+    loud: ch => { CH.ch = ch; openChat(); }, closeChat: () => { if (CH.open) closeChat(); }, hush: () => { if (CH.open) closeChat(); CH.lines = []; drawChat(); for (const R of RS.values()) if (R.bub) R.bubT = 0; }, lookNow: lookTick, openFriends,
     // a friend's motor right by you, stopped or slow (to ride with them), and where it is now while you ride
     friendCar: (x, z) => { let best = null, bd = 1e9; for (const R of RS.values()) { const s = R.s; if (!s || !isFr(R.n) || !s.v || s.rd || s.in || s.v === 'skate' || Math.abs(s.s) > 3 || ridersOf(R.id).length >= seatsFor(s.v).length) continue;
       const W = R.car && R.car.def ? R.car.def.W / 2 + 2.2 : 3.6, d = Math.hypot(s.x - x, s.z - z); if (d < Math.max(W, 3.2) + 1 && d < bd) { bd = d; best = { id: R.id, n: R.n, type: s.v, vc: s.vc, x: s.x, y: s.y, z: s.z, h: s.r }; } } return best; },
