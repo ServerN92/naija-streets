@@ -64,6 +64,14 @@ dialog{background:var(--raise);color:var(--text);border:1px solid var(--line);bo
 .who .line{margin:0;width:100%}.who .line .b{flex:1}.steps>li{padding:60px 16px 18px}.steps>li::before{left:16px;top:16px}.link{flex-wrap:wrap}.link input{flex:1 0 100%}.chart{gap:2px;padding-inline:12px}.list>*{padding:14px}
 .bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;background:var(--side);border-top:1px solid var(--line);z-index:9}.bottom a{display:grid;justify-items:center;gap:3px;padding:10px 2px 12px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;position:relative}.bottom a.on{color:var(--danfo)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.pl{grid-template-columns:minmax(0,2fr) .9fr minmax(0,1.4fr) .9fr 1fr 50px}.pl small,.sm{font-size:14px;color:var(--soft);font-weight:400;display:block}.pl small{overflow-wrap:anywhere}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tools .b{margin-left:auto}
+textarea{font:inherit;color:inherit;background:#0D1014;border:1px solid var(--line);border-radius:9px;padding:11px 13px;width:100%;min-height:104px;resize:vertical;display:block}
+.fl{display:block;font-weight:600;margin:0 0 6px}.fl+*{margin-bottom:16px}.count{color:var(--soft);font-size:14px;margin:-10px 0 16px;text-align:right;max-width:none}
+/* the owner's message, and how it looks in the game */
+.msg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}.scr{border-radius:16px;border:6px solid #000;background:linear-gradient(#7fa9c4 0 38%,#b9a383 38% 55%,#4a4d52 55%);height:268px;display:grid;justify-items:center;align-items:start;padding:12px;overflow:hidden}
+.gm{background:rgba(12,14,18,.96);border-radius:12px;border-top:3px solid var(--danfo);padding:13px 16px;width:100%;max-width:300px}.gm b{color:var(--danfo)}.gm p{margin:4px 0 10px;font-size:15px;line-height:1.35;overflow-wrap:anywhere;max-height:142px;overflow:hidden}.gm span{display:block;background:var(--danfo);color:var(--ink);text-align:center;font-weight:700;border-radius:8px;padding:6px}
+@media(max-width:820px){.msg{display:block}.msg .do+div{margin-top:18px}.pl{grid-template-columns:minmax(0,1fr) auto}.tools select{flex:1}.tools .b{margin:0;width:100%}}
 </style></head><body><div id="root"></div><div class="toast" id="toast" role="status"></div><dialog id="ask"></dialog>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -73,14 +81,14 @@ const left = t => { const d = t - Date.now(); return d <= 0 ? 'no time' : d < 36
 const date = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'not known';
 const when = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const MB = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB', span = s => s < 3600 ? Math.floor(s / 60) + ' min' : s < 172800 ? Math.floor(s / 3600) + ' hours' : Math.floor(s / 86400) + ' days';
-const I = { home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', players: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/>', passwords: '<circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', reports: '<path d="M5 22V3h13l-3 5 3 5H5"/>', health: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' };
+const I = { home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', players: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/>', passwords: '<circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', messages: '<path d="M3 5h18v12H9l-5 4v-4H3z"/>', reports: '<path d="M5 22V3h13l-3 5 3 5H5"/>', health: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' };
 const ic = k => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
-const NAV = [['home', 'Home'], ['players', 'Players'], ['passwords', 'Passwords'], ['money', 'Money'], ['reports', 'Reports'], ['health', 'Game health'], ['history', 'History']], BAR = [...NAV.slice(0, 4), ['more', 'More']];
+const NAV = [['home', 'Home'], ['players', 'Players'], ['messages', 'Messages'], ['passwords', 'Passwords'], ['money', 'Money'], ['reports', 'Reports'], ['health', 'Game health'], ['history', 'History']], BAR = [...NAV.slice(0, 4), ['more', 'More']];
 const TABS = [['about', 'About'], ['money', 'Money'], ['password', 'Password'], ['jobs', 'Jobs and roles'], ['block', 'Block'], ['history', 'History']];
 const JOB = { okada: 'Okada rider', dispatch: 'Dispatch rider', water: 'Pure water hawker', farmer: 'Farmer', agbero: 'Park boy (agbero)', police: 'Police officer' };
-const DID = { cash: 'Money', block: 'Blocked', seen: 'Report read', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player' };
+const DID = { cash: 'Money', block: 'Blocked', seen: 'Report read', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player', notice: 'Message sent', unnotice: 'Message stopped', list: 'Player list downloaded' };
 const KIND = { play: 'Work and shopping in the game', start: 'New accounts', 'admin give': 'Given by you', 'admin take': 'Seized by you', 'admin set': 'Set by you' };
-let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, MADE = {}, turn = 0, at = '';
+let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, osf = '', ctf = '', mtab = 'game', draft = { m: '', who: 'all' }, MADE = {}, turn = 0, at = '';
 const seenAt = {};   // how far down each page was, so going back lands in the same place
 try { KEY = sessionStorage.getItem('nsAdminKey'); } catch (e) { /* private window */ }
 
@@ -112,6 +120,9 @@ function state(s) {   // the server in words: [good, bad or wait, name, what we 
     [late ? (young ? 'wait' : 'bad') : '', late ? (young ? 'The first backup is on its way' : 'Players’ accounts were not backed up today') : 'Players’ accounts are backed up', b ? 'Last backup ' + ago(b.t) : 'No backup yet']];
 }
 
+const which = q => 'q=' + encodeURIComponent(q) + '&sort=' + sort + '&group=' + grp + '&os=' + osf + '&ct=' + encodeURIComponent(ctf);
+const grey = s => '<span class="soft">' + s + '</span>';
+
 // ---- the pages: each one asks the server, then returns its html
 const V = {
   async home() {
@@ -128,14 +139,24 @@ const V = {
       + '<h2>Lagos now</h2>' + kv([['Park chairman', s.chair && s.chair.id ? '<a href="#player/' + s.chair.id + '">' + esc(s.chair.name) + '</a>' : 'Kasali (game character)'], ['Businesses with an owner', own + ' of ' + s.biz.length], ['Money in all pockets', N(s.cash)], ['Blocked players', NN(s.blocked)]]);
   },
   async players(q = '') {
-    const r = await api('users?q=' + encodeURIComponent(q) + '&page=' + page + '&sort=' + sort + '&group=' + grp), last = Math.max(1, Math.ceil(r.n / r.per));
+    const r = await api('users?' + which(q) + '&page=' + page), last = Math.max(1, Math.ceil(r.n / r.per));
     if (page >= last) { page = last - 1; return V.players(q); }
     return '<div class="head"><h1>Players</h1>' + pick('psort', sort, [['id', 'Newest first'], ['seen', 'Last seen first'], ['worth', 'Richest first'], ['cash', 'Most in pocket first'], ['name', 'A to Z']], 'Order') + '</div>'
       + '<div class="chips">' + r.groups.map(g => '<button data-g="' + g.k + '" class="' + (g.k === grp ? 'on' : '') + '"' + (g.k === grp ? ' aria-pressed="true"' : '') + '>' + g.name + '<b>' + NN(g.n) + '</b></button>').join('') + '</div>'
       + (q ? '<p>' + NN(r.n) + ' found for “' + esc(q) + '”. <a href="#players">Show everybody</a></p>' : '')
-      + '<div class="list"><div class="pl h"><span>Player</span><span>Status</span><span>Last seen</span><span class="r hide">Worth</span><span class="r hide">In pocket</span><span></span></div>'
-      + (r.rows.map(p => '<a class="pl" href="#player/' + p.id + '"><span style="overflow-wrap:anywhere"><b>' + esc(p.name) + '</b> <span class="soft">#' + p.id + '</span></span>' + stt(p) + '<span>' + cap(p.status === 'online' ? 'now' : ago(p.seen)) + '</span><span class="r">' + N(p.worth) + '</span><span class="r hide">' + N(p.cash) + '</span><span class="go">Open</span></a>').join('') || '<div class="soft">No player here.</div>') + '</div>'
+      + '<div class="tools">' + pick('osf', osf, [['', 'Any device'], ['android', 'Android'], ['ios', 'iPhone and iPad'], ['pc', 'Computer']], 'Device') + pick('ctf', ctf, [['', 'Any country'], ...[...r.lands.map(l => l.ct), ...(ctf && !r.lands.some(l => l.ct === ctf) ? [ctf] : [])].map(c => [esc(c), esc(c)])], 'Country') + '<button class="b" data-down="' + esc(q) + '"' + (r.n ? '' : ' disabled') + '>Download this list</button></div>'
+      + '<div class="list"><div class="pl h"><span>Player and email</span><span>Status</span><span>Device</span><span>Country</span><span class="r hide">Worth</span><span></span></div>'
+      + (r.rows.map(p => '<a class="pl" href="#player/' + p.id + '"><span style="overflow-wrap:anywhere"><b>' + esc(p.name) + '</b> <span class="soft">#' + p.id + '</span><small>' + esc(p.email || 'No email') + '</small></span><span>' + stt(p) + (p.status === 'online' ? '' : '<small>' + cap(ago(p.seen)) + '</small>') + '</span><span>' + (p.dev ? esc(p.dev.name) : grey('Not known yet')) + '</span><span>' + (p.dev && p.dev.ct ? esc(p.dev.ct) : grey('Not known')) + '</span><span class="r hide">' + N(p.worth) + '</span><span class="go">Open</span></a>').join('') || '<div class="soft">No player here.</div>') + '</div>'
       + (last > 1 ? '<div class="pages"><button class="b" data-page="-1"' + (page ? '' : ' disabled') + '>Back</button><span>Page ' + (page + 1) + ' of ' + last + '</span><button class="b" data-page="1"' + (page + 1 < last ? '' : ' disabled') + '>Next</button></div>' : '');
+  },
+  async messages() {
+    const r = await api('notices'), tabs = '<nav class="tabs" aria-label="Messages">' + [['game', 'Inside the game'], ['email', 'By email']].map(t => '<a href="#messages" data-mt="' + t[0] + '" class="' + (t[0] === mtab ? 'on' : '') + '"' + (t[0] === mtab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav>', pl = n => NN(n) + (n === 1 ? ' player' : ' players');
+    if (mtab === 'email') return '<h1>Messages</h1>' + tabs + '<div class="do"><h3>Email is not switched on yet</h3><p style="margin:0">It needs your own account with an email sending service (Resend). When you have it, the box to write and send emails comes here.</p></div>'
+      + '<div class="do"><h3>' + pl(r.want) + ' said yes to game news</h3><p>Only they will get your emails. The others did not say yes, so they are left out.</p><a class="b" style="display:inline-block" href="#players" data-g="news">See them</a></div>';
+    return '<h1>Messages</h1>' + tabs + '<div class="msg"><div class="do"><label class="fl" for="mw">Who gets it?</label>' + pick('mw', draft.who, [['all', 'Everybody (' + NN(r.all) + ')'], ['online', 'Online now (' + NN(r.online) + ')']], 'Who gets it')
+      + '<label class="fl" for="mt">Your message</label><textarea id="mt" maxlength="' + r.max + '" placeholder="For example: New pets are here! Visit the pet shop in Mushin.">' + esc(draft.m) + '</textarea><p class="count"><span id="mc"></span> of ' + r.max + ' letters</p><button class="b y" data-send>Send message</button><p id="mh" style="margin:14px 0 0"></p></div>'
+      + '<div><span class="fl">How players see it</span><div class="scr"><div class="gm"><b>News from Naija Streets</b><p id="mp"></p><span>OK</span></div></div></div></div>'
+      + '<h2>Sent before</h2>' + list(r.rows.map(x => '<div><span class="g" style="overflow-wrap:anywhere">' + esc(x.m) + '<br><span class="soft">' + (x.who === 'all' ? 'Everybody' : 'Online then') + ', ' + when(x.t) + (x.off ? ', stopped' : '') + '</span></span><span class="soft r">Read by ' + NN(x.seen) + ' of ' + NN(x.sent) + '</span>' + (x.live ? '<button class="b" data-stop="' + x.id + '">Stop</button>' : '') + '</div>'), 'Nothing yet.');
   },
   async passwords() {
     const r = await api('links');
@@ -170,7 +191,7 @@ const V = {
     return '<h1>Reports</h1><p class="soft">Players sent you these. You see only the messages that were reported.</p>' + (wait.map(card).join('') || '<div class="list"><div class="soft">Nothing to read now.</div></div>') + (old.length ? '<details><summary>Read before (' + old.length + ')</summary>' + old.map(card).join('') + '</details>' : '');
   },
   async history() { return '<h1>History</h1><p class="soft">Everything done from this page, newest first.</p>' + hist((await api('log')).rows); },
-  async more() { return '<h1>More</h1><div class="list" style="margin-top:18px"><a href="#health">' + ic('health') + '<b class="g">Game health</b></a><a href="#reports">' + ic('reports') + '<b class="g">Reports</b></a><a href="#history">' + ic('history') + '<b class="g">History</b></a><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
+  async more() { return '<h1>More</h1><div class="list" style="margin-top:18px"><a href="#money">' + ic('money') + '<b class="g">Money</b></a><a href="#health">' + ic('health') + '<b class="g">Game health</b></a><a href="#reports">' + ic('reports') + '<b class="g">Reports</b></a><a href="#history">' + ic('history') + '<b class="g">History</b></a><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
   async player(id, tab) {
     if (!U || U.id !== +id || U.old) U = await api('user?id=' + (+id || 0));
     if (!ST) ST = await api('stats');
@@ -180,12 +201,17 @@ const V = {
 
 // ---- one player
 const facts = u => { const o = u.owns, home = o.home != null; return { joined: ['Joined', date(u.created)], email: ['Email', esc(u.email || 'None saved')], home: home && ['Lives in', esc(o.home)], job: home && ['Work', esc(JOB[o.job] || cap(o.job) || 'None')], cars: home && ['Cars', o.cars || 'None'], pets: home && o.pets.length > 0 && ['Pets', esc(o.pets.join(', '))], houses: home && ['Houses bought', (o.houses || 'None') + (o.estates ? ' and ' + o.estates + ' whole estate' + (o.estates > 1 ? 's' : '') : '')], pocket: ['In pocket', N(u.cash)], bank: ['Bank account', u.bank ? esc(u.bank.bank.toUpperCase()) + ' ' + esc(u.bank.acct) : 'None'] }; };
+const contact = u => { const L = u.devs || [], d = L[0], no = grey('Not known yet'), OS = { ios: 'iOS ', android: 'Android ' };
+  const sys = d => OS[d.os] ? (OS[d.os] + d.ver).trim() : '', plain = d => d.code && d.os === 'android' && d.name !== d.code ? '<span class="sm">code ' + esc(d.code) + '</span>' : '';
+  return kv([['Email', esc(u.email || 'None saved')], ['Wants game news', u.news === 1 ? 'Yes' : u.news === 0 ? 'No' : 'Not asked yet'], ['Device', d ? esc(d.name) + plain(d) : no], ['System', d ? esc(sys(d)) || 'Computer' : no], ['Browser', d ? esc(d.br) || no : no], ['Country', d && d.ct ? esc(d.ct) + '<span class="sm">from the clock setting</span>' : no]])
+    + (d && d.os === 'ios' && / or /.test(d.name) ? '<p class="soft" style="margin-top:10px">An iPhone does not say its model. These are the models with this screen size.</p>' : '')
+    + (L.length > 1 ? '<h2>Devices they used</h2>' + list(L.map(d => '<div><span class="g"><b>' + esc(d.name) + '</b><br><span class="soft">' + esc([sys(d), d.br, d.ct].filter(Boolean).join(', ')) + '</span></span><span class="soft">' + cap(ago(d.t)) + '</span></div>'), '') : ''); };
 const B = {
   about(u) {
     const f = facts(u), o = u.owns;
     return (u.banWhy && u.status !== 'offline' && u.status !== 'online' ? '<div class="do" style="margin-bottom:14px"><h3 class="down">Blocked</h3><p style="margin:0">Reason: ' + esc(u.banWhy) + '</p></div>' : '')
-      + kv([f.pocket, ['Worth in all', o.worth == null ? 'Not counted yet' : N(o.worth)], f.bank, ['Owes the bank', o.loan ? N(o.loan) : 'Nothing'], f.home, f.job, f.houses, f.cars, f.pets, o.home != null && ['Clothes', NN(o.clothes)], o.home != null && ['Street cred', NN(o.cred)],
-        ['Police', u.law.cop ? esc(u.law.rank) + ', ' + u.law.arrests + ' arrests' + (u.law.ban ? ', suspended' : '') : 'Not in the force'], ['Motor park', u.chair ? 'Chairman' : 'No seat'], ['Businesses', u.biz.length ? u.biz.map(b => esc(b.name || b.id)).join(', ') : 'None'], f.email, f.joined, ['Last seen', cap(u.status === 'online' ? 'now' : ago(u.seen))]]);
+      + '<h2 style="margin-top:0">Contact and device</h2>' + contact(u) + '<h2>In the game</h2>' + kv([f.pocket, ['Worth in all', o.worth == null ? 'Not counted yet' : N(o.worth)], f.bank, ['Owes the bank', o.loan ? N(o.loan) : 'Nothing'], f.home, f.job, f.houses, f.cars, f.pets, o.home != null && ['Clothes', NN(o.clothes)], o.home != null && ['Street cred', NN(o.cred)],
+        ['Police', u.law.cop ? esc(u.law.rank) + ', ' + u.law.arrests + ' arrests' + (u.law.ban ? ', suspended' : '') : 'Not in the force'], ['Motor park', u.chair ? 'Chairman' : 'No seat'], ['Businesses', u.biz.length ? u.biz.map(b => esc(b.name || b.id)).join(', ') : 'None'], f.joined, ['Last seen', cap(u.status === 'online' ? 'now' : ago(u.seen))]]);
   },
   money: u => '<div class="do"><h3>In pocket: ' + N(u.cash) + '</h3><p>Type an amount, then choose.</p><div class="line"><input id="amt" type="number" min="0" step="100" inputmode="numeric" placeholder="Amount in naira" aria-label="Amount in naira">' + act('cash', 'Give', { mode: 'give' }, 'y') + act('cash', 'Seize', { mode: 'take' }, 'd') + act('cash', 'Set pocket to this', { mode: 'set' }) + '</div></div>'
     + '<div class="do"><h3>' + (u.frozen ? 'Bank account is frozen' : 'Bank account') + '</h3><p>' + (u.frozen ? 'No bank moves until you unfreeze it.' : 'Freezing stops all bank moves until you unfreeze it.') + '</p>' + act('freeze', u.frozen ? 'Unfreeze bank' : 'Freeze bank', { on: u.frozen ? 0 : 1 }) + '</div>'
@@ -253,14 +279,31 @@ async function draw(keep) {
   if (!KEY) return login();
   if (!$('main')) { frame(); badge(); }
   const n = ++turn, [v, a, b] = route(), key = location.hash, cur = v === 'player' ? 'players' : v;
-  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (cur === 'health' || cur === 'history' || cur === 'reports')); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (cur === 'health' || cur === 'history' || cur === 'reports' || cur === 'money')); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
   const open = keep ? [...document.querySelectorAll('main details')].map(d => d.open) : [];
   let h; try { h = await V[v](v === 'players' ? decodeURIComponent(b || '') : a, b); } catch (e) { if (!KEY) return; h = '<h1>Could not open this page</h1><p class="soft">' + esc(e.message) + '</p><button class="b y" data-again>Try again</button>'; }
   if (n !== turn || !KEY) return;   // another page was opened meanwhile
   $('main').innerHTML = h; at = key; document.querySelectorAll('main details').forEach((d, i) => d.open = !!open[i]);
   if ($('#pq')) find('#pq', '#phits', '/password');
   const on = $('.tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  sample();
   if (!keep) scrollTo(0, v === 'players' ? seenAt[key] || 0 : 0);
+}
+function sample() {   // the message as it is typed
+  const t = $('#mt'); if (!t) return; draft.m = t.value; draft.who = $('#mw').value; $('#mc').textContent = t.value.length; $('#mp').textContent = t.value.replace(/\s+/g, ' ').trim() || 'Your message';
+  $('#mh').textContent = draft.who === 'all' ? 'Players who are not online see it the next time they play, for up to 7 days.' : 'Only those who are playing at this moment see it.';
+}
+async function sendMsg() {
+  const m = draft.m.replace(/\s+/g, ' ').trim(); if (!m) return toast('Write a message first.', 1);
+  ask(draft.who === 'all' ? 'Send this to everybody?' : 'Send this to those online now?', esc(m), 'Send message', 'y', async () => { try { await api('notice', { m, who: draft.who }); draft.m = ''; toast('Message sent.'); } catch (e) { toast(e.message, 1); } if (KEY) draw(1); });
+}
+// the list as a file that opens in Excel (a name that starts with = + - @ must not become a sum)
+async function download(q) {
+  let r; try { r = await api('list?' + which(q)); } catch (e) { return toast(e.message, 1); }
+  const c = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, d = t => new Date(t).toISOString().slice(0, 10);
+  const L = [['Number', 'Name', 'Email', 'Wants game news', 'Device', 'Country', 'Joined', 'Last seen'], ...r.rows.map(p => [p.id, p.name, p.email, p.news ? 'Yes' : 'No', p.dev ? p.dev.name : '', p.dev ? p.dev.ct : '', d(p.created), d(p.seen)])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.map(x => x.map(c).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'naija-streets-players-' + d(Date.now()) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+  toast(NN(r.rows.length) + (r.rows.length === 1 ? ' player' : ' players') + ' saved. Keep this file private.');
 }
 function find(i, h, tail) {
   const q = $(i), x = $(h); let n = 0, t;
@@ -280,14 +323,19 @@ document.addEventListener('click', e => {
   const c = s => e.target.closest(s); let b;
   if (c('[data-lock]')) { e.preventDefault(); return lock(); }
   if ((b = c('[data-act]'))) return doIt(b);
-  if ((b = c('[data-to]'))) { document.querySelectorAll('.hits').forEach(x => x.hidden = true); $('#q').value = ''; U = null; grp = 'all'; page = 0; location.hash = b.dataset.to; return; }
+  if ((b = c('[data-mt]'))) { e.preventDefault(); mtab = b.dataset.mt; return void draw(1); }
+  if ((b = c('[data-down]'))) return void download(b.dataset.down);
+  if (c('[data-send]')) return void sendMsg();
+  if ((b = c('[data-stop]'))) { const id = +b.dataset.stop; return ask('Stop this message?', 'Players who have not read it yet will not see it.', 'Stop it', 'd', async () => { try { await api('notice', { stop: id }); toast('Message stopped.'); } catch (x) { toast(x.message, 1); } if (KEY) draw(1); }); }
+  if ((b = c('[data-to]'))) { document.querySelectorAll('.hits').forEach(x => x.hidden = true); $('#q').value = ''; U = null; grp = 'all'; osf = ctf = ''; page = 0; location.hash = b.dataset.to; return; }
   if (!c('.find')) document.querySelectorAll('.hits').forEach(x => x.hidden = true);
-  if ((b = c('[data-g]'))) { grp = b.dataset.g; page = 0; delete seenAt[location.hash]; if (b.tagName === 'BUTTON') draw(1); return; }
+  if ((b = c('[data-g]'))) { grp = b.dataset.g; page = 0; delete seenAt[location.hash]; if (b.tagName === 'BUTTON') draw(1); else osf = ctf = ''; return; }
   if ((b = c('[data-page]'))) { page = Math.max(0, page + +b.dataset.page); return void draw(1).then(() => scrollTo(0, 0)); }
   if (c('[data-again]')) return draw();
   if (c('[data-copy]')) { const i = $('#lk'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast('Link copied.'), () => toast(document.execCommand('copy') ? 'Link copied.' : 'Press and hold the link to copy it.')); }
 });
-document.addEventListener('change', e => { const v = e.target.value; if (e.target.id === 'psort') { sort = v; page = 0; draw(1); } if (e.target.id === 'mdays') { mdays = v; draw(1); } if (e.target.id === 'pdays') { pdays = v; draw(1); } });
+document.addEventListener('change', e => { const v = e.target.value; if (e.target.id === 'psort') { sort = v; page = 0; draw(1); } if (e.target.id === 'osf') { osf = v; page = 0; draw(1); } if (e.target.id === 'ctf') { ctf = v; page = 0; draw(1); } if (e.target.id === 'mw') sample(); if (e.target.id === 'mdays') { mdays = v; draw(1); } if (e.target.id === 'pdays') { pdays = v; draw(1); } });
+document.addEventListener('input', e => { if (e.target.id === 'mt') sample(); });
 addEventListener('scroll', () => { if (at === location.hash) seenAt[at] = scrollY; }, { passive: true });
 addEventListener('hashchange', () => { const [v, a] = route(); if (v !== 'player' || !U || U.id !== +a) U = null; if (KEY) draw(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'amt') e.preventDefault(); });

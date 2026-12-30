@@ -15,7 +15,7 @@ const names = r => r.rows.map(u => u.name).sort();
 test('each player falls in the right groups, and the counts agree with the lists', () => {
   const { db, on, mk, c } = setup(); const a = mk('Ada', 0.5, 0), b = mk('Bola', 3, 2), d = mk('Dayo', 100, 40), e = mk('Efe', 90, 60);
   on.push(a); db.setBlock(b, 1, 0, 'x'); db.setBlock(d, 0, T + DAY, 'y'); db.setBlock(e, 0, T - 1, 'over'); db.setFrozen(e, true);
-  const want = { all: ['Ada', 'Bola', 'Dayo', 'Efe'], online: ['Ada'], new1: ['Ada'], new7: ['Ada', 'Bola'], active7: ['Ada', 'Bola'], quiet: ['Dayo', 'Efe'], blocked: ['Bola', 'Dayo'], frozen: ['Efe'] };
+  const want = { all: ['Ada', 'Bola', 'Dayo', 'Efe'], online: ['Ada'], new1: ['Ada'], new7: ['Ada', 'Bola'], active7: ['Ada', 'Bola'], email: [], news: [], quiet: ['Dayo', 'Efe'], blocked: ['Bola', 'Dayo'], frozen: ['Efe'] };
   assert.deepEqual(Object.keys(want), Object.keys(GROUPS));
   for (const g of c.groups()) { assert.deepEqual(names(c.players({ group: g.k })), want[g.k], g.k); assert.equal(g.n, want[g.k].length, g.k); }
   assert.equal(c.players({ group: '__proto__', sort: 'constructor' }).n, 4);

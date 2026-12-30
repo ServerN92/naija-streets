@@ -6,6 +6,7 @@ import { Limits } from './auth.js';
 import { rankName, LAW } from './law.js';
 import { createControl } from './control.js';
 import { createLinks } from './links.js';
+import { CT, cleanMsg } from './contacts.js';
 
 const PAGE = fs.readFileSync(new URL('./admin.html', import.meta.url));
 
@@ -36,8 +37,9 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   };
   const now = () => Date.now();
   const status = (u, t) => u.banned ? 'blocked' : u.ban_until > t ? 'timed' : world.isOnline(u.id) ? 'online' : 'offline';
+  const dev = u => (u.d_os ? world.contacts.show({ os: u.d_os, code: u.d_code, scr: u.d_scr, ver: u.d_ver, br: u.d_br, ct: u.d_ct, t: u.d_t }) : null);
   const row = (u, t) => ({ id: u.id, name: u.name, email: u.email, created: u.created, seen: u.seen, cash: u.cash, ...(u.worth != null ? { worth: u.worth } : {}), frozen: !!u.frozen,
-    status: status(u, t), banUntil: u.ban_until > t ? u.ban_until : 0, banWhy: u.ban_why || '' });
+    status: status(u, t), banUntil: u.ban_until > t ? u.ban_until : 0, banWhy: u.ban_why || '', ...('d_os' in u ? { dev: dev(u), news: u.news } : {}) });
   const lasts = h => h === 1 ? '1 hour' : h >= 48 ? Math.round(h / 24) + ' days' : h + ' hours';
   const record = (a, u, detail) => { db.adminLog(now(), a, u && u.id, u && u.name, detail); log('admin', a, u && u.name, detail || ''); };
 
@@ -47,7 +49,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   function profile(u, t) {
     const parkSt = world.park.state, chair = parkSt && parkSt.chair === u.id;
     return { ...row(u, t), law: world.law.info(u.id), chair, biz: world.biz.all().filter(b => b.owner === u.id), bank: S.bank.get(u.id) || null,
-      dance: world.dance.list(u.id), owns: ctl.owns(u.id), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
+      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id) } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
   }
 
   // the owner's actions on one player
@@ -111,8 +113,23 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
       });
     }
     if (p === 'users') {
-      const g = k => url.searchParams.get(k), r = ctl.players({ text: g('q'), group: g('group'), sort: g('sort'), page: Math.min(1e5, Math.max(0, Math.floor(+g('page')) || 0)) });
-      return json(res, 200, { ...r, rows: r.rows.map(u => row(u, t)), groups: ctl.groups() });
+      const g = k => url.searchParams.get(k), r = ctl.players({ text: g('q'), group: g('group'), sort: g('sort'), os: g('os'), ct: g('ct'), page: Math.min(1e5, Math.max(0, Math.floor(+g('page')) || 0)) });
+      return json(res, 200, { ...r, rows: r.rows.map(u => row(u, t)), groups: ctl.groups(), lands: world.contacts ? world.contacts.lands() : [] });
+    }
+    // the list as a file: names, emails and devices leave the page here, so it is written in the history
+    if (p === 'list') {
+      const g = k => url.searchParams.get(k), L = ctl.everyone({ text: g('q'), group: g('group'), sort: g('sort'), os: g('os'), ct: g('ct') });
+      record('list', null, L.length === 1 ? '1 player' : L.length + ' players');
+      return json(res, 200, { rows: L.map(u => ({ id: u.id, name: u.name, email: u.email || '', news: u.news ? 1 : 0, dev: dev(u), created: u.created, seen: u.seen })) });
+    }
+    if (p === 'notices') { const c = world.contacts; return json(res, 200, { rows: c.list(), online: world.online, all: S.total.get().n, want: c.want(), max: CT.msg, days: CT.days }); }
+    if (p === 'notice' && req.method === 'POST') {
+      const b = await readBody(req);
+      try {
+        if (b.stop != null) { if (!world.contacts.stop(b.stop)) throw 'That message is stopped already.'; record('unnotice', null, 'message ' + b.stop); }
+        else { world.contacts.post(b.m, b.who); record('notice', null, (b.who === 'all' ? 'to everybody: ' : 'to those online: ') + cleanMsg(b.m)); }
+        return json(res, 200, { ok: 1 });
+      } catch (e) { if (typeof e === 'string') return json(res, 400, { e }); throw e; }
     }
     if (p === 'user') {
       const u = db.userById(+url.searchParams.get('id')); if (!u) return json(res, 404, { e: 'No such player.' });

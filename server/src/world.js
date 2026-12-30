@@ -28,6 +28,7 @@ import { createFriends } from './friends.js';
 import { createVisits, roomBase } from './visit.js';
 import { createChatRooms } from './chatroom.js';
 import { createDm } from './dm.js';
+import { createContacts } from './contacts.js';
 import { createGroups } from './groups.js';
 import { createRooms, pubOf } from './rooms.js';
 import { lifeOk, MEN_WEAR, jewelsWorn, NAIL, shoeWorn, lookWorn, credCap, rankOf, jobBadge, jobRankOf, JOB_PTS } from './life.js';
@@ -166,6 +167,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   const craft = createCraft({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), give, cert: (uid, k) => school.certs(uid).includes(k), did: (C, c, st, n) => { bank.loanCut(C, n); politics.tax(C, n, c); daily.order(C, c, st, n); } } });
   // private chat between two players, who may reach you, blocks and reports
   const dm = createDm({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), clean: cleanChat, friends: (a, b) => friends.is(a, b), unfriend: (a, b) => friends.cut(a, b), group: (a, b) => groups.said(a, b), age: uid => love.age(uid), setDob: (uid, d) => { const r = love.setDob(uid, d); const C = online.get(uid); if (r && C) love.hello(C); return r; } } });
+  const contacts = createContacts({ db, now, ctx: { online, send: (C, o) => send(C, o), age: uid => love.age(uid) } });
   const groups = createGroups({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), clean: cleanChat, friends: (a, b) => friends.is(a, b), age: uid => love.age(uid), quiet: uid => dm.quiet(uid), deaf: (uid, who) => dm.deaf(uid, who), blocked: (uid, who) => dm.blocked(uid, who), refuses: (uid, who) => dm.refuses(uid, who) } });   // group chats of friends
   const chatrooms = createChatRooms({ db, now, log, ctx: { online, age: uid => love.age(uid), quiet: uid => dm.quiet(uid), deaf: (uid, who) => dm.deaf(uid, who), heard: (uid, t) => dm.heard(uid, t), send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), user: n => db.user(n), mayBeIn: (r, uid) => visits.mayBeIn(r, uid), clean: cleanChat, take: C => (C.chat = C.chat || new Bucket(4, .4)).take() } });   // chat rooms inside a building
   const rooms = createRooms({ mayBeIn: visits.mayBeIn });   // who sees who inside a building
@@ -209,7 +211,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const life = db.lifeGet(u.id);
     if (life) { C.p.rk = rankOf(life.cr); C.p.jb = jbOf(u.id, life); C.p.sm = life.dirt >= 1 ? 1 : 0; }
     send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, ...counts() });
-    chatrooms.hello(C); dm.hello(C); groups.hello(C); biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); resto.hello(C); deal.hello(C); bag.hello(C); dance.hello(C); craft.hello(C); daily.hello(C);
+    contacts.hello(C); chatrooms.hello(C); dm.hello(C); groups.hello(C); biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); resto.hello(C); deal.hello(C); bag.hello(C); dance.hello(C); craft.hello(C); daily.hello(C);
     log('in', u.name, online.size);
   }
   function leaveWorld(C) {
@@ -439,6 +441,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function dy(C, m) { C.dyLim = C.dyLim || new Bucket(8, 1); if (!C.dyLim.take()) return; if (typeof m.a === 'string') daily.handle(C, m); }
   function sv(C, m) { C.svLim = C.svLim || new Bucket(10, 2); if (!C.svLim.take()) return; if (typeof m.a === 'string') services.handle(C, m); }
   function gc(C, m) { C.gcLim = C.gcLim || new Bucket(12, 2); if (!C.gcLim.take()) return; if (typeof m.a === 'string') chatrooms.handle(C, m); }
+  function nw(C, m) { C.nwLim = C.nwLim || new Bucket(10, .5); if (!C.nwLim.take()) return; if (typeof m.a === 'string') contacts.handle(C, m); }
   function dmsg(C, m) { C.dmLim = C.dmLim || new Bucket(14, 3); if (!C.dmLim.take()) return; if (typeof m.a === 'string') dm.handle(C, m); }
   function grp(C, m) { C.grLim = C.grLim || new Bucket(14, 3); if (!C.grLim.take()) return; if (typeof m.a === 'string') groups.handle(C, m); }
   function gw(C, m) { C.gwLim = C.gwLim || new Bucket(10, 2); if (!C.gwLim.take()) return; if (typeof m.a === 'string') gold.handle(C, m); }
@@ -448,7 +451,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function dl(C, m) { C.dlLim = C.dlLim || new Bucket(10, 2); if (!C.dlLim.take()) return; if (typeof m.a === 'string') deal.handle(C, m); }
   function sch(C, m) { C.schLim = C.schLim || new Bucket(8, 1); if (!C.schLim.take()) return; if (typeof m.a === 'string') school.handle(C, m); }
   function rch(C, m) { C.rchLim = C.rchLim || new Bucket(8, 1); if (!C.rchLim.take()) return; rich.handle(C, m); }
-  const IN = { gc, dm: dmsg, gr: grp, gw, rs, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
+  const IN = { nw, gc, dm: dmsg, gr: grp, gw, rs, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
   const SLOW = new Set(['hi', 'reg', 'login', 'forgot', 'reset', 'pw', 'del']);   // these wait on password hashing: one at a time
   function join(ws, ip) {
     const C = { ws, ip, user: null, p: null, seen: null, msgs: new Bucket(60, 30), bad: 0, t0: now(), busy: false };
@@ -529,7 +532,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         setInterval(() => park.tick(), 1000), setInterval(() => resto.tick(), 1000), setInterval(() => park.flush(), 15000), setInterval(() => law.tick(), 2000), setInterval(() => cbn.tick(), 60e3), setInterval(() => school.tick(), 10e3), setInterval(() => work.tick(), 60e3), setInterval(() => daily.tick(), 60e3), setInterval(() => mega.tick(), 5 * 60e3), setInterval(() => jets.tick(), 60e3), setInterval(() => love.tick(), LOVE.bondEvery), setInterval(() => politics.tick(), POL.tick)];
     },
     stop() { timers.forEach(clearInterval); timers = []; biz.flush(); park.flush(); for (const C of conns) { flushCash(C); C.ws.close(1012, 'server restarting'); } },
-    biz, park, pvp, law, cbn, love, yahoo, politics, friends, dance, dm,
+    biz, park, pvp, law, cbn, love, yahoo, politics, friends, dance, dm, contacts,
     tick, slow,
     get online() { return online.size; },
     isOnline: uid => online.has(uid),
