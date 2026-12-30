@@ -90,7 +90,7 @@ const TIPS = [
   { id: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'The pictures show every place you can go. Click one, then SET GPS: a red line on the road shows you the way. Drag to move, scroll to zoom. Right-click anywhere to drop your own pin, then take a 🚕 CAB there. [M] or [Esc] closes.',
     m: 'The pictures show every place you can go. Tap one, then SET GPS: a red line on the road shows you the way. Drag to move, pinch to zoom. Hold your finger anywhere to drop your own pin, then take a 🚕 CAB there.' },
   { id: 'jail', ctx: 'play', when: s => s.jail, at: '#jailBox', t: 'Police cell', k: 'Wait for the time to finish and they go release you. Next time, run before they catch you!' },
-  { id: 'wanted', ctx: 'play', when: s => s.stars > 0, at: '#stars', t: 'Police dey find you!', k: 'The stars show how hard police dey look for you. Run far, hide, and stay out of their sight until the stars go. If they catch you, na cell.' },
+  { id: 'wanted', ctx: 'play', when: s => s.stars > 0, at: '#stars', t: 'Police dey find you!', k: 'The stars show how hard police dey look for you. From two stars dem dey find you everywhere: running no reach. Hide for corner, bush or inside house till the stars go. If they catch you, na cell.' },
   { id: 'fight', ctx: 'play', when: s => s.foe, atM: '#tPunch', t: 'Fight!',
     k: '[J] or click: punch (jab, cross, jab…). [K] or right click: kick. [L] or [Q]: dodge. [G]: slam him down. Running in, [J] is a takedown.',
     m: 'Tap <<ATTACK>> again and again: jab, cross, kick. <<JUMP>> dodges. <<GRAB>> slams him down.' },
