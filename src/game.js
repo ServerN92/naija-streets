@@ -4615,7 +4615,7 @@ function fsSettings(){ const box=$('#fsSet'); if(!box) return; box.hidden=!touch
 { const phone=/iP(hone|od)/.test(navigator.userAgent), inApp=phone&&!/Safari\//.test(navigator.userAgent)||/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Snapchat/i.test(navigator.userAgent), card=$('#fsCard'), b1=$('#fsHow'), b2=$('#fsHow2');
   const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.500L12 3l4 3.500M8 10H5.500v11h13V10H16"/></svg>';
   const open=()=>{ const inn=!!(ON&&ON.signedIn), st=(n,t)=>`<div class="st"><i>${n}</i><span>${t}</span></div>`;
-    card.innerHTML=`<div><h3>Play full screen on your iPhone</h3>${inApp?st('!','First open <b>naijastreet.app</b> in Safari. It does not work inside another app.'):''}${st(1,'Tap Share '+share+' in the browser bar. If you don\'t see it, tap <b>•••</b> first.')}${st(2,'Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. If you see <b>Open as Web App</b>, leave it on.')}${st(3,'Open <b>Naija Streets</b> from your Home Screen. The bar is gone.')}<p class="wn">${inn?'Sign in there once with your username and password. Your money, cars and houses come with your account.':'It starts empty: sign in there and your things come back. Playing Solo? Make a free account here first, or your progress stays behind. (Very big Solo money is cut down.)'}</p><button type="button">OK</button></div>`; card.hidden=false; };
+    card.innerHTML=`<div><h3>Play full screen on your iPhone</h3>${inApp?st('!','First open <b>naijastreet.app</b> in Safari. It does not work inside another app.'):''}${st(1,'Tap Share '+share+' in the browser bar. If you don\'t see it, tap <b>•••</b> first.')}${st(2,'Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. If you see <b>Open as Web App</b>, leave it on.')}${st(3,'Open <b>Naija Streets</b> from your Home Screen. The bar is gone.')}<p class="wn">${inn?'Sign in there once with your email and password. Your money, cars and houses come with your account.':'Make your account here first, then sign in there with the same email: everything comes along.'}</p><button type="button">OK</button></div>`; card.hidden=false; };
   card.addEventListener('click',e=>{ if(e.target===card||e.target.closest('button')) card.hidden=true; });
   for(const b of [b1,b2]) b.addEventListener('click',open); b1.hidden=!phone||!!fsReq||standalone(); }
 addEventListener('pointerdown',()=>{ if(started&&touchUI) goFull(); },{passive:true});   // swiped out of full screen by mistake: the next tap brings it back
@@ -8067,7 +8067,7 @@ function applySavedLook(){ if(!PROFILE) return; let id=savedLook();
       if((v2||(L2&&L2.file))&&id!==baseLook()){ id=baseLook(); WARD.want=id; } if(v2) bad++; setTimeout(go,Math.max(wait,bad?Math.min(30000,1000*2**bad):0)); }); };   // (it could not load: 2, 4, 8... seconds before the next try, or a phone downloads the same 4 MB over and over)
   go(); }
 // a woman never shows up as the man you start with: her body has to be on first
-let GO_PEND=null;   // Lagos Live or Solo Hustle pressed while your body was still loading: go when it is ready
+let GO_PEND=null;   // the start button pressed while your body was still loading: go when it is ready
 const bodyReady=()=>{ if(rig&&rig.root) rig.root.visible=true; const eb=$('#enterBtn'); if(eb&&eb.dataset.wait){ delete eb.dataset.wait; eb.disabled=false; eb.textContent=eb.dataset.label||'ENTER LAGOS'; if(GO_PEND){ const f=GO_PEND; GO_PEND=null; setTimeout(f,0); } } };
 function wardUI(){ const box=$('#looks'); box.textContent=''; const f=isF()?1:0, h=t=>{ const e=document.createElement('h3'); e.textContent=t; box.appendChild(e); };
   const cur=WARD.cur, mine=isV2(cur);
@@ -15424,7 +15424,9 @@ var GCX=null; try{ GCX=createChatRoom({ send:o=>!!ON&&ON.send(o), toast, touch:i
   place:()=>mode!=='interior'||!ROOM?'':ROOM.visit?`${ROOM.visit}'s ${homeKey()==='resto'?'restaurant':'place'}`:homeKey()?(homeKey()==='resto'?'Your restaurant':'Your house'):String(ROOM.label||'This place'), typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('chat room',e); }
 try{ ON=createOnline({ THREE, scene, camera,
   started:()=>started, inside:()=>mode==='interior', me:onlineMe, profile:()=>PROFILE,
-  look:()=>{ if(!PROFILE) return null; const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:HAIRX?HAIRX.code(id):(LIFE.hair&&LIFE.hair[id])||'',z:shapeKey(id)==='neutral'?'':shapeKey(id),d:gownOn()&&!(POLICE&&POLICE.duty())?LIFE.gon:'',jw:jewelOn(),nl:nailOn(),fs:LIFE.son&&!gownOn()&&!(POLICE&&POLICE.duty())&&gownWho()?LIFE.son:'',fc:gownWho()?isF()?LIFE.bon||'':(G=>G&&OWN_SHADES.has(G.id)?'':LIFE.eon||'')(gownOn()):''}; }, looks:()=>LKS, nails:()=>NLS, shoes:()=>SHU, gowns:()=>GWN, jewels:()=>JWL, jewelKinds, gownMax:()=>isTouch||IPH?1:Q===QUAL.low?2:5, size:(o,id,z)=>sizeBody(o,id,z||'neutral'), face:o=>FACES.on(o,null,{look:false,smile:.32}), hair:(o,id,h)=>{ if(HAIRX) HAIRX.wear(o,id,h); }, tone:(o,id,k)=>toneBody(o,id,k),
+  touch:()=>!!touchUI, faceId:()=>PROFILE?isV2(savedLook())?savedLook():myPerson():eb.pickId?eb.pickId():'', needPick:()=>{ if(PROFILE||eb.pickId()) return false; goHint('Pick man or woman first.'); return true; }, newMe:n=>{ $('#profName').value=n; makeMe(); if(PROFILE&&PROFILE.name!==n){ PROFILE.name=n; try{ localStorage.setItem('naija-profile',JSON.stringify(PROFILE)); }catch(e){} } }, adopt:(L,n)=>eb.adopt(L,n),
+  look:()=>{ if(!PROFILE||!started&&WARD.cur!==savedLook()) return null;   // (not dressed yet: the body of the start would go out as theirs)
+    const id=isV2(WARD.cur)?WARD.cur:myPerson(); return {c:id,f:fitOf(id),g:PROFILE.g==='f'?'f':'m',k:toneOf(),h:HAIRX?HAIRX.code(id):(LIFE.hair&&LIFE.hair[id])||'',z:shapeKey(id)==='neutral'?'':shapeKey(id),d:gownOn()&&!(POLICE&&POLICE.duty())?LIFE.gon:'',jw:jewelOn(),nl:nailOn(),fs:LIFE.son&&!gownOn()&&!(POLICE&&POLICE.duty())&&gownWho()?LIFE.son:'',fc:gownWho()?isF()?LIFE.bon||'':(G=>G&&OWN_SHADES.has(G.id)?'':LIFE.eon||'')(gownOn()):''}; }, looks:()=>LKS, nails:()=>NLS, shoes:()=>SHU, gowns:()=>GWN, jewels:()=>JWL, jewelKinds, gownMax:()=>isTouch||IPH?1:Q===QUAL.low?2:5, size:(o,id,z)=>sizeBody(o,id,z||'neutral'), face:o=>FACES.on(o,null,{look:false,smile:.32}), hair:(o,id,h)=>{ if(HAIRX) HAIRX.wear(o,id,h); }, tone:(o,id,k)=>toneBody(o,id,k),
   loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, extra:onlineExtra, beat:dsBeat, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'',
@@ -15787,19 +15789,15 @@ const goHint=t=>{ $('#goHint').textContent=t||''; };
 // a new player: keep the profile and dress them (her body arrives in a moment)
 function makeMe(){ if(PROFILE) return; eb.makeProfile(); if(WARD.cur!==savedLook()){ rig.root.visible=false; applySavedLook(); setTimeout(()=>{ rig.root.visible=true; },12000); } }
 function goWhy(){ if(eb.dataset.wait) return 'wait'; if(!eb.disabled) return '';
-  if(!PROFILE){ if(!document.querySelector('.pgb[aria-pressed="true"]')) return 'Pick man or woman first.'; if($('#profName').value.trim().length<2){ if(!touchUI) $('#profName').focus(); return 'Type your name first (2 letters or more).'; } }
+  if(!PROFILE) return 'Pick man or woman first.';
   return 'Wait small…'; }
 // Lagos Live: with real people (sign in or make an account first; then straight in)
 function goLive(){ const why=goWhy(); if(why==='wait'){ GO_PEND=goLive; goHint('Getting you ready…'); return; } if(why){ goHint(why); return; } goHint('');
-  if(!ON){ goHint('Online no dey work now. Play Solo Hustle.'); return; }
-  if(ON.signedIn){ eb.click(); return; }
-  makeMe(); ON.openLive(); }
-// Solo Hustle: just you, on this phone (signed in? that signs you out: tap twice)
-function goSolo(){ const why=goWhy(); if(why==='wait'){ GO_PEND=goSolo; goHint('Getting you ready…'); return; } if(why){ goHint(why); return; } goHint('');
-  const sb=$('#soloBtn'); if(ON&&ON.hasAccount){ if(!sb.classList.contains('warn')){ sb.classList.add('warn'); $('#soloSub').textContent='Tap again: you go sign out and play alone.'; clearTimeout(goSolo.t); goSolo.t=setTimeout(()=>{ sb.classList.remove('warn'); if(ON) ON.lobbyText(); },3500); return; }
-    sb.classList.remove('warn'); ON.goSolo(()=>eb.click()); return; }
-  eb.click(); }
-$('#soloBtn').addEventListener('click',goSolo);
+  if(!ON){ goHint('Lagos no dey answer now. Reload the page and try again.'); return; }
+  if(ON.signedIn){ if(!ON.askMail(()=>eb.click())) eb.click(); return; }
+  ON.openLive(); }
+// playing alone without an account is suspended (user, 2026-12-30): only the tests on this computer may still walk in (not with ?acct)
+function FREE_IN(){ return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]acct/.test(location.search); }
 // ---- profile: the first time, you choose man or woman, your person (faces, no names), skin, and your name (kept on this device; man or woman can't change later)
 // a man comes with a choice of beards: each one is a face to pick
 const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','none']}, FACE_BEARD_N={conn:'full beard',full:'normal beard',long:'long full beard',small:'small jaw beard',moustache:'moustache only',stubble:'low stubble',none:'clean shaven'};
@@ -15808,11 +15806,11 @@ const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','
   const lob=()=>{ $('#loading').classList.add('lob'); LB.hidden=false; for(const n of ['#lbStreet','#lbShade']) if($(n)) $(n).hidden=false; stageInit(); };
   if(!AUTO.go) lob();
   else { const t0=Date.now(), tm=setInterval(()=>{ if(started){ clearInterval(tm); return; } loadBar.style.width='99%'; loadTxt.textContent='Taking you back to where you stopped…';   // (no start screen, no 3D person: less memory too)
-      if(!eb.disabled&&!eb.dataset.wait&&(!ON||!ON.hasAccount||ON.signedIn)){ clearInterval(tm); eb.click(); } else if(Date.now()-t0>25000){ clearInterval(tm); AUTO.go=false; lob(); stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); } },300); }
+      if(!eb.disabled&&!eb.dataset.wait&&(FREE_IN()||ON&&ON.signedIn)){ clearInterval(tm); eb.click(); } else if(Date.now()-t0>25000||!FREE_IN()&&!(ON&&ON.hasAccount)){ clearInterval(tm); AUTO.go=false; lob(); stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); } },300); }
   const who=()=>{ const b=document.createElement('span'), sm=document.createElement('small'); b.textContent=`Welcome back, ${PROFILE.name}`; sm.textContent='Tap the clothes to change your look.'; PW.replaceChildren(b,sm); PW.hidden=false; PF.hidden=true; PNF.hidden=true; LB.classList.add('back'); };
-  const ok=()=>{ eb.disabled=!(pickG&&pickC&&PN.value.trim().length>=2); if(!eb.disabled) goHint(''); };
+  const ok=()=>{ eb.disabled=!(pickG&&pickC); if(!eb.disabled) goHint(''); };
   if(PROFILE){ who(); if(!AUTO.go) stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k??-1); }
-  else { PF.hidden=false; PNF.hidden=false; eb.dataset.label='ENTER LAGOS'; eb.disabled=true; stageShow('',-1);
+  else { PF.hidden=false; eb.dataset.label='ENTER LAGOS'; eb.disabled=true; stageShow('',-1);
     const PL=$('#ppl'), PS=$('#pshape'), PK=$('#pskin');
     const shapes=P=>{ PS.textContent=''; PS.hidden=!P.shape; if(!P.shape) return; const l=document.createElement('span'); l.textContent='Body type'; PS.appendChild(l);
       for(const [k,name] of shapesOf(P.id)){ const b=document.createElement('button'); b.type='button'; b.className='psb'; b.textContent=name; b.setAttribute('aria-pressed',shapeKey(P.id)===k?'true':'false');
@@ -15827,6 +15825,11 @@ const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','
       PL.hidden=false; if(first) first(); };
     for(const b of document.querySelectorAll('.pgb')) b.addEventListener('click',()=>{ if(pickG===b.dataset.g) return; pickG=b.dataset.g; pickC=null; for(const c of document.querySelectorAll('.pgb')) c.setAttribute('aria-pressed',c===b?'true':'false'); people(); ok(); });
     PN.addEventListener('input',ok); PN.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') goLive(); }); }
+  eb.pickId=()=>pickC||'';
+  // signed in on a new phone: the person of the account, dressed as they left them
+  eb.adopt=(L,n)=>{ if(started||!L||!L.c) return; PROFILE={name:n,g:L.g==='f'?'f':'m',c:L.c,k:L.k>=0?L.k:-1,camp:CAMP_I,t:Date.now()}; if(L.f>=0) V2.fit[L.c]=L.f;
+    try{ localStorage.setItem('naija-profile',JSON.stringify(PROFILE)); localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); localStorage.setItem('naija-look2',L.c); }catch(e){}
+    who(); eb.dataset.wait=1; eb.disabled=true; rig.root.visible=false; applySavedLook(); setTimeout(()=>{ if(eb.dataset.wait) bodyReady(); },25000); if(!started) stageShow(isV2(savedLook())?savedLook():myPerson(),PROFILE.k); };
   eb.makeProfile=()=>{ if(PROFILE) return; eb.fresh=true; PROFILE={name:PN.value.trim().slice(0,16),g:pickG,c:pickC,k:pickK,camp:CAMP_I,t:Date.now()}; try{ localStorage.setItem('naija-profile',JSON.stringify(PROFILE)); }catch(e){} who(); loverPlaces();
     { const C=V2.casts[pickC], o=C&&C.meta&&C.meta.outfits&&C.meta.outfits[STAGE_FIT]; if(o&&o.id!=='police'&&o.id!=='rags'&&freeFit(pickC,o.id)){ if(!LIFE.own.includes(o.id)) LIFE.own.push(o.id); V2.fit[pickC]=STAGE_FIT; try{ localStorage.setItem('naija-fit',JSON.stringify(V2.fit)); }catch(e){} lifeSave(true); } }   // the first clothes, picked on the stand, are free
     if(FACE_BEARDS[pickC]) lifeSave(true);
@@ -15834,7 +15837,7 @@ const FACE_BEARDS={p_chidi:['conn','full','long','small','moustache','stubble','
   }; }
 if(PROFILE&&WARD.cur!==savedLook()){ eb.dataset.wait=1; eb.disabled=true; eb.dataset.label='ENTER LAGOS'; eb.textContent='GETTING READY…'; setTimeout(()=>{ if(eb.dataset.wait) bodyReady(); },25000); }   // never stuck on a slow connection
 if(!touchUI){ if(PROFILE) $('#onlBtn').focus(); }
-eb.addEventListener('click',()=>{ portraitDone(); stageDone(); makeMe(); if(hero&&hero.cObj&&isV2(WARD.cur)) C2.setOutfit(hero.cObj,fitOf(WARD.cur));
+eb.addEventListener('click',()=>{ if(!FREE_IN()&&!(ON&&ON.signedIn)){ goLive(); return; } portraitDone(); stageDone(); makeMe(); if(hero&&hero.cObj&&isV2(WARD.cur)) C2.setOutfit(hero.cObj,fitOf(WARD.cur));
   if(touchUI) goFull(); started=true; GAME_ON=true; if(isTouch){ setInterval(()=>{ sweepMips(); roomsFree(); },15000); liveBeat(); setInterval(()=>{ if(!document.hidden&&!ctxLost) liveBeat(); },4000); } setTimeout(()=>{ try{ localStorage.removeItem('naija-boot'); }catch(e){} },120e3); if(SAFE) try{ const d=String(Math.floor(Date.now()/864e5)); if(localStorage.getItem('naija-lightnote')!==d){ localStorage.setItem('naija-lightnote',d); setTimeout(()=>toast('Light mode on this phone, so it runs cool and steady.',4),7000); } }catch(e){} lastT=performance.now(); camState.yaw=clearYaw(player.x,player.y,player.z,player.yaw+(homeNow()==='tent'&&Math.hypot(player.x-HOME0.x,player.z-HOME0.z)<1?2.5:0)); camState.last=T0; $('#loading').classList.add('gone'); setTimeout(()=>{ $('#loading').hidden=true; },650); $('#hud').hidden=false; initAudio(); checkRotate();
   if(!touchUI){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{ $('#lookhint').hidden=false; }); }catch(_){ $('#lookhint').hidden=false; } }
   updateClockHUD(); if(LIFE.job) toast(`${CLOCK.fmtHour(ENV.hour)} in Lagos · ${wLabel()}. Your okada is parked by the road.`,4.5); setTimeout(loadLate,3500);
