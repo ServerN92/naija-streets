@@ -75,6 +75,8 @@ const SCHEMA = [
    CREATE INDEX rich_worth ON rich(worth);
    INSERT INTO rich(uid, base, worth, best) SELECT u.id, MIN(100000000000000, 115 * COALESCE((SELECT SUM(l.d) FROM ledger l WHERE l.uid = u.id AND l.d > 0 AND l.t < b.t), 0)), u.cash, -1
      FROM users u JOIN before10 b ON b.uid = u.id;`,
+  // sign in with the email
+  `CREATE INDEX IF NOT EXISTS users_email ON users(email);`,
 ];
 
 export function openDb(file) {
@@ -89,6 +91,7 @@ export function openDb(file) {
   const S = {
     byName: q('SELECT * FROM users WHERE lname=?'),
     byId: q('SELECT * FROM users WHERE id=?'),
+    byEmail: q('SELECT * FROM users WHERE email=? LIMIT 2'),
     addUser: q('INSERT INTO users(name,lname,salt,hash,email,created,seen,cash,look) VALUES(?,?,?,?,?,?,?,?,?)'),
     setPass: q('UPDATE users SET salt=?, hash=? WHERE id=?'),
     setEmail: q('UPDATE users SET email=? WHERE id=?'),
@@ -144,6 +147,7 @@ export function openDb(file) {
     adminLog: (t, a, uid, name, detail) => db.prepare('INSERT INTO admin_log(t,a,uid,name,detail) VALUES(?,?,?,?,?)').run(t, a, uid || null, name || null, detail || null),
     user: name => S.byName.get(String(name).toLowerCase()) || null,
     userById: id => S.byId.get(id) || null,
+    byEmail: e => S.byEmail.all(String(e).toLowerCase()),   // two at most: enough to know if it is one person's
     addUser(u) {
       const r = S.addUser.run(u.name, u.name.toLowerCase(), u.salt, u.hash, u.email || null, u.now, u.now, Math.trunc(u.cash) || 0, u.look || null);
       return Number(r.lastInsertRowid);
