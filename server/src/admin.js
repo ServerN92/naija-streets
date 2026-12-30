@@ -7,7 +7,7 @@ import { rankName, LAW } from './law.js';
 const tries = new Limits(10, 10 / 900);   // 10 wrong keys per 15 minutes from one address
 const COLS = 'id, name, email, created, seen, cash, banned, ban_until, ban_why, frozen';
 
-export function createAdmin({ db, world, token, log = () => {} }) {
+export function createAdmin({ db, world, token, log = () => {}, phones = null }) {
   if (!token) return { handle: () => false };
   const want = Buffer.from(String(token));
   const okKey = h => {
@@ -113,6 +113,7 @@ export function createAdmin({ db, world, token, log = () => {} }) {
       const u = db.userById(+url.searchParams.get('id')); if (!u) return json(res, 404, { e: 'No such player.' });
       return json(res, 200, profile(u, t));
     }
+    if (p === 'phones') return json(res, 200, phones ? phones.report(url.searchParams.get('days')) : { sum: [], dev: [], place: [], br: [], build: [], last: [] });
     if (p === 'log') return json(res, 200, { rows: S.logs.all() });
     if (p === 'act' && req.method === 'POST') {
       const b = await readBody(req), u = db.userById(+b.id | 0), fn = ACT[b.a];
@@ -165,12 +166,13 @@ table{width:100%;border-collapse:collapse;background:var(--panel);border:1px sol
 .log{font-size:14px}.log td:first-child{color:var(--muted)}
 @media (max-width:640px){main{padding:12px}th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body>
-<header><div><div class="brand"><b>NAIJA</b> <i>STREETS</i></div><div class="sub">CONTROL ROOM</div></div><nav id="nav" hidden><button data-v="home" class="on">Overview</button><button data-v="players">Players</button><button data-v="log">Log</button><button id="lock">Lock</button></nav></header>
+<header><div><div class="brand"><b>NAIJA</b> <i>STREETS</i></div><div class="sub">CONTROL ROOM</div></div><nav id="nav" hidden><button data-v="home" class="on">Overview</button><button data-v="players">Players</button><button data-v="phones">Phones</button><button data-v="log">Log</button><button id="lock">Lock</button></nav></header>
 <main>
 <div id="login"><h1>CONTROL ROOM</h1><div class="muted">Owner's key</div><input id="key" type="password" autocomplete="current-password"><button class="y" id="go">OPEN</button><div id="lerr" style="color:#ff8d73"></div></div>
 <div id="home" hidden><div class="cards" id="cards"></div><h2>NEW PLAYERS · LAST 30 DAYS</h2><div class="chart" id="chart"></div><h2>LAGOS NOW</h2><div class="cards" id="now"></div></div>
 <div id="players" hidden><div class="bar"><input id="q" placeholder="Search by username" style="flex:1;max-width:320px"><span class="muted" id="count"></span><span class="grow"></span><button id="prev">‹</button><span id="pg"></span><button id="next">›</button></div>
 <table><thead><tr><th data-s="name">Player</th><th data-s="id">Joined</th><th>Email</th><th data-s="seen">Last seen</th><th data-s="cash" class="right">Pocket ₦</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="phones" hidden><div class="bar"><span class="muted">How the game runs on players' phones. No names.</span><span class="grow"></span><select id="pdays"><option value="1">Last day</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></div><div class="cards" id="pcards"></div><h2>PHONES WITH THE MOST TROUBLE</h2><table class="log"><thead><tr><th>Phone</th><th>Screen</th><th>Chip</th><th class="right">Played</th><th class="right">Closed</th><th class="right">Pictures a second</th><th class="right">Made lighter</th></tr></thead><tbody id="pdev"></tbody></table><h2>WHERE IT CLOSED</h2><table class="log"><tbody id="pplace"></tbody></table><h2>EACH RELEASE</h2><table class="log"><thead><tr><th>Since</th><th>Release</th><th class="right">Played</th><th class="right">Closed</th><th class="right">Pictures a second</th></tr></thead><tbody id="pbuild"></tbody></table><h2>BROWSERS</h2><table class="log"><tbody id="pbr"></tbody></table><h2>LAST TIMES IT CLOSED</h2><table class="log"><tbody id="plast"></tbody></table></div>
 <div id="log" hidden><table class="log"><thead><tr><th>When</th><th>Action</th><th>Player</th><th>Detail</th></tr></thead><tbody id="logrows"></tbody></table></div>
 </main>
 <div class="drawer" id="drawer"></div><div class="toast" id="toast"></div>
@@ -186,13 +188,18 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const pill=u=>'<span class="pill '+u.status+'">'+(u.status==='timed'?'blocked '+left(u.banUntil):u.status)+'</span>';
 let tt;function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>t.className='toast',2600)}
 function lock(){KEY=null;try{sessionStorage.removeItem('nsAdminKey')}catch(e){}$('#nav').hidden=true;view('login')}
-function view(v){for(const id of['login','home','players','log'])$('#'+id).hidden=id!==v;document.querySelectorAll('#nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='home')stats();if(v==='players')users();if(v==='log')logs()}
+function view(v){for(const id of['login','home','players','phones','log'])$('#'+id).hidden=id!==v;document.querySelectorAll('#nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='home')stats();if(v==='players')users();if(v==='log')logs();if(v==='phones')phones()}
 async function open(){try{await stats();$('#nav').hidden=false;view('home');try{sessionStorage.setItem('nsAdminKey',KEY)}catch(e){}}catch(e){$('#lerr').textContent=e.message;KEY=null}}
 async function stats(){const s=ST=await api('stats');$('#cards').innerHTML=[['Players',s.total],['Online now',s.online,'g'],['New today',s.newToday],['New · 7 days',s.new7],['Active today',s.active1],['Active · 7 days',s.active7],['Active · 30 days',s.active30],['Blocked',s.blocked,'r'],['₦ in all pockets',N(s.cash)]].map(([k,v,c])=>'<div class="card"><b class="'+(c||'')+'">'+v+'</b><span>'+k+'</span></div>').join('');
 const m=Math.max(1,...s.byDay.map(d=>d.n));const days=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);const f=s.byDay.find(x=>x.d===d);days.push([d,f?f.n:0])}$('#chart').innerHTML=days.map(([d,n])=>'<i style="height:'+Math.max(3,n/m*100)+'%" title="'+d+': '+n+'"></i>').join('');
 const owned=s.biz.filter(b=>b.owner);$('#now').innerHTML='<div class="card"><b style="font-size:18px">'+esc(s.chair&&s.chair.id?s.chair.name:'Chairman Kasali (NPC)')+'</b><span>Park chairman</span></div><div class="card"><b>'+owned.length+' / '+s.biz.length+'</b><span>Businesses owned</span></div>'}
 async function users(){const u=await api('users?q='+encodeURIComponent(q)+'&page='+page+'&sort='+sort);$('#count').textContent=u.n+' players';$('#pg').textContent=(u.page+1)+' / '+Math.max(1,Math.ceil(u.n/u.per));
 $('#rows').innerHTML=u.rows.map(r=>'<tr data-id="'+r.id+'"><td><b>'+esc(r.name)+'</b> <span class="muted">#'+r.id+'</span></td><td>'+date(r.created)+'</td><td class="muted">'+esc(r.email||'')+'</td><td>'+ago(r.seen)+'</td><td class="right">'+N(r.cash)+'</td><td>'+pill(r)+(r.frozen?' <span class="pill timed">frozen</span>':'')+'</td></tr>').join('')||'<tr><td colspan="6" class="muted">Nobody yet.</td></tr>'}
+async function phones(){const r=await api('phones?days='+$('#pdays').value),f=v=>v==null?'—':Math.round(v*10)/10,pc=(b,n)=>n+b?Math.round(b/(n+b)*100)+'%':'—',cell=(L,k)=>'<tr>'+L.map((v,i)=>'<td'+(i>=k?' class="right"':'')+'>'+v+'</td>').join('')+'</tr>',none='<tr><td class="muted">Nothing yet.</td></tr>';
+$('#pcards').innerHTML=r.sum.map(s=>'<div class="card"><b class="'+(s.closed+s.gpu>s.runs*.1?'r':'g')+'">'+pc(s.closed+s.gpu,s.runs)+'</b><span>closed by itself · '+esc(s.os)+(s.ed==='iphone'?' (iPhone page)':'')+'</span><div class="muted" style="font-size:13px">'+s.runs+' played, '+(s.closed+s.gpu)+' closed, '+f(s.fps)+' pictures a second'+(s.m?', closed after '+f(s.m)+' min':'')+'</div></div>').join('')||'<div class="muted">No reports yet.</div>';
+$('#pdev').innerHTML=r.dev.map(d=>cell(['<b>'+esc(d.dev||d.os)+'</b> <span class="muted">'+esc(d.os+' '+d.ver)+'</span>',esc(d.scr),'<span class="muted">'+esc(d.gpu)+'</span>',d.runs,d.bad,f(d.fps),f(d.ease)+' / 3'],3)).join('')||none;
+$('#pplace').innerHTML=r.place.map(d=>cell(['<b>'+esc(d.p||'?')+'</b>',d.n+' times','after '+f(d.m)+' min'],1)).join('')||none;$('#pbuild').innerHTML=r.build.map(d=>cell([dt(d.t),esc(d.b),d.runs,d.bad+' ('+pc(d.bad,d.runs)+')',f(d.fps)],2)).join('')||none;
+$('#pbr').innerHTML=r.br.map(d=>cell(['<b>'+esc(d.br||'?')+'</b>',d.runs+' played',d.bad+' closed ('+pc(d.bad,d.runs)+')',f(d.fps)+' pictures a second'],1)).join('')||none;$('#plast').innerHTML=r.last.map(d=>cell([dt(d.t),d.k==='gpu'?'graphics stopped':'closed','<b>'+esc(d.dev||d.os)+'</b> '+esc(d.ver),esc(d.scr),esc(d.br),esc(d.p),'after '+f(d.m)+' min','level '+esc(d.lvl)+' '+f(d.ease),f(d.fps)+' p/s'],9)).join('')||none}
 async function logs(){const l=await api('log');$('#logrows').innerHTML=l.rows.map(r=>'<tr><td>'+dt(r.t)+'</td><td><b>'+esc(r.a)+'</b></td><td>'+(r.uid?'<a href="#" data-id="'+r.uid+'">'+esc(r.name)+'</a>':'')+'</td><td class="muted">'+esc(r.detail||'')+'</td></tr>').join('')||'<tr><td colspan="4" class="muted">Nothing yet.</td></tr>'}
 async function show(id){U=await api('user?id='+id);draw();$('#drawer').classList.add('open')}
 function draw(){const u=U,ranks=ST?ST.ranks:[],free=(ST?ST.biz:[]).filter(b=>!b.owner);
@@ -221,7 +228,7 @@ document.querySelectorAll('#drawer button').forEach(x=>x.disabled=true);
 try{const r=await api('act',{method:'POST',body:JSON.stringify(body)});U=r.user;draw();toast('Done.');users();if(!$('#home').hidden)stats()}catch(e){toast(e.message,1);draw()}}
 $('#go').onclick=()=>{KEY=$('#key').value.trim();$('#key').value='';open()};$('#key').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};$('#lock').onclick=lock;
 document.querySelectorAll('#nav [data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
-$('#q').oninput=()=>{q=$('#q').value;page=0;users()};$('#prev').onclick=()=>{if(page>0){page--;users()}};$('#next').onclick=()=>{page++;users()};
+$('#pdays').onchange=()=>phones();$('#q').oninput=()=>{q=$('#q').value;page=0;users()};$('#prev').onclick=()=>{if(page>0){page--;users()}};$('#next').onclick=()=>{page++;users()};
 document.querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{sort=th.dataset.s;page=0;users()});
 $('#rows').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)show(+tr.dataset.id)};$('#logrows').onclick=e=>{const a=e.target.closest('a[data-id]');if(a){e.preventDefault();show(+a.dataset.id)}};
 $('#drawer').onclick=e=>{const b=e.target.closest('button[data-act]');if(b)act(b)};

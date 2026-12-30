@@ -13,6 +13,7 @@ import { tuneLove } from './love.js';
 import { YH } from './yahoo.js';
 import { tunePol } from './politics.js';
 import { createAdmin } from './admin.js';
+import { createPhones } from './phones.js';
 
 const PORT = +process.env.PORT || 8080;
 const DB_PATH = process.env.DB_PATH || './data/naija.db';
@@ -31,7 +32,8 @@ if (process.env.BND_GAP_MS) tuneBnd(+process.env.BND_GAP_MS);   // (tests)
 if (process.env.PARK_TEST === '1') { tune(process.env); tunePvp(process.env); console.log('park test settings', process.env.PARK_EVERY_MS, process.env.PARK_RANKS); }
 const world = createWorld({ db, mail, log, regPerHour: +process.env.REG_PER_HOUR || 20 });
 const perIp = new Map();
-const admin = createAdmin({ db, world, token: process.env.ADMIN_TOKEN, log });
+const phones = createPhones({ db, log });
+const admin = createAdmin({ db, world, token: process.env.ADMIN_TOKEN, log, phones });
 if (!process.env.ADMIN_TOKEN) log('no ADMIN_TOKEN secret: /admin is off');
 
 function ipOf(req) {
@@ -43,6 +45,7 @@ function originOk(o) { return !o || ORIGINS.includes(o) || LOCAL.test(o) || ORIG
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/admin') && admin.handle(req, res, url, ipOf(req))) return;
+  if (url.pathname === '/phone') return phones.handle(req, res, ipOf(req), originOk(req.headers.origin));
   const cors = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
   if (url.pathname === '/health') { res.writeHead(200, { ...cors, 'Content-Type': 'text/plain' }); return res.end('ok'); }
   if (url.pathname === '/stats') { res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ online: world.online, proto: PROTO })); }
