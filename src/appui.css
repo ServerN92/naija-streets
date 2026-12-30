@@ -28,7 +28,7 @@ html.app .tbtns :is(#tJump,#tCrouch,#tGrab,#tPunch){position:fixed;margin:0;disp
   border:1.5px solid rgba(255,255,255,.42);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 55%),rgba(14,16,22,.56);box-shadow:0 6px 16px rgba(0,0,0,.32);text-shadow:0 1px 2px rgba(0,0,0,.7);transition:transform .08s}
 html.app .tbtns :is(#tJump,#tCrouch,#tGrab,#tPunch)[hidden]{display:none}
 html.app .tbtns :is(#tJump,#tCrouch,#tGrab,#tPunch)::before{content:'';width:46%;height:46%;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-html.app .tbtns :is(#tJump,#tCrouch,#tGrab,#tPunch):not([data-i])::before{display:none}
+html.app .tbtns :is(#tJump,#tCrouch,#tGrab,#tPunch):is(:not([data-i]),:has(svg))::before{display:none}   /* the game's own picture comes first */
 html.app .tbtns :is(#tJump,#tCrouch,#tGrab,#tPunch):active{transform:scale(.92)}
 html.app .tbtns #tJump{width:calc(74px*var(--bs));height:calc(74px*var(--bs))}
 html.app .tbtns #tCrouch{width:calc(58px*var(--bs));height:calc(58px*var(--bs));font-size:9px}
@@ -45,22 +45,13 @@ html.app .tbtns .on{color:var(--ink);text-shadow:none}
 /* driving: horn and radio are pictures, the speed stands clear of the GET OUT button */
 html.app .tbtns :is(#tHorn,#tRadio)[data-i]{font-size:0;display:flex;align-items:center;justify-content:center;padding:0;color:#fff}html.app .tbtns :is(#tHorn,#tRadio)[data-i][hidden]{display:none}
 html.app .tbtns :is(#tHorn,#tRadio)[data-i]::before{content:'';width:calc(25px*var(--bs));height:calc(25px*var(--bs));background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-html.app body:is(.drvpad,.drvwheel) .prompt{min-height:44px;padding:4px 16px 4px 5px;font-size:16px}html.app body:is(.drvpad,.drvwheel) .prompt kbd{width:34px;height:34px}
+html.app body:is(.drvpad,.drvwheel) .prompt{min-height:44px;padding:4px 16px 4px 5px;font-size:16px}
 html.app body.touchui:is(.drvpad,.drvwheel) .speedo{bottom:calc(82px + var(--sb))}
 
 /* ---------- what you can do here: a tap, not a keyboard letter ---------- */
 html.app .prompt{min-height:52px;padding:6px 20px 6px 7px;border-radius:26px;gap:11px;font-size:18px;background:rgba(12,14,18,.82);border-color:rgba(242,183,5,.6)}
 html.app .prompt[hidden]{display:none}
-html.app .prompt kbd{font-size:0;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
-html.app .prompt kbd::before{content:'';width:24px;height:24px;background:var(--ink);-webkit-mask:var(--tap) center/contain no-repeat;mask:var(--tap) center/contain no-repeat}
 html.app .prompt:active{transform:translateX(-50%) scale(.96)}
-
-/* ---------- top of the screen ---------- */
-html.app #clock .w{display:none}
-html.app #clock{padding-left:12px;padding-right:14px}
-html.app body.touchui #mmWrap,html.app body.touchui.vit #mmWrap{width:96px;height:96px}
-html.app body.touchui #bagBtn{right:calc(128px + var(--sr,0px))}
-html.app #mmWrap .mmtag{display:none}
 
 /* ---------- settings: the whole screen, one subject at a time ---------- */
 html.app #settings:not([hidden]){position:fixed;inset:0;width:auto;max-width:none;max-height:none;border:0;border-radius:0;z-index:60!important;overflow:hidden;background:#101219;-webkit-backdrop-filter:none;backdrop-filter:none;
