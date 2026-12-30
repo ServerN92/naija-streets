@@ -112,7 +112,12 @@ test('luxury bathrooms, wall writing and the restaurant are kept, and cleaned', 
 });
 test('pets: known kinds, five at most, clean names, safe numbers', () => {
   const p = (k, n, ...r) => [k, n, ...r], d = lifeOk({ pets: [p('bingo', ' <b>Jack</b>\\ & Rose of Lagos ', 2, -1, 1, 'flat', 0, 1.239, 500), p('dragon', 'X'), 'x', p('persian', '<>', NaN, .5, 0, 'est:A04', 9, 'a', 2), p('tabby', 'Olúfẹ́mi', .2, .3, 0, 'nope', 1, 1, 1), p('ginger', 'A', 0, 0, 1), p('siamese', 'B', 0, 0, 1), p('golden', 'C', 0, 0, 1)], petb: [500, -3, 9] });
-  assert.equal(d.pets.length, 5); assert.deepEqual(d.pets[0], ['bingo', 'bJackb Rose of'.slice(0, 14).trim(), 1, 0, 1, 'flat', 0, 1.24, 99]);
-  assert.deepEqual(d.pets[1], ['persian', 'Pet', 0, .5, 0, 'est:A04', 3, 0, 2]); assert.equal(d.pets[2][1], 'Olúfẹ́mi'.normalize('NFC')); assert.equal(d.pets[2][5], ''); assert.deepEqual(d.petb, [99, 0]);
+  assert.equal(d.pets.length, 5); assert.deepEqual(d.pets[0], ['bingo', 'bJackb Rose of'.slice(0, 14).trim(), 1, 0, 1, 'flat', 0, 1.24, 99, '']);
+  assert.deepEqual(d.pets[1], ['persian', 'Pet', 0, .5, 0, 'est:A04', 3, 0, 2, '']); assert.equal(d.pets[2][1], 'Olúfẹ́mi'.normalize('NFC')); assert.equal(d.pets[2][5], ''); assert.deepEqual(d.petb, [99, 0]);
   assert.deepEqual(lifeOk({}).pets, []); assert.deepEqual(lifeOk({ pets: { 0: 1 }, petb: 'x' }).petb, [0, 0]); assert.deepEqual(lifeOk(JSON.parse(JSON.stringify(d))).pets, d.pets);
+});
+test('pet clothes: only what exists and what you own, one thing for each place', () => {
+  const p = (k, w) => [k, 'A', 0, 0, 1, '', 0, 0, 0, w], d = lifeOk({ petw: ['ankara', 'crown', 'crown', 'nope', 7, '__proto__', 'chain', 'royal'], pets: [p('goat', 'ankara1,crown2,shades0,royal0'), p('chicken', 'ankara9,chain1'), p('parrot', { a: 1 }), p('monkey', 'constructor0,crown0,crown1')] });
+  assert.deepEqual(d.petw, ['ankara', 'crown', 'chain', 'royal']); assert.deepEqual(d.pets.map(q => q[0]), ['goat', 'chicken', 'parrot', 'monkey']); assert.deepEqual(d.pets.map(q => q[9]), ['ankara1,crown2', 'chain1', '', 'crown0']);
+  assert.deepEqual(lifeOk({}).petw, []); assert.deepEqual(lifeOk({ petw: 'crown', pets: [p('goat', 'crown0')] }).pets[0][9], ''); assert.deepEqual(lifeOk(JSON.parse(JSON.stringify(d))).pets, d.pets);
 });

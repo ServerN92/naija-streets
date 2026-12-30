@@ -66,13 +66,18 @@ function panOk(d) {
   const pan = {}; for (const [k, v] of Object.entries(d.pan).slice(0, 20)) if (FOOD.has(k) && typeof v === 'number' && v >= 1) pan[k] = Math.min(20, Math.floor(v));
   return { pan };
 }
-// pets (the same kinds as src/pets.js): [kind, name, hunger, dirt, follows you, house, floor, x, z], five at most; petb: meals and baths left
-export const PETS = new Set(['bingo', 'ginger', 'tabby', 'midnight', 'siamese', 'lhasa', 'persian', 'golden', 'shepherd', 'rottweiler']);
+// pets (the same kinds as src/pets.js): [kind, name, hunger, dirt, follows you, house, floor, x, z, clothes], five at most; petb: meals and baths left
+export const PETS = new Set(['bingo', 'ginger', 'tabby', 'midnight', 'siamese', 'lhasa', 'persian', 'golden', 'shepherd', 'rottweiler', 'goat', 'chicken', 'parrot', 'monkey']);
+// their clothes (the same as src/petwear.js): how many colours, and where it is worn; petw: the ids you own; a pet's 10th place: 'ankara0,crown1', one thing for each place
+export const PET_WEAR = { danfo: [3, 'body'], jersey: [4, 'body'], ankara: [4, 'body'], hero: [4, 'body'], dress: [4, 'body'], suit: [4, 'body'], agbada: [4, 'body'], royal: [4, 'body'], bow: [4, 'head'], cap: [4, 'head'], fila: [4, 'head'], sunhat: [3, 'head'], gele: [4, 'head'], crown: [3, 'head'], shades: [4, 'eyes'], hearts: [3, 'eyes'], bowtie: [4, 'neck'], coral: [3, 'neck'], pearls: [3, 'neck'], chain: [2, 'neck'] };
+const wearHas = k => typeof k === 'string' && Object.prototype.hasOwnProperty.call(PET_WEAR, k);
+export function petWear(s, own) { const on = {}; for (const q of (typeof s === 'string' ? s : '').slice(0, 80).split(',').slice(0, 8)) { const m = /^([a-z]{2,8})(\d)$/.exec(q); if (m && wearHas(m[1]) && own.includes(m[1]) && +m[2] < PET_WEAR[m[1]][0] && !on[PET_WEAR[m[1]][1]]) on[PET_WEAR[m[1]][1]] = m[0]; } return ['body', 'head', 'eyes', 'neck'].map(k => on[k]).filter(Boolean).join(','); }
 export const petName = s => (typeof s === 'string' ? s.slice(0, 60) : '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} .'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 14).trim();
 export function petsOk(d) {
   const n1 = v => Math.round(Math.min(1, Math.max(0, +v || 0)) * 1000) / 1000, xz = v => Math.round(Math.min(99, Math.max(-99, +v || 0)) * 100) / 100, I = (v, m) => (Number.isFinite(v) ? Math.min(m, Math.max(0, Math.floor(v))) : 0);
-  const pets = (Array.isArray(d.pets) ? d.pets : []).filter(p => Array.isArray(p) && PETS.has(p[0])).slice(0, 5).map(p => [p[0], petName(p[1]) || 'Pet', n1(p[2]), n1(p[3]), p[4] ? 1 : 0, typeof p[5] === 'string' && /^(flat|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2})$/.test(p[5]) ? p[5] : '', I(p[6], 3), xz(p[7]), xz(p[8])]);
-  const b = Array.isArray(d.petb) ? d.petb : []; return { pets, petb: [I(b[0], 99), I(b[1], 99)] };
+  const petw = [...new Set((Array.isArray(d.petw) ? d.petw : []).filter(wearHas))];
+  const pets = (Array.isArray(d.pets) ? d.pets : []).filter(p => Array.isArray(p) && PETS.has(p[0])).slice(0, 5).map(p => [p[0], petName(p[1]) || 'Pet', n1(p[2]), n1(p[3]), p[4] ? 1 : 0, typeof p[5] === 'string' && /^(flat|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2})$/.test(p[5]) ? p[5] : '', I(p[6], 3), xz(p[7]), xz(p[8]), petWear(p[9], petw)]);
+  const b = Array.isArray(d.petb) ? d.petb : []; return { pets, petb: [I(b[0], 99), I(b[1], 99)], petw };
 }
 // the men's outfits of the royal collection (the same ids as src/gowns.js); every other id is a gown
 export const MEN_WEAR = new Set('mlounge mchampion mgiant mstreet magbada masooke msenator mchief mbenin mkente memir mdelta mmaharaja msheikh mcoronation mguard madmiral mascot mhighland mtuxedo mgroom mboss msavile mopera mdiamond mgalaxy mdragon mfire mwinter'.split(' '));

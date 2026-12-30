@@ -84,7 +84,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
       if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
       const id = m.k === 'flat' || m.k === 'resto' ? m.k : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
       ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {}, words: (id && L.words && L.words[id]) || [], bath: (id && L.bath && L.bath[id]) || null,
-        pets: (L.pets || []).filter(p => p[4] || p[5] === m.k).map(p => { const n = ctx.clean(p[1]); return [p[0], typeof n === 'string' && n ? n : 'Pet', 0, p[3], p[4], p[5], p[6], p[7], p[8]]; }) });   // the pets you see there
+        pets: (L.pets || []).filter(p => p[4] || p[5] === m.k).map(p => { const n = ctx.clean(p[1]); return [p[0], typeof n === 'string' && n ? n : 'Pet', 0, p[3], p[4], p[5], p[6], p[7], p[8], p[9] || '']; }) });   // the pets you see there
     }
   }
   function tick() {   // every 5 s
