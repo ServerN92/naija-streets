@@ -13,63 +13,63 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=74620addb8';
-import * as C2 from './char2.js?v=74620addb8';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=74620addb8';
-import { createPhone } from './phone.js?v=74620addb8';
-import { createGuide } from './guide.js?v=74620addb8'; import * as PIN from './pins.js?v=74620addb8';
+import * as CLOCK from './clock.js?v=2311866697';
+import * as C2 from './char2.js?v=2311866697';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=2311866697';
+import { createPhone } from './phone.js?v=2311866697';
+import { createGuide } from './guide.js?v=2311866697'; import * as PIN from './pins.js?v=2311866697';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=74620addb8';
-import { createHair } from './hair.js?v=74620addb8';
-import { createFaces } from './face.js?v=74620addb8';
-import { createHome } from './home.js?v=74620addb8';
-import * as INTERIOR from './interior.js?v=74620addb8';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=74620addb8';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=74620addb8';
-import { STAND, createDealer } from './dealer.js?v=74620addb8';
-import { createMega } from './mega.js?v=74620addb8';
-import { createFans } from './fans.js?v=74620addb8';
-import { createGrad, drawCap } from './grad.js?v=74620addb8';
-import { createTidy } from './tidy.js?v=74620addb8'; import { createPets, petClean } from './pets.js?v=74620addb8'; import { createPetBody } from './petbody.js?v=74620addb8'; import * as PETWR from './petwear.js?v=74620addb8'; import { createServicesApp } from './services.js?v=74620addb8'; import { createCraftApp } from './craft.js?v=74620addb8';
-import * as RESTOX from './resto.js?v=74620addb8'; import { createRestoSale } from './restosale.js?v=74620addb8'; import { createChatRoom } from './chatroom.js?v=74620addb8'; import { createPeople } from './people.js?v=74620addb8';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=74620addb8';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=74620addb8';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=74620addb8';
-import * as SHOEB from './shoes.js?v=74620addb8'; import * as NAILS from './nails.js?v=74620addb8'; import * as LOOKB from './looks.js?v=74620addb8'; import { createDress } from './dress.js?v=74620addb8';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=74620addb8';
-import { createTailor } from './tailor.js?v=74620addb8';
-import * as BATHX from './bath.js?v=74620addb8';
+import { createFootball } from './football.js?v=2311866697';
+import { createHair } from './hair.js?v=2311866697';
+import { createFaces } from './face.js?v=2311866697';
+import { createHome } from './home.js?v=2311866697';
+import * as INTERIOR from './interior.js?v=2311866697';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=2311866697';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=2311866697';
+import { STAND, createDealer } from './dealer.js?v=2311866697';
+import { createMega } from './mega.js?v=2311866697';
+import { createFans } from './fans.js?v=2311866697';
+import { createGrad, drawCap } from './grad.js?v=2311866697';
+import { createTidy } from './tidy.js?v=2311866697'; import { createPets, petClean } from './pets.js?v=2311866697'; import { createPetBody } from './petbody.js?v=2311866697'; import * as PETWR from './petwear.js?v=2311866697'; import { createServicesApp } from './services.js?v=2311866697'; import { createCraftApp } from './craft.js?v=2311866697';
+import * as RESTOX from './resto.js?v=2311866697'; import { createRestoSale } from './restosale.js?v=2311866697'; import { createChatRoom } from './chatroom.js?v=2311866697'; import { createPeople } from './people.js?v=2311866697';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=2311866697';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=2311866697';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=2311866697';
+import * as SHOEB from './shoes.js?v=2311866697'; import * as NAILS from './nails.js?v=2311866697'; import * as LOOKB from './looks.js?v=2311866697'; import { createDress } from './dress.js?v=2311866697';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=2311866697';
+import { createTailor } from './tailor.js?v=2311866697';
+import * as BATHX from './bath.js?v=2311866697';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=74620addb8';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=74620addb8';
-import { createWorkRooms } from './work.js?v=74620addb8';
-import { createHomeRooms } from './homes.js?v=74620addb8';
-import { createLounge, LOUNGE } from './lounge.js?v=74620addb8';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=74620addb8';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=74620addb8';
-import { createDance } from './dance.js?v=74620addb8';
-import { createSecret } from './secret.js?v=74620addb8';
-import { createSeller } from './seller.js?v=74620addb8';
-import { createBag } from './bag.js?v=74620addb8';
-import { createFarm } from './farm.js?v=74620addb8';
-import { createCrops } from './farmcrops.js?v=74620addb8'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=74620addb8'; import { createFarmBody } from './farmbody.js?v=74620addb8';
-import { createAnimals } from './animals.js?v=74620addb8';
-import { createNature } from './nature.js?v=74620addb8';
-import { createBusiness } from './business.js?v=74620addb8';
-import { createOnline } from './online.js?v=74620addb8';
-import { createPolice } from './police.js?v=74620addb8';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=74620addb8';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=74620addb8';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=74620addb8';
-import { createHomeLife } from './homelife.js?v=74620addb8';
-import { createShisha } from './shisha.js?v=74620addb8';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=2311866697';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=2311866697';
+import { createWorkRooms } from './work.js?v=2311866697';
+import { createHomeRooms } from './homes.js?v=2311866697';
+import { createLounge, LOUNGE } from './lounge.js?v=2311866697';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=2311866697';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=2311866697';
+import { createDance } from './dance.js?v=2311866697';
+import { createSecret } from './secret.js?v=2311866697';
+import { createSeller } from './seller.js?v=2311866697';
+import { createBag } from './bag.js?v=2311866697';
+import { createFarm } from './farm.js?v=2311866697';
+import { createCrops } from './farmcrops.js?v=2311866697'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=2311866697'; import { createFarmBody } from './farmbody.js?v=2311866697';
+import { createAnimals } from './animals.js?v=2311866697';
+import { createNature } from './nature.js?v=2311866697';
+import { createBusiness } from './business.js?v=2311866697';
+import { createOnline } from './online.js?v=2311866697';
+import { createPolice } from './police.js?v=2311866697';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=2311866697';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=2311866697';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=2311866697';
+import { createHomeLife } from './homelife.js?v=2311866697';
+import { createShisha } from './shisha.js?v=2311866697';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=74620addb8';
-const BUILD='74620addb8';
-import { createWetBridge } from './wet.js?v=74620addb8';
-import { createJets } from './jets.js?v=74620addb8';
+import * as SUITEX from './suiteshop.js?v=2311866697';
+const BUILD='2311866697';
+import { createWetBridge } from './wet.js?v=2311866697';
+import { createJets } from './jets.js?v=2311866697';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -116,7 +116,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=74620addb8',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=2311866697',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -6010,7 +6010,7 @@ function boardPed(p,dt){ const v=p.bv; p.timer-=dt; let done=p.timer<=0||!v||!(v
     if(d<.45) done=true; else { p.speed+=(1.5-p.speed)*Math.min(1,dt*3); const st=Math.min(d,p.speed*dt); p.x+=dx/d*st; p.z+=dz/d*st; p.yaw=lerpA(p.yaw,Math.atan2(dx,dz),Math.min(1,dt*8)); } }
   if(done){ const s=p.spot; if(s){ s.boarding=Math.max(0,s.boarding-1); s.peds=s.peds.filter(q=>q!==p); } if(p.fare){ p.fare=false; if(!(v===drive.v&&Math.hypot(p.x-v.x,p.z-v.z)<v.c.def.L/2+2.2)){ p.state='walk'; p.bv=null; p.spot=null; replanPed(p); return; } fareIn(p.cast,v); } offPed(p); } }   // you drove off: they walk on
 function offPed(p){ p.hs=0; p.bc=false; p.efcc=0; if(p.cig){ if(p.cig.parent) p.cig.parent.remove(p.cig); CIG.pool.push(p.cig); p.cig=null; } if(p.body) freeBody(p); dropPedWeapon(p); p.far=false; p.state='off'; p.spot=null; p.home=null; p.bv=null; p.hv=null; p.fare=false; p.fareHail=null; p.staring=false; p.stare=0; p.hot=undefined; p.bumps=0;
-  Object.assign(p,{hp:null,wounds:null,ac:null,beaten:false,looted:false,kos:0,cop:0,block:0,toll:null,agb:null,rob:null,robber:false,burnT:0,van:null,wid:null,mad:0,after:null,fleeAfter:false,fightAfter:false,carjacked:false,copHit:0,atk:null,stuckT:0,stuckN:0,detT:0,crook:null,stolen:0,post:null,aimOn:false,hat:null,side:null,gang:null,meT:0,_dn:false,uvest:null,brawl:null,noseT:0,nosC:0,kit:null}); }   // back to the pool as nobody in particular
+  Object.assign(p,{hp:null,wounds:null,ac:null,beaten:false,looted:false,kos:0,cop:0,block:0,toll:null,agb:null,rob:null,robber:false,burnT:0,van:null,wid:null,mad:0,after:null,fleeAfter:false,fightAfter:false,carjacked:false,copHit:0,atk:null,bestD:99,bestT:0,ghost:false,stuckT:0,stuckN:0,detT:0,crook:null,stolen:0,post:null,aimOn:false,hat:null,side:null,gang:null,meT:0,_dn:false,uvest:null,brawl:null,noseT:0,nosC:0,kit:null}); }   // back to the pool as nobody in particular
 function recast(p){ p.hot=undefined; if(MR()<.35){ const c=pickCast(ENV.hour); if(c!==p.cast){ p.cast=c; p.lod=-1; } } p.tw=MR()<CAST[p.cast].tw; p.startT=0; p.cool=0; }
 function spotOn(s){ s.on=true; s.peds=[]; s.boarding=0; s.hailV=null; const night=ENV.hour>=21||ENV.hour<5.5;
   for(const m of s.m){ const p=peds.find(q=>q.state==='off'); if(!p) break; const c=night&&m.cast==='schoolboy'?'areaboy':m.cast;
@@ -7014,7 +7014,7 @@ function copsSee(){ if(mode==='interior') return false; const f=mode==='drive'&&
 /* ---- a case: somebody calls the police. They take their time, drive to where it happened and ask the people there.
    If you are still around (or they see you), they come after you; if you are long gone, they give up and your stars go. */
 const CASE={on:false,x:0,z:0,due:0,kind:'',raid:false};
-function caseOpen(x,z,kind){ if(!started||FIGHT.cop||HUNT.on) return; const st=Math.max(1,starCount()), wait=(st>=4?mrr(12,18):st===3?mrr(20,28):st===2?mrr(30,40):mrr(40,55))*copK(x,z);
+function caseOpen(x,z,kind){ if(!started||FIGHT.cop||HUNT.on) return; const st=Math.max(1,starCount()), wait=(st>=4?mrr(12,18):st===3?mrr(16,22):st===2?mrr(18,26):mrr(40,55))*copK(x,z);
   if(!CASE.on||CASE.raid&&!RAID.v){ Object.assign(CASE,{on:true,x,z,due:T0+wait,kind:kind||CASE.kind||'crime',raid:false,next:null}); if(starCount()>0&&Math.hypot(x-player.x,z-player.z)<150&&sayT<=0){ sayT=4; toast(mpick(['Somebody don call police! Comot before dem reach.','People dey call police for you o! Hide quick.']),3); } }
   else if(!CASE.raid){ CASE.x=x; CASE.z=z; CASE.due=Math.min(CASE.due,T0+wait); if(kind) CASE.kind=kind; }
   else if(Math.hypot(x-CASE.x,z-CASE.z)>60) CASE.next={x,z,kind}; }   // the police are busy at the first place: this one waits its turn
@@ -7043,7 +7043,7 @@ function caseFound(v,cops){ if(FIGHT.cop&&FIGHT.cop!==v) releaseCop(); for(const
   RAID.v=null; RAID.phase=''; RAID.cool=15; RAID.cops=[]; v.raid=false; if(!v.copsOut) backOnRoad(v);
   FIGHT.cop=v; FIGHT.seen=T0; CASE.on=false; sayT=5; toast(mpick(['Police: "Na him be dat! Catch am!"','People point you to police! Run!','Police: "You! Stop there!"']),3); }
 // the end of a case where nobody was found
-function caseClosed(){ if(!CASE.on) return; if(CASE.next){ const n=CASE.next; CASE.next=null; CASE.on=false; caseOpen(n.x,n.z,n.kind); return; } const had=starCount()>0; CASE.on=false; if(had&&starCount()>=3){ huntOn(); return; } if(had&&!FIGHT.cop){ FIGHT.heat=0; FIGHT.seen=-99; toast(mpick(['Police no find you. Dem don comot. Your stars don clear!','Police ask everybody, but nobody fit find you. You dey free!']),3.5); } }
+function caseClosed(){ if(!CASE.on) return; if(CASE.next){ const n=CASE.next; CASE.next=null; CASE.on=false; caseOpen(n.x,n.z,n.kind); return; } const had=starCount()>0; CASE.on=false; if(had&&starCount()>=2){ huntOn(); return; } if(had&&!FIGHT.cop){ FIGHT.heat=0; FIGHT.seen=-99; toast(mpick(['Police no find you. Dem don comot. Your stars don clear!','Police ask everybody, but nobody fit find you. You dey free!']),3.5); } }
 const HEAT_MAX=5.4, starCount=()=>FIGHT.heat>=4.6?5:FIGHT.heat>=3.6?4:FIGHT.heat>=2.6?3:FIGHT.heat>=1.6?2:FIGHT.heat>=.8?1:0;   // GTA-style 1–5 stars
 function dispatchCop(){ let best=null, bd=1e18; for(const v of vehicles){ if(v.type!=='police'||!v.ai||v===drive.v||v.ai.raid||v===RAID.v||isCopVan(v)||v.ai.chase) continue; const d=(v.x-player.x)**2+(v.z-player.z)**2; if(d<bd){ bd=d; best=v; } }
   if(!best){ for(const v of vehicles){ if(v.type==='police'&&!v.ai&&v!==drive.v&&!v.jacked&&!v.raid&&v!==RAID.v&&!v.copsOut&&!v.block){ best=v; break; } }
@@ -7073,7 +7073,7 @@ const FIELDS=new Map();
 function fieldTo(s){ let d=FIELDS.get(s); if(d) return d; if(!CHASE.inn){ CHASE.inn=nodes.map(()=>[]); for(const n of nodes) for(const w of n.out) CHASE.inn[w].push(n.i); }
   d=dijkstra(s,u=>CHASE.inn[u]).dist; FIELDS.set(s,d); if(FIELDS.size>4) FIELDS.delete(FIELDS.keys().next().value); return d; }
 // caught: into the van, and into the cell at Mushin police station for three minutes (with whoever else they picked up)
-function jailNext(){ let n=1; try{ n=(+localStorage.getItem('naija-arrests')||0)+1; }catch(e){} return JAIL_TIMES[Math.min(n,JAIL_TIMES.length)-1]; }
+function jailNext(){ let n=1; try{ n=(+localStorage.getItem('naija-arrests')||0)+1; }catch(e){} return Math.max(JAIL_TIMES[Math.min(n,JAIL_TIMES.length)-1],JAIL_STAR[JAIL.st||0]); }
 /* ---- running a police checkpoint is serious: three stars at once and the vans come straight for you. Caught: a fine of
    ₦50,000 to ₦200,000 (the longer you ran, the more), and every life you take while they chase you is ₦200,000–300,000 more,
    straight. What you can't pay you sit out in the cell (30 s for every ₦50,000). */
@@ -7082,7 +7082,7 @@ function ranCheckpoint(){ if(lawless()) return; if(!OFF.cp){ OFF.cp=1; OFF.t0=T0
   if(PH) PH.event('wanted',{area:districtAt(player.x,player.z)}); }
 function offenseFine(){ if(!OFF.cp) return null; const run=Math.round(clamp(50000+(T0-OFF.t0)*800,50000,200000)/500)*500; let kill=0; for(let i=0;i<OFF.kills;i++) kill+=Math.round(mrr(200000,300000)/1000)*1000;
   return {run,kill,kills:OFF.kills}; }
-function arrest(){ kfAdd(1); if(PH) PH.event('arrest',{place:placeNameAt(player.x,player.z)}); releaseCop(); clearCops(); FIGHT.heat=0; CASE.on=false; carryDrop(true); arrestRest(); const extra=arrestFine(); JAIL.extra=extra; try{ if(!jailSaved()){ localStorage.setItem('naija-jail',String(Math.min(600,jailNext()+extra))); localStorage.setItem('naija-jail-new','1'); } }catch(e){} }   // reload now and you still go to the cell
+function arrest(){ JAIL.st=Math.max(JAIL.st||0,starCount()); kfAdd(1); if(PH) PH.event('arrest',{place:placeNameAt(player.x,player.z)}); releaseCop(); clearCops(); FIGHT.heat=0; CASE.on=false; carryDrop(true); arrestRest(); const extra=arrestFine(); JAIL.extra=extra; try{ if(!jailSaved()){ localStorage.setItem('naija-jail',String(Math.min(600,jailNext()+extra))); localStorage.setItem('naija-jail-new','1'); } }catch(e){} }   // reload now and you still go to the cell
 // the fine and what the police take (done the moment you are caught, so reloading can't save your money or guns)
 function arrestFine(){ if(COPS.fined&&T0-COPS.fined<10) return 0; COPS.fined=T0; let extra=0;
   { const O=offenseFine(); OFF.cp=0; const base=Math.round(Math.min(5e7,CASH.n*.15)/50)*50, want=O?Math.max(base,O.run+O.kill):base, fine=Math.min(CASH.n,want), lost=[]; if(fine>0){ addCash(-fine); lost.push(naira(fine)); }
@@ -9003,6 +9003,8 @@ function copPed(p,dt){ const S=starCount(), v=p.van, inCar=mode==='drive'&&drive
     p.speed=0; p.yaw=lerpA(p.yaw,face,Math.min(1,dt*9)); if(Math.abs(drive.speed)<2.5) COPS.pulling=true; return; }
   // batons: run you down; stand still and you are cuffed, fight back and you are beaten (one star: they only grab you)
   p.yaw=lerpA(p.yaw,face,Math.min(1,dt*9)); p.near=d<4;
+  if(HUNT.on&&d<16&&player.speed<1&&d>1.35){ if(d<(p.bestD??99)-.5){ p.bestD=d; p.bestT=T0; } p.ghost=T0-(p.bestT||T0)>4; } else { p.bestD=99; p.bestT=T0; p.ghost=false; }   // a wall or stall between you: after 4 s he climbs over
+  if(p.ghost){ p.speed=2.4; const k=Math.min(d,2.4*dt)/d; p.x+=dx*k; p.z+=dz*k; p.y=player.y; return; }
   if(d>1.35){ copMove(p,dx,dz,HUNT.on?Math.max(d>3?5.35:3,player.speed+.45):d>5?4.5:2.4,dt); if(d>2.4) p.grab=0; return; } p.speed=Math.max(0,p.speed-dt*8);
   if(HUNT.on){ if(T0-FIGHT.lastAtk<1.2) p.grab=0; else if((p.grab=(p.grab||0)+dt)>.5){ HUNT.grab=T0; if(p.grab>1.1){ COPS.cuffing=true; return; } } }   // he has your shirt: hit him or you are finished
   const resist=p.mad||S>=2&&(T0-FIGHT.lastAtk<5||(player.speed>3.2&&(p.close=(p.close||0)+dt)>1.6))||FIGHT.hp<=0;
@@ -9047,7 +9049,7 @@ function updatePicks(dt){ for(let i=PICKS.length-1;i>=0;i--){ const k=PICKS[i]; 
 function copPullOut(){ if(mode!=='drive'||!drive.v||busy||COPS.bust) return; const v=drive.v; drive.speed=0; v.speed=0;
   toast(mpick(['Police: "Come down! Come down from that motor!"','Police: "Oya, comot for the motor now!"']),2.4); exitCar(); if(mode==='walk') busted(); }
 // busted: the cuffs go on
-function busted(){ if(COPS.bust||FIGHT.dead||busy) return; cellLoad(); const down=FIGHT.ko; COPS.bust=true; arrestFine(); try{ if(!jailSaved()){ localStorage.setItem('naija-jail',String(jailNext())); localStorage.setItem('naija-jail-new','1'); } }catch(e){} FIGHT.ko=true; player.speed=0; ARMS.aim=false; ARMS.trig=false; carryDrop(true); bigMsg('OLOPA DON\nCATCH YOU!','jam cop',mpick(BUST_LINES));
+function busted(){ if(COPS.bust||FIGHT.dead||busy) return; cellLoad(); const down=FIGHT.ko; COPS.bust=true; JAIL.st=starCount(); arrestFine(); try{ if(!jailSaved()){ localStorage.setItem('naija-jail',String(jailNext())); localStorage.setItem('naija-jail-new','1'); } }catch(e){} FIGHT.ko=true; player.speed=0; ARMS.aim=false; ARMS.trig=false; carryDrop(true); bigMsg('OLOPA DON\nCATCH YOU!','jam cop',mpick(BUST_LINES));
   if(!down&&hero&&hero.act.hands_up&&mode==='walk') heroDo('hands_up',{force:true,pause:true});
   toast(mpick(['Police: "You don finish! Enter motor!"','Police: "Oya, hands for back! You dey under arrest."']),2.6);
   setTimeout(()=>{ COPS.bust=false; arrest(); },2200); }
@@ -9078,7 +9080,7 @@ function updateCops(dt){ jrTick(dt); const S=starCount(); COPS.cuffing=false; CO
   else COPS.cuffT=Math.max(0,COPS.cuffT-dt*2);
   if(COPS.pulling&&!COPS.bust){ COPS.pullT=(COPS.pullT||0)+dt; if(COPS.pullT>.9){ COPS.pullT=0; copPullOut(); } } else COPS.pullT=0;
   // more vans as the stars go up
-  const want=mode==='interior'||!FIGHT.cop?0:HUNT.on?(S>=5?(isTouch?2:3):S>=4?2:1):S>=5?2:S>=4?1:0;   // more vans only once they are after you
+  const want=mode==='interior'||!FIGHT.cop?0:HUNT.on?(S>=5?(isTouch?2:3):S>=4?2:S>=3||T0-(HUNT.t0||0)>30?1:0):S>=5?2:S>=4?1:0;   // more vans only once they are after you
   COPS.extra=COPS.extra.filter(v=>v.type==='police'&&v!==drive.v&&(v.copsOut||v.ai&&v.ai.chase));
   while(COPS.extra.length>want){ const v=COPS.extra.pop(); if(v.ai){ v.ai.chase=false; if(v.ai.maxV0) v.ai.maxV=v.ai.maxV0; } }
   if(COPS.extra.length<want&&(COPS.addT-=dt)<=0){ COPS.addT=HUNT.on?1.5:5; const v=dispatchCop(); if(v) COPS.extra.push(v); }
@@ -9094,11 +9096,12 @@ function updateCops(dt){ jrTick(dt); const S=starCount(); COPS.cuffing=false; CO
   updateBlock(dt,S); }
 
 /* ================= the manhunt =================
-   From three stars it is serious. They know where you are (people call them), more vans keep coming, a van you leave behind
+   From two stars it is serious (at two they only want to catch you: one van, a second one if it takes long, no guns). They know where you are (people call them), more vans keep coming, a van you leave behind
    turns up again on the next street, one officer of each van runs to grab you, and in a car they shoot your tyre in the end.
    Stars never go by running: only hiding helps. Indoors, Under Bridge, a corner far from the road, or lying low beside it:
    after a few seconds unseen they lose you, search the area, and the stars drop slowly, about 25 seconds each. Come out on
-   the street at four stars and somebody tells them. If they saw you go in, they break the door after half a minute. */
+   the street at four stars and somebody tells them. If they saw you go in, they break the door after half a minute; if they did
+   not, they may still search the house you hide in: you hear it first and have time to slip out. */
 const HUNT={on:false,blind:false,p:{x:0,z:0},b:{x:0,z:0},pT:0,losT:0,seenT:-99,hid:0,out:0,door:0,in:false,tail:0,flat:0,grab:-99,why:'',tag:''}, GUNLIKE={ak:1,gren:1,molo:1,katana:1,pistol:1,uzi:1,shotgun:1};
 const chaseF=()=>HUNT.on&&HUNT.blind?HUNT.p:mode==='drive'&&drive.v?drive.v:player, chaseCar=()=>mode==='drive'&&!(HUNT.on&&HUNT.blind);
 function hideOut(){ if(mode==='interior') return 'in'; if(lawless()) return 'ub'; if(mode!=='walk'||player.speed>3) return ''; if(inForest(player.x,player.z)) return 'bush';
@@ -9109,8 +9112,8 @@ function huntSee(){ if(mode==='interior') return false; const f=mode==='drive'&&
   for(const p of COPS.list) if(p.state==='cop'&&eye(p.x,p.y+1.6,p.z,p.yaw)) return true;
   for(const v of [FIGHT.cop,...COPS.extra]) if(v&&v.ai&&eye(v.x,(v.y||0)+1.7,v.z,Math.atan2(Math.cos(v.h),-Math.sin(v.h)))) return true; return false; }
 function huntSay(L,t=3.4){ sayT=4; toast(mpick(L),t); }
-function huntOn(){ if(HUNT.on) return; cellLoad(); Object.assign(HUNT,{on:true,blind:false,seenT:T0,hid:0,out:0,door:0,in:mode==='interior',tail:0,flat:0,losT:0}); CASE.on=false; FIGHT.seen=T0;
-  huntSay(starCount()>=4?['MANHUNT! Every police for Lagos dey find you. Hide or dem go catch you!','Control: "All units! Catch that person by all means!"']:['Police don serious now! Dem dey come for you. Find where to hide!']); if(PH) PH.event('wanted',{area:districtAt(player.x,player.z)}); }
+function huntOn(){ if(HUNT.on) return; cellLoad(); Object.assign(HUNT,{on:true,blind:false,seenT:T0,hid:0,out:0,door:0,in:mode==='interior',tail:0,flat:0,losT:0,t0:T0,look:mrr(8,14)}); CASE.on=false; FIGHT.seen=T0;
+  huntSay(starCount()>=4?['MANHUNT! Every police for Lagos dey find you. Hide or dem go catch you!','Control: "All units! Catch that person by all means!"']:starCount()===3?['Police don serious now! Dem dey come for you. Find where to hide!']:['Police dey come for you! Run alone no go save you: find where to hide.','Two stars! Police dey find you everywhere. Hide or na cell!']); if(PH) PH.event('wanted',{area:districtAt(player.x,player.z)}); }
 function huntOff(){ HUNT.on=HUNT.blind=false; HUNT.flat=0; HUNT.tag=''; const e=$('#hunt'); if(e){ e.hidden=true; e.className='hunt'; } }
 function huntSeen(why){ if(!HUNT.on) return; const was=HUNT.blind; Object.assign(HUNT,{blind:false,seenT:T0,hid:0,out:0}); FIGHT.seen=T0; if(was) huntSay(why==='people'?['Somebody don see you! E don call police. Hide again!','People dey point you to police! Comot for road!']:why==='crime'?['Police don hear am! Dem dey come back!']:['Police: "See am there! Catch am!"','Police: "Na him be that! Pursue am!"']); }
 function huntBase(x,z){ HUNT.b={x,z}; huntPoint(); }
@@ -9127,21 +9130,22 @@ function huntWalk(p,dt){ p.aimOn=false; p.atk=null; if(!p.wp||(p.wpT-=dt)<=0){ c
   const ex=p.wp.x-p.x, ez=p.wp.z-p.z, e=Math.hypot(ex,ez); if(e>1){ copMove(p,ex,ez,e>14?3.4:1.9,dt); p.yaw=lerpA(p.yaw,Math.atan2(ex,ez)+Math.sin(T0*1.7+(p.x|0))*.35,Math.min(1,dt*5)); } else { p.speed=Math.max(0,p.speed-dt*5); p.yaw+=Math.sin(T0*.9+(p.z|0))*dt*1.3; p.wpT=Math.min(p.wpT,2.5); } }
 function huntTick(dt){ const H=HUNT, S=starCount(); if(!started) return; if(!H.on&&(H.gone=(H.gone||0)-dt)<=0){ H.gone=1; const v=vehicles.find(v=>v.hunt&&v!==drive.v&&v!==JR.v&&v!==RAID.v&&v!==RIDE.v&&!v.copsOut&&!isCopVan(v)&&(mode==='interior'||Math.hypot(v.x-player.x,v.z-player.z)>90&&!inView(v.x,1,v.z,5))); if(v) bcDrop(v); }
   if(S===0||FIGHT.dead||COPS.bust||JAIL.left>0||JR.on){ if(H.on) huntOff(); return; }
-  if(!H.on){ if(S<3||busy) return; if(FIGHT.cop||T0-(FIGHT.seen??-99)<12||!CASE.on||T0>=CASE.due) huntOn(); return; }
+  if(!H.on){ if(S<2||busy) return; if(FIGHT.cop||T0-(FIGHT.seen??-99)<12||!CASE.on||T0>=CASE.due) huntOn(); return; }
   if(busy) return; FIGHT.crimeT=0; const f=mode==='drive'&&drive.v?drive.v:player, why=H.why=hideOut();
   if((H.losT-=dt)<=0){ H.losT=.3; if(huntSee()){ if(H.blind) huntSeen('eye'); H.seenT=T0; H.hid=0; } }
-  if(mode==='interior'){ if(!H.in){ H.in=true; H.door=!H.blind&&T0-H.seenT<4?32:0; if(H.door) huntSay(['Police see you enter! Dem dey break door. Comot before 30 seconds!']); }
+  if(mode==='interior'){ if(!H.in){ H.in=true; H.look=mrr(8,14); H.door=!H.blind&&T0-H.seenT<4?32:0; if(H.door) huntSay(['Police see you enter! Dem dey break door. Comot before 30 seconds!']); }
+    if(H.blind&&!H.door&&(H.look-=dt)<=0){ H.look=mrr(25,40); if(MR()<(S>=4?.75:.55)){ H.door=S>=4?18:24; huntSay(['Police dey search house by house! Dem dey come here. Comot now!','You hear police for outside: "Search this place!" Leave sharp sharp!']); } }
     if(H.door>0){ H.door-=dt; if(H.door<=0){ H.door=0; huntSay(['Police: "Nobody move! We don catch you!"']); busted(); return; } } else H.hid+=dt*2; }
   else { if(H.in){ H.in=false; H.door=0; } H.hid=why&&T0-H.seenT>1?H.hid+dt:Math.max(0,H.hid-dt*2); }
   if(!H.blind){ FIGHT.seen=T0; const gone=S<4&&T0-H.seenT>45&&COPS.near>90;
     if(H.hid>3.5||gone){ H.blind=true; H.out=0; const o=mode==='interior'?OUTP:f; huntBase(o.x+mrr(-18,18),o.z+mrr(-18,18)); huntSay(why?['Police don lose you. Stay hidden: your stars dey drop small small.','Dem no see you again. No move! Stars dey drop.']:['Police don lose you. Hide make your stars drop.']); } }
-  else { const k=why==='ub'?.07:why?.04:S<3?.03:S<4?.015:0; FIGHT.heat=Math.max(0,FIGHT.heat-k*dt); if((H.pT-=dt)<=0) huntPoint();
+  else { const k=why==='ub'?.07:why?(S===2?.02:S<2?.03:.04):S<2?.015:S<4?.012:0; FIGHT.heat=Math.max(0,FIGHT.heat-k*dt); if((H.pT-=dt)<=0) huntPoint();
     if(S>=4&&!why){ if((H.out+=dt)>9) huntSeen('people'); } else H.out=0;
     if(starCount()===0){ huntOff(); FIGHT.seen=-99; releaseCop(); clearCops(); huntSay(['Your stars don clear! Police don forget you. No do am again o.','You don escape! Police don tire.']); return; } }
   // in a car: a van on your tail long enough shoots your tyre
   if(mode==='drive'&&drive.v&&!drive.ride&&!H.blind){ const on=T0-(H.close??-99)<1; H.tail=on?H.tail+dt:Math.max(0,H.tail-dt*.2); if(S>=4&&H.tail>(S>=5?14:22)&&!(H.flat>0)){ H.tail=0; H.flat=22; gunshot(.9); bump(4); huntSay(['Police don shoot your tyre! Comot and run!']); } }
   if(H.flat>0){ H.flat-=dt; if(mode!=='drive') H.flat=0; } huntHUD(); }
-function huntHUD(){ const e=$('#hunt'); if(!e) return; const H=HUNT, tag=!H.on?'':H.door>0?`BREAKING THE DOOR · ${Math.ceil(H.door)}`:H.blind?(H.why?'HIDDEN · STARS DROPPING':starCount()>=4?'THEY LOST YOU · HIDE NOW':'THEY LOST YOU'):H.hid>.5?'HIDING… STAY STILL':T0-H.grab<1?'HE DON HOLD YOU · FIGHT BACK!':H.flat>0?'TYRE SHOT':'POLICE DEY CHASE YOU', cl='hunt '+(H.blind?(H.why?'ok':'mid'):H.hid>.5?'mid':'bad');
+function huntHUD(){ const e=$('#hunt'); if(!e) return; const H=HUNT, tag=!H.on?'':H.door>0?`${H.blind?'POLICE DEY SEARCH HERE':'BREAKING THE DOOR'} · ${Math.ceil(H.door)}`:H.blind?(H.why?'HIDDEN · STARS DROPPING':starCount()>=4?'THEY LOST YOU · HIDE NOW':'THEY LOST YOU'):H.hid>.5?'HIDING… STAY STILL':T0-H.grab<1?'HE DON HOLD YOU · FIGHT BACK!':H.flat>0?'TYRE SHOT':'POLICE DEY CHASE YOU', cl='hunt '+(H.door>0?'bad':H.blind?(H.why?'ok':'mid'):H.hid>.5?'mid':'bad');
   if(tag!==H.tag||e.className!==cl){ H.tag=tag; e.textContent=tag; e.className=cl; e.hidden=!tag; } }
 
 /* ================= Ikeja Under Bridge =================
@@ -13685,7 +13689,7 @@ function jailInmates(){ const R=JAIL.room, S=R.scene; for(const q of JAIL.people
   R.cols=JAIL.people.map(q=>({x0:q.root.position.x-.3,x1:q.root.position.x+.3,z0:q.root.position.z-.3,z1:q.root.position.z+.3,h:2})); }
 // the more times you are locked up, the longer you stay: 20 s, 40 s, 1 min, 1:10, 2 min, then 3 min every time after.
 // The time left is saved, so closing or reloading the game puts you back in the cell with the same time left.
-const JAIL_TIMES=[20,40,60,70,120,180];
+const JAIL_TIMES=[20,40,60,70,120,180], JAIL_STAR=[0,0,60,90,120,180];   // seconds: by how many times they caught you, and at least this much for your stars
 const jailWords=t=>{ const m=Math.floor(t/60), s=Math.round(t%60); return [m?`${m} minute${m>1?'s':''}`:'',s?`${s} seconds`:''].filter(Boolean).join(' '); };
 function jailSave(){ try{ if(JAIL.left>0){ localStorage.setItem('naija-jail',String(Math.ceil(JAIL.left))); if(JAIL.efcc) localStorage.setItem('naija-jail-efcc','1'); else localStorage.removeItem('naija-jail-efcc'); } else { localStorage.removeItem('naija-jail'); localStorage.removeItem('naija-jail-efcc'); } }catch(e){} }
 function jailSaved(){ let v=0; try{ v=+localStorage.getItem('naija-jail')||0; }catch(e){} return v>0&&v<=600?v:0; }
@@ -13702,7 +13706,7 @@ function enterJail(resume=0,hold=0,swap=false){ if(mode==='enter'&&drive.v) fini
   Object.assign(player,{x:0,z:1.6,y:0,yaw:Math.PI,speed:0}); Object.assign(camState,{yaw:Math.PI,pitch:.24,dist:2.8}); setScene(R.scene); }
   let left=resume||hold, fresh=false; try{ fresh=localStorage.getItem('naija-jail-new')==='1'; localStorage.removeItem('naija-jail-new'); }catch(e){}
   if(resume&&fresh){ try{ localStorage.setItem('naija-arrests',String((+localStorage.getItem('naija-arrests')||0)+1)); }catch(e){} }   // caught, then reloaded before the cell: it still counts
-  if(!left){ let n=1; try{ n=(+localStorage.getItem('naija-arrests')||0)+1; localStorage.setItem('naija-arrests',String(n)); }catch(e){} left=Math.min(600,JAIL_TIMES[Math.min(n,JAIL_TIMES.length)-1]+(JAIL.extra||0)); JAIL.extra=0; JAIL.n=n; }
+  if(!left){ let n=1; try{ n=(+localStorage.getItem('naija-arrests')||0)+1; localStorage.setItem('naija-arrests',String(n)); }catch(e){} left=Math.min(600,Math.max(JAIL_TIMES[Math.min(n,JAIL_TIMES.length)-1],JAIL_STAR[JAIL.st||0])+(JAIL.extra||0)); JAIL.extra=0; JAIL.st=0; JAIL.n=n; }
   JAIL.left=left; JAIL.saveT=1; JAIL.talkT=6; jailSave(); $('#jailBox').hidden=false; { const t=$('#jailBox b'); if(t) t.textContent=EF?'EFCC DETENTION':'MUSHIN POLICE CELL'; } { const s2=Math.ceil(left); $('#jailT').textContent=`${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')}`; }
   if(!swap) toast(hold?`EFCC carry you go their office for "processing". ${jailWords(left)} for their cell.`:resume?`You never finish your time o! Back to cell: ${jailWords(left)} left.`:JAIL.efcc?`EFCC don lock you for their cell. Wait ${jailWords(left)}.`:`Police don lock you for cell. Wait ${jailWords(left)} and they go release you.`+(JAIL.n>1?` (Arrest number ${JAIL.n}: the time dey increase.)`:''),5); }
 function leaveJail(){ JAIL.left=0; const ef=JAIL.efcc; JAIL.efcc=false; jailSave(); fadeSwap(()=>{ const o=ROOM.out(); mode='walk'; ROOM=INT; scene.add(rig.root); Object.assign(player,{x:o.x,z:o.z,y:0,yaw:o.ry,speed:0}); Object.assign(camState,{yaw:o.ry,pitch:.26,dist:4.3});
