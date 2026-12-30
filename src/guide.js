@@ -1,303 +1,235 @@
 /* ================= the guide =================
-   The first time a player meets anything in the game, a short card tells them how it works:
-   a welcome tour when they first walk into Lagos, a tour of the phone, and one tip the first time they
-   drive, ride okada, skate, fight, get wanted, land in the cell, get a weapon, open the map, follow GPS,
-   take a delivery job, visit Oga Shege, go inside, use the camera or open Gist.
-   Each one shows once (kept in this browser); Settings → Tips can switch them off or show them all again.
-   The words follow how you play: keys on a computer, the screen buttons on a phone.
-   The game passes in `api`: state() (what is happening now), touch(), unlock(), calm(), closeSettings(), click(). */
+   One place tells the player what to do now, and a hand shows where to tap. Nothing darkens the screen and nothing waits
+   for a button: the player learns by doing it.
+   1. The card (#task): one plain sentence, "Stop beside the person who is waving". The game gives it (api.goal(), a few
+      times a second) and it changes as you play. It opens when there is something new, then folds to one slim line.
+   2. The hand and the ring: on the button to tap next, also inside the phone. Shown the first two times you meet that
+      button, and again when you are stuck; tapping the card brings it back.
+   3. The first two lessons (walk, look around): done as soon as you do them.
+   4. Small tips: the first time you meet something. One or two short sentences; they go by themselves.
+   5. News: a work message from your phone slides in as a slim band; a tap takes you there.
+   Settings → Tips switches the hand, the lessons and the tips off. The card stays.
+   The game passes in `api`: state() (what is happening), goal(), go(), touch(), closeSettings(), click(), icon(). */
 
 const CSS = `
 .gd{position:fixed;inset:0;z-index:90;pointer-events:none;font-family:var(--fb,system-ui)}
-.gd-dim{position:fixed;inset:0;pointer-events:auto}
-.gd-dim.full{background:rgba(4,5,9,.62)}
-.gd-ring{position:fixed;border:2px solid #F2B705;border-radius:14px;pointer-events:none;box-sizing:border-box;transition:left .32s cubic-bezier(.2,.9,.3,1),top .32s cubic-bezier(.2,.9,.3,1),width .32s cubic-bezier(.2,.9,.3,1),height .32s cubic-bezier(.2,.9,.3,1),border-radius .32s}
-.gd-ring.dim{box-shadow:0 0 18px 2px rgba(242,183,5,.55)}
-.gd-shade{position:fixed;background:rgba(4,5,9,.62);pointer-events:none;transition:all .32s cubic-bezier(.2,.9,.3,1)}
-.gd-ring::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:2px solid #F2B705;animation:gdPulse 2.2s ease-out infinite}
-@keyframes gdPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
-.gd-card{position:fixed;left:0;top:0;width:min(312px,calc(100vw - 24px));box-sizing:border-box;background:rgba(16,19,26,.94);color:#FFF7E6;border:0;border-radius:18px;padding:12px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.09);pointer-events:auto;animation:gdIn .3s cubic-bezier(.2,.9,.3,1);-webkit-user-select:none;user-select:none}
-@keyframes gdIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
-.gd-top{display:flex;align-items:center;gap:10px}
-.gd-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F2B705;color:#12151c}.gd-ic svg{width:22px;height:22px}
-.gd-hd{min-width:0;flex:1}
-.gd-tag{display:block;font-size:12px;line-height:1.1;color:#BDB5A6;font-weight:600}
-.gd-dots{display:flex;gap:4px;margin:0 auto 0 10px}.gd-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:width .2s}.gd-dots i.on{width:16px;background:#F2B705}
-.gd-card h3{font-family:var(--fd,Impact,sans-serif);font-weight:400;font-size:17px;line-height:1.12;margin:2px 0 0;color:#FFF7E6}
-.gd-card p{font-size:15.5px;line-height:1.36;margin:10px 0 11px;font-weight:500;color:#E9E1D0}
-.gd-card kbd{font-family:var(--fd,Impact,sans-serif);font-size:12px;line-height:1.35;background:#F7EFDF;color:#0E1014;border-radius:5px;padding:2px 6px 1px;box-shadow:0 2px 0 #9b927f;margin:0 1px;white-space:nowrap;display:inline-block;vertical-align:1px}
-.gd-card .tb{display:inline-block;font-family:var(--fd,Impact,sans-serif);font-size:11.5px;line-height:1.35;background:#F2B705;color:#0E1014;border-radius:999px;padding:2px 8px 1px;white-space:nowrap;vertical-align:1px}
-.gd-card .tg{display:inline-block;font-family:var(--fd,Impact,sans-serif);font-size:11.5px;line-height:1.35;background:rgba(12,14,18,.9);color:#F7EFDF;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:1px 8px 0;white-space:nowrap;vertical-align:1px}
-.gd-row{display:flex;gap:8px;align-items:center}
-.gd-row button{border:none;cursor:pointer;min-height:44px;border-radius:999px;font:inherit}
-.gd-next{margin-left:auto;font-family:var(--fd,Impact,sans-serif)!important;font-size:14px!important;background:#F2B705;color:#12151c;padding:10px 20px 9px}
-.gd-prev{background:rgba(255,255,255,.1);color:#F7EFDF;font-weight:700!important;font-size:15px!important;padding:10px 14px}
-.gd-skip{background:none!important;color:#BDB5A6;font-weight:700!important;font-size:14px!important;padding:8px 4px!important}
-.gd-bar{position:absolute;left:16px;right:16px;bottom:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}.gd-bar i{display:block;height:100%;background:#F2B705;transform-origin:0 50%;animation:gdBar linear forwards}
-@keyframes gdBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.gd-arr{position:absolute;width:14px;height:14px;background:rgba(16,19,26,.94);border:0;border-radius:3px;transform:rotate(45deg);box-sizing:border-box}
-.gd-keys{display:flex;align-items:flex-end;gap:14px;margin:4px 0 12px}
-.gd-wasd{display:grid;grid-template-columns:repeat(3,30px);gap:4px}.gd-wasd kbd{display:grid!important;place-items:center;height:28px;padding:0!important;font-size:14px!important}.gd-wasd kbd:nth-child(1){grid-column:2;grid-row:1}.gd-wasd kbd:nth-child(2){grid-column:1;grid-row:2}.gd-wasd kbd:nth-child(3){grid-column:2;grid-row:2}.gd-wasd kbd:nth-child(4){grid-column:3;grid-row:2}
-.gd-shift kbd{height:28px;display:grid!important;place-items:center;padding:0 10px!important;font-size:12px!important}
-.gd-mouse{width:30px;height:44px}
-.gd-ghost{position:fixed;pointer-events:none;display:grid;place-items:center;color:#fff;font-family:var(--fd,Impact,sans-serif);font-size:13px;letter-spacing:.04em;text-shadow:0 1px 4px rgba(0,0,0,.8)}
-.gd-joy{width:120px;height:120px;border-radius:50%;border:2.5px solid rgba(255,255,255,.75);background:rgba(0,0,0,.25)}
-.gd-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.9);animation:gdJoy 2.4s ease-in-out infinite}
-.gd-joy span,.gd-look span{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);white-space:nowrap}
-@keyframes gdJoy{0%,100%{transform:none}25%{transform:translate(0,-34px)}50%{transform:translate(30px,-10px)}75%{transform:translate(-30px,-10px)}}
-.gd-look{width:170px;height:70px}
-.gd-look i{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 8px rgba(255,255,255,.2);animation:gdLook 2.4s ease-in-out infinite}
-.gd-look b{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
-@keyframes gdLook{0%,100%{transform:translateX(-60px)}50%{transform:translateX(60px)}}
-@media (max-height:440px),(max-width:560px){.gd-card{width:min(300px,calc(100vw - 20px));padding:10px 13px 12px;border-radius:14px}.gd-card h3{font-size:16px;margin:6px 0 4px}.gd-card p{font-size:15px;margin-bottom:9px}.gd-row button{min-height:40px}.gd-next{font-size:14px!important;padding:8px 14px 7px}.gd-keys{margin:2px 0 8px}}
+.gd kbd,.goal kbd{display:inline-block;font-family:inherit;font-weight:800;font-size:.86em;line-height:1.3;background:#fff7e6;color:#12151c;border-radius:6px;padding:0 7px;margin:0 1px}
+.gd .tb,.goal .tb{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;box-sizing:border-box;padding:0 .4em;border-radius:.8em;background:#F2B705;color:#12151c;font-weight:800;font-size:.86em;line-height:1;vertical-align:.06em}
+/* the card */
+.goal{position:fixed;z-index:6;left:0;top:0;box-sizing:border-box;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);padding:8px 13px 9px 9px;border-radius:17px;background:rgba(12,15,20,.86);color:#fff;pointer-events:auto;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.34),inset 0 0 0 1.5px rgba(61,220,132,.6);font-family:var(--fb,system-ui);text-align:left;-webkit-user-select:none;user-select:none;overflow:hidden;transition:padding .25s,border-radius .25s,background .25s}
+.goal[hidden]{display:none}
+.goal .gi{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#2fd47c;color:#08130c;transition:width .25s,height .25s}.goal .gi svg{width:23px;height:23px}
+.goal .gx{min-width:0;flex:1}
+.goal .gt{display:flex;gap:8px;justify-content:space-between;font-size:12.5px;line-height:1.15;font-weight:700;color:#7ff0ae;white-space:nowrap}.goal .gt span:first-child{overflow:hidden;text-overflow:ellipsis}.goal .gt .gm{flex:none;color:#fff;opacity:.8;font-variant-numeric:tabular-nums}
+.goal .gl{font-size:17.5px;line-height:1.18;font-weight:700;margin-top:2px;text-wrap:balance}
+.goal .gb{position:absolute;left:0;right:0;bottom:0;height:3.5px;background:rgba(255,255,255,.14)}.goal .gb i{display:block;height:100%;background:#2fd47c;transition:width .5s}
+.goal .go{flex:none;font:800 13px/1 var(--fb,system-ui);background:#2fd47c;color:#08130c;border-radius:11px;padding:10px 12px;pointer-events:none}
+.goal.hot{box-shadow:0 8px 24px rgba(0,0,0,.34),inset 0 0 0 1.5px rgba(255,107,84,.8)}.goal.hot .gi,.goal.hot .gb i,.goal.hot .go{background:#ff6b54}.goal.hot .gt{color:#ffb3a5}
+.goal.slim{padding:4px 12px 5px 5px;border-radius:14px;background:rgba(12,15,20,.66)}.goal.slim .gi{width:25px;height:25px}.goal.slim .gi svg{width:16px;height:16px}.goal.slim .gt span:first-child,.goal.slim .go{display:none}.goal.slim .gx{display:flex;align-items:center;gap:9px}.goal.slim .gt{order:2}.goal.slim .gl{font-size:14.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goal.new{animation:goalNew .5s cubic-bezier(.2,.9,.3,1.25)}@keyframes goalNew{0%{transform:translateY(-14px) scale(.94);opacity:.2}100%{transform:none;opacity:1}}
+.goal.new::after,.goal.poke::after{content:'';position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);animation:goalShine .9s .25s ease-out}@keyframes goalShine{to{left:110%}}
+.goal.ok .gi{animation:goalOk .5s cubic-bezier(.2,.9,.3,1.6)}@keyframes goalOk{0%{transform:scale(.3) rotate(-40deg)}100%{transform:none}}
+@media (orientation:landscape){body.phopen .toast{left:calc((100vw - 300px)/2);max-width:calc(100vw - 400px)}}   /* (never over the open phone) */
+/* the hand and the ring */
+.gd-ring{position:fixed;box-sizing:border-box;border:3px solid #3ddc84;border-radius:16px;box-shadow:0 0 0 2px rgba(8,19,12,.55),0 0 20px 3px rgba(61,220,132,.5)}
+.gd-ring::after{content:'';position:absolute;inset:-3px;border-radius:inherit;border:3px solid #3ddc84;animation:gdPulse 1.5s ease-out infinite}
+@keyframes gdPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.28)}}
+.gd-ring.soft{border-width:2px}.gd-ring.soft::after{animation-duration:2.4s}
+.gd-hand{position:fixed;width:0;height:0}.gd-hand>i{position:absolute;left:-19px;top:-2px;width:52px;height:58px;transform-origin:19px 2px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}.gd-hand svg{display:block;width:100%;height:100%;animation:gdTap 1.15s ease-in-out infinite}
+@keyframes gdTap{0%,100%{transform:translateY(13px)}45%,60%{transform:translateY(1px) scale(.96)}}
+.gd-say{position:fixed;padding:6px 12px 7px;border-radius:12px;background:rgba(12,15,20,.92);color:#fff;font-weight:800;font-size:15.5px;line-height:1.15;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(61,220,132,.6);white-space:nowrap;max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis}
+.gd-in{animation:gdIn .28s cubic-bezier(.2,.9,.3,1)}@keyframes gdIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+/* the lessons: where your thumbs go */
+.gd-ghost{position:fixed;color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-shadow:0 1px 4px rgba(0,0,0,.9);opacity:.92}
+.gd-joy{width:112px;height:112px;border-radius:50%;border:3px solid rgba(61,220,132,.95);background:rgba(8,19,12,.24);transform:translate(-50%,-50%)}
+.gd-joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.95);animation:gdJoy 2.2s ease-in-out infinite}
+@keyframes gdJoy{0%,15%{transform:none}45%,75%{transform:translateY(-36px)}100%{transform:none}}
+.gd-joy span,.gd-look span{position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.gd-look{width:180px;height:60px;transform:translate(-50%,-50%)}.gd-look b{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(61,220,132,.95),transparent)}
+.gd-look i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.95);animation:gdLook 2.2s ease-in-out infinite}
+@keyframes gdLook{0%,100%{transform:translateX(-62px)}50%{transform:translateX(62px)}}
+.gd-keys{display:grid;grid-template-columns:repeat(3,42px);gap:5px;transform:translate(-50%,-50%)}.gd-keys kbd{display:grid;place-items:center;height:40px;padding:0;margin:0;font-size:17px;border-radius:9px;box-shadow:0 3px 0 #b9ae98}.gd-keys kbd:first-child{grid-column:2;animation:gdKey 1.2s ease-in-out infinite}.gd-keys kbd:nth-child(2){grid-column:1}
+@keyframes gdKey{0%,100%{transform:none;background:#fff7e6}50%{transform:translateY(3px);background:#3ddc84}}
+/* the small tips and the news band */
+.gd-tip{position:fixed;left:0;top:0;width:min(330px,calc(100vw - 20px));box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;padding:9px 12px 11px 10px;border-radius:15px;background:rgba(12,15,20,.9);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:auto;cursor:pointer;overflow:hidden;-webkit-user-select:none;user-select:none}
+.gd-tip .gi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff7e6;color:#12151c}.gd-tip .gi svg{width:20px;height:20px}
+.gd-tip b{display:block;font-size:15.5px;line-height:1.15;font-weight:800}.gd-tip p{margin:3px 0 0;font-size:14.5px;line-height:1.3;font-weight:500;color:#ece6da}
+.gd-tip u{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.5);transform-origin:0 50%;animation:gdBar linear forwards}@keyframes gdBar{to{transform:scaleX(0)}}
+.gd-tip.news{align-items:center;padding:8px 10px 9px;box-shadow:0 8px 24px rgba(0,0,0,.36),inset 0 0 0 1.5px rgba(61,220,132,.55);animation:gdNews .42s cubic-bezier(.2,.9,.28,1.12)}@keyframes gdNews{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.gd-tip.news .gi{border-radius:10px;background:#2fd47c;color:#08130c}.gd-tip.news p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gd-tip.news .go{flex:none;font-weight:800;font-size:13px;line-height:1;background:#2fd47c;color:#08130c;border-radius:11px;padding:10px 12px}
+@media (max-height:440px),(max-width:560px){.goal .gl{font-size:16px}.goal .gi{width:34px;height:34px}.goal .gi svg{width:21px;height:21px}.goal .gt{font-size:12px}.gd-tip{width:min(300px,calc(100vw - 20px))}}
 `;
 
-/* how the words are written: [W] is a key on the keyboard, {ATTACK} a yellow screen button, <ATTACK> a dark one */
-const fmt = s => s.replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>').replace(/\{([^}]+)\}/g, '<span class="tb">$1</span>').replace(/<<([^>]+)>>/g, '<span class="tg">$1</span>');
+/* how the words are written: [W] is a key on the keyboard, {E} a yellow screen button */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export const fmt = s => esc(s).replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>').replace(/\{([^}]+)\}/g, '<span class="tb">$1</span>');
+const HAND = '<svg viewBox="0 0 52 58"><path d="M14 27V7.500a5 5 0 0 1 10 0V22l1.500-.4c1.200-3 5.800-2.900 7 .3 2-2.200 5.900-1.300 6.800 1.400 2.600-1.500 6 .2 6 3.600V37c0 11-6 18-16 18-8 0-12-3.500-15.500-9.500L5.600 34.200c-1.900-3.400 2-7 5.200-4.600z" fill="#fff" stroke="#10151b" stroke-width="2.600" stroke-linejoin="round"/><path d="M25.500 22v8M32.600 22.500V30M39.400 24v6.500" stroke="#10151b" stroke-width="2" stroke-linecap="round"/></svg>';
 
-/* ---- every tip. ctx: where it may show (play = walking about in the game). when: the moment it is for.
-   Tours (tour:true) darken the screen and wait for NEXT; the others are small cards that go by themselves. */
-const IC = { phone: 'phone', camera: 'camera', gist: 'phone', map: 'map', jail: 'shield', wanted: 'shield', fight: 'fist', drive: 'car', skate: 'walk', board: 'walk', ride: 'key', job: 'box', gps: 'map', weapon: 'fist', shop: 'bag', inside: 'door', farm: 'leaf', farm_yard: 'leaf', farm_lorry: 'key', farm_water: 'drop', moves: 'walk' };   // the card's icon (src/pins.js)
+/* ---- the small tips. ctx: where it may show (play = in the streets). when: the moment it is for. at/atM: what it rings (atM on a phone).
+   k: the words on a computer, m: on a phone (the same when there is no m). The first ones replace the old seven-page tour: they come one by one while you play */
+const free = (s, g, n) => s.mode === 'walk' && !s.foe && !s.stars && g.t > n;
 const TIPS = [
-  { id: 'welcome', tour: true, ctx: 'play', when: (s, g) => s.mode === 'walk' && g.played > 2.5,
-    steps: [
-      { t: 'Welcome to Mushin!', ic: 'walk', vis: 'move', k: '[W] [A] [S] [D] to walk, hold [Shift] to run. Move the mouse to look around.',
-        m: 'Left thumb: drag to walk, push far to run. Right side: swipe to look around.', posM: 'top' },
-      { t: 'The E button', ic: 'door', k: 'When a sign like this shows, press [E]: open doors, start cars, buy things, talk to people.',
-        m: 'When the {E} button shows, tap it: open doors, start cars, buy things, talk to people.', atK: '#prompt', atM: '#tE|#prompt' },
-      { t: 'Your map', ic: 'map', at: '#mmWrap', k: 'Click it or press [M]. Pick a place, press SET GPS, then follow the red line.',
-        m: 'Tap it to see all of Lagos. Pick a place, tap SET GPS, then follow the red line.' },
-      { t: 'Your phone', ic: 'phone', at: '#phoneBtn', k: 'Click it or press [P]: rides, work, calls, photos and Gist. A red number means something new.',
-        m: 'Tap it for rides, work, calls, photos and Gist. A red number means something new.' },
-      { t: 'Your backpack', ic: 'bag', at: '#bagBtn', k: 'Click it or press [B]. Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.',
-        m: 'Cash from an ATM or a POS sits here. Robbers can take only the cash in your hand.' },
-      { t: 'Your money', ic: 'cash', at: '#cash', k: 'Open Work and earn on your phone to make more. Spend it on rides, cars, houses and food.' },
-      { t: 'Settings and tips', ic: 'gear', at: '#setBtn', k: 'Graphics, sound, all the keys, and these tips again.',
-        m: 'Graphics, sound, your buttons, and these tips again.', last: "OYA, LET'S GO!" },
-    ] },
-  { id: 'phone', tour: true, ctx: 'phone', when: s => s.phoneHome,
-    steps: [
-      { t: 'Your apps', at: '[data-g=apps]', k: 'Your apps stand in groups: work and earn, your money, house and cars, move around. Services is where you hire a cleaner or find work. Not sure? Tap "What is each app for?"' },
-      { t: 'Calls, chats and Gist', at: '[data-g=dock]', k: 'Phone calls people. Messages has your texts. Gist shows wetin people dey post around you. Camera snaps photos and selfies.' },
-      { t: 'Home button', at: '[data-g=home]', k: 'Inside any app, tap <<HOME>> to come back to this home screen. The white bar at the bottom of the phone does the same.', ping: true },
-      { t: 'Back button', at: '[data-g=back]', k: '<<BACK>> takes you one step back inside an app, like from a chat to all your messages.' },
-      { t: 'Put it away', at: '[data-g=close]', k: '<<CLOSE>> puts the phone away. [P] or [Esc] works too. No popups: when something new comes, the red number on the phone button tells you.',
-        m: '<<CLOSE>> puts the phone away. No popups: when something new comes, the red number on the phone button tells you.', last: 'GOT IT' },
-    ] },
-  { id: 'camera', ctx: 'cam', at: '[data-g=shutter]', t: 'Camera', k: 'Click the big circle or press [Enter] to snap. SELFIE turns the camera to face you. You can still walk while you aim. [Esc] closes.',
-    m: 'Tap the big circle to snap. SELFIE turns the camera to face you. You can still walk with your left thumb. ✕ closes.' },
-  { id: 'gist', ctx: 'phone', at: '[data-g=gisttabs]', t: 'Gist', k: 'For you: wetin people dey post. Around you: wetin dey happen near you now. My profile: your own posts. Tap + to post your photo.' },
-  { id: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'The pictures show every place you can go. Click one, then SET GPS: a red line on the road shows you the way. Drag to move, scroll to zoom. Right-click anywhere to drop your own pin, then take a 🚕 CAB there. [M] or [Esc] closes.',
-    m: 'The pictures show every place you can go. Tap one, then SET GPS: a red line on the road shows you the way. Drag to move, pinch to zoom. Hold your finger anywhere to drop your own pin, then take a 🚕 CAB there.' },
-  { id: 'jail', ctx: 'play', when: s => s.jail, at: '#jailBox', t: 'Police cell', k: 'Wait for the time to finish and they go release you. Next time, run before they catch you!' },
-  { id: 'wanted', ctx: 'play', when: s => s.stars > 0, at: '#stars', t: 'Police dey find you!', k: 'The stars show how hard police dey look for you. From two stars dem dey find you everywhere: running no reach. Hide for corner, bush or inside house till the stars go. If they catch you, na cell.' },
-  { id: 'fight', ctx: 'play', when: s => s.foe, atM: '#tPunch', t: 'Fight!',
-    k: '[J] or click: punch (jab, cross, jab…). [K] or right click: kick. [L] or [Q]: dodge. [G]: slam him down. Running in, [J] is a takedown.',
-    m: 'Tap <<ATTACK>> again and again: jab, cross, kick. <<JUMP>> dodges. <<GRAB>> slams him down.' },
-  { id: 'drive', ctx: 'play', when: s => s.veh && s.veh !== 'skate' && !s.ride, atM: '#tBrake', t: s => s.veh === 'okada' ? 'Riding okada' : 'Driving',
-    k: 'Hold [W] to go, [S] to slow down or reverse, [A] [D] to turn. [Space] brakes hard, [H] blows the horn. Stop, then press [E] to come down.',
-    m: 'Drag the left side: up to go, down to slow or reverse, left and right to turn. {BRAKE} stops hard, <<HORN>> clears the road. Stop, then tap {E} to come down.' },
-  { id: 'skate', ctx: 'play', when: s => s.veh === 'skate', atM: '#tSk2', t: 'Skateboard',
-    k: 'Push with [W] ([Shift] pushes harder), [S] brakes, [A] [D] carve. [Space] = OLLIE. Tricks: [J] kickflip, [K] heelflip, [L] shove-it (on the ground they jump for you). Hold [Space] in the air to grab the board. Land clean to score.',
-    m: 'Drag the left side to push and carve. <<OLLIE>> jumps. <<FLIP>> and <<SPIN>> do tricks (they jump for you). Hold <<OLLIE>> in the air to grab the board. Land clean to score.' },
-  { id: 'board', ctx: 'play', when: s => s.board && s.mode === 'walk', at: '#weap', atM: '#tPunch|#weap', t: 'Your skateboard',
-    k: 'You dey carry your board. Press [E] or [J] to put it down and ride. [1]–[6] or [Tab] changes what you hold.',
-    m: 'You dey carry your board. Tap <<RIDE>> to put it down and ride. Tap the name under your money to change what you hold.' },
-  { id: 'ride', ctx: 'play', when: s => s.ride, t: 'Your ride', k: 'Sit back, the driver go carry you reach. In a hurry? Press [Q] to reach now. When the car stops, press [E] to come down anywhere.',
-    m: 'Sit back, the driver go carry you reach. In a hurry? Tap {Reach now}. When the car stops, tap {E} to come down anywhere.' },
-  { id: 'job', ctx: 'play', also: ['gps'], when: s => s.job, at: '#job', t: 'Delivery job', k: 'Follow the red line to the PICK UP ring and collect the load. Then carry am to the green DROP OFF ring before the time finish. Late = small pay.' },
-  { id: 'gps', ctx: 'play', when: s => s.dest && s.mode !== 'interior', at: '#mmWrap', t: 'Follow the line', k: 'Follow the red line on your small map. When you reach, it clears by itself.' },
-  { id: 'weapon', ctx: 'play', when: s => s.armed && s.mode === 'walk', at: '#weap', t: 'You get weapon',
-    k: 'Press [1]–[6] or [Tab] (or click here) to change. Hold right mouse to aim, click to fire or throw, [R] reloads. [G] with a weapon robs the person in front of you.',
-    m: 'Tap here to change weapon. <<GRAB>> aims and robs, <<ATTACK>> fires or throws.' },
-  { id: 'shop', ctx: 'shop', when: s => s.shop, pos: 'top', t: 'Oga Shege', k: 'He sells weapons. Buy what you fit afford, then change weapon with [1]–[6] or [Tab].',
-    m: 'He sells weapons. Buy what you fit afford, then tap the weapon name under your money to change.' },
-  { id: 'inside', ctx: 'play', when: s => s.mode === 'interior' && !s.jail, t: 'Inside', k: 'Walk to things and press [E] when the sign shows: bed, TV, kitchen, wardrobe and more. Go back to the door and press [E] to go outside.',
-    m: 'Walk to things and tap {E} when it shows: bed, TV, kitchen, wardrobe and more. Go back to the door and tap {E} to go outside.' },
-  { id: 'emote', ctx: 'play', at: '#dnBtn', when: s => s.syncOn, t: 'Emotes', k: 'Press [V] or this button and pick a dance. Pick the same one as people near you and you join them on the same beat.',
-    m: 'Tap this button and pick a dance. Pick the same one as people near you and you join them on the same beat.' },
-  { id: 'dance', ctx: 'play', when: s => s.danceSt, t: 'Dance Street', k: 'Go to the front of the stage and press [E] to dance. Tap the arrows on the beat and win fans.',
-    m: 'Go to the front of the stage and tap {E} to dance. Tap the arrows on the beat and win fans.' },
-  { id: 'farm', ctx: 'play', when: s => s.farmGate, t: 'Farm Settlement', k: 'Anybody fit farm! Talk to the farm officer by the gate (press [E]) and collect your free farm: land, a cow and three hens.',
-    m: 'Anybody fit farm! Talk to the farm officer by the gate (tap {E}) and collect your free farm: land, a cow and three hens.' },
-  { id: 'farm_yard', ctx: 'play', t: 'Your farm', k: 'Your cow eats the grass in the pen and your hens eat grain. Water the bare grass ([E]) so it grows back, throw grain at the coop. Fed animals leave milk and eggs on the ground: walk over them to pick. No food for 2 minutes and they get thin; 2:20 and they die!',
-    m: 'Your cow eats the grass in the pen and your hens eat grain. Water the bare grass ({E}) so it grows back, throw grain at the coop. Fed animals leave milk and eggs on the ground: walk over them to pick. No food for 2 minutes and they get thin; 2:20 and they die!' },
-  { id: 'farm_lorry', ctx: 'play', t: 'Your lorry', k: 'Your produce is on your lorry. Drive it to the farm produce buyer (GPS on), park, come down and press [E] to sell the whole load at full price.',
-    m: 'Your produce is on your lorry. Drive it to the farm produce buyer (GPS on), park, come down and tap {E} to sell the whole load at full price.' },
-  { id: 'farm_water', ctx: 'play', t: 'Water your crops', k: 'Crops grow only when watered: water after planting and once more half way. Rain waters them for you. Watch your farm on the Oya Farm app in your phone.' },
-  { id: 'moves', ctx: 'play', when: (s, g) => s.mode === 'walk' && g.sinceWelcome > 50, atM: '#tJump', t: 'More moves',
-    k: '[Space] jumps, [X] crouches (and [X] again stands), [X] while running slides. The mouse [Wheel] brings the camera closer or farther.',
-    m: '<<JUMP>> jumps, <<CROUCH>> crouches, and <<CROUCH>> while running slides. Settings → Phone buttons lets you move them.' },
+  { id: 'camera', ic: 'camera', ctx: 'cam', at: '[data-g=shutter]', t: 'Camera', k: 'Click the big circle or press [Enter] to snap. [Esc] closes.', m: 'Tap the big circle to snap. SELFIE shows your face.' },
+  { id: 'gist', ic: 'phone', ctx: 'phone', at: '[data-g=gisttabs]', t: 'Gist', k: 'See what people post. Tap + to post your own photo.' },
+  { id: 'phone', ic: 'phone', ctx: 'phone', when: s => s.phoneHome && !s.pointing, at: '.iph-ask', t: 'Your phone', k: 'Tap any app to open it. Not sure what it does? Tap here.' },
+  { id: 'map', ic: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'Click a place, then SET GPS. A line on the road takes you there.', m: 'Tap a place, then SET GPS. A line on the road takes you there.' },
+  { id: 'jail', ic: 'shield', ctx: 'play', when: s => s.jail, at: '#jailBox', t: 'Police cell', k: 'Wait for the time to finish. Next time, run before they catch you!' },
+  { id: 'fight', ic: 'fist', ctx: 'play', when: s => s.foe, atM: '#tPunch', t: 'Fight!', k: '[J] punch, [K] kick, [L] dodge, [G] slam him down.', m: 'Tap {ATTACK} again and again. {JUMP} dodges, {GRAB} slams him down.' },
+  { id: 'drive', ic: 'car', ctx: 'play', when: s => s.veh && s.veh !== 'skate' && !s.ride && !s.pointing, t: s => s.veh === 'okada' ? 'Riding okada' : 'Driving',
+    k: '[W] go, [S] slow down or reverse, [A] [D] turn. [E] to come down.',
+    m: s => s.drv === 'joy' ? 'Drag the left side: up to go, down to slow, sideways to turn. {BRAKE} stops.' : s.drv === 'wheel' ? 'Hold {GAS} to go, {BRAKE} to stop or reverse. Turn the wheel with your thumb.' : 'Hold {GAS} to go, {BRAKE} to stop or reverse. The arrows turn.' },
+  { id: 'skate', ic: 'walk', ctx: 'play', when: s => s.veh === 'skate', atM: '#tSk2', t: 'Skateboard', k: '[W] pushes, [A] [D] turn, [Space] jumps. [J] [K] [L] do tricks.', m: s => s.drv === 'joy' ? 'Drag the left side to push. {OLLIE} jumps, {FLIP} and {SPIN} do tricks.' : 'Hold {PUSH} to go. {OLLIE} jumps, {FLIP} and {SPIN} do tricks.' },
+  { id: 'board', ic: 'walk', ctx: 'play', when: s => s.board && s.mode === 'walk', at: '#weap', atM: '#tPunch|#weap', t: 'Your skateboard', k: 'Press [E] or [J] to put it down and ride.', m: 'Tap {RIDE} to put it down and ride.' },
+  { id: 'ride', ic: 'key', ctx: 'play', when: s => s.ride, t: 'Your ride', k: 'Relax, the driver knows the way. In a hurry? Press [Q].', m: 'Relax, the driver knows the way. In a hurry? Tap {Reach now}.' },
+  { id: 'weapon', ic: 'fist', ctx: 'play', when: s => s.armed && s.mode === 'walk', at: '#weap', t: 'You have a weapon', k: '[1] to [6] changes it. Right mouse aims, click fires.', m: 'Tap here to change it. {GRAB} aims, {ATTACK} fires.' },
+  { id: 'shop', ic: 'bag', ctx: 'shop', when: s => s.shop, pos: 'top', t: 'Oga Shege', k: 'He sells weapons. Pick one you can pay for.' },
+  { id: 'inside', ic: 'door', ctx: 'play', when: s => s.mode === 'interior' && !s.jail, t: 'Inside', k: 'Walk to things and press [E]. The door takes you out.', m: 'Walk to things and tap {E}. The door takes you out.' },
+  { id: 'emote', ic: 'music', ctx: 'play', at: '#dnBtn', when: s => s.syncOn, t: 'Dance together', k: 'Press [V] and pick the same dance as people near you.', m: 'Tap here and pick the same dance as people near you.' },
+  { id: 'dance', ic: 'music', ctx: 'play', when: s => s.danceSt, t: 'Dance Street', k: 'Go to the front of the stage and press [E] to dance.', m: 'Go to the front of the stage and tap {E} to dance.' },
+  { id: 'farm', ic: 'leaf', ctx: 'play', when: s => s.farmGate, t: 'Free farm', k: 'Talk to the farm officer by the gate. You get land, a cow and three hens.' },
+  { id: 'farm_yard', ic: 'leaf', ctx: 'play', t: 'Your farm', k: 'Water the grass for your cow and throw grain for your hens. Walk over milk and eggs to pick them.' },
+  { id: 'farm_lorry', ic: 'key', ctx: 'play', t: 'Your lorry', k: 'Drive it to the buyer on the map, come down and press [E] to sell.', m: 'Drive it to the buyer on the map, come down and tap {E} to sell.' },
+  { id: 'farm_water', ic: 'drop', ctx: 'play', t: 'Water your crops', k: 'Water once after planting and once half way. Rain does it for you.' },
+  { id: 'm_phone', ic: 'phone', ctx: 'play', when: (s, g) => free(s, g, 70), at: '#phoneBtn', t: 'Your phone', k: 'Jobs, rides, bank and chats are here. Press [P].', m: 'Jobs, rides, bank and chats are here.' },
+  { id: 'm_care', ic: 'food', ctx: 'play', when: (s, g) => free(s, g, 95), at: '#care', t: 'Your body', k: 'Food, sleep, toilet, bath. Keep them green. Click here to see where to go.', m: 'Food, sleep, toilet, bath. Keep them green. Tap here to see where to go.' },
+  { id: 'm_map', ic: 'map', ctx: 'play', when: (s, g) => free(s, g, 120), at: '#mmWrap', t: 'Your map', k: 'Press [M] to find any place in Lagos.', m: 'Tap it to find any place in Lagos.' },
+  { id: 'm_bag', ic: 'bag', ctx: 'play', when: (s, g) => free(s, g, 180), at: '#bagBtn', t: 'Your bag', k: 'Robbers cannot take the cash inside your bag.' },
+  { id: 'moves', ic: 'walk', ctx: 'play', when: (s, g) => free(s, g, 240), atM: '#tJump', t: 'More moves', k: '[Space] jumps, [X] crouches. Run and press [X] to slide.', m: '{JUMP} jumps, {CROUCH} crouches. Run and tap it to slide.' },
+  { id: 'm_set', ic: 'gear', ctx: 'play', when: (s, g) => free(s, g, 320), at: '#setBtn', t: 'Settings', k: 'Change graphics, sound and buttons here.' },
 ];
+const RUN = 'welcome';   // (the mark every old player carries: they have done the first lessons)
 
 export function createGuide(api) {
   { const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); }
-  const KEY = 'naija-guide';
-  const D = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })(); D.seen = D.seen || {};
+  const KEY = 'naija-guide', D = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })(); D.seen = D.seen || {};
+  if (!D.know) { D.know = {}; D.old = D.seen[RUN] ? 1 : 0; if (D.old) for (const id of ['m_phone', 'm_care', 'm_map', 'm_bag', 'm_set']) D.seen[id] = 1; }   // know: how often each button was already found
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { } };
   const el = (t, c, html) => { const e = document.createElement(t); if (c) e.className = c; if (html != null) e.innerHTML = html; return e; };
-  const root = el('div', 'gd'); root.hidden = true; document.body.append(root);
-  const G = { played: 0, sinceWelcome: -1, cur: null, step: 0, shownT: 0, gap: 0, pend: [], evalT: 0, ctx: 'off' };
-  const byId = id => TIPS.find(t => t.id === id);
-  const seen = id => !!D.seen[id];
-  const mark = id => { D.seen[id] = 1; const t = byId(id); if (t && t.also) for (const a of t.also) D.seen[a] = 1; save(); };
+  const root = el('div', 'gd'); document.body.append(root);
+  const G = { t: 0, ctx: 'off', cur: null, tipT: 0, gap: 3, pend: [], last: 0, evT: 0, plT: 0, news: [], nw: null, g: null, gT: 0, gS: 0, still: 0, force: 0, pt: null, les: null, mv: 0, tn: 0, okT: 0 };
+  const byId = id => TIPS.find(t => t.id === id), seen = id => !!D.seen[id], mark = id => { D.seen[id] = 1; save(); }, touch = () => !!api.touch(), icon = k => api.icon ? api.icon(k) : '';
+  const word = (v, s) => typeof v === 'function' ? v(s) : v;
+  function shows(e) { if (!e || !e.isConnected) return null; const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2 || r.right < 0 || r.bottom < 0 || r.left > innerWidth || r.top > innerHeight) return null;
+    const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > .05 ? r : null; }
+  const find = sel => { for (const one of (sel || '').split('|')) { if (!one) continue; for (const e of document.querySelectorAll(one)) if (shows(e)) return e; } return null; };
+  function ctxNow(s) { return !s.on ? 'off' : s.pick ? 'panel' : s.cam ? 'cam' : s.map ? 'map' : s.shop ? 'shop' : s.phone ? 'phone' : s.panel ? 'panel' : 'play'; }
 
-  // ---- the parts on screen
-  const dim = el('div', 'gd-dim'), ring = el('div', 'gd-ring'), card = el('div', 'gd-card'), shades = [0, 1, 2, 3].map(() => el('div', 'gd-shade'));
-  // the dark around the thing being shown: four plain boxes around a hole (cheap for any phone)
-  function shade(r) { const [a, b, c, d] = shades; if (!r) { for (const x of shades) x.hidden = true; return; } for (const x of shades) x.hidden = false;
-    const W = innerWidth, H = innerHeight, L = Math.max(0, r.left), T = Math.max(0, r.top), R2 = Math.min(W, r.right), B = Math.min(H, r.bottom);
-    Object.assign(a.style, { left: 0, top: 0, width: W + 'px', height: T + 'px' }); Object.assign(b.style, { left: 0, top: B + 'px', width: W + 'px', height: Math.max(0, H - B) + 'px' });
-    Object.assign(c.style, { left: 0, top: T + 'px', width: L + 'px', height: Math.max(0, B - T) + 'px' }); Object.assign(d.style, { left: R2 + 'px', top: T + 'px', width: Math.max(0, W - R2) + 'px', height: Math.max(0, B - T) + 'px' }); }
-  let ghosts = [];
-  dim.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); });
+  // ---------------------------------------------------------------- the card
+  const card = document.getElementById('task'), cI = el('span', 'gi'), cX = el('span', 'gx'), cT = el('span', 'gt'), cTag = el('span'), cM = el('span', 'gm'), cL = el('span', 'gl'), cB = el('span', 'gb'), cBi = el('i'), cGo = el('span', 'go');
+  cL.style.display = 'block'; cT.append(cTag, cM); cX.append(cT, cL); cB.append(cBi); card.className = 'goal'; card.textContent = ''; card.append(cI, cX, cGo, cB); card.setAttribute('aria-live', 'polite');
+  const HUD = document.getElementById('hud'); if (HUD && card.parentNode !== HUD) HUD.append(card);
   card.addEventListener('pointerdown', e => e.stopPropagation());
-
-  function ctxNow(s) { if (!s.on) return 'off'; if (s.cam) return 'cam'; if (s.map) return 'map'; if (s.shop) return 'shop'; if (s.phone) return 'phone'; if (s.panel) return 'panel'; return 'play'; }
-  const touch = () => !!api.touch();
-  function stepsOf(tip) { return tip.steps || [tip]; }
-  function textOf(st) { return fmt(touch() ? (st.m || st.k) : st.k); }
-  function targetOf(st) {
-    const sel = touch() ? (st.atM || st.at) : (st.atK || st.at); if (!sel) return null;
-    if (sel.startsWith('ghost:')) return ghosts.find(g => g.dataset.k === sel.slice(6)) || null;
-    for (const one of sel.split('|')) { const e = document.querySelector(one); if (e && visible(e)) return e; }
-    return null;
+  card.addEventListener('click', e => { e.stopPropagation(); poke(); });
+  function poke() { api.click && api.click(); G.force = 12; G.gS = 0; card.classList.remove('poke'); void card.offsetWidth; card.classList.add('poke'); if (!G.les) api.go(); }
+  const again = c => { card.classList.remove(c); void card.offsetWidth; card.classList.add(c); };
+  const setT = (e, v) => { if (e._v !== v) { e._v = v; e.innerHTML = v; } };
+  function drawCard(g, dt) {
+    if (!g) { if (!card.hidden) { card.hidden = true; G.g = null; gt(0); } return; }
+    const o = G.g, fresh = !o || o.id !== g.id, step = !fresh && (o.t !== g.t);
+    if (o && !fresh && g.n > o.n || o && fresh && g.won) { G.okT = 1.5; again('ok'); }
+    if (fresh || step && !g.calm) { G.gS = 0; if (fresh || card.hidden) again('new'); else again('poke'); }
+    if (fresh || step) G.still = 0;
+    G.g = { ...g }; G.gS += dt; G.okT -= dt; card.hidden = false;
+    setT(cTag, esc(g.tag || '')); setT(cM, esc(g.m || '')); cM.hidden = !g.m; setT(cL, fmt(g.t)); setT(cI, G.okT > 0 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.700 4.700L19.500 7.400"/></svg>' : icon(g.ic || 'flag'));
+    const p = g.of ? Math.min(1, g.n / g.of) : -1; cB.hidden = p < 0; if (p >= 0) cBi.style.width = Math.round(p * 100) + '%';
+    setT(cGo, esc(g.btn || '')); cGo.hidden = !g.btn;
+    card.classList.toggle('hot', !!g.hot); card.classList.toggle('slim', G.gS > (g.stay || 9) && !G.force || !!g.quiet && G.gS > 4);
   }
-  function visible(e) { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; if (r.right < 0 || r.bottom < 0 || r.left > innerWidth || r.top > innerHeight) return false;
-    const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > .05; }
+  // where it stands: between your money and the clock when there is room (a phone held sideways, a computer); else under your money
+  let gtV = -1; const gt = v => { v = Math.round(v); if (v !== gtV) { gtV = v; document.body.style.setProperty('--gt', v + 'px'); } };
+  function place() {
+    if (card.hidden) return; const W = innerWidth, H = innerHeight, me = document.querySelector('.tl .me'), r0 = me && me.getBoundingClientRect(), L = r0 && r0.width ? r0.right : 10; let R = W - 10;
+    for (const s of ['#clock', '#frBtn', '#chatBtn', '#phoneBtn', '#setBtn', '.iph-wrap', '#bagBtn', '#mmWrap']) { const e = document.querySelector(s), r = e && shows(e); if (r && r.top < 90 && r.left > W * .3) R = Math.min(R, r.left); }
+    const room = R - L - 22; let x, y, w;
+    if (W > H && room >= 230) { w = Math.min(390, room); card.style.maxWidth = w + 'px'; const cw = card.offsetWidth; x = Math.max(L + 11, Math.min(R - 11 - cw, W / 2 - cw / 2)); y = r0 ? Math.max(8, Math.min(r0.top, 14)) : 8; gt(y + card.offsetHeight - 2); }
+    else { const tl = document.querySelector('.tl'), b = tl ? tl.getBoundingClientRect() : { left: 10, bottom: 90 }; let e2 = W - 10; y = b.bottom + 7; x = Math.max(8, b.left); for (const s of ['#mmWrap', '#bagBtn', '.iph-wrap']) { const q = shows(document.querySelector(s)); if (q && q.bottom > y && q.top < y + 60 && q.left > W * .4) e2 = Math.min(e2, q.left - 8); } card.style.maxWidth = Math.max(180, Math.min(390, e2 - x)) + 'px'; gt(0); }
+    card.style.left = Math.round(x) + 'px'; card.style.top = Math.round(y) + 'px'; }
 
-  function makeGhosts(st) {
-    for (const g of ghosts) g.remove(); ghosts = [];
-    if (st.vis === 'move' && touch()) {
-      const j = el('div', 'gd-ghost gd-joy', '<i></i><span>WALK</span>'); j.dataset.k = 'joy'; j.style.left = (Math.max(80, innerWidth * .16)) + 'px'; j.style.top = (innerHeight * .64) + 'px'; j.style.transform = 'translate(-50%,-50%)';
-      const l = el('div', 'gd-ghost gd-look', '<b></b><i></i><span>LOOK</span>'); l.dataset.k = 'look'; l.style.left = (innerWidth * .66) + 'px'; l.style.top = (innerHeight * .74) + 'px'; l.style.transform = 'translate(-50%,-50%)';
-      ghosts.push(j, l); root.append(j, l);
-    }
-  }
-
-  function render() {
-    const tip = G.cur, S = stepsOf(tip), st = S[G.step], n = S.length, tour = !!tip.tour; G.wasTouch = touch();
-    makeGhosts(st);
-    const title = typeof st.t === 'function' ? st.t(api.state()) : st.t;
-    card.innerHTML = '';
-    const top = el('div', 'gd-top'), hd = el('div', 'gd-hd'); top.append(el('span', 'gd-ic', api.icon ? api.icon(st.ic || IC[tip.id] || 'flag') : ''), hd);
-    hd.append(el('span', 'gd-tag', tour ? (tip.id === 'welcome' ? 'How to play' : 'Your phone') : 'Tip'), el('h3', null, title)); card.append(top);
-    if (st.vis === 'move' && !touch()) card.append(el('div', 'gd-keys', '<div class="gd-wasd"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div class="gd-shift"><kbd>SHIFT</kbd></div><svg class="gd-mouse" viewBox="0 0 30 44" fill="none" stroke="#F7EFDF" stroke-width="2.2"><rect x="2" y="2" width="26" height="40" rx="13"/><path d="M15 2v14"/><rect x="13" y="8" width="4" height="7" rx="2" fill="#F2B705" stroke="none"/></svg>'));
-    card.append(el('p', null, textOf(st)));
-    const row = el('div', 'gd-row');
-    if (tour) {
-      const skip = el('button', 'gd-skip', 'Skip'); skip.type = 'button'; skip.onclick = () => finish(true); row.append(skip); { const dots = el('div', 'gd-dots'); for (let i = 0; i < n; i++) dots.append(el('i', i === G.step ? 'on' : '')); row.append(dots); }
-      if (G.step > 0) { const pv = el('button', 'gd-prev', 'Back'); pv.type = 'button'; pv.onclick = () => go(-1); row.append(pv); }
-      const nx = el('button', 'gd-next', G.step === n - 1 ? (st.last || 'GOT IT') : 'NEXT'); nx.type = 'button'; nx.onclick = () => go(1); row.append(nx);
-    } else {
-      const ok = el('button', 'gd-next', 'GOT IT'); ok.type = 'button'; ok.onclick = () => finish(); row.append(ok);
-      const dur = tipDur(st); const bar = el('div', 'gd-bar'); const bi = el('i'); bi.style.animationDuration = dur + 's'; bar.append(bi); card.append(bar); G.dur = dur;
-    }
-    card.append(row);
-    card.append(G.arr = el('i', 'gd-arr'));
-    ring.className = 'gd-ring' + (tour ? ' dim' : '');
-    document.querySelectorAll('.iph-sb.ping').forEach(b => b.classList.remove('ping'));
-    if (st.ping) { const b = document.querySelector('[data-g=home]'); if (b) b.classList.add('ping'); }
-    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
-    G.target = null; layout(true);
-  }
-  const tipDur = st => Math.max(9, Math.min(16, textOf(st).replace(/<[^>]+>/g, '').split(/\s+/).length * .42));
-
-  function layout(first) {
-    const tip = G.cur; if (!tip) return; const st = stepsOf(tip)[G.step], tour = !!tip.tour;
-    const tg = targetOf(st); G.target = tg;
-    const W = innerWidth, H = innerHeight, m = 10, gap = 16, cw = card.offsetWidth, ch = card.offsetHeight;
-    dim.className = 'gd-dim' + (tour && !tg ? ' full' : ''); dim.hidden = !tour;
-    if (!tg) {
-      ring.hidden = true; G.arr.hidden = true; shade(null);
-      const tst = document.getElementById('toast'), tb = !tour && tst && !tst.hidden && tst.offsetParent !== null ? tst.getBoundingClientRect().bottom + 12 : 0;   // stay clear of a message on screen
-      const pos = (touch() && st.posM) || st.pos || tip.pos, y = Math.max(tb, pos === 'top' ? (tour ? 12 : Math.min(78, H * .16)) : tour ? (H - ch) / 2 : Math.max(70, H * .2));
-      card.style.transition = first ? 'none' : 'top .3s ease, left .3s ease';
-      card.style.left = Math.round((W - cw) / 2) + 'px'; card.style.top = Math.round(Math.max(m, Math.min(H - ch - m, y))) + 'px'; return;
-    }
-    const r0 = tg.getBoundingClientRect(), pad = 6, r = { left: r0.left - pad, top: r0.top - pad, right: r0.right + pad, bottom: r0.bottom + pad };
-    r.w = r.right - r.left; r.h = r.bottom - r.top;
-    shade(tour ? r : null); for (const x of shades) x.style.transition = first ? 'none' : '';
-    ring.hidden = false; Object.assign(ring.style, { left: r.left + 'px', top: r.top + 'px', width: r.w + 'px', height: r.h + 'px', borderRadius: (Math.abs(r.w - r.h) < 8 && r.w < 140) ? '50%' : '16px' });
-    const space = { bottom: H - r.bottom - gap - m - ch, top: r.top - gap - m - ch, left: r.left - gap - m - cw, right: W - r.right - gap - m - cw };
-    const side = ['bottom', 'top', 'left', 'right'].sort((a, b) => space[b] - space[a])[0];   // the side with the most room
-    const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2; let x, y;
-    if (side === 'bottom' || side === 'top') { x = cx - cw / 2; y = side === 'bottom' ? r.bottom + gap : r.top - gap - ch; }
-    else { y = cy - ch / 2; x = side === 'right' ? r.right + gap : r.left - gap - cw; }
-    x = Math.max(m, Math.min(W - cw - m, x)); y = Math.max(m, Math.min(H - ch - m, y));
-    card.style.transition = first ? 'none' : 'top .3s ease, left .3s ease'; card.style.left = Math.round(x) + 'px'; card.style.top = Math.round(y) + 'px';
-    const a = G.arr; a.hidden = false; a.style.left = a.style.top = a.style.right = a.style.bottom = '';
-    const bd = '1.5px solid rgba(242,183,5,.6)'; a.style.borderTop = a.style.borderLeft = a.style.borderRight = a.style.borderBottom = bd;
-    if (side === 'bottom') { a.style.top = '-9px'; a.style.left = Math.max(14, Math.min(cw - 30, cx - x - 8)) + 'px'; a.style.borderRight = a.style.borderBottom = 'none'; }
-    else if (side === 'top') { a.style.bottom = '-9px'; a.style.left = Math.max(14, Math.min(cw - 30, cx - x - 8)) + 'px'; a.style.borderLeft = a.style.borderTop = 'none'; }
-    else if (side === 'right') { a.style.left = '-9px'; a.style.top = Math.max(14, Math.min(ch - 30, cy - y - 8)) + 'px'; a.style.borderTop = a.style.borderRight = 'none'; }
-    else { a.style.right = '-9px'; a.style.top = Math.max(14, Math.min(ch - 30, cy - y - 8)) + 'px'; a.style.borderBottom = a.style.borderLeft = 'none'; }
-    if (first) { ring.style.transition = 'none'; void ring.offsetWidth; ring.style.transition = ''; }
+  // ---------------------------------------------------------------- the hand
+  const ring = el('div', 'gd-ring gd-in'), hand = el('div', 'gd-hand', `<i>${HAND}</i>`), say = el('div', 'gd-say gd-in'); ring.hidden = hand.hidden = say.hidden = true; root.append(ring, say, hand);
+  const know = k => D.know[k] ?? (D.old ? 2 : 0);
+  function ringOn(e, r, pad = 5) { const w = r.width + pad * 2, h = r.height + pad * 2, br = parseFloat(getComputedStyle(e).borderRadius) || 0; Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: w + 'px', height: h + 'px', borderRadius: Math.min(h / 2, Math.max(12, (/%/.test(getComputedStyle(e).borderRadius) ? h / 2 : br) + pad)) + 'px' }); }
+  function hideHand() { if (!hand.hidden) hand.hidden = say.hidden = ring.hidden = true; }
+  function point(pt, dt) {   // pt: {sel, k, say}
+    const was = G.pt; if (was && (!pt || pt.k !== was.k)) { if (was.shown > .5) { D.know[was.k] = Math.min(9, know(was.k) + 1); save(); } G.pt = null; hideHand(); }
+    if (!pt) return; if (!G.pt) G.pt = { ...pt, shown: 0, el: null, scr: 0 }; const P = G.pt; P.say = pt.say; P.sel = pt.sel;
+    const on = !D.off && (know(P.k) < 2 || G.force > 0 || G.still > 16 || P.shown > 0 && G.still < 40); const e = on ? find(P.sel) : null; if (!e) { hideHand(); return; }
+    if (e !== P.el) { P.el = e; const sc = e.closest('.iph-scroll,.iph-body'); if (sc) { const a = e.getBoundingClientRect(), b = sc.getBoundingClientRect(), z = b.height * .28; if (a.top < b.top + 20 || a.bottom > b.bottom - z) sc.scrollTo({ top: sc.scrollTop + a.top - b.top - b.height * .35, behavior: 'smooth' }); } for (const x of [ring, say]) { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; } }
+    P.shown += dt; const r = e.getBoundingClientRect(), W = innerWidth, H = innerHeight, key = e.querySelector('kbd'), kr = key && key.getBoundingClientRect(), t = kr && kr.width ? kr : r, cx = t.left + t.width / 2, cy = t.top + t.height / 2;
+    ring.hidden = hand.hidden = false; ring.classList.remove('soft'); ringOn(e, r);
+    const low = H - r.bottom < 62, a = kr ? 58 : low ? (cx > W - 120 ? 62 : -62) : cx > W - 60 ? 14 : -14, hx = cx + (low && !kr ? 0 : 3), hy = low ? cy : cy + Math.min(10, t.height * .22);
+    hand.style.left = hx + 'px'; hand.style.top = hy + 'px'; hand.firstChild.style.transform = `rotate(${a}deg)`;
+    say.hidden = !P.say; if (P.say) { setT(say, fmt(P.say)); const sw = say.offsetWidth, sh = say.offsetHeight, up = r.top - sh - 13 > 6, side = !up && r.left > sw + 24; let x = Math.max(8, Math.min(W - sw - 8, r.left + r.width / 2 - sw / 2)), y = up ? r.top - sh - 13 : r.bottom + (low ? 13 : 62); if (side) { x = r.left - sw - 16; y = cy - sh / 2; } say.style.left = Math.round(x) + 'px'; say.style.top = Math.round(Math.max(6, Math.min(H - sh - 6, y))) + 'px'; }
   }
 
-  function show(tip) {
-    G.cur = tip; G.step = G.resume && G.resume.id === tip.id ? G.resume.step : 0; G.resume = null; G.shownT = 0;
-    root.hidden = false; root.textContent = ''; root.append(dim, ...shades, ring, card); render();
-    if (tip.tour) { api.unlock && api.unlock(); api.calm && api.calm(); }
-  }
-  function hide() { G.cur = null; root.hidden = true; for (const g of ghosts) g.remove(); ghosts = []; document.querySelectorAll('.iph-sb.ping').forEach(b => b.classList.remove('ping')); G.gap = 2.2; }
-  function go(d) { api.click && api.click(); const n = stepsOf(G.cur).length; G.step += d; if (G.step < 0) G.step = 0; if (G.step >= n) { finish(); return; } render(); }
-  function finish(skipAll) { const tip = G.cur; if (!tip) return; mark(tip.id); if (tip.id === 'welcome') G.sinceWelcome = 0;
-    if (skipAll && tip.id === 'welcome') { /* skipping the welcome only skips the tour; the small tips still come when they are needed */ }
-    hide(); }
-  // the tour waits for its own keys: Enter / Space / → next, ← back, Esc skips; nothing reaches the game meanwhile
-  addEventListener('keydown', e => { if (!G.cur || !G.cur.tour) return; if (e.target && e.target.tagName === 'INPUT') return;
-    const k = e.key; e.stopImmediatePropagation(); e.preventDefault(); if (e.repeat) return;
-    if (k === 'Enter' || k === ' ' || k === 'ArrowRight') go(1); else if (k === 'ArrowLeft' || k === 'Backspace') go(-1); else if (k === 'Escape') finish(true); }, true);
-  addEventListener('resize', () => { if (G.cur) { makeGhosts(stepsOf(G.cur)[G.step]); layout(true); } });
+  // ---------------------------------------------------------------- the first lessons: walk, then look around
+  let ghost = null; const dropGhost = () => { if (ghost) { ghost.remove(); ghost = null; } };
+  function lesson(s, dt) {
+    if (D.off || seen(RUN) || G.ctx !== 'play' || s.mode === 'interior' || s.mode === 'enter') { dropGhost(); return null; }
+    const T = touch(), k = seen('l_walk') ? 'look' : 'walk';
+    if (s.veh) { mark('l_walk'); mark(RUN); dropGhost(); return null; }
+    if (!G.les || G.les.k !== k || G.les.T !== T) { dropGhost(); G.les = { k, T, t: 0, x: s.x, z: s.z, y: s.yaw, d: 0 };
+      ghost = k === 'walk' ? (T ? el('div', 'gd-ghost gd-joy gd-in', '<i></i><span>WALK</span>') : el('div', 'gd-ghost gd-keys', '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>')) : el('div', 'gd-ghost gd-look', '<b></b><i></i>' + (T ? '<span>LOOK AROUND</span>' : ''));
+      ghost.style.animation = 'none'; ghost.style.left = (k === 'walk' && T ? Math.max(84, innerWidth * .15) : k === 'walk' ? innerWidth / 2 : innerWidth * (T ? .68 : .5)) + 'px'; ghost.style.top = innerHeight * (k === 'walk' && !T ? .8 : .66) + 'px'; root.append(ghost); }
+    const l = G.les; l.t += dt; if (k === 'walk') { l.d += Math.min(1, Math.hypot(s.x - l.x, s.z - l.z)); l.x = s.x; l.z = s.z; } else { let q = Math.abs(s.yaw - l.y) % 6.2832; if (q > 3.1416) q = 6.2832 - q; l.d += q; l.y = s.yaw; }
+    if (l.d > (k === 'walk' ? 3 : .9) || l.t > 30) { mark(k === 'walk' ? 'l_walk' : RUN); G.les = null; G.okT = 1.5; again('ok'); dropGhost(); if (k === 'look') { G.t = 0; return null; } return lesson(s, 0); }
+    return k === 'walk' ? { id: 'l_walk', ic: 'walk', tag: 'How to play · 1 of 2', t: T ? 'Left thumb: push to walk' : 'Press [W] [A] [S] [D] to walk', stay: 99 }
+      : { id: 'l_look', ic: 'walk', tag: 'How to play · 2 of 2', t: T ? 'Right side: swipe to look around' : s.lock === false ? 'Click the game, then move the mouse to look' : 'Move the mouse to look around', stay: 99 }; }
 
-  // ---- every frame: watch the game, start the next tip when its moment comes, keep the card on its target
-  function update(dt) {
-    if (D.off) { if (G.cur) hide(); return; }
-    const now = performance.now(); dt = Math.min(1, (now - (G.last || now)) / 1000); G.last = now;   // real seconds, whatever the game's clock does
-    const s = api.state(); if (!s) return; const ctx = ctxNow(s); G.ctx = ctx;
-    if (G.sinceWelcome < 0 && seen('welcome') && !G.cur) G.sinceWelcome = 0;
-    if (s.on && ctx === 'play') { G.played += dt; if (G.sinceWelcome >= 0) G.sinceWelcome += dt; }
-    if (G.cur) {
-      const tip = G.cur;
-      if (tip.ctx !== ctx || (tip.id === 'phone' && !s.phone)) {   // the moment passed (map closed, phone put away…): come back to it later
-        if (!tip.tour && G.shownT > 3) mark(tip.id); else if (tip.tour) G.resume = { id: tip.id, step: G.step };
-        hide(); return; }
-      G.shownT += dt; if (!tip.tour && G.shownT > G.dur) { mark(tip.id); hide(); return; }
-      if (touch() !== G.wasTouch) render();   // a tablet that was just touched: switch the words to the screen buttons
-      layout(false); return;
-    }
+  // ---------------------------------------------------------------- the small tips, and the news from your phone
+  const tip = el('div', 'gd-tip'); tip.hidden = true; root.append(tip); tip.addEventListener('pointerdown', e => e.stopPropagation());
+  tip.addEventListener('click', e => { e.stopPropagation(); if (G.nw) { const n = G.nw; api.click && api.click(); endNews(); n.go && n.go(); } else if (G.cur) endTip(true); });
+  const sec = t => Math.max(6, Math.min(12, 2.5 + t.split(/\s+/).length * .42));
+  function showTip(t, s) { G.cur = t; G.tipT = 0; const w = word(touch() ? t.m || t.k : t.k, s); G.dur = sec(w); tip.className = 'gd-tip gd-in'; tip.innerHTML = `<span class="gi">${icon(t.ic)}</span><div><b>${esc(word(t.t, s))}</b><p>${fmt(w)}</p></div><u style="animation-duration:${G.dur}s"></u>`; tip.hidden = false; seat(); }
+  function endTip(done) { if (!G.cur) return; if (done) mark(G.cur.id); G.cur = null; tip.hidden = true; if (hand.hidden) ring.hidden = true; G.gap = 9; }
+  function showNews(n) { G.nw = n; G.tipT = 0; G.dur = 8; tip.className = 'gd-tip news'; tip.innerHTML = `<span class="gi">${icon('phone')}</span><div style="flex:1;min-width:0"><b>${esc(n.n)}</b><p>${esc(n.x)}</p></div>${n.btn ? `<span class="go">${esc(n.btn)}</span>` : ''}`; tip.hidden = false; seat(); }
+  function endNews() { G.nw = null; tip.hidden = true; G.gap = Math.max(G.gap, 4); }
+  function seat() {   // near the thing it is about, else at the top, under the card and any message
+    const W = innerWidth, H = innerHeight, w = tip.offsetWidth, h = tip.offsetHeight, t = G.cur, e = t && find(touch() ? t.atM || t.at : t.at), r = e && e.getBoundingClientRect(), to = document.getElementById('toast'), tr = to && !to.hidden ? to.getBoundingClientRect() : null, cr = card.hidden ? null : card.getBoundingClientRect();
+    if (hand.hidden) { if (e) { ring.hidden = false; ring.classList.add('soft'); ringOn(e, r); } else ring.hidden = true; }
+    let x = (W - w) / 2, y = Math.max(10, cr && cr.width ? cr.bottom + 8 : 0, tr && tr.height ? tr.bottom + 8 : 0);
+    if (r) { const c = r.left + r.width / 2, m = r.top + r.height / 2; if (r.left > w + 30 && c > W * .6) { x = r.left - w - 16; y = m - h / 2; } else { x = c - w / 2; y = r.bottom + 16 + h < H ? r.bottom + 16 : r.top - 16 - h; } }
+    tip.style.left = Math.round(Math.max(8, Math.min(W - w - 8, x))) + 'px'; tip.style.top = Math.round(Math.max(8, Math.min(H - h - 8, y))) + 'px'; }
+  function tips(s, dt, busy) {
+    const quiet = document.getElementById('toast'), loud = quiet && !quiet.hidden && quiet.classList.contains('show');
+    if (G.nw) { G.tipT += dt; if (G.tipT > G.dur || G.ctx !== 'play') endNews(); else seat(); return; }
+    if (G.cur) { if (G.cur.ctx !== G.ctx) { endTip(G.tipT > 3); return; } if (hand.hidden === false && G.cur.ctx !== 'phone') { endTip(G.tipT > 4); return; } G.tipT += dt; if (G.tipT > G.dur) endTip(true); else seat(); return; }
     if (G.gap > 0) { G.gap -= dt; return; }
-    G.evalT -= dt; if (G.evalT > 0) return; G.evalT = .25;
-    for (const p of G.pend) p.age += .25; G.pend = G.pend.filter(p => p.age < 25 && !seen(p.id));
-    for (const tip of TIPS) { if (seen(tip.id) || !tip.when || G.pend.some(p => p.id === tip.id)) continue; if (tip.id !== 'welcome' && !seen('welcome') && tip.ctx === 'play') continue;
-      if (tip.ctx === ctx && tip.when(s, G)) G.pend.push({ id: tip.id, age: 0 }); }
-    const next = G.pend.find(p => { const t = byId(p.id); return t.ctx === ctx && (!t.when || t.when(s, G) || !t.tour); });
-    if (next) { G.pend = G.pend.filter(p => p !== next); show(byId(next.id)); }
-  }
-  // the phone and camera call this the first time they open something
-  function hit(id) { if (D.off || seen(id) || G.pend.some(p => p.id === id) || (G.cur && G.cur.id === id)) return; G.pend.push({ id, age: 0 }); }
+    if (G.news.length && G.ctx === 'play' && !loud) { G.news = G.news.filter(n => performance.now() - n.at < 90e3); const n = G.news.shift(); if (n) { showNews(n); return; } }
+    if (D.off || busy || loud || G.gS < 2.5 || !hand.hidden) return;
+    if ((G.evT -= dt) > 0) return; G.evT = .3; for (const p of G.pend) p.age += .3; G.pend = G.pend.filter(p => p.age < 30 && !seen(p.id));
+    s.pointing = !!G.pt && !hand.hidden || !!(G.g && G.g.pt && know(G.g.pt.k) < 2);
+    const t = TIPS.find(t => !seen(t.id) && t.ctx === G.ctx && (t.when ? t.when(s, G) : G.pend.some(p => p.id === t.id)) && (!t.when || G.ctx !== 'play' || seen(RUN))); if (t) showTip(t, s); }
+
+  // ---------------------------------------------------------------- every frame
+  function update() {
+    const now = performance.now(), dt = Math.min(1, (now - (G.last || now)) / 1000); G.last = now; if ((G.tn += dt) < .05) return; const d = G.tn; G.tn = 0;   // real seconds, twenty times a second is plenty
+    const s = api.state(); if (!s) return; { const c = ctxNow(s); if (c !== G.ctx) document.body.classList.toggle('phopen', c === 'phone'); G.ctx = c; } if (G.force > 0) G.force = Math.max(0, G.force - d);
+    const mute = G.ctx === 'off' || G.ctx === 'map' || G.ctx === 'cam' || G.ctx === 'shop' || G.ctx === 'panel'; if (!mute && G.ctx === 'play') { G.t += d; G.still += d; } else if (G.ctx === 'phone') G.still += d;
+    const les = lesson(s, d); if (!les) G.les = null; if ((G.goT = (G.goT || 0) - d) <= 0 || G.ctx !== G.goC) { G.goT = .2; G.goC = G.ctx; G.goal = mute ? null : api.goal(); }
+    const g = mute ? null : les || G.goal; drawCard(g, d); point(!mute && !les && g ? g.pt : null, d); if ((G.plT -= d) <= 0) { G.plT = .25; place(); } tips(s, d, !!les); }
+  addEventListener('resize', () => { G.plT = 0; if (G.les) { G.les = null; dropGhost(); } if (!tip.hidden) seat(); });
+
+  // the phone, the camera and the farm call this the first time they open something
+  function hit(id) { if (D.off || seen(id) || !byId(id) || G.pend.some(p => p.id === id) || G.cur && G.cur.id === id) return; G.pend.push({ id, age: 0 }); }
+  // a message from your phone that matters now: {n: who, e: their picture, x: the words, btn, go}
+  function news(n) { if (G.news.some(q => q.x === n.x)) return; G.news.push({ ...n, at: performance.now() }); if (G.news.length > 3) G.news.shift(); if (G.cur) endTip(false); G.gap = Math.min(G.gap, 1); }
+  const reset = () => { D.seen = {}; D.know = {}; D.old = 0; D.off = false; save(); G.pend = []; G.t = 0; G.gap = 1; G.les = null; G.pt = null; paint(); };
 
   // ---- Settings → Tips
-  function wire() {
-    const seg = document.getElementById('tipsSeg'), again = document.getElementById('tipsAgain');
-    const paint = () => { if (seg) for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-pressed', String((b.dataset.t === 'off') === !!D.off)); };
-    if (seg) for (const b of seg.querySelectorAll('button')) b.addEventListener('click', () => { D.off = b.dataset.t === 'off'; save(); paint(); });
-    if (again) again.addEventListener('click', () => { D.seen = {}; D.off = false; save(); paint(); G.pend = []; G.sinceWelcome = -1; G.played = 3; G.gap = .4; api.closeSettings && api.closeSettings(); });
-    paint();
-  }
-  wire();
+  let paint = () => { };
+  { const seg = document.getElementById('tipsSeg'), re = document.getElementById('tipsAgain');
+    paint = () => { if (seg) for (const b of seg.querySelectorAll('button')) b.setAttribute('aria-pressed', String((b.dataset.t === 'off') === !!D.off)); };
+    if (seg) for (const b of seg.querySelectorAll('button')) b.addEventListener('click', () => setOn(b.dataset.t !== 'off'));
+    if (re) re.addEventListener('click', () => { reset(); api.closeSettings && api.closeSettings(); }); paint(); }
+  function setOn(v) { D.off = !v; save(); paint(); if (D.off) { endTip(false); hideHand(); dropGhost(); G.les = null; } }
 
   function test(cmd) {
-    if (cmd === 'reset') { D.seen = {}; D.off = false; save(); G.pend = []; G.sinceWelcome = -1; return 1; }
-    if (cmd === 'next') { if (G.cur) go(1); return G.cur ? `${G.cur.id}:${G.step}` : 'none'; }
-    if (cmd === 'done') { if (G.cur) finish(); return 1; }
-    if (cmd === 'skip') { for (const t of TIPS) D.seen[t.id] = 1; save(); if (G.cur) hide(); return 1; }
+    if (cmd === 'reset') { reset(); return 1; } if (cmd === 'done') { if (G.cur) endTip(true); return 1; }
+    if (cmd === 'skip') { for (const t of TIPS) D.seen[t.id] = 1; D.seen.l_walk = D.seen[RUN] = 1; D.old = 1; save(); endTip(false); dropGhost(); return 1; }
     if (cmd && cmd.startsWith('unsee:')) { for (const id of cmd.slice(6).split(',')) delete D.seen[id]; save(); return 1; }
-    if (cmd === 'cur') return G.cur ? `${G.cur.id}:${G.step}` : 'none';
-    if (cmd && cmd.startsWith('show:')) { const t = byId(cmd.slice(5)); if (t) { delete D.seen[t.id]; show(t); } return t ? 1 : 0; }
-    if (cmd && cmd.startsWith('step:')) { if (G.cur) { G.step = +cmd.slice(5); render(); } return 1; }
-    return JSON.stringify({ cur: G.cur && G.cur.id, step: G.step, ctx: G.ctx, gap: G.gap, ev: G.evalT, last: Math.round(performance.now() - (G.last || 0)), pend: G.pend.map(p => p.id), seen: Object.keys(D.seen) });
-  }
-  return { update, hit, test, busy: () => !!(G.cur && G.cur.tour), isOn: () => !D.off };
+    if (cmd && cmd.startsWith('show:')) { const t = byId(cmd.slice(5)); if (t) { G.gap = 0; showTip(t, api.state()); } return t ? 1 : 0; }
+    if (cmd === 'cur') return G.cur ? G.cur.id : 'none';
+    return JSON.stringify({ card: card.hidden ? null : cL.textContent, tag: cTag.textContent, m: cM.textContent, slim: card.classList.contains('slim'), hand: hand.hidden ? null : G.pt && G.pt.k, tip: G.cur && G.cur.id, news: G.nw && G.nw.x, ctx: G.ctx, know: D.know, seen: Object.keys(D.seen) }); }
+  return { update, hit, news, test, show: () => { G.force = 12; G.gS = 0; }, reset, setOn, isOn: () => !D.off, busy: () => false };
 }

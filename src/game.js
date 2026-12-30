@@ -13,63 +13,63 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=af25d0bb55';
-import * as C2 from './char2.js?v=af25d0bb55';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=af25d0bb55';
-import { createPhone } from './phone.js?v=af25d0bb55';
-import { createGuide } from './guide.js?v=af25d0bb55'; import * as PIN from './pins.js?v=af25d0bb55';
+import * as CLOCK from './clock.js?v=2311866697';
+import * as C2 from './char2.js?v=2311866697';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=2311866697';
+import { createPhone } from './phone.js?v=2311866697';
+import { createGuide } from './guide.js?v=2311866697'; import * as PIN from './pins.js?v=2311866697';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=af25d0bb55';
-import { createHair } from './hair.js?v=af25d0bb55';
-import { createFaces } from './face.js?v=af25d0bb55';
-import { createHome } from './home.js?v=af25d0bb55';
-import * as INTERIOR from './interior.js?v=af25d0bb55';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=af25d0bb55';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=af25d0bb55';
-import { STAND, createDealer } from './dealer.js?v=af25d0bb55';
-import { createMega } from './mega.js?v=af25d0bb55';
-import { createFans } from './fans.js?v=af25d0bb55';
-import { createGrad, drawCap } from './grad.js?v=af25d0bb55';
-import { createTidy } from './tidy.js?v=af25d0bb55'; import { createPets, petClean } from './pets.js?v=af25d0bb55'; import { createPetBody } from './petbody.js?v=af25d0bb55'; import * as PETWR from './petwear.js?v=af25d0bb55'; import { createServicesApp } from './services.js?v=af25d0bb55'; import { createCraftApp } from './craft.js?v=af25d0bb55';
-import * as RESTOX from './resto.js?v=af25d0bb55'; import { createRestoSale } from './restosale.js?v=af25d0bb55'; import { createChatRoom } from './chatroom.js?v=af25d0bb55';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=af25d0bb55';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=af25d0bb55';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=af25d0bb55';
-import * as SHOEB from './shoes.js?v=af25d0bb55'; import * as NAILS from './nails.js?v=af25d0bb55'; import * as LOOKB from './looks.js?v=af25d0bb55'; import { createDress } from './dress.js?v=af25d0bb55';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=af25d0bb55';
-import { createTailor } from './tailor.js?v=af25d0bb55';
-import * as BATHX from './bath.js?v=af25d0bb55';
+import { createFootball } from './football.js?v=2311866697';
+import { createHair } from './hair.js?v=2311866697';
+import { createFaces } from './face.js?v=2311866697';
+import { createHome } from './home.js?v=2311866697';
+import * as INTERIOR from './interior.js?v=2311866697';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=2311866697';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=2311866697';
+import { STAND, createDealer } from './dealer.js?v=2311866697';
+import { createMega } from './mega.js?v=2311866697';
+import { createFans } from './fans.js?v=2311866697';
+import { createGrad, drawCap } from './grad.js?v=2311866697';
+import { createTidy } from './tidy.js?v=2311866697'; import { createPets, petClean } from './pets.js?v=2311866697'; import { createPetBody } from './petbody.js?v=2311866697'; import * as PETWR from './petwear.js?v=2311866697'; import { createServicesApp } from './services.js?v=2311866697'; import { createCraftApp } from './craft.js?v=2311866697';
+import * as RESTOX from './resto.js?v=2311866697'; import { createRestoSale } from './restosale.js?v=2311866697'; import { createChatRoom } from './chatroom.js?v=2311866697';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=2311866697';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=2311866697';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=2311866697';
+import * as SHOEB from './shoes.js?v=2311866697'; import * as NAILS from './nails.js?v=2311866697'; import * as LOOKB from './looks.js?v=2311866697'; import { createDress } from './dress.js?v=2311866697';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=2311866697';
+import { createTailor } from './tailor.js?v=2311866697';
+import * as BATHX from './bath.js?v=2311866697';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=af25d0bb55';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=af25d0bb55';
-import { createWorkRooms } from './work.js?v=af25d0bb55';
-import { createHomeRooms } from './homes.js?v=af25d0bb55';
-import { createLounge, LOUNGE } from './lounge.js?v=af25d0bb55';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=af25d0bb55';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=af25d0bb55';
-import { createDance } from './dance.js?v=af25d0bb55';
-import { createSecret } from './secret.js?v=af25d0bb55';
-import { createSeller } from './seller.js?v=af25d0bb55';
-import { createBag } from './bag.js?v=af25d0bb55';
-import { createFarm } from './farm.js?v=af25d0bb55';
-import { createCrops } from './farmcrops.js?v=af25d0bb55'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=af25d0bb55'; import { createFarmBody } from './farmbody.js?v=af25d0bb55';
-import { createAnimals } from './animals.js?v=af25d0bb55';
-import { createNature } from './nature.js?v=af25d0bb55';
-import { createBusiness } from './business.js?v=af25d0bb55';
-import { createOnline } from './online.js?v=af25d0bb55';
-import { createPolice } from './police.js?v=af25d0bb55';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=af25d0bb55';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=af25d0bb55';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=af25d0bb55';
-import { createHomeLife } from './homelife.js?v=af25d0bb55';
-import { createShisha } from './shisha.js?v=af25d0bb55';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=2311866697';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=2311866697';
+import { createWorkRooms } from './work.js?v=2311866697';
+import { createHomeRooms } from './homes.js?v=2311866697';
+import { createLounge, LOUNGE } from './lounge.js?v=2311866697';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=2311866697';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=2311866697';
+import { createDance } from './dance.js?v=2311866697';
+import { createSecret } from './secret.js?v=2311866697';
+import { createSeller } from './seller.js?v=2311866697';
+import { createBag } from './bag.js?v=2311866697';
+import { createFarm } from './farm.js?v=2311866697';
+import { createCrops } from './farmcrops.js?v=2311866697'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=2311866697'; import { createFarmBody } from './farmbody.js?v=2311866697';
+import { createAnimals } from './animals.js?v=2311866697';
+import { createNature } from './nature.js?v=2311866697';
+import { createBusiness } from './business.js?v=2311866697';
+import { createOnline } from './online.js?v=2311866697';
+import { createPolice } from './police.js?v=2311866697';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=2311866697';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=2311866697';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=2311866697';
+import { createHomeLife } from './homelife.js?v=2311866697';
+import { createShisha } from './shisha.js?v=2311866697';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=af25d0bb55';
-const BUILD='af25d0bb55';
-import { createWetBridge } from './wet.js?v=af25d0bb55';
-import { createJets } from './jets.js?v=af25d0bb55';
+import * as SUITEX from './suiteshop.js?v=2311866697';
+const BUILD='2311866697';
+import { createWetBridge } from './wet.js?v=2311866697';
+import { createJets } from './jets.js?v=2311866697';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -116,7 +116,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=af25d0bb55',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=2311866697',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4454,7 +4454,7 @@ const mapView=new MapView({list:placeList,icons:{placeType,iconSvg,iconImg},root
   getPlayer:()=>{ if(mode==='interior'){ const o=ROOM.out(); return {x:o.x,z:o.z,dir:0}; } const v=mode==='drive'?drive.v:null; return v?{x:v.x,z:v.z,dir:Math.PI/2-v.h}:{x:player.x,z:player.z,dir:Math.PI-player.yaw}; },
   canLive:p=>/^(est:|let:|flat$)/.test(p.hk||'')&&!p.live, liveWarn:()=>{ const w=rentedNow(); return w?`Tap again: you go leave the ${w.n}`:''; },
   onLive:p=>{ moveHome(p.hk); toast(`${p.name.replace(/^Your/,'Your own')} na your home now. You go wake up there.`,3.5); },
-  onRoute:d=>{ if(d&&toastT<=0) toast(isWork(d.place)?'GPS: follow the green line to your work':'GPS set: follow the red line'); },
+  onRoute:d=>{ if(d&&toastT<=0&&!isWork(d.place)) toast('GPS set: follow the red line'); },
   nameAt:(x,z)=>{ let best=null, bd=150; for(const e of ROADS){ if(!e.name) continue; const A=nodes[e.a]; if(Math.abs(A.x-x)>e.len+bd||Math.abs(A.z-z)>e.len+bd) continue; const d=segD(e,x,z)-e.hw; if(d<bd){ bd=d; best=e.name; } }   // the named street nearest your pin
     const ar=districtAt(x,z); return best&&best!==ar?best+', '+ar:ar; }, touch:()=>touchUI,
   onPin:p=>{ if(p) toast(touchUI?'Pin dropped! Tap SET GPS to go there, or 🚕 CAB to ride there.':'Pin dropped! Click SET GPS to go there, or 🚕 CAB to ride there.',3); },
@@ -4503,7 +4503,7 @@ function updateHUD(dt){ if(!started) return;
   if(mode==='drive'){ if(SPEEDO.hidden) SPEEDO.hidden=false; const k=Math.round(Math.abs(drive.speed)*3.6); if(k!==SPEEDO.k){ SPEEDO.k=k; SPD.textContent=k; } } else if(!SPEEDO.hidden) SPEEDO.hidden=true;
   if(toastT>0&&!mapView.isOpen){ toastT-=dt; const t=$('#toast'); if(toastT<.4){ t.classList.add('out'); t.classList.remove('show'); } if(toastT<=0) t.hidden=true; }   // (slides back up)
   if(mode!==lastMode){ lastMode=mode; const dv=mode==='drive'&&!drive.ride; $('#tHorn').hidden=!dv; $('#tBrake').hidden=!dv; if(touchUI) drvShow(dv); $('#phoneBtn').hidden=!(mode==='walk'||(mode==='drive'&&drive.ride)); if(PHONE.open&&$('#phoneBtn').hidden) closePhone(); const fb=mode==='walk'&&fightReady(); $('#tJump').hidden=!fb; $('#tCrouch').hidden=!fb; if(!fb){ $('#tGrab').hidden=true; $('#tPunch').hidden=true; } if(mode!=='walk'&&mode!=='interior') crOff(); TB.k=null; weapHUD(true); $('#mmWrap').style.visibility=mode==='interior'?'hidden':''; }
-  if(mapView.dest&&mode!=='interior'){ const me=mapView.getPlayer(), pl=mapView.dest.place, near=14+(pl&&pl.r?pl.r:0); if(Math.hypot(me.x-mapView.dest.x,me.z-mapView.dest.z)<near){ const job=pl&&pl.job; mapView.clearRoute(); if(!job) toast('You don reach! GPS cleared.'); } else { routeTick-=dt; if(routeTick<=0){ routeTick=1.5; mapView.recompute(); } } }
+  if(mapView.dest&&mode!=='interior'){ const me=mapView.getPlayer(), pl=mapView.dest.place, near=14+(pl&&pl.r?pl.r:0); if(Math.hypot(me.x-mapView.dest.x,me.z-mapView.dest.z)<near){ const job=pl&&pl.job; mapView.clearRoute(); if(!job&&!isWork(pl)&&!(FARE&&FARE.trip)) toast('You don reach!'); } else { routeTick-=dt; if(routeTick<=0){ routeTick=1.5; mapView.recompute(); } } }
   if(mapView.isOpen){ mapView.draw(); return; }
   if(mode!=='interior'){ mmTick=(mmTick+1)%3; if(!mmTick) drawMinimap(); } }
 
@@ -4544,7 +4544,7 @@ const drvPedals=()=>touchUI&&DRV.m!=='joy';
 function drvTick(dt){ if(!drvPedals()){ DRV.sv=0; return; }
   if(DRV.m==='wheel'){ if(DRV.wp==null) DRV.wr*=Math.exp(-10*dt); if(Math.abs(DRV.wr)<.3&&DRV.wp==null) DRV.wr=0; DRV.sv=clamp(DRV.wr/90,-1,1); $('#tWheel').style.transform=DRV.wr?`rotate(${DRV.wr.toFixed(1)}deg)`:''; }   // let go and it turns back to straight
   else { const t=DRV.r-DRV.l, k=!t?8:(DRV.sv&&Math.sign(t)!==Math.sign(DRV.sv)?10:4.5); DRV.sv+=(t-DRV.sv)*Math.min(1,dt*k); if(!t&&Math.abs(DRV.sv)<.02) DRV.sv=0; } }   // the arrows turn the wheel in smoothly, not all at once
-function drvShow(on){ const p=on&&drvPedals(), w=p&&DRV.m==='wheel'; if(p&&!DRV.told){ DRV.told=true; let seen=false; try{ seen=!!localStorage.getItem('naija-drv-tip'); localStorage.setItem('naija-drv-tip','1'); }catch(e){} if(!seen) toast('Gas pedal: go · brake pedal: brake (hold to reverse) · ◀ ▶ steer. Stunts: hold the brake while you turn fast to drift; on a bike, gas + brake = wheelie. Tap Get out to come down.',8); } $('#tGas').hidden=!p; $('#tRev').hidden=!p; $('#tLeft').hidden=!(p&&!w); $('#tRight').hidden=!(p&&!w); $('#tWheel').hidden=!w;
+function drvShow(on){ const p=on&&drvPedals(), w=p&&DRV.m==='wheel'; $('#tGas').hidden=!p; $('#tRev').hidden=!p; $('#tLeft').hidden=!(p&&!w); $('#tRight').hidden=!(p&&!w); $('#tWheel').hidden=!w;
   $('#tBrake').hidden=!(on&&!drvPedals()); document.body.classList.toggle('drvpad',p&&!w); document.body.classList.toggle('drvwheel',w);
   if(!p){ DRV.gas=DRV.rev=DRV.l=DRV.r=0; DRV.sv=DRV.wr=0; DRV.wp=null; for(const id of ['tGas','tRev','tLeft','tRight','tWheel']) $('#'+id).classList.remove('on'); } }
 function drvSettings(){ document.querySelectorAll('#drvSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===DRV.m))); document.querySelectorAll('#drvLook button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===DRV.look))); document.body.classList.toggle('drvround',DRV.look==='round'); try{ localStorage.setItem('naija-drvlook',DRV.look); }catch(e){} if(typeof blApply==='function'&&touchUI) requestAnimationFrame(blApply); try{ localStorage.setItem('naija-drive',DRV.m); }catch(e){} drvShow(mode==='drive'&&!drive.ride); }
@@ -6010,7 +6010,7 @@ function boardPed(p,dt){ const v=p.bv; p.timer-=dt; let done=p.timer<=0||!v||!(v
     if(d<.45) done=true; else { p.speed+=(1.5-p.speed)*Math.min(1,dt*3); const st=Math.min(d,p.speed*dt); p.x+=dx/d*st; p.z+=dz/d*st; p.yaw=lerpA(p.yaw,Math.atan2(dx,dz),Math.min(1,dt*8)); } }
   if(done){ const s=p.spot; if(s){ s.boarding=Math.max(0,s.boarding-1); s.peds=s.peds.filter(q=>q!==p); } if(p.fare){ p.fare=false; if(!(v===drive.v&&Math.hypot(p.x-v.x,p.z-v.z)<v.c.def.L/2+2.2)){ p.state='walk'; p.bv=null; p.spot=null; replanPed(p); return; } fareIn(p.cast,v); } offPed(p); } }   // you drove off: they walk on
 function offPed(p){ p.hs=0; p.bc=false; p.efcc=0; if(p.cig){ if(p.cig.parent) p.cig.parent.remove(p.cig); CIG.pool.push(p.cig); p.cig=null; } if(p.body) freeBody(p); dropPedWeapon(p); p.far=false; p.state='off'; p.spot=null; p.home=null; p.bv=null; p.hv=null; p.fare=false; p.fareHail=null; p.staring=false; p.stare=0; p.hot=undefined; p.bumps=0;
-  Object.assign(p,{hp:null,wounds:null,ac:null,beaten:false,looted:false,kos:0,cop:0,block:0,toll:null,agb:null,rob:null,robber:false,burnT:0,van:null,wid:null,mad:0,after:null,fleeAfter:false,fightAfter:false,carjacked:false,copHit:0,atk:null,stuckT:0,stuckN:0,detT:0,crook:null,stolen:0,post:null,aimOn:false,hat:null,side:null,gang:null,meT:0,_dn:false,uvest:null,brawl:null,noseT:0,nosC:0,kit:null}); }   // back to the pool as nobody in particular
+  Object.assign(p,{hp:null,wounds:null,ac:null,beaten:false,looted:false,kos:0,cop:0,block:0,toll:null,agb:null,rob:null,robber:false,burnT:0,van:null,wid:null,mad:0,after:null,fleeAfter:false,fightAfter:false,carjacked:false,copHit:0,atk:null,bestD:99,bestT:0,ghost:false,stuckT:0,stuckN:0,detT:0,crook:null,stolen:0,post:null,aimOn:false,hat:null,side:null,gang:null,meT:0,_dn:false,uvest:null,brawl:null,noseT:0,nosC:0,kit:null}); }   // back to the pool as nobody in particular
 function recast(p){ p.hot=undefined; if(MR()<.35){ const c=pickCast(ENV.hour); if(c!==p.cast){ p.cast=c; p.lod=-1; } } p.tw=MR()<CAST[p.cast].tw; p.startT=0; p.cool=0; }
 function spotOn(s){ s.on=true; s.peds=[]; s.boarding=0; s.hailV=null; const night=ENV.hour>=21||ENV.hour<5.5;
   for(const m of s.m){ const p=peds.find(q=>q.state==='off'); if(!p) break; const c=night&&m.cast==='schoolboy'?'areaboy':m.cast;
@@ -8190,7 +8190,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   names:phNames, nearPlaces:n=>phPlaces('',n), searchPlaces:phPlaces, callPolice:phonePolice, around:phoneAround,
   rideUI:()=>{ PHONE.tab='ride'; phoneUI(); }, workUI:()=>{ PHONE.tab='work'; phoneUI(); },
   openMap:()=>{ closePhone(); if(mode!=='interior') openMap(); else toast('Map no dey work inside building. Comot first.'); }, toast,
-  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:k=>schoolApp(k), prin:()=>prinApp(), ranks:p=>ranksApp(p), mega:k=>MEGAB.app(k), sackWhy:()=>SACK_WHY, services:(t,k)=>SERV.app(t,k), pets:()=>PETS.app(), servicesOpen:()=>SERV.open(), orders:()=>CRAFT.orders(), daily:()=>CRAFT.daily(), dailyAsk:()=>CRAFT.ask('dy'), dailyGet:(a,k)=>CRAFT.get(a,k), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
+  party:partyApiOf, indoors:()=>mode==='interior', guide:id=>{ if(GD) GD.hit(id); }, hustle:()=>hustleApp(), goal:()=>goalNow(true), goalGo:()=>goalGo(true), news:n=>{ if(GD) GD.news({...n,btn:goalNow(true)?'SHOW ME':'',go:()=>goalGo(true)}); }, tips:v=>{ if(v!==undefined){ if(v==='again') GD.reset(); else GD.setOn(v); } return GD.isOn(); }, gameSettings:()=>{ closePhone(); $('#settings').hidden=false; }, love:()=>loveApp(), yahoo:()=>yahooApp(), yahooBail:n=>yhBail(n), politics:()=>politicsApp(), flex:()=>flexCard(), school:k=>schoolApp(k), prin:()=>prinApp(), ranks:p=>ranksApp(p), mega:k=>MEGAB.app(k), sackWhy:()=>SACK_WHY, services:(t,k)=>SERV.app(t,k), pets:()=>PETS.app(), servicesOpen:()=>SERV.open(), orders:()=>CRAFT.orders(), daily:()=>CRAFT.daily(), dailyAsk:()=>CRAFT.ask('dy'), dailyGet:(a,k)=>CRAFT.get(a,k), cars:()=>carsApp(), carDo:(k,i)=>carDo(k,i), rich:ask=>richApp(ask), nairaShort, farm:()=>{ const d=FARM&&FARM.app(); if(d&&BIZ) BIZ.farmApp(d); return d; }, home:()=>HOMEX&&HOMEX.app(), rent:()=>rentApp(), market:()=>HOMEX&&HOMEX.market(), homeDo:(f,...a)=>HOMEX&&['tokBuy','tokSell','tokBack','packFrom','place'].includes(f)?HOMEX[f](...a):{ok:false,msg:'The market is not open yet'}, homeOrder:(id,house)=>HOMEX?HOMEX.order(id,house,'app'):{ok:false,msg:'The store is not open yet'}, beep:phoneBeep, click:()=>phoneBeep(1500,.02,.12),
   snap:()=>new Promise(r=>{ PHONE.snapCb=r; }), canCamera:()=>mode==='walk'||(mode==='drive'&&!!drive.ride),
   camMode:on=>{ PHONE.cam=on; if(on&&document.pointerLockElement) document.exitPointerLock(); },
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
@@ -8201,8 +8201,8 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
 GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.02,.12), closeSettings:()=>{ $('#settings').hidden=true; },
-  unlock:()=>{ if(document.pointerLockElement) document.exitPointerLock(); }, calm:()=>{ for(const kk in K) K[kk]=false; joy.x=joy.y=0; },
-  state:()=>({ on:started&&!busy&&!FIGHT.dead&&$('#rotate').hidden&&$('#loading').hidden, mode, veh:mode==='drive'&&drive.v?drive.v.type:null, ride:mode==='drive'&&!!drive.ride,
+   goal:()=>{ const g=goalNow(); return PHONE.open&&g&&!(g.pt&&/#phBody|mj-go|iph-/.test(g.pt.sel))?null:g; }, go:()=>goalGo(),
+  state:()=>({ on:started&&!busy&&!FIGHT.dead&&$('#rotate').hidden&&$('#loading').hidden, mode, pick:!$('#hus').hidden||!$('#story').hidden, x:player.x, z:player.z, yaw:camState.yaw, drv:drvPedals()?DRV.m:'joy', lock:!!document.pointerLockElement, veh:mode==='drive'&&drive.v?drive.v.type:null, ride:mode==='drive'&&!!drive.ride,
     foe:!$('#foe').hidden, stars:starCount(), jail:!$('#jailBox').hidden, armed:Object.keys(ARMS.own).some(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]), board:ARMS.cur==='board',
     map:mapView.isOpen, dest:!!mapView.dest, job:!!JOB.state, shop:DEALER.open, phone:PHONE.open, cam:!!(PH&&PH.cam()), phoneHome:PHONE.open&&!PH.app()&&!PH.cam(),
     danceSt:mode==='walk'&&dsDist()<24,syncOn:!!(DNC&&DNC.canJoin()),
@@ -8301,7 +8301,7 @@ function airportPath(toAirport,bike){ const A=AIRPORT, h=A.hand, c1={x:h.x,z:A.H
 const OKADA_STOP='Okada no dey enter the airport. Walk through the toll gate (people on foot pass free) to the terminal.';
 function bookRide(pl){ if(RIDE.state) return; if(mode!=='walk'){ toast('Book your ride when you are on foot.'); return; } const air=atAirport(), fare=rideFare(pl); let bike=PHONE.rideKind==='okada'&&!air;
   if(air&&pl.airport){ toast('You dey the airport already!',2.4); return; }
-  if(CASH.n<fare){ toast(`You no get enough money for this ride (${naira(fare)}). Do some OYA WORK first.`,3); return; }
+  if(CASH.n<fare){ toast(`You no get enough money for this ride (${naira(fare)}). Take a job in Deliveries first.`,3); return; }
   if(!bike&&!air&&quietHere()){ PHONE.rideKind='okada'; toast('"No car fit reach where you dey. Okada dey come!"',3); return bookRide(pl); }   // cars don't come out here
   const g=air?goalAt(AIRPORT.hand.x,AIRPORT.hand.z):goalAt(player.x,player.z), rp=pl.airport?null:ridePoint(pl), dk=pl.airport&&AIRPORT?{x:AIRPORT.hand.x,z:AIRPORT.hand.z}:kerbPoint((rp||pl).x,(rp||pl).z);
   const v=air?vehicles.find(c=>c.ai&&(c.type==='sedan'||c.type==='suv')&&!c.ai.chase&&!c.ai.goal&&c!==drive.v&&!c.jacked&&!c.raid&&c!==RAID.v):(bike&&pickBike(g))||(bike=false,pickCab(g));   // no free okada about: a car comes, for the okada's price
@@ -8416,10 +8416,10 @@ function updateRide(dt){ const R=RIDE, v=R.v; rideBtn(); if(!v) return; if(!busy
     if(R.goal.near&&Math.abs(v.speed)<.5&&R.t>2){ if(R.dest.airport&&!R.legDone){ v.ai=null; const bike=R.kind==='okada'; R.leg={pts:airportPath(true,bike),i:-1,cb:()=>{ R.legDone=true; arriveRide(); if(bike&&LAND) setTimeout(()=>toast(OKADA_STOP,4.5),3800); }}; } else arriveRide(); } }
   if(PHONE.open) phoneLive(); }
 
-/* ================= OYA WORK: delivery jobs on your phone =================
+/* ================= Deliveries: jobs on your phone =================
    Pick a job, collect the package at the yellow glow, drop it at the next one before the time runs out (walk, drive,
    take an okada or a ride: anything goes). Late, and the customer pays only part. Busted or wasted, and the package is gone. */
-const JOB={state:null,offers:null,offT:-99,pick:null,drop:null,pay:0,limit:0,t:0,what:'',who:'',ring:null,label:null,shownT:null};
+const JOB={state:null,offers:null,offT:-99,pick:null,drop:null,pay:0,limit:0,t:0,what:'',who:'',ring:null,label:null};
 const JOB_WHAT=['a parcel','phone parts','a bag of rice','office documents','a crate of drinks','aso-ebi fabric','generator parts','a birthday cake','a carton of indomie','medicine for a pharmacy'];
 const JOB_WHO=['Mama Nkechi','Alhaji Musa','Chief Adebayo','Iya Bisi','Brother Emeka','Oga Tunde','Madam Grace','Uncle Sule','Aunty Funmi','Mr Okafor'];
 const jobOk=pl=>pl.name&&pl.name!=='Footbridge'&&pl.name!=='Oga Shege'&&!(pl.minor&&pl.sub!=='Neighbourhood');
@@ -8428,6 +8428,9 @@ function jobOffers(){ if(JOB.offers&&T0-JOB.offT<120) return JOB.offers; const a
     const b=mpick(all), d=Math.hypot(b.x-a.x,b.z-a.z); if(b===a||d<250||d>1700||out.some(o=>o.a===a||o.b===b)) continue;
     const fast=MR()<.3, pay=Math.round((30000+d*60)*(fast?1.7:1)/500)*500, limit=Math.round((d*1.35/(fast?7.5:5.5)+45)/5)*5;
     out.push({a,b,d,pay,limit,fast,what:mpick(JOB_WHAT),who:mpick(JOB_WHO)}); }
+  if(out.length<3){ const far=all.map(a=>({a,q:Math.hypot(a.x-player.x,a.z-player.z)})).filter(o=>o.q>=60).sort((u,v)=>u.q-v.q);   // far from everything: the nearest places that have a job, so the list is never empty
+    for(const {a} of far){ if(out.length>=3) break; if(out.some(o=>o.a===a)) continue; const b=all.filter(b=>{ const d=Math.hypot(b.x-a.x,b.z-a.z); return b!==a&&d>=250&&d<=1700&&!out.some(o=>o.b===b); }); if(!b.length) continue; const to=mpick(b), d=Math.hypot(to.x-a.x,to.z-a.z);
+      out.push({a,b:to,d,pay:Math.round((30000+d*60)/500)*500,limit:Math.round((d*1.35/5.5+45)/5)*5,fast:false,what:mpick(JOB_WHAT),who:mpick(JOB_WHO)}); } }
   JOB.offers=out; JOB.offT=T0; return out; }
 function jobRing(x,z,col,text){ if(!JOB.ring){ const m=PIN.glow(0xf2b705,3.6); scene.add(m); JOB.ring=m; }
   JOB.ring.material.color.set(col); JOB.ring.position.set(x,groundY(x,z)+.05,z); JOB.ring.visible=true;
@@ -8438,7 +8441,7 @@ function takeJob(o){ if(JOB.state) return; const pa=kerbPoint(o.a.x,o.a.z), pb=k
   Object.assign(JOB,{state:'pick',pick:{x:pa.x,z:pa.z,name:o.a.name},drop:{x:pb.x,z:pb.z,name:o.b.name},pay:o.pay,limit:o.limit,t:0,what:o.what,who:o.who,fast:o.fast,offers:null});
   jobRing(pa.x,pa.z,0xf2b705,'PICK UP'); jobRoute(); toast(`${o.who}: "Come carry ${o.what} for ${o.a.name}. I go pay you ${naira(o.pay)}."`,3.4); closePhone(); }
 function endJob(msg,t=3.2){ if(JOB.ring) JOB.ring.visible=false; if(JOB.label){ JOB.label.parent&&JOB.label.parent.remove(JOB.label); JOB.label.material.map.dispose(); JOB.label.material.dispose(); JOB.label=null; }
-  const was=JOB.state; Object.assign(JOB,{state:null,pick:null,drop:null}); if(was&&mapView.dest&&mapView.dest.place&&mapView.dest.place.job) mapView.clearRoute(); if(msg) toast(msg,t); $('#job').hidden=true; JOB.shownT=null; if(PHONE.open) phoneUI(); }
+  const was=JOB.state; Object.assign(JOB,{state:null,pick:null,drop:null}); if(was&&mapView.dest&&mapView.dest.place&&mapView.dest.place.job) mapView.clearRoute(); if(msg) toast(msg,t); if(PHONE.open) phoneUI(); }
 function updateJob(dt){ if(!JOB.state) return; if(JOB.ring&&JOB.ring.visible){ JOB.ring.material.opacity=.55+.3*Math.sin(T0*4); }
   if(FIGHT.dead||COPS.bust){ endJob(FIGHT.dead?'The package got lost while you were at LUTH. Job failed.':'Police took the package. Job failed.'); return; }
   const f=mode==='drive'&&drive.v?drive.v:player, slow=mode!=='drive'||Math.abs(drive.speed)<4;
@@ -8447,17 +8450,15 @@ function updateJob(dt){ if(!JOB.state) return; if(JOB.ring&&JOB.ring.visible){ J
   else if(JOB.state==='drop'){ JOB.t+=dt; const k=JOB.drop;
     if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ const late=JOB.t>JOB.limit, pay=Math.round((late?JOB.pay*.3:JOB.pay)*jobMul('dispatch')/50)*50; addCash(pay,LIFE.job==='dispatch'?'dispatch':''); JOBEV('delivery');
       endJob(late?`Late! The customer vex. Na only ${naira(pay)} dem pay you.`:`Delivered! ${JOB.who} paid you ${naira(pay)}. "Correct person!"`,3.4); return; } }
-  const left=JOB.state==='drop'?JOB.limit-JOB.t:null, txt=JOB.state==='pick'?`Pick up: ${JOB.pick.name}`:`Deliver to ${JOB.drop.name} · ${left>0?fmtClock(left):'late!'}`;
-  if(txt!==JOB.shownT){ JOB.shownT=txt; const e=$('#job'); e.textContent=txt; e.hidden=mode==='interior'; e.classList.toggle('late',left!==null&&left<=15); } }
+  }
 const fmtClock=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
-function workUI(b,el,btn){ b.append(el('h3','ph-h','OYA WORK'));
-  if(JOB.state){ const card=el('div','ph-card'); card.append(el('b',null,JOB.who),el('span',null,`${JOB.what[0].toUpperCase()+JOB.what.slice(1)}`),el('span',null,JOB.state==='pick'?`Pick up at ${JOB.pick.name}`:`Deliver to ${JOB.drop.name}`),el('span',null,`Pay ${naira(JOB.pay)}`)); b.append(card);
-    b.append(btn('no','Drop this job',()=>endJob('You dropped the job.'))); return; }
-  b.append(el('p','ph-note','Carry packages across Mushin. Walk, drive or take a ride: just reach on time.'));
+function workUI(b,el,btn){ if(JOB.state){ const card=el('div','ph-card'); card.append(el('b',null,JOB.who),el('span',null,`${JOB.what[0].toUpperCase()+JOB.what.slice(1)}`),el('span',null,JOB.state==='pick'?`Pick up at ${JOB.pick.name}`:`Deliver to ${JOB.drop.name}`),el('span',null,`Pay ${naira(JOB.pay)}`)); b.append(card);
+    b.append(btn('go','Show me the way',()=>{ jobRoute(); closePhone(); }),btn('no','Drop this job',()=>endJob('You dropped the job.'))); return; }
+  { const w=el('div','ph-how'); ['Choose a job','Go and pick it up','Drop it, collect money'].forEach((t,i)=>{ const q=el('div'); q.append(el('i',null,String(i+1)),el('span',null,t)); w.append(q); }); b.append(w); }
   const list=el('div','ph-list'); b.append(list);
   for(const o of jobOffers()){ const r=el('button','ph-row'); r.type='button'; const t=el('span');
     t.append(el('b',null,(o.fast?'URGENT · ':'')+o.what[0].toUpperCase()+o.what.slice(1)),el('small',null,`${o.a.name} → ${o.b.name} · ${kmOf(o.d*1.3)} · ${fmtClock(o.limit)}`));
-    r.append(t,el('span','fare',naira(o.pay))); r.addEventListener('click',()=>takeJob(o)); list.append(r); }
+    { const q=el('span','fare'); q.append(el('b',null,naira(o.pay)),el('i',null,'TAKE')); r.append(t,q); } r.addEventListener('click',()=>takeJob(o)); list.append(r); }
   if(!list.children.length) list.append(el('p','ph-note','No work right now. Check again soon.')); }
 
 /* ================= money: the naira in your pocket =================
@@ -9002,6 +9003,8 @@ function copPed(p,dt){ const S=starCount(), v=p.van, inCar=mode==='drive'&&drive
     p.speed=0; p.yaw=lerpA(p.yaw,face,Math.min(1,dt*9)); if(Math.abs(drive.speed)<2.5) COPS.pulling=true; return; }
   // batons: run you down; stand still and you are cuffed, fight back and you are beaten (one star: they only grab you)
   p.yaw=lerpA(p.yaw,face,Math.min(1,dt*9)); p.near=d<4;
+  if(HUNT.on&&d<16&&player.speed<1&&d>1.35){ if(d<(p.bestD??99)-.5){ p.bestD=d; p.bestT=T0; } p.ghost=T0-(p.bestT||T0)>4; } else { p.bestD=99; p.bestT=T0; p.ghost=false; }   // a wall or stall between you: after 4 s he climbs over
+  if(p.ghost){ p.speed=2.4; const k=Math.min(d,2.4*dt)/d; p.x+=dx*k; p.z+=dz*k; p.y=player.y; return; }
   if(d>1.35){ copMove(p,dx,dz,HUNT.on?Math.max(d>3?5.35:3,player.speed+.45):d>5?4.5:2.4,dt); if(d>2.4) p.grab=0; return; } p.speed=Math.max(0,p.speed-dt*8);
   if(HUNT.on){ if(T0-FIGHT.lastAtk<1.2) p.grab=0; else if((p.grab=(p.grab||0)+dt)>.5){ HUNT.grab=T0; if(p.grab>1.1){ COPS.cuffing=true; return; } } }   // he has your shirt: hit him or you are finished
   const resist=p.mad||S>=2&&(T0-FIGHT.lastAtk<5||(player.speed>3.2&&(p.close=(p.close||0)+dt)>1.6))||FIGHT.hp<=0;
@@ -13002,7 +13005,7 @@ function toiletTick(dt){ if(!TL.ok) return; const C=LIFEC, near=Math.hypot(playe
 // ---- every frame: the rent runs, the toilet bar fills, the clothes you have on are yours, the toilet
 function lifeTick(dt){ if(!started) return; toiletTick(dt);
   if(!LIFE_SYNC.intro&&LIFE.seen&&!FARM_BACK){ if((LIFE_SYNC.introT=(LIFE_SYNC.introT||0)+dt)>9){ LIFE_SYNC.intro=1; welcomeBack(); } }   // (after the street cred's welcome)
-  else if(!LIFE_SYNC.intro&&(LIFE_SYNC.introT=(LIFE_SYNC.introT||0)+dt)>6){ LIFE_SYNC.intro=1; LIFE.seen=1; lifeSave(); if(homeNow()==='tent'&&!LIFE.rented) toast(`New life: you dey sleep for tent under the bridge, with torn clothes and ${naira(CASH.n)}. Hustle: buy clothes, rent a room, then buy back your flat.${FARM_BACK?' Your farm don go back to the farm officer: collect am again.':''}`,9); else if(FARM_BACK) toast('Start over: your farm don go back to the farm officer. Go collect am again and start small.',7); }
+  else if(!LIFE_SYNC.intro&&(LIFE_SYNC.introT=(LIFE_SYNC.introT||0)+dt)>6){ LIFE_SYNC.intro=1; LIFE.seen=1; lifeSave(); if(homeNow()==='tent'&&!LIFE.rented) toast(`Start small: work, rent a room, then buy your own flat.${FARM_BACK?' Your farm don go back to the farm officer.':''}`,4); else if(FARM_BACK) toast('Start over: your farm don go back to the farm officer. Go collect am again and start small.',7); }
   rentTick(dt);
   if(TL.inside!=='me'&&!(HL.act&&HL.act.kind==='bath')){ LIFE.ease=Math.min(1,LIFE.ease+dt/EASE_S); }
   careTick(dt); boxCheck(); swimWearTick(); mirrorTick(dt); RESTO_AT.tick(); campusTick();
@@ -13023,8 +13026,7 @@ function careTick(dt){ const sl=(HL.act&&HL.act.kind==='bed')||(CB.act&&!CB.act.
   if(LIFE.eat>=.75&&!LIFE_SYNC.warnEat){ LIFE_SYNC.warnEat=true; toast('Hunger don start. Chop something: buka, Mama Put by the bridge, or cook for house.',4.5); }
   if(LIFE.sleep>=.75&&!LIFE_SYNC.warnSleep){ LIFE_SYNC.warnSleep=true; toast(`Your eye don dey heavy. Go sleep soon (${homeNow()==='tent'?'your tent':homeNow()==='room'?'your room':'your bed'}).`,4.5); }
   if(LIFE.eat>=1&&mode!=='interior'){ if(FIGHT.hp>25&&!FIGHT.dead) FIGHT.hp=Math.max(25,FIGHT.hp-dt*.12); if((LIFE_SYNC.eatT-=dt)<=0){ LIFE_SYNC.eatT=60; toast(mpick(['Hunger dey wound you! Your health dey go down. Find food.','Belle dey shout! Chop something before you faint.']),4); } }
-  if(LIFE.sleep>=1&&(LIFE_SYNC.slT-=dt)<=0){ LIFE_SYNC.slT=70; toast(mpick(['You dey tire well well. You no fit run. Go sleep.','Sleep dey catch you for road! Go lie down small.']),4); }
-  if(!LIFE_SYNC.careTip&&(LIFE_SYNC.careTipT=(LIFE_SYNC.careTipT||0)+dt)>22){ LIFE_SYNC.careTip=1; let seen=false; try{ seen=!!localStorage.getItem('naija-care-tip'); localStorage.setItem('naija-care-tip','1'); }catch(e){} if(!seen) careHelp(); } }
+  if(LIFE.sleep>=1&&(LIFE_SYNC.slT-=dt)<=0){ LIFE_SYNC.slT=70; toast(mpick(['You dey tire well well. You no fit run. Go sleep.','Sleep dey catch you for road! Go lie down small.']),4); } }
 /* ---- taking care pays: keep EAT, SLEEP, TOILET and BATH all in the green (under half) and you are "fresh": +10% on your
    work pay and a little street cred every ten minutes. Lose it and the bonus goes. */
 const FRESH={on:false,t:0,told:-99};
@@ -13345,7 +13347,7 @@ function doorPre(d){ if(d.pre!==undefined) return d.pre; let m=null; try{ const 
 function prefetchTick(dt){ if((PREF.t-=dt)>0||PREF.busy||busy||mode!=='walk') return; PREF.t=.8; let best=null, bd=35;
   for(const d of DOORS){ const e=Math.hypot(player.x-d.x,player.z-d.z); if(e>=bd) continue; const n=doorPre(d); if(!n||INTS[n]&&(INTS[n].room||INTS[n].p)) continue; bd=e; best=n; }
   if(!best) return; PREF.busy=true; intLoad(best).catch(()=>{}).finally(()=>{ PREF.busy=false; PREF.t=1.5; }); }
-const doorNear=()=>{ if(mode!=='walk') return null; let best=null, bd=1e9; for(const d of DOORS){ const e=Math.hypot(player.x-d.x,player.z-d.z); if(e<d.r&&e<bd){ bd=e; best=d; } } return best; };
+const doorNear=()=>{ if(mode!=='walk') return null; const mc=myCar&&myCar.type==='okada'&&!myCar.held?Math.hypot(player.x-myCar.x,player.z-myCar.z):99; let best=null, bd=mc<1.7?mc:1e9; for(const d of DOORS){ const e=Math.hypot(player.x-d.x,player.z-d.z); if(e<d.r&&e<bd){ bd=e; best=d; } } return best; };
 // the police station opens at once when you are caught
 setTimeout(()=>{ if(STATION.r&&STATION.r.M.marks) intLoad('int_police'); },25000);
 
@@ -13713,45 +13715,48 @@ function leaveJail(){ JAIL.left=0; const ef=JAIL.efcc; JAIL.efcc=false; jailSave
 /* ================= your hustle: the job you picked =================
    After man or woman, who you are and your skin, you pick a hustle. Every job is open to everybody, but everybody starts
    from nothing: the street jobs pay from the first day (okada, dispatch, pure water, the farm), the others need money or
-   friends first (the park union, the police, a business). Each has three tasks, shown on the screen and in MY HUSTLE on
+   friends first (the park union, the police, a business). Each has three tasks, shown on the screen and in My Job on
    your phone; the very first time you play you start where your job is. Men sleep in a tent under the bridge; women
    start in a rented room (the first week paid), then rent every 7 days of play (see the landlord's notice above). */
 const KIOSK_NEAR=(x,z)=>{ let b=null, bd=1e9; for(const k of KIOSKS){ const d=Math.hypot(k.x-x,k.z-z); if(d<bd){ bd=d; b=k; } } return b; };
 const kioskFront=k=>{ const c=[[1,0],[-1,0],[0,1],[0,-1]].map(([u,v])=>({x:k.x+k.c*u*(k.hw+1.2)-k.s*v*(k.hd+1.2),z:k.z+k.s*u*(k.hw+1.2)+k.c*v*(k.hd+1.2)})).filter(p=>onLand(p.x,p.z,.3)&&!resolveCircle({x:p.x,z:p.z},.35));
   return c.sort((a,b)=>(roadAt(a.x,a.z,.3)?1:0)-(roadAt(b.x,b.z,.3)?1:0))[0]||{x:k.x+k.hw+1.4,z:k.z}; };
 const homeXZ=()=>homeSpot();
+const offDuty=()=>POLICE&&POLICE.duty&&POLICE.duty()?null:policeDesk();
+// the nearest shop you can buy
+const bizFree=()=>{ try{ const b=nearestOf(Object.values(BIZ.sites()).filter(b=>!b.mine&&!b.owner),player.x,player.z); return b?{x:b.x,z:b.z,name:'A shop you can buy'}:null; }catch(e){ return null; } };
 const ownBiz=()=>{ try{ return !!(BIZ&&BIZ.sites&&Object.values(BIZ.sites()).some(b=>b.mine)); }catch(e){ return false; } };
 const JOBS=[
   {id:'okada',n:'Okada rider',e:'🏍️',now:1,d:'Carry passengers on your okada. People by the road wave you down; stop by them.',
     start:()=>({x:myCar.x+1.4,z:myCar.z+.6,ry:myCar.h}),
-    steps:[{t:'Climb your okada (parked by your home)',ok:()=>mode==='drive'&&drive.v===myCar,go:()=>({x:myCar.x,z:myCar.z,name:'Your okada'})},
-      {t:'Carry 3 passengers (stop by people who wave)',ev:'fare',n:3},{t:'Save ₦50,000',ok:()=>CASH.n>=50000}]},
-  {id:'dispatch',n:'Dispatch rider',e:'📦',now:1,d:'Carry packages across Lagos with OYA WORK on your phone. Walk, okada, bus: anything goes.',
-    steps:[{t:'Open OYA WORK on your phone and take a job',ok:()=>!!JOB.state},{t:'Finish 3 deliveries',ev:'delivery',n:3},{t:'Save ₦50,000',ok:()=>CASH.n>=50000}]},
+    steps:[{t:'Ride your okada',ok:()=>mode==='drive'&&drive.v===myCar,go:()=>({x:myCar.x,z:myCar.z,name:'Your okada'})},
+      {t:'Carry 3 passengers',ev:'fare',n:3},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
+  {id:'dispatch',n:'Dispatch rider',e:'📦',now:1,d:'Take jobs in Deliveries on your phone and carry packages across Lagos.',
+    steps:[{t:'Take a job: Deliveries on your phone',ok:()=>!!JOB.state},{t:'Finish 3 deliveries',ev:'delivery',n:3},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
   {id:'water',n:'Pure water hawker',e:'💧',now:1,d:'Buy a bag of pure water at a kiosk (₦1,500) and sell the sachets to people on the street (₦500 each).',
     start:()=>{ const h=homeXZ(), k=KIOSK_NEAR(h.x,h.z); if(!k) return null; const f=kioskFront(k); return {x:f.x,z:f.z,ry:Math.atan2(k.x-f.x,k.z-f.z)}; },
-    steps:[{t:'Buy a bag of pure water at a kiosk (₦1,500)',ev:'water_bag',n:1,go:()=>{ const k=KIOSK_NEAR(player.x,player.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }},
-      {t:'Sell 20 sachets to people (₦500 each)',ev:'sachet',n:20},{t:'Save ₦50,000',ok:()=>CASH.n>=50000}]},
+    steps:[{t:'Buy a bag of pure water (₦1,500)',ev:'water_bag',n:1,go:()=>{ const k=KIOSK_NEAR(player.x,player.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }},
+      {t:'Sell 20 sachets (₦500 each)',ev:'sachet',n:20},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
   {id:'farmer',n:'Farmer',e:'🌽',now:1,d:'Collect your free farm at the Farm Settlement by the lagoon: plant, water, harvest, then sell.',
     start:()=>FARM&&FARM.pos?{...FARM.pos(),ry:0}:null,
     steps:[{t:'Collect your free farm from the farm officer',ok:()=>!!(FARM&&FARM.claimed()),go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Farm Settlement'}:null},
       {t:'Plant, water and harvest a crop',ev:'farm_harvest',n:1},{t:'Sell your produce (market buyer, pickup or the gate)',ev:'farm_sell',n:1}]},
   {id:'agbero',n:'Park boy (agbero)',e:'🦺',now:0,d:'Join the motor park union (₦50,000, play online) and collect tickets from the danfos.',
     start:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,ry:0}:null,
-    steps:[{t:'Save ₦50,000 for the union dues (hustle first)',ok:()=>CASH.n>=50000||!!(UNION&&UNION.member())},
+    steps:[{t:'Save ₦50,000 to join the union',save:50000,ok:()=>CASH.n>=50000||!!(UNION&&UNION.member())},
       {t:'Join the union at Mushin Motor Park (play online)',ok:()=>!!(UNION&&UNION.member()),go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null},
       {t:'Collect 5 tickets from danfos',ev:'ticket',n:5}]},
   {id:'police',n:'Police officer',e:'👮🏾',now:0,d:'Join the force at Mushin police station (play online, no stars), go on duty and arrest wanted people.',
     start:()=>{ const q=policeDesk(); return {x:q.x,z:q.z,ry:q.ry||0}; },
     steps:[{t:'Join the force at a police desk and go on duty (play online)',ok:()=>!!(POLICE&&POLICE.duty&&POLICE.duty()),go:()=>policeDesk()},
-      {t:'Patrol on duty for 10 minutes',ok:()=>HUS.duty>=600},{t:'Patrol on duty for 30 minutes',ok:()=>HUS.duty>=1800}]},
+      {t:'Patrol on duty for 10 minutes',ok:()=>HUS.duty>=600,go:offDuty},{t:'Patrol on duty for 30 minutes',ok:()=>HUS.duty>=1800,go:offDuty}]},
   {id:'boss',n:'Business owner',e:'🏪',now:0,d:'Save up and buy a buka, a barbing salon or a POS stand (play online). Customers pay you, even when you are away.',
-    steps:[{t:'Save ₦600,000 (hustle first: okada, dispatch, pure water…)',ok:()=>CASH.n>=600000||ownBiz()},{t:'Buy a buka, barbing salon or POS stand (play online)',ok:ownBiz},
-      {t:'Run your business for 30 minutes',ok:()=>HUS.biz>=1800}]},
+    steps:[{t:'Save ₦600,000 to buy a business',save:600000,ok:()=>CASH.n>=600000||ownBiz()},{t:'Buy a buka, barbing salon or POS stand (play online)',ok:ownBiz,go:bizFree},
+      {t:'Run your business for 30 minutes',ok:()=>HUS.biz>=1800,go:bizSpot}]},
   {id:'seller',n:'Cannabis seller',e:'🎒',now:0,d:'The most expensive and most illegal work in Lagos. Buy from farmers who grow in secret, carry it in your side bag, deliver to big clients.',
-    steps:[{t:'Save ₦50,000,000 for the side bag and client book',ok:()=>CASH.n>=5e7||!!(GOLDS&&GOLDS.joined()),how:'Hustle first, any work. This one is for people with money.'},{t:'Buy the side bag: My Job on your phone (play online)',ok:()=>!!(GOLDS&&GOLDS.joined()),how:'Open My Job on your phone and buy the side bag and the client book.'},
+    steps:[{t:'Save ₦50,000,000 for the side bag',save:5e7,ok:()=>CASH.n>=5e7||!!(GOLDS&&GOLDS.joined()),how:'Hustle first, any work. This one is for people with money.'},{t:'Buy the side bag: My Job on your phone (play online)',ok:()=>!!(GOLDS&&GOLDS.joined()),how:'Open My Job on your phone and buy the side bag and the client book.'},
       {t:'Take a bag from a farmer’s hidden place',ev:'gold_buy',n:1,go:()=>GOLDS&&GOLDS.buySpot()},{t:'Deliver 3 bags to clients',ev:'gold_sale',n:3,go:()=>GOLDS&&(GOLDS.sellSpot()||GOLDS.buySpot())}]}];
-const HUS={duty:0,biz:0,t:0,shown:'',first:false,open:false};
+const HUS={duty:0,biz:0,t:0,first:false,open:false};
 // the nearest place to join the police and go on duty: the station's front desk or a checkpoint's police post
 function policeDesk(){ const f=mode==='drive'&&drive.v?drive.v:player, L=[{x:STATION.front.x,z:STATION.front.z,ry:STATION.front.ry,name:'Mushin Police Station'},...CPB.list.map(r=>({x:r.x,z:r.z,ry:r.ry,name:'Police post · '+r.name}))];
   let b=L[0], bd=1e18; for(const q of L){ const d=(q.x-f.x)**2+(q.z-f.z)**2; if(d<bd){ bd=d; b=q; } } return b; }
@@ -13791,7 +13796,7 @@ const wkRanks=P=>P.id==='police'?POL_R:P.r||JOB_RANK[P.id]||[];
 const wkOut=id=>{ const o=WKR.me&&WKR.me.out[id]; return o&&o.until>Date.now()?o:null; };
 const wkLeft=ms=>ms>864e5*1.5?`${Math.round(ms/864e5)} days`:ms>54e5?`${Math.round(ms/36e5)} hours`:`${Math.max(1,Math.round(ms/6e4))} minutes`;
 function wkOn(m){
-  if(m.t==='wkme'){ WKR.me=m.m; let ch=false; for(const [k,c] of Object.entries(m.m.caps)) if(LIFE.jp&&LIFE.jp[k]>c){ LIFE.jp[k]=c; ch=true; } if(LIFE.job&&wkOut(LIFE.job)){ LIFE.job=''; LIFE.tk=0; LIFE.tkn=0; ch=true; } if(ch){ lifeSave(true); hustleHUD(true); } if(PH) PH.event('ranks'); return; }
+  if(m.t==='wkme'){ WKR.me=m.m; let ch=false; for(const [k,c] of Object.entries(m.m.caps)) if(LIFE.jp&&LIFE.jp[k]>c){ LIFE.jp[k]=c; ch=true; } if(LIFE.job&&wkOut(LIFE.job)){ LIFE.job=''; LIFE.tk=0; LIFE.tkn=0; ch=true; } if(ch){ lifeSave(true); } if(PH) PH.event('ranks'); return; }
   if(m.t==='wkls'){ WKR.ls[m.p]={staff:m.staff,left:m.left}; if(PH) PH.event('ranks'); return; }
   if(m.t==='wknew'){ if(ON&&m.n===ON.myName){ bigMsg('YOU ARE THE BOSS 👑','ok',m.title); if(PH) PH.event('sms',{id:'work',n:'Work Ranks',c:'#5b21b6',e:'👑',x:`${m.e} You are now ${m.title}! Take your boss pay every day you work: open Work Ranks. Keep working, or the seat goes to somebody else on Monday.`}); }
     else toast(`👑 ${m.n} is the new ${m.title}. Lagos, greet the boss!`,5); return; }
@@ -13823,8 +13828,8 @@ const stepOf=()=>{ const J=myJob(); if(!J) return null; return LIFE.tk<J.steps.l
 // ---- every day has work. Once your first tasks are done, your hustle sets today's target (the line at the top, the arrow
 // pointing where the work is; harder as you rise). Done: a bonus, and the line shows the next big thing in your life. A new
 // day, a new target. Your oga texts you in the morning, and again if you never start by noon.
-const DAY_WORK={okada:r=>({t:`Today: carry ${4+2*r} passengers (stop by people who wave)`,ev:'fare',n:4+2*r}),
-  dispatch:r=>({t:`Today: ${2+r} deliveries · OYA WORK on your phone`,ev:'delivery',n:2+r}),
+const DAY_WORK={okada:r=>({t:`Today: carry ${4+2*r} passengers`,ev:'fare',n:4+2*r}),
+  dispatch:r=>({t:`Today: finish ${2+r} deliveries`,ev:'delivery',n:2+r}),
   water:r=>({t:`Today: sell ${15+5*r} sachets of pure water`,ev:'sachet',n:15+5*r}),
   farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null}),
   agbero:r=>({t:`Today: collect ${4+r} tickets from danfos`,ev:'ticket',n:4+r,go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null}),
@@ -13936,42 +13941,90 @@ function lifeGoal(){ const h=homeNow(), r=RENT_OPTS[0][1];
   const J=myJob(), rk=J?jobRank(J.id):0, nx=J&&J.id!=='police'&&rk<JOB_PTS.length-1?JOB_PTS[rk+1]:null, wk=weekend()?`${weekDay()} 😎 no work`:'Work done for today ✅';
   if(nx!=null) return {t:`${wk} · next rank ${jobTitle(J.id,rk+1)} at ${nx} points (${Math.floor(jobPts(J.id))} now)`,go:null};
   return {t:`${wk} · you don make am. Chill, find love 💕, buy a motor`,go:null}; }
-function JOBEV(k,n=1){ const P=JOB_EVP[k]; if(P) jobPoint(P[0],P[1]*(n|0||1)); const S=stepOf(); if(!S||S.ev!==k) return; LIFE.tkn=Math.min(1e5,(LIFE.tkn|0)+(n|0||1)); hustleCheck(); hustleHUD(); }
+function JOBEV(k,n=1){ const P=JOB_EVP[k]; if(P) jobPoint(P[0],P[1]*(n|0||1)); const S=stepOf(); if(!S||S.ev!==k) return; LIFE.tkn=Math.min(1e5,(LIFE.tkn|0)+(n|0||1)); hustleCheck(); }
 function hustleCheck(){ const J=myJob(), S=stepOf(); if(!J||!S) return; const done=S.ok?S.ok():(LIFE.tkn|0)>=S.n; if(!done) return;
   if(S.day){ const b=DAY_BONUS(jobRank(J.id)); LIFE.dd=gameDay(); LIFE.tkn=0; LIFE.miss=0; addCash(b); cashHUD(); credAdd('daywork',60,true); lifeSave(true);
     bigMsg('WORK DONE ✅','rankup',`Bonus ${naira(b)}`); toast(`✅ Today's work done! Bonus ${naira(b)}. ${lifeGoal().t}`,6);
-    if(PH) PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`Well done today. Bonus ${naira(b)} don enter. Tomorrow we go again.`}); hustleHUD(true); return; }
+    if(PH) PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`Well done today. Bonus ${naira(b)} don enter. Tomorrow we go again.`}); return; }
   LIFE.tk++; LIFE.tkn=0; lifeSave(true); const N=stepOf(); if(N) credAdd('task',40,false); else credAdd('jobdone',150,true);
-  if(N){ toast(`✅ Task done! Next: ${N.t}`,4.5); hustleGo(N,false); }
+  if(N){ toast(`✅ Task done! Next: ${N.t}`,3); hustleGo(N); }
   else toast(mpick([`🎉 You don settle as ${J.n.toLowerCase()}! Keep the money coming: rent a better place, then buy back your flat.`,`🎉 Correct ${J.n.toLowerCase()}! Lagos dey see you now. Save, rent a room, buy back your flat.`]),7);
-  hustleHUD(true); }
+  }
 // show the way to where a task happens
 // where a task happens (the step's own place, or the usual place for that kind of work) and how to do it
 function stepPlace(S){ if(!S) return null; const g=S.go&&S.go(); if(g) return g; const f=mode==='drive'&&drive.v?drive.v:player;
-  if(S.ev==='fare'){ const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),f.x,f.z); return st&&{x:st.x,z:st.z,name:'Bus stop · people wait here'}; }
+  if(S.ev==='fare'){ if(mode!=='drive'&&myCar) return {x:myCar.x,z:myCar.z,name:'Your okada'}; const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),f.x,f.z); return st&&{x:st.x,z:st.z,name:'Bus stop · people wait here'}; }
   if(S.ev==='sachet'){ if(LIFE.hk>0) return null; const k=KIOSK_NEAR(f.x,f.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }
   if(S.ev==='farm_harvest'||S.ev==='farm_sell') return FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null;
   if(S.ev==='ticket') return SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null;
-  if(/okada/i.test(S.t)&&myCar) return {x:myCar.x,z:myCar.z,name:'Your okada'};
+  if(/okada/i.test(S.t)&&myCar&&!S.save) return {x:myCar.x,z:myCar.z,name:'Your okada'};
   return null; }
-const STEP_HOW={fare:'Ride your okada along the road. People by the road wave you down: stop by them, they climb on, drop them where they say.',delivery:'Open OYA WORK on your phone, take a job, go pick the package and carry it to the address. Any way you like: walk, okada, bus.',
+const STEP_HOW={fare:'Ride your okada along the road. People by the road wave you down: stop by them, they climb on, drop them where they say.',delivery:'Open Deliveries on your phone, take a job, pick the package and carry it to the address. Walk, okada or bus: any way you like.',
   sachet:'Walk up to people on the street and press E to sell a sachet (₦500). When the bag finishes, buy another at a kiosk (₦1,500).',water_bag:'Walk to the kiosk and press E: a bag of 20 sachets is ₦300.',
   farm_harvest:'At your farm: press E on a bed to plant seeds, water it, come back when it is ready and harvest.',gold_buy:'Farmers leave bags in hidden places in the bush. My Job on your phone shows who is selling. Go there and look in the hiding hole.',gold_sale:'Take an order in My Job on your phone, go to the client before the time finishes and hand over the bags.',
   farm_sell:'Sell at the market buyer by the farm gate, or wait for a pickup. The gate also buys.',
   ticket:'Stand at a bus stop or the park loading bays and stop the danfos: press E to collect the ticket money.'};
-function hustleGo(S,say=true){ const g=S&&S.go&&S.go(); if(g&&mode!=='interior'){ mapView.setDest(g.x,g.z,{name:g.name||'Your task',x:g.x,z:g.z,work:true}); if(say) toast(`Your map don show the way to ${g.name||'your task'}.`,2.6); } }
-// the line on the screen: what to do now
-function hustleHUD(force=false){ const e=$('#task'); if(!e) return; const J=myJob(), S=stepOf();
-  const t=!J?'Pick your hustle: tap here':S?`${S.t}${S.n?` (${Math.min(LIFE.tkn|0,S.n)}/${S.n})`:''}`:lifeGoal().t; if(!force&&t===HUS.shown) return; const was=HUS.shown; HUS.shown=t;
-  e.hidden=!t||!started; $('#taskE').textContent=J?J.e:'💼'; $('#taskT').textContent=t; if(was&&was!==t){ e.classList.remove('new'); void e.offsetWidth; e.classList.add('new'); } }
+function hustleGo(S){ const g=S&&S.go&&S.go(); if(g&&mode!=='interior'){ mapView.setDest(g.x,g.z,{name:g.name||'Your task',x:g.x,z:g.z,work:true}); } }
+/* ================= what to do now =================
+   One plain sentence for this moment, for the card at the top (src/guide.js), for My Job and the phone's home screen.
+   {id, ic, tag, t, m: how far or how long, n/of: the bar, btn/act: what a tap does, pt: the button the hand shows}.
+   {E} is the yellow button, [E] the key. ph: the phone asks (it is open, so say what comes after it). */
+const GP=(k,sel,say)=>({k,sel,say}), farTo=g=>{ const f=mode==='drive'&&drive.v?drive.v:player; return Math.hypot(g.x-f.x,g.z-f.z); }, farTxt=d=>d>=1000?(d/1000).toFixed(1)+' km':Math.max(5,Math.round(d/5)*5)+' m';
+const EKEY=()=>touchUI?'Tap {E}':'Press [E]', EPT=k=>GP(k,'#prompt',touchUI?'Tap here':'Press E'), GUNIT={fare:'passengers',delivery:'deliveries',sachet:'sachets',ticket:'tickets',gold_sale:'bags'};
+const wayWord=()=>mapView.dest?isWork(mapView.dest.place)?'Follow the green line':'Follow the red line':'Go';
+// (the button under the card only counts when it is the right one: Mama Put may stand beside your okada)
+const promptIs=re=>{ const t=$('#prompt').hidden?'':$('#promptTxt').textContent; return t&&re&&re.test(t)?t:''; };
+const GOAL_RE={ride:/okada/i,kiosk:/kiosk/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
+function goalPlace(g,to,k='go',ph=false){ if(!g) return null; const d=farTo(g), pr=ph?'':promptIs(GOAL_RE[k]), set=mapView.dest&&Math.hypot(mapView.dest.x-g.x,mapView.dest.z-g.z)<25;
+  if(d<8&&pr) return {t:`${EKEY()}: ${pr}`,pt:EPT(k)};
+  if(d<8&&ph) return {t:k==='ride'?'Ride your okada':`Go ${to}`,m:farTxt(d)};
+  return {t:`${set?'Follow the green line':'Go'} ${to}`,m:farTxt(d),...(set?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
+// carrying people: on your okada, or any car that takes passengers
+function goalFare(ph){ const v=mode==='drive'&&!drive.ride?drive.v:null;
+  if(!v||!FARE_V[v.type]||v.type==='police') return v?{t:'This one takes no passengers. Use your okada'}:myCar?goalPlace({x:myCar.x,z:myCar.z,name:'Your okada'},'to your okada','ride',ph):{t:'Get a ride that carries people'};
+  const sp=Math.abs(drive.speed); let w=null, bd=1e9; for(const p of peds){ const board=p.state==='board'&&p.fare&&p.bv===v; if(!board&&!wantsRide(p)) continue; const d=Math.hypot(p.x-v.x,p.z-v.z); if(board&&d<16) return {t:'Wait. They are climbing on'}; if(d<bd){ bd=d; w=p; } }
+  if(w&&bd<16) return sp>2?{t:'Stop here! They want to ride',pt:touchUI&&drvPedals()?GP('brake','#tRev','Hold to stop'):null}:{t:'Wait. They are climbing on'};
+  if(w) return {t:'Somebody is waving! Stop beside them',m:farTxt(bd)};
+  if(sp<1) return {t:touchUI?(drvPedals()?'Hold {GAS} to go':'Push the left side up to go'):'Hold [W] to go',pt:touchUI&&drvPedals()?GP('gas','#tGas','Hold to go'):null};
+  return {t:'Ride along the road. Look for people waving'}; }
+function goalDelivery(ph){ const open=()=>{ if(!PHONE.open) openPhone(); if(PHONE.open&&PH) PH.openTo('work'); };
+  if(ph) return {t:'Take a delivery job',btn:'OPEN DELIVERIES',act:open};
+  if(mode==='interior') return {t:'Go outside to take a job'};
+  if(mode==='drive'&&!drive.ride) return {t:`Stop and come down, then open your phone`};
+  if(PHONE.open){ const a=PH&&PH.app(); return a==='work'?{t:'Choose one job',pt:GP('take','#phBody .ph-row','Choose a job')}:{t:'Tap OPEN DELIVERIES',pt:a==='hustle'?GP('mjgo','.mj-go .gb','Tap here'):a?null:GP('dlv','.iph-home .nw .gb','Tap here')}; }
+  return {t:'Open your phone for a job',btn:'OPEN',act:open,pt:GP('phone','#phoneBtn',touchUI?'Tap your phone':'Click, or press P')}; }
+function goalSachet(ph){ if(!(LIFE.hk>0)){ const k=KIOSK_NEAR(player.x,player.z); return k?goalPlace({...kioskFront(k),name:'Kiosk · pure water'},'to the kiosk and buy water','kiosk',ph):null; }
+  if(mode==='drive') return {t:'Come down and sell to people'}; const pr=$('#prompt').hidden?'':$('#promptTxt').textContent; return /sell|water/i.test(pr)?{t:`${EKEY()} to sell`,pt:EPT('sell')}:{t:'Walk up to anybody on the street',m:`${LIFE.hk} left`}; }
+function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode==='enter') return null; const J=myJob(), inn=mode==='interior', f=mode==='drive'&&drive.v?drive.v:player;
+  if(!J) return inn?null:{id:'pick',ic:'flag',tag:'Start here',t:'Choose your work',btn:'CHOOSE',act:()=>{ closePhone(); hustleOpen(false); },pt:GP('pick','#task .go','Tap here'),stay:30};
+  if(!ph&&!inn&&starCount()>0&&!(POLICE&&POLICE.duty&&POLICE.duty())) return {id:'stars',ic:'shield',hot:true,tag:'Police want you',t:'Run and hide until the stars go',stay:14};
+  if(!inn&&FARE.trip){ const T=FARE.trip, d=Math.hypot(T.dest.rx-f.x,T.dest.rz-f.z), n=T.pax.length; return {id:'trip',ic:'person',tag:`${n} passenger${n>1?'s':''} · ${naira(T.each*n)}`,t:d<24?'Stop here to drop them':`Follow the green line to ${T.dest.name}`,m:farTxt(d),pt:d<24&&Math.abs(drive.speed)>1.2&&touchUI&&drvPedals()?GP('brake2','#tRev','Hold to stop'):null,btn:ph?'SHOW ME':'',act:()=>mapView.setDest(T.dest.rx,T.dest.rz,T.dest),stay:14}; }
+  if(!inn&&JOB.state){ const pick=JOB.state==='pick', k=pick?JOB.pick:JOB.drop, d=farTo(k), left=JOB.limit-JOB.t, near=d<(mode==='drive'?12:4); return {id:'job_'+JOB.state,ic:'box',hot:!pick&&left<=20,tag:pick?`Follow the green line · ${farTxt(d)}`:`Delivery · ${naira(JOB.pay)}`,m:pick?'':left>0?fmtClock(left):'Late!',t:near&&mode==='drive'?'Stop here':pick?`Go and pick up ${JOB.what}`:`Carry it to ${k.name}`,btn:ph?'SHOW ME':'',act:jobRoute,stay:14}; }
+  if(!ph&&RIDE.state&&!inn) return {id:'ride',ic:'car',tag:'Your ride',t:RIDE.state==='riding'?`Going to ${RIDE.dest?RIDE.dest.name:'your place'}`:'Your driver is coming. Wait here',quiet:true};
+  if(!ph&&!inn){ const N=LIFE.ease>=.9?['ease','wc','You need the toilet']:LIFE.eat>=.9?['eat','food','You are hungry. Go and eat']:LIFE.sleep>=.95?['sleep','bed','You are tired. Go and sleep']:LIFE.dirt>=1?['dirt','drop','You smell. Go and bath']:null;
+    if(N){ const T=WAY.tg||wayTarget(), pr=promptIs(GOAL_RE[N[0]]), d=T?farTo(T):0, on=T&&mapView.dest&&Math.hypot(mapView.dest.x-T.x,mapView.dest.z-T.z)<25; return {id:'body_'+N[0],ic:N[1],hot:true,tag:'Your body',t:T&&d<8&&pr?`${EKEY()}: ${pr}`:N[2],m:T?farTxt(d):'',pt:T&&d<8&&pr?EPT('body'):null,...(T&&!on?{btn:'SHOW WAY',act:()=>mapView.setDest(T.x,T.z,{name:T.t.split(' · ')[0],x:T.x,z:T.z})}:{})}; } }
+  if(!ph&&!inn&&mapView.dest&&!isWork(mapView.dest.place)){ const d=mapView.dest; return {id:'dest',ic:'map',tag:'Follow the red line',t:`To ${(d.place&&d.place.name)||'your place'}`,m:farTxt(farTo(d)),quiet:true,calm:true}; }
+  const S=stepOf(); if(!S){ const h=homeNow(), r=RENT_OPTS[0][1], G=lifeGoal(), g=!inn&&G.go&&G.go(), need=h==='tent'?r:h==='room'?FLAT_PRICE:0, wt=weekend()?`${weekDay()}: no work`:'Work is done for today';
+    if(!need) return {id:'free',ic:'flag',tag:wt,t:'Enjoy your money. More work tomorrow',quiet:true};
+    return {id:'life_'+h,ic:'home',tag:wt,t:CASH.n>=need?h==='tent'?`Rent a room, ${naira(r)} a day`:`Buy your own flat, ${naira(need)}`:`Save for ${h==='tent'?'a room':'your own flat'}`,n:Math.min(CASH.n,need),of:need,m:CASH.n>=need?'':`${nairaShort(CASH.n)} of ${nairaShort(need)}`,quiet:true,calm:true,...(g?{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name,x:g.x,z:g.z})}:{})}; }
+  const n=S.save?Math.min(CASH.n,S.save):S.n?Math.min(LIFE.tkn|0,S.n):0, of=S.save||S.n||0, B={id:`w_${J.id}_${S.day?'day':LIFE.tk}`,ic:PIN.iconFor(S.ev==='delivery'||J.id==='dispatch'?'package':S.ev==='sachet'||J.id==='water'?'water':J.id==='okada'?'okada':J.id==='farmer'?'farm':J.id==='police'?'officer':S.t),n,of,
+    tag:S.save?`Save ${nairaShort(S.save)}`:S.n>1?`${n} of ${S.n} ${GUNIT[S.ev]||''}`:S.day?`${J.n} · today`:`${J.n} · first tasks`,...(S.save?{m0:nairaShort(CASH.n)}:{})};
+  if(inn&&!ph) return {...B,t:'Your work is outside',quiet:true,calm:true};
+  const by=J.id==='water'?'sachet':S.ev||(S.save?{okada:'fare',water:'sachet'}[J.id]||'delivery':J.id==='dispatch'?'delivery':J.id==='okada'?'fare':J.id==='water'?'sachet':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
+  let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):by==='sachet'?goalSachet(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
+  if(!L){ const g=stepPlace(S), nm={farmer:'to your farm',agbero:'to the motor park',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
+  const o={...B,...L}; if(!o.m&&B.m0) o.m=B.m0; if(ph&&!o.btn) o.btn='SHOW ME'; return o; }
+// a tap on the card, or the big button in My Job: do it, or show it
+function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act(); else { const S=stepOf(), h=S&&stepPlace(S); if(h&&mode!=='interior'&&!mapView.dest) mapView.setDest(h.x,h.z,{name:h.name||S.t,x:h.x,z:h.z,work:true}); }
+  if(ph&&!/DELIVERIES/.test(g.btn||'')){ closePhone(); if(GD) GD.show(); } }
 // the morning text, and the nag if you never start work by noon
 function dayTexts(){ const J=myJob(), S=stepOf(), d=gameDay(), h=ENV.hour; if(J&&PH&&weekend()&&HUS.morn!==d&&h>=6&&h<12&&LIFE.tk>=J.steps.length){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`${weekDay()}: no work today. Rest, chop well, go see your babe. Monday we go again.`}); }
   if(!J||!S||!S.day||!PH) return;
-  if(HUS.morn!==d&&h>=6&&h<12){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`Good morning, ${weekDay()}! ${S.t}. Bonus ${naira(DAY_BONUS(jobRank(J.id)))} when you finish. Skip it and your oga go query you. Follow the yellow arrow.`}); }
-  if(!HUS.nag&&h>=12&&h<20&&!(LIFE.tkn>0)&&!(S.ok&&(HUS.dd>0||HUS.bd>0))){ HUS.nag=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:mpick(['Where you dey? Work dey wait o. No money for sleeping.','Afternoon don reach and you never start? Oya move!','Lagos no dey wait for anybody. Go hustle!'])}); toast(`💼 ${S.t}. Follow the yellow arrow.`,4); } }
+  if(HUS.morn!==d&&h>=6&&h<12){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`Good morning, ${weekDay()}! ${S.t}. Bonus ${naira(DAY_BONUS(jobRank(J.id)))} when you finish. Skip it and your oga go query you.`,nb:1}); }
+  if(!HUS.nag&&h>=12&&h<20&&!(LIFE.tkn>0)&&!(S.ok&&(HUS.dd>0||HUS.bd>0))){ HUS.nag=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:mpick(['Where you dey? Work dey wait o. No money for sleeping.','Afternoon don reach and you never start? Oya move!','Lagos no dey wait for anybody. Go hustle!']),nb:1}); } }
 function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.duty+=dt; if(ownBiz()){ HUS.biz+=dt; HUS.bp=(HUS.bp||0)+dt; if(HUS.bp>=60){ HUS.bp=0; jobPoint('boss',1); } }
   if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.dd=(HUS.dd||0)+dt; if(ownBiz()) HUS.bd=(HUS.bd||0)+dt;
-  if((HUS.t-=dt)>0) return; HUS.t=.5; hustleCheck(); hustleHUD(); ogaTick(); dayTexts(); }
+  if((HUS.t-=dt)>0) return; HUS.t=.5; hustleCheck(); ogaTick(); dayTexts(); }
 // ---- choosing: the cards, then the story
 // what each hustle pays, what you need and how hard it is (the numbers are the game's own: fares, sachets, the park's ticket, the police reward)
 const HUS_INFO={
@@ -14011,7 +14064,7 @@ function hustleOpen(first=false){ const box=$('#hus'), L=$('#husList'); HUS.open
 function hustleClose(){ $('#hus').hidden=true; $('#story').hidden=true; HUS.open=false; NOMOVE=false; if(!touchUI&&started){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} } }
 function hustlePick(J){ { const o=wkOut(J.id); if(o) return toast(`📦 ${o.by} sacked you from this work. Come back in ${wkLeft(o.until-Date.now())}, or pick another one.`,5); } $('#hus').hidden=true; const fresh=HUS.first&&!LIFE.job; LIFE.job=J.id; LIFE.tk=0; LIFE.tkn=0; HUS.duty=0; HUS.biz=0;
   if(fresh) startFresh(J);
-  lifeSave(true); hustleHUD(true);
+  lifeSave(true);
   const f=isF(), S=J.steps[0];
   $('#stT').textContent=fresh?'NOTHING FOR YOUR NAME':`YOU BE ${J.n.toUpperCase()} NOW`;
   $('#stX').textContent=fresh?(f?`No house, no motor, no connection. Na only ${naira(CASH.n)} and torn clothes you get. Your aunty paid one week rent for a small room (face-me-I-face-you); after that na ${naira(RENT_OPTS[2][1])} every week to Landlord Baba Kunle. No pay, and after 2 days' notice he go throw your load out to the bridge. Hustle from scratch and become a real woman.`
@@ -14019,33 +14072,30 @@ function hustlePick(J){ { const o=wkOut(J.id); if(o) return toast(`📦 ${o.by} 
     :`Your new hustle: ${J.d}`;
   $('#stJob').textContent=`${J.e} ${J.n}`; $('#stTask').textContent=`First task: ${S.t}`; $('#story').hidden=false; }
 $('#stGo').addEventListener('click',()=>{ hustleClose(); const S=stepOf(); if(S) hustleGo(S); });
-$('#husLater').addEventListener('click',()=>{ const had=!!LIFE.job; hustleClose(); if(!had) toast('Pick your hustle anytime: MY HUSTLE on your phone.',3.5); });
-// tap the line at the top: the map shows the way there (green route) and a toast tells you how; tap again for the Hustle app
-$('#task').addEventListener('click',()=>{ if(!LIFE.job){ hustleOpen(false); return; } const S=stepOf(), G=S?null:lifeGoal(), g=S?stepPlace(S):(G&&G.go&&G.go()), how=S&&(S.how||STEP_HOW[S.ev]);
-  if(g&&mode!=='interior'&&!(HUS.tapT&&T0-HUS.tapT<4)){ HUS.tapT=T0; mapView.setDest(g.x,g.z,{name:g.name||(S?S.t:G.t),x:g.x,z:g.z,work:true}); toast(`📍 ${g.name}: follow the green line on the road.${how?' '+how:''} (Tap again for My Hustle)`,how?8:4); return; }
-  if(how&&!(HUS.tapT&&T0-HUS.tapT<4)){ HUS.tapT=T0; toast(`${S.t}: ${how} (Tap again for My Hustle)`,8); return; }
-  HUS.tapT=0; openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('hustle'); });
+$('#husLater').addEventListener('click',()=>{ const had=!!LIFE.job; hustleClose(); if(!had) toast('Choose your work anytime: My Job on your phone.',3.5); });
 // the first time you play: you start where your job is (so a crowd of new players is spread over Lagos), women in their room
 function startFresh(J){ if(isF()&&ROOMLET&&(homeNow()==='tent'||rentedNow())){ LIFE.home='room'; LIFE.rent=Math.max(LIFE.rent,7*DAY_S); LIFE.rented=Math.max(1,LIFE.rented); LIFE.ntc=0; lifePlaces(); }
   let p=J.start?J.start():null; if(!p&&isF()&&ROOMLET) p={...ROOMLET.out};
   if(p&&mode==='walk'){ for(let i=0;i<14;i++){ const a=Math.random()*Math.PI*2, r=i?1+Math.random()*3:0, x=p.x+Math.cos(a)*r, z=p.z+Math.sin(a)*r; if(onLand(x,z,.3)&&!resolveCircle({x,z},.35)){ p={...p,x,z}; break; } }
     fadeSwap(()=>{ player.x=p.x; player.z=p.z; player.y=groundY(p.x,p.z); player.yaw=p.ry||0; camState.yaw=player.yaw; rig.root.position.set(player.x,player.y,player.z); }); }
   LIFE_SYNC.intro=1; }
-// MY HUSTLE on your phone
-function hustleApp(){ const J=myJob(), rows=[];
-  if(!J) return {title:'My Hustle',sections:[{rows:[{name:'You never pick your hustle',sub:'Okada, dispatch, pure water, farm, park union, police, business or seller',btn:'PICK',act:()=>{ closePhone(); hustleOpen(false); }}]}]};
-  J.steps.forEach((S,i)=>{ const now=i===LIFE.tk, how=STEP_HOW[S.ev]||'', g=now&&stepPlace(S); rows.push({name:`${i<LIFE.tk?'✅':now?'👉':'⬜'} ${S.t}`,sub:now?`${S.n?`${Math.min(LIFE.tkn|0,S.n)} of ${S.n} · `:''}${how||'Now'}`:i<LIFE.tk?'Done':'Later',warn:now,btn:g?'SHOW WAY':now&&how?'HOW':null,act:()=>{ if(g){ mapView.setDest(g.x,g.z,{name:g.name||S.t,x:g.x,z:g.z,work:true}); closePhone(); toast(`📍 ${g.name}: follow the green line.${how?' '+how:''}`,how?8:4); } else toast(`${S.t}: ${how}`,8); }}); });
-  const r=jobRank(J.id), nx=J.id!=='police'&&r<JOB_PTS.length-1?JOB_PTS[r+1]:null, og=ogaHere();
-  const rank=[{name:`${r>=3?'👑':'⭐'} ${jobTitle(J.id)}`,sub:J.id==='police'?'Police ranks go up with arrests (the force keeps the book)':`Pay +${Math.round((JOB_PAY[r]-1)*100)}%${OGA_PAY[r]?` · settlement ${naira(OGA_PAY[r])} every day`:''}`},
-    ...(nx!=null?[{name:`Next: ${jobTitle(J.id,r+1)}`,sub:`${Math.floor(jobPts(J.id))} of ${nx} points · from ${JOB_HOW[J.id]}${r+1>=3?' · then you are an oga':''}`}]:[]),
-    ...(og?[{name:og.me?(r>=3?'👑 You be the oga for this area':'No oga around: rise and become one'):`👑 Oga for this area: ${og.n}`,sub:og.me?(r>=3?'Players of your hustle near you pay you settlement from their work':'Nobody of your hustle near you has a higher rank'):r>=3?`${jobTitle(J.id,og.r)} · a bigger oga than you (ogas pay nobody)`:`${jobTitle(J.id,og.r)} · takes ${r>=2?5:10}% of your work pay while you work near am. Rise to oga and you pay nobody`}]:[])];
-  const D=LIFE.tk>=J.steps.length?stepOf():null, today=J.id==='seller'?(GOLDS?GOLDS.rows():[]):LIFE.tk>=J.steps.length?[{h:'Today',rows:[D?{name:`👉 ${D.t}`,sub:`${D.n?`${Math.min(LIFE.tkn|0,D.n)} of ${D.n} · `:''}bonus ${naira(DAY_BONUS(jobRank(J.id)))} when you finish${STEP_HOW[D.ev]?' · '+STEP_HOW[D.ev]:''}`,warn:true,btn:stepPlace(D)?'SHOW WAY':null,act:()=>{ const g=stepPlace(D); if(g){ mapView.setDest(g.x,g.z,{name:g.name||D.t,x:g.x,z:g.z,work:true}); closePhone(); toast(`📍 ${g.name}: follow the green line.`,4); } }}:{name:'✅ Work done for today',sub:lifeGoal().t}]}]:[];
-  return {title:'My Hustle',sections:[{h:`${J.e} ${J.n}`,rows:[{name:J.d,sub:LIFE.tk>=J.steps.length?'First tasks done. Every day: today\'s target, then your bonus.':`Task ${LIFE.tk+1} of ${J.steps.length}`}]},...today,{h:'Your rank in this hustle',rows:rank},...(BOSS_T[J.id]&&WKR.me?[{h:'The boss',rows:[{name:`👑 ${(WKR.me.places.find(q=>q.id===J.id)||{}).b||'The seat is empty'}`,sub:`${BOSS_T[J.id]} · staff and ranks`,btn:'SEE',act:()=>setTimeout(()=>PH&&PH.openTo('ranks',J.id),70)}]}]:[]),{h:'First tasks',rows},
-    {rows:[{name:'Change your hustle',sub:'Your tasks start again',btn:'CHANGE',act:()=>{ closePhone(); hustleOpen(false); }}]}]}; }
+// My Job on your phone: what to do now with one big button, how the work goes in three pictures, your tasks, your rank
+const JOB_STEPS={okada:[['key','Ride your okada'],['person','Stop beside people who wave'],['cash','Drop them and get paid']],dispatch:[['phone','Take a job in Deliveries'],['box','Pick up the package'],['cash','Drop it and get paid']],
+  water:[['bag','Buy a bag at a kiosk'],['person','Walk up to people'],['cash','Sell each one for ₦500']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
+  agbero:[['bus','Join the park union'],['walk','Stop the danfos'],['cash','Collect the ticket money']],police:[['shield','Join at a police desk'],['walk','Patrol the streets'],['cash','Arrest wanted people']],
+  boss:[['cash','Save your money'],['door','Buy a buka or a shop'],['person','Customers pay you']],seller:[['bag','Buy the side bag'],['leaf','Take from a farmer'],['cash','Deliver to clients']]};
+function hustleApp(){ const J=myJob(), pick={name:J?'Change your work':'Choose your work',sub:J?'Your tasks start again':'Okada, delivery, pure water, farm and more',btn:J?'CHANGE':'CHOOSE',act:()=>{ closePhone(); hustleOpen(false); }};
+  if(!J) return {pick};
+  const now=LIFE.tk, day=now>=J.steps.length, D=day?dayStep():null, r=jobRank(J.id), pol=J.id==='police', nx=!pol&&r<JOB_PTS.length-1?JOB_PTS[r+1]:null, og=ogaHere(), pts=Math.floor(jobPts(J.id));
+  const tasks=day?[]:J.steps.map((S,i)=>({t:S.t,done:i<now,now:i===now,sub:i===now&&(S.n>1||S.save)?S.save?`${naira(Math.min(CASH.n,S.save))} of ${naira(S.save)}`:`${Math.min(LIFE.tkn|0,S.n)} of ${S.n}`:''}));
+  const today=J.id==='seller'?(GOLDS?GOLDS.rows():[]):[], B=BOSS_T[J.id]&&WKR.me?WKR.me.places.find(q=>q.id===J.id)||{}:null;
+  const rows=[...(og?[{name:og.me?r>=3?'You are the oga of this area':'No oga here yet':`Oga of this area: ${og.n}`,sub:og.me?r>=3?'Players of your work near you pay you settlement':'Rise and take the place':r>=3?'A bigger oga than you':`Takes ${r>=2?5:10}% of your pay near you`}]:[]),...(B?[{name:`Boss: ${B.b||'the seat is empty'}`,sub:'See the staff and the ranks',btn:'SEE',act:()=>setTimeout(()=>PH&&PH.openTo('ranks',J.id),70)}]:[])];
+  return {job:J.n,e:J.e,d:J.d,img:HUS_IMG(J.id,'_s'),how:JOB_STEPS[J.id].map(([k,t])=>({svg:PIN.iconSvg(k),t})),tasks,day,done:day&&!D,today,bonus:D?naira(DAY_BONUS(r)):'',
+    rank:{n:jobTitle(J.id),pay:Math.round((JOB_PAY[r]-1)*100),next:nx!=null?jobTitle(J.id,r+1):'',pts,of:nx||0,from:nx!=null?JOB_PTS[r]:0,by:JOB_HOW[J.id],pol,set:OGA_PAY[r]?naira(OGA_PAY[r]):''},rows,pick}; }
 // coming back: where you are and what to do now
-function welcomeBack(){ const S=stepOf(), J=myJob(), back=RESUME&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<40;
+function welcomeBack(){ const back=RESUME&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<40;
   const where=back?`You dey ${locationName()}, where you stop.`:LEFT_WANTED?'Police been dey find you when you comot, so you sleep for house (and dem know your face better now).':`You wake up for ${homeNow()==='tent'?'your tent under the '+(LIFEC?LIFEC.fo.name:'bridge'):homeNow()==='room'?'your room':'your house'}.`;
-  toast(`Welcome back! ${where} ${J?(S?`${J.e} Next: ${S.t}. Follow the yellow marker.`:`${J.e} ${jobTitle(J.id)}: keep the money coming.`):'Pick your hustle: tap the line at the top.'}`,7); }
+  toast(`Welcome back! ${where}`,4); }
 
 /* ================= the yellow arrow: where to go now =================
    A new player always sees where the next thing is: a yellow arrow standing over the place, and a marker on the screen
@@ -14066,6 +14116,7 @@ function wayTarget(){ const T=wayTarget0(); if(!T||mode==='interior') return T; 
 function wayTarget0(){ if(!started||busy||mode==='interior'||mode==='enter'||JAIL.left>0||FIGHT.dead) return null;
   const f=mode==='drive'&&drive.v?drive.v:player, x=f.x, z=f.z;
   if(FARM&&(FARM.inYard()||FARM.nearSettlement())) return null;   // the farm has its own arrows
+  if((FARE.trip||JOB.state)&&mapView.dest){ const d=mapView.dest; return {x:d.x,z:d.z,y:3.2,t:(d.place&&d.place.name)||'Where you are going'}; }
   if(LIFE.ease>=.9){ const q=nearestOf(toiletSpots(),x,z); if(q) return {...q,y:3}; }
   if(LIFE.eat>=.9){ const L=foodSpots().concat(MAMAPUT.map(m=>({...m,t:'Mama Put · ₦1,000'}))); if(CASH.n<1000||CASH.n<BROKE&&!(LIFE.ffd===gameDay())) for(const F of FFOOD) if(LIFE.ffd!==gameDay()) L.push({x:F.x,z:F.z,t:F.kind==='church'?'Church · free food':'Mosque · free food'}); const q=nearestOf(CASH.n<1000?L.filter(q=>/free/.test(q.t)):L,x,z)||nearestOf(L,x,z); if(q) return {...q,y:3}; }
   if(LIFE.sleep>=.95){ const h=homeSpot(); return {x:h.x,z:h.z,y:3,t:homeNow()==='tent'?'Your tent · sleep':'Home · sleep'}; }
@@ -15760,7 +15811,7 @@ eb.addEventListener('click',()=>{ portraitDone(); stageDone(); makeMe(); if(hero
   if(touchUI) goFull(); started=true; GAME_ON=true; if(isTouch){ setInterval(()=>{ sweepMips(); roomsFree(); },15000); liveBeat(); setInterval(()=>{ if(!document.hidden&&!ctxLost) liveBeat(); },4000); } setTimeout(()=>{ try{ localStorage.removeItem('naija-boot'); }catch(e){} },120e3); if(SAFE) setTimeout(()=>toast('Light mode on this phone, so it runs cool and steady.',4),7000); lastT=performance.now(); camState.yaw=clearYaw(player.x,player.y,player.z,player.yaw+(homeNow()==='tent'&&Math.hypot(player.x-HOME0.x,player.z-HOME0.z)<1?2.5:0)); camState.last=T0; $('#loading').classList.add('gone'); setTimeout(()=>{ $('#loading').hidden=true; },650); $('#hud').hidden=false; initAudio(); checkRotate();
   if(!touchUI){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{ $('#lookhint').hidden=false; }); }catch(_){ $('#lookhint').hidden=false; } }
   updateClockHUD(); if(LIFE.job) toast(`${CLOCK.fmtHour(ENV.hour)} in Lagos · ${wLabel()}. Your okada is parked by the road.`,4.5); setTimeout(loadLate,3500);
-  if(!LIFE.job){ const first=eb.fresh===true; if(first) LIFE_SYNC.intro=1; setTimeout(()=>{ if(!jailSaved()) hustleOpen(first); },first?900:2500); } hustleHUD(true);   // the new vehicles come in the background
+  if(!LIFE.job){ const first=eb.fresh===true; if(first) LIFE_SYNC.intro=1; setTimeout(()=>{ if(!jailSaved()) hustleOpen(first); },first?900:2500); }   // the new vehicles come in the background
   { const left=jailSaved(); if(left){ busy=true; let ef=false; try{ ef=localStorage.getItem('naija-jail-efcc')==='1'; }catch(e){} JAIL.efcc=ef; const go=()=>setTimeout(()=>{ fadeSwap(()=>{ enterJail(left); }); },300); if(ef) efcLoad().then(go); else cellWait(12000).then(go); }
     else if(RESUME){ FIGHT.hp=clamp(RESUME.hp||100,15,100); if(RESUME.in&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<3) backInside(RESUME.in); } } });   // you left the game in the cell: straight back in
 document.addEventListener('pointerlockchange',()=>{ if(!document.pointerLockElement&&started&&!touchUI&&!mapView.isOpen) $('#lookhint').hidden=false; else $('#lookhint').hidden=true; });
