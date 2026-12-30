@@ -1,0 +1,288 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Naija Streets · Control Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#111419;--side:#0B0D11;--panel:#1A1E25;--raise:#242A33;--line:#2D343F;--text:#F7EFDF;--soft:#B9B4A8;--danfo:#F2B705;--ink:#14120A;--green:#3FD49A;--red:#FF8D73;--redfill:#B8432C;--fb:'Barlow',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.45 var(--fb);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--danfo)}
+:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+/* side menu */
+.side{background:var(--side);padding:22px 0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font:19px/1.1 'Bungee',Impact,sans-serif;padding:0 22px 22px}.brand b{color:var(--danfo);font-weight:400}.brand small{display:block;font:500 14px var(--fb);color:var(--soft);margin-top:6px}
+.side a{display:flex;align-items:center;gap:12px;padding:12px 22px;color:var(--soft);text-decoration:none;font-weight:600;font-size:17px}
+.side a:hover{color:var(--text);background:#15181E}.side a.on{background:var(--danfo);color:var(--ink)}
+.side a em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;background:var(--redfill);color:#fff;border-radius:99px;min-width:22px;text-align:center;padding:1px 7px}
+.side .end{margin-top:auto}svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* top */
+.top{display:flex;align-items:center;gap:20px;padding:16px 32px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.find{position:relative;flex:1;max-width:520px}.find input{width:100%;padding-left:42px}.find svg{position:absolute;left:13px;top:13px;color:var(--soft)}
+.hits{position:absolute;inset:calc(100% + 6px) 0 auto;background:var(--raise);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 16px 40px #0009}
+.hits button{display:flex;gap:10px;width:100%;background:none;border:0;padding:12px 14px;text-align:left}.hits button:hover,.hits button:focus{background:#303845}.hits p{margin:0;padding:12px 14px;color:var(--soft)}
+.live{margin-left:auto;font-weight:600;white-space:nowrap}.live i{display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--green);margin-right:8px}
+input,select{background:#0D1014;border:1px solid var(--line);border-radius:9px;padding:11px 13px;min-width:0}input::placeholder{color:#969184}
+main{padding:28px 32px 60px;max-width:1120px}
+h1{font-size:30px;line-height:1.15;font-weight:700;margin:0 0 4px}h2{font-size:19px;font-weight:700;margin:34px 0 10px}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:62ch;text-wrap:pretty}.soft{color:var(--soft)}.up{color:var(--green)}.down{color:var(--red)}.r{text-align:right}
+.b{background:var(--raise);border:1px solid var(--line);border-radius:9px;padding:10px 16px;font-weight:600;white-space:nowrap}.b:hover{background:#303845}
+.b.y{background:var(--danfo);border-color:var(--danfo);color:var(--ink)}.b.y:hover{background:#ffca2b}.b.d{background:var(--redfill);border-color:var(--redfill);color:#fff}.b.d:hover{background:#cc5038}
+.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* figures strip */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-radius:12px;margin-top:20px}.figs>*{padding:18px 20px;border:0;background:none;text-align:left;color:inherit;text-decoration:none}.figs>*+*{border-left:1px solid var(--line)}
+.figs b{display:block;font-size:32px;line-height:1.1}.figs span{color:var(--soft);font-size:15px}a.figs-a:hover b{color:var(--danfo)}
+/* lists */
+.list{background:var(--panel);border-radius:12px;overflow:hidden}.list>*{display:flex;align-items:center;gap:14px;padding:14px 18px;border:0;width:100%;background:none;text-align:left;color:inherit;text-decoration:none}.list>*+*{border-top:1px solid var(--line)}
+.list>a:hover,.list>button:hover{background:var(--raise)}.list .g{flex:1;min-width:0}.list .go{color:var(--danfo);font-weight:600;white-space:nowrap}
+.dot{width:11px;height:11px;border-radius:9px;flex:none;background:var(--green)}.dot.bad{background:var(--red)}.dot.wait{background:var(--danfo)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}.chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:8px 15px;font-weight:600;color:var(--soft);white-space:nowrap}.chips button b{margin-left:6px;color:var(--text)}.chips .on{background:var(--danfo);border-color:var(--danfo);color:var(--ink)}.chips .on b{color:var(--ink)}
+.pl{display:grid!important;grid-template-columns:minmax(0,1.7fr) 1fr 1fr 1fr 1fr 50px}.pl.h{padding-block:10px!important;color:var(--soft);font-size:14px;font-weight:600}.pl .go{text-align:right}
+.st{font-weight:600}.st.online{color:var(--green)}.st.blocked{color:var(--red)}.st.offline{color:var(--soft)}
+/* player */
+.back{display:inline-block;margin-bottom:14px;font-weight:600;text-decoration:none}.who{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}.who .line{margin-left:auto}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0;overflow-x:auto}.tabs a{padding:11px 16px;text-decoration:none;color:var(--soft);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}.tabs a:hover{color:var(--text)}.tabs a.on{color:var(--danfo);border-color:var(--danfo)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--panel);border-radius:12px;padding:6px 20px;column-gap:40px}.kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.kv div:nth-last-child(-n+2){border:0}.kv span{color:var(--soft)}.kv b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.do{background:var(--panel);border-radius:12px;padding:20px}.do+.do{margin-top:14px}.do p{color:var(--soft)}
+/* password steps */
+.steps{list-style:none;margin:20px 0 0;padding:0;counter-reset:s}.steps>li{counter-increment:s;background:var(--panel);border-radius:12px;padding:20px 20px 20px 66px;position:relative;margin-bottom:12px}.steps>li::before{content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:30px;background:var(--danfo);color:var(--ink);font-weight:700;display:grid;place-items:center}
+.steps .kv{background:#0D1014;margin-top:10px}.link{display:flex;gap:10px;margin:10px 0}.link input{flex:1;font-weight:600}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:4px;height:120px;background:var(--panel);border-radius:12px;padding:16px 18px 0}.chart i{flex:1;background:var(--danfo);border-radius:3px 3px 0 0;position:relative}.chart i:hover{background:#ffd95e}.chart i:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line);font:600 13px var(--fb);padding:3px 8px;border-radius:6px;white-space:nowrap;z-index:2}.chart i:nth-last-child(-n+5):hover::after{left:auto;right:0;transform:none}.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;padding:6px 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+dialog{background:var(--raise);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:420px;width:calc(100% - 32px)}dialog::backdrop{background:#000a}dialog .line{justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:var(--ink);font-weight:600;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.toast.on{opacity:1}
+.bottom{display:none}
+/* tables with many figures */
+.tw{overflow-x:auto;background:var(--panel);border-radius:12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 16px;border-top:1px solid var(--line);white-space:nowrap}tr:first-child th,tbody:first-child tr:first-child td{border-top:0}th{font-size:14px;font-weight:600;color:var(--soft)}.r,th.r,td.r{text-align:right}
+.head{display:flex;gap:12px;align-items:end;flex-wrap:wrap;justify-content:space-between}.pages{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--danfo);padding:14px 0}
+.b:disabled{opacity:.45;cursor:default}a.b{text-decoration:none;color:inherit;text-align:center}a.b.y{color:var(--ink)}.err{color:var(--red);font-weight:600;margin:0;min-height:1.45em}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--side)}.login form{width:100%;max-width:360px;display:grid;gap:12px}.login input,.login .b{padding:14px}.login .brand{padding:0}
+.toast.bad{background:var(--redfill);color:#fff}
+@media(max-width:820px){.app{display:block}.side{display:none}.top{padding:10px 14px;gap:12px}.live span{display:none}main{padding:20px 14px 110px}h1{font-size:26px}
+.figs{grid-template-columns:1fr 1fr}.figs>*:nth-child(3){border-left:0}.figs>*:nth-child(n+3){border-top:1px solid var(--line)}.two{display:block}.kv{grid-template-columns:1fr}.kv div:nth-last-child(2){border-bottom:1px solid var(--line)}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px}.pl.h{display:none!important}.pl{grid-template-columns:1fr auto}.pl .hide,.pl .go{display:none}.pl>:nth-child(3){color:var(--soft);font-size:15px}.pl>:nth-child(2),.pl>:nth-child(4){text-align:right}.pl{gap:2px 12px!important}
+.who .line{margin:0;width:100%}.who .line .b{flex:1}.steps>li{padding:60px 16px 18px}.steps>li::before{left:16px;top:16px}.link{flex-wrap:wrap}.link input{flex:1 0 100%}.chart{gap:2px;padding-inline:12px}.list>*{padding:14px}
+.bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;background:var(--side);border-top:1px solid var(--line);z-index:9}.bottom a{display:grid;justify-items:center;gap:3px;padding:10px 2px 12px;font-size:13px;font-weight:600;color:var(--soft);text-decoration:none;position:relative}.bottom a.on{color:var(--danfo)}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style></head><body><div id="root"></div><div class="toast" id="toast" role="status"></div><dialog id="ask"></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const NN = n => Number(n || 0).toLocaleString('en-NG'), N = n => '₦' + NN(n), cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+const ago = t => { if (!t) return 'never'; const d = Date.now() - t; return d < 6e4 ? 'just now' : d < 36e5 ? Math.floor(d / 6e4) + ' min ago' : d < 864e5 ? Math.floor(d / 36e5) + ' h ago' : d < 1728e5 ? 'yesterday' : Math.floor(d / 864e5) + ' days ago'; };
+const left = t => { const d = t - Date.now(); return d <= 0 ? 'no time' : d < 36e5 ? Math.ceil(d / 6e4) + ' min' : d < 1728e5 ? Math.round(d / 36e5) + ' h' : Math.round(d / 864e5) + ' days'; };
+const date = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'not known';
+const when = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const MB = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB', span = s => s < 3600 ? Math.floor(s / 60) + ' min' : s < 172800 ? Math.floor(s / 3600) + ' hours' : Math.floor(s / 86400) + ' days';
+const I = { home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', players: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/>', passwords: '<circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', health: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' };
+const ic = k => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
+const NAV = [['home', 'Home'], ['players', 'Players'], ['passwords', 'Passwords'], ['money', 'Money'], ['health', 'Game health'], ['history', 'History']], BAR = [...NAV.slice(0, 4), ['more', 'More']];
+const TABS = [['about', 'About'], ['money', 'Money'], ['password', 'Password'], ['jobs', 'Jobs and roles'], ['block', 'Block'], ['history', 'History']];
+const JOB = { okada: 'Okada rider', dispatch: 'Dispatch rider', water: 'Pure water hawker', farmer: 'Farmer', agbero: 'Park boy (agbero)', police: 'Police officer' };
+const DID = { cash: 'Money', block: 'Blocked', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player' };
+const KIND = { play: 'Work and shopping in the game', start: 'New accounts', 'admin give': 'Given by you', 'admin take': 'Seized by you', 'admin set': 'Set by you' };
+let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, MADE = {}, turn = 0, at = '';
+const seenAt = {};   // how far down each page was, so going back lands in the same place
+try { KEY = sessionStorage.getItem('nsAdminKey'); } catch (e) { /* private window */ }
+
+async function api(p, body) {
+  const r = await fetch('/admin/api/' + p, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { lock(j.e); throw new Error(j.e); }
+  if (!r.ok) throw new Error(j.e || 'Something went wrong (' + r.status + ').');
+  return j;
+}
+let tt; function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => t.className = 'toast', bad ? 4500 : 2600); }
+function ask(h, p, yes, cls, fn) {
+  const d = $('#ask'); d.innerHTML = '<h3>' + h + '</h3><p class="soft">' + p + '</p><div class="line"><button class="b" id="no">Go back</button><button class="b ' + cls + '" id="yes">' + yes + '</button></div>';
+  $('#no').onclick = () => d.close(); $('#yes').onclick = () => { d.close(); fn(); }; d.showModal();
+}
+
+// ---- small pieces
+const stt = p => { const on = p.status === 'online', bl = p.status === 'blocked' || p.status === 'timed'; return '<span class="st ' + (bl ? 'blocked' : on ? 'online' : 'offline') + '">' + (p.status === 'timed' ? 'Blocked, ' + left(p.banUntil) + ' left' : bl ? 'Blocked' : on ? 'Online' : 'Offline') + '</span>'; };
+const kv = L => '<div class="kv">' + L.filter(Boolean).map(x => '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('') + '</div>';
+const list = (L, none) => '<div class="list">' + (L.join('') || '<div class="soft">' + none + '</div>') + '</div>';
+const hist = (L, who = 1) => list(L.map(h => '<div><span class="g"><b>' + esc(DID[h.a] || h.a) + '</b>' + (who && h.name ? ' · ' + (h.uid ? '<a href="#player/' + h.uid + '">' + esc(h.name) + '</a>' : esc(h.name)) : '') + (h.detail ? '<br><span class="soft">' + esc(h.detail) + '</span>' : '') + '</span><span class="soft">' + when(h.t) + '</span></div>'), 'Nothing yet.');
+const table = (H, R, none) => '<div class="tw"><table>' + (H ? '<tr>' + H.map(h => '<th' + (h[1] ? ' class="r"' : '') + '>' + h[0] + '</th>').join('') + '</tr>' : '') + (R.map(r => '<tr>' + r.map((c, i) => '<td' + (H && H[i] && H[i][1] ? ' class="r"' : '') + '>' + c + '</td>').join('') + '</tr>').join('') || '<tr><td class="soft">' + none + '</td></tr>') + '</table></div>';
+const pick = (id, now, L, label) => '<select id="' + id + '" aria-label="' + label + '">' + L.map(([v, n]) => '<option value="' + v + '"' + (String(v) === String(now) ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>';
+const act = (a, text, data = {}, cls = '') => '<button class="b ' + cls + '" data-act="' + a + '"' + Object.entries(data).map(([k, v]) => ' data-' + k + '="' + esc(v) + '"').join('') + '>' + text + '</button>';
+function state(s) {   // the server in words: [good, bad or wait, name, what we know]
+  const b = s.backups[0], late = !b || Date.now() - b.t > 26 * 36e5, low = s.disk && s.disk.free < s.disk.all * .15, mem = s.mem > s.memAll * .8, young = s.up < 7200 && !b;
+  return [['', 'Running well', 'No restart for ' + span(s.up)], [mem ? 'bad' : '', mem ? 'Memory is nearly full' : 'Memory is fine', MB(s.mem) + ' of ' + MB(s.memAll) + ' used'],
+    ...(s.disk ? [[low ? 'bad' : '', low ? 'Disk is nearly full' : 'Disk space is fine', MB(s.disk.free) + ' free']] : []),
+    [late ? (young ? 'wait' : 'bad') : '', late ? (young ? 'The first backup is on its way' : 'Players’ accounts were not backed up today') : 'Players’ accounts are backed up', b ? 'Last backup ' + ago(b.t) : 'No backup yet']];
+}
+
+// ---- the pages: each one asks the server, then returns its html
+const V = {
+  async home() {
+    const s = ST = await api('stats'), S = state(s.server), bad = S.filter(x => x[0] === 'bad'), days = [], m = Math.max(1, ...s.byDay.map(d => d.n)), own = s.biz.filter(b => b.owner).length;
+    for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5), f = s.byDay.find(x => x.d === d.toISOString().slice(0, 10)); days.push([d, f ? f.n : 0]); }
+    const row = (dot, h, p, to, go) => '<a href="#' + to + '"><i class="dot ' + dot + '"></i><span class="g"><b>' + h + '</b><br><span class="soft">' + p + '</span></span><span class="go">' + go + '</span></a>', sm = (n, one, many) => n === 1 ? '1 ' + one : n + ' ' + many;
+    return '<h1>Home</h1><h2 style="margin-top:20px">Needs you</h2><div class="list">'
+      + (s.held ? row('bad', sm(s.held, 'player', 'players') + ' claimed money the game did not pay', 'This can mean cheating', 'money', 'Check') : row('', 'Nobody claimed money they did not earn today', 'The game checks this all the time', 'money', 'See'))
+      + (s.links ? row('wait', sm(s.links, 'password link', 'password links') + ' not used yet', 'Waiting for the player', 'passwords', 'See') : '')
+      + (bad.length ? bad.map(x => row('bad', x[1], x[2], 'health', 'Check')).join('') : row('', 'Game server is fine', S[S.length - 1][2], 'health', 'See')) + '</div>'
+      + '<div class="figs">' + [[s.online, 'Online now', 'online'], [s.newToday, 'New today', 'new1'], [s.active7, 'Played this week', 'active7'], [s.total, 'All players', 'all']].map(x => '<a class="figs-a" href="#players" data-g="' + x[2] + '"><b>' + NN(x[0]) + '</b><span>' + x[1] + '</span></a>').join('') + '</div>'
+      + '<h2>New players, last 30 days</h2><div class="chart">' + days.map(([d, n]) => { const t = n + ' on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); return '<i style="height:' + Math.max(2, n / m * 95) + '%" data-t="' + t + '"></i>'; }).join('') + '</div><div class="axis"><span>' + days[0][0].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</span><span>Today</span></div>'
+      + '<h2>Lagos now</h2>' + kv([['Park chairman', s.chair && s.chair.id ? '<a href="#player/' + s.chair.id + '">' + esc(s.chair.name) + '</a>' : 'Kasali (game character)'], ['Businesses with an owner', own + ' of ' + s.biz.length], ['Money in all pockets', N(s.cash)], ['Blocked players', NN(s.blocked)]]);
+  },
+  async players(q = '') {
+    const r = await api('users?q=' + encodeURIComponent(q) + '&page=' + page + '&sort=' + sort + '&group=' + grp), last = Math.max(1, Math.ceil(r.n / r.per));
+    if (page >= last) { page = last - 1; return V.players(q); }
+    return '<div class="head"><h1>Players</h1>' + pick('psort', sort, [['id', 'Newest first'], ['seen', 'Last seen first'], ['worth', 'Richest first'], ['cash', 'Most in pocket first'], ['name', 'A to Z']], 'Order') + '</div>'
+      + '<div class="chips">' + r.groups.map(g => '<button data-g="' + g.k + '" class="' + (g.k === grp ? 'on' : '') + '"' + (g.k === grp ? ' aria-pressed="true"' : '') + '>' + g.name + '<b>' + NN(g.n) + '</b></button>').join('') + '</div>'
+      + (q ? '<p>' + NN(r.n) + ' found for “' + esc(q) + '”. <a href="#players">Show everybody</a></p>' : '')
+      + '<div class="list"><div class="pl h"><span>Player</span><span>Status</span><span>Last seen</span><span class="r hide">Worth</span><span class="r hide">In pocket</span><span></span></div>'
+      + (r.rows.map(p => '<a class="pl" href="#player/' + p.id + '"><span style="overflow-wrap:anywhere"><b>' + esc(p.name) + '</b> <span class="soft">#' + p.id + '</span></span>' + stt(p) + '<span>' + cap(p.status === 'online' ? 'now' : ago(p.seen)) + '</span><span class="r">' + N(p.worth) + '</span><span class="r hide">' + N(p.cash) + '</span><span class="go">Open</span></a>').join('') || '<div class="soft">No player here.</div>') + '</div>'
+      + (last > 1 ? '<div class="pages"><button class="b" data-page="-1"' + (page ? '' : ' disabled') + '>Back</button><span>Page ' + (page + 1) + ' of ' + last + '</span><button class="b" data-page="1"' + (page + 1 < last ? '' : ' disabled') + '>Next</button></div>' : '');
+  },
+  async passwords() {
+    const r = await api('links');
+    return '<h1>Passwords</h1><p class="soft">Help a player who cannot get in. You send a link, and the player picks the new password. You never see it.</p><div class="do"><h3>Who forgot their password?</h3><div class="find" style="margin-top:10px">' + ic('find') + '<input id="pq" placeholder="Player name or number" autocomplete="off" aria-label="Player name or number"><div class="hits" id="phits" hidden></div></div></div>'
+      + '<h2>Links not used yet</h2>' + list(r.rows.map(l => '<div><i class="dot wait"></i><span class="g"><a href="#player/' + l.id + '/password"><b>' + esc(l.name) + '</b></a><br><span class="soft">' + left(l.exp) + ' left</span></span>' + act('unlink', 'Cancel link', { id: l.id, name: l.name }) + '</div>'), 'No links waiting.') + '<h2>Lately</h2>' + hist(r.log);
+  },
+  async money() {
+    const r = await api('money?days=' + mdays), who = (x, end) => '<a href="#player/' + x.id + '/money"><span class="g"><b>' + esc(x.name) + '</b></span>' + end + '</a>';
+    return '<div class="head"><h1>Money</h1>' + pick('mdays', mdays, [[1, 'Last 24 hours'], [7, 'Last 7 days']], 'Time') + '</div>' + (r.cut ? '<p class="soft">Very busy: only the newest moves are counted, since ' + when(r.since) + '.</p>' : '')
+      + '<h2>Check these players</h2><p class="soft">Their phones claimed more money than the game can pay. The game did not pay it. A small amount can be a bad network; a big one is a strong sign of cheating.</p>'
+      + list(r.held.map(x => who(x, '<span class="down r">' + N(x.d) + ' refused<br><span class="soft">' + (x.n === 1 ? 'once' : x.n + ' times') + ', ' + ago(x.t) + '</span></span><span class="go">Open</span>').replace('<span class="g">', '<i class="dot bad"></i><span class="g">')), 'Nobody. All good.')
+      + '<div class="two"><div><h2>Gained the most</h2>' + list(r.gain.map(x => who(x, '<span class="up">+' + N(x.d) + '</span>')), 'Nobody yet.') + '</div><div><h2>Richest players</h2>' + list(r.rich.map(x => who(x, '<span>' + N(x.d) + '</span>')), 'Not counted yet.') + '</div></div>'
+      + '<h2>Where money comes from and goes</h2>' + table([['Kind'], ['Came in', 1], ['Went out', 1], ['Times', 1]], r.kinds.map(x => ['<b>' + esc(KIND[x.k] || cap(x.k)) + '</b>', '<span class="up">' + N(x.i) + '</span>', '<span class="down">' + N(x.o) + '</span>', NN(x.n)]), 'Nothing moved.');
+  },
+  async health() {
+    const [s, r] = await Promise.all([api('server'), api('phones?days=' + pdays)]), f = v => v == null ? '?' : Math.round(v * 10) / 10, of100 = (b, n) => n + b ? Math.round(b / (n + b) * 100) + ' in 100' : 'none';
+    const OS = { ios: 'iPhone', android: 'Android', other: 'Computers and others' };
+    return '<h1>Game health</h1><h2 style="margin-top:20px">Server</h2>' + list(state(s).map(x => '<div><i class="dot ' + x[0] + '"></i><span class="g"><b>' + x[1] + '</b></span><span class="soft r">' + x[2] + '</span></div>'), '')
+      + '<details><summary>Backups and figures</summary>' + table([['Backup made'], ['File'], ['Size', 1]], s.backups.map(b => [when(b.t), esc(b.f), MB(b.size)]), 'No backup yet.') + '<div style="height:14px"></div>' + kv([['Size of all accounts', MB(s.db)], ['Phones signed in', NN(s.sessions)], ['Open connections', NN(s.conns)], ['Work load', f(s.load)]]) + '</details>'
+      + '<div class="head" style="margin-top:34px"><h2 style="margin:0">Players’ phones</h2>' + pick('pdays', pdays, [[1, 'Last 24 hours'], [7, 'Last 7 days'], [30, 'Last 30 days']], 'Time') + '</div><p class="soft" style="margin-top:8px">How often the game closed by itself. No names are kept.</p>'
+      + list(r.sum.map(x => { const b = x.closed + x.gpu, w = b / Math.max(1, b + x.runs); return '<div><i class="dot ' + (w > .1 ? 'bad' : w > .05 ? 'wait' : '') + '"></i><span class="g"><b>' + esc(OS[x.os] || x.os) + (x.ed === 'iphone' ? ' (iPhone page)' : '') + '</b><br><span class="soft">' + NN(x.runs) + ' played, ' + f(x.fps) + ' pictures a second</span></span><span class="r">' + of100(b, x.runs) + ' closed</span></div>'; }), 'No reports yet.')
+      + '<details><summary>More about phones</summary><h3>Each kind of phone</h3>' + table([['Phone'], ['Screen'], ['Graphics chip'], ['Played', 1], ['Closed', 1], ['Pictures a second', 1], ['Made lighter', 1]], r.dev.map(d => ['<b>' + esc(d.dev || d.os) + '</b> ' + esc(d.ver), esc(d.scr), esc(d.gpu), d.runs, d.bad, f(d.fps), f(d.ease) + ' of 3']), 'Nothing yet.')
+      + '<h2>Where it closed</h2>' + table([['Place'], ['Times', 1], ['After', 1]], r.place.map(d => [esc(d.p || 'Not known'), d.n, f(d.m) + ' min']), 'Nothing yet.') + '<h2>Browsers</h2>' + table([['Browser'], ['Played', 1], ['Closed', 1], ['Pictures a second', 1]], r.br.map(d => [esc(d.br || 'Not known'), d.runs, d.bad, f(d.fps)]), 'Nothing yet.')
+      + '<h2>Each version of the game</h2>' + table([['Since'], ['Version'], ['Played', 1], ['Closed', 1], ['Pictures a second', 1]], r.build.map(d => [when(d.t), esc(d.b), d.runs, d.bad, f(d.fps)]), 'Nothing yet.')
+      + '<h2>Newest closings</h2>' + table([['When'], ['What'], ['Phone'], ['Screen'], ['Browser'], ['Place'], ['After', 1], ['Quality'], ['Pictures a second', 1]], r.last.map(d => [when(d.t), d.k === 'gpu' ? 'Graphics stopped' : 'Closed', '<b>' + esc(d.dev || d.os) + '</b> ' + esc(d.ver), esc(d.scr), esc(d.br), esc(d.p), f(d.m) + ' min', esc(d.lvl) + ', ' + f(d.ease) + ' of 3', f(d.fps)]), 'Nothing yet.') + '</details>';
+  },
+  async history() { return '<h1>History</h1><p class="soft">Everything done from this page, newest first.</p>' + hist((await api('log')).rows); },
+  async more() { return '<h1>More</h1><div class="list" style="margin-top:18px"><a href="#health">' + ic('health') + '<b class="g">Game health</b></a><a href="#history">' + ic('history') + '<b class="g">History</b></a><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
+  async player(id, tab) {
+    if (!U || U.id !== +id || U.old) U = await api('user?id=' + (+id || 0));
+    if (!ST) ST = await api('stats');
+    return player(U, B[tab] ? tab : 'about');
+  },
+};
+
+// ---- one player
+const facts = u => { const o = u.owns, home = o.home != null; return { joined: ['Joined', date(u.created)], email: ['Email', esc(u.email || 'None saved')], home: home && ['Lives in', esc(o.home)], job: home && ['Work', esc(JOB[o.job] || cap(o.job) || 'None')], cars: home && ['Cars', o.cars || 'None'], pets: home && o.pets.length > 0 && ['Pets', esc(o.pets.join(', '))], houses: home && ['Houses bought', (o.houses || 'None') + (o.estates ? ' and ' + o.estates + ' whole estate' + (o.estates > 1 ? 's' : '') : '')], pocket: ['In pocket', N(u.cash)], bank: ['Bank account', u.bank ? esc(u.bank.bank.toUpperCase()) + ' ' + esc(u.bank.acct) : 'None'] }; };
+const B = {
+  about(u) {
+    const f = facts(u), o = u.owns;
+    return (u.banWhy && u.status !== 'offline' && u.status !== 'online' ? '<div class="do" style="margin-bottom:14px"><h3 class="down">Blocked</h3><p style="margin:0">Reason: ' + esc(u.banWhy) + '</p></div>' : '')
+      + kv([f.pocket, ['Worth in all', o.worth == null ? 'Not counted yet' : N(o.worth)], f.bank, ['Owes the bank', o.loan ? N(o.loan) : 'Nothing'], f.home, f.job, f.houses, f.cars, f.pets, o.home != null && ['Clothes', NN(o.clothes)], o.home != null && ['Street cred', NN(o.cred)],
+        ['Police', u.law.cop ? esc(u.law.rank) + ', ' + u.law.arrests + ' arrests' + (u.law.ban ? ', suspended' : '') : 'Not in the force'], ['Motor park', u.chair ? 'Chairman' : 'No seat'], ['Businesses', u.biz.length ? u.biz.map(b => esc(b.name || b.id)).join(', ') : 'None'], f.email, f.joined, ['Last seen', cap(u.status === 'online' ? 'now' : ago(u.seen))]]);
+  },
+  money: u => '<div class="do"><h3>In pocket: ' + N(u.cash) + '</h3><p>Type an amount, then choose.</p><div class="line"><input id="amt" type="number" min="0" step="100" inputmode="numeric" placeholder="Amount in naira" aria-label="Amount in naira">' + act('cash', 'Give', { mode: 'give' }, 'y') + act('cash', 'Seize', { mode: 'take' }, 'd') + act('cash', 'Set pocket to this', { mode: 'set' }) + '</div></div>'
+    + '<div class="do"><h3>' + (u.frozen ? 'Bank account is frozen' : 'Bank account') + '</h3><p>' + (u.frozen ? 'No bank moves until you unfreeze it.' : 'Freezing stops all bank moves until you unfreeze it.') + '</p>' + act('freeze', u.frozen ? 'Unfreeze bank' : 'Freeze bank', { on: u.frozen ? 0 : 1 }) + '</div>'
+    + '<h2>Last money moves</h2>' + table([['When'], ['Why'], ['Change', 1], ['Pocket after', 1]], u.ledger.map(l => [when(l.t), esc(KIND[l.k] || cap(l.k)), '<span class="' + (l.d >= 0 ? 'up">+' : 'down">') + NN(l.d) + '</span>', N(l.bal)]), 'Nothing yet.'),
+  password(u) {
+    const f = facts(u), m = MADE[u.id] && u.link ? MADE[u.id] : null;
+    return '<ol class="steps"><li><h3>Make sure it is really ' + esc(u.name) + '</h3><p class="soft">Ask about two or more of these before you help. A thief may know one, so do not tell them the answers.</p>' + kv([f.joined, f.email, f.home, f.job, f.houses, f.cars, f.pets, f.pocket, f.bank]) + '</li>'
+      + '<li><h3>Make the link</h3><p class="soft">It works once, for 24 hours. The old password keeps working until the player saves a new one.</p>'
+      + (m ? '<div class="link"><input id="lk" readonly aria-label="Password link" value="' + esc(m.link) + '"><button class="b y" data-copy>Copy link</button></div><p class="soft">You see this link only now. If you lose it, make a new one.</p>' + act('unlink', 'Cancel link')
+        : u.link ? '<p><b>A link is waiting</b>, ' + left(u.link.exp) + ' left. If the player lost it, make a new one and the old one stops working.</p><div class="line">' + act('link', 'Make a new link', { again: 1 }, 'y') + act('unlink', 'Cancel link') + '</div>' : act('link', 'Make password link', {}, 'y')) + '</li>'
+      + '<li><h3>Send it to the player</h3><p class="soft">Send it privately, never in the group. Anyone with the link can set the password.</p>'
+      + (m ? '<a class="b" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent('Hello ' + u.name + '. Open this link to choose a new Naija Streets password. It works once, for 24 hours. Do not share it with anybody.\n' + m.link) + '">Send on WhatsApp</a>' : '<button class="b" disabled>Send on WhatsApp</button>') + '</li></ol>';
+  },
+  jobs(u) {
+    const free = ST.biz.filter(b => !b.owner), moves = u.dance.filter(m => m.own !== 'free' && !m.off), L = u.law;
+    return '<div class="do"><h3>Police</h3><p>' + (L.cop ? esc(L.rank) + ', ' + L.arrests + ' arrests' + (L.ban ? '. Suspended, ' + left(Date.now() + L.ban) + ' left' : '') : 'Not in the force') + '.</p><div class="line">' + pick('rank', L.cop ? L.rank : '', [['', 'Choose a rank'], ...ST.ranks.map(r => [esc(r), esc(r)])], 'Rank') + act('police', L.cop ? 'Save rank' : 'Hire with this rank', { k: 'rank' }) + (L.cop ? act('police', 'Remove from the force', { k: 'fire' }, 'd') : '') + '</div>'
+      + (L.cop ? '<div class="line" style="margin-top:10px">' + pick('susp', 24, [[1, '1 hour'], [24, '24 hours'], [168, '7 days'], [720, '30 days']], 'How long') + act('police', 'Suspend', { k: 'suspend' }) + (L.ban ? act('police', 'End suspension', { k: 'lift' }) : '') + '</div>' : '') + '</div>'
+      + '<div class="do"><h3>Motor park</h3><p>' + (u.chair ? esc(u.name) + ' is the chairman now.' : 'There is one chairman at a time.' + (ST.chair && ST.chair.id ? ' Now it is ' + esc(ST.chair.name) + '.' : '')) + '</p>' + (u.chair ? act('chair', 'Remove from the seat', { on: 0 }, 'd') : act('chair', 'Make park chairman', { on: 1 })) + '</div>'
+      + '<div class="do"><h3>Businesses</h3>' + (u.biz.length ? '<div class="line" style="margin:8px 0 14px">' + u.biz.map(b => act('biz', 'Take ' + esc(b.name || b.id), { on: 0, biz: b.id, what: b.name || b.id }, 'd')).join('') + '</div>' : '<p>Owns none.</p>') + '<div class="line">' + pick('bizsel', '', [['', free.length ? 'Choose one for sale' : 'None for sale'], ...free.map(b => [esc(b.id), esc(cap(b.kind) + ', ' + b.id)])], 'Business') + act('biz', 'Give', { on: 1 }) + '</div></div>'
+      + (moves.length ? '<div class="do"><h3>Dance moves</h3><p>Tap a move to give it or take it away.</p><div class="line">' + moves.map(m => m.own ? act('dance', 'Take ' + esc(m.n), { on: 0, m: m.id }, 'd') : act('dance', 'Give ' + esc(m.n), { on: 1, m: m.id })).join('') + '</div></div>' : '');
+  },
+  block: u => (u.status === 'blocked' || u.status === 'timed' ? '<div class="do"><h3>' + esc(u.name) + ' is blocked' + (u.status === 'timed' ? ', ' + left(u.banUntil) + ' left' : ' for good') + '</h3><p>' + (u.banWhy ? 'Reason: ' + esc(u.banWhy) : 'No reason was written.') + '</p>' + act('unblock', 'Unblock', {}, 'y') + '</div>'
+    : '<div class="do"><h3>Sign out</h3><p>' + (u.status === 'online' ? 'Ends the game on their phone now. They can sign in again.' : 'They are not playing now.') + '</p><button class="b" data-act="kick"' + (u.status === 'online' ? '' : ' disabled') + '>Sign out</button></div><div class="do"><h3>Block</h3><p>They cannot play until the time is over.</p><div class="line">' + pick('bh', 24, [[1, '1 hour'], [24, '24 hours'], [168, '7 days'], [720, '30 days'], [0, 'For good']], 'How long') + '<input id="bw" maxlength="120" placeholder="Reason the player will see" aria-label="Reason the player will see" style="flex:1 1 220px">' + act('block', 'Block', {}, 'd') + '</div></div>'),
+  history: u => hist(u.logs, 0),
+};
+const player = (u, tab) => '<a class="back" href="#players" data-back>‹ All players</a><div class="who"><div><h1 style="overflow-wrap:anywhere">' + esc(u.name) + '</h1><span class="soft">Player #' + u.id + '</span> · ' + stt(u) + (u.frozen ? ' · <span class="st blocked">Bank frozen</span>' : '') + '</div><div class="line"><a class="b y" href="#player/' + u.id + '/password">Reset password</a><a class="b" href="#player/' + u.id + '/money">Give money</a></div></div>'
+  + '<nav class="tabs" aria-label="Player">' + TABS.map(t => '<a href="#player/' + u.id + '/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav>' + B[tab](u);
+
+// ---- what the owner does
+const words = {
+  cash: d => { const n = Math.round(+$('#amt').value); if ($('#amt').value === '' || !(n >= 0) || (!n && d.mode !== 'set')) throw 'Type an amount first.'; const g = d.mode === 'give', s = d.mode === 'set', after = s ? n : g ? U.cash + n : Math.max(0, U.cash - n); return { b: { mode: d.mode, n }, q: [(s ? 'Set the pocket of ' + esc(U.name) + ' to ' + N(n) : (g ? 'Give ' : 'Seize ') + N(n) + (g ? ' to ' : ' from ') + esc(U.name)) + '?', 'In pocket now: ' + N(U.cash) + '. After: ' + N(after) + '.', g ? 'Give money' : s ? 'Set it' : 'Seize money', g ? 'y' : 'd'] }; },
+  freeze: d => ({ b: { on: d.on === '1' } }),
+  police: d => { if (d.k === 'rank') { const rank = $('#rank').value; if (!rank) throw 'Choose a rank first.'; return { b: { rank } }; } if (d.k === 'fire') return { b: { cop: false }, q: ['Remove ' + esc(U.name) + ' from the police?', 'You can hire them again later.', 'Remove', 'd'] }; return { b: { suspendHours: d.k === 'lift' ? 0 : +$('#susp').value } }; },
+  chair: d => ({ b: { on: d.on === '1' }, q: d.on === '1' ? ['Make ' + esc(U.name) + ' the park chairman?', ST.chair && ST.chair.id ? esc(ST.chair.name) + ' loses the seat.' : 'The seat is free now.', 'Make chairman', 'y'] : ['Remove ' + esc(U.name) + ' from the seat?', 'The park goes back to the game’s own chairman.', 'Remove', 'd'] }),
+  dance: d => ({ b: { on: d.on === '1', m: d.m } }),
+  biz: d => { const on = d.on === '1', biz = on ? $('#bizsel').value : d.biz; if (!biz) throw 'Choose a business first.'; return { b: { on, biz }, q: on ? null : ['Take ' + esc(d.what) + ' from ' + esc(U.name) + '?', 'It goes back on sale.', 'Take it', 'd'] }; },
+  block: () => { const s = $('#bh'), hours = +s.value; return { b: { hours, why: $('#bw').value }, q: ['Block ' + esc(U.name) + '?', 'They are signed out now. Time: ' + s.selectedOptions[0].textContent.toLowerCase() + '.', 'Block', 'd'] }; },
+  unblock: () => ({ b: {} }), kick: () => ({ b: {}, q: ['Sign ' + esc(U.name) + ' out now?', 'They can sign in again.', 'Sign out', 'd'] }),
+  link: d => ({ b: {}, q: d.again ? ['Make a new link for ' + esc(U.name) + '?', 'The link you sent before stops working.', 'Make a new link', 'y'] : null }),
+  unlink: d => ({ b: {}, q: ['Cancel the link for ' + esc(d.name || U.name) + '?', 'It stops working. You can make a new one.', 'Cancel link', 'd'] }),
+};
+function doIt(el) {
+  const d = el.dataset, a = d.act, id = +d.id || U.id; let w; try { w = words[a](d); } catch (e) { return toast(typeof e === 'string' ? e : e.message, 1); }
+  const go = async () => {
+    document.querySelectorAll('main button').forEach(x => x.disabled = true);
+    try {
+      const r = await api('act', { id, a, ...w.b }); delete MADE[id]; if (a === 'link') MADE[id] = { link: r.link };
+      if (U && U.id === id) U = r.user; if (a === 'chair' || a === 'biz') ST = null;
+      toast(a === 'link' ? 'Link ready. Now send it.' : a === 'unlink' ? 'Link cancelled.' : 'Done.');
+    } catch (e) { toast(e.message, 1); if (!KEY) return; }
+    draw(1); badge();
+  };
+  w.q ? ask(...w.q, go) : go();
+}
+
+// ---- the frame around the pages
+const route = () => { const [v, a, b] = (location.hash.slice(1) || 'home').split('/'); return Object.hasOwn(V, v) ? [v, a, b] : ['home']; };
+function frame() {
+  const item = ([k, n]) => '<a href="#' + k + '" data-v="' + k + '">' + ic(k) + n + (k === 'money' ? '<em hidden></em>' : '') + '</a>';
+  $('#root').innerHTML = '<div class="app"><aside class="side"><div class="brand"><b>NAIJA</b> STREETS<small>Control Room</small></div>' + NAV.map(item).join('') + '<a class="end" href="#home" data-lock>' + ic('lock') + 'Lock</a></aside><div><div class="top"><div class="find">' + ic('find') + '<input id="q" placeholder="Find a player" autocomplete="off" aria-label="Find a player"><div class="hits" id="hits" hidden></div></div><div class="live"><i></i><b id="on">0</b><span> online now</span></div></div><main></main></div></div><nav class="bottom" aria-label="Menu">' + BAR.map(([k, n]) => '<a href="#' + k + '" data-v="' + k + '">' + ic(k) + n + '</a>').join('') + '</nav>';
+  find('#q', '#hits', '');
+}
+function badge() { if (!KEY || !$('#on')) return; api('stats').then(s => { ST = s; $('#on').textContent = NN(s.online); const e = $('.side em'); e.hidden = !s.held; e.textContent = s.held; }).catch(() => {}); }
+async function draw(keep) {
+  if (!KEY) return login();
+  if (!$('main')) { frame(); badge(); }
+  const n = ++turn, [v, a, b] = route(), key = location.hash, cur = v === 'player' ? 'players' : v;
+  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (cur === 'health' || cur === 'history')); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+  const open = keep ? [...document.querySelectorAll('main details')].map(d => d.open) : [];
+  let h; try { h = await V[v](v === 'players' ? decodeURIComponent(b || '') : a, b); } catch (e) { if (!KEY) return; h = '<h1>Could not open this page</h1><p class="soft">' + esc(e.message) + '</p><button class="b y" data-again>Try again</button>'; }
+  if (n !== turn || !KEY) return;   // another page was opened meanwhile
+  $('main').innerHTML = h; at = key; document.querySelectorAll('main details').forEach((d, i) => d.open = !!open[i]);
+  if ($('#pq')) find('#pq', '#phits', '/password');
+  const on = $('.tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (!keep) scrollTo(0, v === 'players' ? seenAt[key] || 0 : 0);
+}
+function find(i, h, tail) {
+  const q = $(i), x = $(h); let n = 0, t;
+  q.oninput = () => { clearTimeout(t); const s = q.value.trim(), k = ++n; if (!s) { x.hidden = true; return; } t = setTimeout(async () => {
+    let r; try { r = await api('users?sort=seen&q=' + encodeURIComponent(s)); } catch (e) { return; } if (k !== n || !KEY) return;
+    const low = s.toLowerCase().replace('#', ''), L = r.rows.sort((a, b) => (b.name.toLowerCase() === low || String(b.id) === low) - (a.name.toLowerCase() === low || String(a.id) === low)).slice(0, 6);
+    x.hidden = false; x.innerHTML = L.map(p => '<button data-to="player/' + p.id + tail + '"><b>' + esc(p.name) + '</b><span class="soft">#' + p.id + '</span><span style="margin-left:auto">' + stt(p) + '</span></button>').join('') + (r.n > L.length ? '<button data-to="players/q/' + esc(encodeURIComponent(s)) + '"><span class="soft">See all ' + NN(r.n) + '</span></button>' : '') || '<p>No player with that name, email or number.</p>'; }, 180); };
+  q.onkeydown = e => { if (e.key === 'Enter') { const b = x.querySelector('button'); if (b && !x.hidden) b.click(); } if (e.key === 'Escape') x.hidden = true; };
+}
+function login(msg) {
+  turn++; $('#root').innerHTML = '<div class="login"><form><div class="brand"><b>NAIJA</b> STREETS<small>Control Room</small></div><input id="key" type="password" autocomplete="current-password" placeholder="Owner’s key" aria-label="Owner’s key"><button class="b y">Open</button><p class="err" role="alert">' + esc(msg || '') + '</p></form></div>';
+  $('.login form').onsubmit = async e => { e.preventDefault(); KEY = $('#key').value.trim(); if (!KEY) return; try { ST = await api('stats'); try { sessionStorage.setItem('nsAdminKey', KEY); } catch (x) { /* private window */ } draw(); } catch (x) { if ($('.err')) { KEY = null; $('.err').textContent = x.message; } } };
+}
+function lock(msg) { KEY = null; ST = U = null; MADE = {}; try { sessionStorage.removeItem('nsAdminKey'); } catch (e) { /* private window */ } if ($('#ask').open) $('#ask').close(); login(msg); }
+
+document.addEventListener('click', e => {
+  const c = s => e.target.closest(s); let b;
+  if (c('[data-lock]')) { e.preventDefault(); return lock(); }
+  if ((b = c('[data-act]'))) return doIt(b);
+  if ((b = c('[data-to]'))) { document.querySelectorAll('.hits').forEach(x => x.hidden = true); $('#q').value = ''; U = null; grp = 'all'; page = 0; location.hash = b.dataset.to; return; }
+  if (!c('.find')) document.querySelectorAll('.hits').forEach(x => x.hidden = true);
+  if ((b = c('[data-g]'))) { grp = b.dataset.g; page = 0; delete seenAt[location.hash]; if (b.tagName === 'BUTTON') draw(1); return; }
+  if ((b = c('[data-page]'))) { page = Math.max(0, page + +b.dataset.page); return void draw(1).then(() => scrollTo(0, 0)); }
+  if (c('[data-again]')) return draw();
+  if (c('[data-copy]')) { const i = $('#lk'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast('Link copied.'), () => toast(document.execCommand('copy') ? 'Link copied.' : 'Press and hold the link to copy it.')); }
+});
+document.addEventListener('change', e => { const v = e.target.value; if (e.target.id === 'psort') { sort = v; page = 0; draw(1); } if (e.target.id === 'mdays') { mdays = v; draw(1); } if (e.target.id === 'pdays') { pdays = v; draw(1); } });
+addEventListener('scroll', () => { if (at === location.hash) seenAt[at] = scrollY; }, { passive: true });
+addEventListener('hashchange', () => { const [v, a] = route(); if (v !== 'player' || !U || U.id !== +a) U = null; if (KEY) draw(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'amt') e.preventDefault(); });
+setInterval(() => { if (!KEY || document.hidden) return; const v = route()[0]; if (v === 'home' || v === 'health') draw(1); badge(); }, 30000);
+draw();
+</script></body></html>

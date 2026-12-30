@@ -21,7 +21,7 @@ test('over the web: good ones stored, strangers and big ones refused; only the o
   try { const post = (body, h = {}) => fetch(U + '/phone', { method: 'POST', body, headers: { 'Content-Type': 'text/plain', ...h } }).then(r => r.status, () => 'cut');
     assert.equal(await post(JSON.stringify(good)), 204); assert.equal(await post(JSON.stringify({ ...good, k: 'closed', m: 6, p: 'Oja Market' })), 204); assert.equal(await post('not json'), 204); assert.equal(await post(JSON.stringify(good), { Origin: 'https://evil.example' }), 403); assert.ok([413, 'cut'].includes(await post('x'.repeat(9000)))); assert.equal((await fetch(U + '/phone')).status, 405);
     assert.equal(db.raw.prepare('SELECT COUNT(*) n FROM phone_rep').get().n, 2); assert.equal((await fetch(U + '/admin/api/phones')).status, 401); const r = await (await fetch(U + '/admin/api/phones?days=7', { headers: { Authorization: 'Bearer test-owner-key' } })).json();
-    assert.equal(r.sum[0].runs, 1); assert.equal(r.sum[0].closed, 1); assert.equal(r.place[0].p, 'Oja Market'); assert.equal(r.last.length, 1); const page = await (await fetch(U + '/admin')).text(); assert.match(page, /data-v="phones"/);
+    assert.equal(r.sum[0].runs, 1); assert.equal(r.sum[0].closed, 1); assert.equal(r.place[0].p, 'Oja Market'); assert.equal(r.last.length, 1); const page = await (await fetch(U + '/admin')).text(); assert.match(page, /api\('phones\?days=/);
     const js = page.match(/<script>([\s\S]*)<\/script>/)[1]; new Function(js);   // (the page's own code must at least read)
   } finally { srv.close(); srv.closeAllConnections(); }
 });

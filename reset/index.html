@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Where a password link opens. The link's secret is after the # so it never reaches a web server's log; it goes only to the game server. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://game.naijastreet.app http://localhost:8080 http://127.0.0.1:8080; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0B0D11">
+<title>New password · Naija Streets</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0B0D11;--field:#15181E;--line:#39414D;--text:#F7EFDF;--soft:#B9B4A8;--danfo:#F2B705;--ink:#14120A;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 20px;background:var(--bg);color:var(--text);font:400 17px/1.45 Barlow,system-ui,sans-serif}
+main{width:100%;max-width:380px}.brand{font:20px/1 Bungee,Impact,sans-serif;margin-bottom:26px}.brand b{color:var(--danfo);font-weight:400}
+h1{font-size:27px;line-height:1.15;margin:0 0 8px;overflow-wrap:anywhere}p{margin:0 0 16px;color:var(--soft);text-wrap:pretty}
+form{display:grid;gap:12px}input:not([type=checkbox]){width:100%;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px}input::placeholder{color:#969184}
+label{display:flex;gap:10px;align-items:center;padding:4px 0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--danfo)}
+button,.go{display:block;width:100%;font:700 18px/1.2 Barlow,system-ui,sans-serif;text-align:center;text-decoration:none;color:var(--ink);background:var(--danfo);border:0;border-radius:10px;padding:15px;cursor:pointer}button:hover,.go:hover{background:#ffca2b}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}#err{color:#FF8D73;font-weight:600;margin:0;min-height:1.45em}
+</style></head><body><main>
+<div class="brand"><b>NAIJA</b> STREETS</div>
+<div id="wait"><h1>Checking your link</h1><p>One moment.</p></div>
+<form id="f" hidden><h1 id="hi">New password</h1><p>Use at least 6 characters. Any other phone will be signed out.</p>
+<input id="u" type="text" autocomplete="username" readonly tabindex="-1" hidden>
+<input id="a" type="password" autocomplete="new-password" maxlength="72" placeholder="New password" aria-label="New password">
+<input id="b" type="password" autocomplete="new-password" maxlength="72" placeholder="Type it again" aria-label="Type it again">
+<label><input id="s" type="checkbox">Show password</label>
+<button id="go">Save password</button><p id="err" role="alert"></p></form>
+<div id="done" hidden><h1>Password saved</h1><p>Sign in as <b id="who" style="color:var(--text)"></b> with your new password.</p><a class="go" href="/">Play Naija Streets</a></div>
+<div id="bad" hidden><h1 id="bh">This link does not work</h1><p id="bp"></p><button id="re" hidden>Try again</button></div>
+</main><script>
+const $ = i => document.getElementById(i), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (local ? 'http://' + location.hostname + ':8080' : 'https://game.naijastreet.app') + '/newpass';
+const key = location.hash.slice(1); try { history.replaceState(null, '', location.pathname); } catch (e) { /* stays in the address */ }   // the secret leaves the address bar and the history
+const show = i => { for (const x of ['wait', 'f', 'done', 'bad']) $(x).hidden = x !== i; };
+const no = (h, p, again) => { $('bh').textContent = h; $('bp').textContent = p; $('re').hidden = !again; show('bad'); };
+async function ask(o) {   // text/plain: no extra question from the browser before it
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o), credentials: 'omit' }); return r.json();
+}
+async function start() {
+  show('wait'); if (!key) return no('Open the link again', 'Go back to the message you got and tap the link there. If it still does not open, ask for a new one.');
+  try { const r = await ask({ k: key }); if (!r.name) return r.old ? no('This link does not work', r.e) : no('Please wait', r.e || 'Try again.', 1); $('hi').textContent = 'New password for ' + r.name; $('u').value = r.name; $('who').textContent = r.name; show('f'); $('a').focus(); }
+  catch (e) { no('No connection', 'Check your network, then try again. Your link still works.', 1); }
+}
+$('re').onclick = start; $('s').onchange = () => { $('a').type = $('b').type = $('s').checked ? 'text' : 'password'; };
+$('f').onsubmit = async e => {
+  e.preventDefault(); const p = $('a').value; $('err').textContent = '';
+  if (p.length < 6) return void ($('err').textContent = 'Use at least 6 characters.');
+  if (p !== $('b').value) return void ($('err').textContent = 'The two passwords are not the same.');
+  $('go').disabled = true;
+  try { const r = await ask({ k: key, p }); if (r.ok) { $('a').value = $('b').value = ''; show('done'); } else if (r.old) no('This link was already used', 'Try to sign in with the password you just typed. If that does not work, ask for a new link.'); else $('err').textContent = r.e || 'Try again.'; }
+  catch (x) { $('err').textContent = 'No connection. Check your network and try again.'; }
+  $('go').disabled = false;
+};
+start();
+</script></body></html>

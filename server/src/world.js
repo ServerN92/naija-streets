@@ -509,6 +509,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     tick, slow,
     get online() { return online.size; },
     isOnline: uid => online.has(uid),
+    get onlineIds() { return [...online.keys()]; },
     conn: uid => online.get(uid) || null,
     credit, note,
     // the owner moves money: by a difference (give or seize) or to a set figure; works for players online or not

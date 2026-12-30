@@ -1,5 +1,6 @@
 // Naija Streets game server: one small Node program (no npm packages), a WebSocket at /ws and an SQLite file.
 //   PORT (8080), DB_PATH (/data/naija.db), ORIGINS (pages allowed to connect, comma separated),
+//   SITE_URL (https://naijastreet.app: where the password links open),
 //   TRUST_PROXY=1 behind Fly (the player's address comes from Fly-Client-IP), RESEND_API_KEY + MAIL_FROM for reset emails.
 import http from 'node:http';
 import path from 'node:path';
@@ -14,6 +15,7 @@ import { YH } from './yahoo.js';
 import { tunePol } from './politics.js';
 import { createAdmin } from './admin.js';
 import { createPhones } from './phones.js';
+import { createLinks } from './links.js';
 
 const PORT = +process.env.PORT || 8080;
 const DB_PATH = process.env.DB_PATH || './data/naija.db';
@@ -33,7 +35,9 @@ if (process.env.PARK_TEST === '1') { tune(process.env); tunePvp(process.env); co
 const world = createWorld({ db, mail, log, regPerHour: +process.env.REG_PER_HOUR || 20 });
 const perIp = new Map();
 const phones = createPhones({ db, log });
-const admin = createAdmin({ db, world, token: process.env.ADMIN_TOKEN, log, phones });
+const links = createLinks({ db, world, log });
+const BACKUP_DIR = process.env.BACKUP_DIR || path.join(path.dirname(DB_PATH), 'backups');
+const admin = createAdmin({ db, world, token: process.env.ADMIN_TOKEN, log, phones, links, site: process.env.SITE_URL, dbFile: DB_PATH, backupDir: BACKUP_DIR });
 if (!process.env.ADMIN_TOKEN) log('no ADMIN_TOKEN secret: /admin is off');
 
 function ipOf(req) {
@@ -46,6 +50,7 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/admin') && admin.handle(req, res, url, ipOf(req))) return;
   if (url.pathname === '/phone') return phones.handle(req, res, ipOf(req), originOk(req.headers.origin));
+  if (url.pathname === '/newpass') return links.handle(req, res, ipOf(req), originOk(req.headers.origin));
   const cors = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
   if (url.pathname === '/health') { res.writeHead(200, { ...cors, 'Content-Type': 'text/plain' }); return res.end('ok'); }
   if (url.pathname === '/stats') { res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ online: world.online, proto: PROTO })); }
@@ -68,7 +73,6 @@ server.on('clientError', (e, socket) => { try { socket.end('HTTP/1.1 400 Bad Req
 
 world.start();
 // a clean copy of the database every day (kept a week) next to it, on top of Fly's own volume snapshots
-const BACKUP_DIR = process.env.BACKUP_DIR || path.join(path.dirname(DB_PATH), 'backups');
 function backup() { try { const f = db.backup(BACKUP_DIR); if (f) log('backup', f); } catch (e) { log('backup failed', e && e.message); } }
 if (DB_PATH !== ':memory:') { setTimeout(backup, 60e3).unref(); setInterval(backup, 24 * 3600e3).unref(); }
 server.listen(PORT, () => log(`listening on ${PORT}; db ${DB_PATH}; ${db.users()} accounts; email reset ${mail.on ? 'on' : 'off'}`));
