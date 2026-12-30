@@ -24,7 +24,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="af25d0bb55">
+<meta name="ns-build" content="74620addb8">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -210,7 +210,7 @@ button:focus-visible{outline:2px solid var(--danfo);outline-offset:2px}
 .speedo{position:absolute;right:calc(22px + var(--sr));bottom:calc(22px + var(--sb));text-align:right;text-shadow:0 3px 10px rgba(0,0,0,.7)}
 .speedo b{display:block;font-family:var(--fd);font-weight:400;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
 .speedo small{font-weight:700;letter-spacing:.2em;color:var(--danfo);font-size:14px}
-.toast{position:fixed;left:50%;top:calc(8px + var(--st));transform:translate(-50%,-160%);opacity:0;z-index:45;background:rgba(14,16,21,.86);color:#fff;font-weight:600;font-size:15px;line-height:1.32;padding:8px 16px 8px 14px;border-radius:14px;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.08);text-shadow:none;max-width:min(560px,calc(100vw - 40px));text-align:left;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.9,.28,1.12),opacity .32s ease;will-change:transform}
+.toast{position:fixed;left:50%;top:calc(8px + var(--st) + var(--gt,0px));transform:translate(-50%,-160%);opacity:0;z-index:45;background:rgba(14,16,21,.86);color:#fff;font-weight:600;font-size:15px;line-height:1.32;padding:8px 16px 8px 14px;border-radius:14px;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.08);text-shadow:none;max-width:min(560px,calc(100vw - 40px));text-align:left;pointer-events:auto;transition:transform .42s cubic-bezier(.2,.9,.28,1.12),opacity .32s ease;will-change:transform}
 .toast.show{transform:translate(-50%,0);opacity:1}
 .carecard{z-index:46;max-width:min(350px,calc(100vw - 20px));font-size:13px;padding:10px 14px 9px 12px;border-left-color:#7be0a0}
 .carecard h4{margin:0 0 4px;font:700 13.5px/1.1 'Barlow Semi Condensed',sans-serif;color:#fff7e6}
@@ -260,7 +260,6 @@ body.touchui .ward .kb{display:none}
 .ph-app{background:var(--danfo);color:var(--ink);font-family:var(--fd);font-size:16px;padding:9px 14px}
 .ph-kinds{display:flex;gap:6px;margin:0 0 8px}.ph-kind{flex:1;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;color:var(--cream);font-weight:700;font-size:14px;min-height:40px}.ph-kind.on{background:var(--danfo);color:var(--ink);border-color:var(--danfo)}
 .ph-tabs{display:flex;background:var(--danfo)}.ph-tab{flex:1;background:none;border:none;font-family:var(--fd);font-size:15px;padding:10px 6px;color:rgba(14,16,20,.5);min-height:42px}.ph-tab.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
-.jobhud{position:fixed;right:calc(18px + var(--sr));top:calc(64px + var(--st));text-align:right;font-family:var(--fd);font-size:13px;color:#ffe08a;text-shadow:0 1px 3px #000;max-width:min(300px,45vw);pointer-events:none}.jobhud.late{color:#ff9b8a}
 .ph-app small{font-family:var(--fb, inherit);font-weight:700;font-size:11px;margin-left:6px;opacity:.75}
 #phBody{padding:10px 12px 10px}
 .ph-h{margin:2px 0 8px!important;color:var(--cream)!important;letter-spacing:0!important;text-transform:none!important;font-size:17px!important}
@@ -271,6 +270,8 @@ body.touchui .ward .kb{display:none}
 .ph-row .fare{font-weight:700;color:var(--danfo);white-space:nowrap}
 .ph-card{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.4);color:var(--cream);font-size:14px}
 .ph-card b{font-size:18px}
+.ph-row .fare{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.ph-row .fare b{font-size:14px}.ph-row .fare i{font:800 12px/1 var(--fb,system-ui);background:#2fd47c;color:#08130c;border-radius:9px;padding:7px 11px}
+.ph-how{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px}.ph-how div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 5px;text-align:center;color:var(--cream);font-size:12px;font-weight:600;line-height:1.2}.ph-how i{display:grid;place-items:center;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:#2fd47c;color:#08130c;font:800 13px/1 var(--fb,system-ui)}
 .ph-live,.ph-note{color:var(--cream);font-size:14px;margin:10px 2px}
 .ph-btn{width:100%;min-height:46px;border-radius:12px;border:none;font-weight:700;font-size:15px;margin-top:8px}
 .ph-btn.go{background:var(--danfo);color:var(--ink)}.ph-btn.no{background:rgba(255,255,255,.1);color:var(--cream)}
@@ -456,8 +457,6 @@ body.btnedit .zone{pointer-events:none}body.btnedit #touch::before{content:'';po
 .hpbar.ease i.full{background:#d9534f;animation:easeP 1s infinite alternate}
 @keyframes easeP{from{opacity:1}to{opacity:.45}}
 .vitals{flex-wrap:wrap;row-gap:5px}.vitals .care{flex-basis:100%}
-.task{margin-top:6px;display:flex;align-items:center;gap:6px;width:max-content;max-width:min(420px,52vw);padding:5px 11px 5px 8px;border-radius:10px;background:rgba(10,12,16,.62);border:1px solid rgba(242,183,5,.55);border-left:3px solid var(--danfo);color:#fff;font:700 13px/1.25 'Barlow Semi Condensed',sans-serif;pointer-events:auto;cursor:pointer}
-.task[hidden]{display:none}.task.new{animation:taskNew 1.6s ease-out 2}@keyframes taskNew{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px rgba(242,183,5,.5),0 0 18px rgba(242,183,5,.6)}}.task em{font-style:normal;font-size:14px}
 .hus{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,9,12,.74);padding:14px calc(14px + var(--sr)) 14px calc(14px + var(--sl))}
 .hus[hidden]{display:none}
 .hus-card{width:min(680px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#17191e,#0d0f13);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 18px 14px;color:var(--cream);box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column}
@@ -700,8 +699,6 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
             <span class="cb" id="bathFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V6.500A3 3 0 0 1 11 6M7.500 9.500a4 4 0 0 1 7.500-1.600ZM11 12.500l-.6 2M14.200 11.500l1.200 1.800M10 17.500l-.6 2M14.500 16.500l1 1.800M18.500 13l1.300 1.400"/></svg></span><b>BATH</b><u>100%</u></span>
           </div></div></div></div>
     <div class="vitals2"><span class="stars" id="stars" hidden aria-label="Police wanted level"></span><span class="hunt" id="hunt" hidden role="status"></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button><span class="onlN" id="onlN" hidden></span></div>
-    <div class="task" id="task" role="button" tabindex="-1" hidden><em id="taskE" aria-hidden="true">💼</em><span id="taskT"></span></div>
-    <div class="jobhud" id="job" hidden></div>
     <div class="foe" id="foe" hidden><span id="foeName">AREA BOY</span><div class="hpbar"><i id="foeFill"></i></div></div></div>
   <div class="tr">
     <div class="chip" id="clock" aria-live="off"><svg id="wIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="t" id="clockT">--:--</span><span class="w" id="clockW"></span></div>
@@ -713,6 +710,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
   <button type="button" id="mmWrap" aria-label="Open the map"><canvas id="mm" width="420" height="420"></canvas><span class="mmtag">MAP</span></button>
   <div class="prompt" id="prompt" hidden role="button" tabindex="-1"><kbd id="promptKey">E</kbd><span id="promptTxt"></span></div>
   <div class="speedo" id="speedo" hidden><b id="spd">0</b><small>KM/H</small></div>
+  <div class="goal" id="task" role="button" tabindex="-1" hidden></div>
   <div class="toast" id="toast" hidden></div>
   <div class="toast carecard" id="careCard" hidden role="dialog" aria-label="Your care bars"></div>
   <div class="toast romcard" id="romCard" hidden role="dialog" aria-label="Love request"></div>
@@ -834,7 +832,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
       <button type="button" data-t="off" aria-pressed="false">Off</button>
     </div>
     <div class="seg" style="margin-top:8px"><button type="button" id="tipsAgain">Show all the tips again</button></div>
-    <p class="note">A short tip shows the first time you meet something new: the phone, driving, fighting, the map and more.</p>
+    <p class="note">A hand shows where to tap, and a short tip comes the first time you meet something new. "Show all the tips again" starts the lessons from the beginning.</p>
     <h3>Time and weather</h3>
     <p class="note" style="margin-top:0">Day, night, rain and harmattan change by themselves, at the same moment for every player in Lagos. One game day lasts 2 hours: long mornings, afternoons and evenings, and a short night.</p>
     <div id="keys">
@@ -852,7 +850,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
         <dt>G</dt><dd>Slam the man you are fighting down, or carry someone</dd>
         <dt>H</dt><dd>Horn</dd>
         <dt>B</dt><dd>Your bag: cash in your hand, spray it, give it, and the things you carry</dd>
-        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (OYA RIDE) and delivery jobs (OYA WORK). Backspace goes back inside the phone</dd>
+        <dt>P</dt><dd>Your phone: calls (112 for police), messages, Gist, camera, rides (OYA RIDE) and delivery jobs (DELIVERIES). Backspace goes back inside the phone</dd>
         <dt>1–6 · Tab</dt><dd>Fists, baton, katana, AK-47, grenade, petrol bomb (from Oga Shege)</dd>
         <dt>Right mouse / K</dt><dd>Aim the AK or a throw (left mouse or J fires or throws, R reloads)</dd>
         <dt>G with a weapon</dt><dd>Rob the person in front of you</dd>
@@ -1037,7 +1035,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=af25d0bb55"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=74620addb8"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

@@ -20,7 +20,7 @@ const CSS = `
 /* what the phone itself says when you do something (no popups from outside) */
 .iph-hud{position:absolute;left:50%;bottom:15cqw;transform:translateX(-50%);z-index:70;background:rgba(36,36,42,.94);color:#fff;font-size:3.6cqw;font-weight:600;padding:2.2cqw 4.4cqw;border-radius:6cqw;white-space:nowrap;max-width:86%;overflow:hidden;text-overflow:ellipsis;pointer-events:none;animation:hudIn .22s ease-out;box-shadow:0 2cqw 5cqw rgba(0,0,0,.4)}
 @keyframes hudIn{from{opacity:0;transform:translate(-50%,40%)}to{opacity:1;transform:translateX(-50%)}}
-.iph{--w:clamp(236px,calc((100vh - 70px - var(--st) - var(--sb)) * .465),320px);width:var(--w);height:min(calc(var(--w) * 2.16),calc(100vh - 24px - var(--st) - var(--sb)));
+.iph{--w:clamp(284px,calc((100vh - 70px - var(--st) - var(--sb)) * .465),330px);width:var(--w);height:min(calc(var(--w) * 2.16),calc(100vh - 24px - var(--st) - var(--sb)));
   border-radius:calc(var(--w) * .165);background:#08080a;padding:calc(var(--w) * .03);box-sizing:border-box;container-type:inline-size;position:relative;
   box-shadow:0 0 0 1.5px #4a4d55,0 0 0 4px #17181c,0 0 0 5px #2b2d33,0 26px 60px rgba(0,0,0,.65);transform-origin:100% 100%;animation:iphUp .32s cubic-bezier(.2,.9,.25,1)}
 @keyframes iphUp{from{transform:translateY(40%) scale(.92);opacity:0}to{transform:none;opacity:1}}
@@ -197,6 +197,27 @@ body.ph-cam #mmWrap,body.ph-cam #phoneBtn,body.ph-cam #touch .tbtns{visibility:h
 @keyframes pbBump{0%,100%{transform:none}25%{transform:scale(1.15) rotate(-8deg)}55%{transform:scale(.95) rotate(5deg)}80%{transform:rotate(-2deg)}}
 @keyframes pbPop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:none}}
 @media (max-height:420px){.iph-wrap{bottom:calc(6px + var(--sb))}}
+/* rows: the whole row is the button; the words may take two lines */
+.iph-li b{font-size:max(13.5px,4.1cqw)!important}.iph-li small{font-size:max(11.5px,3.4cqw)!important;opacity:.72!important}.iph-li .tx b,.iph-li .tx small{white-space:normal!important;overflow:visible!important;line-height:1.22!important}
+.iph-li:has(>.fm-btn:not(.off)),.iph-li:has(>.sv-btn:not(.off)){cursor:pointer}.iph-li:has(>.fm-btn:not(.off)):active,.iph-li:has(>.sv-btn:not(.off)):active{background:rgba(120,120,128,.14)}
+.fm-btn,.sv-btn{font-size:max(12px,3.5cqw)!important;padding:2.3cqw 3.6cqw!important}.nudge{animation:nudge .7s}@keyframes nudge{0%,100%{transform:none}25%{transform:scale(1.16)}50%{transform:scale(.96)}75%{transform:scale(1.1);box-shadow:0 0 0 5px rgba(47,212,124,.4)}}
+.iph-note{font-size:max(12px,3.6cqw)}.iph-h{font-size:max(11.5px,3.4cqw);text-transform:none;letter-spacing:0;font-weight:700;opacity:.72}.iph-ic span{font-size:max(10.5px,3.1cqw)}
+/* a word at the top of an app the first times you open it: what it is for */
+.iph-tip{display:flex;gap:2.6cqw;align-items:center;margin:0 0 3.4cqw;padding:2.8cqw 3.2cqw;border-radius:3.6cqw;background:#e3f8ec;color:#0d3b22;font-size:max(12.5px,3.7cqw);line-height:1.3;font-weight:600;width:100%;box-sizing:border-box;text-align:left}.iph-tip i{flex:none;display:grid;place-items:center;width:6.6cqw;height:6.6cqw;border-radius:50%;background:#1f9d57;color:#fff;font-style:normal;font-weight:800}.iph-tip u{margin-left:auto;text-decoration:none;opacity:.5;font-size:5cqw;line-height:1}
+/* your work now: on the home screen and in My Job */
+.nw{display:block;position:relative;width:100%;box-sizing:border-box;text-align:left;border-radius:5cqw;padding:3.6cqw 4cqw 4cqw;background:linear-gradient(140deg,#16a35f,#0a5c37);color:#fff!important;box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.28);overflow:hidden}.nw.hot{background:linear-gradient(140deg,#e2583f,#8f2415)}
+.nw small{display:flex;justify-content:space-between;gap:2cqw;font-size:max(11.5px,3.4cqw);font-weight:700;opacity:.92}.nw b{display:block;font-size:max(16px,5.3cqw);line-height:1.18;font-weight:800;margin:1cqw 0 0;text-wrap:balance}
+.nw .br{height:2cqw;border-radius:2cqw;background:rgba(255,255,255,.25);margin-top:2.6cqw;overflow:hidden}.nw .br i{display:block;height:100%;border-radius:2cqw;background:#fff}
+.nw .gb{display:block;margin-top:3cqw;padding:3cqw;border-radius:3.2cqw;background:#fff;color:#0a5c37;text-align:center;font-weight:800;font-size:max(14px,4.3cqw);line-height:1}.nw.hot .gb{color:#8f2415}
+.iph-home .nw{margin:0 0 3.4cqw}.iph-home .nw .gb{margin-top:2.6cqw;padding:2.6cqw}
+@media (max-height:520px){.iph-home .iph-wid{gap:3cqw;margin-bottom:3cqw}.iph-home .iph-w{height:17cqw;padding:2.2cqw 3.4cqw;border-radius:4.4cqw}.iph-home .iph-w .ph-big{font-size:7cqw;font-weight:500}.iph-home .iph-w .mid:not(:nth-child(2)),.iph-home .iph-w small:last-child:not(:first-child){display:none}.iph-home .iph-w .mid{font-size:5.4cqw!important}.iph-home .iph-ask{margin:3cqw 0}
+.iph-home .nw{padding:2.8cqw 3.4cqw 3cqw}.iph-home .nw .br{height:1.4cqw;margin-top:2cqw}.iph-home .nw .gb{margin-top:2.2cqw}}
+.mj-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin:0 0 4cqw}.mj-3 div{position:relative;background:#fff;border-radius:3.6cqw;padding:3cqw 1.6cqw 2.8cqw;text-align:center;font-size:max(11.5px,3.4cqw);line-height:1.2;font-weight:700;color:#1b1f24}.mj-3 i{display:grid;place-items:center;width:11cqw;height:11cqw;margin:0 auto 1.6cqw;border-radius:50%;background:#e3f8ec;color:#0f7a46}.mj-3 i svg{width:62%;height:62%}.mj-3 u{position:absolute;left:1.8cqw;top:1.4cqw;text-decoration:none;font-weight:800;opacity:.45}
+.mj-t{display:flex;align-items:center;gap:3cqw;padding:2.8cqw 3.4cqw;border-bottom:1px solid rgba(0,0,0,.07);font-size:max(13.5px,4.1cqw);font-weight:600;line-height:1.2;color:#1b1f24}.mj-t:last-child{border:none}.mj-t i{flex:none;display:grid;place-items:center;width:6.4cqw;height:6.4cqw;border-radius:50%;border:.6cqw solid #c9ced6;box-sizing:border-box;color:#fff;font-style:normal;font-weight:800;font-size:3.6cqw}.mj-t.done{color:#7b838d}.mj-t.done i{background:#1f9d57;border-color:#1f9d57}.mj-t.now i{border-color:#1f9d57;box-shadow:inset 0 0 0 1cqw #fff,inset 0 0 0 4cqw #1f9d57}.mj-t span{flex:1}.mj-t em{font-style:normal;font-size:max(12px,3.5cqw);color:#0f7a46;font-weight:800;white-space:nowrap}
+.mj-r{padding:3.4cqw}.mj-r b{display:block;font-size:max(15px,4.7cqw)}.mj-r small{display:block;font-size:max(11.5px,3.5cqw);opacity:.75;margin-top:.8cqw;line-height:1.28}.mj-r .br{height:2cqw;border-radius:2cqw;background:#e3e6ea;margin-top:2.4cqw;overflow:hidden}.mj-r .br i{display:block;height:100%;background:#1f9d57;border-radius:2cqw}
+.mx-go{align-self:flex-start;margin-top:.6cqw;padding:2.4cqw 4cqw;border-radius:4cqw;background:#2fd47c;color:#08130c!important;font-weight:800;font-size:max(13px,3.9cqw)}
+.st-row{display:flex;align-items:center;gap:3cqw;width:100%;box-sizing:border-box;padding:3cqw 3.4cqw;text-align:left;border-bottom:1px solid rgba(0,0,0,.07);min-height:13cqw}.st-row:last-child{border:none}.st-row i{flex:none;display:grid;place-items:center;width:9cqw;height:9cqw;border-radius:2.6cqw;color:#fff;font-style:normal;font-size:5cqw}.st-row span{flex:1;font-size:max(13.5px,4.1cqw);font-weight:600;line-height:1.2}.st-row span small{display:block;font-size:max(11.5px,3.4cqw);font-weight:500;opacity:.65;margin-top:.4cqw}.st-row u{text-decoration:none;opacity:.4;font-size:6cqw;line-height:1}
+.st-sw{flex:none;width:12cqw;height:7.2cqw;border-radius:4cqw;background:#c9ced6;position:relative;transition:background .2s}.st-sw::after{content:'';position:absolute;left:.7cqw;top:.7cqw;width:5.8cqw;height:5.8cqw;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.st-sw.on{background:#2fb866}.st-sw.on::after{transform:translateX(4.8cqw)}
 .hm-ban{background:linear-gradient(135deg,#f8e7d8,#f1cdb2);color:#5a2a14;border-radius:3.6cqw;padding:3cqw 3.4cqw;font-size:3.3cqw;margin:0 0 3cqw;line-height:1.38}.hm-ban b{display:block;font-size:4.2cqw;margin-bottom:.6cqw;color:#8e3b22}
 .hm-cats{display:flex;gap:1.6cqw;overflow-x:auto;margin:0 0 3cqw;padding-bottom:.6cqw;scrollbar-width:none}.hm-cats::-webkit-scrollbar{display:none}
 .hm-cats button,.hm-hs button{flex:none;padding:1.7cqw 3.2cqw;border-radius:5cqw;background:rgba(120,120,128,.14);font-size:3.3cqw;font-weight:600;color:#333}.hm-cats button.on,.hm-hs button.on{background:#b4532a;color:#fff}
@@ -356,6 +377,8 @@ export function createPhone(api) {
   if (pBtn) { pBtn.innerHTML = `<span class="pb-ic">${PB_SVG}</span>`; pBtn.append(pbN); pBtn.addEventListener('animationend', () => pBtn.classList.remove('bump')); }
   dev.addEventListener('pointerdown', e => e.stopPropagation());
   dev.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+  scr.addEventListener('click', e => { const li = e.target.closest && e.target.closest('.iph-li'); if (!li || li.tagName === 'BUTTON' || e.target.closest('button,input,textarea,a')) return; const B = li.querySelectorAll(':scope>button'); if (B.length !== 1 || B[0].classList.contains('off')) return;
+    if (/₦|buy|hire|pay|sack|sell|change|resign|leave|drop/i.test(B[0].textContent + ' ' + (B[0].getAttribute('aria-label') || ''))) { B[0].classList.remove('nudge'); void B[0].offsetWidth; B[0].classList.add('nudge'); } else B[0].click(); });
   const wall = h('div', 'iph-wall'); scr.append(wall);
   const setWall = () => { const w = S.wall; wall.style.background = typeof w === 'number' ? (WALLS[w] || WALLS[0]).css : `url(${(S.photos.find(p => p.id === w) || {}).src || ''}) center/cover`; if (typeof w === 'number') wall.style.backgroundSize = 'cover'; };
   const st = h('div', 'iph-st'), timeEl = h('span'); timeEl.id = 'phTime';
@@ -367,20 +390,21 @@ export function createPhone(api) {
 
   // every app: its name and, in plain words, what it is for. They stand in groups on the home screen
   const go = k => () => openApp(k), A1 = {
-    hustle: ['My Job', 'Your hustle: today\'s tasks, your rank and pay'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Apply to a school, get a certificate, earn more'], prin: ['Principal', 'Accept the students of both schools'], laptop: ['Laptop', 'Online street story. Risky money!'],
+    hustle: ['My Job', 'What to do now, and how to earn'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Apply to a school, get a certificate, earn more'], prin: ['Principal', 'Accept the students of both schools'], laptop: ['Laptop', 'Online street story. Risky money!'],
     wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'Apply to work at the Central Bank'],
     home: ['Furniture', 'Buy furniture and see what is in your store'], pets: ['Pets', 'Buy a pet for your house, its food and its clothes'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
     maps: ['Map', 'Every place in Lagos, and the way to it', () => { api.openMap(); }], ride: ['Taxi', 'Oya Ride: book a car or okada'], weather: ['Weather', 'Rain or sun today'],
     love: ['Love', 'Find a date, your partner, your wedding'], photos: ['Photos', 'The pictures you snapped'], politics: ['Politics', 'Join a party, vote, run for office'],
     sos: ['Police', 'Call 112 for help', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], settings: ['Settings', 'Your name and wallpaper'],
     orders: ['Orders', 'Customers call you: sew, cook, paint, repair, snap'], daily: ['Daily Gift', 'A gift every day, and three small tasks'],
-  }, GROUPS = [['Every day', ['daily', 'orders']], ['Work and earn', ['hustle', 'ranks', 'mega', 'services', 'work', 'farm', 'school', 'prin', 'laptop', 'cbn']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'pets', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
+  }, GROUPS = [['Work and earn', ['hustle', 'work', 'services', 'ranks', 'farm', 'school', 'mega', 'prin', 'laptop', 'cbn']], ['Every day', ['daily', 'orders']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'pets', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
+  const HINT = { hustle: 'Press the green button. It shows you what to do and where to go.', work: 'Tap a job to take it. Then follow the green line on the road.', services: 'Tap a person to hire them, or tap Find work and earn.', farm: 'Your crops, animals and store. Prices change every day.', school: 'Pick a school, then a course. A certificate gives you more pay.', wallet: 'See your money, send it to a friend, or take a loan.', home: 'Buy furniture here, then place it when you are inside your house.', tokunbo: 'Used furniture from other people. Cheaper than new.', cars: 'Tap Find to see the way to your car, or Bring to have it driven to you.', ride: 'Choose where you are going. A driver comes and carries you there.', orders: 'Customers call you here. Take the order, do the work, get paid.', daily: 'Collect your gift every day. Do three small tasks for more.', gist: 'See what people post. Tap + to post your own photo.', love: 'Find a date, then call or visit them to grow the love.', pets: 'Buy a pet for your house. Feed it and bath it to keep it happy.', rent: 'Pay your rent here, or find a room to let.', ranks: 'Do your work every day to rise. The best worker becomes the boss.', mega: 'Big companies you can buy when you have been the boss.', politics: 'Join a party, vote, or run for office.', laptop: 'Risky money. Police can catch you.' };
   const appOf = k => [k, A1[k][0], A1[k][2] || go(k)], shown = k => k === 'prin' ? !!(api.prin && api.prin()) : k !== 'rent' || (api.rent && api.rent());
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
   const badges = {};
   function appIcon([k, label, fn]) { const b = btn('iph-ic', [icon(k), h('span', null, label)], e => { const r = b.getBoundingClientRect(), s = scr.getBoundingClientRect(); R.origin = `${r.left - s.left + r.width / 2}px ${r.top - s.top + r.height / 3}px`; api.click && api.click(); fn(); }, label); b.dataset.g = k;
     if (k === 'gist' || k === 'msg' || k === 'daily' || k === 'prin') { const bd = h('div', 'iph-badge'); bd.hidden = true; b.append(bd); (badges[k] = badges[k] || []).push(bd); } return b; }
-  let widT, widW, widC, widWi, widB, w2s = () => { };
+  let nowH, widT, widW, widC, widWi, widB, w2s = () => { };
   function buildHome() {
     home.textContent = '';
     const scr = h('div', 'iph-scroll'); scr.addEventListener('pointerdown', e => e.stopPropagation()); scr.addEventListener('touchstart', e => e.stopPropagation(), { passive: true }); scr.addEventListener('touchmove', e => e.stopPropagation(), { passive: true });
@@ -388,14 +412,18 @@ export function createPhone(api) {
     const w1 = h('div', 'iph-w'); widT = h('div', 'ph-big'); widW = h('div', 'mid'); w1.append(h('small', null, 'Mushin, Lagos'), widT, widW);
     const w2 = btn('iph-w', [], () => openApp('wallet'), 'Wallet'); widC = h('div', 'mid'); widWi = h('small'); widC.style.fontSize = '6.4cqw'; widB = h('small', null, 'Wallet'); w2.append(widB, widC, widWi);
     w2s = () => { const b = BK.me && bankOf(BK.me.bank); w2.style.background = b ? `linear-gradient(135deg,${b.c}cc,${b.c2}cc)` : 'linear-gradient(135deg,rgba(15,155,88,.75),rgba(11,94,60,.75))'; }; w2s();
-    wid.append(w1, w2); scr.append(wid);
+    wid.append(w1, w2); nowH = h('div'); scr.append(nowH, wid);
     const all = h('div', 'iph-groups'), help = btn('iph-ask', [h('b', null, '?'), h('span', null, 'What is each app for?')], () => openApp('allapps'), 'What is each app for?'); scr.append(help);
     for (const [t, L] of GROUPS) { const K = L.filter(shown), g = h('div', 'iph-grp' + (K.length < 3 ? ' half' : '')), grid = h('div', 'iph-grid'); if (!all.firstChild) g.dataset.g = 'apps'; K.forEach(k => grid.append(appIcon(appOf(k)))); g.append(h('div', 'iph-gt', t), grid); all.append(g); } scr.append(all);
     home.append(scr);
     const dock = h('div', 'iph-dock'); dock.dataset.g = 'dock'; DOCK.forEach(a => dock.append(appIcon(a))); home.append(dock);
     refreshHome(); setBadges();
   }
+  // the green card: what to do now, and one big button that does it
+  function nowCard(big) { const g = api.goal && api.goal(); if (!g) return null; const p = g.of ? Math.min(100, Math.round(g.n / g.of * 100)) : -1, c = btn('nw' + (big ? ' mj-go' : '') + (g.hot ? ' hot' : ''), [h('small', null, h('span', null, 'Do this now'), g.tag ? h('span', null, g.tag) : null), h('b', null, g.t.replace(/[{}[\]]/g, ''))], () => { api.click && api.click(); api.goalGo(); }, 'Do this now: ' + g.t);
+    if (p >= 0) { const q = h('div', 'br'), i = h('i'); i.style.width = Math.max(2, p) + '%'; q.append(i); c.append(q); } if (g.btn) c.append(h('span', 'gb', g.btn === 'SHOW WAY' ? 'SHOW ME THE WAY' : g.btn)); c.dataset.k = [g.t, g.tag, p, g.btn].join('|'); return c; }
   function refreshHome() {
+    if (nowH) { const c = nowCard(); if (!c) nowH.textContent = ''; else if (!nowH.firstChild || nowH.firstChild.dataset.k !== c.dataset.k) nowH.replaceChildren(c); }
     const t = api.clock(); timeEl.textContent = t; if (widT) { widT.textContent = t; widW.textContent = `${wxIcon()} ${api.weather()} · ${temp()}°`; widC.textContent = api.naira(api.cash()); widWi.textContent = BK.me ? '••' + BK.me.acct.slice(-4) + ' · Balance' : 'Balance'; widB.textContent = BK.me ? bankOf(BK.me.bank).name : 'Wallet'; w2s(); }
     const lvl = Math.max(.12, 1 - ((Date.now() / 60000) % 240) / 300); batI.style.width = Math.round(lvl * 100) + '%'; batI.style.background = lvl < .2 ? '#ff3b30' : '#fff';
   }
@@ -414,9 +442,10 @@ export function createPhone(api) {
     else nav.append(t);
     if (back) { t.style.fontSize = '4.6cqw'; t.style.textAlign = 'center'; nav.append(t); }
     nav.append(right || h('span', 'iph-act'));
-    const body = h('div', 'iph-body'); v.append(nav, body); scr.insertBefore(v, isl); R.view = v; R.body = body; R.back = back ? back[1] : goHome; syncNav(); if (sc0) requestAnimationFrame(() => { body.scrollTop = sc0; }); return body;
+    const body = h('div', 'iph-body'); v.append(nav, body); scr.insertBefore(v, isl); if (R.app && R.app !== R.hintK) { R.hintK = R.app; R.hint = null; const t = HINT[R.app], n = (S.hint = S.hint || {})[R.app] || 0; if (t && n < 2) { S.hint[R.app] = n + 1; save(); R.hint = R.app; } } if (R.hint && R.hint === R.app && !back) { const q = btn('iph-tip', [h('i', null, 'i'), h('span', null, HINT[R.app]), h('u', null, '×')], () => { R.hint = null; S.hint[R.app] = 9; save(); q.remove(); }, 'Hide this'); body.append(q); }
+    R.view = v; R.body = body; R.back = back ? back[1] : goHome; syncNav(); if (sc0) requestAnimationFrame(() => { body.scrollTop = sc0; }); return body;
   }
-  function goHome() { R.app = null; R.back = null; if (R.view) { const v = R.view; v.style.transition = 'transform .22s, opacity .22s'; v.style.transform = 'scale(.4)'; v.style.opacity = '0'; setTimeout(() => v.remove(), 220); R.view = null; } home.classList.remove('away'); refreshHome(); setBadges(); syncNav(); }
+  function goHome() { R.app = null; R.hintK = null; R.back = null; if (R.view) { const v = R.view; v.style.transition = 'transform .22s, opacity .22s'; v.style.transform = 'scale(.4)'; v.style.opacity = '0'; setTimeout(() => v.remove(), 220); R.view = null; } home.classList.remove('away'); refreshHome(); setBadges(); syncNav(); }
   function toHome() { if (R.call) endCall(true); const b = scr.querySelector('.iph-hud'); if (b) b.remove(); goHome(); }
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
@@ -629,14 +658,19 @@ export function createPhone(api) {
         if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'laptop') openApp('laptop'); }, 60); }); row.append(bb); }
         L.append(row); }
       b.append(L); } }
-  function hustleApp() {   // My Hustle: the job you picked and its tasks (the game makes the rows)
-    const d = api.hustle && api.hustle(); const b = frameApp('My Job', { light: true }); R.view.querySelector('h1').style.color = '#e8590c';
-    if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
-    for (const sec of d.sections) { if (sec.h) b.append(h('div', 'iph-h', sec.h)); const L = h('div', 'iph-list');
-      for (const r of sec.rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#e8590c'; row.append(tx);
-        if (r.btn) { const bb = btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(() => { if (R.open && R.app === 'hustle') openApp('hustle'); }, 60); }); row.append(bb); }
-        L.append(row); }
-      b.append(L); } }
+  // My Job: one big green card (what to do now), the work in three pictures, the tasks, the rank (the game gives the facts)
+  function hustleApp() { const d = api.hustle && api.hustle(), b = frameApp('My Job', { light: true }), list = () => { const L = h('div', 'iph-list'); b.append(L); return L; }, again = () => { if (R.open && R.app === 'hustle') openApp('hustle'); };
+    R.view.querySelector('h1').style.color = '#0f7a46'; if (!d) { b.append(h('div', 'iph-note', 'Loading…')); return; }
+    const c = nowCard(true); if (c) { c.style.marginBottom = '4cqw'; b.append(c); }
+    if (!d.job) { if (!c) b.append(btn('iph-btn', [d.pick.name], d.pick.act)); b.append(h('div', 'iph-note', d.pick.sub)); return; }
+    if (d.today.length) for (const s of d.today) { if (s.h) b.append(h('div', 'iph-h', s.h)); jobRows(list(), s.rows, again); }
+    b.append(h('div', 'iph-h', `How ${d.job.toLowerCase()} work goes`)); const g = h('div', 'mj-3'); d.how.forEach((q, i) => { const o = h('div'), ic = h('i'); ic.innerHTML = q.svg; o.append(h('u', null, String(i + 1)), ic, h('span', null, q.t)); g.append(o); }); b.append(g);
+    if (d.tasks.length) { b.append(h('div', 'iph-h', 'Your first tasks')); const L = list(); for (const t of d.tasks) L.append(h('div', 'mj-t' + (t.done ? ' done' : t.now ? ' now' : ''), h('i', null, t.done ? '✓' : ''), h('span', null, t.t), t.sub ? h('em', null, t.sub) : null)); }
+    else if (d.bonus) b.append(h('div', 'iph-note', `Finish today's work and get ${d.bonus} extra.`));
+    const r = d.rank; b.append(h('div', 'iph-h', 'Your rank')); const K = h('div', 'mj-r', h('b', null, r.n)); K.append(h('small', null, r.pol ? 'Make arrests to rise.' : `${r.pay ? `Your pay is ${r.pay}% higher.` : 'Work more and your pay goes up.'}${r.set ? ` Your boys bring you ${r.set} every day.` : ''}`));
+    if (r.next) { const q = h('div', 'br'), i = h('i'); i.style.width = Math.max(3, Math.min(100, Math.round((r.pts - r.from) / (r.of - r.from) * 100))) + '%'; q.append(i); K.append(q, h('small', null, `${r.pts} of ${r.of} points to become ${r.next}`)); } list().append(K);
+    if (d.rows.length) jobRows(list(), d.rows, again); jobRows(list(), [d.pick], again); }
+  function jobRows(L, rows, again) { for (const r of rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#0f7a46'; row.append(tx); if (r.btn) row.append(btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(again, 60); })); L.append(row); } }
   // ---------------------------------------------------------------- CBN: the Central Bank (apply, your position and pay, the Governor's desk)
   R.cbnDraft = R.cbnDraft || { letter: '', msg: {} };
   function cbnApp() {
@@ -794,6 +828,7 @@ export function createPhone(api) {
     if (id) { const t = S.threads.find(x => x.id === id); R.thread = id; if (!t) return; R.badge.msg = Math.max(0, R.badge.msg - (t.unread || 0)); t.unread = 0; save(); setBadges();
       const b = frameApp(t.n, { back: ['Back', () => { R.thread = null; openApp('msg'); }] }), th = h('div', 'mx-th');
       let last = 0; for (const m of t.m) { if (m.t - last > 1800e3) th.append(h('div', 'mx-t', new Date(m.t).toLocaleString('en-NG', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))); last = m.t; th.append(h('div', 'mx-b ' + (m.me ? 'me' : 'them'), m.x)); }
+      if (id === 'hustle' && api.goal && api.goal()) th.append(btn('mx-go', ['Show me what to do'], () => api.goalGo()));
       b.append(th); if (t.rep && t.rep.length) { const ch = h('div', 'iph-chips'); t.rep.forEach((r, i) => ch.append(btn('', [r], () => { t.m.push({ t: Date.now(), x: r, me: 1 }); save(); openApp('msg', id); if (t.ans) setTimeout(() => sms(t.id, t.n, t.c, t.e, t.ans[i] || pick(t.ans)), rr(2500, 6000)); }))); b.append(ch); }
       setTimeout(() => { b.scrollTop = b.scrollHeight; }, 30); return; }
     R.thread = null; const b = frameApp('Messages'), L = h('div', 'iph-list');
@@ -1004,10 +1039,15 @@ export function createPhone(api) {
   function weatherApp() { const b = frameApp('Weather'); R.view.style.background = 'linear-gradient(180deg,#3a7bd5,#1c3f7a)'; const w = h('div', 'wt'); w.append(h('div', 'c', 'Mushin, Lagos'), h('div', 't', temp() + '°'), h('div', 'c', `${wxIcon()} ${api.weather()}`), h('small', null, `${api.clock()} · Feels like ${temp() + 3}°`));
     const hrs = h('div', 'wt-hours'), h0 = api.hour(); for (let i = 0; i < 6; i++) { const hr = (Math.floor(h0) + i * 2) % 24, d = h('div'); const tt = Math.round(27 + 5 * Math.cos((hr - 14) / 24 * 6.283) - api.rain() * 4 * (i < 2 ? 1 : .5)); d.append(h('span', null, i ? `${hr}:00` : 'Now'), h('i', null, (hr < 7 || hr > 18) ? '🌙' : i < 2 ? wxIcon() : '⛅'), h('span', null, tt + '°')); hrs.append(d); }
     w.append(hrs, h('div', 'iph-note', api.rain() > .2 ? 'Rain dey fall. Carry umbrella and drive slow.' : 'Normal Lagos weather. Drink water, the sun no dey play.')); b.append(w); }
-  function settingsApp() { const b = frameApp('Settings'); b.append(h('div', 'iph-h', 'Your name on Gist')); const inp = h('input', 'iph-in'); inp.value = S.name || api.playerName() || ''; inp.maxLength = 20; inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('change', () => { S.name = inp.value.trim(); save(); }); b.append(inp);
+  function settingsApp() { const b = frameApp('Settings', { light: true }), sec = t => { b.append(h('div', 'iph-h', t)); const L = h('div', 'iph-list'); b.append(L); return L; };
+    const row = (L, e, col, t, x, fn, sw) => { const i = h('i', null, e), q = btn('st-row', [i, h('span', null, t, x ? h('small', null, x) : null), sw === undefined ? h('u', null, '›') : h('span', 'st-sw' + (sw ? ' on' : ''))], () => { api.click && api.click(); fn(); }, t); i.style.background = col; if (sw !== undefined) { q.lastChild.style.flex = 'none'; q.setAttribute('role', 'switch'); q.setAttribute('aria-checked', String(!!sw)); } L.append(q); };
+    const H = sec('Help'); row(H, '👉', '#1f9d57', 'What should I do now?', 'Shows your work and where to go', () => { if (api.goal && api.goal()) api.goalGo(); else openApp('hustle'); });
+    row(H, '?', '#5b5bd6', 'What is each app for?', '', () => openApp('allapps')); if (api.tips) { const on = api.tips(); row(H, '💡', '#e8a400', 'Tips and the pointing hand', on ? 'On' : 'Off', () => { api.tips(!on); openApp('settings'); }, on); row(H, '↻', '#0a84ff', 'Teach me again from the start', '', () => { api.tips('again'); phToast('Close your phone to start'); }); }
+    row(sec('The game'), '⚙️', '#6b7280', 'Graphics, sound and buttons', 'Opens the game settings', () => api.gameSettings && api.gameSettings());
+    b.append(h('div', 'iph-h', 'Your name on Gist')); const inp = h('input', 'iph-in'); inp.value = S.name || api.playerName() || ''; inp.maxLength = 20; inp.style.background = '#fff'; inp.addEventListener('keydown', e => e.stopPropagation()); inp.addEventListener('change', () => { S.name = inp.value.trim(); save(); phToast('Name saved'); }); b.append(inp);
     b.append(h('div', 'iph-h', 'Wallpaper')); const g = h('div', 'px-grid'); g.style.margin = '0';
     WALLS.forEach((w, i) => { const d = h('div'); d.style.cssText = `width:100%;height:100%;background:${w.css};background-size:cover;outline:${S.wall === i ? '3px solid #0a84ff' : 'none'};outline-offset:-3px`; g.append(btn('', [d], () => { S.wall = i; save(); setWall(); openApp('settings'); }, w.n)); });
-    b.append(g, h('div', 'iph-note', 'Tip: open any photo in Photos to use it as wallpaper.'), h('div', 'iph-h', 'About'), h('div', 'iph-note', 'NaijaPhone 15 · MTN 5G · Storage: ' + S.photos.length + ' photos')); }
+    b.append(g, h('div', 'iph-note', 'Want your own picture? Open it in Photos and set it as wallpaper.')); }
 
   // ---------------------------------------------------------------- notifications
   // nothing pops up, inside the phone or outside it: new things only raise the red number on the apps and on the phone button
@@ -1035,7 +1075,7 @@ export function createPhone(api) {
     if (kind === 'orders' || kind === 'daily') { R.badge.daily = kind === 'daily' ? d : R.badge.daily; setBadges(); if (R.open && R.app === kind) openApp(kind); return; }
     if (kind === 'services') { if (R.open && R.app === 'services') servicesApp(0); return; }
     if (kind === 'cbn') { if (R.open && R.app === 'cbn') openApp('cbn'); return; }
-    if (kind === 'sms') { sms(d.id, d.n, d.c, d.e, d.x); return; }
+    if (kind === 'sms') { sms(d.id, d.n, d.c, d.e, d.x); if (d.nb && !R.open && api.news) api.news({ n: d.n, e: d.e, x: d.x }); return; }
     if (kind === 'ride') { sms('oyaride', 'Oya Ride', '#f2b705', '🚕', `Your ${d.bike ? 'okada' : 'car'} to ${d.name} don book. Driver: ${d.who}. Fare: ${api.naira(d.fare)}, pay cash. Safe journey!`); return; }
     gistEvent(kind, d);
   }
