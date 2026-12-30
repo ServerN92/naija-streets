@@ -97,6 +97,7 @@ export function createOnline(api) {
       case 'yhme': case 'yhgrad': case 'yhcash': case 'yhcaught': case 'yhbail': case 'yhdrop': api.yahoo && api.yahoo(m); break;
       case 'rme': case 'rnew': case 'rls': api.rich && api.rich(m); break;
       case 'note': api.toast(m.m, 4); break;
+      case 'nw': api.nw && api.nw(m); break;
       case 'vs': case 'vsin': case 'vsout': case 'vsknock': case 'vsno': case 'vsparty': case 'vslook': api.visit && api.visit(m); break;
       case 'oga': api.toast(`Your oga ${m.n} collect ₦${(+m.c || 0).toLocaleString('en-NG')} settlement from your work. Rise, and you go be oga too.`, 3.6); if (api.ogaNews) api.ogaNews(m, false); break;
       case 'ogaget': api.toast(`👑 ${m.n} bring you ₦${(+m.c || 0).toLocaleString('en-NG')} settlement.`, 3.2); if (api.ogaNews) api.ogaNews(m, true); break;
@@ -121,6 +122,7 @@ export function createOnline(api) {
     showCash();
     S.look = ''; S.last = null; S.prop = -1; lookTick();
     if (api.lifeIn) api.lifeIn(m.life || null, m.uid);   // where you sleep, your rent, your clothes: the account's own
+    if (api.nwIn) api.nwIn();   // which device this is (src/news.js)
     const want = S.wantLive; S.wantLive = false;
     if (S.solo) { S.solo = false; S.me = null; send({ t: 'out' }); return; }   // they chose Solo Hustle while this was on its way
     if (S.panel && (fresh || want)) closePanel();

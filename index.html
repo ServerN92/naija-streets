@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="f9dc3539cb">
+<meta name="ns-build" content="8572c57b9c">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -967,7 +967,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
       <form id="olForm" autocomplete="on">
         <label class="ofield"><span>Username</span><input id="olUser" name="username" autocomplete="username" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"></label>
         <label class="ofield"><span>Password</span><input id="olPass" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="6 or more characters"></label>
-        <label class="ofield" id="olMailF" hidden><span>Email <i>(optional)</i></span><input id="olMail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><small>Only used to send you a code if you forget your password.</small></label>
+        <label class="ofield" id="olMailF" hidden><span>Email <i>(optional)</i></span><input id="olMail" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><small>To send you a code if you forget your password.</small></label>
         <label class="ofield" id="olDobF" hidden><span>Date of birth</span><input id="olDob" name="bday" type="date" autocomplete="bday" min="1900-01-01"><small>Only to know if you are 18+. Nobody sees it, and it can’t be changed.</small></label>
         <p class="oerr" id="olErr" hidden></p>
         <button type="submit" class="ogo" id="olGo">SIGN IN</button>
@@ -1077,7 +1077,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=f9dc3539cb"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=8572c57b9c"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
