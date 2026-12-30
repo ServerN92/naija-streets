@@ -55,7 +55,7 @@ Bridge; the shops, gangs and people in it are made up.
   Chairman's card (the checkpoint police wave you through free, no search, for 20 minutes), and when you are wanted,
   one phone call that makes your stars go (₦6,000 a star).
 - **One chance.** In Under Bridge a danfo, keke or taxi may slow down by you with a cheap fare to the toll gate, and an
-  OYA RIDE cab you book there can be one too. Most of them are traps: a few seconds into the ride the "passengers" turn
+  NAIJA RIDE cab you book there can be one too. Most of them are traps: a few seconds into the ride the "passengers" turn
   on you. Give them everything (they leave you ₦200 for transport), fight (your odds depend on your weapon and health:
   win and they run, drop money and leave you the motor; lose and they beat you and take it all), or jump out of the
   moving motor and keep your money.
@@ -216,10 +216,10 @@ G (phones: GRAB) picks someone up over your shoulder; G again puts them down. Ar
 E at a car with someone in it is a carjack: you walk to the driver's door and threaten him (Threatening); he climbs out
 with his hands up and runs, passengers too, and some area boys come back fighting for their car.
 
-## Your phone: OYA RIDE
+## Your phone: NAIJA RIDE
 P (phones: the phone button at the top) takes out your phone; you hold it in your right hand
 (`assets/models/phone.glb`). Pick where you are going: a driver accepts and drives to the street nearest you by the real
-streets (one-ways included), with an OYA RIDE sign on the roof and a T on the minimap. Walk to the car and press E
+streets (one-ways included), with a NAIJA RIDE sign on the roof and a T on the minimap. Walk to the car and press E
 (or Get in on the phone). He drives you there through the traffic with the route on the minimap; skip the ride from the
 phone, or get down anywhere when the car is slow. You pay the fare shown (cash).
 Pick Okada instead of Car for a bike man: cheaper, and he comes anywhere. On dirt roads and quiet back streets cars
@@ -235,7 +235,7 @@ and they leave without paying.
 ## Your phone: OYA WORK
 The second tab on the phone lists delivery jobs (a parcel, a crate of drinks, a birthday cake…). Take one, go to the
 yellow PICK UP ring (the route is on the minimap), then reach the green DROP OFF ring before the time runs out, on foot,
-driving or in an OYA RIDE. Late, and the customer pays only part; busted or wasted, and the package is gone. Urgent
+driving or in a NAIJA RIDE. Late, and the customer pays only part; busted or wasted, and the package is gone. Urgent
 jobs pay more and give less time.
 
 ## A new life: from under the bridge
@@ -561,10 +561,10 @@ ground and the airport's ground now meet with no gap).
 - **Toll gate (₦300):** two lanes in, each with a booth and a barrier arm. Stop by the booth and press E to pay; the arm
   lifts. A closed arm stops you; hit it fast and it breaks: airport security calls the police (one star). Going round
   the plaza (grass, the exit lanes) does the same. Leaving is free. People on foot use the walkway on the side, free.
-  OYA RIDE taxis pay and pass by themselves.
+  NAIJA RIDE taxis pay and pass by themselves.
 - **No okada, no keke** past the toll (red boards on both sides before it). Ride one in and security seizes it to the
   **impound yard** next to the toll; pay ₦5,000 at its office to get it back (it waits outside the gate). An okada ride
-  on OYA RIDE drops you at the toll and you walk in.
+  on NAIJA RIDE drops you at the toll and you walk in.
 - **Car park (free):** marked bays on both sides of the road in front of the terminal, most taken by other cars. Stop in a
   free bay and get out: your car waits there. Walk over the zebra crossings to the terminal doors.
 The pieces (`ns_airtoll`, `ns_airtoll_arm`, `ns_bansign`, `ns_carpark`, `ns_impound`) were made in the user's Blender with
@@ -597,7 +597,7 @@ The dead are taken away as soon as you look away.
 A few seconds into the game a blue car, a black Benz, a fuel tanker (main roads only), a black power bike and a sport
 bike load in the background and join the traffic (the Benz and sport bike are rare; a Benz is also parked at the hotel).
 Take any of them like other vehicles: the sport bike is the fastest thing on the road, the tanker the slowest.
-They also pick up passengers and come as OYA RIDE cabs. Your skateboard waits by your door next to the okada: E to ride
+They also pick up passengers and come as NAIJA RIDE cabs. Your skateboard waits by your door next to the okada: E to ride
 (you stand side-on), E to step off. It doesn't knock people over. When you're not on it, pick it up (G, or PICK UP on a
 phone): it goes in your weapon switch as Skateboard (7, Tab, or tap the weapon name). With it in your hand (it hangs from
 your right hand by the back truck), E or RIDE drops it at your feet and you're on it. Leave it far away on the road and

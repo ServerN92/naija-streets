@@ -72,7 +72,7 @@ const TIPS = [
   { id: 'camera', ic: 'camera', ctx: 'cam', at: '[data-g=shutter]', t: 'Camera', k: 'Click the big circle or press [Enter] to snap. [Esc] closes.', m: 'Tap the big circle to snap. SELFIE shows your face.' },
   { id: 'gist', ic: 'phone', ctx: 'phone', at: '[data-g=gisttabs]', t: 'Gist', k: 'See what people post. Tap + to post your own photo.' },
   { id: 'phone', ic: 'phone', ctx: 'phone', when: s => s.phoneHome && !s.pointing, at: '.iph-ask', t: 'Your phone', k: 'Tap any app to open it. Not sure what it does? Tap here.' },
-  { id: 'map', ic: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'Click a place, then SET GPS. A line on the road takes you there.', m: 'Tap a place, then SET GPS. A line on the road takes you there.' },
+  { id: 'map', ic: 'map', ctx: 'map', when: s => s.map, pos: 'top', t: 'The big map', k: 'Click a place, then SET GPS. Arrows on the road take you there.', m: 'Tap a place, then SET GPS. Arrows on the road take you there.' },
   { id: 'jail', ic: 'shield', ctx: 'play', when: s => s.jail, at: '#jailBox', t: 'Police cell', k: 'Wait for the time to finish. Next time, run before they catch you!' },
   { id: 'fight', ic: 'fist', ctx: 'play', when: s => s.foe, atM: '#tPunch', t: 'Fight!', k: '[J] punch, [K] kick, [L] dodge, [G] slam him down.', m: 'Tap {ATTACK} again and again. {JUMP} dodges, {GRAB} slams him down.' },
   { id: 'drive', ic: 'car', ctx: 'play', when: s => s.veh && s.veh !== 'skate' && !s.ride && !s.pointing, t: s => s.veh === 'okada' ? 'Riding okada' : 'Driving',

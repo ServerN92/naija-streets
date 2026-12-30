@@ -13,63 +13,63 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=f9dc3539cb';
-import * as C2 from './char2.js?v=f9dc3539cb';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=f9dc3539cb';
-import { createPhone } from './phone.js?v=f9dc3539cb';
-import { createGuide } from './guide.js?v=f9dc3539cb'; import * as PIN from './pins.js?v=f9dc3539cb';
+import * as CLOCK from './clock.js?v=6bc2957239';
+import * as C2 from './char2.js?v=6bc2957239';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=6bc2957239';
+import { createPhone } from './phone.js?v=6bc2957239';
+import { createGuide } from './guide.js?v=6bc2957239'; import * as PIN from './pins.js?v=6bc2957239'; import { createWayLine, createTurnChip } from './wayline.js?v=6bc2957239'; import { taxiLight } from './taxilight.js?v=6bc2957239';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=f9dc3539cb';
-import { createHair } from './hair.js?v=f9dc3539cb';
-import { createFaces } from './face.js?v=f9dc3539cb';
-import { createHome } from './home.js?v=f9dc3539cb';
-import * as INTERIOR from './interior.js?v=f9dc3539cb';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=f9dc3539cb';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=f9dc3539cb';
-import { STAND, createDealer } from './dealer.js?v=f9dc3539cb';
-import { createMega } from './mega.js?v=f9dc3539cb';
-import { createFans } from './fans.js?v=f9dc3539cb';
-import { createGrad, drawCap } from './grad.js?v=f9dc3539cb';
-import { createTidy } from './tidy.js?v=f9dc3539cb'; import { createPets, petClean } from './pets.js?v=f9dc3539cb'; import { createPetBody } from './petbody.js?v=f9dc3539cb'; import * as PETWR from './petwear.js?v=f9dc3539cb'; import { createServicesApp } from './services.js?v=f9dc3539cb'; import { createCraftApp } from './craft.js?v=f9dc3539cb';
-import * as RESTOX from './resto.js?v=f9dc3539cb'; import { createRestoSale } from './restosale.js?v=f9dc3539cb'; import { createChatRoom } from './chatroom.js?v=f9dc3539cb'; import { createPeople } from './people.js?v=f9dc3539cb';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=f9dc3539cb';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=f9dc3539cb';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=f9dc3539cb';
-import * as SHOEB from './shoes.js?v=f9dc3539cb'; import * as NAILS from './nails.js?v=f9dc3539cb'; import * as LOOKB from './looks.js?v=f9dc3539cb'; import { createDress } from './dress.js?v=f9dc3539cb';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=f9dc3539cb';
-import { createTailor } from './tailor.js?v=f9dc3539cb';
-import * as BATHX from './bath.js?v=f9dc3539cb';
+import { createFootball } from './football.js?v=6bc2957239';
+import { createHair } from './hair.js?v=6bc2957239';
+import { createFaces } from './face.js?v=6bc2957239';
+import { createHome } from './home.js?v=6bc2957239';
+import * as INTERIOR from './interior.js?v=6bc2957239';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=6bc2957239';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=6bc2957239';
+import { STAND, createDealer } from './dealer.js?v=6bc2957239';
+import { createMega } from './mega.js?v=6bc2957239';
+import { createFans } from './fans.js?v=6bc2957239';
+import { createGrad, drawCap } from './grad.js?v=6bc2957239';
+import { createTidy } from './tidy.js?v=6bc2957239'; import { createPets, petClean } from './pets.js?v=6bc2957239'; import { createPetBody } from './petbody.js?v=6bc2957239'; import * as PETWR from './petwear.js?v=6bc2957239'; import { createServicesApp } from './services.js?v=6bc2957239'; import { createCraftApp } from './craft.js?v=6bc2957239';
+import * as RESTOX from './resto.js?v=6bc2957239'; import { createRestoSale } from './restosale.js?v=6bc2957239'; import { createChatRoom } from './chatroom.js?v=6bc2957239'; import { createPeople } from './people.js?v=6bc2957239';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=6bc2957239';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=6bc2957239';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=6bc2957239';
+import * as SHOEB from './shoes.js?v=6bc2957239'; import * as NAILS from './nails.js?v=6bc2957239'; import * as LOOKB from './looks.js?v=6bc2957239'; import { createDress } from './dress.js?v=6bc2957239';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=6bc2957239';
+import { createTailor } from './tailor.js?v=6bc2957239';
+import * as BATHX from './bath.js?v=6bc2957239';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=f9dc3539cb';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=f9dc3539cb';
-import { createWorkRooms } from './work.js?v=f9dc3539cb';
-import { createHomeRooms } from './homes.js?v=f9dc3539cb';
-import { createLounge, LOUNGE } from './lounge.js?v=f9dc3539cb';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=f9dc3539cb';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=f9dc3539cb';
-import { createDance } from './dance.js?v=f9dc3539cb';
-import { createSecret } from './secret.js?v=f9dc3539cb';
-import { createSeller } from './seller.js?v=f9dc3539cb';
-import { createBag } from './bag.js?v=f9dc3539cb';
-import { createFarm } from './farm.js?v=f9dc3539cb';
-import { createCrops } from './farmcrops.js?v=f9dc3539cb'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=f9dc3539cb'; import { createFarmBody } from './farmbody.js?v=f9dc3539cb';
-import { createAnimals } from './animals.js?v=f9dc3539cb';
-import { createNature } from './nature.js?v=f9dc3539cb';
-import { createBusiness } from './business.js?v=f9dc3539cb';
-import { createOnline } from './online.js?v=f9dc3539cb';
-import { createPolice } from './police.js?v=f9dc3539cb';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=f9dc3539cb';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=f9dc3539cb';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=f9dc3539cb';
-import { createHomeLife } from './homelife.js?v=f9dc3539cb';
-import { createShisha } from './shisha.js?v=f9dc3539cb';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=6bc2957239';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=6bc2957239';
+import { createWorkRooms } from './work.js?v=6bc2957239';
+import { createHomeRooms } from './homes.js?v=6bc2957239';
+import { createLounge, LOUNGE } from './lounge.js?v=6bc2957239';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=6bc2957239';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=6bc2957239';
+import { createDance } from './dance.js?v=6bc2957239';
+import { createSecret } from './secret.js?v=6bc2957239';
+import { createSeller } from './seller.js?v=6bc2957239';
+import { createBag } from './bag.js?v=6bc2957239';
+import { createFarm } from './farm.js?v=6bc2957239';
+import { createCrops } from './farmcrops.js?v=6bc2957239'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=6bc2957239'; import { createFarmBody } from './farmbody.js?v=6bc2957239';
+import { createAnimals } from './animals.js?v=6bc2957239';
+import { createNature } from './nature.js?v=6bc2957239';
+import { createBusiness } from './business.js?v=6bc2957239';
+import { createOnline } from './online.js?v=6bc2957239';
+import { createPolice } from './police.js?v=6bc2957239';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=6bc2957239';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=6bc2957239';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=6bc2957239';
+import { createHomeLife } from './homelife.js?v=6bc2957239';
+import { createShisha } from './shisha.js?v=6bc2957239';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=f9dc3539cb';
-const BUILD='f9dc3539cb';
-import { createWetBridge } from './wet.js?v=f9dc3539cb';
-import { createJets } from './jets.js?v=f9dc3539cb';
+import * as SUITEX from './suiteshop.js?v=6bc2957239';
+const BUILD='6bc2957239';
+import { createWetBridge } from './wet.js?v=6bc2957239';
+import { createJets } from './jets.js?v=6bc2957239';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -116,7 +116,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=f9dc3539cb',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=6bc2957239',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -2648,7 +2648,7 @@ function walkY(x,z,y=0){ for(const fb of FOOTB){ const ox=x-fb.cx, oz=z-fb.cz; i
 const billboardMats=[], ADBRD={};
 { const ADS=[texBillboard('LAGOS NO DEY CARRY LAST','Eko o ni baje · Since forever','#0f6e78','#16a06b','#ffffff'),texBillboard('NAIJA STREETS','The city is yours · Coming soon','#111111','#3a2412','#F2B705'),
     texBillboard('JOLLOF FRIDAY','Mama Put · Agege Motor Road · Open till late','#c0392b','#e8590c','#fff3bf'),texBillboard('MUSHIN NO DEY SLEEP','Ojuwoye market · Open every day','#5f3dc4','#e64980','#fff3bf'),
-    texBillboard('OYA RIDE','Book am for your phone · Lagos rides, sharp sharp','#F2B705','#e8590c','#0E1014'),texBillboard('SHARP SHARP BANK','Send money, no wahala · Open your account today','#1c3d8f','#0b7285','#ffffff')];
+    texBillboard('NAIJA RIDE','Book am for your phone · Lagos rides, sharp sharp','#F2B705','#e8590c','#0E1014'),texBillboard('SHARP SHARP BANK','Send money, no wahala · Open your account today','#1c3d8f','#0b7285','#ffffff')];
   const sites=[], main=ROADS.filter(e=>e.c<=3&&e.len>60), _yA=new THREE.Vector3(0,1,0);
   for(let tries=0;tries<500&&sites.length<18;tries++){ const e=pick(main), A0=nodes[e.a], t=rr(20,e.len-20), sd=R()<.5?-1:1, o=e.hw+3.2, x=A0.x+e.fx*t-e.fz*o*sd, z=A0.z+e.fz*t+e.fx*o*sd;
     if(resolveCircle({x,z},1.4)||roadAt(x,z,1.2)||sites.some(q=>Math.hypot(q.x-x,q.z-z)<130)) continue;
@@ -3543,7 +3543,7 @@ function lateReady(k){ newvReady(k); for(const f of (MODEL_WAIT[k]||[])) try{ f(
   if(k==='benz'&&HOTEL_SITE){ const q=kerbSpot(HOTEL_SITE.door.x-6,HOTEL_SITE.door.z,6,e=>e.c<9); if(q&&!vehicles.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<6)){ const v=newVehicle('benz','#111214',true); Object.assign(v,{x:q.x,z:q.z,h:q.h,y:0,keep:1}); } }   // a big man's car at the hotel
   if(LATE_MIX[k]) LATE.want[k]=Math.max(1,Math.round(Q.cars*LATE_MIX[k])); }
 // a car far away (or out of sight) becomes one of the new ones
-function retype(v,type,keep){ scene.remove(v.c.g); const col=keep||carCol(type), c=makeCar(type,col,!v.ai); scene.add(c.g); v.c=c; v.type=type; v.color=col; v.lean=0; v.bob=v.bobV=0;
+function retype(v,type,keep){ scene.remove(v.c.g); const col=keep||carCol(type), c=makeCar(type,col,!v.ai); scene.add(c.g); v.c=c; v.type=type; v.color=col; v.lean=0; v.bob=v.bobV=0; if(v.lamp) rideSign(v,true,...v.lamp);   /* a new body: its taxi light goes on it too */ 
   if(v.ai){ const D=c.def; v.ai.maxV=mrr(D.maxV[0],D.maxV[1]); v.ai.hs=null; } }
 function lateTick(dt){ if((LATE.t-=dt)>0) return; LATE.t=2; const SWAP={sedan:1,danfo:1,keke:1,okada:1};
   for(const k in LATE.want){ if(LATE.want[k]<=0) continue;
@@ -4454,7 +4454,7 @@ const mapView=new MapView({list:placeList,icons:{placeType,iconSvg,iconImg},root
   getPlayer:()=>{ if(mode==='interior'){ const o=ROOM.out(); return {x:o.x,z:o.z,dir:0}; } const v=mode==='drive'?drive.v:null; return v?{x:v.x,z:v.z,dir:Math.PI/2-v.h}:{x:player.x,z:player.z,dir:Math.PI-player.yaw}; },
   canLive:p=>/^(est:|let:|flat$)/.test(p.hk||'')&&!p.live, liveWarn:()=>{ const w=rentedNow(); return w?`Tap again: you go leave the ${w.n}`:''; },
   onLive:p=>{ moveHome(p.hk); toast(`${p.name.replace(/^Your/,'Your own')} na your home now. You go wake up there.`,3.5); },
-  onRoute:d=>{ if(d&&toastT<=0&&!isWork(d.place)) toast('GPS set: follow the red line'); },
+  onRoute:d=>{ if(d&&toastT<=0&&!isWork(d.place)) toast('GPS set: follow the red arrows'); },
   nameAt:(x,z)=>{ let best=null, bd=150; for(const e of ROADS){ if(!e.name) continue; const A=nodes[e.a]; if(Math.abs(A.x-x)>e.len+bd||Math.abs(A.z-z)>e.len+bd) continue; const d=segD(e,x,z)-e.hw; if(d<bd){ bd=d; best=e.name; } }   // the named street nearest your pin
     const ar=districtAt(x,z); return best&&best!==ar?best+', '+ar:ar; }, touch:()=>touchUI,
   onPin:p=>{ if(p) toast(touchUI?'Pin dropped! Tap SET GPS to go there, or 🚕 CAB to ride there.':'Pin dropped! Click SET GPS to go there, or 🚕 CAB to ride there.',3); },
@@ -8144,8 +8144,8 @@ const DRS=createDress({pets:()=>PETS.dressing,shoes:SHOEB,looks:LOOKB,shaded:()=
     skins:mx?[]:[-1,...TONES.keys()].map(k=>({name:k<0?'Their own skin':TONES[k][0]+' skin',css:k<0?(SKIN_OF[cur]||'#473224'):TONES[k][1],on:toneOf()===k,act:()=>setTone(k)})),
     shapes:P0&&P0.shape?shapesOf(cur).map(([k,name])=>({name,on:shapeKey(cur)===k,act:()=>setShape(cur,k)})):[]}; }});
 
-/* ================= your phone: OYA RIDE =================
-   P (or the phone button) takes out your phone. Pick where you are going: a car comes to the street nearest you, its OYA RIDE
+/* ================= your phone: NAIJA RIDE =================
+   P (or the phone button) takes out your phone. Pick where you are going: a car comes to the street nearest you, its NAIJA RIDE
    sign on the roof; walk to it and press E. It drives you there through the traffic (or skip the ride), and you pay the driver.
    While you use the phone you hold it in your right hand. */
 const PHONE={open:false,mesh:null,loading:null,body:null,q:'',tab:'ride',rideKind:'car'};
@@ -8278,7 +8278,7 @@ function phoneUI(){ const b=$('#phBody'); if(!b) return; b.textContent=''; const
   if(RIDE.state==='riding'){ b.append(btn('go','Reach now',()=>{ skipRide(); if(PHONE.open) togglePhone(); }),btn('no','Get down here',()=>rideExit(true))); }
   phoneLive(); }
 function phoneLive(){ const e=$('#phLive'); if(!e||!RIDE.v) return; const v=RIDE.v, G=RIDE.goal;
-  const t=RIDE.state==='waiting'&&RIDE.kind==='okada'?`${RIDE.who} don reach with the okada. Walk to the bike with the OYA RIDE sign and press E.`:RIDE.state==='coming'?`${RIDE.who} dey come · ${(()=>{ const D=goalField(G), d=Math.min(D[v.ai?v.ai.b:0]||1e9,3000), m=Math.round(d/7/60); return m<1?'less than a minute':m+' min'; })()} away`:RIDE.state==='waiting'?`${RIDE.who} don reach. Walk to the car with the OYA RIDE sign and press E.`:`On the way · ${kmOf(Math.min(goalField(G)[v.ai?v.ai.b:0]||0,9e4))} left`;
+  const t=RIDE.state==='waiting'&&RIDE.kind==='okada'?`${RIDE.who} don reach with the okada. Walk to the bike with the NAIJA RIDE light and press E.`:RIDE.state==='coming'?`${RIDE.who} dey come · ${(()=>{ const D=goalField(G), d=Math.min(D[v.ai?v.ai.b:0]||1e9,3000), m=Math.round(d/7/60); return m<1?'less than a minute':m+' min'; })()} away`:RIDE.state==='waiting'?`${RIDE.who} don reach. Walk to the car with the NAIJA RIDE light and press E.`:`On the way · ${kmOf(Math.min(goalField(G)[v.ai?v.ai.b:0]||0,9e4))} left`;
   if(e.textContent!==t) e.textContent=t; }
 // the street point nearest a place, where a car can stop: the street (its two ends) and how far along it
 function goalAt(x,z){ let [e]=nearestRoad(x,z,e=>e.drive); if(!e){ let bd=1e9; for(const q of ROADS){ if(!q.drive) continue; const d=segD(q,x,z)-q.hw; if(d<bd){ bd=d; e=q; } } }   // (a place far from any street a car can use: the nearest one all the same)
@@ -8309,8 +8309,8 @@ function pickBike(g){ const ok=v=>v.ai&&v.type==='okada'&&v!==myCar&&!v.ai.chase
   return placeCar(v,45,110,true)||placeCar(v,90,170,true)||rideAt(v,g)?v:null; }
 // the bike's own back-seat passenger gets off while you ride
 function bikeBack(v,show){ for(const o of v.c.seats||[]) if(!o.st.drv) o.h.root.visible=show; }
-function rideSign(v,on,label='OYA RIDE'){ if(RIDE.sign){ RIDE.sign.parent&&RIDE.sign.parent.remove(RIDE.sign); RIDE.sign.material.map.dispose(); RIDE.sign.material.dispose(); RIDE.sign=null; }
-  if(on){ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(label,'#F2B705','#0E1014'),fog:false})); sp.scale.set(label.length>9?2.4:1.6,.3,1); sp.position.set(0,((v.c.def.roof&&v.c.def.roof[2])||1.45)+.32,0); sp.layers.set(1); v.c.g.add(sp); RIDE.sign=sp; } }
+// the lamp on its roof (src/taxilight.js): NAIJA RIDE when you booked it, the fare on one that stops for you in the street
+function rideSign(v,on,label='NAIJA RIDE',side='RIDE'){ if(RIDE.sign){ RIDE.sign.userData.off(); RIDE.sign=null; } if(RIDE.lampV) RIDE.lampV.lamp=null; RIDE.lampV=on?v:null; v.lamp=on?[label,side]:null; if(on) RIDE.sign=taxiLight(v.c,{front:label,side,bike:v.type==='okada',night:()=>ENV.night||ENV.dim>.6}); }
 // the airport lies beyond the street map: rides to it follow the streets to the end of Agege Motor Road, then the
 // driver takes the airport road himself (and the other way round when you book a ride from the airport)
 const atAirport=()=>!!AIRPORT&&player.z<-WB.z+2;
@@ -8331,7 +8331,7 @@ function bookRide(pl){ if(RIDE.state) return; if(mode!=='walk'){ toast('Book you
   RIDE.fromAir=air; RIDE.leg=null; RIDE.legDone=false; RIDE.street=false; RIDE.hop=false; RIDE.oc=air||bike?null:ocRoll(false);   // a cab in Under Bridge may be a one chance
   if(air){ // a taxi from the airport rank pulls up on the forecourt road
     v.ai=null; v.parked=false; v.x=clamp(player.x,AIRPORT.TX-130,AIRPORT.TX+130); v.z=AIRPORT.drop.z; v.y=0; v.h=0; v.speed=0; RIDE.state='waiting'; RIDE.t=0;
-    v.taxi=true; rideSign(v,true); toast(`${RIDE.who} dey the taxi rank. The car with the OYA RIDE sign is on the road in front of the terminal. Press E to enter.`,3.2); phoneUI(); return; }
+    v.taxi=true; rideSign(v,true); toast(`${RIDE.who} dey the taxi rank. The car with the NAIJA RIDE light is on the road in front of the terminal. Press E to enter.`,3.2); phoneUI(); return; }
   v.taxi=true; v.ai.goal=g; rideSign(v,true); toast(bike?`Bike man ${RIDE.who} don accept. He dey come with the okada!`:`${RIDE.who} don accept your ride. He dey come!`,2.6); phoneUI(); if(PH) PH.event('ride',{name:pl.name,fare,who:RIDE.who,bike}); }
 /* ---- E by somebody's motor and you ride in it as a passenger (never take it: buy your own): any danfo, keke, okada, bus or private car
    that has stopped by you. The driver asks where you are going; you pay when you come down, for the distance you rode. */
@@ -8395,7 +8395,7 @@ function rideWalk(d){ if(mode!=='walk') return;
   const dx=d.x-player.x, dz=d.z-player.z, L=Math.hypot(dx,dz); if(L<1) return; const ux=dx/L, uz=dz/L, end=L-Math.max(3,Math.min(d.r||4,12)); let x=player.x, z=player.z, ok=0;
   if(L>14&&L<260) for(let t=.5;t<end;t+=.5){ const c={x:player.x+ux*t,z:player.z+uz*t}, a=c.x, b=c.z; resolveCircle(c,.5); if(Math.hypot(c.x-a,c.z-b)>.02||!onLand(a,b,2)||Math.abs(groundY(a,b)-groundY(x,z))>.6) break; x=a; z=b; ok=t; }
   if(ok>2){ player.x=player.x+ux*(ok-1); player.z=player.z+uz*(ok-1); player.y=groundY(player.x,player.z); } player.yaw=Math.atan2(ux,uz); camState.yaw=player.yaw; camState.last=-10; }
-function rideCome(R){ toast(R.street?(R.car==='danfo'?'The danfo stops by you. Conductor: "Enter, enter! Shift for front!" Press E to enter.':'The taxi stops by you. Press E to enter.'):`${R.who} don reach! The car with the OYA RIDE sign. Press E to enter.`,3.2); if(PHONE.open) phoneUI(); }
+function rideCome(R){ toast(R.street?(R.car==='danfo'?'The danfo stops by you. Conductor: "Enter, enter! Shift for front!" Press E to enter.':'The taxi stops by you. Press E to enter.'):`${R.who} don reach! The car with the NAIJA RIDE light. Press E to enter.`,3.2); if(PHONE.open) phoneUI(); }
 // the kerb nearest you now, if that is another place than where he is going (in a market or a compound the kerb can be far from you and still be the right one)
 function rideMoved(G){ if(Math.hypot(player.x-G.x,player.z-G.z)<30) return null; if(G.mx!==undefined&&Math.hypot(player.x-G.mx,player.z-G.mz)<8) return null; G.mx=player.x; G.mz=player.z; const g=goalAt(player.x,player.z); if(Math.hypot(g.x-(G.ox??G.x),g.z-(G.oz??G.z))<=20) return null; g.ox=undefined; return g; }
 // put the car by the kerb at that point of a street (a little before it when another motor stands there), facing the right way
@@ -9770,7 +9770,7 @@ function ocStreet(dt){ if(RIDE.state||mode!=='walk'||FIGHT.ko||!GATE||!inUB(play
   const [e,de]=nearestRoad(player.x,player.z,q=>q.drive); if(!e||de>12||FLYE.has(e.i)) return 'road '+(de|0);
   const g=goalAt(player.x,player.z), v=vanPick(g,['danfo','keke','sedan','car2','suv']); if(!v) return 'nocar'; const bus=v.type==='danfo', keke=v.type==='keke', dk=kerbPoint(PGATES[0].x-32,PGATES[0].z); v.ocT=T0;
   Object.assign(RIDE,{v,kind:'car',state:'coming',dest:{name:'the toll gate',x:dk.x,z:dk.z,rx:dk.x,rz:dk.z},goal:g,t:0,hint:true,fare:bus?1000:keke?750:1500,who:bus?'The conductor':'The driver',car:bus?'danfo':keke?'keke':'taxi',plate:'',street:true,fromAir:false,leg:null,legDone:false,oc:ocRoll(true)});
-  v.taxi=true; v.ai.goal=g; rideSign(v,true,bus?'MUSHIN · ₦1,000':keke?'KEKE · ₦750':'TAXI · ₦1,500');
+  v.taxi=true; v.ai.goal=g; rideSign(v,true,bus?'MUSHIN ₦1,000':keke?'KEKE ₦750':'TAXI ₦1,500',bus?'MUSHIN':keke?'KEKE':'TAXI');
   toast(keke?'A keke slows down by you: "Toll gate! ₦750! One person remain!"':bus?mpick(['A danfo slows down by you. Conductor: "Mushin! Mushin! ₦1,000! Enter with your change!"','Conductor: "Toll gate! Mushin! Last bus! ₦1,000!" The danfo dey come your side.']):'A taxi flashes its lights at you: "Oga, where you dey go? Toll gate, ₦1,500 only!"',3.4); }
 const ocArmed=()=>{ const w=ARMS.cur; return w!=='fists'&&w!=='board'&&!WEAPONS[w].throw&&ARMS.own[w]&&!(w==='ak'&&ARMS.mag+ARMS.ammo<=0)?w:null; };
 function ocOdds(){ const w=ocArmed(), base=w==='ak'?.85:w==='katana'?.7:w==='baton'?.55:.28; return clamp(base*(.6+.4*FIGHT.hp/100),.05,.95); }
@@ -13289,7 +13289,7 @@ for(const C of CAMPS){ if(C===LIFEC) continue;
    smash through a closed arm and the police come (one star); go round it and security calls them too. Okada and keke
    stop at the toll: ride one past and airport security seizes it to the impound yard (₦50,000 at the office to get it
    back). People on foot pass free on the walkway. Parking is free: stop in a free bay and get out, your car waits there;
-   then walk over the zebra crossing to the terminal doors. Taxis (OYA RIDE) pay and pass by themselves. */
+   then walk over the zebra crossing to the terminal doors. Taxis (NAIJA RIDE) pay and pass by themselves. */
 const LT={prevZ:null,dodged:-99,held:[],fee:50000,parkT:-99,said:-99};
 const BANNED={okada:1,keke:1,bike2:1,sbike:1};
 function landLane(x,z){ if(!LAND) return null; for(const L of LAND.lanes) if(x>L.x0-.3&&x<L.x1+.3&&Math.abs(z-LAND.line)<14) return L; return null; }
@@ -13992,14 +13992,14 @@ function hustleGo(S){ const g=S&&S.go&&S.go(); if(g&&mode!=='interior'){ mapView
    {E} is the yellow button, [E] the key. ph: the phone asks (it is open, so say what comes after it). */
 const GP=(k,sel,say)=>({k,sel,say}), farTo=g=>{ const f=mode==='drive'&&drive.v?drive.v:player; return Math.hypot(g.x-f.x,g.z-f.z); }, farTxt=d=>d>=1000?(d/1000).toFixed(1)+' km':Math.max(5,Math.round(d/5)*5)+' m';
 const EKEY=()=>touchUI?'Tap {E}':'Press [E]', EPT=k=>GP(k,'#prompt',touchUI?'Tap here':'Press E'), GUNIT={fare:'passengers',delivery:'deliveries',sachet:'sachets',ticket:'tickets',gold_sale:'bags'};
-const wayWord=()=>mapView.dest?isWork(mapView.dest.place)?'Follow the green line':'Follow the red line':'Go';
+const wayWord=()=>mapView.dest?isWork(mapView.dest.place)?'Follow the green arrows':'Follow the red arrows':'Go';
 // (the button under the card only counts when it is the right one: Mama Put may stand beside your okada)
 const promptIs=re=>{ const t=$('#prompt').hidden?'':$('#promptTxt').textContent; return t&&re&&re.test(t)?t:''; };
 const GOAL_RE={ride:/okada/i,kiosk:/kiosk/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
 function goalPlace(g,to,k='go',ph=false){ if(!g) return null; const d=farTo(g), pr=ph?'':promptIs(GOAL_RE[k]), set=mapView.dest&&Math.hypot(mapView.dest.x-g.x,mapView.dest.z-g.z)<25;
   if(d<8&&pr) return {t:`${EKEY()}: ${pr}`,pt:EPT(k)};
   if(d<8&&ph) return {t:k==='ride'?'Ride your okada':`Go ${to}`,m:farTxt(d)};
-  return {t:`${set?'Follow the green line':'Go'} ${to}`,m:farTxt(d),...(set?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
+  return {t:`${set?'Follow the green arrows':'Go'} ${to}`,m:farTxt(d),...(set?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
 // carrying people: on your okada, or any car that takes passengers
 function goalFare(ph){ const v=mode==='drive'&&!drive.ride?drive.v:null;
   if(!v||!FARE_V[v.type]||v.type==='police') return v?{t:'This one takes no passengers. Use your okada'}:myCar?goalPlace({x:myCar.x,z:myCar.z,name:'Your okada'},'to your okada','ride',ph):{t:'Get a ride that carries people'};
@@ -14019,12 +14019,12 @@ function goalSachet(ph){ if(!(LIFE.hk>0)){ const k=KIOSK_NEAR(player.x,player.z)
 function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode==='enter') return null; const J=myJob(), inn=mode==='interior', f=mode==='drive'&&drive.v?drive.v:player;
   if(!J) return inn?null:{id:'pick',ic:'flag',tag:'Start here',t:'Choose your work',btn:'CHOOSE',act:()=>{ closePhone(); hustleOpen(false); },pt:GP('pick','#task .go','Tap here'),stay:30};
   if(!ph&&!inn&&starCount()>0&&!(POLICE&&POLICE.duty&&POLICE.duty())) return {id:'stars',ic:'shield',hot:true,tag:'Police want you',t:'Run and hide until the stars go',stay:14};
-  if(!inn&&FARE.trip){ const T=FARE.trip, d=Math.hypot(T.dest.rx-f.x,T.dest.rz-f.z), n=T.pax.length; return {id:'trip',ic:'person',tag:`${n} passenger${n>1?'s':''} · ${naira(T.each*n)}`,t:d<24?'Stop here to drop them':`Follow the green line to ${T.dest.name}`,m:farTxt(d),pt:d<24&&Math.abs(drive.speed)>1.2&&touchUI&&drvPedals()?GP('brake2','#tRev','Hold to stop'):null,btn:ph?'SHOW ME':'',act:()=>mapView.setDest(T.dest.rx,T.dest.rz,T.dest),stay:14}; }
-  if(!inn&&JOB.state){ const pick=JOB.state==='pick', k=pick?JOB.pick:JOB.drop, d=farTo(k), left=JOB.limit-JOB.t, near=d<(mode==='drive'?12:4); return {id:'job_'+JOB.state,ic:'box',hot:!pick&&left<=20,tag:pick?`Follow the green line · ${farTxt(d)}`:`Delivery · ${naira(JOB.pay)}`,m:pick?'':left>0?fmtClock(left):'Late!',t:near&&mode==='drive'?'Stop here':pick?`Go and pick up ${JOB.what}`:`Carry it to ${k.name}`,btn:ph?'SHOW ME':'',act:jobRoute,stay:14}; }
+  if(!inn&&FARE.trip){ const T=FARE.trip, d=Math.hypot(T.dest.rx-f.x,T.dest.rz-f.z), n=T.pax.length; return {id:'trip',ic:'person',tag:`${n} passenger${n>1?'s':''} · ${naira(T.each*n)}`,t:d<24?'Stop here to drop them':`Follow the green arrows to ${T.dest.name}`,m:farTxt(d),pt:d<24&&Math.abs(drive.speed)>1.2&&touchUI&&drvPedals()?GP('brake2','#tRev','Hold to stop'):null,btn:ph?'SHOW ME':'',act:()=>mapView.setDest(T.dest.rx,T.dest.rz,T.dest),stay:14}; }
+  if(!inn&&JOB.state){ const pick=JOB.state==='pick', k=pick?JOB.pick:JOB.drop, d=farTo(k), left=JOB.limit-JOB.t, near=d<(mode==='drive'?12:4); return {id:'job_'+JOB.state,ic:'box',hot:!pick&&left<=20,tag:pick?`Follow the green arrows · ${farTxt(d)}`:`Delivery · ${naira(JOB.pay)}`,m:pick?'':left>0?fmtClock(left):'Late!',t:near&&mode==='drive'?'Stop here':pick?`Go and pick up ${JOB.what}`:`Carry it to ${k.name}`,btn:ph?'SHOW ME':'',act:jobRoute,stay:14}; }
   if(!ph&&RIDE.state&&!inn) return {id:'ride',ic:'car',tag:'Your ride',t:RIDE.state==='riding'?`Going to ${RIDE.dest?RIDE.dest.name:'your place'}`:'Your driver is coming. Wait here',quiet:true};
   if(!ph&&!inn){ const N=LIFE.ease>=.9?['ease','wc','You need the toilet']:LIFE.eat>=.9?['eat','food','You are hungry. Go and eat']:LIFE.sleep>=.95?['sleep','bed','You are tired. Go and sleep']:LIFE.dirt>=1?['dirt','drop','You smell. Go and bath']:null;
     if(N){ const T=WAY.tg||wayTarget(), pr=promptIs(GOAL_RE[N[0]]), d=T?farTo(T):0, on=T&&mapView.dest&&Math.hypot(mapView.dest.x-T.x,mapView.dest.z-T.z)<25; return {id:'body_'+N[0],ic:N[1],hot:true,tag:'Your body',t:T&&d<8&&pr?`${EKEY()}: ${pr}`:N[2],m:T?farTxt(d):'',pt:T&&d<8&&pr?EPT('body'):null,...(T&&!on?{btn:'SHOW WAY',act:()=>mapView.setDest(T.x,T.z,{name:T.t.split(' · ')[0],x:T.x,z:T.z})}:{})}; } }
-  if(!ph&&!inn&&mapView.dest&&!isWork(mapView.dest.place)){ const d=mapView.dest; return {id:'dest',ic:'map',tag:'Follow the red line',t:`To ${(d.place&&d.place.name)||'your place'}`,m:farTxt(farTo(d)),quiet:true,calm:true}; }
+  if(!ph&&!inn&&mapView.dest&&!isWork(mapView.dest.place)){ const d=mapView.dest; return {id:'dest',ic:'map',tag:'Follow the red arrows',t:`To ${(d.place&&d.place.name)||'your place'}`,m:farTxt(farTo(d)),quiet:true,calm:true}; }
   const S=stepOf(); if(!S){ const h=homeNow(), r=RENT_OPTS[0][1], G=lifeGoal(), g=!inn&&G.go&&G.go(), need=h==='tent'?r:h==='room'?FLAT_PRICE:0, wt=weekend()?`${weekDay()}: no work`:'Work is done for today';
     if(!need) return {id:'free',ic:'flag',tag:wt,t:'Enjoy your money. More work tomorrow',quiet:true};
     return {id:'life_'+h,ic:'home',tag:wt,t:CASH.n>=need?h==='tent'?`Rent a room, ${naira(r)} a day`:`Buy your own flat, ${naira(need)}`:`Save for ${h==='tent'?'a room':'your own flat'}`,n:Math.min(CASH.n,need),of:need,m:CASH.n>=need?'':`${nairaShort(CASH.n)} of ${nairaShort(need)}`,quiet:true,calm:true,...(g?{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name,x:g.x,z:g.z})}:{})}; }
@@ -14173,28 +14173,17 @@ function wayTick(dt){ if(!WAY.mk) wayMake(); const M=WAY.mk, el=WAY.el;
   const key=(out?Math.round(Math.atan2(-dy0,dx0)*12):'d')+'|'+Math.round(d/5)+'|'+T.t;
   if(key!==WAY.key){ WAY.key=key; WAY.ar.style.transform=out?`rotate(${Math.atan2(-dy0,dx0)*180/Math.PI-90}deg)`:''; WAY.lb.textContent=`${T.t} · ${d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m'}`; el.classList.toggle('out',out); }
   el.hidden=false; }
-// ---- the road guide: arrows on the road along your GPS route, the next ~140 m ahead of you: green when it is the way to
-// your work (your task, a delivery, your passengers, the farm buyer), red when it is a place you chose. (Off with the arrow.)
-const RGD={m:null,t:0,wk:null,n:0};
-function roadGuideMake(){ const sh=new THREE.Shape(); sh.moveTo(-.85,-.4); sh.lineTo(0,.28); sh.lineTo(.85,-.4); sh.lineTo(.85,.06); sh.lineTo(0,.74); sh.lineTo(-.85,.06); sh.closePath();
-  const g=new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI/2); g.rotateY(Math.PI);
-  const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:GPS_GREEN,transparent:true,opacity:.82,depthWrite:false,fog:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),36);
-  m.count=0; m.frustumCulled=false; m.renderOrder=2; scene.add(m); RGD.m=m; }
-const _rq=new THREE.Quaternion(), _rp=new THREE.Vector3(), _rs=new THREE.Vector3(1,1,1), _rm=new THREE.Matrix4();
-function roadGuideTick(dt){ if(!RGD.m) roadGuideMake(); const m=RGD.m, rt=mapView.route;
-  if(!WAY.on||!rt||rt.length<2||mode==='interior'||!started){ if(m.count){ m.count=0; } return; }
-  m.material.opacity=.3+.06*Math.sin(T0*1.6);
-  if((RGD.t-=dt)>0) return; RGD.t=.12;
-  const wk=isWork(mapView.dest&&mapView.dest.place); if(wk!==RGD.wk){ RGD.wk=wk; m.material.color.set(wk?GPS_GREEN:GPS_RED); }
-  const f=mode==='drive'&&drive.v?drive.v:player, sc=mode==='drive'?.8:.5, step=mode==='drive'?8:4.5, far=mode==='drive'?110:50;
-  // from the point of the route nearest to you, forward
-  let bi=0, bd=1e18; for(let i=0;i<Math.min(rt.length-1,40);i++){ const [ax,az]=rt[i],[bx,bz]=rt[i+1], L=Math.hypot(bx-ax,bz-az)||1, t=clamp(((f.x-ax)*(bx-ax)+(f.z-az)*(bz-az))/(L*L),0,1), d=(ax+(bx-ax)*t-f.x)**2+(az+(bz-az)*t-f.z)**2; if(d<bd){ bd=d; bi=i; } }
-  let n=0, walked=0, acc=4;
-  for(let i=bi;i<rt.length-1&&n<36&&walked<far;i++){ const [ax,az]=rt[i],[bx,bz]=rt[i+1], L=Math.hypot(bx-ax,bz-az); if(!L) continue; const ux=(bx-ax)/L, uz=(bz-az)/L;
-    let pos=i===bi?clamp((f.x-ax)*ux+(f.z-az)*uz,0,L):0; const p0=pos;
-    while(pos+acc<=L&&n<36){ pos+=acc; acc=step; if(walked+pos-p0>far) break; _rq.setFromAxisAngle(_up,Math.atan2(ux,uz)); { const px=ax+ux*pos, pz=az+uz*pos, e=roadAt(px,pz), o=e?(e.ow?(e.w>=8?e.w*.2:0):(e.hw>=10?4.6:e.hw*.45)):0; _rp.set(px-uz*o,.05,pz+ux*o); } _rs.setScalar(sc); _rm.compose(_rp,_rq,_rs); m.setMatrixAt(n++,_rm); }
-    acc-=L-pos; walked+=L-p0; }
-  m.count=n; m.instanceMatrix.needsUpdate=true; }
+// ---- the road guide (src/wayline.js): arrows painted on the road along your GPS route that run toward the place:
+// green when it is the way to your work (your task, a delivery, your passengers, the farm buyer), red when it is a place
+// you chose, and a chip with the next turn. (Off with the arrow.)
+const RGD={L:null,chip:null,wk:null};
+// how high the road is there (a flyover), and how far beside its middle you drive or walk
+const rgdHigh=(x,z,ux,uz)=>{ const e=FLYE.size?roadAt(x,z):null, q=e&&FLYE.get(e.i); if(q&&Math.abs(e.fx*ux+e.fz*uz)>.9){ const A=nodes[e.a]; return flyH(q.F,q.s0+clamp((x-A.x)*e.fx+(z-A.z)*e.fz,0,e.len)); } return groundY(x,z); };
+const rgdLane=(x,z)=>{ const e=roadAt(x,z); return e?(e.ow?(e.w>=5.5?e.w*.24:0):(e.hw>=10?4.6:e.hw*.45)):0; };
+function roadGuideTick(dt){ if(!RGD.L){ RGD.L=createWayLine({scene,height:rgdHigh,lane:rgdLane}); RGD.chip=createTurnChip(); } const rt=mapView.route;
+  if(!WAY.on||!rt||rt.length<2||!mapView.dest||mode==='interior'||!started||(mode==='drive'&&drive.ride)){ RGD.L.hide();   /* in a taxi the driver knows the way */ RGD.chip(null); return; }
+  const wk=isWork(mapView.dest.place), car=mode==='drive'&&!!drive.v, f=car?drive.v:player, col=wk?GPS_GREEN:GPS_RED; RGD.L.update(dt,f,rt,car,col,car?[Math.cos(f.h),-Math.sin(f.h)]:[Math.sin(f.yaw),Math.cos(f.yaw)],Math.min(1,.95/renderer.toneMappingExposure));
+  RGD.chip(busy||PHONE.open||MENU.open||WARD.open||BL.edit||mapView.isOpen||!$('#settings').hidden?null:RGD.L.turn,'',col); }
 function waySettings(){ document.querySelectorAll('#guideSeg button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.g==='on')===WAY.on))); try{ localStorage.setItem('naija-arrow',WAY.on?'on':'off'); }catch(e){} WAY.t=0; }
 document.querySelectorAll('#guideSeg button').forEach(b=>b.addEventListener('click',()=>{ WAY.on=b.dataset.g==='on'; waySettings(); })); waySettings();
 /* ================= love: toast a babe (or a guy), date, gifts, "urgent 2k" and breakfast =================
