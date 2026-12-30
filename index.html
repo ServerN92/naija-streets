@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="6bc2957239">
+<meta name="ns-build" content="83f09a8321">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -987,7 +987,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
           <label class="ofield" id="olLogF" hidden><span>Email or player name</span><input id="olLog" name="username" autocomplete="username" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="you@example.com"></label>
           <label class="ofield" id="olMailF"><span>Your email</span><input id="olMail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="you@example.com"></label>
           <div class="ofield" id="olPassF"><label for="olPass">Password</label><span class="ac-pw"><input id="olPass" name="password" type="password" autocomplete="new-password" maxlength="72" placeholder="6 or more characters"><button type="button" id="olEye" aria-pressed="false">Show</button></span></div>
-          <div class="ofield" id="olUserF" hidden><label for="olUser">Your name in Lagos</label><input id="olUser" name="nickname" autocomplete="off" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"><small id="olUserN" aria-live="polite">Other players see this name.</small><span class="ac-sug" id="olSug" hidden></span></div>
+          <div class="ofield" id="olUserF" hidden><label for="olUser">Your name in the game</label><input id="olUser" name="nickname" autocomplete="off" maxlength="16" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. Tunde_99"><small id="olUserN" aria-live="polite">Other players see this name.</small><span class="ac-sug" id="olSug" hidden></span></div>
           <div class="ofield" id="olDobF" hidden role="group" aria-label="Date of birth"><span>Date of birth</span><span class="ac-dob"><select id="olDobD" aria-label="Day" autocomplete="bday-day"></select><select id="olDobM" aria-label="Month" autocomplete="bday-month"></select><select id="olDobY" aria-label="Year" autocomplete="bday-year"></select></span><small>Nobody sees it. It can’t be changed.</small></div>
         </div>
         <p class="oerr" id="olErr" role="alert" hidden></p>
@@ -1098,7 +1098,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=6bc2957239"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=83f09a8321"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

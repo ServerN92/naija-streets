@@ -497,7 +497,7 @@ export function createOnline(api) {
     show('#olGuest', guest); show('#olIn', !guest); if (!guest) return;
     show('#olForm', !wait && $('#olForgotF').hidden); show('#olMailF', s1 || k === 'mail'); show('#olPassF', s1 || k === 'in'); show('#olLogF', k === 'in'); show('#olUserF', s2); show('#olDobF', s2); show('#olBack', s2); show('#acDots', k === 'new');
     $('#onlinePanel .ac-g').classList.toggle('one', k === 'mail');
-    $('#acT').textContent = wait ? `Welcome back, ${saved.name}` : s1 ? 'Create your account' : s2 ? 'Who are you in Lagos?' : k === 'mail' ? 'Add your email' : 'Welcome back';
+    $('#acT').textContent = wait ? `Welcome back, ${saved.name}` : s1 ? 'Create your account' : s2 ? 'Who are you in Naija Streets?' : k === 'mail' ? 'Add your email' : 'Welcome back';
     $('#acS').textContent = wait ? (S.kicked ? 'You are playing on another phone.' : 'Taking you in as soon as Lagos answers.') : s1 ? 'Free. Your money, house and cars stay safe on any phone.' : s2 ? 'Last step, then you enter Lagos.' : k === 'mail' ? 'So your account stays yours, and you can sign in with it.' : 'Sign in and continue your hustle.';
     $('#olGo').textContent = s1 ? 'NEXT' : s2 ? 'ENTER LAGOS' : k === 'mail' ? 'SAVE MY EMAIL' : 'SIGN IN';
     $('#olPass').autocomplete = s1 ? 'new-password' : 'current-password'; $('#olPass').placeholder = s1 ? '6 or more characters' : 'Your password';
