@@ -165,7 +165,7 @@ const V = {
   async reports() {
     const R = (await api('reports')).rows, wait = R.filter(r => !r.done), old = R.filter(r => r.done), nm = (id, n) => id ? '<a href="#player/' + id + '">' + esc(n) + '</a>' : 'A player who left';
     const card = r => '<div class="do"><h3>' + nm(r.dst, r.dname) + ' <span class="soft">· ' + esc(r.why) + '</span></h3><p>Reported by ' + nm(r.src, r.sname) + ', ' + ago(r.t) + (r.times > 1 ? '. <b>' + r.times + ' different players have reported them.</b>' : '') + '</p>'
-      + '<div class="list" style="margin-bottom:14px">' + r.log.map(l => '<div><span class="g"><b>' + esc(l.w ? r.dname : r.sname || 'The other player') + '</b>' + (l.p ? ' <span class="soft">(in open chat)</span>' : '') + '<br>' + esc(l.m) + '</span><span class="soft">' + when(l.t) + '</span></div>').join('') + '</div>'
+      + '<div class="list" style="margin-bottom:14px">' + r.log.map(l => '<div><span class="g"><b>' + esc(l.w ? r.dname : r.sname || 'The other player') + '</b>' + (l.p ? ' <span class="soft">(in open chat)</span>' : l.g ? ' <span class="soft">(in a group)</span>' : '') + '<br>' + esc(l.m) + '</span><span class="soft">' + when(l.t) + '</span></div>').join('') + '</div>'
       + (r.done ? '' : '<div class="line"><a class="b d" href="#player/' + r.dst + '/block">Block this player</a>' + act('seen', 'Done, nothing more to do', { id: r.dst }) + '</div>') + '</div>';
     return '<h1>Reports</h1><p class="soft">Players sent you these. You see only the messages that were reported.</p>' + (wait.map(card).join('') || '<div class="list"><div class="soft">Nothing to read now.</div></div>') + (old.length ? '<details><summary>Read before (' + old.length + ')</summary>' + old.map(card).join('') + '</details>' : '');
   },

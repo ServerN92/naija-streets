@@ -138,14 +138,16 @@ export function createDm({ db, now = () => Date.now(), log = () => {}, ctx }) {
   function report(C, u, w) {
     const uid = C.user.id, t = now(), P = pairOf(uid, u.id), why = Object.hasOwn(WHY, w) ? w : 'other';
     const L = P ? S.log.all(P.id, 0).map(x => ({ w: x.src === uid ? 0 : 1, m: x.m, t: x.t })) : [], O = pub.filter(x => x.u === u.id && t - x.t < 30 * 60e3).slice(-15).map(x => ({ w: 1, m: x.m, t: x.t, p: 1 }));
-    if (![...L, ...O].some(x => x.w)) return ctx.err(C, 'dm', `${u.name} has not said anything to report. You can block them.`);
-    const s = JSON.stringify([...O, ...L]), had = S.repSame.get(uid, u.id);
+    const R = (ctx.group ? ctx.group(uid, u.id) : []).map(x => ({ w: 1, m: x.m, t: x.t, g: 1 }));   // and what they wrote in a group of the two
+    if (![...L, ...O, ...R].some(x => x.w)) return ctx.err(C, 'dm', `${u.name} has not said anything to report. You can block them.`);
+    const s = JSON.stringify([...O, ...R, ...L]), had = S.repSame.get(uid, u.id);
     if (had) S.repUp.run(t, why, s, had.id); else { if (S.repDay.get(uid, t - 864e5).n >= DM.repDay) return ctx.err(C, 'dm', 'You have reported many people today. Try again tomorrow.'); S.rep.run(t, uid, u.id, why, s); }
     log('dm report', C.user.name, u.name, why); ctx.ok(C, 'dm', 'Thank you. The report is sent, and we will look at it.');
   }
   return {
     handle, push, hello: push, bye: uid => { cache.delete(uid); hi.delete(uid); },
     quiet: uid => st(uid).who === 2, deaf: (uid, who) => { const o = st(uid); return o.who === 2 || o.blk.get(who) === 0; },
+    blocked: (uid, who) => st(uid).blk.get(who) === 0,
     refuses: (uid, who) => st(uid).who === 2 || !!bars(uid, who),   // a request of any kind (friend, love) from `who`
     heard: (uid, m) => { pub.push({ u: uid, m, t: now() }); if (pub.length > DM.pub) pub.shift(); },
     prune: () => { const t = now(); S.blkOld.run(t); S.msgOld.run(t - DM.days * 864e5); S.pairOld.run(t - DM.days * 864e5); S.repOld.run(t - DM.repDays * 864e5); },
