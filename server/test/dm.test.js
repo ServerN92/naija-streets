@@ -65,3 +65,17 @@ test('kept short and not for ever; deleting a chat clears it for you only', () =
   const T = setup(); T.meet('Ada', 'Bola'); for (let i = 0; i < 60; i++) T.do_('Ada', 'say', 'Bola', { m: 'line ' + i }); T.do_('Bola', 'open', 'Ada'); assert.equal(T.last('Bola', 'dmlog').l.length, DM.keep); T.do_('Bola', 'del', 'Ada'); assert.deepEqual(T.last('Bola', 'dm').l, []);
   T.do_('Ada', 'open', 'Bola'); assert.equal(T.last('Ada', 'dmlog').l.length, DM.keep); T.do_('Ada', 'say', 'Bola', { m: 'x' }); assert.match(T.last('Ada', 'err').m, /Say hi/); T.skip(DM.days * 864e5 + 1); T.M.prune(); assert.equal(T.db.raw.prepare('SELECT (SELECT COUNT(*) FROM dm_msg)+(SELECT COUNT(*) FROM dm_pair) n').get().n, 0);
 });
+test('tap a name: one first message in their own words; a reply opens the chat, ignore and block close it', () => {
+  const T = setup(); T.do_('Ada', 'tell', 'Bola', { m: 'Where una dey? www.scam.com' }); assert.deepEqual(T.last('Bola', 'dmhi'), { t: 'dmhi', n: 'Ada', i: 100, m: 'Where una dey? ***', d: 10, own: 1 }); assert.deepEqual(T.last('Ada', 'dmsent'), { t: 'dmsent', n: 'Bola', m: 'Where una dey? ***' });
+  T.do_('Ada', 'tell', 'Bola', { m: 'second' }); assert.match(T.last('Ada', 'err').m, /when they reply/); T.do_('Bola', 'list'); assert.equal(T.last('Bola', 'dm').hi.length, 1);
+  T.do_('Bola', 'tell', 'Ada', { m: 'By the market' }); assert.equal(T.last('Ada', 'dmsay').m, 'By the market'); assert.equal(T.last('Ada', 'dmyes'), undefined, 'the reply itself is the news'); T.do_('Ada', 'open', 'Bola'); assert.deepEqual(T.last('Ada', 'dmlog').l.map(x => x[1]), ['Where una dey? ***', 'By the market']);
+  T.P.Bola.p.x = 9000; T.do_('Ada', 'tell', 'Bola', { m: 'I dey come' }); assert.equal(T.last('Bola', 'dmsay').m, 'I dey come', 'now from anywhere');
+  T.do_('Chidi', 'tell', 'Bola', { m: 'far' }); assert.match(T.last('Chidi', 'err').m, /too far now\. Add them/); T.do_('Chidi', 'tell', 'Dan', { m: 'bad insult' }); T.do_('Dan', 'no', 'Chidi'); T.clear(); T.do_('Chidi', 'tell', 'Dan', { m: 'again' }); assert.match(T.last('Chidi', 'err').m, NOT); assert.equal(T.P.Dan.got.length, 0, 'ignored: nothing more for half an hour');
+  T.do_('Dan', 'rep', 'Chidi', { w: 'insult' }); assert.deepEqual(T.M.reports()[0].log.map(l => [l.w, l.m, l.p || 0]), [[1, 'bad insult', 0]], 'an ignored first message can still be reported'); T.do_('Ada', 'rep', 'Chidi', {}); assert.match(T.last('Ada', 'err').m, /not said anything/, 'and nobody else learns of it');
+  T.do_('Dan', 'block', 'Chidi'); T.skip(864e5); T.clear(); T.do_('Chidi', 'tell', 'Dan', { m: 'x' }); assert.equal(T.P.Dan.got.length, 0);
+});
+test('first messages keep to age, quiet and friends only; asking again does not pop up again', () => {
+  const T = setup({ Bola: 1 }); T.do_('Ada', 'tell', 'Bola', { m: 'hey' }); assert.match(T.last('Ada', 'err').m, NOT); assert.equal(T.P.Bola.got.length, 0);
+  T.do_('Chidi', 'who', '', { w: 1 }); T.do_('Ada', 'tell', 'Chidi', { m: 'hey' }); assert.match(T.last('Ada', 'err').m, NOT); T.do_('Dan', 'who', '', { w: 2 }); T.do_('Ada', 'tell', 'Dan', { m: 'hey' }); assert.match(T.last('Ada', 'err').m, NOT); assert.equal(T.P.Dan.got.filter(o => o.t !== 'dm').length, 0);
+  const U = setup(), n = () => U.P.Bola.got.filter(o => o.t === 'frreq').length; for (let i = 0; i < 4; i++) { U.F.handle(U.P.Ada, { a: 'add', u: 'Bola' }); U.F.handle(U.P.Ada, { a: 'cancel', u: 'Bola' }); } assert.equal(n(), 1); U.skip(31 * 60e3); U.F.handle(U.P.Ada, { a: 'add', u: 'Bola' }); assert.equal(n(), 2);
+});

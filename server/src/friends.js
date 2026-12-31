@@ -4,7 +4,7 @@
 // - you see each other inside the same building (the same branch), where strangers stay unseen
 // - when they are home in their own house you can come in to visit
 // A request waits up to 7 days. Either one can end the friendship. At most 100 friends, 30 requests waiting.
-export const FR = { max: 100, pendMax: 30, pendDays: 7, askCd: 10e3 };
+export const FR = { max: 100, pendMax: 30, pendDays: 7, askCd: 10e3, tellMs: 30 * 60e3 };
 
 export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx }) {
   const raw = db.raw;
@@ -28,6 +28,7 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
     reqN: raw.prepare('SELECT COUNT(*) n FROM friend_req WHERE dst=? AND t>?'),
   };
   const cache = new Map();   // uid -> Set of friend uids (players online only)
+  const told = new Map();   // 'who asked:whom' -> when it last popped up on their screen (asking again and again does not pop up again)
   const since = () => now() - FR.pendDays * 864e5;
   function set(uid) { let s = cache.get(uid); if (!s) { s = new Set(S.of.all(uid).map(r => r.id)); cache.set(uid, s); } return s; }
   const are = (a, b) => !!a && !!b && a !== b && set(a).has(b);
@@ -57,7 +58,7 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
       if (S.reqN.get(u.id, since()).n >= FR.pendMax) return ctx.err(C, 'fr', `${u.name} has too many friend requests waiting.`);
       S.reqPut.run(uid, u.id, now());
       ctx.ok(C, 'fr', `Friend request sent to ${u.name}. When they accept, you fit ride together, enter buildings together and visit each other's house.`);
-      const D = online(u.id); if (D) { ctx.send(D, { t: 'frreq', n: C.user.name }); list(D); }
+      const D = online(u.id), k = uid + ':' + u.id, was = told.get(k) || 0; if (D) { if (now() - was > FR.tellMs) { told.set(k, now()); ctx.send(D, { t: 'frreq', n: C.user.name }); } list(D); }
       list(C); log('friend ask', C.user.name, u.name); return;
     }
     if (m.a === 'acc') { const r = S.reqHas.get(u.id, uid); if (!r || r.t <= since()) return ctx.err(C, 'fr', `No request from ${u.name}.`); return accept(C, u); }
@@ -81,5 +82,5 @@ export function createFriends({ db, now = () => Date.now(), log = () => {}, ctx 
   // blocked: no friendship and no request is left between the two
   function cut(a, b) { S.del.run(a, b); S.del.run(b, a); S.reqDel.run(a, b); S.reqDel.run(b, a); cache.delete(a); cache.delete(b); refresh(a); refresh(b); if (ctx.unfriend) ctx.unfriend(a, b); }
   const is = (a, b) => !!S.is.get(a, b);   // from the table: right for players who are offline too
-  return { list: uid => S.of.all(uid), handle, cut, is, hello, bye, home, are, set, prune: () => S.reqOld.run(since()) };
+  return { list: uid => S.of.all(uid), handle, cut, is, hello, bye, home, are, set, prune: () => { S.reqOld.run(since()); for (const [k, t] of told) if (now() - t > FR.tellMs) told.delete(k); } };
 }
