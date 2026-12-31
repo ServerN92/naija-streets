@@ -9,8 +9,8 @@ export const CBN_POSTS = [['Clerk', 0, 30e6], ['Officer', 8, 50e6], ['Senior Off
 export const OUT = 100, PER_DAY = 4, MAIN = [6, 7, 10, 12], HALL = 15, UP = 35, BONUS = 2e5;
 // fifty workers in a branch, a hundred in the four main branches: fifteen desks in the hall, the others upstairs, 35 to a floor
 export const desksOf = b => MAIN.includes(b) ? 100 : 50, floorOf = d => d <= HALL ? 0 : 1 + Math.floor((d - HALL - 1) / UP), seatOf = d => d <= HALL ? d : (d - HALL - 1) % UP + 1;
-// the Central Bank: five blocks of twenty-four desks, a floor each (server/src/cbn.js counts the same way): name, floor, the colour of its partitions
-export const CB = { per: 24, blocks: [['Currency Operations', 8, '#2f6b4c'], ['Banking Supervision', 9, '#2b5784'], ['Payments System', 10, '#7a4a2c'], ['Monetary Policy', 11, '#6a3550'], ['Trade and Exchange', 12, '#3d6f73']] };
+// the Central Bank: five blocks of twenty-four desks, a floor each (server/src/cbn.js counts the same way): name, floor, the colour of its partitions, what it does
+export const CB = { per: 24, blocks: [['Currency Operations', 8, '#2f6b4c', 'Prints, counts and sends out the naira'], ['Banking Supervision', 9, '#2b5784', 'Checks that every bank keeps the rules'], ['Payments System', 10, '#7a4a2c', 'Transfers, cards and POS across Nigeria'], ['Monetary Policy', 11, '#6a3550', 'Watches prices and sets interest rates'], ['Trade and Exchange', 12, '#3d6f73', 'Dollars, pounds and trade with the world']] };
 export const cbBlock = k => Math.floor((k - 1) / CB.per), cbSeat = k => (k - 1) % CB.per + 1, cbName = b => `Block ${'ABCDE'[b]}`, cbFloor = b => CB.blocks[b][1];
 // the four brands, and every branch: its name (the number is the server's), where the building stands
 export const BRANDS = { gidi: ['GIDI BANK', '#0f8a4a', '#ffffff'], zobo: ['ZOBO BANK', '#9b1f4f', '#ffffff'], agege: ['AGEGE TRUST BANK', '#b96a00', '#ffffff'], lagoon: ['LAGOON TRUST BANK', '#14508f', '#ffffff'] };

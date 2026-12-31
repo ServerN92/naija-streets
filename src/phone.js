@@ -604,7 +604,7 @@ export function createPhone(api) {
       for (const r of d.lets) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, `${r.name} · ${api.naira(r.p)} a day`), h('small', null, r.sub)); row.append(tx, btn('fm-btn', [r.mine ? 'Yours' : 'Show me'], () => { r.go(); phToast('Your map don show the way ✅'); })); L2.append(row); }
       b.append(h('div', 'iph-note', 'Go there and talk to the agent by the TO LET board. You fit look inside free before you pay.')); };
     if (d.none) { b.append(h('div', 'iph-note', 'You no dey rent now. Pick a house below, or buy one for good if your money strong.')); letsUI(); return; }
-    if (d.own) { card.append(h('b', null, 'Your own house'), `${d.place}. You bought it: no rent for life.`); b.append(card); letsUI(); return; }
+    if (d.own) { card.append(h('b', null, d.free ? 'Your first home' : 'Your own house'), d.free ? `${d.place}. Free until you rent or buy a better place.` : `${d.place}. You bought it: no rent for life.`); b.append(card); letsUI(); return; }
     card.append(h('b', null, d.ntc ? 'RENT DUE' : d.on ? 'Rent paid' : 'Rent finished'), d.ntc ? `Landlord's notice: ${d.left} left before he throws your load out. Pay now.` : d.on ? `${d.place}: paid for ${d.left} more. Pay more days any time.` : 'Pay to get your room back.');
     b.append(card, h('div', 'iph-h', 'Pay the landlord'));
     const L = h('div', 'iph-list');
