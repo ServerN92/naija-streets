@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
-import { createCbn, CBN } from '../src/cbn.js';
+import { createCbn, CBN, convert } from '../src/cbn.js';
 import { cleanChat } from '../src/auth.js';
 
 function setup() {
@@ -16,7 +16,8 @@ function setup() {
   const meOf = name => last(name, 'cbnme').m;
   const LETTER = 'I want to serve Nigeria at the Central Bank. I am honest, I come to work on time, I understand money and the naira, and I will work hard with the team to keep our economy strong for everybody in Lagos.';
   const shift = C => { cbn.handle(C, { a: 'start' }); t += CBN.shiftMs + 1000; cbn.handle(C, { a: 'end' }); t += 864e5; };
-  return { db, cbn, mk, last, meOf, LETTER, shift, stars, adv: ms => { t += ms; } };
+  const day = (C, n) => { for (let i = 0; i < n; i++) { cbn.handle(C, { a: 'start' }); t += CBN.shiftMs + 1000; cbn.handle(C, { a: 'end' }); } };
+  return { day, ctx, db, cbn, mk, last, meOf, LETTER, shift, stars, adv: ms => { t += ms; } };
 }
 
 test('with no Governor the Board reads the letters: a short one is rejected, a real one accepted; shifts pay and promote', () => {
@@ -31,24 +32,23 @@ test('with no Governor the Board reads the letters: a short one is rejected, a r
   assert.equal(T.meOf('Ada').on, 1); assert.equal(T.meOf('Ada').title, 'Clerk'); assert.match(T.last('Ada', 'note').m, /ACCEPTED/);
   assert.equal(T.meOf('Bayo').on, 0); assert.match(T.last('Bayo', 'note').m, /not accepted/);
   T.cbn.handle(bayo, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Bayo', 'err').m, /again in/);
-  // a shift cut short pays nothing; a full one pays the Clerk's salary, once a day
+  // a shift cut short pays nothing; a full one pays the Clerk's salary, four times a day
   T.cbn.handle(ada, { a: 'start' }); T.adv(30e3); T.cbn.handle(ada, { a: 'end' }); assert.match(T.last('Ada', 'err').m, /before the shift was done/); assert.equal(ada.cash, 0);
-  T.cbn.handle(ada, { a: 'start' }); T.adv(CBN.shiftMs + 1000); T.cbn.handle(ada, { a: 'end' }); assert.equal(ada.cash, 1000000);
-  T.cbn.handle(ada, { a: 'start' }); assert.match(T.last('Ada', 'err').m, /tomorrow/);
-  T.adv(864e5); for (let i = 1; i < 5; i++) T.shift(ada);
-  assert.equal(T.meOf('Ada').title, 'Officer'); assert.equal(T.meOf('Ada').shifts, 5);
+  T.cbn.handle(ada, { a: 'start' }); T.adv(CBN.shiftMs + 1000); T.cbn.handle(ada, { a: 'end' }); assert.equal(ada.cash, 7500000);
+  for (let i = 1; i < 4; i++) T.day(ada, 1); assert.equal(ada.cash, 30e6, 'a full day'); T.cbn.handle(ada, { a: 'start' }); assert.match(T.last('Ada', 'err').m, /tomorrow/);
+  T.adv(864e5); T.day(ada, 4); assert.equal(T.meOf('Ada').title, 'Officer'); assert.equal(T.meOf('Ada').shifts, 8);
 });
 
 test('the climb to Governor: Director needs approval; the Governor then reads the letters and writes a message', () => {
   const T = setup(), ada = T.mk('Ada'), chi = T.mk('Chi');
   T.cbn.hello(ada); T.cbn.handle(ada, { a: 'apply', letter: T.LETTER }); T.adv(CBN.boardWait + 1000); T.cbn.tick();
-  for (let i = 0; i < 50; i++) T.shift(ada);
+  for (let i = 0; i < 80; i++) T.shift(ada);
   assert.equal(T.meOf('Ada').title, 'Assistant Director', 'Director waits for approval');
   T.adv(CBN.boardWait + 1000); T.cbn.tick(); assert.equal(T.meOf('Ada').title, 'Director');
-  for (let i = 50; i < 70; i++) T.shift(ada); T.adv(CBN.boardWait + 1000); T.cbn.tick(); assert.equal(T.meOf('Ada').title, 'Deputy Governor');
-  for (let i = 70; i < 100; i++) T.shift(ada); T.adv(CBN.boardWait + 1000); T.cbn.tick();
+  for (let i = 80; i < 120; i++) T.shift(ada); T.adv(CBN.boardWait + 1000); T.cbn.tick(); assert.equal(T.meOf('Ada').title, 'Deputy Governor');
+  for (let i = 120; i < 180; i++) T.shift(ada); T.adv(CBN.boardWait + 1000); T.cbn.tick();
   assert.equal(T.meOf('Ada').title, 'Governor'); assert.equal(T.meOf('Ada').isGov, true);
-  const c0 = ada.cash; T.shift(ada); assert.equal(ada.cash - c0, 10000000, 'the best-paid job in the game');
+  const c0 = ada.cash; T.shift(ada); assert.equal(ada.cash - c0, 1.25e9, 'the best-paid job in the game');
   // now Chi's letter waits for the Governor, not the Board
   T.cbn.hello(chi); T.cbn.handle(chi, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Chi', 'ok').m, /Governor/);
   T.adv(CBN.boardWait * 3); T.cbn.tick(); assert.equal(T.meOf('Chi').on, 0);
@@ -65,10 +65,23 @@ test('wanted players cannot apply', () => {
 });
 test('the Governor may sack staff, and after two weeks the seat goes round', () => {
   const T = setup(), put = (C, o) => T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(C.user.id, JSON.stringify({ on: 1, earned: 0, day: '', start: 0, joined: 1, ...o }));
-  const g = T.mk('Gov'), d = T.mk('Dep'), k = T.mk('Kemi'), n = T.mk('Nuru'); put(g, { rank: 7, shifts: 120 }); put(d, { rank: 6, shifts: 101 }); put(k, { rank: 3, shifts: 25 }); put(n, { rank: 0, shifts: 1 }); for (const C of [g, d, k, n]) T.cbn.hello(C);
+  const g = T.mk('Gov'), d = T.mk('Dep'), k = T.mk('Kemi'), n = T.mk('Nuru'); put(g, { v: 2, rank: 7, shifts: 220 }); put(d, { v: 2, rank: 6, shifts: 181 }); put(k, { v: 2, rank: 3, shifts: 40 }); put(n, { v: 2, rank: 0, shifts: 1 }); for (const C of [g, d, k, n]) T.cbn.hello(C);
   T.cbn.handle(d, { a: 'sack', n: 'Kemi', why: 'late' }); assert.match(T.last('Dep', 'err').m, /Only the Governor/);
   T.cbn.handle(g, { a: 'sack', n: 'Nuru', why: 'late' }); assert.match(T.last('Gov', 'err').m, /new/); T.cbn.handle(g, { a: 'sack', n: 'Kemi', why: 'late' }); assert.equal(T.meOf('Kemi').on, 0); assert.match(T.last('Kemi', 'note').m, /Always late/);
   T.cbn.handle(k, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Kemi', 'err').m, /sacked/); T.adv(864e5 + 1000); T.cbn.handle(k, { a: 'apply', letter: T.LETTER }); T.cbn.handle(g, { a: 'info' });
   T.cbn.handle(g, { a: 'decide', id: T.meOf('Gov').queue[0].id, yes: true }); assert.equal(T.meOf('Kemi').title, 'Senior Officer');
   T.cbn.tick(); T.adv(13 * 864e5); T.cbn.tick(); assert.equal(T.cbn.governor().name, 'Gov'); T.adv(2 * 864e5); T.cbn.tick(); assert.equal(T.cbn.governor().name, 'Dep'); assert.equal(T.meOf('Dep').isGov, true); assert.equal(T.meOf('Gov').title, 'Deputy Governor');
+});
+test('bankers only; the Governor is always paid five billion a day; old staff keep their place on the road', () => {
+  const T = setup(), a = T.mk('Ada'); let ready = false; const hired = []; T.ctx.ready = () => ready; T.ctx.hired = uid => hired.push(uid); T.ctx.edu = () => 1.5; T.cbn.hello(a);
+  T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Ada', 'err').m, /bankers only/); assert.equal(T.meOf('Ada').may, 0);
+  ready = true; T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); T.adv(CBN.boardWait + 1000); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 1); assert.deepEqual(hired, [a.user.id]);
+  const set = o => T.db.raw.prepare('UPDATE cbn SET data=? WHERE uid=?').run(JSON.stringify({ ...T.cbn.recOf(a.user.id), ...o }), a.user.id);
+  T.day(a, 1); assert.equal(a.cash, 30e6 / 4 * 1.5, 'a certificate pays'); T.adv(7 * 864e5); a.cbn = null; let c = a.cash; T.day(a, 1); assert.equal(a.cash - c, 30e6 / 4 * 1.5 * .6, 'four work days missed: 40% less');
+  set({ rank: 7, shifts: 200 }); a.cbn = null; T.adv(6 * 864e5); c = a.cash; T.day(a, 4); assert.equal(a.cash - c, 5e9);
+  assert.deepEqual([0, 5, 12, 22, 35, 50, 70, 100].map(convert), CBN.ranks.map(r => r[1])); assert.equal(convert(60), 100);
+});
+test('a letter the Governor leaves for two days goes to the Board', () => {
+  const T = setup(), g = T.mk('Gov'), a = T.mk('Ada'); T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?)').run(g.user.id, JSON.stringify({ v: 2, on: 1, rank: 7, shifts: 200, day: '', earned: 0, start: 0, joined: 1 }));
+  T.cbn.hello(g); T.cbn.hello(a); T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); T.adv(47 * 36e5); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 0); T.adv(2 * 36e5); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 1);
 });
