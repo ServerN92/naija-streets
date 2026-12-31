@@ -21,13 +21,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="53fb93fe4e">
+<meta name="ns-build" content="d6938a35ed">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=53fb93fe4e">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=d6938a35ed">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -386,6 +386,15 @@ body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.
 .sh-row i.sh-ic{flex:none;width:52px;height:52px;border-radius:10px;background-color:#2a2622;order:-1}
 .sh-row{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:6px 10px;margin:8px 0 0;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px}
 .sh-row b{display:block;font-size:15px}.sh-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+/* the driver's list: a road with stops */
+#menu.trip{width:min(372px,calc(100vw - 36px));padding:0;background:#12161c}#menu.trip>h2,#menu.trip>.note{display:none}#menu.trip .done{margin:0 14px 14px;width:calc(100% - 28px)}
+.tp-top{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--danfo);color:var(--ink);border-bottom:5px solid #14110a;box-shadow:inset 0 -4px 0 var(--danfo),inset 0 -8px 0 #14110a}.tp-top i{display:block;width:44px;height:44px;flex:none}.tp-top b{display:block;font-size:13px;font-weight:700;opacity:.75}.tp-top p{margin:1px 0 6px;font-size:18px;line-height:1.15;font-weight:800}
+@media (max-height:440px){.tp-top{padding:7px 12px;gap:10px}.tp-top i{transform:scale(.86)}.tp-top p{font-size:17px}}
+.tp-road{position:relative;padding:12px 12px 2px 14px}.tp-road::before{content:'';position:absolute;left:32px;top:26px;bottom:34px;width:5px;background:repeating-linear-gradient(#e9dfc8 0 9px,transparent 9px 17px);opacity:.38}
+.tp-me{position:relative;display:flex;align-items:center;gap:15px;padding:0 0 8px 13px;font-size:14px;font-weight:600;color:var(--muted)}.tp-me i{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #2f7de1}
+.tp-stop{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:7px 8px 7px 4px;margin:0 0 3px;border:0;border-radius:14px;background:none;color:#fff;text-align:left;font-family:inherit}.tp-stop>i{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 4px #12161c}.tp-stop>i svg{display:block}
+.tp-stop>span:nth-child(2){flex:1;min-width:0}.tp-stop b{display:block;font-size:16px;line-height:1.15;font-weight:700}.tp-stop small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.tp-stop em{display:block;font-style:normal;font-size:13px;font-weight:700;color:#7ff0ae}.tp-stop u{text-decoration:none;font-size:24px;line-height:1;color:var(--muted)}
+.tp-fare{flex:none;text-align:right}.tp-fare b{font-size:15px;color:#e9dfc8;font-variant-numeric:tabular-nums}.tp-stop.map{background:#17402c;margin:4px 0 8px;padding:10px 8px 10px 4px}.tp-stop.map>i{box-shadow:0 0 0 4px #17402c}.tp-stop.map u{color:#7ff0ae}.tp-stop:active{background:rgba(255,255,255,.1)}.tp-stop:disabled{opacity:.5}.tp-pay{margin:6px 14px 12px;font-size:14px;color:var(--muted)}
 .sh-buy{min-width:96px;min-height:42px;border-radius:10px;border:none;background:var(--danfo);color:var(--ink);font-weight:700;font-size:14px}.sh-buy:disabled{background:rgba(255,255,255,.12);color:var(--muted)}
 .ward .done{width:100%;margin-top:8px;min-height:48px;background:var(--danfo);color:var(--ink);border:none;border-radius:10px;font-family:var(--fd);font-size:16px}
 .lookhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;backdrop-filter:blur(8px)}
@@ -1100,7 +1109,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=53fb93fe4e"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=d6938a35ed"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1130,7 +1139,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=53fb93fe4e"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=d6938a35ed"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
