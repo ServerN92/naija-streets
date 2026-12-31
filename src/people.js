@@ -180,7 +180,7 @@ export function createPeople(A) {
   return {
     on(m) {
       learn(m);
-      if (m.t === 'dm') { const old = D.hi; D = { who: m.who, age: m.age, hi: m.hi.map(h => ({ ...h, t: (old.find(o => same(o.n, h.n)) || { t: Date.now() }).t })), l: m.l, blk: m.blk }; if (D.who === 2) A.hush(); if (!dobOn || D.age) draw(); }
+      if (m.t === 'dm') { const old = D.hi; D = { who: m.who, age: m.age, hi: m.hi.map(h => ({ ...h, t: (old.find(o => same(o.n, h.n)) || { t: Date.now() }).t })), l: m.l, blk: m.blk }; if (D.who === 2) A.hush(); if (!dobOn || D.age) draw(); if (D.age && A.talk.aged()) { if (open) A.typing(true); tell('Saved. You can chat now.'); } }
       else if (m.t === 'dmnear') { N = m; if (!dobOn || D.age) draw(); }
       else if (m.t === 'dmall') { All = m; if (!dobOn || D.age) draw(); }
       else if (m.t === 'dmhi') hello(m);
@@ -205,6 +205,6 @@ export function createPeople(A) {
       else if (m.t === 'ok' || m.t === 'err') { if (m.t === 'err' && A.talk.failed(m.m)) return; tell(m.m, m.t === 'err'); if (m.t === 'err' && open && view === 'chat' && T && /not taking|on quiet|friends only|Say hi/.test(m.m)) { T.no = m.m; draw(1); } }
     },
     show, close, redraw: () => draw(1), toggle: () => (open ? close() : show(D.hi.length || !(unread() + G.ask.length) || D.who === 2 ? (D.l.length && !D.hi.length ? 'list' : 'near') : cun() ? 'list' : 'groups')), person: n => { T = null; ret = ''; show('card', n); }, join, block: n => { D.hi = D.hi.filter(h => !same(h.n, n)); send({ a: 'block', n }); draw(1); }, ignore: no, read: n => { const c = D.l.find(c => same(c.n, n)); if (c && c.un) { c.un = 0; send({ a: 'read', n }); draw(1); } }, talks: n => A.friend(n) === 1 || D.l.some(c => same(c.n, n)),
-    get open() { return open; }, get quiet() { return D.who === 2; }, chats: () => (D.who === 2 ? [] : [...D.l, ...G.l.map(c => ({ n: c.n, m: c.m ? (c.me ? '' : `${c.by}: `) + c.m : 'Group, no message yet', me: c.me, un: c.un, t: c.t, g: c.i }))].sort((a, b) => b.t - a.t)), test: () => ({ D, N, T, G, GT, gid, view, who, fit }),
+    get open() { return open; }, get quiet() { return D.who === 2; }, get age() { return D.age; }, chats: () => (D.who === 2 ? [] : [...D.l, ...G.l.map(c => ({ n: c.n, m: c.m ? (c.me ? '' : `${c.by}: `) + c.m : 'Group, no message yet', me: c.me, un: c.un, t: c.t, g: c.i }))].sort((a, b) => b.t - a.t)), test: () => ({ D, N, T, G, GT, gid, view, who, fit }),
   };
 }

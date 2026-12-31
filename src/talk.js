@@ -4,6 +4,7 @@
    - the quick reply: tap a message at the side of the screen, or "Reply" on the band: their words, one line to answer, emojis that go with one tap
    The answer goes back where the message was said (near, all Lagos, the chat room, a group) or in private. The game goes on behind it.
    And the band: a first message of a stranger (Reply, Ignore, Block), a friend request (Accept, Ignore, Block), a group (Join, No), one after the other.
+   And the date of birth: whoever has none yet is asked right here, once, and what they wanted to say goes out by itself after it.
    Colours and faces: src/chatlook.js */
 import { IC, mk, face } from './chatlook.js?v=1';
 const CSS = `#talk{position:fixed;z-index:45;left:50%;top:calc(var(--gvt,0px) + 10px + env(safe-area-inset-top));transform:translateX(-50%);width:min(372px,calc(100vw - 24px));box-sizing:border-box;background:var(--cp2);border-radius:26px;padding:10px;color:var(--ct);font:700 15px/1.3 var(--cfn);box-shadow:var(--csh);pointer-events:auto;user-select:none;-webkit-user-select:none}
@@ -23,12 +24,15 @@ body.fbon #pplHi,body.filming #pplHi{display:none}
 #talkKey{position:fixed;z-index:12;left:50%;bottom:calc(178px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--cp);border-radius:999px;padding:6px 15px 6px 7px;color:var(--ct);font:800 14.5px/1.2 var(--cfn);pointer-events:none;box-shadow:0 3px 12px #0004}#talkKey[hidden]{display:none}#talkKey kbd{display:inline-block;min-width:25px;text-align:center;border-radius:99px;background:var(--ca);color:#fff;font:800 14px/25px var(--cfn);margin-right:8px}
 .chatlog#chatLog{gap:6px;width:min(330px,44vw);align-items:flex-start}#chatLog .cl{display:flex;align-items:center;gap:7px;max-width:100%;box-sizing:border-box;background:var(--cp);color:var(--ct);border:0;border-radius:21px;padding:4px 13px 4px 4px;text-align:left;text-shadow:none;font:700 13.5px/1.2 var(--cfn);box-shadow:0 2px 8px #0003;opacity:.97}#chatLog .cl>div{min-width:0;overflow-wrap:anywhere}#chatLog .cl b{display:block;margin:0;font-size:11.5px;font-weight:800;color:var(--ca)}#chatLog .cl i:not(.fc i){font-size:9.5px;font-weight:800;letter-spacing:.02em;background:var(--cs);color:var(--ca);border-radius:99px;padding:1px 6px;margin:0 0 0 5px;vertical-align:1px}#chatLog .cl.priv i:not(.fc i){background:var(--ca);color:#fff}#chatLog .cl.mine{background:var(--cs)}#chatLog .cl.to{outline:2.5px solid var(--ca)}#chatLog .cl.can{cursor:pointer;touch-action:manipulation}#chatLog .cl>svg{flex:none;width:16px;height:16px;color:var(--ca);margin-left:3px}
 .chatbar#chatBar{background:var(--cp2);border:0;border-radius:26px;box-shadow:var(--csh);color:var(--ct);font-family:var(--cfn)}#chatBar .seg{background:var(--cs);border:0;border-radius:99px;padding:3px}#chatBar .seg button{font:800 13px/1.1 var(--cfn);border-radius:99px;color:var(--cm);background:none}#chatBar .seg button[aria-pressed=true]{background:var(--ca);color:#fff}#chatBar input{font:700 16px/1.2 var(--cfn);color:var(--ct);background:var(--ci);border:2px solid var(--cb);border-radius:99px;padding:8px 15px}#chatBar input::placeholder{color:var(--cm);opacity:1}#chatBar .go{background:var(--cg);color:#fff;border-radius:99px;font:800 15px/1 var(--cfn);padding:0 17px}#chatBar .x{color:var(--cm)}
-body #chatLog.chatlog .cl{margin:0}#chatLog .fc i{margin:0;padding:0;border-radius:50%;color:#3a2540;background:#c9b8ff;font:800 14px/1 var(--cfn)}#chatLog .fc.k1 i{background:#a8dcff}#chatLog .fc.k2 i{background:#ffd59e}#chatLog .fc.k3 i{background:#ffb9d2}#chatLog .fc.k4 i{background:#b5efd6}body.fbon #talk,body.filming #talk,body.fbon #talkKey,body.filming #talkKey{display:none}body.pplon #nwC,body.talkon #nwC{display:none!important}body.talkon #pplHi,body.talkon #talkKey{display:none}
+body #chatLog.chatlog .cl{margin:0}#chatLog .fc i{margin:0;padding:0;border-radius:50%;color:#3a2540;background:#c9b8ff;font:800 14px/1 var(--cfn)}#chatLog .fc.k1 i{background:#a8dcff}#chatLog .fc.k2 i{background:#ffd59e}#chatLog .fc.k3 i{background:#ffb9d2}#chatLog .fc.k4 i{background:#b5efd6}body.fbon #talk,body.filming #talk,body.fbon #talkKey,body.filming #talkKey{display:none}body.pplon #nwC,body.talkon #nwC{display:none!important}body.talkon #pplHi,body.talkon #talkKey,body.talkon .gd-ghost{display:none}
 @media (max-height:480px){#talk:not(.card){top:calc(var(--gvt,0px) + 6px)}#pplHi{top:calc(54px + env(safe-area-inset-top))}#talk .md,#talk .qk{margin:7px 0}}@media (max-height:480px) and (min-width:800px){#pplHi{top:calc(8px + env(safe-area-inset-top));left:calc(50% - 16px)}#talk:not(.card){left:calc(50% - 16px)}}
 @media (max-width:420px){#pplHi{flex-wrap:wrap}#pplHi .bs{flex:1 1 100%;flex-direction:row}#pplHi .bs .go{flex:1.3}#pplHi .bs span{flex:1.6}}
 @media (orientation:portrait) and (max-width:760px){.chatlog#chatLog{width:min(330px,calc(100vw - 118px))}}
-#talk.kb .q span{-webkit-line-clamp:1}`;
+#talk.kb .q span{-webkit-line-clamp:1}
+#talk.dob{z-index:47}#talk.dob header{align-items:center;gap:11px;margin-bottom:10px;padding-right:0}#talk.dob.card header{padding-right:34px}#talk.dob h3{font-size:19px;white-space:normal}#talk.dob header small{white-space:normal;font-size:13px;line-height:1.3;margin-top:2px}#talk .ck{flex:none;width:46px;height:46px;border-radius:var(--crd);background:var(--ch);display:grid;place-items:center;font-size:25px;line-height:1}
+#talk .db>div{display:grid;grid-template-columns:1fr 1.15fr 1.2fr;gap:7px}#talk select{width:100%;min-width:0;height:46px;box-sizing:border-box;font:700 16px/1.2 var(--cfn);color:var(--ct);background:var(--ci);border:2px solid var(--cb);border-radius:16px;padding:0 6px;outline:0;color-scheme:light}#talk select:focus{border-color:var(--ca)}#talk .db p{margin:8px 4px 0;color:var(--cm);font-size:12.5px}#talk .db .sv{display:block;width:100%;height:46px;margin-top:10px;border-radius:99px;background:var(--cg);color:#fff;font-size:16px}#talk .db .sv[disabled]{opacity:.6}`;
 const QUICK = ['How far!', 'I like your style!', 'Make we be friends?'], FAST = ['😂', '❤️', '🔥', '👋'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], NOAGE = /date of birth first/;
 const PLACE = { n: 'Everybody', a: 'All Lagos', r: 'The room' };
 
 export function createTalk(A) {
@@ -36,18 +40,35 @@ export function createTalk(A) {
   const btn = (t, c, f, svg = '') => { const b = mk('button', c); b.type = 'button'; if (svg) b.innerHTML = svg; b.append(t); b.addEventListener('click', f); return b; };
   const icb = (svg, label, f) => { const b = mk('button', 'ib'); b.type = 'button'; b.innerHTML = svg; b.setAttribute('aria-label', label); b.title = label; b.addEventListener('click', f); return b; };
   const P = mk('section'); P.id = 'talk'; P.hidden = true; P.setAttribute('role', 'dialog');
-  const hd = mk('header'), ac = mk('div', 'ac'), md = mk('div', 'md'), qk = mk('div', 'qk'), fm = mk('form'), inp = mk('input'), go = mk('button', 'go'), er = mk('p', 'er'); inp.maxLength = 120; inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.setAttribute('aria-label', 'Your message'); go.innerHTML = IC.send; go.setAttribute('aria-label', 'Send'); er.setAttribute('role', 'alert'); fm.append(inp, go); P.append(hd, ac, md, qk, fm, er);
+  const hd = mk('header'), ac = mk('div', 'ac'), md = mk('div', 'md'), qk = mk('div', 'qk'), fm = mk('form'), inp = mk('input'), go = mk('button', 'go'), er = mk('p', 'er'); inp.maxLength = 120; inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.setAttribute('aria-label', 'Your message'); go.innerHTML = IC.send; go.setAttribute('aria-label', 'Send'); er.setAttribute('role', 'alert'); fm.append(inp, go); P.append(hd, ac, md, qk, fm);
+  // the date of birth: three small lists (a phone's own calendar opens on this month and asks for hundreds of taps)
+  const db = mk('div', 'db'), dl = mk('div'), sv = mk('button', 'sv'); sv.type = 'button'; let dob = null;   // dob: { t: the message that waits for it, or '' }
+  const two = n => String(n).padStart(2, '0'), Y0 = new Date().getFullYear() - 5, pick = (label, L) => { const s = mk('select'); s.setAttribute('aria-label', label); for (const [v, t] of [['', label], ...L]) { const q = mk('option', '', t); q.value = v; s.append(q); } s.addEventListener('change', () => { er.hidden = true; }); dl.append(s); return s; };
+  const dd = pick('Day', Array.from({ length: 31 }, (_, i) => [two(i + 1), i + 1])), dm = pick('Month', MON.map((n, i) => [two(i + 1), n])), dy = pick('Year', Array.from({ length: 96 }, (_, i) => [Y0 - i, Y0 - i]));
+  db.append(dl, mk('p', '', 'You put it only once, so check it well.'), sv); db.hidden = true; P.append(db, er);
+  sv.addEventListener('click', () => {
+    if (!dob || busy) return; if (!dd.value || !dm.value || !dy.value) return bad('Pick your day, month and year of birth.'); const t = new Date(Date.UTC(+dy.value, +dm.value - 1, +dd.value)); if (t.getUTCDate() !== +dd.value) return bad(`${MON[+dm.value - 1]} ${dy.value} has no day ${+dd.value}.`);
+    if (!A.send({ t: 'dm', a: 'dob', dob: `${dy.value}-${dm.value}-${dd.value}` })) return bad('Not connected right now. Try again.'); waits();
+  });
+  function ask(t) {   // from a box that is open, or (nothing open) from the chat page
+    if (!o) { o = { n: '', ch: 'p', from: '' }; born = 0; P.hidden = false; document.body.classList.add('talkon'); A.look(); A.typing(true); }
+    inp.blur(); dob = { t }; busy = false; clearTimeout(wait); er.hidden = true; draw(); if (!A.touch) dd.focus();
+  }
+  function drawDob() {
+    const d = mk('div'), c = mk('div', 'ck', '🎂'); hd.textContent = ''; ac.hidden = md.hidden = qk.hidden = fm.hidden = true; db.hidden = false; P.classList.add('dob'); P.classList.toggle('card', !!o.card); P.setAttribute('aria-label', 'Your date of birth');
+    d.append(mk('h3', '', 'Your date of birth'), mk('small', '', o.n ? `Then you can chat with ${o.n}. Nobody else sees it.` : 'Then you can chat with players. Nobody else sees it.')); hd.append(c, d, icb(IC.x, 'Close', () => close())); sv.textContent = dob.t ? 'Save and send' : 'Save and chat'; sv.disabled = busy; if (o.card) place(); else P.style.left = P.style.top = '';
+  }
   for (const w of QUICK) qk.append(btn(w, '', () => say(w)));
   const K = mk('div'); K.id = 'talkKey'; K.hidden = true; const kt = mk('span'); K.append(mk('kbd', '', 'Y'), kt); document.body.append(P, K);
   let o = null, wait = 0, born = 0, busy = false;   // the open box: { n, id, card, ch: 'p' private | 'n' | 'a' | 'r' | 'g' group, say: the message, g, from }
   const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
   function draw() {
-    if (!o) return; const G = o.ch === 'g', F = G || !o.n ? 0 : A.friend(o.n), w = o.id ? A.who(o.id) : null, T = !G && A.talks(o.n), card = !!o.card; P.classList.toggle('card', card); P.setAttribute('aria-label', o.say ? `Reply to ${o.n}` : o.n || o.gn); hd.textContent = ac.textContent = md.textContent = '';
+    if (!o) return; if (dob) return drawDob(); db.hidden = true; P.classList.remove('dob'); const G = o.ch === 'g', F = G || !o.n ? 0 : A.friend(o.n), w = o.id ? A.who(o.id) : null, T = !G && A.talks(o.n), card = !!o.card; P.classList.toggle('card', card); P.setAttribute('aria-label', o.say ? `Reply to ${o.n}` : o.n || o.gn); hd.textContent = ac.textContent = md.textContent = '';
     ac.hidden = !card; fm.hidden = card; go.disabled = busy; const d = mk('div'), x = icb(IC.x, 'Close', () => close());
     if (card) {
       const c = mk('div', 'ch'); for (const t of [F === 1 ? 'Your friend' : '', w ? w.t : '', w && w.d != null ? `${w.d} m` : ''].filter(Boolean)) c.append(mk('span', '', t)); d.append(mk('h3', '', o.n), c); hd.append(face(o.n, 72, 1), d, x); md.hidden = qk.hidden = true;
       const em = (e, t, k, f, off) => { const b = mk('button', k), i = mk('em'); b.type = 'button'; if (e[0] === '<') i.innerHTML = e; else i.textContent = e; b.append(i, t); b.disabled = !!off; b.addEventListener('click', f); ac.append(b); };
-      em('👋', 'Say hi', 'hi', () => say(T ? '👋' : 'How far! 👋'), busy); em(IC.chat, 'Chat', 'pr', () => { const n = o.n; if (T) { close(); A.chat(n); } else { o.card = false; draw(); inp.focus(); } });
+      em('👋', 'Say hi', 'hi', () => say(T ? '👋' : 'How far! 👋'), busy); em(IC.chat, 'Chat', 'pr', () => { const n = o.n; if (T) { close(); A.chat(n); } else { o.card = false; if (!A.age()) return ask(''); draw(); inp.focus(); } });
       if (F === 1) em(IC.pin, 'Share map', 'fr', () => { const n = o.n; close(); A.share(n); }); else if (F === 2 || o.asked) em(IC.ok, 'Asked', 'fr', () => {}, 1); else em(IC.add, 'Add friend', 'fr', () => { A.addFriend(o.n); o.asked = 1; draw(); }); em(IC.dots, 'More', '', () => { const n = o.n; close(); A.more(n); }); place(); return;
     }
     P.style.left = P.style.top = ''; const sub = [F === 1 ? 'Your friend' : '', w ? w.t : '', w && w.d != null ? `${w.d} m away` : ''].filter(Boolean).join(' · ') || (G ? 'Your group reads it' : 'Only the two of you read it');
@@ -69,14 +90,15 @@ export function createTalk(A) {
   // `type`: the keyboard comes at once (they tapped a message to answer it); on a name the card comes first
   function open(n, m = {}) {
     if (!A.signed()) return A.signIn(); if (A.quiet()) return A.more(); A.look();
-    A.opening(); born = m.tap ? performance.now() : 0; busy = false; o = { n, ch: 'p', ...m, card: !!m.tap && !m.say, from: m.ch && m.ch !== 'p' && m.ch !== 'g' ? m.ch : '' }; er.hidden = true; inp.value = ''; P.hidden = false; document.body.classList.add('talkon'); A.typing(true); draw(); if (o.ch === 'p' && o.say) A.read(n); if (!o.card && (m.type || !A.touch)) inp.focus(); fit();
+    dob = null; A.opening(); born = m.tap ? performance.now() : 0; busy = false; o = { n, ch: 'p', ...m, card: !!m.tap && !m.say, from: m.ch && m.ch !== 'p' && m.ch !== 'g' ? m.ch : '' }; er.hidden = true; inp.value = ''; P.hidden = false; document.body.classList.add('talkon'); A.typing(true); draw(); if (o.ch === 'p' && o.say) A.read(n); if (!o.card && (m.type || !A.touch)) inp.focus(); fit();
   }
-  function close() { if (!o) return; o = null; busy = false; clearTimeout(wait); P.hidden = true; document.body.classList.remove('talkon'); inp.blur(); A.typing(false); next(); }
-  const bad = t => { er.textContent = t; er.hidden = false; busy = go.disabled = false; clearTimeout(wait); if (o && o.card) draw(); };
+  function close() { if (!o) return; o = dob = null; busy = false; clearTimeout(wait); P.hidden = true; document.body.classList.remove('talkon'); inp.blur(); A.typing(false); next(); }
+  const bad = t => { er.textContent = t; er.hidden = false; busy = go.disabled = sv.disabled = false; clearTimeout(wait); if (o && (o.card || dob)) draw(); };
+  const waits = () => { busy = go.disabled = sv.disabled = true; er.hidden = true; clearTimeout(wait); wait = setTimeout(() => { if (o) bad('No answer from the server. Try again.'); }, 6000); };
   const at = t => (`@${o.n} ` + t).slice(0, 120);
   function say(t) {
-    if (!o || busy) return; const m = o.ch === 'p' ? { t: 'dm', a: 'tell', n: o.n, m: t } : o.ch === 'g' ? { t: 'gr', a: 'say', g: o.g, m: t } : o.ch === 'r' ? { t: 'gc', a: 'say', m: at(t) } : { t: 'say', ch: o.ch, m: at(t) };
-    if (!A.send(m)) return bad('Not connected right now. Try again.'); busy = go.disabled = true; er.hidden = true; clearTimeout(wait); wait = setTimeout(() => { if (o) bad('No answer from the server. Try again.'); }, 6000);
+    if (!o || busy) return; if (o.ch === 'p' && !A.age()) return ask(t); o.t = t; const m = o.ch === 'p' ? { t: 'dm', a: 'tell', n: o.n, m: t } : o.ch === 'g' ? { t: 'gr', a: 'say', g: o.g, m: t } : o.ch === 'r' ? { t: 'gc', a: 'say', m: at(t) } : { t: 'say', ch: o.ch, m: at(t) };
+    if (!A.send(m)) return bad('Not connected right now. Try again.'); waits();
   }
   fm.addEventListener('submit', e => { e.preventDefault(); const t = inp.value.trim().slice(0, 120); if (t) say(t); else inp.focus(); });
   // ---- the band: what waits for an answer, one at a time
@@ -101,13 +123,15 @@ export function createTalk(A) {
   const vv = window.visualViewport; function fit() { const k = !!o && document.activeElement === inp && !!vv && vv.height < innerHeight * .8; P.classList.toggle('kb', k); if (k) P.style.setProperty('--gvt', vv.offsetTop + 'px'); else P.style.removeProperty('--gvt'); }
   if (vv && A.touch) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); inp.addEventListener('blur', () => setTimeout(fit, 60)); }
   addEventListener('resize', () => { if (o && o.card) { o.x = null; place(); } }); let far = '';
-  setInterval(() => { A.look(); if (!o || document.activeElement === inp || P.matches(':active')) return; const w = o.id ? A.who(o.id) : null, k = JSON.stringify([w, A.friend(o.n)]); if (k !== far) { far = k; draw(); } }, 2000);   // how far they are now
+  setInterval(() => { A.look(); if (!o || dob || document.activeElement === inp || P.matches(':active')) return; const w = o.id ? A.who(o.id) : null, k = JSON.stringify([w, A.friend(o.n)]); if (k !== far) { far = k; draw(); } }, 2000);   // how far they are now
   return {
     open, close, drop, get on() { return !!o; }, band: e => { H = e; }, hi: m => push({ k: 'h', n: m.n, i: m.i, m: m.m, d: m.d }), ask: n => push({ k: 'f', n }), group: m => push({ k: 'g', n: m.n, by: m.by, i: m.i }), out: () => { B.length = 0; if (o) close(); next(); }, next,
     // what the server said to the message just sent: true = it was this box
-    sent(n, ch) { if (!o || !busy || (ch && ch !== o.ch) || (o.ch === 'p' && !same(n, o.n))) return false; close(); return true; },
-    failed(t) { if (!o || !busy) return false; bad(t); return true; },
+    sent(n, ch) { if (!o || !busy || dob || (ch && ch !== o.ch) || (o.ch === 'p' && !same(n, o.n))) return false; close(); return true; },
+    failed(t) { if (NOAGE.test(t)) { ask(o && busy ? o.t || '' : ''); return true; } if (!o || !busy) return false; bad(t); return true; },
+    // the server has the date of birth now: the waiting message goes, or the line to write opens. true = asked from the chat page
+    aged() { if (!dob) return false; const t = dob.t; dob = null; busy = go.disabled = false; clearTimeout(wait); er.hidden = true; dd.value = dm.value = dy.value = ''; if (!o.n) { close(); return true; } draw(); if (t) say(t); else inp.focus(); return false; },
     hint(n) { const t = n && !o ? `Talk to ${n}` : ''; if (kt.textContent !== t) kt.textContent = t; if (K.hidden !== !t) K.hidden = !t; },
-    test: () => ({ o, B, sure, busy }),
+    test: () => ({ dob, o, B, sure, busy }),
   };
 }
