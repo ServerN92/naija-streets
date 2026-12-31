@@ -47,6 +47,7 @@ test('a life record is cleaned: unknown homes, bad clothes, numbers out of range
 
 test('estate houses in the life record: good ids kept, bad ones dropped, home only where you own', () => {
   const L = lifeOk({ est: ['A07', 'A07', 'B27', 'E01', 'A28', 'A00', 5], estAll: ['C', 'Z', 'CC'], estHome: 'C14' });
+  { const v = lifeOk({ sv: 'k', vd: 63.7 }); assert.equal(v.sv, 'k'); assert.equal(v.vd, 63); assert.equal(lifeOk({ sv: 'zz' }).sv, undefined); assert.equal(lifeOk({ vd: 900 }).vd, 99); }   // the starter vehicle and its damage
   assert.deepEqual(L.est, ['A07', 'B27']); assert.deepEqual(L.estAll, ['C']); assert.equal(L.estHome, 'C14');
   assert.equal(lifeOk({ est: ['A07'], estHome: 'B01' }).estHome, '');
   assert.equal(lifeOk({ est: ['A07'], estHome: 'A07' }).estHome, 'A07');
