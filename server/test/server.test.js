@@ -186,7 +186,7 @@ test('forgot password: a code by email sets a new one; wrong codes run out', asy
 
 test('a buka over the line: the boards come at sign-in, buying takes the money, the owner sees the till', async () => {
   const [o, me] = await account('Iya_Buka');
-  const bz = await o.next(m => m.t === 'bz' && m.all); assert.equal(bz.s.length, 20); assert.equal(bz.rules.price, 500000);
+  const bz = await o.next(m => m.t === 'bz' && m.all); assert.equal(bz.s.length, 25); assert.equal(bz.rules.price, 500000);
   o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.match((await o.next('err')).m, /enough money/);
   o.send({ t: '$', d: 2000000, s: 1, e: 'pg' }); await o.next('$');
   o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.equal((await o.next('$')).n, 1500000); await o.next('ok');
@@ -194,7 +194,7 @@ test('a buka over the line: the boards come at sign-in, buying takes the money, 
   const d = await o.next(m => m.t === 'bzd' && m.b.st.jollof === 20, 8000); assert.equal(d.b.n, "Iya_Buka's Buka");
   const [e] = await account('Hungry_Man');
   const pub = await e.next(m => m.t === 'bz' && m.all); assert.equal(pub.s.find(x => x.id === 'buka_5').o, 'Iya_Buka');
-  e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.match((await e.next('err')).m, /closed/);
+  e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.match((await e.next('err')).m, /closed|enough money/i);
   o.send({ t: 'bz', a: 'here', id: 'buka_5' }); await new Promise(r => setTimeout(r, 100));
   e.send({ t: '$', d: 30000, s: 1, e: 'pg2' }); await e.next('$');
   e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.equal((await e.next('bzate')).k, 'jollof');

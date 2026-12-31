@@ -38,7 +38,7 @@ import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName,
 
 export const PROTO = 2;
 const TICK = 100;                 // ms between world updates
-const SEE = 160, CELL = 160;      // you see people this far away (m); grid cell size
+const SEE = 160, KEEP = 195, CELL = 195;      // you start to see people this far away (m), and keep seeing them until KEEP, so nobody blinks at the line; grid cell size
 const MAX_SEEN = 30;              // the nearest 30 at most
 const NEAR_CHAT = 60;             // "near" chat reaches this far (m)
 const START_MAX = 500000;          // money you can bring from playing as a guest, when you make an account
@@ -106,7 +106,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   const findUser = name => { const u = db.user(String(name || '')); return u && !u.banned ? { id: u.id, name: u.name } : null; };
   const note = (uid, m) => { const C = online.get(uid); if (C && C.user) send(C, { t: 'note', m }); };
-  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser } });
+  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n) => daily.paid(C, n) } });
   // the park union: a badge on your name (agbero, chairman) that the people near you see
   // (on duty, the police uniform: 'p'; else the union's vest: 'a', or the chairman's: 'c')
   const badgeOf = uid => { const C = online.get(uid); return C && law.onDuty(C) ? 'p' : park.badge(uid); };
@@ -227,7 +227,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   function leaveWorld(C) {
     if (!C.user) return;
-    flushCash(C); rich.look(C); rich.save(C);
+    biz.bye(C); flushCash(C); rich.look(C); rich.save(C);
     const uid = C.user.id, nm = C.user.name, hm = (C.p && C.p.hm) || ''; let gone = false;
     if (online.get(uid) === C) { chatrooms.bye(C); online.delete(uid); gone = true; dm.bye(uid); daily.bye(C); craft.bye(uid); }
     C.user = null; if (gone) { friends.bye(uid); visits.bye(uid, nm, hm); } C.p = null; C.seen = null;
@@ -500,9 +500,9 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         const ci = Math.floor(V.x / CELL), cj = Math.floor(V.z / CELL);
         for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
           const a = grid.get(key(i, j)); if (!a) continue;
-          for (const Q of a) { if (Q === V) continue; const d = Math.hypot(Q.x - V.x, Q.z - V.z); if (d <= SEE) near.push([d, Q]); }
+          for (const Q of a) { if (Q === V) continue; const d = Math.hypot(Q.x - V.x, Q.z - V.z); if (d <= SEE || (d <= KEEP && C.seen.has(Q.id))) near.push([d, Q]); }
         }
-        if (near.length > MAX_SEEN) { near.sort((a, b) => a[0] - b[0]); near.length = MAX_SEEN; }
+        if (near.length > MAX_SEEN) { const w = x => x[0] - (C.seen.has(x[1].id) ? 12 : 0); near.sort((a, b) => w(a) - w(b)); near.length = MAX_SEEN; }
       }
       // friends: always, anywhere in Lagos (outside), or in the same building with you; in a building the space left goes to others (rooms.js)
       if (V.has && !V.h && C.user) {

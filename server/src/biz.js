@@ -37,15 +37,36 @@ export const BUKA = {
   seat: [1, 1.4, 1.8], seatUp: [0, 125000, 300000],     // benches: more people at once
   cook: { 6: 40000, 24: 140000 },   // Iya Basira the cook, for 6 or 24 real hours
   rate: .5,                       // customers a real minute at an ordinary spot (before time of day, prices and benches)
+  bonus: 20000,                   // for the first good shift of the day
   maxOwn: MAX_OWN, priceMin: PRICE_MIN, priceMax: PRICE_MAX,
 };
+// Mama Put by the camps: the small stall, plates for a hungry person with little money
+export const MAMA = { ...BUKA, price: 100000,
+  dishes: { rice: { n: 'Rice, beans and dodo', p: 1000 }, spag: { n: 'Jollof spaghetti', p: 1200 }, yamegg: { n: 'Fried yam and egg', p: 1500 }, akpu: { n: 'Akpu and egusi', p: 1800 } },
+  capUp: [0, 40000, 90000], seatUp: [0, 25000, 60000], cook: { 6: 8000, 24: 28000 }, bonus: 4000 };
+// Mama Chichi's canteen in Oja Market
+export const CANTEEN = { ...BUKA, price: 300000,
+  dishes: { jollof: { n: 'Jollof rice and chicken', p: 4500 }, rice: { n: 'Rice, beans and dodo', p: 2400 }, amala: { n: 'Amala, gbegiri and ewedu', p: 3600 }, eba: { n: 'Eba and egusi', p: 3600 }, pepper: { n: 'Goat pepper soup', p: 4500 } },
+  capUp: [0, 120000, 270000], seatUp: [0, 75000, 180000], cook: { 6: 24000, 24: 84000 }, bonus: 12000 };
+// Food joints open in the morning and shut at night. One nobody owns is run by its cook: she sells at the usual price all day.
+// An owned one with nobody selling in the daytime is kept open by a relief cook: usual price, and the owner gets a small share.
+export const FOOD_OPEN = 6, FOOD_SHUT = 22, RELIEF_SHARE = .3;
+export const dayTime = t => { const h = gameHour(t); return h >= FOOD_OPEN && h < FOOD_SHUT; };
+// who an owner can hire to sell: how fast they sell and what they ask for (times the usual pay)
+export const STAFF = [
+  { id: 'basira', n: 'Iya Basira', x: 1, c: 1, s: 'Steady hands, everybody knows her' },
+  { id: 'chinedu', n: 'Chinedu', x: .7, c: .55, s: 'Learning work: slower, but cheap' },
+  { id: 'chioma', n: 'Chef Chioma', x: 1.4, c: 1.8, s: 'The sharpest cook in Lagos: people rush her food' },
+];
+// a shift behind the counter: ten people order, one after another; the owner's sales go in the till with tips, a helper at a joint nobody owns gets a wage
+export const SHIFT = { n: 10, ms: 14000, minMs: 900, day: 4, wage: .15, tip: [.1, .25], good: 7 };
 // the produce market: farmers sell crops to bukas; a buka cooks cheaper with them (2 for 10 plates, 15% instead of 40%)
 export const PRODUCE = {
   tomato: { n: 'Tomatoes', unit: 'basket', prices: [3000, 5000, 7500] },
   cassava: { n: 'Cassava', unit: 'bag', prices: [3000, 4000, 5500] },
   yam: { n: 'Yams', unit: 'tuber', prices: [5500, 7500, 10000] },
 };
-export const DISH_CROP = { jollof: 'tomato', amala: 'yam', eba: 'cassava', iyan: 'yam' };
+export const DISH_CROP = { jollof: 'tomato', amala: 'yam', eba: 'cassava', iyan: 'yam', rice: 'tomato', spag: 'tomato', yamegg: 'yam', akpu: 'cassava', pepper: 'tomato' };
 const FARM_COST = .15, PER_TEN = 2, MK_MAX = 5, MK_DAY = 200, MK_AGE = 48 * 3600e3;
 export const BARBER = {
   price: 800000,
@@ -91,6 +112,7 @@ export function network(id, t, dual) {
 // where they stand is in the game (src/business.js); busier streets bring more people
 export const SITES = {
   buka_1: ['buka', 1], buka_2: ['buka', 1.05], buka_3: ['buka', 1.1], buka_4: ['buka', 1], buka_5: ['buka', 1.2], buka_6: ['buka', 1.25], buka_7: ['buka', 1.15], buka_8: ['buka', 1.3],
+  mama_1: ['mama', 1.1], mama_2: ['mama', 1.05], mama_3: ['mama', 1], mama_4: ['mama', 1], canteen_1: ['canteen', 1.3],
   barber_1: ['barber', 1], barber_2: ['barber', 1.05], barber_3: ['barber', 1.1], barber_4: ['barber', 1.15], barber_5: ['barber', 1.2], barber_6: ['barber', 1.25],
   pos_1: ['pos', 1], pos_2: ['pos', 1.05], pos_3: ['pos', 1.1], pos_4: ['pos', 1.15], pos_5: ['pos', 1.2], pos_6: ['pos', 1.3],
 };
@@ -102,41 +124,42 @@ export function nepa(id, t) {
 }
 
 // ---- each kind of business: its own stock, menu and customers
-const KIND = {
-  buka: {
-    R: BUKA, items: BUKA.dishes, helper: BUKA.cook,
-    fresh() { const pr = {}, st = {}; for (const k in BUKA.dishes) { pr[k] = BUKA.dishes[k].p; st[k] = 0; } return { pr, st, cook: 0, up: { cap: 0, seat: 0 }, pantry: { tomato: 0, cassava: 0, yam: 0 } }; },
-    fix(d) { for (const k in BUKA.dishes) { if (!(k in d.pr)) d.pr[k] = BUKA.dishes[k].p; if (!(k in d.st)) d.st[k] = 0; } d.up = { cap: 0, seat: 0, ...(d.up || {}) }; d.pantry = { tomato: 0, cassava: 0, yam: 0, ...(d.pantry || {}) }; },
-    ready: b => sum(Object.values(b.d.st)) > 0,
-    has: (b, k) => (b.d.st[k] | 0) > 0,
-    tod(h) { if (h >= 21 || h < 5.5) return .2; if (h < 9) return .9; if (h < 11) return .7; if (h < 15) return 1.5; if (h < 17) return .8; return 1.25; },
-    boost: b => BUKA.seat[b.d.up.seat],
-    served(b, k) { b.d.st[k]--; },
-    spent: d => sum(BUKA.capUp.slice(0, d.up.cap + 1)) + sum(BUKA.seatUp.slice(0, d.up.seat + 1)),
-    mine: b => ({ st: b.d.st, cap: BUKA.cap[b.d.up.cap], pantry: b.d.pantry }),
-    pubExtra: () => ({}),
-    rules: () => ({ price: BUKA.price, dishes: BUKA.dishes, items: BUKA.dishes, cost: BUKA.cost, farmCost: FARM_COST, perTen: PER_TEN, dishCrop: DISH_CROP, produce: PRODUCE, phoneFee: PHONE_FEE, takeFee: TAKE_FEE, cap: BUKA.cap, capUp: BUKA.capUp, seat: BUKA.seat, seatUp: BUKA.seatUp, cook: BUKA.cook, helper: BUKA.cook, priceMin: PRICE_MIN, priceMax: PRICE_MAX }),
-    act: {
-      cook(C, b, m, X) {
-        if (!(m.k in BUKA.dishes) || !Number.isInteger(m.n) || m.n < 1) return;
-        const room = BUKA.cap[b.d.up.cap] - sum(Object.values(b.d.st)); const n = Math.min(m.n, room);
-        if (n <= 0) return X.err(C, 'Your pots are full. Sell some food first (or get bigger pots).');
-        const crop = DISH_CROP[m.k], need = Math.ceil(n * PER_TEN / 10);
-        if (m.farm && (b.d.pantry[crop] | 0) < need) return X.err(C, `You need ${need} ${PRODUCE[crop].n.toLowerCase()} from a farmer for that.`);
-        const cost = Math.round(n * BUKA.dishes[m.k].p * (m.farm ? FARM_COST : BUKA.cost) * (m.far ? 1 + PHONE_FEE : 1));
-        if (!X.spend(C, cost, 'cook ' + b.id)) return X.err(C, 'Not enough money for the ingredients.');
-        if (m.farm) b.d.pantry[crop] -= need;
-        b.d.st[m.k] += n; X.touch(b); X.ok(C, `${n} plates of ${BUKA.dishes[m.k].n} ready${m.farm ? ', with fresh farm ' + PRODUCE[crop].n.toLowerCase() : ''}.`);
-      },
-      up(C, b, m, X) {
-        const w = m.w === 'seat' ? 'seat' : 'cap', L = b.d.up[w], prices = w === 'seat' ? BUKA.seatUp : BUKA.capUp;
-        if (L + 1 >= prices.length) return X.err(C, 'That is as big as it gets.');
-        if (!X.spend(C, prices[L + 1], 'upgrade ' + w + ' ' + b.id)) return X.err(C, 'Not enough money for that.');
-        b.d.up[w] = L + 1; X.touch(b); X.ok(C, w === 'seat' ? 'More benches: more people can eat at once.' : 'Bigger pots: you can cook more at once.');
-      },
+const food = R => ({
+  R, food: true, items: R.dishes, helper: R.cook,
+  fresh() { const pr = {}, st = {}; for (const k in R.dishes) { pr[k] = R.dishes[k].p; st[k] = 0; } return { pr, st, cook: 0, who: '', up: { cap: 0, seat: 0 }, pantry: { tomato: 0, cassava: 0, yam: 0 } }; },
+  fix(d) { for (const k in R.dishes) { if (!(k in d.pr)) d.pr[k] = R.dishes[k].p; if (!(k in d.st)) d.st[k] = 0; } d.up = { cap: 0, seat: 0, ...(d.up || {}) }; d.pantry = { tomato: 0, cassava: 0, yam: 0, ...(d.pantry || {}) }; },
+  ready: b => sum(Object.values(b.d.st)) > 0,
+  has: (b, k) => (b.d.st[k] | 0) > 0,
+  tod(h) { if (h >= 21 || h < 5.5) return .2; if (h < 9) return .9; if (h < 11) return .7; if (h < 15) return 1.5; if (h < 17) return .8; return 1.25; },
+  boost: b => R.seat[b.d.up.seat],
+  served(b, k) { b.d.st[k]--; },
+  spent: d => sum(R.capUp.slice(0, d.up.cap + 1)) + sum(R.seatUp.slice(0, d.up.seat + 1)),
+  mine: b => ({ st: b.d.st, cap: R.cap[b.d.up.cap], pantry: b.d.pantry }),
+  pubExtra: () => ({}),
+  rules: () => ({ staff: STAFF, shift: SHIFT, bonus: R.bonus, relief: RELIEF_SHARE, open: FOOD_OPEN, shut: FOOD_SHUT, price: R.price, dishes: R.dishes, items: R.dishes, cost: R.cost, farmCost: FARM_COST, perTen: PER_TEN, dishCrop: DISH_CROP, produce: PRODUCE, phoneFee: PHONE_FEE, takeFee: TAKE_FEE, cap: R.cap, capUp: R.capUp, seat: R.seat, seatUp: R.seatUp, cook: R.cook, helper: R.cook, priceMin: PRICE_MIN, priceMax: PRICE_MAX }),
+  act: {
+    cook(C, b, m, X) {
+      if (!(m.k in R.dishes) || !Number.isInteger(m.n) || m.n < 1) return;
+      const room = R.cap[b.d.up.cap] - sum(Object.values(b.d.st)); const n = Math.min(m.n, room);
+      if (n <= 0) return X.err(C, 'Your pots are full. Sell some food first (or get bigger pots).');
+      const crop = DISH_CROP[m.k], need = Math.ceil(n * PER_TEN / 10);
+      if (m.farm && (b.d.pantry[crop] | 0) < need) return X.err(C, `You need ${need} ${PRODUCE[crop].n.toLowerCase()} from a farmer for that.`);
+      const cost = Math.round(n * R.dishes[m.k].p * (m.farm ? FARM_COST : R.cost) * (m.far ? 1 + PHONE_FEE : 1));
+      if (!X.spend(C, cost, 'cook ' + b.id)) return X.err(C, 'Not enough money for the ingredients.');
+      if (m.farm) b.d.pantry[crop] -= need;
+      b.d.st[m.k] += n; X.touch(b); X.ok(C, `${n} plates of ${R.dishes[m.k].n} ready${m.farm ? ', with fresh farm ' + PRODUCE[crop].n.toLowerCase() : ''}.`);
     },
-    useMsg: 'bzate', useWord: 'eat',
+    up(C, b, m, X) {
+      const w = m.w === 'seat' ? 'seat' : 'cap', L = b.d.up[w], prices = w === 'seat' ? R.seatUp : R.capUp;
+      if (L + 1 >= prices.length) return X.err(C, 'That is as big as it gets.');
+      if (!X.spend(C, prices[L + 1], 'upgrade ' + w + ' ' + b.id)) return X.err(C, 'Not enough money for that.');
+      b.d.up[w] = L + 1; X.touch(b); X.ok(C, w === 'seat' ? 'More benches: more people can eat at once.' : 'Bigger pots: you can cook more at once.');
+    },
   },
+  useMsg: 'bzate', useWord: 'eat',
+});
+const KIND = {
+  buka: food(BUKA), mama: food(MAMA), canteen: food(CANTEEN),
   barber: {
     R: BARBER, items: BARBER.cuts, helper: BARBER.worker,
     fresh() { const pr = {}; for (const k in BARBER.cuts) pr[k] = BARBER.cuts[k].p; return { pr, sup: 0, fuel: 0, cook: 0, up: { chair: 0, ac: 0 } }; },
@@ -231,8 +254,8 @@ function fresh(id) {
   return { id, kind, owner: null, oname: '', name: '', till: 0, bought: null, here: 0, dirty: false, pub: '',
     d: { x10: 1, ...KIND[kind].fresh(), day: { k: '', sold: 0, earned: 0 }, tot: { sold: 0, earned: 0 }, last: [] } };
 }
-const defName = (kind, who) => kind === 'barber' ? `${who} Cuts` : kind === 'pos' ? `${who} POS` : `${who}'s Buka`;
-const WORD = { buka: 'buka', barber: 'salon', pos: 'POS stand' };
+const defName = (kind, who) => kind === 'barber' ? `${who} Cuts` : kind === 'pos' ? `${who} POS` : kind === 'mama' ? `${who} Mama Put` : kind === 'canteen' ? `${who}'s Canteen` : `${who}'s Buka`;
+const WORD = { buka: 'buka', mama: 'Mama Put', canteen: 'canteen', barber: 'salon', pos: 'POS stand' };
 
 export function createBiz({ db, now = () => Date.now(), rand = Math.random, log = () => {}, ctx }) {
   const B = new Map();
@@ -247,18 +270,21 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   }
 
   const K = b => KIND[b.kind];
-  const isOpen = (b, t = now()) => !!b.owner && (b.d.cook > t || b.here > t) && K(b).ready(b, t);
+  const staffed = (b, t = now()) => !!b.owner && (b.d.cook > t || b.here > t) && K(b).ready(b, t);   // the owner's own food, sold by the owner or their worker
+  const relief = (b, t = now()) => !!K(b).food && dayTime(t) && !staffed(b, t);                      // the cook of a joint nobody owns, or the relief cook of one with nobody selling
+  const isOpen = (b, t = now()) => staffed(b, t) || relief(b, t);
+  const staffOf = b => STAFF.find(w => w.id === b.d.who) || STAFF[0];
   const appeal = (b, k) => clamp(Math.pow(K(b).items[k].p / b.d.pr[k], 1.6), .1, 2.2);
   const owned = uid => [...B.values()].filter(b => b.owner === uid);
   function pub(b) {
     const t = now(), k = K(b);
-    if (!b.owner) return { id: b.id, kind: b.kind, o: '', n: '', sale: k.R.price };
-    const m = {}; for (const i in k.items) m[i] = [b.d.pr[i], k.has(b, i) ? 1 : 0];
-    return { id: b.id, kind: b.kind, o: b.oname, n: b.name, open: isOpen(b, t) ? 1 : 0, m, cook: b.d.cook > t ? 1 : 0, ...k.pubExtra(b, t) };
+    const rl = relief(b, t), m = {}; for (const i in k.items) m[i] = rl ? [k.items[i].p, 1] : [b.d.pr[i], k.has(b, i) ? 1 : 0];
+    if (!b.owner) return { id: b.id, kind: b.kind, o: '', n: '', sale: k.R.price, ...(k.food ? { open: rl ? 1 : 0, m } : {}) };
+    return { id: b.id, kind: b.kind, o: b.oname, n: b.name, open: isOpen(b, t) ? 1 : 0, m, cook: b.d.cook > t ? 1 : 0, ...(rl ? { rl: 1 } : {}), ...k.pubExtra(b, t) };
   }
   function mine(b) {   // everything, for the owner
     const t = now(); rollDay(b, t);
-    return { id: b.id, kind: b.kind, n: b.name, till: b.till, open: isOpen(b, t), pr: b.d.pr, up: b.d.up, cook: Math.max(0, b.d.cook - t),
+    return { id: b.id, kind: b.kind, n: b.name, till: b.till, open: isOpen(b, t), ...(K(b).food ? { rl: relief(b, t) ? 1 : 0, who: b.d.cook > t ? staffOf(b).n : '' } : {}), pr: b.d.pr, up: b.d.up, cook: Math.max(0, b.d.cook - t),
       here: b.here > t, today: b.d.day, tot: b.d.tot, last: b.d.last.slice(-6), ...K(b).mine(b, t) };
   }
   function rollDay(b, t) { const k = dayKey(t); if (b.d.day.k !== k) b.d.day = { k, sold: 0, earned: 0 }; }
@@ -272,13 +298,13 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   function tick(dt) {
     const t = now(), h = gameHour(t);
     for (const b of B.values()) {
-      if (!isOpen(b, t)) continue;
+      if (!staffed(b, t)) continue;
       const k = K(b), ks = Object.keys(k.items).filter(i => k.has(b, i)); if (!ks.length) continue;
       const a = ks.map(i => appeal(b, i)), mean = sum(a) / a.length;
       const F = (b.kind === 'buka' ? .55 + .15 * ks.length : 1) * mean;
-      let n = Math.min(20, poisson(k.R.rate * SITES[b.id][1] * k.tod(h) * k.boost(b) * F * dt / 60, rand));
+      let n = Math.min(20, poisson(k.R.rate * SITES[b.id][1] * k.tod(h) * k.boost(b) * (k.food && b.d.cook > t ? staffOf(b).x : 1) * F * dt / 60, rand));
       while (n-- > 0) {
-        if (!isOpen(b, t)) break;
+        if (!staffed(b, t)) break;
         const ks2 = Object.keys(k.items).filter(i => k.has(b, i)); if (!ks2.length) break;
         const w = ks2.map(i => appeal(b, i)); let r = rand() * sum(w), i = 0;
         while (i < w.length - 1 && r > w[i]) { r -= w[i]; i++; }
@@ -356,7 +382,7 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
       if (!ctx.spend(C, K(b).R.price, 'buy ' + b.id)) return ctx.err(C, 'bz', `You don’t have enough money for this ${WORD[b.kind]}.`);
       Object.assign(b, fresh(b.id), { owner: C.user.id, oname: C.user.name, name: defName(b.kind, C.user.name), bought: now() }); b.pub = '';
       touch(b); flush(); log('biz', b.id, 'bought by', C.user.name);
-      ctx.ok(C, 'bz', b.kind === 'barber' ? 'The salon is yours! Buy supplies and fuel, and open for customers.' : b.kind === 'pos' ? 'The POS stand is yours! Put cash in the box and open for customers.' : 'The buka is yours! Cook some food and open for customers.');
+      ctx.ok(C, 'bz', b.kind === 'barber' ? 'The salon is yours! Buy supplies and fuel, and open for customers.' : b.kind === 'pos' ? 'The POS stand is yours! Put cash in the box and open for customers.' : `The ${WORD[b.kind]} is yours! Cook some food, then hire somebody or work there yourself.`);
     },
     name(C, b, m) {
       const n = cleanChat(m.n).replace(/[^A-Za-z0-9 '&.\-]/g, '').replace(/\s+/g, ' ').trim();
@@ -368,10 +394,11 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
       const base = it[m.k].p; b.d.pr[m.k] = round50(clamp(m.p, base * PRICE_MIN, base * PRICE_MAX)); touch(b);
     },
     hire(C, b, m) {
-      const h = m.h === 24 ? 24 : 6, cost = K(b).helper[h], t = now(), who = b.kind === 'barber' ? 'Barber Sunday' : b.kind === 'pos' ? 'Mama Nkechi' : 'Iya Basira';
+      const food = K(b).food, w = food ? STAFF.find(x => x.id === m.w) || STAFF[0] : null, h = m.h === 24 ? 24 : 6, cost = Math.round(K(b).helper[h] * (w ? w.c : 1)), t = now(), who = b.kind === 'barber' ? 'Barber Sunday' : b.kind === 'pos' ? 'Mama Nkechi' : w.n;
+      if (food && b.d.cook > t && staffOf(b) !== w) return ctx.err(C, 'bz', `${staffOf(b).n} is still working for you. Hire ${who} when the time finishes.`);
       if (b.d.cook - t > 42 * 3600e3) return ctx.err(C, 'bz', `${who} is booked for long enough already.`);
       if (!ctx.spend(C, cost, 'helper ' + b.id)) return ctx.err(C, 'bz', `Not enough money to pay ${who}.`);
-      b.d.cook = Math.max(b.d.cook, t) + h * 3600e3; touch(b); ctx.ok(C, 'bz', `${who} will work for you for ${h} hours, even when you are away.`);
+      b.d.cook = Math.max(b.d.cook, t) + h * 3600e3; if (w) b.d.who = w.id; touch(b); ctx.ok(C, 'bz', `${who} will work for you for ${h} hours, even when you are away.`);
     },
     take(C, b, m) {
       if (b.till <= 0) return ctx.err(C, 'bz', 'The till is empty.');
@@ -390,13 +417,57 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   function use(C, b, m) {   // a player eats at the buka, or gets a cut at the salon
     const k = K(b); if (!(m.k in k.items)) return;
     const what = WORD[b.kind]; if (b.kind === 'pos') return;
-    if (!b.owner) return ctx.err(C, 'bz', `This ${what} is closed. It is for sale.`);
-    if (!isOpen(b)) return ctx.err(C, 'bz', `The ${what} is closed right now.`);
+    const t0 = now();
+    if (relief(b, t0) && b.owner !== C.user.id) {   // the cook of the house sells: always something in the pot
+      const p = k.items[m.k].p, cut = b.owner ? Math.round(p * RELIEF_SHARE) : 0; if (!ctx.spend(C, p, k.useWord + ' ' + b.id)) return ctx.err(C, 'bz', 'You don’t have enough money.');
+      if (cut) { b.till += cut; rollDay(b, t0); b.d.day.sold++; b.d.day.earned += cut; b.d.tot.sold++; b.d.tot.earned += cut; touch(b); }
+      return ctx.send(C, { t: k.useMsg, id: b.id, k: m.k });
+    }
+    if (!b.owner) return ctx.err(C, 'bz', k.food ? 'Night don reach, food don finish. We open for morning.' : `This ${what} is closed. It is for sale.`);
+    if (!isOpen(b)) return ctx.err(C, 'bz', k.food ? 'Closed for the night. Come back in the morning.' : `The ${what} is closed right now.`);
     if (!k.has(b, m.k)) return ctx.err(C, 'bz', 'That food don finish. Try another one.');
     const t = now(), p = b.d.pr[m.k];
     if (b.owner === C.user.id) { k.served(b, m.k, t); touch(b); }   // your own: no money changes hands
     else { if (!ctx.spend(C, p, k.useWord + ' ' + b.id)) return ctx.err(C, 'bz', 'You don’t have enough money.'); sell(b, m.k, p, C.user.name, t); }
     ctx.send(C, { t: k.useMsg, id: b.id, k: m.k });
+  }
+  // ---- a shift behind the counter: {a:'shift'} starts, {a:'serve', k} gives a plate, {a:'off'} goes home. Four shifts a day, at your own joint or helping at one nobody owns
+  const shifts = new Map(), worked = new Map();   // account -> the shift now; account -> { k: the day, n: shifts, paid: the bonus of the day }
+  const dayOf = uid => { const k = dayKey(now()); let d = worked.get(uid); if (!d || d.k !== k) worked.set(uid, d = { k, n: 0, paid: 0 }); return d; };
+  function nextOrder(C, x) {
+    const b = B.get(x.id), k = K(b), t = now(), mineIt = b.owner === C.user.id, ks = Object.keys(k.items).filter(i => !mineIt || k.has(b, i));
+    if (x.i >= SHIFT.n || !ks.length) return endShift(C, ks.length ? '' : 'pot');
+    x.i++; x.k = ks[Math.floor(rand() * ks.length) % ks.length]; x.t = t; if (mineIt) { b.here = Math.max(b.here, t + 40e3); }
+    ctx.send(C, { t: 'bzorder', id: b.id, k: x.k, i: x.i, of: SHIFT.n, ms: SHIFT.ms, ok: x.ok, got: x.got, ks: Object.keys(k.items).filter(i => !mineIt || k.has(b, i)) });
+  }
+  function endShift(C, why = '') {
+    const x = shifts.get(C.user.id); if (!x) return; shifts.delete(C.user.id);
+    const b = B.get(x.id), d = dayOf(C.user.id), mineIt = b.owner === C.user.id; let bonus = 0;
+    if (x.ok >= SHIFT.good && !d.paid) { d.paid = 1; bonus = K(b).R.bonus; }
+    if (!mineIt && x.got + bonus > 0) ctx.give(C, x.got + bonus, 'shift ' + b.id); else if (bonus) ctx.give(C, bonus, 'shift ' + b.id);
+    if (x.ok > 0 && ctx.worked) ctx.worked(C, x.got + bonus);
+    flush(); ctx.send(C, { t: 'bzdone', id: b.id, ok: x.ok, of: SHIFT.n, got: x.got, bonus, own: mineIt ? 1 : 0, why, left: Math.max(0, SHIFT.day - d.n) });
+  }
+  function shift(C, b, m) {
+    const uid = C.user.id, k = K(b), t = now(), x = shifts.get(uid); if (!k.food) return;
+    if (m.a === 'off') { if (x) endShift(C, 'off'); return; }
+    if (m.a === 'shift') {
+      if (x) shifts.delete(uid); const d = dayOf(uid), mineIt = b.owner === uid;
+      if (b.owner && !mineIt) return ctx.err(C, 'bz', `This is ${b.oname}'s place. Work at your own, or at one nobody has bought.`);
+      if (d.n >= SHIFT.day) return ctx.err(C, 'bz', `You don work ${SHIFT.day} shifts today. Rest, come back tomorrow.`);
+      if (mineIt && !k.ready(b, t)) return ctx.err(C, 'bz', 'No food in the pots. Cook first, then open for customers.');
+      if (!mineIt && !dayTime(t)) return ctx.err(C, 'bz', 'Night don reach. Come and work in the morning.');
+      d.n++; const y = { id: b.id, i: 0, ok: 0, got: 0, k: '', t }; shifts.set(uid, y); if (mineIt) { b.here = t + 40e3; touch(b); } return nextOrder(C, y);
+    }
+    if (m.a === 'serve') {
+      if (!x || x.id !== b.id || t - x.t < SHIFT.minMs) return; const mineIt = b.owner === uid, late = t - x.t > SHIFT.ms + 3000;
+      if (!mineIt && b.owner) return endShift(C, 'sold');   // somebody bought it in the middle of the work
+      if (m.k === x.k && !late && (!mineIt || k.has(b, x.k))) {
+        x.ok++; const fast = clamp(1 - (t - x.t) / SHIFT.ms, 0, 1), p = mineIt ? Math.min(b.d.pr[x.k], round50(k.items[x.k].p * 1.25)) : k.items[x.k].p, tip = round50(p * (SHIFT.tip[0] + (SHIFT.tip[1] - SHIFT.tip[0]) * fast));
+        if (mineIt) { sell(b, x.k, p, '', t); b.till += tip; b.d.day.earned += tip; b.d.tot.earned += tip; x.got += p + tip; } else x.got += round50(p * SHIFT.wage) + Math.round(tip / 2);
+      }
+      return nextOrder(C, x);
+    }
   }
   // a player sends money to another player through a POS: the agent sends it from the POS wallet and keeps a fee
   const sends = new Map();   // account -> [times] (10 sends an hour at most)
@@ -426,7 +497,8 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     const b = B.get(m.id); if (!b) return;
     if (m.a === 'use' || m.a === 'eat') return use(C, b, m);
     if (m.a === 'send') return sendMoney(C, b, m);
-    if (m.a === 'produce') { if (b.kind !== 'buka') return; if (b.owner !== C.user.id) return ctx.err(C, 'bz', 'This is not your buka.'); return buyProduce(C, b, m); }
+    if (m.a === 'shift' || m.a === 'serve' || m.a === 'off') return shift(C, b, m);
+    if (m.a === 'produce') { if (!K(b).food) return; if (b.owner !== C.user.id) return ctx.err(C, 'bz', `This is not your ${WORD[b.kind]}.`); return buyProduce(C, b, m); }
     if (m.a === 'buy') return A.buy(C, b);
     const own = A[m.a] || K(b).act[m.a]; if (!own) return;
     if (b.owner !== C.user.id) return ctx.err(C, 'bz', `This is not your ${WORD[b.kind]}.`);
@@ -457,5 +529,5 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   // somebody takes cash out at a POS stand: null, or why not; and the charge goes to the owner of the stand
   const cashDesk = id => { const b = B.get(id); return !b || b.kind !== 'pos' ? 'Go to a POS stand first.' : b.owner && !isOpen(b) ? (network(b.id, now(), !!b.d.up.sim) ? 'This POS is closed right now. Try an ATM.' : 'Network don jam. Try an ATM.') : null; };
   function cashFee(C, id, fee) { const b = B.get(id), t = now(); if (!b || !b.owner || !(fee > 0)) return; b.till += fee; rollDay(b, t); b.d.day.sold++; b.d.day.earned += fee; b.d.tot.sold++; b.d.tot.earned += fee; b.d.last.push([t, 'withdraw', fee, C.user.name]); if (b.d.last.length > 12) b.d.last.splice(0, b.d.last.length - 12); touch(b); pushAll(); }
-  return { cashDesk, cashFee, worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, listings: () => [...MK.values()] };
+  return { cashDesk, cashFee, worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, bye: C => { if (C.user) endShift(C, 'off'); }, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, staffed, listings: () => [...MK.values()] };
 }

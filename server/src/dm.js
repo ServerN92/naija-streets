@@ -78,9 +78,20 @@ export function createDm({ db, now = () => Date.now(), log = () => {}, ctx }) {
     for (const D of ctx.online.values()) {
       if (D === C || !D.user || !close(C, D) || bars(uid, D.user.id) === 2) continue; const fr = ctx.friends(uid, D.user.id), B = st(D.user.id);
       if (B.who === 2 || (B.who === 1 && !fr) || (bars(D.user.id, uid) && !talks(uid, D.user.id)) || bars(D.user.id, uid) === 2 || !ctx.age(uid) || ctx.age(D.user.id) !== ctx.age(uid)) { off++; continue; }
-      const M = hi.get(D.user.id), h = M && M.get(uid); L.push({ n: D.user.name, i: D.p.id, d: Math.round(Math.hypot(C.p.x - D.p.x, C.p.z - D.p.z)), fr: fr ? 1 : 0, c: talks(uid, D.user.id) ? 1 : 0, w: h && now() - h.t < DM.hiMs ? 1 : 0, ...face(D.user.id) });
+      const M = hi.get(D.user.id), h = M && M.get(uid); L.push({ n: D.user.name, i: D.p.id, d: Math.round(Math.hypot(C.p.x - D.p.x, C.p.z - D.p.z)), fr: fr ? 1 : 0, k: talks(uid, D.user.id) ? 1 : 0, w: h && now() - h.t < DM.hiMs ? 1 : 0, ...face(D.user.id) });
     }
     L.sort((p, r) => r.fr - p.fr || p.d - r.d); ctx.send(C, { t: 'dmnear', l: L.slice(0, 30), off });
+  }
+  // everybody online now, friends first, then who is near: the names people carry over their heads anyway, never where they are (except close to you).
+  // Whoever blocked, or was blocked, is left out; `s` says if you can write: 2 the chat is open, 1 you can say hi (near), 0 meet them first
+  function everybody(C) {
+    const uid = C.user.id, L = []; let n = 0;
+    for (const D of ctx.online.values()) {
+      if (!D.user) continue; n++; const id = D.user.id; if (D === C || bars(uid, id) === 2 || bars(id, uid) === 2) continue;
+      const fr = ctx.friends(uid, id) ? 1 : 0, nr = close(C, D), no = stop(uid, id, D.user.name);
+      L.push({ n: D.user.name, i: D.p ? D.p.id : 0, fr, ...(nr ? { d: Math.round(Math.hypot(C.p.x - D.p.x, C.p.z - D.p.z)) } : {}), s: !no && talks(uid, id) ? 2 : !no && nr ? 1 : 0, jb: (D.p && D.p.jb) || '', ...face(id) });
+    }
+    L.sort((p, r) => r.fr - p.fr || (p.d ?? 1e9) - (r.d ?? 1e9) || p.n.localeCompare(r.n)); ctx.send(C, { t: 'dmall', n, l: L.slice(0, 120) });
   }
   function write(uid, to, m, k = 0) {   // one line between two players who may write to each other
     let P = pairOf(uid, to); const t = now(); if (!P) { S.pairNew.run(Math.min(uid, to), Math.max(uid, to), t); P = pairOf(uid, to); }
@@ -97,6 +108,7 @@ export function createDm({ db, now = () => Date.now(), log = () => {}, ctx }) {
     const uid = C.user.id, bad = s => ctx.err(C, 'dm', s), t = now();
     if (m.a === 'list') return push(C);
     if (m.a === 'near') return near(C);
+    if (m.a === 'all') return everybody(C);
     if (m.a === 'who') { const w = m.w; if (w !== 0 && w !== 1 && w !== 2) return; S.setWho.run(uid, w); st(uid).who = w; if (w) hi.delete(uid); return push(C); }
     if (m.a === 'dob') { if (!ctx.setDob(uid, m.dob)) return bad('Check the date of birth.'); push(C); return near(C); }
     const u = typeof m.n === 'string' ? db.user(m.n.trim().slice(0, 32)) : null; if (!u || u.id === uid) return bad('That player is not here any more.');

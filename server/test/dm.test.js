@@ -79,3 +79,9 @@ test('first messages keep to age, quiet and friends only; asking again does not 
   T.do_('Chidi', 'who', '', { w: 1 }); T.do_('Ada', 'tell', 'Chidi', { m: 'hey' }); assert.match(T.last('Ada', 'err').m, NOT); T.do_('Dan', 'who', '', { w: 2 }); T.do_('Ada', 'tell', 'Dan', { m: 'hey' }); assert.match(T.last('Ada', 'err').m, NOT); assert.equal(T.P.Dan.got.filter(o => o.t !== 'dm').length, 0);
   const U = setup(), n = () => U.P.Bola.got.filter(o => o.t === 'frreq').length; for (let i = 0; i < 4; i++) { U.F.handle(U.P.Ada, { a: 'add', u: 'Bola' }); U.F.handle(U.P.Ada, { a: 'cancel', u: 'Bola' }); } assert.equal(n(), 1); U.skip(31 * 60e3); U.F.handle(U.P.Ada, { a: 'add', u: 'Bola' }); assert.equal(n(), 2);
 });
+
+test('who is online: every name, friends first, far ones without a distance; blocked ones are left out', () => {
+  const T = setup({ Dan: 1 }); T.P.Chidi.p.x = 5000; T.pals('Ada', 'Chidi'); const all = n => { T.do_(n, 'all'); return T.last(n, 'dmall'); };
+  let r = all('Ada'); assert.equal(r.n, 4); assert.deepEqual(r.l.map(x => [x.n, x.fr, x.d, x.s]), [['Chidi', 1, undefined, 2], ['Bola', 0, 10, 1], ['Dan', 0, 30, 0]]);
+  T.do_('Bola', 'block', 'Ada'); r = all('Ada'); assert.equal(r.n, 4); assert.deepEqual(r.l.map(x => x.n), ['Chidi', 'Dan']); assert.deepEqual(all('Bola').l.map(x => x.n), ['Chidi', 'Dan'].sort((a, b) => (a === 'Dan' ? -1 : 1)));
+});
