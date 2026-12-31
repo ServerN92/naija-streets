@@ -177,14 +177,14 @@ export const outfitCount = meta => (meta && meta.outfits && meta.outfits.length)
 
 // our people's body: per vertex, the outfits that cover it (bits in the second colour set, red = 0-7, green = 8-15, blue = 16-23). One
 // geometry per outfit shares the body's points and keeps only the triangles that outfit leaves showing.
-function bodyFits(mesh, n) {
+function bodyFits(mesh, n, only) {   // (only: a light street copy has just these outfits)
   const g = mesh.geometry, A = g.attributes.color_1, I = g.index; if (!A || !I) return false;
   const v = k => { const x = A.getX(k), y = A.getY(k), z = A.itemSize > 2 ? A.getZ(k) : 0; return A.normalized || x <= 1 ? Math.round(x * 255) | (Math.round(y * 255) << 8) | (Math.round(z * 255) << 16) : x | (y << 8) | (z << 16); };
   const h = new Uint32Array(A.count); for (let k = 0; k < A.count; k++) h[k] = v(k);
   g.deleteAttribute('color_1');
   if (!g.boundingSphere) g.computeBoundingSphere();
   const fits = { all: g }, ix = I.array;
-  for (let o = 0; o < n; o++) { const bit = 1 << o, keep = [];
+  for (let o = 0; o < n; o++) { if (only && !only.includes(o)) continue; const bit = 1 << o, keep = [];
     for (let t = 0; t < ix.length; t += 3) { const a = ix[t], b = ix[t + 1], c = ix[t + 2]; if (!(h[a] & h[b] & h[c] & bit)) keep.push(a, b, c); }
     const f = new THREE.BufferGeometry(); for (const k in g.attributes) f.setAttribute(k, g.attributes[k]);
     f.setIndex(g.attributes.position.count < 65536 ? keep : new THREE.BufferAttribute(Uint32Array.from(keep), 1)); f.boundingSphere = g.boundingSphere; f.boundingBox = g.boundingBox; fits[o] = f; }
@@ -270,7 +270,7 @@ export function prepChar(gltf, { maxAniso = 4, layer = 1, shadows = true } = {})
   const root = gltf.scene, meta = root.userData || {}, mats = [];
   root.traverse(o => { if (/mixamorig\d+:?/.test(o.name)) o.name = o.name.replace(/mixamorig\d+:?/, 'mixamorig'); });   // some Mixamo files say mixamorig9Hips: one name for every move
   try { root.userData.shoesFixed = meta.shoesFit ? 0 : fitShoes(root); } catch (e) { console.warn('shoes', e); }
-  root.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.color_1) bodyFits(o, outfitCount(meta)); });
+  root.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes.color_1) bodyFits(o, outfitCount(meta), meta.lite); });
   try { root.userData.jiggles = jiggleSetup(root); } catch (e) { console.warn('jiggle', e); }
   root.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = shadows; o.receiveShadow = true; if (layer != null) o.layers.set(layer);
     const ms = Array.isArray(o.material) ? o.material : [o.material];
