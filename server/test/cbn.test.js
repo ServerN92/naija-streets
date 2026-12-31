@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
-import { createCbn, CBN, convert } from '../src/cbn.js';
+import { createCbn, CBN, DESKS, blockOf, convert } from '../src/cbn.js';
+import * as PAGE from '../../src/bankjob.js';
 import { cleanChat } from '../src/auth.js';
 
 function setup() {
@@ -84,4 +85,27 @@ test('bankers only; the Governor is always paid five billion a day; old staff ke
 test('a letter the Governor leaves for two days goes to the Board', () => {
   const T = setup(), g = T.mk('Gov'), a = T.mk('Ada'); T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?)').run(g.user.id, JSON.stringify({ v: 2, on: 1, rank: 7, shifts: 200, day: '', earned: 0, start: 0, joined: 1 }));
   T.cbn.hello(g); T.cbn.hello(a); T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); T.adv(47 * 36e5); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 0); T.adv(2 * 36e5); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 1);
+});
+test('120 desks in five blocks: your own desk, blocks fill in order, long away frees it, the Governor sits upstairs', () => {
+  const T = setup(), put = (C, o) => T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(C.user.id, JSON.stringify({ on: 1, v: 2, rank: 0, shifts: 1, earned: 0, day: '', start: 0, joined: 1, ...o }));
+  assert.equal(DESKS, 120); assert.deepEqual([PAGE.CB.per, PAGE.CB.blocks.length], [CBN.per, CBN.blocks]); for (const k of [1, 24, 25, 120]) assert.equal(PAGE.cbBlock(k), blockOf(k));
+  let room = ''; const asked = []; T.ctx.at = (C, b) => { asked.push(b); return room === '' || room === b; };
+  const P = []; for (let i = 0; i < 26; i++) { const C = T.mk('Worker' + String.fromCharCode(65 + i)); put(C, {}); T.cbn.hello(C); P.push(C); }
+  assert.deepEqual(P.map(C => T.meOf(C.user.name).k), P.map((_, i) => i + 1), 'one after the other, nobody twice');
+  assert.equal(T.meOf('WorkerZ').b, 1); T.cbn.handle(P[0], { a: 'info' }); const m = T.meOf('WorkerA'); assert.deepEqual(m.took, [24, 2, 0, 0, 0]); assert.equal(m.crew.length, 24);
+  T.cbn.handle(P[0], { a: 'block', b: 1 }); assert.deepEqual(T.last('WorkerA', 'cbnblk').l.map(q => q.n).sort(), ['WorkerY', 'WorkerZ']);
+  T.cbn.handle(P[0], { a: 'block', b: 9 }); T.cbn.handle(P[0], { a: 'block', b: 'x' }); assert.equal(T.last('WorkerA', 'cbnblk').b, 1);
+  // work only in your own block
+  room = 0; T.cbn.handle(P[25], { a: 'start' }); assert.match(T.last('WorkerZ', 'err').m, /own desk/); room = 1; T.day(P[25], 1); assert.equal(P[25].cash, 7.5e6);
+  // away for more than two weeks: the next person gets the desk, the old owner a new one and the same position
+  T.ctx.online.delete(P[2].user.id); T.adv(15 * 864e5); const n = T.mk('Newman'); put(n, {}); T.cbn.hello(n); assert.equal(T.meOf('Newman').k, 3);
+  T.ctx.online.set(P[2].user.id, P[2]); T.cbn.hello(P[2]); assert.equal(T.meOf('WorkerC').k, 27); assert.equal(T.meOf('WorkerC').title, 'Clerk');
+  // the Governor has the office upstairs and leaves the desk to others
+  put(P[5], { rank: 7, shifts: 200, k: 6 }); T.cbn.hello(P[5]); assert.deepEqual([T.meOf('WorkerF').k, T.meOf('WorkerF').b], [0, -1]); room = -1; T.day(P[5], 1); assert.equal(asked.at(-1), -1); assert.equal(P[5].cash, 1.25e9);
+  const o = T.mk('Other'); put(o, {}); T.cbn.hello(o); assert.equal(T.meOf('Other').k, 6);
+});
+test('a full house: nobody is refused, two people share a desk', () => {
+  const T = setup(), put = (C, k) => T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?)').run(C.user.id, JSON.stringify({ on: 1, v: 2, rank: 0, shifts: 1, earned: 0, day: '', start: 0, joined: 1, k }));
+  for (let i = 1; i <= DESKS; i++) put(T.mk('W' + i), i); const x = T.mk('Late'), y = T.mk('Later'); put(x, 0); put(y, 0); T.cbn.hello(x); T.cbn.hello(y);
+  assert.equal(T.meOf('Late').k, 1); assert.equal(T.meOf('Later').k, 2); T.cbn.hello(x); assert.equal(T.meOf('Late').k, 1, 'and it stays'); assert.deepEqual(T.meOf('Later').took, [24, 24, 24, 24, 24]);
 });

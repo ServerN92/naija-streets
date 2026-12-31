@@ -126,7 +126,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the Central Bank: applications, the Governor, shifts and ranks
   const cbn = createCbn({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, clean: cleanChat,
     stars: uid => { const C = online.get(uid); return C && C.user ? law.stars(C) : 0; }, edu: bankEdu,
-    ready: uid => banker.ready(uid), hired: uid => { banker.hired(uid); jbSet(uid); }, at: C => !!(C.p && /^CBN /.test(C.p.in || '')) } });   // (the game names that room 'CBN · Banking Supervision…')
+    ready: uid => banker.ready(uid), hired: uid => { banker.hired(uid); jbSet(uid); }, at: (C, b) => !!C.p && (C.p.in === (b < 0 ? 'int_cbn_gov@0,0' : `int_cbn_office@${b},0`) || /^CBN /.test(C.p.in || '')) } });   // (block b, or the Governor's office; 'CBN …' is what a page from before the blocks calls the one office it had)
   const love = createLove({ db, now, log, ctx: { online, refuses: (uid, who) => dm.refuses(uid, who), send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m) } });
   // school: courses, certificates, a day of professional work
   const school = createSchool({ db, now, log, ctx: { online, sacked: (uid, k) => work.sacked(uid, k), worked: (C, k) => { work.did(C, k); daily.paid(C); }, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
