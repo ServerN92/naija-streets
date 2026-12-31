@@ -13,64 +13,65 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=5238dd6912';
-import * as C2 from './char2.js?v=5238dd6912';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=5238dd6912';
-import { createPhone } from './phone.js?v=5238dd6912';
-import { createGuide } from './guide.js?v=5238dd6912'; import * as PIN from './pins.js?v=5238dd6912'; import { createWayLine, createTurnChip } from './wayline.js?v=5238dd6912'; import { taxiLight } from './taxilight.js?v=5238dd6912';
+import * as CLOCK from './clock.js?v=a469fad91f';
+import * as C2 from './char2.js?v=a469fad91f';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=a469fad91f';
+import { createPhone } from './phone.js?v=a469fad91f';
+import { createGuide } from './guide.js?v=a469fad91f'; import * as PIN from './pins.js?v=a469fad91f'; import { createWayLine, createTurnChip } from './wayline.js?v=a469fad91f'; import { taxiLight } from './taxilight.js?v=a469fad91f';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=5238dd6912';
-import { createHair } from './hair.js?v=5238dd6912';
-import { createFaces } from './face.js?v=5238dd6912';
-import { createHome } from './home.js?v=5238dd6912';
-import * as INTERIOR from './interior.js?v=5238dd6912';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=5238dd6912';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=5238dd6912';
-import { STAND, createDealer } from './dealer.js?v=5238dd6912';
-import { createMega } from './mega.js?v=5238dd6912';
-import { createFans } from './fans.js?v=5238dd6912';
-import { createGrad, drawCap } from './grad.js?v=5238dd6912';
-import { createTidy } from './tidy.js?v=5238dd6912'; import { createPets, petClean } from './pets.js?v=5238dd6912'; import { createPetBody } from './petbody.js?v=5238dd6912'; import * as PETWR from './petwear.js?v=5238dd6912'; import { createServicesApp } from './services.js?v=5238dd6912'; import { createCraftApp } from './craft.js?v=5238dd6912';
-import * as RESTOX from './resto.js?v=5238dd6912'; import { createRestoSale } from './restosale.js?v=5238dd6912'; import { createChatRoom } from './chatroom.js?v=5238dd6912'; import { createPeople } from './people.js?v=5238dd6912'; import { createTalk } from './talk.js?v=5238dd6912'; import { createLiveMap } from './livemap.js?v=5238dd6912'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=5238dd6912';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=5238dd6912';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=5238dd6912';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=5238dd6912';
-import * as SHOEB from './shoes.js?v=5238dd6912'; import * as NAILS from './nails.js?v=5238dd6912'; import * as LOOKB from './looks.js?v=5238dd6912'; import { createDress } from './dress.js?v=5238dd6912';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=5238dd6912';
-import { createTailor } from './tailor.js?v=5238dd6912';
-import * as BATHX from './bath.js?v=5238dd6912';
+import { createFootball } from './football.js?v=a469fad91f';
+import { createHair } from './hair.js?v=a469fad91f';
+import { createFaces } from './face.js?v=a469fad91f';
+import { createHome } from './home.js?v=a469fad91f';
+import * as INTERIOR from './interior.js?v=a469fad91f';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=a469fad91f';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=a469fad91f';
+import { STAND, createDealer } from './dealer.js?v=a469fad91f';
+import { createMega } from './mega.js?v=a469fad91f';
+import { createFans } from './fans.js?v=a469fad91f';
+import { createGrad, drawCap } from './grad.js?v=a469fad91f';
+import { createTidy } from './tidy.js?v=a469fad91f'; import { createPets, petClean } from './pets.js?v=a469fad91f'; import { createPetBody } from './petbody.js?v=a469fad91f'; import * as PETWR from './petwear.js?v=a469fad91f'; import { createServicesApp } from './services.js?v=a469fad91f'; import { createCraftApp } from './craft.js?v=a469fad91f';
+import * as RESTOX from './resto.js?v=a469fad91f'; import { createRestoSale } from './restosale.js?v=a469fad91f'; import { createChatRoom } from './chatroom.js?v=a469fad91f'; import { createPeople } from './people.js?v=a469fad91f'; import { createTalk } from './talk.js?v=a469fad91f'; import { createLiveMap } from './livemap.js?v=a469fad91f'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=a469fad91f';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=a469fad91f';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=a469fad91f';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=a469fad91f';
+import * as SHOEB from './shoes.js?v=a469fad91f'; import * as NAILS from './nails.js?v=a469fad91f'; import * as LOOKB from './looks.js?v=a469fad91f'; import { createDress } from './dress.js?v=a469fad91f';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=a469fad91f';
+import { createTailor } from './tailor.js?v=a469fad91f';
+import * as BATHX from './bath.js?v=a469fad91f';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=5238dd6912';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=5238dd6912';
-import { createWorkRooms } from './work.js?v=5238dd6912';
-import { createHomeRooms } from './homes.js?v=5238dd6912';
-import { createLounge, LOUNGE } from './lounge.js?v=5238dd6912';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=5238dd6912';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=5238dd6912';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=5238dd6912';
-import { createDance } from './dance.js?v=5238dd6912';
-import { createSecret } from './secret.js?v=5238dd6912';
-import { createSeller } from './seller.js?v=5238dd6912';
-import { createBag } from './bag.js?v=5238dd6912';
-import { createFarm } from './farm.js?v=5238dd6912';
-import { createCrops } from './farmcrops.js?v=5238dd6912'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=5238dd6912'; import { createFarmBody } from './farmbody.js?v=5238dd6912';
-import { createAnimals } from './animals.js?v=5238dd6912';
-import { createNature } from './nature.js?v=5238dd6912';
-import { createBusiness } from './business.js?v=5238dd6912';
-import { createOnline } from './online.js?v=5238dd6912';
-import { createPolice } from './police.js?v=5238dd6912';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=5238dd6912';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=5238dd6912';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=5238dd6912';
-import { createHomeLife } from './homelife.js?v=5238dd6912';
-import { createShisha } from './shisha.js?v=5238dd6912';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=a469fad91f';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=a469fad91f';
+import { createWorkRooms } from './work.js?v=a469fad91f';
+import { createHomeRooms } from './homes.js?v=a469fad91f';
+import { createLounge, LOUNGE } from './lounge.js?v=a469fad91f';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=a469fad91f';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=a469fad91f';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=a469fad91f';
+import { createDance } from './dance.js?v=a469fad91f';
+import { createSecret } from './secret.js?v=a469fad91f';
+import { createSeller } from './seller.js?v=a469fad91f';
+import { createBag } from './bag.js?v=a469fad91f';
+import { createSkate } from './skatesport.js?v=a469fad91f';
+import { createFarm } from './farm.js?v=a469fad91f';
+import { createCrops } from './farmcrops.js?v=a469fad91f'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=a469fad91f'; import { createFarmBody } from './farmbody.js?v=a469fad91f';
+import { createAnimals } from './animals.js?v=a469fad91f';
+import { createNature } from './nature.js?v=a469fad91f';
+import { createBusiness } from './business.js?v=a469fad91f';
+import { createOnline } from './online.js?v=a469fad91f';
+import { createPolice } from './police.js?v=a469fad91f';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=a469fad91f';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=a469fad91f';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=a469fad91f';
+import { createHomeLife } from './homelife.js?v=a469fad91f';
+import { createShisha } from './shisha.js?v=a469fad91f';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=5238dd6912';
-const BUILD='5238dd6912';
-import { createWetBridge } from './wet.js?v=5238dd6912';
-import { createJets } from './jets.js?v=5238dd6912';
+import * as SUITEX from './suiteshop.js?v=a469fad91f';
+const BUILD='a469fad91f';
+import { createWetBridge } from './wet.js?v=a469fad91f';
+import { createJets } from './jets.js?v=a469fad91f';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -120,7 +121,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=5238dd6912',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=a469fad91f',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -3566,7 +3567,7 @@ async function lateNeeded(){ LATE.bad={}; for(;;){ await new Promise(r=>setTimeo
 async function loadLate(){ if(LATE.started) return; LATE.started=true; if(isTouch) return lateNeeded();
   for(const e of Object.entries(LATE_FILES)){ if(MODELS[e[0]]) continue; try{ const [k,out]=await loadModelEntry(e); MODELS[k]=out; lateReady(k); }catch(err){ console.warn('late model',e[0],err); } await new Promise(r=>setTimeout(r,400)); } }
 function lateReady(k){ newvReady(k); for(const f of (MODEL_WAIT[k]||[])) try{ f(MODELS[k]); }catch(e){ console.warn('whenModel',k,e); } delete MODEL_WAIT[k]; for(const v of vehicles) if(v.want===k){ retype(v,k,v.color); v.want=null; }   // your own car bought before its model came in
-  if(k==='skate'){ const atFlat=homeNow()==='flat', rx=atFlat?-APT.nz:HOME_SD[0], rz=atFlat?APT.nx:HOME_SD[1], p=atFlat?{x:APT.front.x+rx*3.2-APT.nx*.3,z:APT.front.z+rz*3.2-APT.nz*.3}:nearHome(1.3); mySkate=newVehicle('skate','#ffffff',true); Object.assign(mySkate,{x:p.x,z:p.z,y:0,h:Math.atan2(-rz,rx),keep:1}); return; }   // by your door
+  if(k==='skate'){ const atFlat=homeNow()==='flat', rx=atFlat?-APT.nz:HOME_SD[0], rz=atFlat?APT.nx:HOME_SD[1], p=atFlat?{x:APT.front.x+rx*3.2-APT.nx*.3,z:APT.front.z+rz*3.2-APT.nz*.3}:nearHome(1.3); mySkate=newVehicle('skate','#ffffff',true); Object.assign(mySkate,{x:p.x,z:p.z,y:0,h:Math.atan2(-rz,rx),keep:1}); ARMS.own.board=1; boardStow(); return; }   // it waits in your bag
   if(k==='benz'&&HOTEL_SITE){ const q=kerbSpot(HOTEL_SITE.door.x-6,HOTEL_SITE.door.z,6,e=>e.c<9); if(q&&!vehicles.some(o=>Math.hypot(o.x-q.x,o.z-q.z)<6)){ const v=newVehicle('benz','#111214',true); Object.assign(v,{x:q.x,z:q.z,h:q.h,y:0,keep:1}); } }   // a big man's car at the hotel
   if(LATE_MIX[k]) LATE.want[k]=Math.max(1,Math.round(Q.cars*LATE_MIX[k])); }
 // a car far away (or out of sight) becomes one of the new ones
@@ -4552,7 +4553,7 @@ let DEVCAM=null;   // test helper only (window.__ns.look): a fixed camera
 const FILM={ts:1,fn:null,w:0,h:0,nosave:false,step:0,post:null};   // test helper only (window.__ns.film, with ?perf=1): filming the trailers - a scripted camera, slow motion, a fixed 9:16 picture
 let HOMEX=null;   // Naija Home: furniture and arranging your house (src/home.js), made after the estates
 function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ console.warn('film cam',e); FILM.fn=null; } return; } if(DRS.on&&!DEVCAM) return; if(RWY.on&&!DEVCAM&&RWY.cam(dt)) return; if(mode==='foot'&&FOOT&&!DEVCAM&&FOOT.cam(dt)) return; if(HOMEX&&!DEVCAM&&HOMEX.cam(dt)) return; if(DEVCAM){ camera.position.copy(DEVCAM.p); camera.lookAt(DEVCAM.t); return; } let dist;
-  if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.1:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
+  if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.085:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
     if(T0-camState.last>1.0){ const want=Math.atan2(Math.cos(v.h),-Math.sin(v.h)), k=Math.abs(drive.speed)>1?2.6:.6; camState.yaw=lerpA(camState.yaw,want,1-Math.exp(-k*dt)); camState.pitch+=(.2-camState.pitch)*(1-Math.exp(-2*dt)); } }
   else { camFollow(dt); _t.set(player.x+FIGHT.cx,player.y+(WARD.open?1.02:HL.act?HL.act.camH:CB.act&&CB.act.camH?CB.act.camH:1.55-.42*CR.w-.5*CR.pw),player.z+FIGHT.cz); dist=WARD.open?2.3:DNC&&DNC.busy()?dsFrame(_t):mode==='interior'?ROOM.camDist:gunOut()&&ARMS.aim?2.1:4.3; const pc=mode==='interior'&&PETS.cam(); if(pc){ _t.set(pc[0],pc[1],pc[2]); dist=pc[3]/camState.zoom; if(!PETS.S.bath.seen){ PETS.S.bath.seen=1; camState.yaw=pc[4]; camState.pitch=.3; camState.last=T0; } } }
   if(WARD.open&&WARD.low){ const top=.085, H=1.98/Math.max(.2,WARD.top-top); WARD.H=H; dist=H/(2*Math.tan((mode==='interior'?66:58)*Math.PI/360)); _t.y=player.y+.93-(.5-(top+WARD.top)/2)*H; }
@@ -4569,7 +4570,7 @@ function updateCamera(dt){ if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ cons
   else { const gy=groundY(_c.x,_c.z)+.35; if(_c.y<gy) _c.y=gy; if(_c.y<water.position.y+.7) _c.y=water.position.y+.7; }
   if(camState.shake>0){ camState.shake=Math.max(0,camState.shake-dt*2.5); const s=camState.shake*.25; _c.x+=(MR()-.5)*s; _c.y+=(MR()-.5)*s; _c.z+=(MR()-.5)*s; }
   camera.position.copy(_c); camera.lookAt(_t);
-  const fov=WARD.open&&WARD.low?clamp(2*Math.atan(WARD.H/2/Math.max(.5,_c.distanceTo(_t)))*180/Math.PI,mode==='interior'?66:58,88):mode==='drive'?60+Math.min(14,Math.abs(drive.speed)*.4):(mode==='interior'?(sims?42:66):gunOut()&&ARMS.aim?50:58); if(Math.abs(camera.fov-fov)>.05){ camera.fov+=(fov-camera.fov)*(1-Math.exp(-3*dt)); camera.updateProjectionMatrix(); } }
+  const fov=WARD.open&&WARD.low?clamp(2*Math.atan(WARD.H/2/Math.max(.5,_c.distanceTo(_t)))*180/Math.PI,mode==='interior'?66:58,88):mode==='drive'?60+Math.min(drive.v&&drive.v.type==='skate'?20:14,Math.abs(drive.speed)*(drive.v&&drive.v.type==='skate'?.75:.4)):(mode==='interior'?(sims?42:66):gunOut()&&ARMS.aim?50:58); if(Math.abs(camera.fov-fov)>.05){ camera.fov+=(fov-camera.fov)*(1-Math.exp(-3*dt)); camera.updateProjectionMatrix(); } }
 
 /* ================= input ================= */
 const K={}, joy={x:0,y:0}; let touchRun=false, touchBrake=false, touchUI=false;
@@ -4603,7 +4604,7 @@ addEventListener('keydown',e=>{ if(e.target&&e.target.tagName==='INPUT') return;
   if(k==='escape'){ if(mapView.isOpen) mapView.close(); $('#settings').hidden=true; closeWard(); closePhone(); return; }
   if(k==='m'&&!K.m){ K.m=true; if(mapView.isOpen) mapView.close(); else if(mode!=='interior') openMap(); return; }
   if(mapView.isOpen) return;
-  if(!K[k]){ if(k==='e'||k==='f') actDown(); else if(k==='g') carryGrab(); else if(k==='c') $('#settings').hidden=!$('#settings').hidden; else if(k==='x') crDown(); else if(k==='h'&&mode==='drive'){ horn(); hornHeard(); } else if(k==='j'){ if(ARMS.cur==='board'&&mode==='walk') boardRide(); else if(gunOut()) ARMS.trig=true; else playerAttack('punch'); } else if(k==='k'){ if(gunOut()) ARMS.aim=!ARMS.aim; else playerAttack('kick'); } else if(k==='q'&&RIDE.btn&&!RIDE.btn.hidden) RIDE.btn.click(); else if(k==='l'||k==='q') playerDodge(); else if(k==='b'&&BAGX&&!MENU.open) BAGX.toggle(); else if(k==='v'&&DNC&&!MENU.open) DNC.toggle(); else if(k==='p') togglePhone(); else if(k==='y'){ e.preventDefault(); talkKey(); K.y=false; return; } else if(k>='1'&&k<='7') selectWeapon(WEAP_ORDER[+k-1]); else if(k==='tab') cycleWeapon(); else if(k==='r') reload(); else if(k==='n') radioPress(); else if(k===' '&&mode==='walk') playerJump(); } K[k]=true; });
+  if(!K[k]){ if(k==='e'||k==='f') actDown(); else if(k==='g') carryGrab(); else if(k==='c') $('#settings').hidden=!$('#settings').hidden; else if(k==='x') crDown(); else if(k==='h'&&mode==='drive'){ horn(); hornHeard(); } else if(k==='j'){ if(ARMS.cur==='board'&&mode==='walk') boardRide(); else if(gunOut()) ARMS.trig=true; else playerAttack('punch'); } else if(k==='k'){ if(gunOut()) ARMS.aim=!ARMS.aim; else playerAttack('kick'); } else if(k==='q'&&RIDE.btn&&!RIDE.btn.hidden) RIDE.btn.click(); else if(k==='l'||k==='q') playerDodge(); else if(k==='b'&&BAGX&&!MENU.open) BAGX.toggle(); else if(k==='v'&&DNC&&!MENU.open) DNC.toggle(); else if(k==='p') togglePhone(); else if(k==='y'){ e.preventDefault(); talkKey(); K.y=false; return; } else if(k>='1'&&k<='7') selectWeapon(WEAP_ORDER[+k-1]); else if(k==='tab') cycleWeapon(); else if(k==='r') reload(); else if(k==='u'&&mode==='walk'&&!MENU.open) skateGo(); else if(k==='n') radioPress(); else if(k===' '&&mode==='walk') playerJump(); } K[k]=true; });
 addEventListener('keyup',e=>{ const k=keyOf(e); K[k]=false; if(k==='e'||k==='f') actUp(); if(FOOT) FOOT.key(k,false); if(k==='j') ARMS.trig=false; if(k==='x') crUp(); });
 addEventListener('blur',()=>{ for(const k in K) K[k]=false; joy.x=joy.y=0; });
 addEventListener('pointerdown',()=>{ if(AC&&started&&AC.state!=='running'&&!document.hidden) AC.resume(); },{passive:true});
@@ -4671,11 +4672,11 @@ addEventListener('pointerdown',()=>{ if(started&&touchUI) goFull(); },{passive:t
     addEventListener('resize',()=>setTimeout(look,250)); setInterval(look,2000); } }
 // ---- your own button layout (phones): drag each button where your thumb likes it, size and see-through; kept on this
 // phone for upright and sideways separately (positions are the button centres as parts of the screen)
-const BL={ids:['tE','tGrab','tPunch','tCrouch','tJump','tHorn','tRadio','tBrake','tSk1','tSk2','tSk3','tGas','tRev','tLeft','tRight','tWheel'],data:{},edit:false,drag:null,was:null};
+const BL={ids:['tE','tGrab','tPunch','tCrouch','tJump','tHorn','tRadio','tBrake','tSk1','tSk2','tSk3','tSk4','tGas','tRev','tLeft','tRight','tWheel'],data:{},edit:false,drag:null,was:null};
 try{ BL.data=JSON.parse(localStorage.getItem('naija-btns')||'{}')||{}; }catch(e){ BL.data={}; }
 const blKey=()=>innerWidth>innerHeight?'land':'port';
 const BL_NAME={tE:'E',tGrab:'GRAB / AIM',tPunch:'ATTACK / FIRE',tCrouch:'CROUCH',tJump:'JUMP'};
-const BL_WHAT={tGas:'gas pedal',tRev:'brake pedal',tLeft:'left arrow',tRight:'right arrow',tWheel:'steering wheel',tHorn:'horn',tRadio:'radio',tBrake:'brake',tGrab:'grab',tPunch:'attack',tCrouch:'crouch',tJump:'jump',tE:'E',tSk1:'trick 1',tSk2:'trick 2',tSk3:'trick 3'};
+const BL_WHAT={tGas:'gas pedal',tRev:'brake pedal',tLeft:'left arrow',tRight:'right arrow',tWheel:'steering wheel',tHorn:'horn',tRadio:'radio',tBrake:'brake',tGrab:'grab',tPunch:'attack',tCrouch:'crouch',tJump:'jump',tE:'E',tSk1:'skate trick',tSk2:'skate jump',tSk3:'skate boost',tSk4:'skate manual'};
 // tap a button in the editor: the size slider then sizes that one only (tap it again: all of them)
 function blSelect(id){ BL.sel=id; document.querySelectorAll('.tbtns button.sel').forEach(b=>b.classList.remove('sel')); const L=BL.data[blKey()]||{};
   if(id){ $('#'+id).classList.add('sel'); $('#beWhat').textContent='Size · '+(BL_WHAT[id]||'this button'); $('#beSize').value=Math.round((L.s||1)*((L.sz&&L.sz[id])||1)*100); }
@@ -4741,7 +4742,11 @@ function enableTouchUI(){ if(touchUI) return; touchUI=true; document.body.classL
   $('#tHorn').addEventListener('pointerdown',e=>{ e.preventDefault(); horn(); hornHeard(); });
   $('#tRadio').addEventListener('pointerdown',e=>{ e.preventDefault(); radioPress(); });
   // a quick tap is held for a few frames, so the game always sees it
-  [['#tSk1','b1'],['#tSk2','b2'],['#tSk3','b3']].forEach(([id,k])=>{ const b=$(id); let n=0, t0=0; b.addEventListener('pointerdown',e=>{ e.preventDefault(); TSK[k]=true; n++; t0=performance.now(); b.classList.add('on'); });
+  { const b=$('#tSk1'), D={id:null}; const go=n=>{ TSK.q=n; D.id=null; };   // TRICK: a tap is the next one, a swipe picks one
+    b.addEventListener('pointerdown',e=>{ D.id=e.pointerId; D.x=e.clientX; D.y=e.clientY; try{ b.setPointerCapture(e.pointerId); }catch(_){} });
+    b.addEventListener('pointermove',e=>{ if(e.pointerId!==D.id) return; const x=e.clientX-D.x, y=e.clientY-D.y; if(Math.hypot(x,y)<24) return; go(Math.abs(x)>Math.abs(y)?x<0?'HEELFLIP':'SHOVE-IT':y<0?'360 FLIP':'360 SPIN'); });
+    b.addEventListener('pointerup',e=>{ if(e.pointerId!==D.id) return; const n=SK.tn|0; SK.tn=(n+1)%TRICK_ROUND.length; go(TRICK_ROUND[n%TRICK_ROUND.length]); }); b.addEventListener('pointercancel',()=>{ D.id=null; }); }
+  [['#tSk1','b1'],['#tSk2','b2'],['#tSk3','b3'],['#tSk4','b4']].forEach(([id,k])=>{ const b=$(id); let n=0, t0=0; b.addEventListener('pointerdown',e=>{ e.preventDefault(); TSK[k]=true; n++; t0=performance.now(); b.classList.add('on'); });
     for(const ev of ['pointerup','pointercancel','pointerleave']) b.addEventListener(ev,()=>{ const my=n; setTimeout(()=>{ if(n===my) TSK[k]=false; },Math.max(0,110-(performance.now()-t0))); b.classList.remove('on'); }); });
   $('#tPunch').addEventListener('pointerdown',e=>{ e.preventDefault(); tapAttack(); }); for(const ev of ['pointerup','pointercancel','pointerleave']) $('#tPunch').addEventListener(ev,()=>{ ARMS.trig=false; });
   $('#tJump').addEventListener('pointerdown',e=>{ e.preventDefault(); if(fightNear()) playerDodge(); else playerJump(); });
@@ -6341,20 +6346,24 @@ const fightReady=()=>!!(hero&&hero.act.punch);
 function whoosh(){ burst(.16,1500,.16,1.4); }
 function skid(k){ burst(.34,3200,.06+.1*k,2.2); }   // tyres crying in a drift
 /* ================= the skateboard =================
-   W (joystick forward) pushes with the back foot up to top speed (Shift / joystick all the way: harder pushes, more
-   speed); then you stand and roll, and push again only when the board has slowed down. S drags the foot to brake, A/D
-   carve. Space (OLLIE) jumps. Tricks (on the ground they pop the ollie for you, or press them in the air): J (FLIP)
-   kickflip, K heelflip (FLIP + joystick left), I 360 flip (FLIP + joystick up), L (SPIN) shove-it, O or SPIN + joystick
-   left/right: a 360 spin of board and rider. Press and hold OLLIE again in the air to grab the board.
-   Land your tricks: half-done when you touch down and you bail.
-   Tricks in one jump and the ones you land soon after it make a combo: points times the number of tricks.
+   W (PUSH) pushes with the back foot up to top speed, then you stand and roll. Shift (BOOST) shoots you forward while the
+   boost lasts; it fills slowly by itself and fast with tricks. S (BRAKE) drags the foot; brake and turn at speed is a
+   power slide. Space (OLLIE) jumps; press and hold it again in the air to grab the board. Tricks (on the ground they pop
+   the ollie for you): J kickflip, K heelflip, L shove-it, I 360 flip, O 360 spin; with A or D held: varial flip, laser
+   flip, 360 spin, double flip, 720 spin. On a phone TRICK goes round them (its label says which is next), or swipe it:
+   up 360 flip, left heelflip, right shove-it, down 360 spin. U (MANUAL) rides on the back wheels: let go before red.
+   Come down on a road barrier or a low wall and you grind it. Half-done when you touch down and you bail.
+   Everything you link before the line runs out is one line: points times the number of tricks (src/skatesport.js shows
+   it, with the speed, the challenges and the levels).
    The rider's body is worked out every frame from the ride itself (src/skater.js): the pushing foot is planted on the
    road while the board rolls past it, you lean into carves as far as the speed and the turn need, the ollie snaps the
    tail and levels the board, the legs tuck in the air and soak up the landing, and the arms swing with all of it. */
-const TRICKS={'KICKFLIP':{dur:.42,roll:1,spin:0,pts:150},'HEELFLIP':{dur:.42,roll:-1,spin:0,pts:150},'SHOVE-IT':{dur:.36,roll:0,spin:.5,pts:110},'360 FLIP':{dur:.56,roll:1,spin:1,pts:320},
-  '360 SPIN':{dur:.6,roll:0,spin:0,body:1,pts:260}};   // body: you and the board turn round together
-const SK=Object.assign(skNew(),{prev:{},combo:null,deck:0,om:0,vy0:4.4,queue:null,grab:null,grabW:0});
-function skReset(){ Object.assign(SK,skNew(),{prev:{},combo:null,om:0,vy0:4.4,queue:null,grab:null,grabW:0}); if(SKP.B) skBodyReset(SKP.B); }
+const TRICKS={'KICKFLIP':{dur:.42,roll:1,spin:0,pts:150},'HEELFLIP':{dur:.42,roll:-1,spin:0,pts:150},'SHOVE-IT':{dur:.36,roll:0,spin:.5,pts:110},'VARIAL FLIP':{dur:.48,roll:1,spin:.5,pts:220},'360 FLIP':{dur:.56,roll:1,spin:1,pts:320},
+  '360 SPIN':{dur:.6,roll:0,spin:0,body:1,pts:260},'DOUBLE FLIP':{dur:.64,roll:2,spin:0,pts:380},'LASER FLIP':{dur:.62,roll:-1,spin:-1,pts:420},'720 SPIN':{dur:.86,roll:0,spin:0,body:2,pts:650}};   // body: you and the board turn round together
+const TRICK_ROUND=['KICKFLIP','HEELFLIP','SHOVE-IT','360 SPIN','VARIAL FLIP','360 FLIP','DOUBLE FLIP','LASER FLIP','720 SPIN'], SKB={n:1};   // SKB: how much boost there is
+const SK=Object.assign(skNew(),{prev:{},combo:null,deck:0,om:0,vy0:5,queue:null,grab:null,grabW:0});
+const skFresh=()=>({prev:{},combo:null,om:0,vy0:5,queue:null,grab:null,grabW:0,gr:null,side:0,man:0,mt:0,mw:0,sl:0,slA:0,bw:0,jump:null});
+function skReset(){ Object.assign(SK,skNew(),skFresh()); if(SKP.B) skBodyReset(SKP.B); }
 // the top of the deck along the board (the middle, and the kicked-up nose and tail where the feet go), from the model
 function skDeck(){ if(SK.deck) return SK.deck; const M=MODELS.skate; if(!M) return .12; const P=M.geo.attributes.position, L=M.W, n=41, h=new Array(n).fill(0);
   for(let i=0;i<P.count;i++){ if(Math.abs(P.getZ(i))>.07) continue; const f=(P.getX(i)/L+.5)*(n-1), j=Math.round(f); if(j>=0&&j<n&&Math.abs(f-j)<.75) h[j]=Math.max(h[j],P.getY(i)); }
@@ -6369,12 +6378,12 @@ function skPoses(on){ if(!hero) return; if(on){ const B=skRig(); hero.cObj.posit
 // the board, the rider and the pose, every frame
 function skPose(dt){ const v=drive.v; if(!v||v.type!=='skate'||!hero) return; const B=skRig(), M=MODELS.skate; if(!B||!M) return;
   const T=SK.trick, q=T?Math.min(1,T.t/T.dur):0, e=q*q*(3-2*q), H=skDeck(), flip=T&&!T.body, gw=SK.grabW||0;
-  const r=skBodyPose(B,SK,dt,{deck:H,deckAt:SK.deckAt,L:M.W,W:M.D,om:SK.om,lean:v.lean,x:v.x,z:v.z,h:v.h,vy0:SK.vy0,grav:11.5,trick:flip?{q}:null,grab:gw});
+  const r=skBodyPose(B,SK,dt,{deck:H,deckAt:SK.deckAt,L:M.W,W:M.D,om:SK.om,lean:v.lean,x:v.x,z:v.z,h:v.h,vy0:SK.vy0,grav:11.5,trick:flip?{q}:null,grab:gw,man:SK.mw,tuck:Math.max(SK.bw,SK.gr?.55:0,Math.abs(SK.slA)*.6),arms:SK.gr?.9:Math.max(SK.mw*.75,Math.min(1,Math.abs(SK.slA))*.7)});
   hero.cObj.position.y=0; rig.root.position.set(r.root[0],r.root[1],r.root[2]); rig.root.rotation.set(0,0,0);
   // the deck: the pop turns it about the back wheels; a flip rolls it, a shove-it spins it, under your lifted feet
   const roll=flip?T.roll*e*Math.PI*2:0, spin=flip?T.spin*e*Math.PI*2:0, up=flip?Math.sin(q*Math.PI)*.22:0;
   if(v.c.hi){ v.c.hi.rotation.set(roll,spin,r.board.pitch); v.c.hi.position.set(r.board.px,r.board.py+H*.5*(1-Math.cos(roll))+up*.6,r.board.pz-H*.5*Math.sin(roll)); }
-  v.spinY=T&&T.body?T.dir*e*Math.PI*2:0;   // a 360: board and rider turn round together
+  v.spinY=(T&&T.body?T.dir*T.body*e*Math.PI*2:0)+(SK.slA||0);   // a 360: board and rider turn round together
   v.lift=SK.h+gw*.38*B.k;   // a grab: the knees and the board come up to you
   if(gw>.02) skGrabArm(v,H,M,gw); }
 // the grab: the back hand reaches down to the toe-side edge of the deck between the feet
@@ -6385,52 +6394,84 @@ function skGrabArm(v,H,M,w){ const c=hero.cObj; if(GRB.on!==c){ GRB.on=c; GRB.b=
   const T=v.c.hi.localToWorld(_ga.set(-.05,H+.085,M.D*.5+.01)), hn=hd.getWorldPosition(_gb); T.lerpVectors(hn,T,w);
   ik2(up,lo,hd,T,v.c.g.localToWorld(_gc.set(-.7,H+1.1,.25))); }
 function skGrabEnd(){ const G=SK.grab; SK.grab=null; if(G&&G.t>.18) skAdd('INDY GRAB',Math.round(50+G.t*280)); }
-function skAdd(name,pts){ const C=SK.combo||(SK.combo={list:[],pts:0,t:0}); C.list.push(name); C.pts+=pts; C.t=2.4; }
-function skBank(){ const C=SK.combo; SK.combo=null; if(!C||!C.list.length) return; const n=C.list.length, cnt={}; for(const x of C.list) cnt[x]=(cnt[x]||0)+1;
-  const name=Object.entries(cnt).map(([k,c])=>c===1?k:c===2?'DOUBLE '+k:c===3?'TRIPLE '+k:c+'x '+k).join(' + '), tricks=C.list.filter(x=>x!=='OLLIE').length;
-  if(!tricks&&n===1){ skillShow('OLLIE',C.pts); return; } skillShow(name,C.pts*Math.max(1,tricks),tricks>1?`×${tricks}`:''); }
-function skBail(msg){ const v=drive.v, sp=Math.abs(drive.speed); SK.combo=null; SK.trick=null; skReset(); if(v&&v.c.hi){ v.c.hi.rotation.set(0,0,0); v.c.hi.position.set(0,0,0); }
+function skAdd(name,pts){ const C=SK.combo||(SK.combo={list:[],pts:0,t:0}); pts=Math.round(pts*Math.pow(.7,C.list.filter(x=>x===name).length)); C.list.push(name); C.pts+=pts; C.t=2.4; SKB.n=Math.min(1,SKB.n+pts/1300); }   // the same trick again is worth less; every trick fills the boost
+const skMult=(C,m=0)=>Math.max(1,C.list.filter(x=>!/OLLIE$/.test(x)).length+m);
+function skBank(){ const C=SK.combo; SK.combo=null; if(!C||!C.list.length||!SKT) return; const n=SKT.bank(C.list,C.pts,skMult(C)); if(n>=300) crowdPay(n); }
+function skBail(msg){ const v=drive.v, sp=Math.abs(drive.speed); SK.combo=null; if(SKT) SKT.fall(); SK.trick=null; skReset(); if(v&&v.c.hi){ v.c.hi.rotation.set(0,0,0); v.c.hi.position.set(0,0,0); }
   if(mode==='drive') exitCar(); if(v){ v.speed=0; v.lift=0; }
-  thud(); camState.shake=Math.min(1.2,camState.shake+.5); FIGHT.hp=Math.max(5,FIGHT.hp-(sp>6?8:4)); FIGHT.calmT=0; FIGHT.ko=true; FIGHT.koT=0;   // you go down, then get up
+  thud(); camState.shake=Math.min(1.2,camState.shake+.5); FIGHT.hp=Math.max(5,FIGHT.hp-(sp>9?6:3)); FIGHT.calmT=0; FIGHT.ko=true; FIGHT.koT=0;   // you go down, then get up
   if(hero) heroDo(hero.act.uppercut?'uppercut':'hit_body',{force:true,ts:1.3,onEnd:()=>{ if(hero.act.stand_up) heroDo('stand_up',{force:true,ts:1.8,onEnd:()=>{ FIGHT.ko=false; }}); else FIGHT.ko=false; }});
   setTimeout(()=>{ if(FIGHT.ko&&!FIGHT.dead&&FIGHT.koT>=3) FIGHT.ko=false; },3500); toast(msg||mpick(['Bail! You don fall.','Ouch! The board throw you.','Bail! Small small next time.']),2.4); }
+// a road barrier or a low wall under the board: something long, narrow and knee to waist high, along the way you go
+function skRail(x,z,fx,fz,fh,r){ let R=null; for(const b of query(x-r,z-r,x+r,z+r)){ const top=b.h-fh; if(top<.3||top>1.3||b.y0>fh+.3||b.car) continue;
+    let cx,cz,c,s,L,W; if(b.ob){ ({cx,cz,c,s}=b.ob); L=b.ob.hx; W=b.ob.hz; } else { cx=(b.x0+b.x1)/2; cz=(b.z0+b.z1)/2; c=1; s=0; L=(b.x1-b.x0)/2; W=(b.z1-b.z0)/2; } if(L<W){ [L,W]=[W,L]; [c,s]=[-s,c]; } if(W>.42||L<.9) continue;
+    const dx=x-cx, dz=z-cz, lu=dx*c+dz*s, lv=-dx*s+dz*c, dot=fx*c+fz*s; if(Math.abs(lu)>L+.12||Math.abs(lv)>r||Math.abs(dot)<.72) continue; if(!R||Math.abs(lv)<Math.abs(R.lv)) R={top,c,s,lv,dir:Math.sign(dot)}; } return R; }
+const skPole=(x,z,ux,uz)=>LAMPS2.some(p=>{ const dx=p[0]-x, dz=p[1]-z, a=dx*ux+dz*uz; return a>0&&a<2.6&&Math.abs(dx*uz-dz*ux)<.6; });
+// off the rail: a small hop, to one side when something is in the way
+function skOff(S,vy,side){ const G=S.gr; S.gr=null; S.air=true; S.vy=vy; S.popT=.35; S.crouch=0; S.side=side||0; if(G&&G.t>.25) skAdd('GRIND',90+G.t*260); }
 function updateSkate(dt){ const v=drive.v, S=SK, [f,s]=inputVec(); if(FIGHT.ko) return;
-  const jl=Math.hypot(joy.x,joy.y), hard=K.shift||touchRun||jl>.88, sideK=K.a||K.d||K.arrowleft||K.arrowright, sideJ=Math.abs(joy.x)>.45;
-  const tb=!!TSK.b1; if(tb&&!S.tbPrev) S.tw=['kick','heel','shove','spin','flip360'][S.tn=((S.tn|0)+1)%5]; S.tbPrev=tb;   // the TRICK button: kickflip, heelflip, shove-it, 360 spin, 360 flip, one after the other
-  const keys={jump:K[' ']||TSK.b2,kick:K.j||tb&&S.tw==='kick',heel:K.k||tb&&S.tw==='heel',shove:K.l&&!sideK||tb&&S.tw==='shove'||TSK.b3&&!sideJ,spin:K.o||K.l&&sideK||tb&&S.tw==='spin'||TSK.b3&&sideJ,flip360:K.i||tb&&S.tw==='flip360'};
-  const press=n=>{ const on=!!keys[n], was=S.prev[n]; S.prev[n]=on; return on&&!was; }; const P={}; for(const n in keys) P[n]=press(n);
-  const surf=condAt(v.x,v.z), rough=surf==='dirt'?3.2:surf==='bad'?1.7:1, cap=hard?11:8.2, B=skRig();
-  S.sp=drive.speed; S.vy0=4.4+Math.min(S.sp,10)*.07;
-  // a trick button: on the ground it pops the ollie and the trick comes in the air; in the air it is next
-  const tk=P.flip360?'360 FLIP':P.kick?'KICKFLIP':P.heel?'HEELFLIP':P.spin?'360 SPIN':P.shove?'SHOVE-IT':null; let pop=P.jump&&!S.air;
-  if(tk&&(S.air||S.crouch<=0&&S.land<=0)){ S.queue=tk; S.queueDir=joy.x>.1||K.d||K.arrowright?-1:1; if(!S.air) pop=true; }
+  const jl=Math.hypot(joy.x,joy.y), sideK=!!(K.a||K.d||K.arrowleft||K.arrowright), q=TSK.q; TSK.q=null;
+  const keys={jump:K[' ']||TSK.b2,j:K.j,k:K.k,l:K.l,i:K.i,o:K.o}, P={}; for(const n in keys){ const on=!!keys[n]; P[n]=on&&!S.prev[n]; S.prev[n]=on; }
+  const surf=condAt(v.x,v.z), rough=surf==='dirt'?1.8:surf==='bad'?1.3:1, hard=K.shift||TSK.b3||touchRun||jl>.88, B=skRig(), brk=f<-.3||touchBrake, fh=v.fh||0;
+  S.sp=drive.speed;
+  // the boost
+  const bo=(K.shift||TSK.b3)&&SKB.n>(S.bo?0:.12)&&!brk&&!S.air; if(bo&&!S.bo){ burst(.5,700,.16,2); camState.shake=Math.min(1,camState.shake+.12); } S.bo=bo;
+  if(bo){ SKB.n=Math.max(0,SKB.n-dt*.3); S.sp=Math.min(22.5,S.sp+dt*(10-S.sp*.1)); if((S.puffT=(S.puffT||0)-dt)<=0){ S.puffT=.09; emit('smoke',v.x-Math.cos(v.h)*.45,v.y+.06,v.z+Math.sin(v.h)*.45,mrr(-.3,.3),mrr(.2,.5),mrr(-.3,.3),.55,.12,.5,.85,.82,.78,.28); } } else SKB.n=Math.min(1,SKB.n+dt*.05);
+  S.bw+=((bo||S.sp>16?1:0)-S.bw)*Math.min(1,dt*6);
+  const cap=Math.max(hard?16.5:15,bo?S.sp:0); if(!bo&&S.sp>cap) S.sp-=(S.sp-cap)*.3*dt; S.vy0=5.1+Math.min(S.sp,18)*.06+(bo?.5:0);
+  // a trick: on the ground it pops the ollie and the trick comes in the air; in the air it is next
+  const tk=q||(P.i?sideK?'DOUBLE FLIP':'360 FLIP':P.j?sideK?'VARIAL FLIP':'KICKFLIP':P.k?sideK?'LASER FLIP':'HEELFLIP':P.o?sideK?'720 SPIN':'360 SPIN':P.l?sideK?'360 SPIN':'SHOVE-IT':null); let pop=P.jump&&!S.air;
+  if(tk&&(S.air||S.crouch<=0&&S.land<=.12)){ S.queue=tk; S.queueDir=joy.x>.1||K.d||K.arrowright?-1:1; if(!S.air) pop=true; }
+  // the power slide: brake and turn at speed, the board goes across the road
+  const slide=brk&&Math.abs(s)>.35&&!S.air&&!S.gr&&S.crouch<=0&&S.sp>(S.sl>0?3:5.5); if(slide&&!S.sl) skid(.8);
+  if(slide){ S.sl+=dt; S.sp=Math.max(0,S.sp-3.4*dt); if((S.skT=(S.skT||0)-dt)<=0){ S.skT=.16; skid(.5); smokePuff(v.x,v.y+.05,v.z,.35,.75); } if(SKT) SKT.ev({k:'slide',v:S.sl}); } else if(S.sl>0){ if(S.sl>.35) skAdd('POWER SLIDE',60+S.sl*170); S.sl=0; }
+  S.slA+=((slide?-Math.sign(s)*1.15:0)-S.slA)*Math.min(1,dt*(slide?8:10));
+  // the manual: on the back wheels, points for every second, and you fall if you hold it too long
+  const man=(K.u||TSK.b4)&&!S.air&&!S.gr&&!slide&&S.crouch<=0&&S.sp>1.5&&!S.mOut; if(!(K.u||TSK.b4)) S.mOut=false;
+  if(man){ S.mt+=dt; if(SKT) SKT.ev({k:'manual',v:S.mt}); if(S.mt>4.6){ S.mt=0; skBail('Bail! You hold the manual too long.'); return; } } else if(S.mt>0){ if(S.mt>.4) skAdd('MANUAL',40+S.mt*170); S.mt=0; if(!S.air) clunk(.25); }
+  S.mw+=((man?.82+.1*Math.sin(T0*7)*(S.mt/2+.4):0)-S.mw)*Math.min(1,dt*9);
   // pushes up to top speed, then a rest while it rolls (speed comes only while the foot is on the road), the foot brake, the ollie
-  const ev=skMove(S,dt,{push:f>.3,hard,brake:f<-.3||touchBrake,pop,cap,rough,rest:hard?.8:.7,vy0:S.vy0,grav:11.5,crouchT:.16,x:v.x,z:v.z,h:v.h,k:B?B.k:1});
+  const ev=skMove(S,dt,{push:f>.3&&!S.gr&&!man&&!bo&&S.sp<cap-.2,hard,power:1.35,brake:brk&&!slide&&!S.gr,pop,cap,rough:S.gr?1:rough,rest:hard?.86:.8,vy0:S.gr?S.vy0*.8:S.vy0,grav:11.5,crouchT:S.gr?.09:.14,x:v.x,z:v.z,h:v.h,k:B?B.k:1});
   if(ev.plant) burst(.08,500,.05,6);   // the shoe on the road
-  if(ev.popped){ skAdd('OLLIE',40); burst(.06,900,.12,8); }   // pop!
+  if(ev.popped){ if(S.gr){ const side=Math.abs(s)>.3?Math.sign(s)*2.4:0; skOff(S,S.vy,side); S.popT=0; S.noGr=side?.5:.2; } S.jump=[]; skAdd(bo?'BIG OLLIE':'OLLIE',bo?90:40); if(SKT) SKT.ev({k:'trick',n:'OLLIE'}); burst(.06,900,.12,8); }   // pop!
+  if(S.noGr>0) S.noGr-=dt;
   if(S.air){
     if(!S.trick&&!S.grab&&S.queue&&S.popT>.05){ const k=S.queue, T=TRICKS[k]; S.trick={k,t:0,dur:T.dur,roll:T.roll,spin:T.spin,body:T.body,dir:S.queueDir||1}; S.queue=null; whoosh(); }
-    else if(S.trick&&(S.trick.t+=dt)>=S.trick.dur){ skAdd(S.trick.k,TRICKS[S.trick.k].pts); S.trick=null; }
+    else if(S.trick&&(S.trick.t+=dt)>=S.trick.dur){ skAdd(S.trick.k,TRICKS[S.trick.k].pts); if(S.jump) S.jump.push(S.trick.k); S.trick=null; }
     // OLLIE again in the air: grab the board while you hold it (let go before you land)
     if(P.jump) S.grabAsk=true; if(!keys.jump) S.grabAsk=false;
     if(!S.trick&&!S.grab&&S.grabAsk&&S.popT>.1&&!(S.vy<0&&S.h<.45)) S.grab={t:0};
-    if(S.grab){ S.grab.t+=dt; if(!keys.jump||S.vy<0&&S.h<.3) skGrabEnd(); } }
-  else if(ev.landed){ S.queue=null; S.grabAsk=false; if(S.grab) skGrabEnd();
+    if(S.grab){ S.grab.t+=dt; if(!keys.jump||S.vy<0&&S.h<.3){ if(S.grab.t>.18&&S.jump) S.jump.push('INDY GRAB'); skGrabEnd(); } }
+    // coming down on a rail: grind it
+    if(S.vy<0&&!S.trick&&!S.grab&&!(S.noGr>0)&&S.sp>2){ const fx=Math.cos(v.h), fz=-Math.sin(v.h), R=skRail(v.x,v.z,fx,fz,fh,.95); if(R&&S.h>R.top-.3&&S.h<R.top+.45&&!skPole(v.x,v.z,R.c*R.dir,R.s*R.dir)){ S.air=false; S.vy=0; S.land=0; S.side=0; S.queue=null; S.gr={t:0,R}; for(const n of S.jump||[]) if(SKT) SKT.ev({k:'land',n}); S.jump=null; clunk(.6); burst(.2,2400,.16,2); } } }
+  else if(ev.landed){ S.queue=null; S.grabAsk=false; S.side=0; if(S.grab) skGrabEnd();
     if(S.trick&&S.trick.t/S.trick.dur<.8){ skBail(S.trick.body?'Bail! You no finish the spin.':mpick(['Bail! You no land the flip.','Bail! The board turn wrong side.'])); return; }
-    if(S.trick){ skAdd(S.trick.k,TRICKS[S.trick.k].pts); S.trick=null; } clunk(.45); if(S.combo) S.combo.t=2.4; }
+    if(S.trick){ skAdd(S.trick.k,TRICKS[S.trick.k].pts); if(S.jump) S.jump.push(S.trick.k); S.trick=null; } for(const n of S.jump||[]) if(SKT) SKT.ev({k:'land',n}); S.jump=null; clunk(.45); if(S.combo) S.combo.t=2.4; }
+  else if(S.gr||man||slide){ if(S.combo) S.combo.t=2.4; }
   else if(S.combo&&(S.combo.t-=dt)<=0) skBank();
   S.grabW+=((S.grab?1:0)-S.grabW)*Math.min(1,dt*(S.grab?9:12));
-  if(touchUI){ const b=$('#tSk2'), L=S.air?'GRAB':'OLLIE'; if(b.textContent!==L) b.textContent=L; }
-  let sp=S.sp;
-  // carve: lean into the turn, tighter when slow (no sharper than about 0.65 g sideways)
-  drive.steer+=(-s*.55-drive.steer)*Math.min(1,dt*7); const omMax=Math.max(1.1,6.5/Math.max(sp,.1)), om=clamp(Math.max(sp,.6)/1.15*Math.tan(drive.steer),-omMax,omMax)*(S.air?.3:1); v.h+=om*dt; S.om=om;
-  const fx=Math.cos(v.h), fz=-Math.sin(v.h); let nx=v.x+fx*sp*dt, nz=v.z+fz*sp*dt;
+  if(touchUI){ skLabel($('#tSk2'),S.air?'GRAB':'OLLIE'); skLabel($('#tSk1'),TRICK_ROUND[(S.tn|0)%TRICK_ROUND.length]); $('#tSk3').style.setProperty('--bf',Math.round(SKB.n*100)+'%'); }
+  let sp=S.sp, ux=0, uz=0;
+  if(S.gr){   // along the rail: the board stays on it, sparks under the trucks
+    const G=S.gr, R=skRail(v.x,v.z,G.R.c*G.R.dir,G.R.s*G.R.dir,fh,1); G.t+=dt; if(SKT) SKT.ev({k:'grind',v:G.t});
+    if(!R) skOff(S,1.6); else if(sp<1.4) skOff(S,1.2,1.9); else { const wx=R.c*R.dir, wz=R.s*R.dir; if(skPole(v.x,v.z,wx,wz)){ skOff(S,2.9,-Math.sign(R.lv*R.dir||1)*2.4); S.noGr=.6; }
+      else { G.R=R; const k=Math.min(1,dt*14); v.x+=R.s*R.lv*k; v.z-=R.c*R.lv*k; v.h=lerpA(v.h,Math.atan2(-wz,wx),k); S.h+=(R.top-S.h)*Math.min(1,dt*16); if((G.s=(G.s||0)-dt)<=0){ G.s=.045; emit('fire',v.x-wx*.3,v.y+S.h+.03,v.z-wz*.3,-wx*mrr(1,3)+mrr(-.8,.8),mrr(.5,2),-wz*mrr(1,3)+mrr(-.8,.8),mrr(.15,.35),.06,.02,1.3,.85,.45,1,9); } if((G.n=(G.n||0)-dt)<=0){ G.n=.11; burst(.13,2900,.07,1.6); } } } }
+  // carve: lean into the turn, tighter when slow (no sharper than a little over 1 g sideways)
+  drive.steer+=(-s*.55-drive.steer)*Math.min(1,dt*7); const omMax=Math.max(1.3,11/Math.max(sp,.1)), om=S.gr?0:clamp(Math.max(sp,.6)/1.15*Math.tan(drive.steer),-omMax,omMax)*(S.air?.3:slide?1.7:1); v.h+=om*dt; S.om=slide?om*.4:om;
+  const fx=Math.cos(v.h), fz=-Math.sin(v.h); if(S.air&&S.side){ ux=-fz*S.side; uz=fx*S.side; } let nx=v.x+(fx*sp+ux)*dt, nz=v.z+(fz*sp+uz)*dt;
   if(!onLand(nx,nz,.5)){ if(sp>3.5){ skBail(); return; } nx=v.x; nz=v.z; sp=0; }
-  const c={x:nx,z:nz}; if(resolveCircle(c,.28,null,S.h+(v.fh||0))){ if(sp>4.2&&!S.air){ skBail(); return; } sp*=.4; }   // jump high enough and you clear low things
-  for(const o of vehicles){ if(o===v||Math.abs(o.x-c.x)>6||Math.abs(o.z-c.z)>6||Math.abs((o.fh||0)-(v.fh||0))>2.5) continue; const hx=Math.cos(o.h), hz=-Math.sin(o.h), dx=c.x-o.x, dz=c.z-o.z; if(Math.abs(dx*hx+dz*hz)<o.c.def.L/2+.25&&Math.abs(-dx*hz+dz*hx)<o.c.def.W/2+.25&&S.h<.9){ if(sp>2.5||Math.abs(o.speed)>3){ skBail(); return; } c.x=v.x; c.z=v.z; sp=0; } }
+  // walls: head-on you fall, at an angle you only scrape along and lose some speed (jump high enough and you clear low things)
+  const c={x:nx,z:nz}; if(!S.gr&&resolveCircle(c,.28,null,S.h+fh)){ const px=c.x-nx, pz=c.z-nz, pl=Math.hypot(px,pz)||1, hit=Math.max(0,-(px*fx+pz*fz)/pl)*sp; if(hit>9&&!S.air){ skBail(); return; } sp=Math.max(0,sp-hit*(hit>3?.9:.5)); if(hit>.3&&hit<sp+.01){ const sg=Math.sign(fx*pz-fz*px)||1; v.h-=sg*Math.min(.12,dt*2.6); } if(S.air) S.side=0; }
+  for(const o of vehicles){ if(S.h>=.9||o===v||Math.abs(o.x-c.x)>9||Math.abs(o.z-c.z)>9||Math.abs((o.fh||0)-fh)>2.5) continue;   // motors: along the side you only scrape; into one from behind or in front you fall, unless you are about as fast as it is
+    const hx=Math.cos(o.h), hz=-Math.sin(o.h), dx=c.x-o.x, dz=c.z-o.z, lu=dx*hx+dz*hz, lw=-dx*hz+dz*hx, pu=o.c.def.L/2+.25-Math.abs(lu), pw=o.c.def.W/2+.25-Math.abs(lw); if(pu<=0||pw<=0) continue; const al=fx*hx+fz*hz, ac=-fx*hz+fz*hx;
+    if(pw<.45||pw<pu&&pw<.75){ const sg=Math.sign(lw)||1, hit=Math.max(0,-ac*sg)*sp; if(hit>7){ skBail(); return; } c.x-=hz*sg*pw; c.z+=hx*sg*pw; sp=Math.max(0,sp-hit*.4); }
+    else { const sg=Math.sign(lu)||1, hit=(o.speed-al*sp)*sg; if(hit>3.5){ skBail(); return; } c.x+=hx*sg*pu; c.z+=hz*sg*pu; if(hit>0&&al*sg<0) sp=Math.max(0,Math.min(sp,Math.abs(o.speed))); } }
   if(!flyUp(v)) for(const p of peds){ if(p.state==='off'||p.state==='dead'||p.state==='down'||p.carried||Math.abs(p.x-c.x)>1||Math.abs(p.z-c.z)>1) continue; if(Math.hypot(p.x-c.x,p.z-c.z)<.55&&S.h<.8){ if(sp>3){ react(p,'argue',c.x,c.z,3); p.cool=6; skBail('Bail! You jam person.'); return; } sp*=.5; } }
   S.sp=sp; v.x=c.x; v.z=c.z; drive.speed=sp; v.speed=sp; player.x=v.x; player.z=v.z; headSpot.intensity=0; BEAM.visible=false;
+  if(SKT) SKT.ride(dt,{sp,boost:SKB.n,boosting:bo,man:S.mt/4.6,combo:S.combo,mult:skMult(S.combo||{list:[]},S.gr||man||slide?1:0),now:S.gr?'GRIND':man?'MANUAL':slide?'POWER SLIDE':'',extra:S.gr?90+S.gr.t*260:man?40+S.mt*170:slide?60+S.sl*170:0});
   skPose(dt); }
+// the words under a skating button's picture
+const skLabel=(b,t)=>{ const l=b&&b.querySelector('.lbl'); if(l&&l.textContent!==t) l.textContent=t; };
 /* ---- your board in your hands: when you're not riding it, pick it up (G, or PICK UP on a phone) and it goes in your
    weapon switch (7, Tab, or tap the weapon name). Choose it any time: you carry it in your hand, and E or RIDE puts it
    down and you're on it. Leave it far behind on the road and it waits in your bag. */
@@ -6444,9 +6485,16 @@ function boardRide(){ const v=mySkate; if(!v||!v.carried||mode!=='walk'||busy||F
   if(!onLand(c.x,c.z,.4)||resolveCircle({x:c.x,z:c.z},.3)){ toast('No space to drop the board here.',1.6); return; }
   delete ARMS.own.board; ARMS.cur='fists'; saveArms(); weapHUD(true); if(MYB.held) MYB.held.visible=false;
   Object.assign(v,{x:c.x,z:c.z,y:groundY(c.x,c.z),h:Math.atan2(-fz,fx),lastH:Math.atan2(-fz,fx),speed:0,carried:false,parked:true}); v.c.g.visible=true; player.x=c.x; player.z=c.z; enterCar(v); }
+// from your bag (or U on a keyboard): out it comes and you are on it, wherever you left it
+function skateGo(){ if(mode==='drive'&&drive.v===mySkate) return true; if(!mySkate){ toast('Your skateboard is still loading. Try again soon.',2.2); return false; } if(mode!=='walk'||RIDE.v){ toast(mode==='interior'?'Go outside first, then ride.':'Come down first, then ride.',2.2); return false; }
+  if(busy||FIGHT.ko||(hero&&hero.ov&&hero.ov.lock)) return false; boardStow(); ARMS.own.board=1; boardRide(); if(mode!=='drive'){ saveArms(); return false; } return true; }
+// one word to everybody who has not ridden yet: it is there, and where (once a day, three days at most)
+const SKN={t:0};
+function skateTell(dt){ if(!SKT||!GD||!mySkate||SKT.D.rode||(SKT.D.told|0)>=3||mode!=='walk'||(SKN.t+=dt)<40||starCount()||fightNear()||JOB.state||PHONE.open||mapView.isOpen||GD.busy()) return; const day=new Date().toDateString(); if(SKT.D.day===day||!GD.ready()){ SKN.t=30; return; }
+  SKT.D.told=(SKT.D.told|0)+1; SKT.D.day=day; SKT.save(); GD.news({n:'You have a skateboard!',x:'It is in your bag. Ride fast, do tricks and earn money.',svg:SK_IC,btn:'SEE IT',dur:12,go:()=>SKT.card()}); }
 function boardTick(){ const v=mySkate; if(!v) return;
   if(ARMS.own.board&&!v.carried&&drive.v!==v) boardStow();   // (in your hands when you last played)
-  else if(!v.carried&&drive.v!==v&&mode==='walk'&&Math.hypot(v.x-player.x,v.z-player.z)>60&&!inView(v.x,.5,v.z,1)){ boardStow(); ARMS.own.board=1; saveArms(); }
+  else if(!v.carried&&drive.v!==v&&mode==='walk'&&Math.hypot(v.x-player.x,v.z-player.z)>30&&!inView(v.x,.5,v.z,1)){ boardStow(); ARMS.own.board=1; saveArms(); }
   if(v.carried) v.c.g.visible=false;
   if(MYB.held&&MYB.held.visible&&(mode!=='walk'||ARMS.cur!=='board')) MYB.held.visible=false; }
 // carried by the back truck, hanging from your right hand: nose down, grip toward your leg, wheels out
@@ -6708,20 +6756,26 @@ function liveTick(dt){ if(!started||!PEOPLE.done||!Object.keys(CROWD.J).length) 
    Every skill you land shows its name and points in the middle of the screen; big ones pay a little cash. */
 const SKILL={best:0,cashT:-99,timers:{},hideT:0};
 try{ SKILL.best=+localStorage.getItem('naija-best-combo')||0; }catch(e){}
-function skillShow(title,pts,sub=''){ const e=$('#trick'); if(!e) return; $('#trickT').textContent=title; $('#trickP').textContent=`+${pts.toLocaleString()}${sub?'  '+sub:''}`; e.hidden=false; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); SKILL.hideT=2.2;
-  if(pts>SKILL.best){ SKILL.best=pts; try{ localStorage.setItem('naija-best-combo',String(pts)); }catch(_){} if(pts>=300) $('#trickP').textContent+='  BEST!'; }
-  if(pts>=300&&T0-SKILL.cashT>15){ SKILL.cashT=T0; const n=Math.min(5000,Math.round(pts/10)*10); addCash(n); toast(mpick([`People dey hail you! Dem dash you ${naira(n)}.`,`"Na wa o, you sabi!" Someone dash you ${naira(n)}.`]),2.6); } }
+function skillShow(title,pts,sub=''){ if(SKT) SKT.flash(title,pts,sub); if(pts>SKILL.best){ SKILL.best=pts; try{ localStorage.setItem('naija-best-combo',String(pts)); }catch(_){} } if(pts>=300) crowdPay(pts*3); }
+function crowdPay(pts){ if(T0-SKILL.cashT<25) return; SKILL.cashT=T0; const n=Math.max(100,Math.min(5000,Math.round(pts/30)*10)); addCash(n); toast(mpick([`People dey hail you! Dem dash you ${naira(n)}.`,`"Na wa o, you sabi!" Someone dash you ${naira(n)}.`]),2.6); }
 const skillAdd=(name,pts)=>skillShow(name,pts);
 function skillTime(name,on,dt,perSec){ const T=SKILL.timers; if(on){ T[name]=(T[name]||0)+dt; return; } const t=T[name]||0; if(t>.6) skillShow(`${name} ${t.toFixed(1)}s`,Math.round(t*perSec*(1+t*.25))); T[name]=0; }
 // which skill buttons a phone shows: on a bike WHEELIE and HOP, on the skateboard FLIP, OLLIE and SPIN
 let skBtnK='';
+// the pictures on the skating buttons: a board turning over, a board going up, a flame, a board on its back wheels
+const SKI=['<path d="M4 15.500 17.500 8"/><circle cx="8.300" cy="16.200" r="1.500"/><circle cx="16.700" cy="11.500" r="1.500"/><path d="M5 9a8 8 0 0 1 9-4.500M14.500 2l-.2 2.700-2.700.5"/><path d="M19.500 15a8 8 0 0 1-8.500 5"/>',
+  '<path d="M12 12.500V3.500M8.300 7 12 3.300 15.700 7"/><path d="M3 15.500c1.200 1.500 2 1.500 3.500 1.500h11c1.500 0 2.300 0 3.500-1.500"/><circle cx="7.500" cy="19.800" r="1.500"/><circle cx="16.500" cy="19.800" r="1.500"/>',
+  '<path d="M13 2.500c.6 3.700 5 5.500 5 10.500a6 6 0 0 1-12 0c0-2.400 1.300-3.900 2.600-5.200.2 1.700.9 2.700 1.900 3.200C10.200 7.700 11 5 13 2.500z"/>',
+  '<path d="M3 17.500c1 .4 1.600.3 2.700-.2L19 8.500c1.200-.8 1.600-1.500 1.700-2.700"/><circle cx="7.300" cy="19.300" r="1.600"/><circle cx="17.500" cy="12.700" r="1.600"/><path d="M12 21h9"/>'];
+const SK_IC=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 9c1.300 2 2.300 2.200 4 2.200h11c1.700 0 2.700-.2 4-2.200"/><circle cx="7.500" cy="15" r="1.900"/><circle cx="16.500" cy="15" r="1.900"/></svg>`;
 function skillButtons(){ if(!touchUI||BL.edit) return; const v=mode==='drive'&&!drive.ride?drive.v:null, t=v?(v.type==='skate'?'skate':BIKE[v.type]?'bike':''):'';
-  if(t===skBtnK) return; skBtnK=t; const L=t==='skate'?['TRICK','OLLIE','']:t==='bike'?['WHEELIE','HOP','']:['','',''];   // the board: one trick button (it goes round the tricks) and the ollie
+  if(t===skBtnK) return; skBtnK=t; const L=t==='skate'?['KICKFLIP','OLLIE','BOOST','MANUAL']:t==='bike'?['WHEELIE','HOP','','']:['','','',''];   // the board: one trick button (it goes round the tricks) and the ollie
   document.body.classList.toggle('onskate',t==='skate'); { const g=$('#tGas .lbl'); if(g) g.textContent=t==='skate'?'PUSH':'GAS'; }
-  ['#tSk1','#tSk2','#tSk3'].forEach((id,i)=>{ const b=$(id); b.hidden=!L[i]||t==='bike'; b.textContent=L[i]; }); $('#tHorn').hidden=!v||t==='skate'; $('#tBrake').textContent='BRAKE'; }   // (no WHEELIE / HOP buttons on bikes: they hid the road)
-function skillTick(dt){ if(SKILL.hideT>0&&(SKILL.hideT-=dt)<=0) $('#trick').hidden=true; }
+  ['#tSk1','#tSk2','#tSk3','#tSk4'].forEach((id,i)=>{ const b=$(id); b.hidden=!L[i]||t==='bike'; b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${SKI[i]}</svg><span class="lbl">${L[i]}</span>`; }); $('#tHorn').hidden=!v||t==='skate'; $('#tBrake').textContent='BRAKE'; }   // (no WHEELIE / HOP buttons on bikes: they hid the road)
+const SKT=createSkate({touch:()=>touchUI,cash:n=>addCash(n),toast:(t,s)=>toast(t,s),beep:(f,d,v)=>phoneBeep(f,d,v),naira,ride:()=>skateGo()});
+function skillTick(dt){ const on=mode==='drive'&&!drive.ride&&!!drive.v&&drive.v.type==='skate'; if(!on&&SK.combo) skBank(); SKT.on(on); SKT.tick(dt); skateTell(dt); }
 // phone buttons for skills (what they do depends on what you ride): b1 left, b2 middle, b3 top
-const TSK={b1:false,b2:false,b3:false};
+const TSK={b1:false,b2:false,b3:false,b4:false,q:null};
 function smack(k=1){ burst(.06,2600,.32*k,6); burst(.22,320,.5*k,3); }
 // moves made from other moves: hands up (the raised hand of a taxi hail, mirrored onto the other arm), punching down at someone on
 // the floor (crouched legs and back from getting up, arms from the punch), rising from that crouch, and a dodge to the other side
@@ -8833,7 +8887,7 @@ function updateArms(dt){ if(MG.on){ const x=true; if($('#xhair').hidden===x) $('
 function selectWeapon(id){ if(!ARMS.own[id]||ARMS.cur===id){ ARMS.pend=null; return; } if(hero&&hero.ov&&hero.ov.lock){ ARMS.pend=id; return; } ARMS.pend=null; ARMS.cur=id; ARMS.aim=false; ARMS.trig=false; AIM.target=null; saveArms(); if(WEAPONS[id].file) loadWeapon(id); lastMode=null; weapHUD(true);
   toast(WEAPONS[id].name+(id==='ak'?` · ${ARMS.mag}/${ARMS.ammo}`:''),1.2); }
 function cycleWeapon(){ const own=WEAP_ORDER.filter(k=>ARMS.own[k]); if(own.length<2){ toast('Only your fists. Buy weapons from Oga Shege (the black market on your map).',2.6); return; } selectWeapon(own[(own.indexOf(ARMS.cur)+1)%own.length]); }
-function weapHUD(force){ const id=ARMS.cur, t=id==='ak'?`AK-47 ${ARMS.mag}/${ARMS.ammo}${ARMS.reloadT>0?' ·reload':''}`:WEAPONS[id].throw?`${WEAPONS[id].name} ×${ARMS.own[id]|0}`:WEAPONS[id].name; if(force||t!==ARMS.shownT){ ARMS.shownT=t; $('#weap').textContent=t; $('#weap').hidden=!started||mode==='interior'||touchUI&&id==='fists'&&!WEAP_ORDER.some(k=>k!=='fists'&&ARMS.own[k]); }
+function weapHUD(force){ const id=ARMS.cur, t=id==='ak'?`AK-47 ${ARMS.mag}/${ARMS.ammo}${ARMS.reloadT>0?' ·reload':''}`:WEAPONS[id].throw?`${WEAPONS[id].name} ×${ARMS.own[id]|0}`:WEAPONS[id].name; if(force||t!==ARMS.shownT){ ARMS.shownT=t; $('#weap').textContent=t; $('#weap').hidden=!started||mode==='interior'||touchUI&&id==='fists'&&!WEAP_ORDER.some(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]); }
   const g=WEAPONS[id].gun?'FIRE':WEAPONS[id].throw?'THROW':'ATTACK'; if(g!==ARMS.shownG||force){ ARMS.shownG=g; tbSet($('#tPunch'),g); TB.k=null; }
   const x=gunOut()&&ARMS.aim; if($('#xhair').hidden===x) $('#xhair').hidden=!x; if(x){ const k=(1+(ARMS.bloom||0)*1.5+clamp(player.speed/4,0,1)*.5).toFixed(2); if(k!==HUDX.k){ HUDX.k=k; $('#xhair').style.transform=`scale(${k})`; } } hurtHUD(); }
 // ---- what a gunfight tells you: an X when your bullet lands (red when he falls), a red arc towards whoever hit you, red edges when you are badly hurt
@@ -15280,7 +15334,7 @@ BAGX=createBag({THREE,mapPlace:p=>{ PLACES.push(p); mapView.stat=null; }, solid:
   crowd:hypeAdd, sprayMove:sprStart, sprayOn:()=>sprOn()>0, sprayStop:()=>{ if(sprOn()) heroEnd(); }, sprayWarm:()=>sprLoad(),
   handsBusy:k=>k!=='pack'&&(gunOut()||(FARM&&FARM.busy())||!!CB.act||!!HL.act||FIGHT.ko), near:()=>ON&&ON.nearby?ON.nearby().filter(q=>!q.v&&Math.hypot(q.x-player.x,q.z-player.z)<4.5).map(q=>({id:q.id,n:q.n})):[], full:()=>LIFE.eat<.05,
   eat:k=>{ careEat({water:.05,pie:.3,jollof:.8}[k]); FIGHT.hp=Math.min(100,FIGHT.hp+{water:3,pie:12,jollof:25}[k]); toast({water:'💧 Cold water. Body don cool.',pie:'🥟 Meat pie. E sweet!',jollof:'🍛 Party jollof from your bag. Correct!'}[k],2.4); },
-  things:()=>[...(GOLDS&&GOLDS.state.d&&GOLDS.state.d.bags?[{n:'The gold',e:'🎒',q:GOLDS.state.d.bags,s:'In your side bag, for your clients'}]:[]),...Object.keys(ARMS.own).filter(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]&&WEAPONS[k]).map(k=>({n:WEAPONS[k].name,e:k==='ak'?'🔫':k==='gren'?'💣':k==='molo'?'🍾':'🗡️',q:WEAPONS[k].throw?ARMS.own[k]:0,s:ARMS.cur===k?'In your hand':'In your bag',btn:ARMS.cur===k?'PUT AWAY':'TAKE OUT',act:()=>selectWeapon(ARMS.cur===k?'fists':k)}))],
+  board:()=>mySkate?{svg:SK_IC,lv:SKT.level(),ride:()=>skateGo(),card:()=>SKT.card()}:null, things:()=>[...(GOLDS&&GOLDS.state.d&&GOLDS.state.d.bags?[{n:'The gold',e:'🎒',q:GOLDS.state.d.bags,s:'In your side bag, for your clients'}]:[]),...Object.keys(ARMS.own).filter(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]&&WEAPONS[k]).map(k=>({n:WEAPONS[k].name,e:k==='ak'?'🔫':k==='gren'?'💣':k==='molo'?'🍾':'🗡️',q:WEAPONS[k].throw?ARMS.own[k]:0,s:ARMS.cur===k?'In your hand':'In your bag',btn:ARMS.cur===k?'PUT AWAY':'TAKE OUT',act:()=>selectWeapon(ARMS.cur===k?'fists':k)}))],
   poses:()=>BIZ&&BIZ.sites?Object.entries(BIZ.sites()).filter(([k])=>/^pos_/.test(k)).map(([,b])=>({x:b.x,z:b.z,name:'POS stand'})):[], way:()=>{ const q=BAGX.nearest(); if(q){ mapView.setDest(q.x,q.z,{name:q.name,x:q.x,z:q.z}); toast(`📍 The nearest cash: ${q.name}, ${fmtDist(Math.hypot(q.x-player.x,q.z-player.z))} away.`,3.4); } },
   sprayed:n=>{ const inn=mode==='interior'&&ROOM, club=inn&&ROOM.isClub&&GB.show, ow=inn&&ROOM.ow&&owNow(), c=credAdd('spray',Math.round(ow?Math.min(120,Math.sqrt(n/5000))*(inPartyWear()?2:1):club?Math.min(120,Math.sqrt(n/20000)):Math.min(60,Math.sqrt(n/60000))),false,'you spray money'); if(ow) OW.sprayed+=n; if(club) GB.show.say(gbName()+' '+naira(n),11);
     bigMsg(naira(n),'rankup',n>=1e6?'Odogwu! Money dey rain':n>=2e5?'You dey make am rain':'You dey spray'); toast((club?`MC: "${gbName()} dey spray! Make some noise!"`:ow?'The MC: "Big spender for the house! Make una hail am!"':mpick(['"Chairman! Money dey fly!"','"Ah! See money for ground!"','"Naira dey fly like confetti. Lagos!"']))+(c?` (+${c} street cred)`:''),4); } });
