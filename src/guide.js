@@ -134,8 +134,9 @@ export function createGuide(api) {
     setT(cTag, esc(g.tag || '')); setT(cM, esc(g.m || '')); cM.hidden = !g.m; setT(cL, fmt(g.t)); setT(cI, G.okT > 0 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.700 4.700L19.500 7.400"/></svg>' : icon(g.ic || 'flag'));
     const p = g.of ? Math.min(1, g.n / g.of) : -1; cB.hidden = p < 0; if (p >= 0) cBi.style.width = Math.round(p * 100) + '%';
     setT(cGo, esc(g.btn || '')); cGo.hidden = !g.btn;
-    card.classList.toggle('hot', !!g.hot); card.classList.toggle('slim', G.gS > (g.stay || 9) && !G.force || !!g.quiet && G.gS > 4);
-    const mn = touch() && !g.hot && !G.les && G.okT <= 0 && !G.force && (g.quiet || g.btn) && !/^(dest|ride)$/.test(g.id) && G.gS > 5; if (card.classList.contains('mini') !== mn) { card.classList.toggle('mini', mn); G.plT = 0; } card.style.setProperty('--gp', p < 0 ? 0 : Math.round(p * 100));
+    // always a plain yes or no: a goal with no button gave `undefined` here, and classList.toggle(x, undefined) flips the card every time (it flickered 20 times a second on phones)
+    const mn = !!(touch() && !g.hot && !G.les && G.okT <= 0 && !G.force && (g.quiet || g.btn) && !/^(dest|ride)$/.test(g.id) && G.gS > 5), sl = !mn && !!(G.gS > (g.stay || 9) && !G.force || g.quiet && G.gS > 4);
+    card.classList.toggle('hot', !!g.hot); card.classList.toggle('slim', sl); if (card.classList.contains('mini') !== mn) { card.classList.toggle('mini', mn); G.plT = 0; } card.style.setProperty('--gp', p < 0 ? 0 : Math.round(p * 100));
   }
   // where it stands: between your money and the clock when there is room (a phone held sideways, a computer); else under your money
   let gtV = -1; const gt = v => { v = Math.round(v); if (v !== gtV) { gtV = v; document.body.style.setProperty('--gt', v + 'px'); } };
