@@ -60,6 +60,8 @@ export function gameHour(t = now()) {
   for (const [a, b, len] of PARTS) { if (m < len) return (a + (b - a) * m / len) % 24; m -= len; }
   return 6;
 }
+// the other way round: how many real minutes into the game day an hour comes (06:00 = 0, 05:59 = almost 120)
+export function cycleMin(h) { h = ((h % 24) + 24) % 24; if (h < 6) h += 24; let m = 0; for (const [a, b, len] of PARTS) { if (h < b) return m + (h - a) / (b - a) * len; m += len; } return DAY_MINUTES; }
 export function fmtHour(h) { const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); }
 
 // sun direction for Lagos: returns {elev, azim} in degrees (azim: 0 = north, 90 = east)
