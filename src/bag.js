@@ -7,7 +7,8 @@ export const ATMS = [
   [1192.6, 310.9, -0.64, 'Agege Trust Bank'], [134.1, -717.9, -0.08, 'Access Bank'], [-3740.7, 994, -1.18, 'Polaris Bank'], [-2393.4, 583.1, -0.98, 'Keystone Bank'], [230.6, 4, 0.7, 'Mushin Grand Hotel'], [-1000.6, -364.4, -0.38, 'Oduduwa Royal Hotel'], [-268.6, 450.6, 0.8, 'Club Gbedu'], [-2120.4, -1277.7, -0.78, 'Ikeja City Mall'], [-3740.3, 621.1, 2.4, 'Computer Village'], [-2261.2, -414.5, -1.38, 'Golden Palm Hotels'], [707.7, 806.1, 2.3, 'College of Medicine'], [950.6, 945, 2, 'Royal Palm Estate'], [261.1, -933.9, -2.18, 'Pearl Haven Estate'], [-1053.8, -1638, 1.1, 'Ladipo Market']];
 export const BAGS = { pack: { n: 'Backpack', s: 'Stays on your screen, not on your body', c: [0x22345a, 0x7a2222, 0x26272b, 0x44603a] }, hand: { n: 'Handbag', s: 'For ladies who carry style', c: [0x8a1c2b, 0xb9793f, 0x1a1a1d, 0xe6d8c0] }, purse: { n: "Rich man's purse", s: 'Small leather purse, made for cash', c: [0x4a2614, 0x17171a, 0x1f2c4a, 0x5a1620] } };
 const ICON = [['#2c4f9e', '#4470cf', '#1d3670', '#13234a'], ['#9e2c2c', '#cf4a44', '#701d1d', '#3d1010'], ['#33353c', '#565963', '#212227', '#0f1013'], ['#456b35', '#6a9a50', '#2f4b24', '#1a2b13']];   // the button takes the colour you pick for the backpack
-const LETTER = { p: 'pack', h: 'hand', m: 'purse' }, FOOD = { water: ['💧', 'Pure water'], pie: ['🥟', 'Meat pie'], jollof: ['🍛', 'Jollof pack'] };
+import { FOOD, foodName, isDrink } from './food.js?v=1';
+const LETTER = { p: 'pack', h: 'hand', m: 'purse' };
 const AMTS = [1e3, 5e3, 2e4, 1e5, 5e5, 1e6, 5e6, 1e7, 2e7, 5e7, 1e8, 2e8, 5e8, 1e9];
 
 export function createBag(api) {
@@ -18,13 +19,14 @@ export function createBag(api) {
   function onMsg(m) {
     switch (m.t) {
       case 'err': beep(200, .2, .12); api.toast(m.m, 3.6); break;
-      case 'bg': S.d = m; draw(); break;
+      case 'bg': S.d = m; draw(); if (api.changed) api.changed(); break;
+      case 'bgmunch': munch(m.i, m.k); break;
       case 'bgout': beep(880, .1, .12); api.toast(`💵 ${naira(m.n)} in your hand. Charge ${naira(m.fee)}. Watch your back.`, 4); S.view = 'home'; if (m.at === 'atm' && AT.has('me')) { close(); step(AT.get('me'), 'cash'); } else draw(); break;
       case 'bgin': beep(700, .1, .12); api.toast(`🏦 ${naira(m.n)} is safe in your bank.`, 3.4); S.view = 'home'; draw(); break;
       case 'bggave': beep(760, .1, .12); api.toast(`🤝 You gave ${m.to} ${naira(m.n)}.`, 3.4); S.view = 'home'; draw(); break;
       case 'bggot': beep(980, .12, .14); api.toast(`💵 ${m.from} gave you ${naira(m.n)} in cash!`, 4.5); break;
-      case 'bggot2': beep(660, .08, .1); api.toast(`${FOOD[m.k][0]} ${FOOD[m.k][1]} is in your bag.`, 2.2); break;
-      case 'bgeat': api.eat(m.k); break;
+      case 'bggot2': beep(660, .08, .1); api.toast(`🎒 ${foodName(m.k)} is in your bag.`, 2.2); break;
+      case 'bgeat': close(); munch('me', m.k); break;
       case 'bgsprayed': close(); start('me', m.n); api.sprayed(m.n); break;
       case 'bgspray': start(m.i, m.n); break;
       case 'bgatm': atmSeen(m.i, m.s); break;
@@ -49,7 +51,7 @@ body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
 #bagUI .bx{width:44px;height:44px;margin:-6px -4px -6px 0;border:none;border-radius:50%;background:rgba(255,255,255,.1);font-size:18px}
 #bagUI .bc{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:14px;background:linear-gradient(120deg,#0f6b3f,#0a4429)}#bagUI .bc i{font-style:normal;font-size:30px}#bagUI .bc small{display:block;color:#c9ecd8;font-size:12.5px}#bagUI .bc b{font-size:25px;line-height:1.1}
 #bagUI .ba{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#bagUI .by{min-height:46px;border:none;border-radius:12px;background:#F2B705;color:#17130a!important;font-weight:700!important;font-size:15px!important}#bagUI .by:disabled{background:#3a3833;color:#8d887e!important}
-#bagUI .bg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#bagUI .bs{position:relative;min-height:70px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);padding:5px 3px;text-align:center;font-size:12px!important}#bagUI .bs i{display:block;font-style:normal;font-size:26px;line-height:34px}#bagUI .bs u{position:absolute;right:5px;top:3px;text-decoration:none;font-weight:700;font-size:13px}#bagUI .bs[aria-pressed="true"]{border-color:#F2B705;background:rgba(242,183,5,.16)}#bagUI .bs.e{opacity:.45}
+#bagUI .bg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#bagUI .bs{position:relative;min-height:70px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);padding:5px 3px;text-align:center;font-size:12px!important}#bagUI .bs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:3px}#bagUI .bs i{display:block;font-style:normal;font-size:26px;line-height:34px}#bagUI .bs u{position:absolute;right:5px;top:3px;text-decoration:none;font-weight:700;font-size:13px}#bagUI .bs[aria-pressed="true"]{border-color:#F2B705;background:rgba(242,183,5,.16)}#bagUI .bs.e{opacity:.45}
 #bagUI .bl{display:flex;align-items:center;gap:10px;margin-top:7px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.06)}#bagUI .bl div{flex:1;min-width:0}#bagUI .bl b{display:block;font-size:15px}#bagUI .bl small{color:#b9b4aa;font-size:12.5px}#bagUI .bl .by{min-width:86px;padding:0 10px}
 #bagUI .bk{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:#3ddc84;color:#0b1a10}#bagUI .bk svg{width:28px;height:28px}#bagUI .bl .bq{min-width:62px}
 #bagUI .bw{border:1px solid rgba(255,255,255,.25)!important;background:none!important;color:#fff!important}#bagUI p{margin:8px 2px;color:#d6d1c6}#bagUI .bd{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);margin-left:6px}#bagUI .bd[aria-pressed="true"]{border-color:#F2B705;box-shadow:0 0 0 2px #F2B705}
@@ -63,7 +65,7 @@ body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
   const go = v => { S.view = v; S.pick = null; UI.scrollTop = 0; draw(); }, B = (c, t, f, off) => { const b = h('button', c, t); b.type = 'button'; b.disabled = !!off; b.addEventListener('click', f); return b; };
   const line = (n, s, ...bs) => { const r = h('div', 'bl'), t = h('div'); t.append(h('b', null, n), h('small', null, s)); r.append(t, ...bs); return r; };
   const chips = (top, f, all) => { const g = h('div', 'ba'), L = AMTS.filter(a => a <= top).slice(-(all ? 5 : 6)); for (const a of L) g.append(B('by', api.short(a), () => f(a))); if (all && top >= 1000 && !L.includes(top)) g.append(B('by', all, () => f(top))); return g; };
-  const things = () => { const L = Object.entries(S.d.it).map(([k, n]) => ({ k, e: FOOD[k][0], n: FOOD[k][1], q: n, food: 1 })); return L; };
+  const things = () => { const L = Object.entries(S.d.it).filter(([k]) => FOOD[k]).map(([k, n]) => ({ k, pic: api.pic(k), n: foodName(k), q: n, food: 1 })); return L; };
   function draw() {
     if (S.d) { const K = ICON[S.d.k === 'pack' ? S.d.c : 0]; K.forEach((c, i) => BTN.style.setProperty('--k' + (i + 1), c)); num.hidden = !(S.d.n > 0); num.textContent = '₦'; } if (!S.open) return; const d = S.d; UI.textContent = ''; const top = h('div', 'bt'), T = { home: 'MY BACKPACK', spray: 'SPRAY MONEY', give: 'GIVE CASH', in: 'PAY IN', out: 'WITHDRAW CASH', bags: 'CHOOSE YOUR BAG' }[S.view];
     if (!d) { top.append(h('b', null, 'MY BACKPACK'), B('bx', '✕', close)); UI.append(top, h('p', null, 'One moment…')); return; }
@@ -81,11 +83,27 @@ body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
       if (d.k !== 'pack') UI.append(line('Show it in my hand', d.on ? 'Everybody sees your bag' : 'Hidden now', B('by bw', d.on ? 'HIDE' : 'SHOW', () => send({ a: 'wear', on: !d.on })))); return; }
     const A = h('div', 'ba'); A.append(B('by', '💸 SPRAY', () => go('spray'), d.n < 1000), B('by', '🤝 GIVE', () => go('give'), d.n < 1000), B('by', '🏦 PAY IN', () => go('in'), d.n < 1)); UI.append(A); if (d.n < 1000) UI.append(line('Get cash', 'At any ATM or POS stand', B('by', 'WAY', () => { close(); api.way(); })));
     const bd = api.board && api.board(); if (bd) { const r = line('Skateboard', `Fast, with tricks · Level ${bd.lv.n}`, B('by bw bq', 'HOW', () => { close(); bd.card(); }), B('by', 'RIDE', () => { close(); bd.ride(); })), i = h('i', 'bk'); i.innerHTML = bd.svg; r.prepend(i); UI.append(r); }
-    const g = h('div', 'bg'), X = [...L, ...api.things()]; g.style.marginTop = '8px'; for (const x of X) { const b = B('bs', null, () => { S.pick = S.pick === x.n ? null : x.n; draw(); }); b.append(h('i', null, x.e), x.n); if (x.q) b.append(h('u', null, x.q)); b.setAttribute('aria-pressed', String(S.pick === x.n)); g.append(b); } for (let i = X.length; i < Math.max(4, Math.ceil(X.length / 4) * 4); i++) g.append(h('div', 'bs e')); UI.append(g);
-    const x = X.find(q => q.n === S.pick); if (x) UI.append(x.food ? line(x.n, 'In your bag', B('by', x.k === 'water' ? 'DRINK' : 'EAT', () => { if (api.full()) return api.toast('Your belly is full. Keep it for later.', 2.4); send({ a: 'eat', k: x.k }); }), B('by bw', 'DROP', () => send({ a: 'drop', k: x.k }))) : line(x.n, x.s || '', ...(x.act ? [B('by', x.btn, () => { x.act(); close(); })] : [])));
+    const g = h('div', 'bg'), X = [...L, ...api.things()]; g.style.marginTop = '8px'; for (const x of X) { const b = B('bs', null, () => { S.pick = S.pick === x.n ? null : x.n; draw(); }); if (x.pic) { const i = h('img'); i.alt = ''; i.src = x.pic; b.append(i); } else b.append(h('i', null, x.e)); b.append(x.n); if (x.q) b.append(h('u', null, x.q)); b.setAttribute('aria-pressed', String(S.pick === x.n)); g.append(b); } for (let i = X.length; i < Math.max(4, Math.ceil(X.length / 4) * 4); i++) g.append(h('div', 'bs e')); UI.append(g);
+    const x = X.find(q => q.n === S.pick), px = x && (x.food ? line(x.n, `${x.q} in your bag · fills ${Math.round(FOOD[x.k][2] * 100)}% of your belly`, B('by', isDrink(x.k) ? 'DRINK' : 'EAT', () => { if (api.full() && !isDrink(x.k)) return api.toast('Your belly is full. Keep it for later.', 2.4); if (MU.has('me')) return; send({ a: 'eat', k: x.k }); }), B('by bw', 'DROP', () => send({ a: 'drop', k: x.k }))) : line(x.n, x.s || '', ...(x.act ? [B('by', x.btn, () => { x.act(); close(); })] : []))); if (px) UI.append(px);
+    if (L.length) { A.before(g); if (px) g.after(px); }   // food in the bag: it comes first
     UI.append(line(`👜 ${BAGS[d.k].n}`, d.k === 'pack' ? 'It stays on your screen, not on your body' : d.on ? 'Change the bag or its colour' : 'Hidden now', B('by bw', 'CHANGE', () => go('bags'))));
   }
-  const foodRows = () => !on() || !S.d ? [] : Object.keys(FOOD).map(k => ({ name: `🎒 ${FOOD[k][1]} for your bag`, sub: `Eat it later, anywhere · you have ${S.d.it[k] || 0}`, btn: naira(S.d.food[k]), off: api.bank() < S.d.food[k], act: () => { api.sync(); send({ a: 'buy', k }); } }));
+  const isFull = () => !S.d || Object.values(S.d.it).reduce((s, n) => s + n, 0) >= S.d.room, buy = (k, at) => { api.sync(); send({ a: 'buy', k, at }); };
+
+  // ---------------------------------------------------------------- eating from the bag, standing anywhere: the pack in the left hand, the right hand to the mouth. The people near you see it too
+  const MU = new Map(), PK = { pack: null, wrap: null, cup: null };
+  function packOf(k) {
+    const t = isDrink(k) ? k === 'water' ? 'wrap' : 'cup' : 'pack'; if (!PK[t]) { const M = (c, r = .7) => new THREE.MeshStandardMaterial({ color: c, roughness: r }), P = (g, m, y = 0) => { const o = new THREE.Mesh(g, m); o.position.y = y; o.layers.set(1); return o; };
+      PK[t] = t === 'pack' ? [P(new THREE.BoxGeometry(.15, .035, .11), M(0xf1f0ea)), P(new THREE.SphereGeometry(.05, 12, 6, 0, 7, 0, 1.5).scale(1.25, .5, .9), M(0xc9571c), .016)] : t === 'wrap' ? [P(new THREE.SphereGeometry(.05, 12, 8).scale(1, .7, .38), M(0xcfe6ee, .35))] : [P(new THREE.CylinderGeometry(.03, .032, .15, 14), M(0x6a2f16, .4)), P(new THREE.CylinderGeometry(.031, .031, .05, 14), M(0xf0ead8), 0)]; }
+    const g = new THREE.Group(); for (const o of PK[t]) g.add(o.clone()); return g; }
+  function munch(id, k) { munchEnd(id); if (id !== 'me' && (!S.d || !api.other(id))) return; const drink = isDrink(k); MU.set(id, { k, t: 0, long: drink ? 3.2 : 4.6, drink, g: null }); if (id === 'me') { api.others0(); if (!api.me()) { munchEnd('me'); api.eat(k); } } }
+  function munchEnd(id) { const m = MU.get(id); if (!m) return; MU.delete(id); if (m.g) m.g.removeFromParent(); }
+  function munchTick(dt, mine) {
+    for (const [id, m] of MU) { if ((id === 'me') !== mine) continue; m.t += dt; const b = mine ? api.me(true) : api.other(id);
+      if (m.t >= m.long || !b || (mine && api.handsBusy('eat'))) { munchEnd(id); if (mine) api.eat(m.k); continue; }
+      const R = BD.on(b), F = R.F, X = R.R, z = R.k, at = (f, r, u) => BD.add(R.P, F, f * z, X, r * z, UP, u * z), w = sm(m.t / .35) * (1 - sm((m.t - m.long + .4) / .4)), sc = api.scene(), g = m.g || (m.g = packOf(m.k)); if (g.parent !== sc) sc.add(g); g.visible = w > .4;
+      if (m.drink) { const q = sm((m.t - .3) / .5) * (1 - sm((m.t - m.long + .9) / .5)); BD.hand('Right', at(.3 - .1 * q, .1 - .05 * q, 1.18 + .32 * q), BD.add(F.clone().negate().multiplyScalar(.15 + .3 * q), X, -.9, UP, .15), BD.add(X.clone().negate(), F, -.5), w); BD.curl('Right', .8 * w, .5); const p = BD.palm('Right'); g.position.copy(p).addScaledVector(UP, .02); g.rotation.set(0, b.yaw, 0); g.rotateX(-.2 - 1.1 * q); }
+      else { const u = (m.t * .95) % 1, q = u < .5 ? sm(u / .5) : 1 - sm((u - .5) / .5); BD.hand('Left', at(.27, -.06, 1.12), BD.add(F.clone().multiplyScalar(.75), X, .6), UP, w); BD.curl('Left', .4 * w, .5); BD.hand('Right', at(.29 - .11 * q, .04 - .02 * q, 1.2 + .33 * q), BD.add(F.clone().multiplyScalar(.5 - q), X, -.75, UP, .25 * q), UP.clone().negate().addScaledVector(F, -.8 * q).normalize(), w); BD.curl('Right', .75 * w, .5); const p = BD.palm('Left'); g.position.copy(p).addScaledVector(UP, .028); g.rotation.set(0, b.yaw, 0); if (g.children[1]) g.children[1].scale.setScalar(Math.max(.25, 1 - m.t / m.long * .75)); } } }
 
   // ---------------------------------------------------------------- notes in the air and on the floor
   const NN = api.low ? 130 : 300, LIE = 75, N = Array.from({ length: NN }, () => ({ s: 0 })); let IM = null, ni = 0, live = 0; const O = new THREE.Object3D(), qf = new THREE.Quaternion(), qa = new THREE.Quaternion(), ex = new THREE.Euler();
@@ -196,7 +214,7 @@ body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
   const wadOf = () => wad();
   const nearest = () => { const p = api.player(); return [...ATMS.map(a => ({ x: a[0] + Math.sin(a[2]) * 1.2, z: a[1] + Math.cos(a[2]) * 1.2, name: 'ATM' })), ...api.poses()].sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0] || null; };
 
-  let ut = 0; function update(dt) { if (!api.started()) return; atmTick(dt); atmPose(dt, true); sprayTick(dt, true); notesTick(dt); bagsTick(dt); holdTick(dt, true); if ((ut -= dt) <= 0) { ut = .2; const v = api.button(); BTN.hidden = !v; if (!v && S.open) close(); if (on() && !S.d && !S.ask) { S.ask = 1; send({ a: 'me' }); } } }
-  function reset() { S.d = null; S.ask = 0; atmEnd('me'); close(); }
-  return { on: onMsg, ready: () => on() && !!S.d, hand, lose: n => { n = Math.min(Math.round(n), hand()); if (n > 0) { S.d.n -= n; send({ a: 'lose', n }); draw(); } }, open, close, toggle: () => S.open ? close() : open(), isOpen: () => S.open, update, late: dt => { if (!api.started()) return; atmPose(dt, false); sprayTick(dt, false); holdTick(dt, false); }, pre: BD.restore, reset, near: () => atHere != null && !AT.has('me'), prompt: () => 'Use the ATM', action: () => { if (atHere == null || AT.has('me')) return false; if (!on()) { open(); return true; } atmStart(); return true; }, foodRows, nearest, state: S, atms: ATMS, wear, start, W, busy: () => SP.has('me') || AT.has('me'), spraying: () => SP.has('me'), AT };
+  let ut = 0; function update(dt) { if (!api.started()) return; atmTick(dt); atmPose(dt, true); munchTick(dt, true); sprayTick(dt, true); notesTick(dt); bagsTick(dt); holdTick(dt, true); if ((ut -= dt) <= 0) { ut = .2; const v = api.button(); BTN.hidden = !v; if (!v && S.open) close(); if (on() && !S.d && !S.ask) { S.ask = 1; send({ a: 'me' }); } } }
+  function reset() { S.d = null; S.ask = 0; atmEnd('me'); munchEnd('me'); close(); }
+  return { on: onMsg, ready: () => on() && !!S.d, hand, lose: n => { n = Math.min(Math.round(n), hand()); if (n > 0) { S.d.n -= n; send({ a: 'lose', n }); draw(); } }, open, close, toggle: () => S.open ? close() : open(), isOpen: () => S.open, update, late: dt => { if (!api.started()) return; atmPose(dt, false); munchTick(dt, false); sprayTick(dt, false); holdTick(dt, false); }, pre: BD.restore, reset, near: () => atHere != null && !AT.has('me'), prompt: () => 'Use the ATM', action: () => { if (atHere == null || AT.has('me')) return false; if (!on()) { open(); return true; } atmStart(); return true; }, isFull, buy, munch, eating: () => MU.has('me'), nearest, state: S, atms: ATMS, wear, start, W, busy: () => SP.has('me') || AT.has('me') || MU.has('me'), spraying: () => SP.has('me'), AT };
 }

@@ -13,6 +13,7 @@
    draws the places, the boards, the workers and the customers, and runs the menus. The game passes in `api`. */
 
 // where they stand: clear ground by a big road, front to the road. Found by a search over the map in the test browser.
+import { FOOD } from './food.js?v=1';
 export const SITES = {
   buka_1: { x: 265.98, z: -17.85, ry: -2.7309, near: 'Mushin' },
   buka_2: { x: -143.05, z: 206.92, ry: 1.4444, near: 'Mushin' },
@@ -236,8 +237,8 @@ export function createBusiness(api) {
   function leave() { const X = WORK; if (!X) return; api.send({ t: 'bz', a: 'off', id: X.b.id }); stopWork(); }
   function stopWork() { const X = WORK; if (!X) return; WORK = null; clearTimeout(X.late); clearTimeout(X.show); X.el.remove(); document.body.classList.remove('bzwork'); people(X.b); api.work(false); }
   function done(m) {
-    stopWork(); const m2 = `${m.ok} of ${m.of} customers served. `, money = m.own ? `${naira(m.got)} in your till` : `${naira(m.got)} for you`;
-    api.toast((m.why === 'pot' ? 'The pots are empty. Cook more! ' : m.why === 'sold' ? 'Somebody just bought this place. ' : '') + m2 + money + (m.bonus ? ` + ${naira(m.bonus)} bonus for today's first good shift!` : '.') + (m.left ? ` ${m.left} more ${m.left === 1 ? 'shift' : 'shifts'} today.` : ' No more shifts today.'), 5.5);
+    stopWork(); const m2 = `${m.ok} of ${m.of} customers served. `, money = m.own === 2 ? (m.ok >= m.need ? `${naira(m.got)} sales for the owner` : `You need ${m.need} good ones to be paid. Press WORK and try again`) : m.own ? `${naira(m.got)} in your till` : `${naira(m.got)} for you`;
+    api.toast((m.why === 'pot' ? 'The pots are empty. Cook more! ' : m.why === 'sold' ? 'Somebody just bought this place. ' : '') + m2 + money + (m.bonus ? ` + ${naira(m.bonus)} bonus for today's first good shift!` : '.') + (m.own === 2 ? '' : m.left ? ` ${m.left} more ${m.left === 1 ? 'shift' : 'shifts'} today.` : ' No more shifts today.'), 5.5);
   }
   document.addEventListener('keydown', e => { if (!WORK || !WORK.keys || e.repeat) return; const q = WORK.keys[+e.key - 1]; if (q) { e.preventDefault(); e.stopPropagation(); q[1].click(); } }, true);
 
@@ -261,14 +262,14 @@ export function createBusiness(api) {
     const b = CUR, P = b.pub || {}, R = RK[b.kind], KD = KINDS[b.kind]; if (!R) return [{ name: 'Connecting…', btn: '…', off: true, act() {} }];
     const cash = api.cash(), items = R.items, keys = Object.keys(items);
     const more = api.jointRows ? api.jointRows(b.kind) : [], first = keys.map(k => { const [p, has] = (P.m && P.m[k]) || [items[k].p, 0];
-      return { name: items[k].n, sub: !P.open ? `Closed for the night · opens at ${R.open} in the morning` : has ? 'Hot · eat it here' : 'Finished for now', btn: naira(p), off: !P.open || !has || cash < p, act() { const no = api.mayEat && api.mayEat(b.kind); if (no) { api.toast(no, 2.6); return; } send('use', { k }); } }; });
+      const no = !P.open || !has || (cash < p && !mineB(b)); return { food: items[k].f, name: items[k].n, sub: !P.open ? `Closed for the night. Opens at ${R.open} in the morning` : has ? foodSub(items[k].f) : 'Finished for now', tag: naira(p), btns: [{ t: 'Eat here', off: no, act() { const no = api.mayEat && api.mayEat(b.kind); if (no) { api.toast(no, 2.6); return; } send('use', { k }); } }, ...(api.bagOn && api.bagOn() ? [{ t: 'Put in bag', alt: 1, off: no || api.bagFull(), act() { send('use', { k, bag: 1 }); } }] : [])] }; });
     if (foodB(b) && !P.o) {
       if (VIEW === 'buy') return [back(), { name: `Yes, buy this ${KD.word}`, sub: `It is yours at once, and your name goes on the board. Cook, then hire somebody or work there yourself. You can own 2 businesses`, btn: naira(R.price), off: cash < R.price, act() { VIEW = 'main'; send('buy'); } }];
       const w = keys.map(k => Math.round(items[k].p * R.shift.wage / 50) * 50);
       return [...first, { name: '👩🏾‍🍳 Work a shift here', sub: `Serve ${R.shift.n} customers · ${naira(Math.min(...w))} to ${naira(Math.max(...w))} a plate and tips · ${naira(R.bonus)} bonus once a day`, btn: 'WORK', off: !P.open, act() { send('shift'); } },
         { name: `Buy this ${KD.word}`, sub: 'The first player to buy it owns it. All the money is yours', btn: naira(R.price), off: cash < R.price, act() { VIEW = 'buy'; refresh(); } }, ...more];
     }
-    if (foodB(b) && !mineB(b)) return [...first, ...more];
+    if (foodB(b) && !mineB(b)) { const S = api.myJob ? api.myJob() : ''; return [...(S === b.id ? [{ name: '👩🏾‍🍳 Start your shift', sub: `${P.o} hired you. Serve ${R.shift.n} customers`, btn: 'WORK', act() { send('shift'); } }] : []), ...first, ...more]; }
     if (!P.o) return [{ name: `Buy this ${KD.word}`, sub: 'You can own 2 businesses. Sell it back any time for half.', btn: naira(R.price), off: cash < R.price, rank: api.bizRank ? api.bizRank() : 0, act() { send('buy'); } }];
     if (!mineB(b) && b.kind === 'pos') return [
       { name: 'Send money to a player', sub: `By username · fee ${R.send.pct * 100}% (${naira(R.send.min)} to ${naira(R.send.max)}) · arrives at once`, btn: 'SEND ▸', off: !P.open, act() { askSend(); } },
@@ -281,7 +282,7 @@ export function createBusiness(api) {
       const farmRows = R.dishCrop ? keys.filter(k => (pan[R.dishCrop[k]] | 0) >= Math.ceil(n * R.perTen / 10) && n > 0).map(k => { const c = R.dishCrop[k], cost = Math.round(n * items[k].p * R.farmCost);
         return { name: `${EM[c] || ''} Cook ${n} plates of ${items[k].n} with farm ${R.produce[c].n.toLowerCase()}`, sub: `Uses ${Math.ceil(n * R.perTen / 10)} of your ${pan[c]} · much cheaper`, btn: naira(cost), off: cash < cost, act() { send('cook', { k, n, farm: 1 }); } }; }) : [];
       return [back(), ...farmRows, ...keys.map(k => { const cost = Math.round(n * items[k].p * R.cost);
-        return { name: `Cook ${n || 10} plates of ${items[k].n}`, sub: `${M.st[k] | 0} in the pot now · market ingredients`, btn: n ? naira(cost) : 'Full', off: !n || cash < cost, act() { send('cook', { k, n }); } }; }),
+        return { food: items[k].f, stuff: 1, name: items[k].n, sub: `${M.st[k] | 0} in the pot now · market ingredients`, tag: `${n || 10} plates`, btns: [{ t: n ? `Cook · ${naira(cost)}` : 'The pots are full', off: !n || cash < cost, act() { send('cook', { k, n }); } }] }; }),
         { name: 'Buy produce from farmers', sub: `Pantry: ${Object.entries(pan).map(([c, q]) => `${c} ${q}`).join(' · ') || 'empty'}`, btn: 'FARMERS ▸', act() { VIEW = 'farm'; refresh(); } }];
     }
     if (VIEW === 'farm') {
@@ -289,22 +290,22 @@ export function createBusiness(api) {
       if (!L.length) return [back(), { name: 'No farmer is selling right now', sub: 'Farmers sell from the My Farm app on their phone. Check again later.', btn: '…', off: true, act() {} }];
       return [back(), ...L.slice(0, 9).map(l => ({ name: `${EM[l.c] || ''} ${l.q} ${R.produce[l.c].n.toLowerCase()} · ${l.s}'s farm`, sub: `${naira(l.p)} each · for ${Object.keys(R.dishCrop).filter(k => R.dishCrop[k] === l.c).map(k => items[k].n.split(' ')[0]).join(', ')}`, btn: naira(l.p * l.q), off: cash < l.p * l.q, act() { send('produce', { lid: l.id, n: l.q }); } }))];
     }
-    if (VIEW === 'price') return [back(), ...keys.map(k => { const base = items[k].p, cur = M.pr[k]; const i = STEPS.findIndex(s => Math.round(base * s / 50) * 50 >= cur); const nx = STEPS[(i + 1) % STEPS.length];
-      return { name: items[k].n, sub: `usual ${naira(base)} · cheaper sells faster`, btn: `${naira(cur)} ▸`, act() { send('price', { k, p: Math.round(base * nx / 50) * 50 }); } }; })];
+    if (VIEW === 'price') return [back(), ...keys.map(k => { const base = items[k].p, cur = M.pr[k], pc = items[k].f; const i = STEPS.findIndex(s => Math.round(base * s / 50) * 50 >= cur); const nx = STEPS[(i + 1) % STEPS.length];
+      const set = () => send('price', { k, p: Math.round(base * nx / 50) * 50 }), sub = `Usual price ${naira(base)}. Cheaper sells faster`; return pc ? { food: pc, stuff: 1, name: items[k].n, sub, tag: naira(cur), btns: [{ t: 'Change the price', act: set }] } : { name: items[k].n, sub, btn: `${naira(cur)} ▸`, act: set }; })];
     if (VIEW === 'box') return [back(), ...[200000, 500000, 1000000].map(n => ({ name: `Put ${naira(n)} in the cash box`, sub: `From your pocket · ${naira(M.float)} in the box now (holds ${naira(M.boxCap)})`, btn: naira(n), off: cash < n || M.float + n > M.boxCap, act() { send('float', { n }); } })),
       { name: 'Take all the cash out', sub: 'Back into your pocket (the POS cannot pay withdrawals without it)', btn: 'TAKE', off: M.float <= 0, act() { send('unfloat'); } }];
     if (VIEW === 'wallet') return [back(), ...[200000, 500000].map(n => ({ name: `Fund the wallet with ${naira(n)}`, sub: `From your pocket · for transfers and sends · ${naira(R.walletFee)} charge`, btn: naira(n + R.walletFee), off: cash < n + R.walletFee, act() { send('fund', { n }); } })),
       { name: 'Bank run: bring it as cash', sub: `The POS wallet's ${naira(M.wallet)} comes back as cash for the box · ${naira(R.bankFee)} charge`, btn: 'BANK', off: M.wallet <= R.bankFee, act() { send('bank'); } },
       { name: 'Send it to yourself', sub: `The POS wallet's money into your pocket · ${naira(R.walletFee)} charge`, btn: 'SEND', off: M.wallet <= R.walletFee, act() { send('wallet'); } }];
     if (VIEW === 'sell') return [back(), { name: `Yes, sell my ${KD.word}`, sub: 'Somebody else can buy it after', btn: 'SELL NOW', act() { VIEW = 'main'; send('sell'); } }];
-    const common = [
-      { name: `${KD.worker} · 6 hours`, sub: b.kind === 'barber' ? 'He cuts for you while you are away' : 'She sells for you while you are away', btn: naira(R.helper[6]), off: cash < R.helper[6], act() { send('hire', { h: 6 }); } },
-      { name: `${KD.worker} · 24 hours`, sub: 'A whole day, cheaper', btn: naira(R.helper[24]), off: cash < R.helper[24], act() { send('hire', { h: 24 }); } },
-    ];
+    const hs = M.cook > 0 ? Math.ceil(M.cook / 36e5) : 0, common = [{ face: [api.face(FACE[b.kind])], stars: b.kind === 'barber' ? 4.8 : 4.6, name: KD.worker, sub: hs ? `Working for you, ${hs} h more. Add hours:` : b.kind === 'barber' ? 'He cuts for you while you are away' : 'She sells for you while you are away', tag: `from ${naira(R.helper[6])}`, btns: [6, 24].map(h => ({ t: `${h} h · ${naira(R.helper[h])}`, alt: h === 24, off: cash < R.helper[h], act() { send('hire', { h }); } })) }];
     const tail = [
       { name: 'New name on the board', sub: M.n, btn: 'RENAME', act() { askText(`Your ${KD.word}’s name`, M.n, 22, n => { if (n) send('name', { n }); }); } },
       { name: `Sell the ${KD.word} back`, sub: 'Half of what you paid, and the till', btn: 'SELL', act() { VIEW = 'sell'; refresh(); } }];
-    if (VIEW === 'staff') return [back(), ...R.staff.flatMap(w => [6, 24].map(h => { const c = Math.round(R.helper[h] * w.c), on = M.cook > 0 && M.who && M.who !== w.n; return { name: `${w.n} · ${h} hours`, sub: on ? `After ${M.who} finishes` : w.s, btn: naira(c), off: on || cash < c, act() { send('hire', { h, w: w.id }); } }; }))];
+    if (VIEW === 'staff') { const PL = api.players ? api.players() : [], BO = api.boss && api.boss();
+      return [back(), ...R.staff.map(w => { const on = M.cook > 0 && M.who && M.who !== w.n, mine = M.cook > 0 && M.who === w.n; return { face: [api.face(FACE[w.id])], stars: { basira: 4.7, chinedu: 4.1, chioma: 5 }[w.id], name: w.n, sub: on ? `Free when ${M.who} finishes` : mine ? `Sells for you now, ${Math.ceil(M.cook / 36e5)} h more. Add hours:` : w.s, tag: `from ${naira(Math.round(R.helper[6] * w.c))}`, btns: [6, 24].map(h => { const c = Math.round(R.helper[h] * w.c); return { t: `${h} h · ${naira(c)}`, alt: h === 24, off: on || cash < c, act() { send('hire', { h, w: w.id }); } }; }) }; }),
+        ...PL.map(q => ({ face: [q.face], live: 1, name: q.n, sub: `${q.g ? 'Graduate · ' : ''}${q.w ? `${q.w} job${q.w > 1 ? 's' : ''} done · ` : ''}One shift: serves 10 of your customers`, tag: naira(q.p), btns: [{ t: BO ? 'You have a worker' : 'Hire', off: !!BO || cash < q.p, act() { api.hirePlayer(q, b.id); } }] })),
+        { name: PL.length ? '📣 Put yourself on the list' : '📣 No player is looking for this work now', sub: 'Players choose their work and their own price in the phone: Services, Find work', btn: 'MY PRICE', act() { api.closeMenu(); api.myAd(); } }]; }
     if (VIEW === 'grow') {
       if (b.kind === 'pos') return [back(), ...common,
         ...(M.up.pos2 + 1 < R.pos2Up.length ? [{ name: 'A second POS machine', sub: 'Two customers at once', btn: naira(R.pos2Up[1]), off: cash < R.pos2Up[1], act() { send('up', { w: 'pos2' }); } }] : []),
@@ -333,13 +334,14 @@ export function createBusiness(api) {
         { name: 'Barber Sunday, chairs, AC, name', sub: `${M.up.chair ? 'Two chairs' : 'One chair'}${M.up.ac ? ' · AC' : ''}`, btn: 'MORE ▸', act() { VIEW = 'grow'; refresh(); } }];
     }
     return [till,
-      { name: 'Cook food', sub: `${keys.map(k => `${items[k].n.split(' ')[0]} ${M.st[k] | 0}`).join(' · ')}`, btn: 'COOK ▸', act() { VIEW = 'cook'; refresh(); } },
+      { name: 'Cook food', sub: `${keys.map(k => `${items[k].n.split(/[ ,]/)[0]} ${M.st[k] | 0}`).join(' · ')}`, btn: 'COOK ▸', act() { VIEW = 'cook'; refresh(); } },
       prices,
-      ...(foodB(b) ? [{ name: M.cook > 0 ? `${M.who} dey sell for you` : 'Hire somebody to sell', sub: M.cook > 0 ? `${Math.ceil(M.cook / 36e5)} h more, day and night` : `Choose who: ${R.staff.map(w => w.n).join(', ')}`, btn: 'HIRE ▸', act() { VIEW = 'staff'; refresh(); } },
+      ...(foodB(b) ? [{ name: M.cook > 0 ? `${M.who} dey sell for you` : 'Hire somebody to sell', sub: M.cook > 0 ? `${Math.ceil(M.cook / 36e5)} h more, day and night` : `Choose who: ${R.staff.map(w => w.n).join(', ')}`, btn: 'HIRE ▸', act() { VIEW = 'staff'; if (api.askPlayers) api.askPlayers(); refresh(); setTimeout(() => { if (CUR === b && VIEW === 'staff' && api.redrawn) api.redrawn(); }, 700); } },
         { name: '👩🏾‍🍳 Work a shift yourself', sub: keys.some(k => (M.st[k] | 0) > 0) ? `${R.shift.n} customers, the money and tips go in your till · ${naira(R.bonus)} bonus once a day` : 'The pots are empty. Cook food first', btn: 'WORK', off: !keys.some(k => (M.st[k] | 0) > 0), act() { send('shift'); } }] : []),
       { name: foodB(b) ? 'Pots, benches, name, sell it' : 'Cook, pots, benches, name', sub: `Pots ${M.cap} plates · benches ${['few', 'more', 'plenty'][M.up.seat]}`, btn: 'MORE ▸', act() { VIEW = 'grow'; refresh(); } },
-      { name: 'Eat a plate yourself', sub: 'Free: it is your food', btn: 'EAT', off: !keys.some(k => (M.st[k] | 0) > 0), act() { const k = keys.find(q => (M.st[q] | 0) > 0); if (k) send('use', { k }); } }];
+      ...first.filter((q, i) => foodB(b) && (M.st[keys[i]] | 0) > 0).map(q => ({ ...q, tag: 'Your food · free' }))];
   }
+  const FACE = { basira: 'basira', chinedu: 'emeka', chioma: 'chioma', barber: 'kola', pos: 'nkechi' }, foodSub = f => FOOD[f] ? FOOD[f][1] : 'Hot';
   const back = () => ({ name: '‹ Back', sub: '', btn: 'BACK', act() { VIEW = 'main'; refresh(); } });
 
   // ---- the Oya Farm phone app: sell your crops to buka owners (online)
@@ -393,5 +395,6 @@ export function createBusiness(api) {
   }
 
   buildStands(); build('buka'); build('barber'); build('pos');
-  return { jointWord, jointOpen, working: () => !!WORK, on, prompt, action, near: () => !!at(), update, signedOut, farmApp, sites: () => B, debug: () => Object.values(B).map(b => ({ id: b.id, kind: b.kind, x: b.x, z: b.z, pub: b.pub, mine: !!b.mine })) };
+  const mine = () => Object.values(B).filter(b => mineB(b) && foodB(b)).map(b => ({ id: b.id, n: b.pub.n || KINDS[b.kind].Word }));
+  return { mine, jointWord, jointOpen, working: () => !!WORK, on, prompt, action, near: () => !!at(), update, signedOut, farmApp, sites: () => B, debug: () => Object.values(B).map(b => ({ id: b.id, kind: b.kind, x: b.x, z: b.z, pub: b.pub, mine: !!b.mine })) };
 }

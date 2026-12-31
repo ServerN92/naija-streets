@@ -84,7 +84,7 @@ export function createOnline(api) {
       case 'cbnme': case 'cbnshift': case 'cbnpaid': case 'cbnblk': api.cbn && api.cbn(m); break;
       case 'romme': case 'romask': case 'romok': case 'rompart': case 'romno': case 'romend': case 'kissfx': api.rom && api.rom(m); break;
       case 'polme': api.pol && api.pol(m); break;
-      case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
+      case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgmunch': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
       case 'gc': case 'gclog': case 'gcsay': api.gc && api.gc(m); break;
       case 'dm': case 'dmnear': case 'dmall': case 'dmhi': case 'dmyes': case 'dmsent': case 'dmlog': case 'dmsay': case 'gr': case 'grlog': case 'grmem': case 'grsay': case 'grask': case 'dmheart': api.dm && api.dm(m); break;
       case 'lome': case 'lop': api.live && api.live(m); break;

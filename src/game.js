@@ -13,67 +13,68 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=df178d29d0';
-import * as C2 from './char2.js?v=df178d29d0';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=df178d29d0';
-import { createPhone } from './phone.js?v=df178d29d0';
-import { createGuide } from './guide.js?v=df178d29d0'; import * as PIN from './pins.js?v=df178d29d0'; import { createWayLine, createTurnChip } from './wayline.js?v=df178d29d0'; import { taxiLight } from './taxilight.js?v=df178d29d0';
+import * as CLOCK from './clock.js?v=56124d9d59';
+import * as C2 from './char2.js?v=56124d9d59';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=56124d9d59';
+import { createPhone } from './phone.js?v=56124d9d59';
+import { createGuide } from './guide.js?v=56124d9d59'; import * as PIN from './pins.js?v=56124d9d59'; import { createWayLine, createTurnChip } from './wayline.js?v=56124d9d59'; import { taxiLight } from './taxilight.js?v=56124d9d59';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=df178d29d0';
-import { createHair } from './hair.js?v=df178d29d0';
-import { createFaces } from './face.js?v=df178d29d0';
-import { createHome } from './home.js?v=df178d29d0';
-import * as INTERIOR from './interior.js?v=df178d29d0';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=df178d29d0';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=df178d29d0';
-import { STAND, createDealer } from './dealer.js?v=df178d29d0';
-import { createMega } from './mega.js?v=df178d29d0';
-import { createFans } from './fans.js?v=df178d29d0';
-import { createGrad, drawCap } from './grad.js?v=df178d29d0';
-import { createTidy } from './tidy.js?v=df178d29d0'; import { createPets, petClean } from './pets.js?v=df178d29d0'; import { createPetBody } from './petbody.js?v=df178d29d0'; import * as PETWR from './petwear.js?v=df178d29d0'; import { createServicesApp } from './services.js?v=df178d29d0'; import { createCraftApp } from './craft.js?v=df178d29d0';
-import * as BKX from './bankjob.js?v=df178d29d0'; import * as BKY from './bankyard.js?v=df178d29d0'; import * as DCODE from './dresscode.js?v=df178d29d0'; import * as LIFTB from './liftui.js?v=df178d29d0'; import * as RESTOX from './resto.js?v=df178d29d0'; import { createRestoSale } from './restosale.js?v=df178d29d0'; import { createChatRoom } from './chatroom.js?v=df178d29d0'; import { createPeople } from './people.js?v=df178d29d0'; import { createTalk } from './talk.js?v=df178d29d0'; import { createLiveMap } from './livemap.js?v=df178d29d0'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=df178d29d0';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=df178d29d0';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=df178d29d0';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=df178d29d0';
-import * as SHOEB from './shoes.js?v=df178d29d0'; import * as NAILS from './nails.js?v=df178d29d0'; import * as LOOKB from './looks.js?v=df178d29d0'; import { createDress } from './dress.js?v=df178d29d0';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=df178d29d0';
-import { createTailor } from './tailor.js?v=df178d29d0';
-import * as BATHX from './bath.js?v=df178d29d0';
+import { createFootball } from './football.js?v=56124d9d59';
+import { createHair } from './hair.js?v=56124d9d59';
+import { createFaces } from './face.js?v=56124d9d59';
+import { createHome } from './home.js?v=56124d9d59';
+import * as INTERIOR from './interior.js?v=56124d9d59';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=56124d9d59';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=56124d9d59';
+import { STAND, createDealer } from './dealer.js?v=56124d9d59';
+import { createMega } from './mega.js?v=56124d9d59';
+import { createFans } from './fans.js?v=56124d9d59';
+import { createGrad, drawCap } from './grad.js?v=56124d9d59';
+import { createTidy } from './tidy.js?v=56124d9d59'; import { createPets, petClean } from './pets.js?v=56124d9d59'; import { createPetBody } from './petbody.js?v=56124d9d59'; import * as PETWR from './petwear.js?v=56124d9d59'; import { createServicesApp } from './services.js?v=56124d9d59'; import { createCraftApp } from './craft.js?v=56124d9d59';
+import * as BKX from './bankjob.js?v=56124d9d59'; import * as BKY from './bankyard.js?v=56124d9d59'; import * as DCODE from './dresscode.js?v=56124d9d59'; import * as LIFTB from './liftui.js?v=56124d9d59'; import * as RESTOX from './resto.js?v=56124d9d59'; import { createRestoSale } from './restosale.js?v=56124d9d59'; import { createChatRoom } from './chatroom.js?v=56124d9d59'; import { createPeople } from './people.js?v=56124d9d59'; import { createTalk } from './talk.js?v=56124d9d59'; import { createLiveMap } from './livemap.js?v=56124d9d59'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=56124d9d59';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=56124d9d59';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=56124d9d59';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=56124d9d59';
+import * as SHOEB from './shoes.js?v=56124d9d59'; import * as NAILS from './nails.js?v=56124d9d59'; import * as LOOKB from './looks.js?v=56124d9d59'; import { createDress } from './dress.js?v=56124d9d59';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=56124d9d59';
+import { createTailor } from './tailor.js?v=56124d9d59';
+import * as BATHX from './bath.js?v=56124d9d59';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=df178d29d0';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=df178d29d0';
-import { createWorkRooms } from './work.js?v=df178d29d0';
-import { createHomeRooms } from './homes.js?v=df178d29d0';
-import { createLounge, LOUNGE } from './lounge.js?v=df178d29d0';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=df178d29d0';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=df178d29d0';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=df178d29d0';
-import { createDance } from './dance.js?v=df178d29d0';
-import { createSecret } from './secret.js?v=df178d29d0';
-import { createSeller } from './seller.js?v=df178d29d0';
-import { createBag } from './bag.js?v=df178d29d0';
-import { createSkate } from './skatesport.js?v=df178d29d0';
-import { createFarm } from './farm.js?v=df178d29d0';
-import { createCrops } from './farmcrops.js?v=df178d29d0'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=df178d29d0'; import { createFarmBody } from './farmbody.js?v=df178d29d0';
-import { createAnimals } from './animals.js?v=df178d29d0';
-import { createNature } from './nature.js?v=df178d29d0';
-import { createBusiness } from './business.js?v=df178d29d0';
-import { createOnline } from './online.js?v=df178d29d0';
-import { createPolice } from './police.js?v=df178d29d0';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=df178d29d0';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=df178d29d0';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=df178d29d0';
-import { createHomeLife } from './homelife.js?v=df178d29d0';
-import { createShisha } from './shisha.js?v=df178d29d0';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=56124d9d59';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=56124d9d59';
+import { createWorkRooms } from './work.js?v=56124d9d59';
+import { createHomeRooms } from './homes.js?v=56124d9d59';
+import { createLounge, LOUNGE } from './lounge.js?v=56124d9d59';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=56124d9d59';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=56124d9d59';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=56124d9d59';
+import { createDance } from './dance.js?v=56124d9d59';
+import { createSecret } from './secret.js?v=56124d9d59';
+import { createSeller } from './seller.js?v=56124d9d59';
+import { createBag } from './bag.js?v=56124d9d59';
+import { createSkate } from './skatesport.js?v=56124d9d59';
+import { createFarm } from './farm.js?v=56124d9d59';
+import { createCrops } from './farmcrops.js?v=56124d9d59'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=56124d9d59'; import { createFarmBody } from './farmbody.js?v=56124d9d59';
+import { createAnimals } from './animals.js?v=56124d9d59';
+import { createNature } from './nature.js?v=56124d9d59';
+import { createBusiness } from './business.js?v=56124d9d59';
+import { createOnline } from './online.js?v=56124d9d59';
+import { createPolice } from './police.js?v=56124d9d59';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=56124d9d59';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=56124d9d59';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=56124d9d59';
+import { createHomeLife } from './homelife.js?v=56124d9d59';
+import { createShisha } from './shisha.js?v=56124d9d59';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=df178d29d0';
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=df178d29d0';   // the twenty places a new player can start from
-const BUILD='df178d29d0';
-import { createWetBridge } from './wet.js?v=df178d29d0';
-import { createSpeedFx } from './speedfx.js?v=df178d29d0';
-import { createJets } from './jets.js?v=df178d29d0';
+import * as SUITEX from './suiteshop.js?v=56124d9d59';
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=56124d9d59';   // the twenty places a new player can start from
+const BUILD='56124d9d59';
+import { createWetBridge } from './wet.js?v=56124d9d59';
+import { createSpeedFx } from './speedfx.js?v=56124d9d59';
+import { createJets } from './jets.js?v=56124d9d59';
+import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -123,7 +124,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=df178d29d0',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=56124d9d59',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -11288,10 +11289,23 @@ function tripUI(){ const b=$('#menuBody'), T=MENU.trip, el=(t,c,x)=>{ const e=do
   b.append(top,road,el('p','tp-pay',`You pay when you come down. You have ${naira(CASH.n)}.`)); }
 // a lift: the building floor by floor (src/liftui.js)
 const openLift=(title,here,floors)=>openMenu('LIFT',title,[],false,{lift:true,title,here,floors});
-function menuUI(){ const b=$('#menuBody'), LF=!!(MENU.trip&&MENU.trip.lift); $('#menu').classList.toggle('lift',LF); $('#menu').classList.toggle('trip',!!MENU.trip&&!LF); if(LF) return LIFTB.liftUI(b,$('#menu'),MENU.trip,(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }); if(MENU.trip) return tripUI(); b.textContent=''; $('#menuTitle').textContent=MENU.title; $('#menuNote').textContent=MENU.ask?MENU.note:(MENU.note?MENU.note+' · ':'')+'You have '+naira(CASH.n); $('#menuNote').style.cssText=MENU.ask?'font-size:18px;line-height:1.3;color:#fff;font-weight:600':'';
+/* A row you can see: food with its picture and price tag, or a person with the face and what they ask for. Row: { food: key or pic: address or face: [address], name, sub, tag, was, live, stars, btns: [{ t, price, off, act, alt }] } */
+const assetUrl=u=>{ const k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; }, faceUrl=n=>n?assetUrl(`assets/people/face_${n}.jpg`):'';
+const foodHave=k=>BAGX&&BAGX.ready()&&BAGX.state.d.it[k]||0, bagOn=()=>!!(BAGX&&BAGX.ready());
+// one food of a place's list: eat it here (act), or it goes in the bag at the price of the place
+function foodRow(at,k,act,o={}){ const p0=FOOD_AT[at][k], p=o.price!=null?o.price:p0, name=o.name||FOOD[k][0]; return {food:k,name,sub:o.sub||FOOD[k][1],tag:naira(p),btns:[{t:isDrink(k)?'Drink here':'Eat here',price:p,off:!!o.off,act:()=>act(k,name,p)},...(canBag(k)&&bagOn()?[{t:p===p0?'Put in bag':`Bag · ${naira(p0)}`,alt:1,off:CASH.n<p0||BAGX.isFull(),act:()=>BAGX.buy(k,at)}]:[])]}; }
+const foodRows=(at,act,o)=>Object.keys(FOOD_AT[at]).map(k=>foodRow(at,k,act,typeof o==='function'?o(k):o));
+const foodDone=k=>{ const f=FOOD[k]; careEat(f[2]); FIGHT.hp=Math.min(100,FIGHT.hp+f[3]); };
+function menuCard(r,el){ const c=el('article','mc'+(r.face?' who':'')+(r.live?' live':'')), w=el('div','mc-p'), t=el('div','mc-t'); for(const u of r.face||[r.pic||assetUrl(foodPic(r.food))]){ if(!u){ w.append(el('span','mc-no','🙂')); continue; } const i=el('img'); i.alt=''; i.decoding='async'; i.loading='lazy'; i.src=u; i.addEventListener('error',()=>i.remove()); w.append(i); }
+  if(r.tag&&!r.face) w.append(el('b','mc-tag',r.tag)); if(r.face) w.style.setProperty('--n',r.face.length); const n=r.food&&!r.stuff?foodHave(r.food):0; if(n) w.append(el('em','mc-n',`${n} in your bag`)); t.append(el('b',null,r.name)); if(r.stars) t.append(el('i',null,`★ ${r.stars}`)); if(r.live) t.append(el('i','on','Real player · online')); t.append(el('small',null,r.sub||'')); if(r.tag&&r.face) t.append(el('b','mc-tag',r.tag)); c.append(w,t); const a=el('div','mc-a');
+  for(const q of r.btns){ const b=el('button',q.alt?'alt':'',q.t); b.type='button'; b.disabled=!!q.off||(q.price>0&&CASH.n<q.price); b.addEventListener('click',()=>{ if(b.disabled) return; if(q.price>0){ if(CASH.n<q.price) return; addCash(-q.price); cashHUD(); } q.act(); if(MENU.open&&!q.alt) menuUI(); }); a.append(b); } c.append(a); return c; }
+// a row with only a price: the price is a tag, and the button says what you do with the money
+const payWord=n=>{ const s=MENU.title+' | '+n; return /EFCC|POLICE|SEARCH|IMPOUND|PAPERS|GUNS|PRINCIPAL|REGISTRAR|KIDNAP/.test(MENU.title)?'Pay':/RACEWAY/.test(MENU.title)?'Enter':/MECHANIC|\bFix|repair|patch|Engine service/i.test(s)?'Fix it':/SPRAY/.test(s)?'Spray it':/^(Pay|Settle|Roger|Leave|Join|Call|Make your case|Give)\b/i.test(n)?'Pay':/HOTEL|RECEPTION|Book|Suite|\bRoom|Round of|Spa |tour/i.test(s)?'Book':/^Rent|RENT/.test(n)?'Rent':/SCHOOL|WAEC|JAMB|UNIVERSITY|EXAM|CLASS/i.test(s)?'Start':'Buy'; };
+const EMO=/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s+(.+)$/u;   // a name that begins with a little picture: the picture gets its own tile
+function menuUI(){ const b=$('#menuBody'), BX=$('#menu'), top=MENU.drawn===MENU.k?BX.scrollTop:0; MENU.drawn=MENU.k; const LF=!!(MENU.trip&&MENU.trip.lift); BX.classList.toggle('lift',LF); BX.classList.toggle('trip',!!MENU.trip&&!LF); if(MENU.trip){ BX.classList.remove('cards'); if(LF) return LIFTB.liftUI(b,$('#menu'),MENU.trip,(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }); return tripUI(); } const LL=typeof MENU.rows==='function'?MENU.rows():MENU.rows, cards=LL.filter(r=>r.btns).length; BX.classList.toggle('cards',cards>0); BX.classList.toggle('few',cards>0&&cards<3); BX.classList.toggle('three',cards===3); BX.classList.toggle('hirers',LL.some(r=>r.face)); b.textContent=''; $('#menuTitle').textContent=MENU.title; $('#menuNote').textContent=MENU.ask?MENU.note:(MENU.note?MENU.note+' · ':'')+'You have '+naira(CASH.n); $('#menuNote').style.cssText=MENU.ask?'font-size:18px;line-height:1.3;color:#fff;font-weight:600':'';
   const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
-  for(const r of (typeof MENU.rows==='function'?MENU.rows():MENU.rows)){ const row=el('div','sh-row'), t=el('span'); t.append(el('b',null,r.name),el('small',null,r.sub||'')); if(r.css||r.th){ const ic=el('i','sh-ic'+(r.th?' th':'')); if(r.css) ic.style.cssText=r.css; if(r.th){ ic.dataset.th=r.th; if(CST.th[r.th]) ic.style.background=CST.th[r.th]; } row.append(ic); } const lk=r.rank>0&&myRank()<r.rank, btn=el('button','sh-buy'+(lk?' locked':''),lk?`🔒 ${rankName(r.rank)}`:(r.btn||naira(r.price))); btn.type='button';
-    btn.disabled=!lk&&(!!r.off||(r.price>0&&CASH.n<r.price)); btn.addEventListener('click',()=>{ if(lk){ rankGate(r.rank,r.name); return; } if(btn.disabled) return; if(r.price>0){ if(CASH.n<r.price) return; addCash(-r.price); cashHUD(); } r.act(); if(MENU.open) menuUI(); }); row.append(t,btn); b.append(row); } }
+  for(const r of LL){ if(r.btns){ b.append(menuCard(r,el)); continue; } const row=el('div','sh-row'), t=el('span'), em=!r.css&&!r.th&&EMO.exec(r.name); if(em) row.append(el('i','sh-em',em[1])); t.append(el('b',null,em?em[2]:r.name),el('small',null,r.sub||'')); if(r.css||r.th){ const ic=el('i','sh-ic'+(r.th?' th':'')); if(r.css) ic.style.cssText=r.css; if(r.th){ ic.dataset.th=r.th; if(CST.th[r.th]) ic.style.background=CST.th[r.th]; } row.append(ic); } const lk=r.rank>0&&myRank()<r.rank, btn=el('button','sh-buy'+(lk?' locked':''),lk?`🔒 ${rankName(r.rank)}`:(r.btn||(r.price>0?payWord(r.name):'OK'))); btn.type='button';
+    btn.disabled=!lk&&(!!r.off||(r.price>0&&CASH.n<r.price)); btn.addEventListener('click',()=>{ if(lk){ rankGate(r.rank,r.name); return; } if(btn.disabled) return; if(r.price>0){ if(CASH.n<r.price) return; addCash(-r.price); cashHUD(); } r.act(); if(MENU.open) menuUI(); }); if(r.price>0&&!r.btn&&!lk){ const q=el('span','sh-pay'); q.append(el('b','sh-tag',naira(r.price)),btn); row.append(t,q); } else row.append(t,btn); b.append(row); } BX.scrollTop=top; }
 
 /* ---- hotels: the lobby with the receptionist, the lift, the corridor upstairs with numbered doors, and the rooms.
    Book at reception, take the lift to your floor, open your door. The booking lasts a day (saved on this phone). */
@@ -11387,7 +11401,7 @@ function liftGo(R,from,to,label,arrive,ground='L'){
 // what you can do in a room: sleep, change, toilet, bath, TV, sofa, minibar, room service, piano, pool
 function hotelBath(tub){ if(busy) return; burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+(tub?30:10)); lifeSave(); }); toast(mpick(tub?['Bubble bath, hot water. You soak your body well well.','You lie down for the tub. Life good!']:['Hot shower, hotel soap. You fresh like new!','Strong water, hot. Clean towel dey wait.']),3.2); }
 const hotelEase=()=>lifeEase(mpick(['Clean hotel toilet, soft tissue. Correct.','You don ease yourself. Body light.']));
-function hotelBar(){ openMenu('MINIBAR',HOTELS[H.cur].name,[['Bottle of water',3000,'Cold'],['Malt',7200,'Cold'],['Chapman',10800,'The Lagos classic'],['Small stout',12000,'Very cold']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`Cold ${n.toLowerCase()}. E enter body well.`,`You open the ${n.toLowerCase()}. Sweet!`]),2.6); }})).concat([{name:'Call the kitchen',sub:'Room service, 24 hours',price:0,btn:'Call',act:()=>{ closeMenu(); setTimeout(roomService,150); }}])); }
+function hotelBar(){ openMenu('MINIBAR',HOTELS[H.cur].name,()=>foodRows('minibar',(k,n)=>{ closeMenu(); foodDone(k); toast(mpick([`Cold ${n.toLowerCase()}. E enter body well.`,`You open the ${n.toLowerCase()}. Sweet!`]),2.6); }).concat([{name:'Call the kitchen',sub:'Room service, 24 hours',price:0,btn:'Call',act:()=>{ closeMenu(); setTimeout(roomService,150); }}])); }
 function setupHotRoom(R,t){ const M=R.marks; R.spots.length=0; R.spot(M.exit,'Go out to the corridor',()=>goFloor(t.f,STAY?STAY.n:1),1.1);
   R.spot(M.bed,'Sleep',()=>{ fadeSwap(()=>{ FIGHT.hp=100; careSleep(0); }); toast(mpick(['You sleep well well. Your body don strong again.','Sweet sleep in a soft bed. Health full.']),3.2); },1.3);
   R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.0); R.spot(M.toilet,()=>LIFE.ease<.15?'Toilet (you no need am now)':'Use the toilet',hotelEase,.75);
@@ -11424,7 +11438,7 @@ function loungeServe(R,dt,B){ const b=LG.bar; if(!b) return; const r=b.f.root, p
   else if(b.job){ const J=b.job; J.t+=dt; if(J.s===0&&J.t>1.6){ J.s=1; J.t=0; } else if(J.s===1&&J.t>.35){ b.job=null; const g=loungeKit().drink(J.c); g.position.set(B.x-.28,1.085,J.z); R.scene.add(g); (b.cups||(b.cups=[])).push(g); if(b.cups.length>4) R.scene.remove(b.cups.shift()); FIGHT.hp=Math.min(100,FIGHT.hp+(J.hp||4)); if(J.eat) careEat(J.eat); toast(J.say,3); } }
   if(!b.A[act]) act='idle'; b.now=act; for(const k in b.A){ const a=b.A[k]; if(a) a.setEffectiveWeight(a.getEffectiveWeight()+((k===act?1:0)-a.getEffectiveWeight())*Math.min(1,dt*8)); } r.rotation.y=lerpA(r.rotation.y,face,Math.min(1,dt*7)); }
 function loungeBar(){ if(LG.bar&&LG.bar.job){ toast('Barman: "One minute, e dey come!"',2); return; }
-  openMenu('LOUNGE BAR','The barman dey wait for you',[['Bottle water','Very cold','#cfe6ee',1500],['Malt','Cold, in a glass','#4a2413',3000],['Chapman','Sweet, cold, with cucumber','#e0503a',12500],['Cold beer','Straight from the tap','#ffb14a',10000],['Zobo with ginger','House special','#8a1238',7500],['Palm wine','Fresh this morning','#f0ead8',9000],['Red wine','From the wine wall','#5a1022',30000],['Pepper soup','Goat meat, hot hot','#b8481c',25000,.4]].map(([n,sub,c,p,eat])=>({name:n,sub,price:p,act:()=>{ closeMenu(); const z=clamp(player.z,LOUNGE.bar.z0+.5,LOUNGE.bar.z1-.9), say=mpick([`Barman: "Your ${n.toLowerCase()}. Enjoy!"`,`Barman: "${n} for ${gbName()}!" E enter body well.`]); if(LG.bar){ LG.bar.job={s:0,t:0,z,c,eat,say,hp:eat?8:4}; toast(`Barman: "${n}? Coming right up."`,2.2); } else { if(eat) careEat(eat); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(say,3); } }}))); }
+  openMenu('LOUNGE BAR','The barman dey wait for you',()=>foodRows('lounge',(k,n)=>{ const c={bottle:'#cfe6ee',malt:'#4a2413',chapman:'#e0503a',beer:'#ffb14a',zobo:'#8a1238',palmwine:'#f0ead8',redwine:'#5a1022',peppersoup:'#b8481c'}[k], eat=k==='peppersoup'?.4:0; closeMenu(); const z=clamp(player.z,LOUNGE.bar.z0+.5,LOUNGE.bar.z1-.9), say=mpick([`Barman: "Your ${n.toLowerCase()}. Enjoy!"`,`Barman: "${n} for ${gbName()}!" E enter body well.`]); if(LG.bar){ LG.bar.job={s:0,t:0,z,c,eat,say,hp:eat?8:4}; toast(`Barman: "${n}? Coming right up."`,2.2); } else { if(eat) careEat(eat); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(say,3); } })); }
 
 /* ---- night clubs: gate fee at the door, the bar, the DJ and the dance floor */
 const CLUB={fee:500000,paid:-1,cur:0,danceI:0};
@@ -11440,8 +11454,7 @@ function setupClub(R){ R.isClub=true; fillRoom(R); if(CLUB.cur&&/owambe/i.test(C
     for(let i=1;i<=6;i+=2){ const m=M['seat_'+i]; if(m) folk(R.scene,i===3?'lady_black':'suit_lady',m,['f_talk','idle_suit','text'],R.folk); } };
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(CLUB.cur.door),1.8);
-  R.spot(M.bar,'Buy a drink',()=>openMenu('THE BAR','Cold drinks',[['Chapman',7500],['Chilled beer',6000],['Palm wine',4000],['Zobo',2500],['Bottle of champagne',175000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'For the whole table. Big man!':'Cold one',price:p,
-    act:()=>{ closeMenu(); toast(n==='Bottle of champagne'?'"Oya, pop am!" Everybody dey hail you!':mpick([`Cold ${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); }}))),1.6);
+  R.spot(M.bar,'Buy a drink',()=>openMenu('THE BAR','Cold drinks',()=>foodRows('bar',(k,n)=>{ closeMenu(); foodDone(k); toast(k==='champagne'?'"Oya, pop am!" Everybody dey hail you!':mpick([`Cold ${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); })),1.6);
   if(M.dj) R.spot(M.dj,'Request a song',()=>toast(mpick(['DJ: "Your song dey come next!"','DJ: "Make I play Afrobeats? E don set!"','DJ: "Shout out to the big boss for the house!"']),3),2.2);
   const dc=['dance_1','dance_2','dance_3','dance_4'].map(k=>M[k]).filter(Boolean); if(dc.length){ const x=dc.reduce((a,m)=>a+m.x,0)/dc.length, z=dc.reduce((a,m)=>a+m.z,0)/dc.length; R.spot({x,z},'Dance',clubDance,3.2); }
   const hues=R.lights.map((L,i)=>i/R.lights.length); let T=0;
@@ -11503,8 +11516,8 @@ function clubSmoke(price){ if(HL.act) return; const h=SHX().here().filter(h=>shF
   const go=()=>{ if(shSit(h)){ addCash(-price); cashHUD(); } }, F=SHX().FLAV; openMenu('SHISHA','Adults only (18+)',F.map((f,i)=>({name:f[0],sub:i?'Coloured smoke':'Clean white smoke',btn:naira(price),act:()=>{ closeMenu(); h.flav=i; go(); }}))); }
 const restLike=(o,tpl)=>{ const T=new Map(), m=new Map(); tpl.traverse(b=>{ if(b.isBone) T.set(b.name,b); }); o.traverse(b=>{ const t=b.isBone&&T.get(b.name); if(t) m.set(b,[t.position.clone(),t.quaternion.clone()]); }); return m; };   // a copy's rest pose, from the body it was made of
 function npcSmoke(f,dt){ if(!f||!f.hub||!f.root.parent) return; if(!f.sm||f.sm.dead) f.sm=SHX().smoker({inner:f.inner,rest:f.rest||(f.rest=restLike(f.inner,f.C.tpl)),root:f.root,hub:f.hub,seed:f.hub.x}); f.sm.post(dt); }
-function gbBar(){ openMenu('GBEDU BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',21000],['Zobo cocktail',36000],['Palm wine calabash',30000],['Glass of champagne',108000]].map(([n,p])=>({name:n,sub:'At the bar',price:p,act:()=>{ closeMenu(); FIGHT.hp=Math.min(100,FIGHT.hp+4); toast(mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),2.6); }}))); }
-function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',[['Suya with onions',350000,.35],['Peppered gizzard',400000,.35],['Asun and puff-puff',600000,.6]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey! Sweet well well.`,2.6); }}))); }
+function gbBar(){ openMenu('GBEDU BAR','Cold drinks, loud music',()=>foodRows('gbedu',(k,n)=>{ closeMenu(); foodDone(k); toast(mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),2.6); })); }
+function gbChop(){ openMenu('SMALL CHOPS','Hot from the grill',()=>foodRows('chops',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Pepper dey! Sweet well well.`,2.6); })); }
 function gbSong(o={}){ const who=o.who||'DJ', price=o.price||50000; if(!SND){ toast(who+': "Turn on your sound first!"',2.4); return; } const L=SND.songsOf(o.list||['afrobeats','amapiano','street']); if(!L.length){ toast(who+': "My list never load. Try again small time."',2.4); return; }
   openMenu(o.title||'DJ BOOTH',o.note||'Pay the DJ and he plays your song now',L.slice(0,14).map(n=>{ const I=SND.songInfo(n)||{}; return {name:I.title||n,sub:I.artist||'',price,act:()=>{ closeMenu(); MUS.last[1]=n; MUS.c1='in'; SND.song(1,n,{gain:.95,lp:18000,onEnd:()=>{ MUS.c1='next'; }}); if(!o.who&&SND.has('dj_scratch')) SND.play('dj_scratch',{b:'music',gain:.6}); if(!o.who) GB.show.say(I.title||'GBEDU',8); toast(`${who}: "This one na for ${gbName()}!"`,3); }}; })); }
 function gbDance(){ clubDance(); if(++GB.danced===3){ GB.show.say(gbName()+' DEY DANCE',8); toast(`MC: "Una see ${gbName()}? Clear road!"`,3); } }
@@ -11776,8 +11789,7 @@ function setupEkoRoom(R,t){ if(R.ready) return; R.ready=true; const M=R.marks; R
   if(M.dine) R.spot(M.dine,'Order room service',roomService,1.5);
   else if(M.desk) R.spot(M.desk,'Order room service',roomService,1.4);
   R.spot(M.window,'Look out the window',()=>toast(t.f===1?'The drive, the fountain and the gate below. Lagos traffic far away.':'High up: palm trees, the gate and the city lights.',3),1.6); }
-function roomService(){ openMenu('ROOM SERVICE','Eko Grand kitchen · 24 hours',[['Jollof rice and grilled chicken',720000,'Party jollof, smoky'],['Pepper soup (goat meat)',600000,'Hot, with agidi'],['Pounded yam and egusi',680000,'With assorted meat'],['Club sandwich and chips',480000,'Continental'],['Bottle of champagne',6800000,'On ice, two glasses']].map(([n,p,sub])=>({name:n,sub,price:p,
-  act:()=>{ closeMenu(); fadeSwap(()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+25); }); toast(mpick([`The waiter bring ${n.toLowerCase()} on a silver tray. Enjoy!`,`Knock knock: room service! ${n}.`]),3); }}))); }
+function roomService(){ openMenu('ROOM SERVICE','Eko Grand kitchen · 24 hours',()=>foodRows('room',(k,n)=>{ closeMenu(); fadeSwap(()=>{ foodDone(k); }); toast(mpick([`The waiter bring ${n.toLowerCase()} on a silver tray. Enjoy!`,`Knock knock: room service! ${n}.`]),3); })); }
 
 // ---- The Cellar: wine bar off the lobby
 async function enterCellar(){ if(busy) return; if(!rankGate(3,'The Cellar')) return; ekoDrop('int_eko_cellar'); const R=await intGet('int_eko_cellar','Opening The Cellar…'); if(!R) return; setupCellar(R); R.label='The Cellar · Eko Grand Hotel'; goRoom(R,'spawn','The Cellar. Fine wine and soft music.'); }
@@ -11788,8 +11800,7 @@ function setupCellar(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=
   R.spot(M.exit,'Back to the lobby',()=>enterEko('wine'),1.3);
   for(const k of ['bar','bar_2']) R.spot(M[k],'Order a drink',cellarMenu,1.6);
   R.spot(M.wine,'Look at the wine collection',()=>toast(mpick(['Bottles from France, Spain and South Africa. Some na ₦2 million!','The sommelier say: "This one na 1998. Very good year."']),3),1.8); }
-function cellarMenu(){ openMenu('THE CELLAR · WINE BAR','Eko Grand Hotel',[['Glass of red wine',480000,'Bordeaux, smooth'],['Glass of white wine',440000,'Chilled, from the Cape'],['Chapman',280000,'The Lagos classic'],['Fresh palm wine',200000,'Tapped this morning'],['Bottle of vintage red',12000000,'For the table'],['Suya platter',560000,'Spicy beef, onions, pepper']].map(([n,p,sub])=>({name:n,sub,price:p,
-  act:()=>{ closeMenu(); toast(p>=100000?'The sommelier open am with style. Everybody dey look your table!':mpick([`${n}. E sweet well well.`,`${n} don land. Cheers!`]),3); }}))); }
+function cellarMenu(){ openMenu('THE CELLAR · WINE BAR','Eko Grand Hotel',()=>foodRows('cellar',(k,n)=>{ closeMenu(); foodDone(k); toast('The sommelier open am with style. Everybody dey look your table!',3); })); }
 
 // ---- VELVET: the hotel's dance club (hotel guests go in free)
 async function enterVelvet(){ if(busy) return; if(!rankGate(4,'VELVET')) return; const free=STAY&&STAY.h===EKO.i; if(!free&&CLUB.paid!=='velvet'&&CASH.n<EKO.fee){ toast(`Bouncer: "VELVET na ${naira(EKO.fee)} at the door. Hotel guests enter free."`,3); return; }
@@ -11803,8 +11814,7 @@ function setupVelvet(R){ R.isClub=true; fillRoom(R); if(R.ready) return; R.ready
     for(const k of ['vip_1','vip_2']) if(M[k]) folk(R.scene,k==='vip_1'?'suit_lady':'baba',M[k],['f_talk','talk','idle_suit'],R.folk); };
   fillRoom(R);
   R.spot(M.exit,'Back to the lobby',()=>enterEko('club'),1.3);
-  R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',[['Chapman',24000],['Chilled beer',20000],['Cocktail',48000],['Bottle of champagne',960000]].map(([n,p])=>({name:n,sub:n==='Bottle of champagne'?'With sparklers. Everybody go know!':'Cold one',price:p,
-    act:()=>{ closeMenu(); toast(n==='Bottle of champagne'?'Sparklers, bottle girls, the DJ shout your name. Big boss!':mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); }}))),1.6);
+  R.spot(M.bar,'Buy a drink',()=>openMenu('VELVET · BAR','Cold drinks, loud music',()=>foodRows('velvet',(k,n)=>{ closeMenu(); foodDone(k); toast(k==='champagne'?'Sparklers, bottle girls, the DJ shout your name. Big boss!':mpick([`${n}. E enter body well.`,`${n} don land. Enjoy!`]),3); })),1.6);
   const vs=velvetShisha(R);
   if(M.dj) R.spot({x:M.dj.x,z:M.dj.z+2.4},'Request a song',()=>toast(mpick(['DJ: "Your song dey come next!"','DJ: "Shout out to the big boss for VIP!"','DJ: "Make I play amapiano? E don set!"']),3),2.2);
   if(M.vip) R.spot(M.vip,'Book the VIP section (₦50,000,000)',()=>{ if(CASH.n<50000000){ toast('Bouncer: "VIP na ₦50,000,000. Come back when you ready."',3); return; } addCash(-50000000); cashHUD(); toast('VIP section na your own tonight. Bottles dey come!',3.5); },1.8);
@@ -12067,7 +12077,7 @@ DOORS.push({x:GRA_DOOR.naijahome.x,z:GRA_DOOR.naijahome.z,r:2.2,label:'Enter NAI
 // roadside mechanics, one by each filling station: the same boys, the same work
 const MECH_NEAR=[]; for(const a of AREAS) if(a.k==='fuel'){ let x=0,z=0; for(const p of a.pts){ x+=p[0]; z+=p[1]; } MECH_NEAR.push([x/a.pts.length,z/a.pts.length]); }   // (the yards themselves: streetBuild)
 DOORS.push({x:EKO.back.x,z:EKO.back.z,r:2,label:'Go into the hotel lobby',act:()=>enterEko('pool')});
-{ const m=gp('hotel',28,-61.6); DOORS.push({x:m.x,z:m.z,r:2.2,label:'Pool bar · buy a drink',act:()=>openMenu('POOL BAR · EKO GRAND','Cold drinks by the water',[['Chapman',24000,'With ice and cucumber'],['Coconut water',16000,'Fresh from the tree'],['Cocktail',48000,'Pina colada'],['Chilled beer',20000,'Very cold'],['Club sandwich',48000,'With chips']].map(([n,p,sub])=>({name:n,sub,price:p,act:()=>{ closeMenu(); toast(mpick([`${n} by the pool. Soft life!`,`${n}. The sun, the water, the music. Enjoy!`]),3); }})))}); }
+{ const m=gp('hotel',28,-61.6); DOORS.push({x:m.x,z:m.z,r:2.2,label:'Pool bar · buy a drink',act:()=>openMenu('POOL BAR · EKO GRAND','Cold drinks by the water',()=>foodRows('pool',(k,n)=>{ closeMenu(); foodDone(k); toast(mpick([`${n} by the pool. Soft life!`,`${n}. The sun, the water, the music. Enjoy!`]),3); }))}); }
 { const dive=(lx,lz)=>()=>{ const w=gp('hotel',lx,lz); fadeSwap(()=>{ player.x=w.x; player.z=w.z; player.y=-1.2; }); };   // in you go: then swim about (move to swim, stop to float)
   const m=gp('hotel',-4,-36.6); DOORS.push({x:m.x,z:m.z,r:2.6,label:'Jump into the pool',act:dive(-4,-48)});
   const m2=gp('hotel',-95,13.6); DOORS.push({x:m2.x,z:m2.z,r:3,label:'Jump into the long pool',act:dive(-95,21)});
@@ -12432,7 +12442,7 @@ function boxArms(dt){ if(!BOXC.st||!hero||mode!=='walk') return; if(BOXC.b!==her
   for(const [n,s] of [['Left',-1],['Right',1]]){ const a=b(new RegExp(n+'Arm$'),n[0].toLowerCase()+'u'), l=b(new RegExp(n+'ForeArm$'),n[0].toLowerCase()+'l'), q=b(new RegExp(n+'Hand$'),n[0].toLowerCase()+'h'); if(!a||!l||!q) continue;
     const S=a.getWorldPosition(_cv()), G=H.clone().addScaledVector(r,s*.315).addScaledVector(u,.13).addScaledVector(f,-.05), h0=q.getWorldPosition(_cv()); G.lerpVectors(h0,G,w); ik2(a,l,q,G,S.clone().addScaledVector(r,s*.9).addScaledVector(u,-.4).addScaledVector(f,-.25)); } }
 // selling food in the restaurant (src/restosale.js; the server runs the customers and the money: server/src/resto.js)
-var RSALE=createRestoSale({ C2, DISHES, naira, toast, openMenu, closeMenu, menuOpen:()=>MENU.open&&/^(RESTAURANT BUSINESS|COOK FOR CUSTOMERS|YOUR WORKERS|FOOD MENU)$/.test(MENU.title), redraw:()=>menuUI(), player, lerpA, room:()=>ROOM, lite:Q.npc<14, cash:()=>CASH.n,
+var RSALE=createRestoSale({ face:faceUrl, C2, DISHES, naira, toast, openMenu, closeMenu, menuOpen:()=>MENU.open&&/^(RESTAURANT BUSINESS|COOK FOR CUSTOMERS|YOUR WORKERS|FOOD MENU)$/.test(MENU.title), redraw:()=>menuUI(), player, lerpA, room:()=>ROOM, lite:Q.npc<14, cash:()=>CASH.n,
   here:()=>mode==='interior'&&HOMEX?HOMEX.here():null, arranging:()=>!!(HOMEX&&HOMEX.active()), seats:I=>HOMEX.seatsAt(I), saved:()=>lifeSave(true), acting:()=>!!HL.act, act:()=>HL.act&&!HL.act.leaving&&HL.act.seq!=='out'?HL.act:null, cookAct:s=>doAct(s), eat:(k,at,T)=>restoEat(k,at,T), me:()=>ON?ON.myName:'', bodyOf:n=>ON&&ON.bodyOf?ON.bodyOf(n):null,
   send:o=>!!(ON&&ON.signedIn&&ON.send(o)), signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, casts:()=>PEOPLE.casts, town:()=>townCasts(), castSit:id=>castSit(id),
   townAll:()=>Object.keys(CAST).filter(k=>!CAST[k].cop&&k!=='schoolboy').sort(),
@@ -12654,7 +12664,7 @@ function setupCbnCanteen(R){ fillRoom(R); if(R.ready) return; R.ready=true; cons
   R.fill=R=>{ const off=cbnOffice(), any=townCasts(), n=off.length; const w=any.find(i=>PEOPLE.casts[i].f)||any[0]; for(const k of ['cook','cook_2']) folk(R.scene,PEOPLE.casts.mama&&k==='cook'?'mama':w,M[k],['talk','f_talk','idle_1'],R.folk);
     if(n) for(let i=0,q=0;i<32;i+=3){ if(i===6) continue; workSit(R,off[(q++*3+2)%n],M['seat_'+i],false,['office','suit']); } if(n) cbnWalker(R,off[3%n],[[-7,.8,6],[-6.2,-2.3],[.4,-2.3,8],[4,-2.3,3],[-6.2,-2.3]]); };
   fillRoom(R); cbnLifts(R,4); cbnFloorSign(R,'4TH FLOOR · CANTEEN');
-  R.spot(M.serve,()=>LIFE.eat<.12?'Canteen (your belly full)':'Buy food',()=>openMenu('STAFF CANTEEN',cbnStaff()?'Staff price: half':'Visitors welcome',()=>[['Jollof rice and chicken',7200,.9,18],['Pounded yam and egusi',8400,1,22],['Fried rice and plantain',6600,.85,16],['Beans and dodo',4200,.75,14],['Meat pie and Malt',3600,.4,8]].map(([name,p,e,h])=>({name,sub:LIFE.eat<.12?'Your belly full':'Hot, from the tray',price:cbnStaff()?p/2:p,off:LIFE.eat<.12,act(){ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${name}. Belle don full! Back to work.`,3); }}))),1.5);
+  R.spot(M.serve,()=>LIFE.eat<.12?'Canteen (your belly full)':'Buy food',()=>openMenu('STAFF CANTEEN',cbnStaff()?'Staff price: half':'Visitors welcome',()=>foodRows('cbn',(k,name)=>{ closeMenu(); fadeSwap(()=>{ foodDone(k); lifeSave(true); }); toast(`${name}. Belle don full! Back to work.`,3); },k=>({price:FOOD_AT.cbn[k]/(cbnStaff()?2:1),off:LIFE.eat<.12,...(LIFE.eat<.12?{sub:'Your belly full. Carry am for later'}:{})}))),1.5);
   R.spot(M.water,'Drink water',()=>{ FIGHT.hp=Math.min(100,FIGHT.hp+4); toast('Cold water. Correct.',2); },1);
   { const m=M.seat_6; if(m) R.spot(m,'Sit down',()=>{ if(HL.act) return; homeStart({kind:'sit',x:m.x,z:m.z,y:.46,yaw:m.yaw,at:{x:player.x,z:player.z}}); },1.0); }
   setSign(R.signs.sign_canteen,'STAFF CANTEEN','#174a33','#e9d9a4'); setSign(R.signs.sign_menu,"TODAY'S FOOD\nJollof and chicken\nPounded yam, egusi\nFried rice, plantain\nBeans and dodo",'#1d1712','#f3e3c3');
@@ -13491,7 +13501,8 @@ const MAMAPUT=[];
 for(const C of CAMPS){ const b=C.market?null:C.buy||C.door; if(!b) continue; for(const [dx,dz] of [[3.4,1],[-3.4,1],[2.5,-3],[-2.5,-3],[4.5,0]]){ const x=b.x+dx, z=b.z+dz; if(onLand(x,z,.4)&&!resolveCircle({x,z},.5)&&!roadAt(x,z,.6)&&!DOORS.some(d=>Math.hypot(d.x-x,d.z-z)<1.8)){ MAMAPUT.push({x,z,id:'mama_'+(CAMPS.indexOf(C)+1)}); break; } } }
 for(const m of MAMAPUT){ m.ry=Math.atan2(m.x-(LIFEC?LIFEC.tent.x:m.x+1),m.z-(LIFEC?LIFEC.tent.z:m.z)); { const free=r=>{ let n=0; for(const f of [.9,1.5,2.1]) for(const u of [-.6,0,.6,1.4]){ const x=m.x+Math.sin(r)*f+Math.cos(r)*u, z=m.z+Math.cos(r)*f-Math.sin(r)*u; if(!resolveCircle({x,z},.25)&&!roadAt(x,z,.1)) n++; } return n; }; m.ry=[0,Math.PI,Math.PI/2,-Math.PI/2].map(d=>m.ry+d).reduce((a,b)=>free(b)>free(a)+1?b:a); }   // never with her face to a wall (a toilet stands in front of two of them) lifeSpot('mama',{x:m.x,z:m.z,ry:m.ry},['talk','idle_2','idle_1']);
   DOORS.push({x:m.x,z:m.z,r:1.9,label:()=>BIZ&&BIZ.jointWord(m.id)||'Mama Put · rice and beans · ₦1,000',act:()=>{ if(!(BIZ&&BIZ.jointOpen(m.id))) mamaPut(); }}); PLACES.push({name:'Mama Put',sub:'Rice and beans · ₦1,000 · by the camp',kind:'food',x:m.x,z:m.z}); }
-function mamaPut(){ if(BAGX&&BAGX.ready()) return openMenu('MAMA PUT','"Chop here, or carry am go?"',()=>[{name:'Rice, beans and dodo',sub:'Eat it here',btn:naira(1000),act:()=>{ closeMenu(); mamaEat(); }},...BAGX.foodRows()]); mamaEat(); }
+function mamaPut(){ if(BAGX&&BAGX.ready()) return openMenu('MAMA PUT','"Chop here, or carry am go?"',()=>[{food:'ricebeans',name:'Rice, beans and dodo',sub:FOOD.ricebeans[1],tag:naira(1000),btns:[{t:'Eat here',act:()=>{ closeMenu(); mamaEat(); }}]},...sideFood('mama')]); mamaEat(); }
+const sideFood=at=>foodRows(at,(k,n)=>{ closeMenu(); foodDone(k); toast(isDrink(k)?`Cold ${n.toLowerCase()}! E sweet die.`:`${n}. E sweet well well!`,2.2); if(!isDrink(k)) belly(.15); });
 function mamaEat(){ if(LIFE.eat<.15){ toast('Mama Put: "You never hungry. Come back later, my customer!"',2.6); return; } if(CASH.n<1000){ toast('Mama Put: "No money, no food o! Go church or mosque, dem dey share. Or beg for bus stop."',4); return; }
   addCash(-1000); cashHUD(); fadeSwap(()=>{ careEat(.7); FIGHT.hp=Math.min(100,FIGHT.hp+15); });
   toast(mpick(['Rice and beans with plenty pepper and one meat. "Thank you, my customer!"','Mama Put serve you correct rice, beans and dodo. Belle don full!']),3.4); belly(.3); }
@@ -13502,8 +13513,7 @@ if(CANT){ const ob=(x0,x1,z0,z1,h)=>{ const p=CANT.at((x0+x1)/2,(z0+z1)/2); addO
   const c=CANT.at(0,3.2); PLACES.push({name:'Mama Chichi canteen',sub:'Food and cold drinks · Oja Market',kind:'food',x:c.x,z:c.z}); MAMAPUT.push({x:c.x,z:c.z}); lifeSpot('mama',{...CANT.at(.35,-1.25),ry:CANT.ry},['talk','idle_2','idle_1']);
   DOORS.push({x:c.x,z:c.z,r:2.1,label:()=>CB.act?(CB.act.eat?`Eating… ${Math.round(CB.act.eat*100)}%`:''):BIZ&&BIZ.jointWord('canteen_1')||'Mama Chichi canteen · buy food and eat',act:cantMenu}); }
 function cantMenu(){ if(busy||CB.act) return; if(SMELL()){ toast('Mama Chichi: "Ah ah! This smell go pursue my customers! Go baff first, bathroom dey opposite."',3.6); return; } if(BIZ&&BIZ.jointOpen('canteen_1')) return; if(ENV.hour<6||ENV.hour>=21.5){ toast('Mama Chichi: "Food don finish for today. Come tomorrow morning."',2.6); return; }
-  openMenu('MAMA CHICHI CANTEEN','"Welcome, my customer! Wetin you go chop?"',()=>[...CANT_MENU.map(([name,sub,price,k,hp,col])=>({name,sub,price,act:()=>{ closeMenu(); cantEat(name,k,hp,col); }})),...cantDrinks()]); }
-function cantDrinks(){ return [{name:'Cold zobo',sub:'With ice block',price:1000,act:()=>{ closeMenu(); careEat(.12); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast('Cold zobo! E sweet die.',2); }},{name:'Pure water',sub:'One sachet',price:500,act:()=>{ closeMenu(); careEat(.04); FIGHT.hp=Math.min(100,FIGHT.hp+3); toast('Water don cool your body.',1.8); }},...(BAGX?BAGX.foodRows():[])]; }
+  openMenu('MAMA CHICHI CANTEEN','"Welcome, my customer! Wetin you go chop?"',()=>[...CANT_MENU.map(([name,sub,p,k,hp,col],i)=>({food:['jolchick','ricebeans','amala','eba','peppersoup'][i],name,sub,tag:naira(p),btns:[{t:'Eat here',price:p,act:()=>{ closeMenu(); cantEat(name,k,hp,col); }}]})),...sideFood('canteen')]); }
 function cantPlate(col){ if(!CANT.plate){ const S=(g,c,r=.6,m=0)=>{ const o=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m})); o.layers.set(1); o.castShadow=true; return o; }, g=new THREE.Group(), pl=S(new THREE.CylinderGeometry(.14,.10,.026,26),0xf2eee4,.3), heap=S(new THREE.IcosahedronGeometry(.1,3),0xffffff,.85), meat=S(new THREE.IcosahedronGeometry(.036,1),0x5a2a12,.55), dodo=[0,1,2].map(i=>{ const d=S(new THREE.CylinderGeometry(.019,.019,.01,10),0xd9902c,.5); d.position.set(-.075+i*.012,.026+i*.006,.045-i*.03); d.rotation.z=.3; return d; });
     { const P=heap.geometry.attributes.position; for(let i=0;i<P.count;i++){ const k=1+(Math.sin(P.getX(i)*160)*Math.cos(P.getZ(i)*190)+Math.sin(P.getY(i)*220))*.035; P.setXYZ(i,P.getX(i)*k,Math.max(0,P.getY(i))*.5*k,P.getZ(i)*k); } heap.geometry.computeVertexNormals(); } heap.position.y=.012; meat.position.set(.055,.045,.02); meat.scale.set(1.5,.8,1); g.add(pl,heap,meat,...dodo);
     const sp=new THREE.Group(), st=S(new THREE.CylinderGeometry(.004,.004,.13,6),0xc9ccd0,.25,.9), bw=S(new THREE.SphereGeometry(.02,10,8),0xc9ccd0,.25,.9); st.rotation.x=Math.PI/2; bw.scale.set(1,.35,1.4); bw.position.z=.08; sp.add(st,bw); CANT.plate={g,heap,meat,dodo,sp}; scene.add(g); } CANT.plate.heap.material.color.setHex(col); return CANT.plate; }
@@ -13629,15 +13639,15 @@ addEventListener('pointerdown',e=>{ if(CARE_CARD.open&&performance.now()-CARE_CA
 const STN={t:-1,s:null};
 function stallNear(){ if(mode!=='walk') return null; if(T0-STN.t<.2&&T0>=STN.t) return STN.s; STN.t=T0; STN.s=null; if(ENV.hour<6||ENV.hour>21.5) return null; let bd=2.1; for(const st of STALLS){ const dx=st.x-player.x, dz=st.z-player.z; if(Math.abs(dx)>2.1||Math.abs(dz)>2.1) continue; const d=Math.hypot(dx,dz); if(d<bd){ bd=d; STN.s=st; } } return STN.s; }
 const hasKitchen=()=>(homeNow()!=='tent'&&!(homeNow()==='room'&&curLet()&&!curLet().T.kitchen))||LIFE.est.length>0||LIFE.estAll.length>0;
-function foodMarket(st){ const hot=[['Plate of rice and stew',1500,.7,20],['Amala, ewedu and goat meat',2400,1,35],['Roasted corn and coconut',600,.3,5]];
-  openMenu(st.m.name.toUpperCase(),hasKitchen()?'Seller: "Customer, buy market! My boy go carry am go your kitchen."':'You no get kitchen yet, so buy food wey dem don cook.',()=>{ const k=hasKitchen(), A=FOODS.map(([id,n,sub,p])=>{ const have=LIFE.pan[id]||0; return {name:n,sub:!k?'You need a room or a house to cook':have?`${sub} · ${have} for your kitchen`:sub,price:p,off:!k||have>=20,act:()=>{ LIFE.pan[id]=have+1; lifeSave(); burst(.08,700,.12,5); if(!STN.told){ STN.told=true; toast('The foodstuff don go your kitchen. Go house, stand by the cooker and cook.',3.8); } }}; }),
-      B=hot.map(([n,p,e,h])=>({name:n,sub:LIFE.eat<.12?'Your belly full':'Cooked, hot. You chop am here.',price:p,off:LIFE.eat<.12,act:()=>{ closeMenu(); fadeSwap(()=>{ careEat(e); FIGHT.hp=Math.min(100,FIGHT.hp+h); lifeSave(true); }); toast(`${n}. Belle sweet you!`,3); belly(.15); }}));
+function foodMarket(st){
+  openMenu(st.m.name.toUpperCase(),hasKitchen()?'Seller: "Customer, buy market! My boy go carry am go your kitchen."':'You no get kitchen yet, so buy food wey dem don cook.',()=>{ const k=hasKitchen(), A=FOODS.map(([id,n,sub,p])=>{ const have=LIFE.pan[id]||0; return {food:'r_'+id,stuff:1,name:n,sub:!k?'You need a room or a house to cook':have?`${sub} · ${have} for your kitchen`:sub,tag:naira(p),btns:[{t:!k?'No kitchen':have>=20?'Kitchen full':'Buy',price:p,off:!k||have>=20,act:()=>{ LIFE.pan[id]=have+1; lifeSave(); burst(.08,700,.12,5); if(!STN.told){ STN.told=true; toast('The foodstuff don go your kitchen. Go house, stand by the cooker and cook.',3.8); } }}]}; }),
+      B=foodRows('market',(k,n)=>{ closeMenu(); fadeSwap(()=>{ foodDone(k); lifeSave(true); }); toast(`${n}. Belle sweet you!`,3); belly(.15); },LIFE.eat<.12?{off:true,sub:'Your belly full. Carry am for later'}:{});
     return k?[...A,...B]:[...B,...A]; }); }
 // what your kitchen can make: go(dish) starts the cooking
 const canCook=k=>DISHES[k].need.every(n=>(LIFE.pan[n]||0)>0), foodName=id=>FOODS.find(f=>f[0]===id)[1];
 function cookUse(k){ for(const n of DISHES[k].need){ LIFE.pan[n]=Math.max(0,(LIFE.pan[n]||0)-1); if(!LIFE.pan[n]) delete LIFE.pan[n]; } lifeSave(true); }
 function cookMenu(go){ const L=Object.keys(DISHES).sort((a,b)=>canCook(b)-canCook(a)), any=L.some(canCook), h=FOODS.filter(([id])=>LIFE.pan[id]).map(([id,n])=>`${n} ${LIFE.pan[id]}`).join(', ');
-  openMenu('YOUR KITCHEN',any?`You get: ${h}`:h?`You get ${h}. Buy the rest for market`:'Your kitchen empty. Go market, buy foodstuff',L.map(k=>{ const D=DISHES[k], ok=canCook(k); return {name:D.n,sub:D.need.map(n=>(LIFE.pan[n]?'✓ ':'✗ ')+foodName(n)).join('   '),btn:ok?'Cook':'Missing',off:!ok,act:()=>{ closeMenu(); go(k); }}; })); }
+  openMenu('YOUR KITCHEN',any?`You get: ${h}`:h?`You get ${h}. Buy the rest for market`:'Your kitchen empty. Go market, buy foodstuff',L.map(k=>{ const D=DISHES[k], ok=canCook(k); return {food:DISH_PIC[k],stuff:1,name:D.n,sub:D.need.map(n=>(LIFE.pan[n]?'✓ ':'✗ ')+foodName(n)).join('   '),btns:[{t:ok?'Cook it':'Something is missing',off:!ok,act:()=>{ closeMenu(); go(k); }}]}; })); }
 function cookQuick(m){ if(HL.act||busy) return; cookMenu(k=>{ if(mode!=='interior'||HL.act) return; const at={x:player.x,z:player.z}, yw=m&&m.yaw!=null?m.yaw:null, sx=yw==null?at.x:m.x, sz=yw==null?at.z:m.z;
   let W=HLIFE().worktop(sx,sz,yw,rig.root); if(!W){ const a=yw==null?player.yaw:yw; W={x:sx+Math.sin(a)*.62,z:sz+Math.cos(a)*.62,y:.8,yaw:a,table:true}; }   // no kitchen top here: a small table with a gas ring
   doAct({kind:'cook',live:k,W,x:sx,z:sz,yaw:W.yaw,at}); }); }
@@ -15265,7 +15275,7 @@ const TIDY=createTidy({ THREE, body:createFarmBody, player, life:()=>LIFE, save:
   unperson:f=>{ f.mixer.stopAllAction(); if(f.root.parent) f.root.parent.remove(f.root); } });
 const SERV=createServicesApp({ tidy:TIDY, naira, toast, openMenu, closeMenu, closePhone:()=>{ if(PHONE.open) closePhone(); }, openApp:k=>{ if(PH) PH.openTo(k); }, send:o=>!!(ON&&ON.signedIn&&ON.send(o)), signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n); cashHUD(); return true; }, up:()=>{ if(PH) PH.event('services'); }, houses:()=>myHouses().filter(h=>h.k!=='resto'), here:()=>{ const h=hereHouse(); return h&&h.k!=='resto'?h:null; }, pct:k=>TIDY.pct(k), known:k=>!!(LIFE.hc&&LIFE.hc[k]), base:tidyBase,
-  places:tidyPlaces, placeOf:tidyPlace, dest:(x,z,name)=>mapView.setDest(x,z,{name,x,z}), face:n=>{ const u=`assets/people/face_${n}.jpg`, k=AV[u]||MANIFEST[u]; return k?u+'?v='+k:u; },
+  places:tidyPlaces, placeOf:tidyPlace, dest:(x,z,name)=>mapView.setDest(x,z,{name,x,z}), face:faceUrl, faceOf:c=>{ const n=String(c||'').replace(/^[a-z]_/,''), u=`assets/people/face_${n}.jpg`; return n&&(AV[u]||MANIFEST[u])?assetUrl(u):''; }, myFace:()=>WARD.cur, joints:()=>BIZ&&BIZ.mine?BIZ.mine():[], jointAt:id=>BIZ&&BIZ.sites?BIZ.sites()[id]:null, myName:()=>ON?ON.myName:'',
   hungry:()=>LIFE.eat, dirty:()=>LIFE.dirt, hp:()=>FIGHT.hp, wanted:()=>starCount()>0, feed:()=>{ careEat(1); FIGHT.hp=Math.min(100,FIGHT.hp+20); }, washed:()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; lifeSave(); }, heal:()=>{ FIGHT.hp=100; }, fresh:()=>{ careEat(1); careSleep(0); },
   fixCar:(look,all)=>{ if(all){ const L=[...new Set([myCar,...OWNED.map(carOf)])].filter(v=>v&&(v.dmg>3||v.wreck)&&!v.fire); if(look) return L.length?'':'No damaged car. All your cars dey fine.'; for(const v of L) unwreck(v); bump(1); return ''; } let b=null, bd=60; for(const v of [myCar,...OWNED.map(carOf)]) if(v&&(v.dmg>3||v.wreck)&&!v.fire){ const d=Math.hypot(v.x-player.x,v.z-player.z); if(d<bd){ bd=d; b=v; } } if(look) return mode==='interior'?'Go outside to your car first.':!b?'No damaged car of yours near here. Stand beside it.':''; if(b){ unwreck(b); bump(1); } return ''; },
   sms:(w,x)=>{ if(PH) PH.event('sms',{id:'svc_'+w.n,n:w.n,c:'#0f8f86',e:'🧹',x}); }, big:n=>{ if(PH) PH.event('cash',{d:n,why:'Work'}); CASH.flash=1; CASH.flashT=1.4; if(ON) JOBEV('clean',1); },
@@ -15468,7 +15478,7 @@ const farmSpots=[];
 const FARM_YARDS=[{x:1350,z:-1550},{x:1335,z:-1450},{x:1385,z:-1360},{x:1575,z:-1400}];
 { let S={}; try{ S=JSON.parse(localStorage.getItem('naija-farm'))||{}; }catch(e){} let i=S.slot; if(!(i>=0&&i<FARM_YARDS.length)){ i=S.got?0:RID%FARM_YARDS.length; S.slot=i; try{ localStorage.setItem('naija-farm',JSON.stringify(S)); }catch(e){} } FARMZ.yard=FARM_YARDS[i]; }
 const farmMe={o:null,D:null};
-FARM=createFarm({ pins:PIN, crops:createCrops, kit:createKit, bodyMoves:createFarmBody, breathe, UNIT:FARM_UNIT, low:qKey==="low", lite:qKey!=="high", url:p=>{ const k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
+FARM=createFarm({ faceUrl, pins:PIN, crops:createCrops, kit:createKit, bodyMoves:createFarmBody, breathe, UNIT:FARM_UNIT, low:qKey==="low", lite:qKey!=="high", url:p=>{ const k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
   // the farmer's body and walk
   body:()=>{ if(!hero||mode!=='walk') return null; if(farmMe.o!==hero.cObj){ farmMe.o=hero.cObj; farmMe.D=homeInfo(); } return {obj:hero.cObj,D:farmMe.D,rest:hero.rest,yaw:player.yaw,y:player.y}; },
   walkTo:(x,z,sp,max)=>{ FWALK.go={x,z,sp,t:0,max:max||9,d:9}; FWALK.st=''; }, walkState:()=>FWALK.go?'':FWALK.st, walkStop:()=>{ FWALK.go=null; FWALK.st=''; }, push:()=>{ const [a,b]=inputVec(); return Math.hypot(a,b); },
@@ -15542,7 +15552,7 @@ BAGX=createBag({THREE,mapPlace:p=>{ PLACES.push(p); mapView.stat=null; }, solid:
   other:id=>{ const R=bagFolk().find(q=>q.id===id), b=R?manBodyOf(R):null; if(b) b.whole=/^on_spray/.test(R.cn||''); return b; },
   crowd:hypeAdd, sprayMove:sprStart, sprayOn:()=>sprOn()>0, sprayStop:()=>{ if(sprOn()) heroEnd(); }, sprayWarm:()=>sprLoad(),
   handsBusy:k=>k!=='pack'&&(gunOut()||(FARM&&FARM.busy())||!!CB.act||!!HL.act||FIGHT.ko), near:()=>ON&&ON.nearby?ON.nearby().filter(q=>!q.v&&Math.hypot(q.x-player.x,q.z-player.z)<4.5).map(q=>({id:q.id,n:q.n})):[], full:()=>LIFE.eat<.05,
-  eat:k=>{ careEat({water:.05,pie:.3,jollof:.8}[k]); FIGHT.hp=Math.min(100,FIGHT.hp+{water:3,pie:12,jollof:25}[k]); toast({water:'💧 Cold water. Body don cool.',pie:'🥟 Meat pie. E sweet!',jollof:'🍛 Party jollof from your bag. Correct!'}[k],2.4); },
+  eat:k=>{ foodDone(k); const n=foodHave(k)-1; toast(`${FOOD[k][0]} from your bag. ${isDrink(k)?'Body don cool.':'E sweet!'} ${n>0?n+' remain.':'E don finish, buy another one.'}`,2.8); }, pic:k=>assetUrl(foodPic(k)), changed:()=>{ if(MENU.open&&$('#menu').classList.contains('cards')) menuUI(); },
   board:()=>mySkate?{svg:SK_IC,lv:SKT.level(),ride:()=>skateGo(),card:()=>SKT.card()}:null, things:()=>[...(GOLDS&&GOLDS.state.d&&GOLDS.state.d.bags?[{n:'The gold',e:'🎒',q:GOLDS.state.d.bags,s:'In your side bag, for your clients'}]:[]),...Object.keys(ARMS.own).filter(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]&&WEAPONS[k]).map(k=>({n:WEAPONS[k].name,e:k==='ak'?'🔫':k==='gren'?'💣':k==='molo'?'🍾':'🗡️',q:WEAPONS[k].throw?ARMS.own[k]:0,s:ARMS.cur===k?'In your hand':'In your bag',btn:ARMS.cur===k?'PUT AWAY':'TAKE OUT',act:()=>selectWeapon(ARMS.cur===k?'fists':k)}))],
   poses:()=>BIZ&&BIZ.sites?Object.entries(BIZ.sites()).filter(([k])=>/^pos_/.test(k)).map(([,b])=>({x:b.x,z:b.z,name:'POS stand'})):[], way:()=>{ const q=BAGX.nearest(); if(q){ mapView.setDest(q.x,q.z,{name:q.name,x:q.x,z:q.z}); toast(`📍 The nearest cash: ${q.name}, ${fmtDist(Math.hypot(q.x-player.x,q.z-player.z))} away.`,3.4); } },
   sprayed:n=>{ const inn=mode==='interior'&&ROOM, club=inn&&ROOM.isClub&&GB.show, ow=inn&&ROOM.ow&&owNow(), c=credAdd('spray',Math.round(ow?Math.min(120,Math.sqrt(n/5000))*(inPartyWear()?2:1):club?Math.min(120,Math.sqrt(n/20000)):Math.min(60,Math.sqrt(n/60000))),false,'you spray money'); if(ow) OW.sprayed+=n; if(club) GB.show.say(gbName()+' '+naira(n),11);
@@ -15554,8 +15564,8 @@ const dsDoor=dsAt(DST.hall.x+1.7,DST.hall.z,0,Math.PI/2), DS_DOOR={x:dsDoor.x,z:
 for(const [x,z,hx,hz,h] of DST_BOX){ const q=dsAt(x,z); addOB(q.x,q.z,hx,hz,-DST.ry,h); }
 PLACES.push({name:'Dance Street',sub:'Dance on the stage, battle, win new moves',kind:'dance',x:dsAt(0,18).x,z:dsAt(0,18).z}); PLACES.push({name:'Dance Hall',sub:'Dance battles inside, learn a move from a dancer',kind:'dance',x:DS_DOOR.x,z:DS_DOOR.z}); mapView.stat=null;
 { const D=(x,z,r,label,act)=>{ const q=dsAt(x,z); DOORS.push({x:q.x,z:q.z,r,label,act}); }; D(0,-4.6,2.3,'Take the floor 🔥',()=>DNC&&DNC.floorMenu()); D(DST.hall.x+1.4,DST.hall.z,2.2,'Enter the Dance Hall',()=>enterDanceHall());
-  D(14.2,11,2,'Buy a cold drink',()=>openMenu('COLD DRINKS','"E cold die!"',[['Bottle water',1500,.05],['Zobo',3000,.08],['Malt',4000,.1]].map(([n,p,k])=>({name:n,sub:'Before you dance',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+3); toast(`${n}. Body don cool. Oya, dance!`,2.4); }}))));
-  D(-15.6,13.6,2,'Buy suya',()=>openMenu('SUYA & CHOPS','Hot from the fire',[['Puff-puff',2500,.15],['Stick meat',6000,.25],['Suya with onions',12000,.4]].map(([n,p,k])=>({name:n,sub:'You eat standing',price:p,act:()=>{ closeMenu(); careEat(k); FIGHT.hp=Math.min(100,FIGHT.hp+8); toast(`${n}. Pepper dey!`,2.4); }})))); }
+  D(14.2,11,2,'Buy a cold drink',()=>openMenu('COLD DRINKS','"E cold die!"',()=>foodRows('cold',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Body don cool. Oya, dance!`,2.4); })));
+  D(-15.6,13.6,2,'Buy suya',()=>openMenu('SUYA & CHOPS','Hot from the fire',()=>foodRows('street',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Pepper dey!`,2.4); }))); }
 if(SPEAKERS) SPEAKERS.push(dsAt(9.6,-9.6));   // the towers by the stage play like the speakers on the corners
 const dsClip=(f,clip)=>{ if(!f||!clip) return; f.mixer.stopAllAction(); const a=f.mixer.clipAction(clip); a.reset().play(); a.time=Math.random()*clip.duration; f.nm='dance'; }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
 function dsPeople(parent,at,list,crowd,rivals,dj){ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(W.length<3||Mn.length<3) return false; const put=(id,m,clip,f)=>cbnPerson(parent,id,at(m),clip,list,f?DS_F:DS_M), O={crowd:[],riv:[],dj:null};
@@ -15891,7 +15901,7 @@ BIZ=createBusiness({ cashOut:id=>{ if(BAGX) BAGX.open('out',{at:'pos',id}); }, h
   mapPlace:p=>{ if(!PLACES.some(q=>q.id&&q.id===p.id)) PLACES.push(p); },
   // Mama Put and the canteen: where they stand, their extra rows, and what happens when you eat there
   blocked:(x,z)=>resolveCircle({x,z},.3)||!!roadAt(x,z,.1), joints:()=>[...MAMAPUT.filter(m=>m.id).map(m=>({id:m.id,x:m.x,z:m.z,ry:m.ry,near:'Mama Put'})),...(CANT?[{id:'canteen_1',x:CANT.x,z:CANT.z,ry:CANT.ry,near:'Oja Market'}]:[])],
-  jointRows:k=>k==='mama'?(BAGX&&BAGX.ready()?BAGX.foodRows():[]):k==='canteen'?cantDrinks():[], mayEat:k=>LIFE.eat<.15?'You never hungry. Come back later, my customer!':'',
+  jointRows:k=>k==='mama'||k==='canteen'?sideFood(k):[], redrawn:()=>{ if(MENU.open) menuUI(); }, bagOn, bagFull:()=>BAGX.isFull(), face:faceUrl, players:()=>{ const m=SERV.S.me; return m?m.list.filter(q=>q.k==='sell').map(q=>({...q,face:SERV.faceOf(q.c)})):[]; }, askPlayers:()=>SERV.open(), myJob:()=>{ const w=SERV.S.me&&SERV.S.me.work; return w&&w.st==='on'?w.b||'':''; }, hirePlayer:(q,b)=>SERV.hirePlayer(q,b), boss:()=>SERV.S.me&&SERV.S.me.boss, myAd:()=>{ if(PH) PH.openTo('services',{work:1}); }, mayEat:k=>LIFE.eat<.15?'You never hungry. Come back later, my customer!':'',
   ate:(k,i,n)=>{ if(k==='buka') return false; if(MENU.open) closeMenu(); if(k==='canteen'){ const q=CANT_MENU[['jollof','rice','amala','eba','pepper'].indexOf(i)]; if(q) cantEat(q[0],q[3],q[4],q[5]); return !!q; }
     fadeSwap(()=>{ careEat(.7); FIGHT.hp=Math.min(100,FIGHT.hp+15); }); toast(`${n}: belle don full! "Thank you, my customer!"`,3); belly(.3); return true; },
   closeMenu:()=>closeMenu(), working:()=>!!(CB.act&&CB.act.ph==='shift'&&!FIGHT.ko), served:()=>{ burst(.12,900,.12,2); },

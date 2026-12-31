@@ -921,7 +921,7 @@ export function createFarm(api) {
       { name: '📖 How farming works', sub: 'Plant, water, harvest. Feed the cow and hens. Sell at the market.', btn: 'READ', act: howMenu }]); return; }
     api.openMenu('FARM OFFICE', 'Officer: "How the farm dey go?"', () => [
       { name: '📖 How farming works', sub: 'Every job, step by step', btn: 'READ', act: howMenu },
-      { name: '👨🏾‍🌾 Hire Musa the farmhand', sub: handOn() ? `Working till ${new Date(S.hand).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}` : 'Waters, harvests, milks, collects eggs, feeds the animals (one game day)', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn(), act: () => hireHand() },
+      { face: [api.faceUrl('musa')], name: 'Musa the farmhand', stars: 4.7, sub: handOn() ? `Working till ${new Date(S.hand).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}` : 'Waters, harvests, milks, collects eggs and feeds the animals', tag: `${naira(HAND_PAY)} a day`, btns: [{ t: handOn() ? 'Working now' : 'Hire', off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
       { name: '🐔 Buy a hen', sub: S.hens.length >= MAX_HENS ? 'The coop is full' : `${S.hens.length} hens now`, btn: naira(HEN_PRICE), off: S.hens.length >= MAX_HENS, act: () => buyHen() },
       { name: '🐄 Buy a cow', sub: S.cows.length >= MAX_COWS ? 'The pen is full' : `${S.cows.length} now`, btn: naira(COW_PRICE), off: S.cows.length >= MAX_COWS, act: () => buyCow() },
       { name: `🚚 Call ${DRIVER}'s pickup`, sub: S.trip ? `On a trip (${S.trip.phase})` : `Takes ${TRUCK_CAP} items from your store to market, keeps 15%`, btn: 'CALL', off: !!S.trip || !stored(), act: () => { api.closeMenu(); callTruck(); } },
@@ -950,7 +950,7 @@ export function createFarm(api) {
         { name: `🐄 Buy a cow (${S.cows.length}/${MAX_COWS})`, sub: 'More milk. She walks into your pen', btn: naira(COW_PRICE), off: S.cows.length >= MAX_COWS || api.cash() < COW_PRICE, act: () => buyCow() },
         { name: `🐔 Buy a hen (${S.hens.length}/${MAX_HENS})`, sub: 'More eggs', btn: naira(HEN_PRICE), off: S.hens.length >= MAX_HENS || api.cash() < HEN_PRICE, act: () => buyHen() },
         ...(STORE_UP.find(([c]) => c > S.cap) ? [(([c, pr]) => ({ name: `🏚️ Bigger store (${c})`, sub: `Holds ${c} instead of ${S.cap}`, btn: naira(pr), off: api.cash() < pr, act: () => bigger() }))(STORE_UP.find(([c]) => c > S.cap))] : []),
-        { name: '👨🏾‍🌾 Hire Musa the farmhand', sub: handOn() ? 'Working now' : 'Waters, harvests, picks and feeds for one game day', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
+        { img: api.faceUrl('musa'), name: 'Musa the farmhand', sub: handOn() ? 'Working now' : 'Waters, harvests, picks and feeds for one game day', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
       { h: 'Sell', rows: [
         { name: `🚚 ${DRIVER}'s pickup`, sub: S.trip ? `On the way (${S.trip.phase})` : 'Takes your goods to market, keeps 15%', btn: S.trip ? 'BUSY' : 'CALL', off: !!S.trip || !stored(), act: callTruck },
         { name: '🧺 You carry', sub: S.carry ? list(S.carry) : 'Pick up at your store', btn: S.carry ? 'SHOW BUYER' : 'SHOW STORE', act: () => S.carry ? api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer' }) : api.gps(W(SIN.u, SIN.v).x, W(SIN.u, SIN.v).z, { name: 'Your farm store' }) }] },
