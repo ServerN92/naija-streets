@@ -694,6 +694,7 @@ export function createPhone(api) {
     const gl = h('div', 'iph-list'), gr = h('div', 'iph-li'), gt = h('div', 'tx'); gt.append(h('b', null, m.gov ? `Governor ${m.gov}` : 'The seat is empty'), h('small', null, m.gov ? (m.isGov ? 'That is you. The letters come to your desk.' : 'Reads every application') : 'The Board reads the letters until a Deputy Governor takes the seat')); gr.append(gt); gl.append(gr); b.append(gl);
     if (m.on) {
       b.append(h('div', 'iph-note', m.today ? '✅ You have worked all your shifts today. Come back tomorrow.' : m.working ? '⏳ Your shift is running at your desk.' : (m.isGov ? '🏢 Go to the Central Bank and take the lift to your office, 20th floor. Today: ' : `🏢 Go to the Central Bank, take the lift to the ${m.k ? api.cbBlocks[m.b][1] : 8}th floor and follow the red arrows to desk ${m.k || ''}. Today: `) + (m.n || 0) + ' of ' + (m.per || 1) + ' shifts done.' + (m.cut ? ' You missed work: your pay is cut ' + Math.round(m.cut * 100) + '% today.' : '')));
+      if (api.dressLine && api.dressLine()) b.append(h('div', 'iph-note', api.dressLine()));
     } else {
       const job = (m.apps || []).find(a => a.k === 'job');
       if (job && job.st === 'wait') { b.append(h('div', 'iph-h', 'Your application')); const L = h('div', 'iph-list'), r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, 'With the ' + (m.gov ? 'Governor' : 'Board')), h('small', null, 'Sent ' + ago2(job.t))); r.append(tx, h('span', 'cb-st wait', 'WAITING')); L.append(r); b.append(L); }

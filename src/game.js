@@ -13,66 +13,66 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=546fb7f3ed';
-import * as C2 from './char2.js?v=546fb7f3ed';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=546fb7f3ed';
-import { createPhone } from './phone.js?v=546fb7f3ed';
-import { createGuide } from './guide.js?v=546fb7f3ed'; import * as PIN from './pins.js?v=546fb7f3ed'; import { createWayLine, createTurnChip } from './wayline.js?v=546fb7f3ed'; import { taxiLight } from './taxilight.js?v=546fb7f3ed';
+import * as CLOCK from './clock.js?v=c15421034f';
+import * as C2 from './char2.js?v=c15421034f';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=c15421034f';
+import { createPhone } from './phone.js?v=c15421034f';
+import { createGuide } from './guide.js?v=c15421034f'; import * as PIN from './pins.js?v=c15421034f'; import { createWayLine, createTurnChip } from './wayline.js?v=c15421034f'; import { taxiLight } from './taxilight.js?v=c15421034f';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=546fb7f3ed';
-import { createHair } from './hair.js?v=546fb7f3ed';
-import { createFaces } from './face.js?v=546fb7f3ed';
-import { createHome } from './home.js?v=546fb7f3ed';
-import * as INTERIOR from './interior.js?v=546fb7f3ed';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=546fb7f3ed';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=546fb7f3ed';
-import { STAND, createDealer } from './dealer.js?v=546fb7f3ed';
-import { createMega } from './mega.js?v=546fb7f3ed';
-import { createFans } from './fans.js?v=546fb7f3ed';
-import { createGrad, drawCap } from './grad.js?v=546fb7f3ed';
-import { createTidy } from './tidy.js?v=546fb7f3ed'; import { createPets, petClean } from './pets.js?v=546fb7f3ed'; import { createPetBody } from './petbody.js?v=546fb7f3ed'; import * as PETWR from './petwear.js?v=546fb7f3ed'; import { createServicesApp } from './services.js?v=546fb7f3ed'; import { createCraftApp } from './craft.js?v=546fb7f3ed';
-import * as BKX from './bankjob.js?v=546fb7f3ed'; import * as BKY from './bankyard.js?v=546fb7f3ed'; import * as RESTOX from './resto.js?v=546fb7f3ed'; import { createRestoSale } from './restosale.js?v=546fb7f3ed'; import { createChatRoom } from './chatroom.js?v=546fb7f3ed'; import { createPeople } from './people.js?v=546fb7f3ed'; import { createTalk } from './talk.js?v=546fb7f3ed'; import { createLiveMap } from './livemap.js?v=546fb7f3ed'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=546fb7f3ed';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=546fb7f3ed';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=546fb7f3ed';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=546fb7f3ed';
-import * as SHOEB from './shoes.js?v=546fb7f3ed'; import * as NAILS from './nails.js?v=546fb7f3ed'; import * as LOOKB from './looks.js?v=546fb7f3ed'; import { createDress } from './dress.js?v=546fb7f3ed';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=546fb7f3ed';
-import { createTailor } from './tailor.js?v=546fb7f3ed';
-import * as BATHX from './bath.js?v=546fb7f3ed';
+import { createFootball } from './football.js?v=c15421034f';
+import { createHair } from './hair.js?v=c15421034f';
+import { createFaces } from './face.js?v=c15421034f';
+import { createHome } from './home.js?v=c15421034f';
+import * as INTERIOR from './interior.js?v=c15421034f';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=c15421034f';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=c15421034f';
+import { STAND, createDealer } from './dealer.js?v=c15421034f';
+import { createMega } from './mega.js?v=c15421034f';
+import { createFans } from './fans.js?v=c15421034f';
+import { createGrad, drawCap } from './grad.js?v=c15421034f';
+import { createTidy } from './tidy.js?v=c15421034f'; import { createPets, petClean } from './pets.js?v=c15421034f'; import { createPetBody } from './petbody.js?v=c15421034f'; import * as PETWR from './petwear.js?v=c15421034f'; import { createServicesApp } from './services.js?v=c15421034f'; import { createCraftApp } from './craft.js?v=c15421034f';
+import * as BKX from './bankjob.js?v=c15421034f'; import * as BKY from './bankyard.js?v=c15421034f'; import * as DCODE from './dresscode.js?v=c15421034f'; import * as RESTOX from './resto.js?v=c15421034f'; import { createRestoSale } from './restosale.js?v=c15421034f'; import { createChatRoom } from './chatroom.js?v=c15421034f'; import { createPeople } from './people.js?v=c15421034f'; import { createTalk } from './talk.js?v=c15421034f'; import { createLiveMap } from './livemap.js?v=c15421034f'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=c15421034f';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=c15421034f';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=c15421034f';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=c15421034f';
+import * as SHOEB from './shoes.js?v=c15421034f'; import * as NAILS from './nails.js?v=c15421034f'; import * as LOOKB from './looks.js?v=c15421034f'; import { createDress } from './dress.js?v=c15421034f';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=c15421034f';
+import { createTailor } from './tailor.js?v=c15421034f';
+import * as BATHX from './bath.js?v=c15421034f';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=546fb7f3ed';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=546fb7f3ed';
-import { createWorkRooms } from './work.js?v=546fb7f3ed';
-import { createHomeRooms } from './homes.js?v=546fb7f3ed';
-import { createLounge, LOUNGE } from './lounge.js?v=546fb7f3ed';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=546fb7f3ed';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=546fb7f3ed';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=546fb7f3ed';
-import { createDance } from './dance.js?v=546fb7f3ed';
-import { createSecret } from './secret.js?v=546fb7f3ed';
-import { createSeller } from './seller.js?v=546fb7f3ed';
-import { createBag } from './bag.js?v=546fb7f3ed';
-import { createSkate } from './skatesport.js?v=546fb7f3ed';
-import { createFarm } from './farm.js?v=546fb7f3ed';
-import { createCrops } from './farmcrops.js?v=546fb7f3ed'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=546fb7f3ed'; import { createFarmBody } from './farmbody.js?v=546fb7f3ed';
-import { createAnimals } from './animals.js?v=546fb7f3ed';
-import { createNature } from './nature.js?v=546fb7f3ed';
-import { createBusiness } from './business.js?v=546fb7f3ed';
-import { createOnline } from './online.js?v=546fb7f3ed';
-import { createPolice } from './police.js?v=546fb7f3ed';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=546fb7f3ed';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=546fb7f3ed';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=546fb7f3ed';
-import { createHomeLife } from './homelife.js?v=546fb7f3ed';
-import { createShisha } from './shisha.js?v=546fb7f3ed';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=c15421034f';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=c15421034f';
+import { createWorkRooms } from './work.js?v=c15421034f';
+import { createHomeRooms } from './homes.js?v=c15421034f';
+import { createLounge, LOUNGE } from './lounge.js?v=c15421034f';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=c15421034f';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=c15421034f';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=c15421034f';
+import { createDance } from './dance.js?v=c15421034f';
+import { createSecret } from './secret.js?v=c15421034f';
+import { createSeller } from './seller.js?v=c15421034f';
+import { createBag } from './bag.js?v=c15421034f';
+import { createSkate } from './skatesport.js?v=c15421034f';
+import { createFarm } from './farm.js?v=c15421034f';
+import { createCrops } from './farmcrops.js?v=c15421034f'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=c15421034f'; import { createFarmBody } from './farmbody.js?v=c15421034f';
+import { createAnimals } from './animals.js?v=c15421034f';
+import { createNature } from './nature.js?v=c15421034f';
+import { createBusiness } from './business.js?v=c15421034f';
+import { createOnline } from './online.js?v=c15421034f';
+import { createPolice } from './police.js?v=c15421034f';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c15421034f';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c15421034f';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=c15421034f';
+import { createHomeLife } from './homelife.js?v=c15421034f';
+import { createShisha } from './shisha.js?v=c15421034f';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=546fb7f3ed';
-const BUILD='546fb7f3ed';
-import { createWetBridge } from './wet.js?v=546fb7f3ed';
-import { createSpeedFx } from './speedfx.js?v=546fb7f3ed';
-import { createJets } from './jets.js?v=546fb7f3ed';
+import * as SUITEX from './suiteshop.js?v=c15421034f';
+const BUILD='c15421034f';
+import { createWetBridge } from './wet.js?v=c15421034f';
+import { createSpeedFx } from './speedfx.js?v=c15421034f';
+import { createJets } from './jets.js?v=c15421034f';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -122,7 +122,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=546fb7f3ed',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=c15421034f',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -8403,7 +8403,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
   setDest:pl=>{ mapView.setDest(pl.x,pl.z,pl); if(!PHONE.open) toast(`Your map don show the way to ${pl.name}.`,2.6); },
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
-  cbBlocks:BKX.CB.blocks, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), bankjob:p=>BKJ.J.app(p), bankjobAsk:()=>bkrSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), bankjob:p=>BKJ.J.app(p), bankjobAsk:()=>bkrSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); }, chats:()=>PPL?PPL.chats():[], chat:(v,n)=>{ closePhone(); if(PPL) PPL.show(v,n); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
@@ -12604,7 +12604,16 @@ function castType(id){ const C=PEOPLE.casts[id]; if(!C) return null; if(C._type)
     for(let i=0,t=0;t<=dur+1e-3;i++,t+=.16){ const a=(i%2?.06:-.05)*(.7+.6*Math.random()), b=-a; keys.push({t,d:{LeftArm:[.22,-.86,.42],LeftForeArm:[-.2,-.12+a,1],LeftHand:[-.1,-.3+a*2,1],RightArm:[-.22,-.86,.42],RightForeArm:[.2,-.12+b,1],RightHand:[.1,-.3+b*2,1],Neck:U(.22),Head:U(.16,i%9===0?.08:0)}}); }
     const P=C2.poseClip(D,'npc_typearm',keys,{loop:false}), re=/(LeftArm|RightArm|LeftForeArm|RightForeArm|LeftHand|RightHand|Neck|Head)\.quaternion$/;
     return C._type=new THREE.AnimationClip('npc_type',dur,s.tracks.filter(t=>!re.test(t.name)).concat(P.tracks.filter(t=>re.test(t.name)))); }catch(e){ console.warn('type',e); return C._type=s; } }
-async function enterCBN(){ if(busy) return;
+// ---- the dress code (src/dresscode.js): how smart you look, what your post asks, and the guard at the door who sends you to change
+function dressNow(){ const g=gownOn(); if(g) return {id:g.id,royal:true,n:DCODE.royalScore(g.id),name:GOWN[g.id].name}; const C=V2.casts[WARD.cur], L=C&&C.meta&&C.meta.outfits, o=L&&L[fitOf(WARD.cur)]; return o?{id:o.id,n:DCODE.scoreOf(o.id),name:o.name}:null; }
+const dressInfo=()=>{ const d=dressNow(); if(!d) return null; const need=cbnStaff()?cbnNeed():bankNeed(); return {...d,need,ok:d.n>=need,stars:DCODE.starsOf(need),rows:DCODE.codeRows(V2.casts[WARD.cur].meta.outfits,owns,need),levels:DCODE.LEVELS.map(([n,k])=>({name:n,sub:`Smartness ${k} or more`,tag:DCODE.starsOf(k)}))}; };
+const bankNeed=B=>{ const m=BKJ.J.me; return DCODE.needBank(m&&m.on&&(!B||m.b===B.i)?m.p:null); }, cbnNeed=()=>DCODE.needCbn(cbnStaff()?CBNO.me.rank:null);
+// true: you may go in. Else the guard's list opens; go() runs once you have changed
+function dressOk(need,place,go){ const d=dressNow(); if(!d||d.n>=need) return true; const outs=V2.casts[WARD.cur].meta.outfits, f=isF(), fit=o=>DCODE.scoreOf(o.id)>=need&&!/^(police|efcc)$/.test(o.id), wear=(o,i,buy)=>{ if(buy){ LIFE.own.push(o.id); lifeSave(true); } wearFit(i); closeMenu(); phoneBeep(1320,.1,.3); toast(`Guard: "${f?'Madam':'Oga'}, now you look correct! Oya, enter."`,2.8); setTimeout(()=>{ if(!busy) go(); },buy?900:600); };
+  const L=outs.map((o,i)=>({o,i,s:DCODE.scoreOf(o.id)})).filter(q=>fit(q.o)), mine=L.filter(q=>owns(q.o.id)).sort((a,b)=>b.s-a.s), rack=L.filter(q=>!owns(q.o.id)&&DCODE.RACK[f?'f':'m'].includes(q.o.id)).sort((a,b)=>a.s-b.s), sub=q=>`${DCODE.starsOf(q.s)} · smartness ${q.s}`;
+  openMenu('CHANGE YOUR CLOTHES',`${place} · Guard: "${DCODE.guardSays(d.id,d.royal,need,f)}" You wear: ${d.name}, smartness ${d.n}. Needed here: ${need}`,()=>[...mine.map(q=>({name:q.o.name,sub:sub(q)+' · yours',btn:'Change',price:0,act:()=>wear(q.o,q.i)})),...rack.map(q=>({name:q.o.name,sub:sub(q)+' · work clothes, sold at the gate',price:CLOTH_PRICE[q.o.id]||100000,act:()=>wear(q.o,q.i,true)}))]);
+  return false; }
+async function enterCBN(){ if(busy) return; if(!dressOk(cbnNeed(),'Central Bank',enterCBN)) return;
   const R=await intGet('int_cbn_hall','Security is checking you in…'); if(!R) return; setupCbnHall(R); CBN.cleared=false; CBN.pass=false; CBN.in=true; if(cbnStaff()) ON.send({t:'cbn',a:'info'}); cbHallLine();
   goRoom(R,'spawn','Central Bank of Nigeria. Every visitor passes through security.'); }
 function cbnOut(){ const e=CBN.W&&CBN.W('enter'); CBN.in=false; leaveRoom(e?{x:e.x+Math.sin(e.yaw)*-1.6,z:e.z+Math.cos(e.yaw)*-1.6,ry:e.yaw+Math.PI}:STATION.front); if(CBN.box) setTimeout(cbnGiveBack,900); }
@@ -12681,7 +12690,7 @@ function setupCbnHall(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M
     {name:'"I want to see the Governor"',sub:'Maybe…',btn:'ASK',price:0,act(){ closeMenu(); const g=CBNO.me&&CBNO.me.gov; toast(g?`Receptionist: "Governor ${g} is a very busy person. Do you have an appointment?"`:'Receptionist: "The Governor\'s seat is empty for now. The Board runs the bank."',3.4); }}]),1.6);
   for(const k of ['lift_1','lift_2','lift_3','lift_4']) R.spot(M[k],'Take the lift',()=>{ if(!CBN.cleared){ toast('Guard: "Oga, security first!"',2); return; } cbnLift(0); },1.2);
   for(const [k,t] of [['museum_1','Manillas: brass money from before the pound. One small one fit buy market.'],['museum_2','Old notes: the £1 of 1959 and the first naira of 1973.'],['museum_3','Kobo coins. Your grandfather bought bread with these.']]) R.spot(M[k],'Look at the old money',()=>toast(t,3.4),.8);
-  for(const [k,t,bg,fg] of [['sign_security','SECURITY CHECK · ALL VISITORS','#7a1512','#ffffff'],['sign_bank','CENTRAL BANK OF NIGERIA','#174a33','#e9d9a4'],['sign_lifts','LIFTS · B · G · 4 · 12 · 20','#174a33','#e9d9a4'],['sign_museum','MONEY MUSEUM','#174a33','#e9d9a4'],['sign_rates','TODAY\nUS dollar  ₦1,480\nPound  ₦1,960\nEuro  ₦1,690\nCFA  ₦2.6','#0d1512','#7fe0a0']]) setSign(R.signs[k],t,bg,fg);
+  for(const [k,t,bg,fg] of [['sign_security','SECURITY CHECK · ALL VISITORS','#7a1512','#ffffff'],['sign_bank','CENTRAL BANK OF NIGERIA','#174a33','#e9d9a4'],['sign_lifts','LIFTS · B · G · 4 · 8-12 · 20','#174a33','#e9d9a4'],['sign_museum','MONEY MUSEUM','#174a33','#e9d9a4'],['sign_rates','TODAY\nUS dollar  ₦1,480\nPound  ₦1,960\nEuro  ₦1,690\nCFA  ₦2.6','#0d1512','#7fe0a0']]) setSign(R.signs[k],t,bg,fg);
   // the speed gates: not past them before the detector says you are clean
   const base=R.move.bind(R), gz=M.gates.z-.6;
   R.move=(nx,nz)=>{ if(!CBN.cleared&&nz<gz&&player.z>=gz){ if(T0-CBN.saidT>2.5){ CBN.saidT=T0; toast('Guard: "Oga! You no fit pass the gate like that. Go through the scanner."',2.6); } return; } base(nx,nz); };
@@ -12737,13 +12746,14 @@ function cbnShift(){ const me=CBNO.me;
   if(!(ON&&ON.signedIn)){ toast('This desk is for CBN staff. Sign in and apply on the CBN app on your phone.',3); return; }
   if(!me||!me.on){ toast('This desk is for CBN staff. Apply on the CBN app on your phone.',3); return; }
   if(me.today){ toast('You have worked all your shifts today. Come back tomorrow.',2.6); return; }
+  if(!dressOk(cbnNeed(),'Central Bank',()=>ON.send({t:'cbn',a:'start'}))) return;
   ON.send({t:'cbn',a:'start'}); }
 /* ================= the banks =================
    Twenty branches (src/bankjob.js has the names, the posts and the Bank Job app), one room for all of them: the brand's colour, the
    names on the desks and your own desk are set when you walk in. The server (server/src/banker.js) keeps desks, shifts and pay. */
 const BKJ={J:null,at:null,R:null,desk:null,line:null}, isBk=R=>!!R&&/^int_bank(_up)?$/.test(R.name), bkrSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bkr',...o}); };
 const cbnPlace=()=>{ const p=PLACES.find(p=>p.name==='Central Bank of Nigeria')||{x:0,z:0}; return {x:p.x,z:p.z,name:'Central Bank of Nigeria'}; };
-BKJ.J=BKX.createBankJob({naira,cbn:()=>CBNO.me,pos:()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player,cbnPlace,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+BKJ.J=BKX.createBankJob({naira,dress:()=>dressInfo(),cbn:()=>CBNO.me,pos:()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player,cbnPlace,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   way:p=>{ closePhone(); if(mode==='interior'&&isBk(ROOM)&&BKJ.at&&p.name===BKJ.at.name) return toast('You are in your bank. Follow the arrows on the floor to your desk.',3); mapView.setDest(p.x,p.z,{name:p.name,x:p.x,z:p.z,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); },
   join:b=>{ if(LIFE.job!=='banker'){ LIFE.job='banker'; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } BKJ.go=1; bkrSend({a:'join',b}); }, quit:()=>bkrSend({a:'quit'}), find:()=>bkrSend({a:'find'}), invite:n=>bkrSend({a:'invite',n})});
 const bkrIn=()=>!!(BKJ.J.me&&BKJ.J.me.on||CBNO.me&&CBNO.me.on), bkrSh=()=>CBNO.me&&CBNO.me.on?99:BKJ.J.me?BKJ.J.me.sh:0, bkrOpen=()=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('bankjob'); };
@@ -12774,7 +12784,7 @@ function bkrGoal(ph){ const J=BKJ.J, m=J.me, c=CBNO.me; if(mode==='interior'&&RO
   if(mode!=='interior'||!isBk(ROOM)||!m||!m.on||!BKJ.at) return null; const g=J.prog(), b={id:'bank',ic:'cash',n:g.n,of:g.of,m:`${g.n} of ${g.of}`,tag:`${BKX.POSTS[m.p][0]} · next: ${g.next}`}, fl=m.h?0:BKX.floorOf(m.d);
   if(m.b!==BKJ.at.i) return {...b,id:'bank_x',t:`Your desk is at ${J.mine().name}`,quiet:true}; if(CBW.on) return {...b,id:'bank_w',t:CBW.sent?`Shift ${m.n} of 4 done`:`Working: shift ${Math.min(4,m.n+1)} of 4`,quiet:true};
   return m.n>=4?{...b,id:'bank_d',t:'Today is done. Come back tomorrow',quiet:true}:fl!==BKJ.f?{...b,t:`Take the lift to ${fl?'floor '+fl:'the ground floor'}, to desk ${m.d}`}:{...b,t:`Follow the arrows to ${m.h?'your office':'desk '+m.d} · shift ${m.n+1} of 4`}; }
-async function enterBank(B){ if(busy) return; const R=await intGet('int_bank','Opening the bank…'); if(!R) return; BKJ.at=B; BKJ.R=R; BKJ.f=0; R.label=B.name; R.out=()=>B.door; setupBank(R); if(BKJ.J.me&&BKJ.J.me.on&&BKX.floorOf(BKJ.J.me.d)) intLoad('int_bank_up').catch(()=>{}); bankDesks(); bkrSend({a:'info'}); const m=BKJ.J.me, me=m&&m.on&&m.b===B.i;
+async function enterBank(B){ if(busy) return; if(!dressOk(bankNeed(B),B.name,()=>enterBank(B))) return; const R=await intGet('int_bank','Opening the bank…'); if(!R) return; BKJ.at=B; BKJ.R=R; BKJ.f=0; R.label=B.name; R.out=()=>B.door; setupBank(R); if(BKJ.J.me&&BKJ.J.me.on&&BKX.floorOf(BKJ.J.me.d)) intLoad('int_bank_up').catch(()=>{}); bankDesks(); bkrSend({a:'info'}); const m=BKJ.J.me, me=m&&m.on&&m.b===B.i;
   goRoom(R,'spawn',me?`Good day, ${BKX.POSTS[m.p][0]}! The arrows on the floor lead to your ${m.h?'office':BKX.floorOf(m.d)?`desk: take the lift to floor ${BKX.floorOf(m.d)}`:'desk'}.`:`Welcome to ${B.name}. Talk to the lady at the desk if you want to work here.`); }
 // the lift: the desks upstairs, one floor in a small branch, three in a main one
 const bankTop=B=>BKX.floorOf(BKX.desksOf(B.i)), bankRange=(B,f)=>f?[BKX.HALL+(f-1)*BKX.UP+1,Math.min(BKX.desksOf(B.i),BKX.HALL+f*BKX.UP)]:[1,BKX.HALL];
@@ -12785,7 +12795,7 @@ const BANK_UPNPC=[1,3,4,6,8,9,12,14,17,18,21,24,27,30,33];
 function setupBankUp(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.9;
   R.fill=R=>{ const off=cbnOffice(), ids=off.length?off:townCasts(); if(!ids.length) return; R.bankFolk=[]; const few=Q.npc<14; BANK_UPNPC.forEach((d,i)=>{ if(few?i%3:Q!==QUAL.high&&i%2) return; const f=workSit(R,ids[(i*7+3)%ids.length],M['desk_'+d],true,['office','suit']); if(f) R.bankFolk.push([d,f]); }); R.sig=''; bankDesks(); };
   fillRoom(R); for(const k of ['lift','lift_2']) R.spot(M[k],()=>bankTop(BKJ.at)>1?'Lift · choose a floor':'Lift · down to the hall',bankLift,1.15); bankSeat(R); R.spot(M.water,'Drink water',()=>toast('Cold water. Back to work.',1.8),1); R.sig=''; }
-function bankSeat(R){ R.mine=R.spot({x:1e6,z:1e6},()=>{ const m=BKJ.J.me; return CBW.on?'Stand up':m&&m.n>=4?'Your desk · today is done':`Sit at your desk · shift ${(m?m.n:0)+1} of 4`; },()=>{ if(CBW.on) return cbWorkE(); const m=BKJ.J.me; if(!m) return; if(m.n>=4) return toast('You have worked your four shifts today. Come back tomorrow.',2.8); if(seatTaken(BKJ.desk)) return; bkrSend({a:'start'}); },1.35); }
+function bankSeat(R){ R.mine=R.spot({x:1e6,z:1e6},()=>{ const m=BKJ.J.me; return CBW.on?'Stand up':m&&m.n>=4?'Your desk · today is done':`Sit at your desk · shift ${(m?m.n:0)+1} of 4`; },()=>{ if(CBW.on) return cbWorkE(); const m=BKJ.J.me; if(!m) return; if(m.n>=4) return toast('You have worked your four shifts today. Come back tomorrow.',2.8); if(seatTaken(BKJ.desk)) return; if(!dressOk(bankNeed(),BKJ.at.name,()=>bkrSend({a:'start'}))) return; bkrSend({a:'start'}); },1.35); }
 // who sits where, the names on the desks, the arrows on the floor to yours
 const BANK_NPC=[2,4,5,6,7,9,11,12,14,15];
 function bankWay(d,chief){ const k=chief?0:BKX.floorOf(d); if(BKJ.f){ const i=BKX.seatOf(d)-1, p=Math.floor(i/4), q=i%4, x=[-4.1,1.3,6.7][p%3], z=[-5,0,5][Math.floor(p/3)], zz=z+(q<2?-1.75:1.75); return k===BKJ.f?[[-9,0],[-6.6,0],[-6.6,zz],[x+[-.86,.86][q%2]-.55,zz]]:[[-8.6,0],[-9.3,1.05]]; }
