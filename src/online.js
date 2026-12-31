@@ -72,7 +72,7 @@ export function createOnline(api) {
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
       case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); break;
       case 'frreq': api.toast(`👥 ${m.n} wants to be your friend. Tap the friends button to accept.`, 4); break;
-      case 'err': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 1; else if (m.f === 'u') nameSay(m.m, 'bad'); view(); } showErr(m.w, m.m); break;
+      case 'err': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
       case 'ok': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
@@ -127,9 +127,9 @@ export function createOnline(api) {
     if (api.lifeIn) api.lifeIn(m.life || null, m.uid);   // where you sleep, your rent, your clothes: the account's own
     if (m.gift && api.gift) api.gift(m.gift, m.name, () => send({ t: 'gift' }));   // ₦1,000,000 from Naija Streets: a card, once
     if (api.nwIn) api.nwIn();   // which device this is (src/news.js)
-    const want = S.wantLive; S.wantLive = false;
-    if (S.panel && (fresh || want)) closePanel();
-    if (want && api.goLive) setTimeout(() => api.goLive(), 150);
+    const want = S.wantLive, go = () => { if (want && api.goLive) setTimeout(() => api.goLive(), 150); }; S.wantLive = false;
+    if (S.panel && fresh && S.tab === 'new' && S.step === 2) passDone(go);
+    else { if (S.panel && (fresh || want)) closePanel(); go(); }
     if (fresh) api.toast(`Welcome, ${m.name}! You are online · ${m.n || 1} in Lagos${m.c ? ` · ${m.c} on the street` : ''}.`, 3.5);
     ui();
   }
@@ -472,7 +472,7 @@ export function createOnline(api) {
 
   // ---- the sign-in panel
   function openPanel() { S.panel = true; $('#onlinePanel').hidden = false; if (!S.ws && !S.old) { S.tries = 0; S.kicked = false; connect(); } if (S.me && S.tab !== 'mail') S.tab = 'in'; view(); ui(); api.typing(true); }
-  function closePanel() { S.panel = false; S.wantLive = false; const p = $('#onlinePanel'); if (p) p.hidden = true; hideMsg(); api.typing(false); const f = S.tab === 'mail' && S.mailThen; S.mailThen = null; if (S.tab === 'mail') S.tab = 'in'; if (f) f(); if (!S.me && !(saved && saved.tok) && S.ws) { try { S.ws.close(); } catch (e) { /* ignore */ } } }
+  function closePanel() { S.panel = false; if (S.done) { S.done = false; $('#onlinePanel').classList.remove('done'); } S.wantLive = false; const p = $('#onlinePanel'); if (p) p.hidden = true; hideMsg(); api.typing(false); const f = S.tab === 'mail' && S.mailThen; S.mailThen = null; if (S.tab === 'mail') S.tab = 'in'; if (f) f(); if (!S.me && !(saved && saved.tok) && S.ws) { try { S.ws.close(); } catch (e) { /* ignore */ } } }
   function hideMsg() { for (const id of ['#olErr', '#olMsg']) { const e = $(id); if (e) e.hidden = true; } }
   const msgBox = w => $((w === 'email' || w === 'pw' || w === 'del') && S.tab !== 'mail' ? '#olMsg' : '#olErr');
   function showErr(w, m) { const e = msgBox(w); if (!e) { api.toast(m, 3); return; } e.textContent = m; e.className = 'oerr'; e.hidden = false; if (w === 'say') api.toast(m, 2); buttons(); }
@@ -484,7 +484,7 @@ export function createOnline(api) {
     buttons();
   }
   function buttons() { for (const b of document.querySelectorAll('#onlinePanel button[type=submit]')) b.disabled = S.busy; }
-  // ---- the account card: 'new' (step 1 email and password, step 2 name and birthday), 'in' (sign in), 'mail' (an old account with no email yet), 'wait' (known here, the line is on its way)
+  // ---- the account card: 'new' (step 1 name and birthday, step 2 email and password), 'in' (sign in), 'mail' (an old account with no email yet), 'wait' (known here, the line is on its way)
   const mailOk = e => /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}$/.test(e), nameFix = s => s.trim().replace(/\s+/g, '_').replace(/[^A-Za-z0-9_]/g, '').slice(0, 16);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dobPick() {   // the birthday in three small lists: a phone's own calendar opens on this month and asks for hundreds of taps
@@ -495,39 +495,57 @@ export function createOnline(api) {
   function dobRead() { const y = $('#olDobY').value, m = $('#olDobM').value, d = $('#olDobD').value; if (!y || !m || !d) return ''; const t = new Date(Date.UTC(+y, +m - 1, +d)); return t.getUTCDate() === +d && t.getTime() <= Date.now() ? `${y}-${m}-${d}` : ''; }
   function setTab(k) { S.tab = k; S.step = 1; $('#olForgotF').hidden = true; $('#olResetF').hidden = true; hideMsg(); view(); }
   function view() {
+    if (S.done) return;   // the finished pass is on the screen
     const wait = !S.me && !!(saved && saved.tok), k = wait ? 'wait' : S.tab, s2 = k === 'new' && S.step === 2, s1 = k === 'new' && !s2, show = (id, on) => { $(id).hidden = !on; };
-    const guest = !S.me || k === 'mail'; $('#onlinePanel .obox').classList.toggle('ac', guest); show('#olH', !guest); show('#olStat', !guest || S.st !== 'guest' || S.old);
+    const p = api.profile(), oldName = k === 'new' && p && p.name ? nameFix(p.name) : ''; const guest = !S.me || k === 'mail'; $('#onlinePanel .obox').classList.toggle('ac', guest); $('#onlinePanel').classList.toggle('acp', guest); $('#onlinePanel .ac-g').classList.toggle('dob', s1); show('#olH', !guest); show('#olStat', !guest || (!S.me && S.st !== 'guest') || S.old);
     show('#olGuest', guest); show('#olIn', !guest); if (!guest) return;
-    show('#olForm', !wait && $('#olForgotF').hidden); show('#olMailF', s1 || k === 'mail'); show('#olPassF', s1 || k === 'in'); show('#olLogF', k === 'in'); show('#olUserF', s2); show('#olDobF', s2); show('#olBack', s2); show('#acDots', k === 'new');
-    $('#onlinePanel .ac-g').classList.toggle('one', k === 'mail');
-    $('#acT').textContent = wait ? `Welcome back, ${saved.name}` : s1 ? 'Create your account' : s2 ? 'Who are you in Naija Streets?' : k === 'mail' ? 'Add your email' : 'Welcome back';
-    $('#acS').textContent = wait ? (S.kicked ? 'You are playing on another phone.' : 'Taking you in as soon as Lagos answers.') : s1 ? 'Free. Your money, house and cars stay safe on any phone.' : s2 ? 'Last step, then you enter Lagos.' : k === 'mail' ? 'So your account stays yours, and you can sign in with it.' : 'Sign in and continue your hustle.';
-    $('#olGo').textContent = s1 ? 'NEXT' : s2 ? 'ENTER LAGOS' : k === 'mail' ? 'SAVE MY EMAIL' : 'SIGN IN';
-    $('#olPass').autocomplete = s1 ? 'new-password' : 'current-password'; $('#olPass').placeholder = s1 ? '6 or more characters' : 'Your password';
+    show('#olForm', !wait && $('#olForgotF').hidden); show('#olMailF', s2 || k === 'mail'); show('#olPassF', s2 || k === 'in'); show('#olLogF', k === 'in'); show('#olUserF', s1); show('#olDobF', s1); show('#olBack', s2); show('#acDots', k === 'new');
+    
+    $('#acT').textContent = wait ? `Welcome back, ${saved.name}` : s1 ? 'Make your Street Pass' : s2 ? `Nice one, ${nameFix($('#olUser').value)}!` : k === 'mail' ? 'Add your email' : 'Show your Street Pass';
+    $('#acS').textContent = wait ? (S.kicked ? 'You are playing on another phone.' : 'Taking you in as soon as Lagos answers.') : s1 ? (oldName ? `Keep the name ${oldName} or type a new one.` : 'Your name goes on it as you type. It is free.') : s2 ? 'Last step: your email and password, then you enter Lagos.' : k === 'mail' ? 'So your account stays yours, and you can sign in with it.' : 'Continue from where you stopped.';
+    $('#olGo').textContent = s1 ? 'Next: email and password' : k === 'mail' ? 'Save my email' : 'Enter Lagos';
+    $('#olPass').autocomplete = s2 ? 'new-password' : 'current-password'; $('#olPass').placeholder = s2 ? '6 or more characters' : 'Your password';
     [...$('#acDots').children].forEach((d, i) => d.classList.toggle('on', i < S.step));
-    show('#olSwap', !wait && !s2); $('#olSwap').textContent = k === 'mail' ? 'Later' : k === 'new' ? 'I have an account already' : 'New here? Create an account'; show('#olForgot', k === 'in');
+    show('#olSwap', !wait && !s2); $('#olSwap').textContent = k === 'mail' ? 'Later' : k === 'new' ? 'I have a pass already' : 'I am new here'; show('#olForgot', k === 'in');
     // somebody who played alone on this phone before: what they have comes along
-    const p = api.profile(), old = k === 'new' && !!p; show('#acKeep', old); if (old) $('#acKeep').textContent = `Your things on this phone come with you${api.getCash() > 500000 ? ', with up to ₦500,000 of your money' : ''}.`;
-    const f = $('#acFace'), id = k === 'new' && api.face ? api.faceId() : ''; f.hidden = !id; if (id) f.src = `assets/people/face_${id.slice(2)}.jpg`;
-    if (s2) { const u = $('#olUser'); if (!u.value && p && p.name) { u.value = nameFix(p.name); nameLook(); } }
-    buttons();
+    const old = k === 'new' && !!p; show('#acKeep', old && s1); if (old) $('#acKeep').textContent = `Your things come with you${api.getCash() > 500000 ? ', and ₦500,000 of your money' : ''}.`;
+    const f = $('#acFace'), id = k !== 'in' && api.face ? api.faceId() : ''; f.hidden = !id; if (id) f.src = `assets/people/face_${id.slice(2)}.jpg`;
+    if (s1 && oldName && !S.nameIn) { S.nameIn = true; const u = $('#olUser'); if (!u.value) { u.value = oldName; nameLook(); } }   // (once: a box they empty stays empty)
+    buttons(); pass(k);
   }
+  // the Street Pass beside the form: it fills in while they type. The birthday shows without the year, so a picture of the pass gives little away.
+  function pass(k) {
+    const isNew = k === 'new', p = api.profile(), log = $('#olLog').value.trim(), n = isNew ? nameFix($('#olUser').value) : k === 'in' ? (log.includes('@') ? '' : nameFix(log)) : (S.me || saved || {}).name || '';
+    const put = (id, t, no) => { const e = $(id); e.textContent = t; e.classList.toggle('no', !!no); }, N = $('#psN');
+    if (!$('#psG').firstChild) { let d = ''; for (let i = 0; i < 20; i++) for (let x = 0; x <= 408; x += 8) d += `${x ? 'L' : 'M'}${x} ${(20 + i * 13 + Math.sin(x / 26 + i * .5) * 11 + Math.sin(x / 9) * 2).toFixed(1)}`; const w = document.createElementNS('http://www.w3.org/2000/svg', 'path'); w.setAttribute('d', d); $('#psG').append(w); }
+    put('#psN', n || 'Your name', !n); N.style.fontSize = `${Math.min(1.75, 20 / Math.max(9, n.length)).toFixed(2)}em`;
+    const m = +$('#olDobM').value, d = +$('#olDobD').value; put('#psB', !isNew ? 'Safe with us' : m && d ? `${d} ${MON[m - 1]}` : 'Your birthday', isNew && !(m && d));
+    put('#psC', S.done ? `₦${S.srv.toLocaleString('en-US')}` : isNew ? `₦${(1e6 + (p ? Math.min(500000, Math.max(0, Math.floor(api.getCash() || 0))) : 10000)).toLocaleString('en-US')}` : 'Just as you left it');   // what the server gives a new account (START_CASH, START_MAX and WELCOME in world.js)
+    put('#psD', isNew ? `Given ${new Date().getDate()} ${MON[new Date().getMonth()]} ${new Date().getFullYear()}` : '');
+    const st = $('#psS'); st.className = `ps-s${isNew ? S.done ? ' red' : '' : ' green'}`; st.textContent = ''; if (!isNew || S.done) { const b = document.createElement('b'); b.textContent = isNew ? 'New\nin\ntown' : 'Wel\ncome\nback'; st.append(b); }
+  }
+  function passDone(then) { S.done = true; pass('new'); $('#onlinePanel').classList.add('done'); setTimeout(() => { if (S.panel) closePanel(); then(); }, 1900); }   // the account is ready: the stamp lands on the pass, then the game
   // "is it free?": one question at a time; no answer in 3 s means go on, the server looks again at the end
   function ask(o) { return new Promise(res => { const k = o.e !== undefined ? 'e' : 'u', v = o.e !== undefined ? o.e : o.u; const t = setTimeout(() => { S.ask = null; res({ ok: 1, late: 1 }); }, 3000); S.ask = m => { if (m.k && (m.k !== k || m.v !== v)) return; clearTimeout(t); S.ask = null; res(m); }; if (!send({ t: 'chk', ...o })) { clearTimeout(t); S.ask = null; res({ ok: 1, late: 1 }); } }); }
-  function nameSay(m, cls, sug) { const n = $('#olUserN'), b = $('#olSug'); n.textContent = m; n.className = cls || ''; b.textContent = ''; b.hidden = !(sug && sug.length); for (const x of sug || []) { const k = document.createElement('button'); k.type = 'button'; k.textContent = x; k.addEventListener('click', () => { $('#olUser').value = x; nameSay(`${x} is free`, 'good'); hideMsg(); }); b.append(k); } }
+  function nameSay(m, cls, sug) { const n = $('#olUserN'), b = $('#olSug'); n.textContent = m; n.className = cls || ''; b.textContent = ''; b.hidden = !(sug && sug.length); for (const x of sug || []) { const k = document.createElement('button'); k.type = 'button'; k.textContent = x; k.addEventListener('click', () => { $('#olUser').value = x; nameSay(`${x} is free`, 'good'); hideMsg(); pass(S.tab); }); b.append(k); }
+    if (sug && sug.length) { const k = document.createElement('button'), v = nameFix($('#olUser').value); k.type = 'button'; k.className = 'mine'; k.textContent = 'Is it yours? Sign in'; k.addEventListener('click', () => { $('#olLog').value = v; setTab('in'); $('#olPass').focus(); }); n.append(' ', k); } }
   function nameLook() { clearTimeout(S.nameT); const v = $('#olUser').value.trim(); if (v.length < 3) { nameSay('Other players see this name.'); return; } S.nameT = setTimeout(async () => { if (S.busy) return; const u = nameFix(v), r = await ask({ u }); if (nameFix($('#olUser').value) !== u || r.late || !r.k) return; nameSay(r.ok ? `${u} is free` : r.m, r.ok ? 'good' : 'bad', r.s); }, 450); }
   async function submit() {
     if (S.busy) return; hideMsg(); const k = S.tab, bad = (m, id) => { S.busy = false; showErr('login', m); if (id) $(id).focus(); };
     const em = $('#olMail').value.trim(), p = $('#olPass').value;
-    if ((k === 'mail' || (k === 'new' && S.step === 1)) && !mailOk(em)) return bad(em ? 'That email does not look right.' : 'Type your email.', '#olMail');
+    if ((k === 'mail' || (k === 'new' && S.step === 2)) && !mailOk(em)) return bad(em ? 'That email does not look right.' : 'Type your email.', '#olMail');
     if (k === 'mail') { if (!send({ t: 'email', e: em })) bad('Not connected yet. Try again in a moment.'); return; }
-    if ((k === 'in' || S.step === 1) && p.length < 6) return bad('Password: at least 6 characters.', '#olPass');
+    if ((k === 'in' || S.step === 2) && p.length < 6) return bad('Password: at least 6 characters.', '#olPass');
     if (S.st !== 'guest' || !S.ws) { connect(); return bad('Not connected yet. Try again in a moment.'); }
     if (k === 'in') { const u = $('#olLog').value.trim(); if (u.length < 3) return bad('Type your email or your player name.', '#olLog'); S.busy = true; buttons(); send({ t: 'login', u, p }); return; }
-    if (S.step === 1) { S.busy = true; buttons(); const r = await ask({ e: em }); S.busy = false; if (S.tab !== 'new' || S.step !== 1) return buttons(); if (!r.ok) { if (r.used) { $('#olLog').value = em; setTab('in'); } return bad(r.m, r.used ? '#olPass' : '#olMail'); } S.step = 2; view(); $('#olUser').focus(); return; }
-    const u = nameFix($('#olUser').value), dob = dobRead(); if (u.length < 3) return bad('Your name: at least 3 letters.', '#olUser'); $('#olUser').value = u;
-    if (!dob) return bad('Pick your day, month and year of birth.');
-    S.busy = true; buttons(); clearTimeout(S.nameT); const r = await ask({ u }); if (!r.ok) { nameSay(r.m, 'bad', r.s); return bad(r.m); }
+    const u = nameFix($('#olUser').value), dob = dobRead();
+    if (S.step === 1) {
+      if (u.length < 3) return bad('Your name: at least 3 letters.', '#olUser'); $('#olUser').value = u;
+      if (!dob) return bad('Pick your day, month and year of birth.');
+      S.busy = true; buttons(); clearTimeout(S.nameT); const r = await ask({ u }); S.busy = false; if (S.tab !== 'new' || S.step !== 1) return buttons(); if (!r.ok) { nameSay(r.m, 'bad', r.s); return bad(r.m); }
+      S.step = 2; view(); $('#olMail').focus(); return;
+    }
+    S.busy = true; buttons(); const r = await ask({ e: em }); if (S.tab !== 'new' || S.step !== 2) { S.busy = false; return buttons(); } if (!r.ok) { if (r.used) { $('#olLog').value = em; setTab('in'); } return bad(r.m, r.used ? '#olPass' : '#olMail'); }
     api.newMe(u); const L = api.look();   // from here on the person they picked is theirs
     if (!send({ t: 'reg', u, p, e: em, dob, cash: api.getCash(), look: L || undefined, life: api.getLife ? api.getLife() : undefined })) bad('Not connected yet. Try again in a moment.');
   }
@@ -543,7 +561,7 @@ export function createOnline(api) {
     const sub = $('#onlSub'), set = $('#olSetSub');
     const line = S.old ? 'New version out: reload the page' : S.kicked ? 'Signed in on another phone · tap to play here' : S.me ? `Online as ${S.me.name} · ${S.n} in Lagos` : saved && saved.tok ? (st === 'connecting' ? 'Connecting…' : 'Can’t reach the server · trying again') : 'Sign in to see other players';
     if (set) set.textContent = line;
-    if (sub) sub.textContent = S.old ? 'New version out. Reload the page.' : S.kicked ? 'Signed in on another phone. Tap to play here.' : S.me ? `As ${S.me.name}${S.n ? ` · ${plural(S.n, 'player')} in Lagos` : ''}${S.c ? ` · ${S.c.toLocaleString()} on the street` : ''}` : saved && saved.tok ? (st === 'connecting' ? 'Connecting…' : 'Can’t reach the server. Trying again.') : `Play with real people${S.n ? ` · ${plural(S.n, 'player')} in Lagos` : ''}${S.c ? ` · ${S.c.toLocaleString()} on the street` : ''}`;
+    if (sub) sub.textContent = S.old ? 'New version out. Reload the page.' : S.kicked ? 'Signed in on another phone. Tap to play here.' : S.me ? `As ${S.me.name}${S.n ? ` · ${plural(S.n, 'player')} in Lagos` : ''}${S.c ? ` · ${S.c.toLocaleString()} on the street` : ''}` : saved && saved.tok ? (st === 'connecting' ? 'Connecting…' : 'Can’t reach the server. Trying again.') : 'New here? It is free';
     lobbyText();
     const btn = $('#onlBtn'); if (btn) btn.classList.toggle('on', !!S.me);
     // the HUD
@@ -586,7 +604,7 @@ export function createOnline(api) {
   }
   function openFriends() { openPanel(); setTimeout(() => { const h = $('#olFrH'); if (h) h.scrollIntoView({ block: 'start' }); const i = $('#olFrIn'); if (i && !FRS.in.length) i.focus(); }, 60); }
   // the start screen: a new face sees "Create account" and "Sign in", a known one goes straight in
-  function lobbyText() { const h = $('#haveBtn'), b = $('#onlBtn b'), known = !!S.me || !!(saved && saved.tok); if (h) h.hidden = known; if (b) b.textContent = known ? 'Enter Lagos' : 'Create account'; }
+  function lobbyText() { const h = $('#haveBtn'), b = $('#onlBtn b'), known = !!S.me || !!(saved && saved.tok); if (h) h.hidden = known; if (b) b.textContent = known ? 'Enter Lagos' : 'Get your pass'; }
   function openLive(k) { S.wantLive = true; if (!S.me) setTab(k || (saved && saved.name ? 'in' : 'new')); openPanel(); S.wantLive = true; const i = $(S.tab === 'in' ? '#olLog' : '#olMail'); if (i && !i.value && !api.touch()) setTimeout(() => i.focus(), 50); }
   // an account from before emails: ask for it on the way in, once a day; true = the card is open and `then` comes after it
   function askMail(then) { if (!S.me || S.me.email) return false; const d = String(Math.floor(Date.now() / 864e5)); try { if (localStorage.getItem('naija-askmail') === d) return false; localStorage.setItem('naija-askmail', d); } catch (e) { return false; } setTab('mail'); openPanel(); S.mailThen = then; return true; }
@@ -599,13 +617,13 @@ export function createOnline(api) {
     $('#olSetBtn') && $('#olSetBtn').addEventListener('click', openPanel);
     $('#olClose').addEventListener('click', closePanel);
     P.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closePanel(); });
-    dobPick(); for (const s of ['#olDobD', '#olDobM', '#olDobY']) $(s).addEventListener('change', hideMsg);
+    dobPick(); for (const s of ['#olDobD', '#olDobM', '#olDobY']) $(s).addEventListener('change', () => { hideMsg(); pass(S.tab); });
     $('#olForm').addEventListener('submit', e => { e.preventDefault(); submit(); });
     $('#haveBtn').addEventListener('click', () => openLive('in'));
     $('#olBack').addEventListener('click', () => { S.step = 1; hideMsg(); view(); });
     $('#olSwap').addEventListener('click', () => { if (S.tab === 'mail') { closePanel(); return; } if (S.tab === 'in' && api.needPick && api.needPick()) { closePanel(); return; } setTab(S.tab === 'new' ? 'in' : 'new'); });
     $('#olEye').addEventListener('click', () => { const i = $('#olPass'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; $('#olEye').textContent = on ? 'Hide' : 'Show'; $('#olEye').setAttribute('aria-pressed', String(on)); });
-    $('#olUser').addEventListener('input', () => { hideMsg(); nameLook(); });
+    $('#olUser').addEventListener('input', () => { hideMsg(); nameLook(); pass(S.tab); }); $('#olLog').addEventListener('input', () => pass(S.tab));
     $('#olForgot').addEventListener('click', () => { const f = $('#olForgotF'); f.hidden = !f.hidden; $('#olResetF').hidden = true; if (!f.hidden) $('#olFUser').value = $('#olLog').value; hideMsg(); view(); });
     $('#olForgotF').addEventListener('submit', e => { e.preventDefault(); if (S.busy) return; const u = $('#olFUser').value.trim(); if (u.length < 3) return showErr('forgot', 'Type your email or player name.'); S.busy = true; buttons(); send({ t: 'forgot', u }); });
     $('#olResetF').addEventListener('submit', e => { e.preventDefault(); if (S.busy) return; S.busy = true; buttons(); send({ t: 'reset', u: $('#olFUser').value.trim(), code: $('#olCode').value.trim(), p: $('#olRPass').value }); });
