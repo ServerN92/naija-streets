@@ -66,7 +66,7 @@ export function createOnline(api) {
 
   function on(m) {
     switch (m.t) {
-      case 'guest': S.st = 'guest'; if (m.n != null) S.n = m.n; cnt(m); if (m.m && saved) { save(null); api.toast(m.m, 3); toStart(); } if (S.panel) view(); ui(); break;
+      case 'guest': S.st = 'guest'; if (m.n != null) S.n = m.n; cnt(m); if (m.m && saved) { save(null); api.toast(m.m, 3); toStart(); } if (S.panel) { view(); if (S.tab === 'new' && S.step === 1 && !$('#olUserN').className) nameLook(); } ui(); break;
       case 'chk': if (S.ask) S.ask(m); break;
       case 'me': signedIn(m); break;
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
