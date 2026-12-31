@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createStarts, PLACES, startOf, HOLD } from '../src/starts.js';
 import { lifeOk } from '../src/life.js';
-import { STARTS, campBeds, startGuess } from '../../src/starts.js';
+import { STARTS, campBeds, startGuess } from '../../src/starts.js';   // the page's own list: it must be on main together with this test
 const setup = () => { let t = 1e6; const online = new Map(), S = createStarts({ online, now: () => t }); return { S, online, adv: ms => { t += ms; } }; };
 test('the game and the server have the same list', () => { assert.equal(STARTS.length, 20); assert.deepEqual(STARTS.map(s => [s.t, s.cap]), PLACES.map(p => [p.t, p.cap])); assert.equal(new Set(STARTS.map(s => s.let || s.n)).size, 20); for (const s of STARTS) { if (s.t === 'camp') assert.equal(campBeds(s).length, 10); assert.ok(!s.let || lifeOk({ let: s.let }).let === s.let); } });
 test('132 men fill every place exactly, then the camps make room', () => { const { S } = setup(), n = PLACES.map(() => 0), beds = new Set(); for (let i = 0; i < 132; i++) { const q = S.pick('m'); n[q.i]++; if (PLACES[q.i].t === 'camp') beds.add(q.i + ':' + q.b); }
