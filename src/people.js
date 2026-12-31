@@ -29,7 +29,7 @@ const WHY = [['insult', 'Insults'], ['sex', 'Dirty talk'], ['scam', 'Scam or beg
 
 export function createPeople(A) {
   const st = mk('style'); st.textContent = CSS; document.head.append(st);
-  let D = { who: 0, age: 1, hi: [], l: [], blk: [] }, N = null, view = 'near', tab = 'near', who = '', T = null, open = false, find = '', shown = '', held = false, sure = '', sureT = 0;
+  let D = { who: 0, age: 1, hi: [], l: [], blk: [] }, N = null, All = null, view = 'near', tab = 'near', who = '', T = null, open = false, find = '', shown = '', held = false, sure = '', sureT = 0;
   let G = { l: [], ask: [] }, gid = 0, GT = null, ret = '', pick = new Set(), said = {};   // group chats (server/src/groups.js): the list, the open one, friends picked for a new one
   const ms = mk('p', 'ms'); ms.hidden = true; ms.setAttribute('role', 'status'); const P = mk('section'); P.id = 'pplBox'; P.hidden = true; P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', 'Players');
   const two = () => innerWidth >= 640, main = () => view === 'near' || view === 'list' || view === 'groups';
@@ -65,24 +65,35 @@ export function createPeople(A) {
   function make() { const n = gi.value.trim(); if (n.length < 3) { tell('Give the group a name, 3 letters or more.', 1); if (!A.touch) gi.focus(); return; } send({ t: 'gr', a: 'new', n, u: [...pick] }); }
   function dob() { dobOn = true; lb.append(mk('p', 'nt', 'Put your date of birth once to chat with players. Nobody else sees it.'), di, button('Save', 'go', () => { if (di.value) send({ a: 'dob', dob: di.value }); else tell('Choose your date of birth.', 1); })); }
   const pass = n => !find || String(n).toLowerCase().includes(find);
-  function go(v, n) { ms.hidden = true; if (v === 'card' && view === 'ginfo') { ret = 'ginfo'; T = null; } else if (v !== 'card' && v !== 'rep') ret = ''; view = v; ep.hidden = true; if (main()) tab = v; else if (v === 'chat') { if (tab === 'groups') tab = 'list'; } else if (/^(gchat|gnew)$/.test(v)) tab = 'groups'; if (v === 'groups') { GT = null; send({ t: 'gr', a: 'list' }); } if (v === 'gnew') { gi.value = ''; pick = new Set(); } if (v === 'gchat') { if (n !== undefined) { gid = n; GT = null; } n = undefined; if (!GT) send({ t: 'gr', a: 'open', g: gid }); inp.value = ''; } if (n !== undefined) { who = n; T = null; } if (v === 'near') { who = ''; T = null; send({ a: 'near' }); } if (v === 'list') { T = null; send({ a: 'list' }); } if (v === 'chat') { if (!T) send({ a: 'open', n: who }); inp.value = ''; } if (v === 'set') send({ a: 'list' }); draw(1); bd.scrollTop = v === 'chat' || v === 'gchat' ? 1e9 : 0; if ((v === 'chat' || v === 'gchat') && !A.touch) setTimeout(() => { if (!fm.hidden) inp.focus(); }, 40); }
+  function go(v, n) { ms.hidden = true; if (v === 'card' && view === 'ginfo') { ret = 'ginfo'; T = null; } else if (v !== 'card' && v !== 'rep') ret = ''; view = v; ep.hidden = true; if (main()) tab = v; else if (v === 'chat') { if (tab === 'groups') tab = 'list'; } else if (/^(gchat|gnew)$/.test(v)) tab = 'groups'; if (v === 'groups') { GT = null; send({ t: 'gr', a: 'list' }); } if (v === 'gnew') { gi.value = ''; pick = new Set(); } if (v === 'gchat') { if (n !== undefined) { gid = n; GT = null; } n = undefined; if (!GT) send({ t: 'gr', a: 'open', g: gid }); inp.value = ''; } if (n !== undefined) { who = n; T = null; } if (v === 'near') { who = ''; T = null; send({ a: 'near' }); send({ a: 'all' }); } if (v === 'list') { T = null; send({ a: 'list' }); } if (v === 'chat') { if (!T) send({ a: 'open', n: who }); inp.value = ''; } if (v === 'set') send({ a: 'list' }); draw(1); bd.scrollTop = v === 'chat' || v === 'gchat' ? 1e9 : 0; if ((v === 'chat' || v === 'gchat') && !A.touch) setTimeout(() => { if (!fm.hidden) inp.focus(); }, 40); }
   function draw(force) {
     const u = unread() + D.hi.length + (D.who === 2 ? 0 : G.ask.length); if (cb) { em.hidden = !u; em.textContent = u > 99 ? '99' : u; cb.classList.toggle('quiet', D.who === 2); } A.count(unread()); if (!open) return;
-    const W = two(), M0 = main(), Lv = A.live.list().map(f => [f.n, f.i, f.s, Math.round((f.e - Date.now()) / 6e4)]), key = JSON.stringify([view, tab, W, who, D, N, T, sure, find, G, gid, GT, [...pick], Lv, A.live.test().mine]); if (!force && (key === shown || held)) return; shown = key;
+    const W = two(), M0 = main(), Lv = A.live.list().map(f => [f.n, f.i, f.s, Math.round((f.e - Date.now()) / 6e4)]), key = JSON.stringify([view, tab, W, who, D, N, All, T, sure, find, G, gid, GT, [...pick], Lv, A.live.test().mine]); if (!force && (key === shown || held)) return; shown = key;
     const typing = [fi, gi, di].find(q => q === document.activeElement); P.classList.toggle('two', W); P.classList.toggle('r', !M0); ls.hidden = !W && !M0; cv.hidden = !W && M0; if (!ls.hidden) drawL(); if (!cv.hidden) drawR(force); if (typing && typing.isConnected) typing.focus();
+  }
+  // everybody online now, friends first: their names, and a way to them. Those shown above (close to you, or saying hi) are not repeated
+  function everyone(skip) {
+    if (!All) return; const L = All.l.filter(p => pass(p.n) && !skip.some(q => same(q.n, p.n))), F = L.filter(p => p.fr), O = L.filter(p => !p.fr);
+    const one = p => { const st = p.fr ? 1 : A.friend(p.n), j = A.jobWord(p.jb), can = p.s === 2, b = can ? button('Chat', 'go', () => go('chat', p.n)) : st === 2 ? button('Asked', '', () => {}) : p.fr ? null : button('Add', 'go', () => { A.addFriend(p.n); tell(`Friend request sent to ${p.n}.`); setTimeout(() => draw(1), 600); }); if (b && st === 2 && !can) b.disabled = true;
+      lb.append(row(p.n, [p.d != null ? p.d + ' m away' : '', p.fr ? 'friend' : j].filter(Boolean).join(' · ') || 'in Naija Streets now', p.fr && D.who !== 2 ? [mapb(p.n), ...(b ? [b] : [])] : b ? [b] : [], 1, () => { T = null; go('card', p.n); }, view === 'card' && same(p.n, who))); };
+    if (F.length) { lb.append(mk('h4', '', 'Friends online')); F.forEach(one); }
+    if (O.length) { lb.append(mk('h4', '', skip.length || F.length ? 'Everybody else online' : 'Everybody online')); O.forEach(one); }
+    if (!L.length && !skip.length) lb.append(mk('p', 'nt', find ? 'Nobody online has that name.' : 'You are the only player online right now. Call your friends!'));
   }
   function drawL() {
     const y = lb.scrollTop, q2 = D.who === 2; x1.hidden = two(); ft.hidden = q2 || !D.age; f1[0].hidden = f1[1].hidden = tab === 'groups'; f1[2].hidden = tab !== 'groups'; lb.textContent = tabs.textContent = '';
-    for (const [k, t, c] of [['list', 'Chats', cun()], ['near', 'Near me', D.hi.length], ['groups', 'Groups', q2 ? 0 : gun() + G.ask.length]]) { const b = mk('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(tab === k)); if (c) b.append(mk('em', '', c)); b.addEventListener('click', () => go(k)); tabs.append(b); }
-    if (q2) { lb.append(mk('p', 'nt', 'You are on quiet, so no chat of any player shows here.'), button('Change it', 'go', () => go('set'))); return; }
-    if (tab !== 'groups') if (tab === 'near' ? (N && N.l.length > 3) || find : D.l.length > 5 || find) lb.append(fi);
+    for (const [k, t, c] of [['near', All ? `Online ${All.n}` : 'Online', D.hi.length], ['list', 'Chats', cun()], ['groups', 'Groups', q2 ? 0 : gun() + G.ask.length]]) { const b = mk('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(tab === k)); if (c) b.append(mk('em', '', c)); b.addEventListener('click', () => go(k)); tabs.append(b); }
+    if (q2) { lb.append(mk('p', 'nt', 'You are on quiet, so no chat of any player shows here.'), button('Change it', 'go', () => go('set'))); if (tab === 'near') everyone([]); lb.scrollTop = y; return; }
+    if (tab !== 'groups') if (tab === 'near' ? (All && All.l.length > 6) || find : D.l.length > 5 || find) lb.append(fi);
     if (tab === 'near') {
-      if (!D.age) return dob(); dobOn = false;
+      if (!D.age) { dob(); everyone([]); lb.scrollTop = y; return; } dobOn = false;
       for (const h of D.hi) lb.append(row(h.n, `Says: ${h.m}`, [button('Reply', 'go', () => { close(); A.talk.open(h.n, { id: h.i, say: h.m, type: 1 }); }), icon(IC.x, 'Ignore', () => no(h.n))], 1));
       const L = N ? N.l.filter(p => pass(p.n) && !D.hi.some(h => same(h.n, p.n))) : [];
-      for (const p of L) { const j = A.job(p.i), s = [p.d + ' m away', p.fr ? 'friend' : j].filter(Boolean).join(' · '), w = button(p.fr || p.c ? 'Chat' : p.w ? 'Waiting…' : 'Message', p.w && !p.c ? '' : 'go', () => (p.fr || p.c ? go('chat', p.n) : (close(), A.talk.open(p.n, { id: p.i })))); w.disabled = !!p.w && !p.c && !p.fr; lb.append(row(p.n, s, p.fr || p.c ? [mapb(p.n), w] : [w], 1)); }
-      if (!N) lb.append(mk('p', 'nt', 'Looking around…')); else if (!L.length && !D.hi.length) lb.append(mk('p', 'nt', find ? 'Nobody near you has that name.' : 'No player is close to you now. Go where people gather, like the club, the market or the motor park.'));
+      if (L.length) lb.append(mk('h4', '', 'Close to you'));
+      for (const p of L) { const j = A.job(p.i), s = [p.d + ' m away', p.fr ? 'friend' : j].filter(Boolean).join(' · '), w = button(p.fr || p.k ? 'Chat' : p.w ? 'Waiting…' : 'Message', p.w && !p.k ? '' : 'go', () => (p.fr || p.k ? go('chat', p.n) : (close(), A.talk.open(p.n, { id: p.i })))); w.disabled = !!p.w && !p.k && !p.fr; lb.append(row(p.n, s, p.fr || p.k ? [mapb(p.n), w] : [w], 1)); }
+      if (!N && !All) lb.append(mk('p', 'nt', 'Looking around…'));
       if (N && N.off) lb.append(mk('p', 'nt', `${N.off} more ${N.off === 1 ? 'player' : 'players'} here ${N.off === 1 ? 'is' : 'are'} not taking messages now.`));
+      everyone([...L, ...D.hi]);
     } else if (tab === 'list') {
       const L = D.l.filter(c => pass(c.n)), F = A.friends().filter(f => pass(f.n) && !D.l.some(c => same(c.n, f.n)));
       for (const c of L) { lb.append(row(c.n, (c.me ? 'You: ' : '') + c.m, [mapb(c.n), side(c.t, c.un)], c.on, () => go('chat', c.n), view !== 'list' && same(c.n, who) && view !== 'gchat')); }
@@ -101,7 +112,7 @@ export function createPeople(A) {
   function drawR(force) {
     const y = bd.scrollTop, low = bd.scrollHeight - y - bd.clientHeight < 50, M0 = main(); bd.textContent = hf.textContent = '';
     bk.hidden = two() && /^(chat|gchat|gnew|set)$/.test(view) || M0; mo.hidden = view !== 'chat' && !(view === 'gchat' && GT); f2.hidden = view !== 'gnew'; f2b.textContent = pick.size ? `Make the group with ${pick.size} ${pick.size === 1 ? 'friend' : 'friends'}` : 'Make the group'; fm.hidden = view === 'gchat' ? !GT : view !== 'chat' || !T || !!T.no; if (fm.hidden) ep.hidden = true; pb.classList.toggle('lv', !fm.hidden && !!A.live.sharing(dest())); P.dataset.v = view;
-    if (M0) { h3.textContent = sm.textContent = ''; const e = mk('div', 'em0'), t = { near: ['👋', 'Who is around you', 'Tap Message beside a name and say hello.'], list: ['💬', 'Your chats', 'Tap a name to open the chat.'], groups: ['🎉', 'Your groups', 'Tap a group, or make a new one with your friends.'] }[tab]; e.append(mk('span', '', t[0]), mk('b', '', t[1]), t[2]); bd.append(e); return; }
+    if (M0) { h3.textContent = sm.textContent = ''; const e = mk('div', 'em0'), t = { near: ['👋', 'Real people playing now', 'Tap a name to see them, say hi, or add them as a friend.'], list: ['💬', 'Your chats', 'Tap a name to open the chat.'], groups: ['🎉', 'Your groups', 'Tap a group, or make a new one with your friends.'] }[tab]; e.append(mk('span', '', t[0]), mk('b', '', t[1]), t[2]); bd.append(e); return; }
     if (view === 'chat') {
       h3.textContent = who; const c = D.l.find(c => same(c.n, who)); hf.append(face(who, 40, c ? c.on : T && T.on)); sm.textContent = !T ? 'Opening…' : (T.fr ? 'Your friend · ' : '') + ((c ? c.on : T.on) ? 'online' : 'offline, they will see it later'); if (!T) return; let k = '';
       for (const L of T.l) { const [me, m, t, id, h, kd] = L, q = day(t); if (q !== k) { k = q; bd.append(mk('span', 'dy', q)); }
@@ -161,9 +172,9 @@ export function createPeople(A) {
   const vv = window.visualViewport, kbIn = () => P.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';   // a phone's keyboard: the card gets smaller and stays over it
   function fit(h = vv ? vv.height : innerHeight, y = vv ? vv.offsetTop : 0) { const k = open && kbIn() && h < innerHeight * .8; P.classList.toggle('kb', k); if (k) { P.style.setProperty('--gvh', h + 'px'); P.style.setProperty('--gvt', y + 'px'); if (view === 'chat' || view === 'gchat') bd.scrollTop = 1e9; } else { P.style.removeProperty('--gvh'); P.style.removeProperty('--gvt'); } }
   if (vv && A.touch) { vv.addEventListener('resize', () => fit()); vv.addEventListener('scroll', () => fit()); P.addEventListener('focusout', () => setTimeout(fit, 60)); }
-  let tick = 0; setInterval(() => { D.hi = D.hi.filter(h => !h.t || Date.now() - h.t < 598e3); if (!document.hidden && open && tab === 'near' && (two() || view === 'near') && D.age && D.who !== 2) A.send({ t: 'dm', a: 'near' }); if (!document.hidden && open && ++tick % 3 === 0 && (tab === 'list' || view === 'chat')) A.send({ t: 'dm', a: 'list' }); if (!document.hidden && open && tick % 3 === 0 && tab === 'groups' && (two() || view === 'groups')) A.send({ t: 'gr', a: 'list' }); draw(); }, 3000);   // (who is online now)
+  let tick = 0; setInterval(() => { D.hi = D.hi.filter(h => !h.t || Date.now() - h.t < 598e3); if (!document.hidden && open && tab === 'near' && (two() || view === 'near')) { if (D.age && D.who !== 2) A.send({ t: 'dm', a: 'near' }); A.send({ t: 'dm', a: 'all' }); } if (!document.hidden && open && ++tick % 3 === 0 && (tab === 'list' || view === 'chat')) A.send({ t: 'dm', a: 'list' }); if (!document.hidden && open && tick % 3 === 0 && tab === 'groups' && (two() || view === 'groups')) A.send({ t: 'gr', a: 'list' }); draw(); }, 3000);   // (who is online now)
   function learn(m) {   // which person each name plays as (for the faces)
-    if (m.c && m.n) know(m.n, m.c); for (const l of [m.t === 'dm' && m.hi, (m.t === 'dm' || m.t === 'dmnear') && m.l, m.mem]) if (l) for (const q of l) know(q.n, q.c);
+    if (m.c && m.n) know(m.n, m.c); for (const l of [m.t === 'dm' && m.hi, (m.t === 'dm' || m.t === 'dmnear' || m.t === 'dmall') && m.l, m.mem]) if (l) for (const q of l) know(q.n, q.c);
   }
   addEventListener('resize', () => { if (open) draw(1); });
   return {
@@ -171,6 +182,7 @@ export function createPeople(A) {
       learn(m);
       if (m.t === 'dm') { const old = D.hi; D = { who: m.who, age: m.age, hi: m.hi.map(h => ({ ...h, t: (old.find(o => same(o.n, h.n)) || { t: Date.now() }).t })), l: m.l, blk: m.blk }; if (D.who === 2) A.hush(); if (!dobOn || D.age) draw(); }
       else if (m.t === 'dmnear') { N = m; if (!dobOn || D.age) draw(); }
+      else if (m.t === 'dmall') { All = m; if (!dobOn || D.age) draw(); }
       else if (m.t === 'dmhi') hello(m);
       else if (m.t === 'dmyes') { if (open && view === 'near') go('chat', m.n); else tell(`${m.n} accepted. You can chat now.`); }
       else if (m.t === 'dmlog') { if (view === 'chat' && same(m.n, who)) { who = m.n; T = m; const c = D.l.find(c => same(c.n, m.n)); if (c) { c.un = 0; c.on = m.on; } draw(1); bd.scrollTop = 1e9; if (open && !A.touch && !fm.hidden) inp.focus(); } }
@@ -189,7 +201,7 @@ export function createPeople(A) {
         const here = open && view === 'gchat' && m.i === gid && GT, mut = !m.me && A.muted(m.n); if (GT && m.i === gid) { GT.l.push([m.me ? '' : m.n, m.m, m.at, m.k]); if (GT.l.length > 80) GT.l.shift(); } if (here && !m.me) send({ t: 'gr', a: 'read', g: gid });
         const c = G.l.find(c => c.i === m.i); if (c && !mut) { Object.assign(c, { by: m.n, me: m.me, m: m.m, t: m.at }); G.l = [c, ...G.l.filter(x => x !== c)]; if (!m.me && !here) { c.un = (c.un || 0) + 1; if (Date.now() - (said[m.i] || 0) > 2e4) { said[m.i] = Date.now(); if (open) tell(`${c.n} · ${m.n}: ${m.m}`); else A.line({ n: m.n, m: m.m, ch: 'g', g: m.i, gn: c.n }); } } } if (m.me && A.talk.sent('', 'g')) A.line({ n: c ? c.n : 'Group', m: m.m, ch: 'g', g: m.i, gn: c ? c.n : 'Group', mine: 1 }); draw(!!here); if (here) bd.scrollTop = 1e9;   // (a busy group shows one pop-up in 20 seconds; the number counts all)
       }
-      else if (m.t === 'dmout') { G = { l: [], ask: [] }; GT = null; gid = 0; D = { who: 0, age: 1, hi: [], l: [], blk: [] }; N = T = null; A.talk.out(); if (open) close(); draw(); }
+      else if (m.t === 'dmout') { G = { l: [], ask: [] }; GT = null; gid = 0; D = { who: 0, age: 1, hi: [], l: [], blk: [] }; N = T = All = null; A.talk.out(); if (open) close(); draw(); }
       else if (m.t === 'ok' || m.t === 'err') { if (m.t === 'err' && A.talk.failed(m.m)) return; tell(m.m, m.t === 'err'); if (m.t === 'err' && open && view === 'chat' && T && /not taking|on quiet|friends only|Say hi/.test(m.m)) { T.no = m.m; draw(1); } }
     },
     show, close, redraw: () => draw(1), toggle: () => (open ? close() : show(D.hi.length || !(unread() + G.ask.length) || D.who === 2 ? (D.l.length && !D.hi.length ? 'list' : 'near') : cun() ? 'list' : 'groups')), person: n => { T = null; ret = ''; show('card', n); }, join, block: n => { D.hi = D.hi.filter(h => !same(h.n, n)); send({ a: 'block', n }); draw(1); }, ignore: no, read: n => { const c = D.l.find(c => same(c.n, n)); if (c && c.un) { c.un = 0; send({ a: 'read', n }); draw(1); } }, talks: n => A.friend(n) === 1 || D.l.some(c => same(c.n, n)),

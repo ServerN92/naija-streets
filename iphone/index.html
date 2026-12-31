@@ -24,13 +24,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="c15421034f">
+<meta name="ns-build" content="838b0e9fd8">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=c15421034f">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=838b0e9fd8">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -659,7 +659,7 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 #frBtn{position:relative}#frBtn em{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font:700 11px/18px sans-serif;font-style:normal;text-align:center}
 .okick{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.4);font-size:14px;display:flex;flex-direction:column;gap:8px}
 .okick button{align-self:flex-start;min-height:42px;border-radius:10px;border:none;background:var(--danfo);color:var(--ink);font-weight:700;padding:0 14px}
-.onlN{font-weight:700;font-size:13px;color:#7ee2a0;text-shadow:0 1px 3px #000;white-space:nowrap}.onlN::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fd17e;margin-right:5px;vertical-align:1px;box-shadow:0 0 6px #2fd17e}
+.onlN{position:relative;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:rgba(14,17,22,.6);color:#f2ede0;font:700 13px var(--fb);min-height:28px;padding:3px 11px 3px 9px;white-space:nowrap;cursor:pointer;touch-action:manipulation}.onlN[hidden]{display:none!important}.onlN b{font-weight:700}.onlN i{font-style:normal;color:#9fd8ae}.onlN::after{content:'';position:absolute;inset:-7px -4px}.onlN::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#4fb87c;flex:none}
 .chatlog{position:absolute;left:calc(16px + var(--sl));top:calc(128px + var(--st));width:min(420px,44vw);display:flex;flex-direction:column;gap:3px;pointer-events:auto;font-size:15px;line-height:1.25;z-index:4}
 .chatlog .cl{background:rgba(12,14,18,.55);border-radius:8px;padding:4px 9px;text-shadow:0 1px 2px #000;overflow-wrap:anywhere;align-self:flex-start;max-width:100%;box-sizing:border-box}
 .chatlog .cl b{margin-right:6px}.chatlog .cl b.mutable{cursor:pointer;text-decoration:underline dotted}
@@ -726,7 +726,7 @@ body.touchui{--u:64px;--mw:78px}
 body.touchui .tl{top:calc(10px + var(--st));left:calc(14px + var(--sl));gap:0}
 body.touchui .tl .me{order:0;margin-top:0;align-self:flex-start}body.touchui .tl .vitals2{order:1}
 body.touchui .loc{order:2;max-height:0;opacity:0;transition:opacity .4s,max-height .4s;margin-top:0;font-size:12.5px}body.touchui .loc.on{max-height:18px;opacity:.95;margin-top:5px}
-body.touchui .vitals2 .onlN{display:none}body.touchui.more .vitals2 .onlN{display:inline}
+body.touchui .vitals2 .onlN{min-height:26px;padding:3px 10px 3px 8px;font-size:12px}
 body.touchui #moreBtn{display:grid}body.touchui .tr #frBtn,body.touchui .tr #chatBtn,body.touchui .tr #setBtn{display:none}
 body.touchui.more .tr #frBtn:not([hidden]),body.touchui.more .tr #chatBtn:not([hidden]),body.touchui.more .tr #setBtn{display:grid;position:absolute;width:44px;height:44px;background:rgba(14,17,22,.92)}
 body.touchui.more #clock{visibility:hidden}
@@ -791,7 +791,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
             <span class="cb" id="easeFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4v8H6zM4.5 11.500h14c0 3.600-2.200 5.600-4.500 6.200l.6 3.300H8.400l.5-3.600C6.500 16.600 4.500 14.500 4.500 11.500Z"/></svg></span><b>TOILET</b><u>100%</u></span>
             <span class="cb" id="bathFill"><span class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V6.500A3 3 0 0 1 11 6M7.500 9.500a4 4 0 0 1 7.500-1.600ZM11 12.500l-.6 2M14.200 11.500l1.200 1.800M10 17.500l-.6 2M14.500 16.500l1 1.800M18.500 13l1.300 1.400"/></svg></span><b>BATH</b><u>100%</u></span>
           </div></div></div></div>
-    <div class="vitals2"><span class="stars" id="stars" hidden aria-label="Police wanted level"></span><span class="hunt" id="hunt" hidden role="status"></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button><span class="onlN" id="onlN" hidden></span></div>
+    <div class="vitals2"><span class="stars" id="stars" hidden aria-label="Police wanted level"></span><span class="hunt" id="hunt" hidden role="status"></span><button type="button" class="weap" id="weap" hidden aria-label="Change weapon">Fists</button><button type="button" class="onlN" id="onlN" hidden></button></div>
     <div class="foe" id="foe" hidden><span id="foeName">AREA BOY</span><div class="hpbar"><i id="foeFill"></i></div></div></div>
   <div class="tr">
     <div class="chip" id="clock" aria-live="off"><svg id="wIcon" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="t" id="clockT">--:--</span><span class="w" id="clockW"></span></div>
@@ -1116,7 +1116,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=c15421034f"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=838b0e9fd8"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1146,7 +1146,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=c15421034f"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=838b0e9fd8"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
