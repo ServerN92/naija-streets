@@ -41,6 +41,7 @@ const MAX_SEEN = 30;              // the nearest 30 at most
 const NEAR_CHAT = 60;             // "near" chat reaches this far (m)
 const START_MAX = 500000;          // money you can bring from playing as a guest, when you make an account
 const START_CASH = 10000;          // what a new life starts with (under the bridge)
+const WELCOME = 1000000;           // the welcome package from Naija Streets, on top of that, for every new account
 const CASH_MAX = 1e14, whole = n => Math.trunc(+n) || 0;   // whole naira, exact far past a trillion (never | 0: that cuts at 2.1 billion)
 const EARN_CAP = 2500000, EARN_RATE = 1500;
 export const BND_PAY = 3000000; let BND_GAP = 8 * 60e3;   // the bandit-convoy reward and how often one player can get it
@@ -210,7 +211,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     db.seen(u.id, t);
     const life = db.lifeGet(u.id);
     if (life) { C.p.rk = rankOf(life.cr); C.p.jb = jbOf(u.id, life); C.p.sm = life.dirt >= 1 ? 1 : 0; }
-    send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, ...counts() });
+    send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, gift: db.giftOf(u.id) || undefined, ...counts() });
     contacts.hello(C); chatrooms.hello(C); dm.hello(C); groups.hello(C); biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); resto.hello(C); deal.hello(C); bag.hello(C); dance.hello(C); craft.hello(C); daily.hello(C);
     log('in', u.name, online.size);
   }
@@ -245,10 +246,10 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const { salt, hash } = await hashPass(m.p);
     if (taken()) return;
     const life = credCap(lifeOk(m.life, now()), null, now());   // the life you lived as a guest comes with you (and the money, up to a limit)
-    const cash = life ? Math.max(0, Math.min(START_MAX, Math.floor(+m.cash || 0))) : START_CASH;
+    const cash = life ? Math.max(0, Math.min(START_MAX, Math.floor(+m.cash || 0))) : START_CASH, all = cash + WELCOME;
     const look = lookOk(m.look);
-    const id = db.addUser({ name, salt, hash, email, now: now(), cash, look: look ? JSON.stringify(look) : null });
-    db.log(id, now(), cash, 0, cash, 'start');
+    const id = db.addUser({ name, salt, hash, email, now: now(), cash: all, look: look ? JSON.stringify(look) : null });
+    db.log(id, now(), cash, 0, cash, 'start'); db.log(id, now(), WELCOME, 0, all, 'gift'); db.giftAdd(id, WELCOME);
     if (life) db.lifePut(id, life);
     if (m.dob) love.setDob(id, m.dob);   // only the day they turn 18 is kept
     log('new account', name);
@@ -451,7 +452,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function dl(C, m) { C.dlLim = C.dlLim || new Bucket(10, 2); if (!C.dlLim.take()) return; if (typeof m.a === 'string') deal.handle(C, m); }
   function sch(C, m) { C.schLim = C.schLim || new Bucket(8, 1); if (!C.schLim.take()) return; if (typeof m.a === 'string') school.handle(C, m); }
   function rch(C, m) { C.rchLim = C.rchLim || new Bucket(8, 1); if (!C.rchLim.take()) return; rich.handle(C, m); }
-  const IN = { nw, gc, dm: dmsg, gr: grp, gw, rs, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs };
+  const IN = { nw, gc, dm: dmsg, gr: grp, gw, rs, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs, gift: C => db.giftTold(C.user.id) };
   const SLOW = new Set(['hi', 'reg', 'login', 'forgot', 'reset', 'pw', 'del']);   // these wait on password hashing: one at a time
   function join(ws, ip) {
     const C = { ws, ip, user: null, p: null, seen: null, msgs: new Bucket(60, 30), bad: 0, t0: now(), busy: false };
