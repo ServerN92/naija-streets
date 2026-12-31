@@ -104,6 +104,7 @@ const CSS = `
 .cb-hero.wk{background:linear-gradient(140deg,#5b21b6,#2e1065)}
 .sk-row{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:0 3.4cqw 3cqw}.sk-row .fm-btn{text-align:center;padding:2.2cqw}
 .iph-li .rk-tag{flex:none;font-size:3cqw;font-weight:700;color:#5b21b6;white-space:nowrap}
+.cb-hero.wk.bj{background:linear-gradient(140deg,#14508f,#0a2c55)}.bjv .rk-tag{font-size:max(13px,3.7cqw);color:#0f7a46}.bjv .iph-li.mine{background:rgba(20,80,143,.12)}
 .iph-app.light .iph-li small.wrap,.iph-li small.wrap{white-space:normal}
 /* gist (social) */
 .gx-post{background:rgba(255,255,255,.05);border-radius:4cqw;padding:3.4cqw;margin:0 0 3.4cqw}
@@ -244,6 +245,7 @@ const ICONS = {
   prin: ['linear-gradient(180deg,#2b4688,#101d3d)', '#f0cf7c', SV('<path d="M12 2l2.6 5 5.4.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.4-.8z" fill="#f0cf7c"/><rect x="5" y="19" width="14" height="2.4" rx="1.2" fill="#f0cf7c"/>')],
   school: ['linear-gradient(180deg,#ffb84d,#e0701a)', '#fff', SV('<path d="M12 5 1.5 10 12 15l10.5-5z" fill="#fff"/><path d="M6 13v4c2 2 10 2 12 0v-4l-6 3z" fill="#fff" opacity=".85"/><path d="M21 11v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>')],
   mega: ['linear-gradient(180deg,#d9a531,#7a4a00)', '#fff', SV('<path d="M5 20V6l8-3v17M13 9l6 2v9M3 20h18" stroke="#fff"/><path d="M8 8.500h2M8 12h2M8 15.500h2M15.500 13.500h1.500M15.500 16.500h1.500" stroke="#ffe9a8"/>')],
+  bankjob: ['linear-gradient(180deg,#2f7fd6,#0f3f7d)', '#fff', SV('<path d="M4 20V11M20 20V11M2.5 20.5h19M3 10.5 12 5l9 5.5z" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12.6" r="1.9" fill="#ffd54a" stroke="none"/><path d="M8.6 20c.2-3 1.5-4.4 3.4-4.4s3.2 1.4 3.4 4.4z" fill="#ffd54a" stroke="none"/>')],
   ranks: ['linear-gradient(180deg,#8a5cf6,#4c1d95)', '#fff', SV('<circle cx="12" cy="6" r="3" fill="#ffd54a" stroke="none"/><path d="M12 9v4M5 17v-4h14v4" stroke="#fff"/><circle cx="5" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="12" cy="18.5" r="2.4" fill="#fff" stroke="none"/><circle cx="19" cy="18.5" r="2.4" fill="#fff" stroke="none"/><path d="M12 13v4"/>')],
   cars: ['linear-gradient(180deg,#3aa0ff,#0b4fa8)', '#fff', SV('<path d="M3 16v-3.2l2-.8 2-4.5A2 2 0 0 1 8.8 6h6.4A2 2 0 0 1 17 7.5l2 4.5 2 .8V16z" fill="#fff" stroke="#fff"/><circle cx="7.5" cy="16.5" r="2.2" fill="#0b4fa8"/><circle cx="16.5" cy="16.5" r="2.2" fill="#0b4fa8"/>')],
   rich: ['linear-gradient(180deg,#3a2a08,#120c02)', '#ffd54a', SV('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.8 10.5H4.8z" fill="#ffd54a" stroke="#ffd54a"/>')],
@@ -391,13 +393,13 @@ export function createPhone(api) {
   // every app: its name and, in plain words, what it is for. They stand in groups on the home screen
   const go = k => () => openApp(k), A1 = {
     hustle: ['My Job', 'What to do now, and how to earn'], services: ['Services', 'Hire a cleaner, cook, nurse, mechanic. Or work and earn'], work: ['Deliveries', 'Carry packages across Lagos for quick cash'], farm: ['My Farm', 'Your crops, animals, store and today\'s prices'], mega: ['Big Business', 'Own a company worth billions. For people who have been the boss'], ranks: ['Work Ranks', 'The boss and staff of every workplace, and how to take the seat'], school: ['School', 'Apply to a school, get a certificate, earn more'], prin: ['Principal', 'Accept the students of both schools'], laptop: ['Laptop', 'Online street story. Risky money!'],
-    wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'Apply to work at the Central Bank'],
+    wallet: ['Bank', 'Your balance, send money, loans'], rich: ['Rich List', 'How much you are worth, and who is richest'], cbn: ['CBN Job', 'The Central Bank: for bankers who reached the top'], bankjob: ['Bank Job', 'Become a banker: 20 banks, 15 posts, then the CBN'],
     home: ['Furniture', 'Buy furniture and see what is in your store'], pets: ['Pets', 'Buy a pet for your house, its food and its clothes'], tokunbo: ['Used Goods', 'Tokunbo market: buy and sell second-hand furniture'], rent: ['Rent', 'Your room, your rent, and houses to let'], cars: ['My Cars', 'Find your car, or have a driver bring it'],
     maps: ['Map', 'Every place in Lagos, and the way to it', () => { api.openMap(); }], ride: ['Taxi', 'Naija Ride: book a car or okada'], weather: ['Weather', 'Rain or sun today'],
     love: ['Love', 'Find a date, your partner, your wedding'], photos: ['Photos', 'The pictures you snapped'], politics: ['Politics', 'Join a party, vote, run for office'],
     sos: ['Police', 'Call 112 for help', () => { openApp('phone'); startCall(CONTACTS.find(c => c.police)); }], settings: ['Settings', 'Your name and wallpaper'],
     orders: ['Orders', 'Customers call you: sew, cook, paint, repair, snap'], daily: ['Daily Gift', 'A gift every day, and three small tasks'],
-  }, GROUPS = [['Work and earn', ['hustle', 'work', 'services', 'ranks', 'farm', 'school', 'mega', 'prin', 'laptop', 'cbn']], ['Every day', ['daily', 'orders']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'pets', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
+  }, GROUPS = [['Work and earn', ['hustle', 'bankjob', 'work', 'services', 'ranks', 'farm', 'school', 'mega', 'prin', 'laptop', 'cbn']], ['Every day', ['daily', 'orders']], ['Move around', ['maps', 'ride', 'weather']], ['House and cars', ['home', 'pets', 'tokunbo', 'rent', 'cars']], ['My money', ['wallet', 'rich']], ['Help', ['sos', 'settings']], ['People and fun', ['love', 'photos', 'politics']]];
   const HINT = { hustle: 'Press the green button. It shows you what to do and where to go.', work: 'Tap a job to take it. Then follow the green arrows on the road.', services: 'Tap a person to hire them, or tap Find work and earn.', farm: 'Your crops, animals and store. Prices change every day.', school: 'Pick a school, then a course. A certificate gives you more pay.', wallet: 'See your money, send it to a friend, or take a loan.', home: 'Buy furniture here, then place it when you are inside your house.', tokunbo: 'Used furniture from other people. Cheaper than new.', cars: 'Tap Find to see the way to your car, or Bring to have it driven to you.', ride: 'Choose where you are going. A driver comes and carries you there.', orders: 'Customers call you here. Take the order, do the work, get paid.', daily: 'Collect your gift every day. Do three small tasks for more.', gist: 'See what people post. Tap + to post your own photo.', love: 'Find a date, then call or visit them to grow the love.', pets: 'Buy a pet for your house. Feed it and bath it to keep it happy.', rent: 'Pay your rent here, or find a room to let.', ranks: 'Do your work every day to rise. The best worker becomes the boss.', mega: 'Big companies you can buy when you have been the boss.', politics: 'Join a party, vote, or run for office.', laptop: 'Risky money. Police can catch you.' };
   const appOf = k => [k, A1[k][0], A1[k][2] || go(k)], shown = k => k === 'prin' ? !!(api.prin && api.prin()) : k !== 'rent' || (api.rent && api.rent());
   const DOCK = [['phone', 'Phone', () => openApp('phone')], ['msg', 'Messages', () => openApp('msg')], ['gist', 'Gist', () => openApp('gist')], ['camera', 'Camera', () => openCamera()]];
@@ -450,7 +452,7 @@ export function createPhone(api) {
   function goBack() { if (R.call) { endCall(); return; } if (!R.app) return; (R.back || goHome)(); }
   function syncNav() { backB.disabled = !(R.app || R.call); }
   function phToast(t) { const o = scr.querySelector('.iph-hud'); if (o) o.remove(); const d = h('div', 'iph-hud', t); scr.append(d); setTimeout(() => d.remove(), 1900); }
-  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, orders: ordersApp, daily: dailyApp, school: schoolApp, prin: prinApp, ranks: ranksApp, mega: megaApp, services: servicesApp, pets: petsApp, allapps: allApps })[k](arg); }
+  function openApp(k, arg) { if (api.indoors && api.indoors() && ['ride', 'work', 'hustle', 'farm', 'yahoo'].includes(k)) { phToast('Go outside first'); return; } R.app = k; ({ love: loveApp, hustle: hustleApp, ride: rideApp, work: workApp, farm: farmApp, home: homeApp, tokunbo: tokunboApp, rent: rentApp, gist: gistApp, msg: msgApp, phone: phoneApp, photos: photosApp, wallet: walletApp, weather: weatherApp, settings: settingsApp, cbn: cbnApp, bankjob: bankjobApp, laptop: laptopApp, politics: politicsApp, rich: richList, cars: carsApp, orders: ordersApp, daily: dailyApp, school: schoolApp, prin: prinApp, ranks: ranksApp, mega: megaApp, services: servicesApp, pets: petsApp, allapps: allApps })[k](arg); }
 
   // what each app is for: tap one to open it
   function allApps() { const b = frameApp('Your apps', { light: true });
@@ -641,6 +643,9 @@ export function createPhone(api) {
     if (R.sack === key) { const g = h('div', 'sk-row'); for (const [k, t] of Object.entries(why)) g.append(btn('fm-btn no', [t], () => { R.sack = null; send(k); })); L.append(g); } }
   function ranksApp(p) {   // Work Ranks: every workplace, its boss, the staff (the game makes the words)
     R.rkP = p || ''; const d = api.ranks(R.rkP), b = p ? frameApp(d.title, { light: true, back: ['Ranks', () => { R.sack = null; openApp('ranks'); }] }) : frameApp('Work Ranks', { light: true }); R.view.querySelector('h1').style.color = '#5b21b6'; rowsOf(d, b); }
+  function bankjobApp(p) {   // Bank Job: your desk, the 20 banks, every post and its pay (src/bankjob.js makes the words)
+    R.bjP = p || ''; if (api.bankjobAsk && Date.now() - (R.bjT || 0) > 5e3) { R.bjT = Date.now(); api.bankjobAsk(); }
+    const d = api.bankjob(R.bjP), b = p ? frameApp(d.title, { light: true, back: ['Bank Job', () => openApp('bankjob')] }) : frameApp(d.title, { light: true }); R.view.querySelector('h1').style.color = '#14508f'; rowsOf(d, b); const H = b.querySelector('.cb-hero'); if (H) H.classList.add('bj'); b.classList.add('bjv'); }
   function megaApp(k) {   // Big Business: the huge companies (src/mega.js makes the words)
     R.mgK = k || ''; const d = api.mega(R.mgK), b = k ? frameApp(d.title, { light: true, back: ['Companies', () => openApp('mega')] }) : frameApp(d.title, { light: true }); R.view.querySelector('h1').style.color = '#8a5a00'; rowsOf(d, b); }
   function rowsOf(d, b) {
@@ -668,7 +673,7 @@ export function createPhone(api) {
     if (d.tasks.length) { b.append(h('div', 'iph-h', 'Your first tasks')); const L = list(); for (const t of d.tasks) L.append(h('div', 'mj-t' + (t.done ? ' done' : t.now ? ' now' : ''), h('i', null, t.done ? '✓' : ''), h('span', null, t.t), t.sub ? h('em', null, t.sub) : null)); }
     else if (d.bonus) b.append(h('div', 'iph-note', `Finish today's work and get ${d.bonus} extra.`));
     const r = d.rank; b.append(h('div', 'iph-h', 'Your rank')); const K = h('div', 'mj-r', h('b', null, r.n)); K.append(h('small', null, r.pol ? 'Make arrests to rise.' : `${r.pay ? `Your pay is ${r.pay}% higher.` : 'Work more and your pay goes up.'}${r.set ? ` Your boys bring you ${r.set} every day.` : ''}`));
-    if (r.next) { const q = h('div', 'br'), i = h('i'); i.style.width = Math.max(3, Math.min(100, Math.round((r.pts - r.from) / (r.of - r.from) * 100))) + '%'; q.append(i); K.append(q, h('small', null, `${r.pts} of ${r.of} points to become ${r.next}`)); } list().append(K);
+    if (r.next) { const q = h('div', 'br'), i = h('i'); i.style.width = Math.max(3, Math.min(100, Math.round((r.pts - r.from) / (r.of - r.from) * 100))) + '%'; q.append(i); K.append(q, h('small', null, `${r.pts} of ${r.of} ${r.u || 'points'} to become ${r.next}`)); } list().append(K);
     if (d.rows.length) jobRows(list(), d.rows, again); jobRows(list(), [d.pick], again); }
   function jobRows(L, rows, again) { for (const r of rows) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, r.name), r.sub ? h('small', null, r.sub) : ''); if (r.warn) tx.firstChild.style.color = '#0f7a46'; row.append(tx); if (r.btn) row.append(btn('fm-btn' + (r.off ? ' off' : ''), [r.btn], () => { if (r.off || !r.act) return; r.act(); setTimeout(again, 60); })); L.append(row); } }
   // ---------------------------------------------------------------- CBN: the Central Bank (apply, your position and pay, the Governor's desk)
@@ -677,29 +682,31 @@ export function createPhone(api) {
     const b = frameApp('CBN Job', { light: true }); R.view.querySelector('h1').style.color = '#0b5d3b';
     const d = api.cbn ? api.cbn() : null, N = api.naira, ago2 = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
     if (!d || !d.signed) { b.append(h('div', 'cb-hero', null), h('div', 'iph-note', 'The Central Bank of Nigeria hires online players only. Sign in to apply for the best-paid job in Lagos.'));
-      b.firstChild.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'Clerk to Governor · up to ₦10,000,000 a shift'));
+      b.firstChild.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'Clerk to Governor · up to ₦5 billion a day'));
       const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Sign in'], () => api.openSignIn && api.openSignIn())); b.append(r); return; }
     const m = d.me; if (!m) { b.append(h('div', 'iph-note', 'Connecting to the CBN…')); return; }
     const hero = h('div', 'cb-hero'), R0 = m.ranks[m.rank], nx = m.ranks[m.rank + 1];
-    if (m.on) { hero.append(h('small', null, 'Central Bank of Nigeria · your position'), h('b', null, m.title), h('small', null, `${N(R0[2])} a shift · ${m.shifts} shifts worked · ${N(m.earned)} earned`));
-      if (nx) { const bar = h('div', 'cb-bar'), i = h('i'); i.style.width = Math.min(100, Math.round((m.shifts - R0[1]) / Math.max(1, nx[1] - R0[1]) * 100)) + '%'; bar.append(i); hero.append(bar, h('small', null, `Next: ${nx[0]} at ${nx[1]} shifts (${N(nx[2])})${nx[3] ? ' · needs the Governor\'s approval' : ''}`)); } }
-    else hero.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'The best-paid job in Lagos. Not easy to get.'));
+    if (m.on) { hero.append(h('small', null, 'Central Bank of Nigeria · your position'), h('b', null, m.title), h('small', null, `${N(R0[2] * (m.per || 1))} a full day · ${m.shifts} shifts worked · ${N(m.earned)} earned`));
+      if (nx) { const bar = h('div', 'cb-bar'), i = h('i'); i.style.width = Math.min(100, Math.round((m.shifts - R0[1]) / Math.max(1, nx[1] - R0[1]) * 100)) + '%'; bar.append(i); hero.append(bar, h('small', null, `Next: ${nx[0]} at ${nx[1]} shifts (${N(nx[2] * (m.per || 1))} a day)${nx[3] ? ' · needs the Governor\'s approval' : ''}`)); } }
+    else hero.append(h('small', null, 'Central Bank of Nigeria'), h('b', null, 'Careers'), h('small', null, 'The best-paid job in Lagos. Every worker here was a banker first.'));
     b.append(hero);
     b.append(h('div', 'iph-h', 'The Governor'));
     const gl = h('div', 'iph-list'), gr = h('div', 'iph-li'), gt = h('div', 'tx'); gt.append(h('b', null, m.gov ? `Governor ${m.gov}` : 'The seat is empty'), h('small', null, m.gov ? (m.isGov ? 'That is you. The letters come to your desk.' : 'Reads every application') : 'The Board reads the letters until a Deputy Governor takes the seat')); gr.append(gt); gl.append(gr); b.append(gl);
     if (m.on) {
-      b.append(h('div', 'iph-note', m.today ? '✅ You have worked your shift today. Come back tomorrow.' : m.working ? '⏳ Your shift is running at your desk.' : '🏢 Go to the Central Bank, take the lift to the 12th floor and sit at your desk to work today\'s shift.'));
+      b.append(h('div', 'iph-note', m.today ? '✅ You have worked all your shifts today. Come back tomorrow.' : m.working ? '⏳ Your shift is running at your desk.' : '🏢 Go to the Central Bank, take the lift to the 12th floor and sit at your desk. Today: ' + (m.n || 0) + ' of ' + (m.per || 1) + ' shifts done.' + (m.cut ? ' You missed work: your pay is cut ' + Math.round(m.cut * 100) + '% today.' : '')));
     } else {
       const job = (m.apps || []).find(a => a.k === 'job');
       if (job && job.st === 'wait') { b.append(h('div', 'iph-h', 'Your application')); const L = h('div', 'iph-list'), r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, 'With the ' + (m.gov ? 'Governor' : 'Board')), h('small', null, 'Sent ' + ago2(job.t))); r.append(tx, h('span', 'cb-st wait', 'WAITING')); L.append(r); b.append(L); }
       else {
         if (job && job.st === 'no') { b.append(h('div', 'iph-h', 'Last application')); const L = h('div', 'iph-list'), r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, `Rejected by ${job.by === 'The Board' ? 'the Board' : 'Governor ' + job.by}`), h('small', null, ago2(job.rt || job.t))); r.append(tx, h('span', 'cb-st no', 'NO')); L.append(r); b.append(L); if (job.msg) b.append(h('div', 'cb-letter', `“${job.msg}”`)); }
+        if (m.may === 0) { b.append(h('div', 'iph-h', 'Bankers only'), h('div', 'iph-note', 'Start in a normal bank. Climb the 15 posts to Branch Manager and work 100 shifts. Then you can write your letter here and start as Clerk.')); const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Open Bank Job'], () => openApp('bankjob'))); b.append(r); }
+        else {
         b.append(h('div', 'iph-h', 'Apply: why do you want to work with us?'));
         const ta = h('textarea', 'cb-ta'); ta.maxLength = m.letter[1]; ta.placeholder = 'Dear Governor,\n\nTell us who you are, what you can do, and why you want to work at the Central Bank of Nigeria…'; ta.value = R.cbnDraft.letter;
         const cnt = h('div', 'cb-cnt'), upd = () => { R.cbnDraft.letter = ta.value; cnt.textContent = `${ta.value.trim().length} / ${m.letter[1]} (at least ${m.letter[0]})`; }; upd();
         ta.addEventListener('input', upd); ta.addEventListener('keydown', e => e.stopPropagation()); ta.addEventListener('focus', () => api.typing && api.typing(true));
         const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Send application'], () => { const L2 = ta.value.trim(); if (L2.length < m.letter[0]) { phToast(`At least ${m.letter[0]} characters`); return; } api.cbnSend({ a: 'apply', letter: L2 }); }));
-        b.append(ta, cnt, r);
+        b.append(ta, cnt, r); }
       }
     }
     if (m.isGov) {
@@ -715,8 +722,8 @@ export function createPhone(api) {
     }
     const msgs = (m.apps || []).filter(a => a.msg && a.st !== 'wait');
     if (msgs.length && m.on) { b.append(h('div', 'iph-h', 'Messages from the top')); for (const a of msgs.slice(0, 3)) b.append(h('div', 'cb-letter', `“${a.msg}” — ${a.by === 'The Board' ? 'the Board' : 'Governor ' + a.by}`)); }
-    b.append(h('div', 'iph-h', 'Positions and pay (one shift a day)'));
-    const PL = h('div', 'iph-list'); m.ranks.forEach(([n, sh, pay, ap], i) => { const r = h('div', 'iph-li' + (m.on && i === m.rank ? ' mine' : '')), tx = h('div', 'tx'); tx.append(h('b', null, (m.on && i === m.rank ? '▶ ' : '') + n), h('small', null, `${i === 7 ? 'One seat · ' : ''}${sh} shifts${ap ? ' · Governor\'s approval' : ''}`)); r.append(tx, h('span', 'rt', N(pay))); PL.append(r); }); b.append(PL);
+    b.append(h('div', 'iph-h', `Positions and pay for a full day (${m.per || 1} shifts)`));
+    const PL = h('div', 'iph-list'); m.ranks.forEach(([n, sh, pay, ap], i) => { const r = h('div', 'iph-li' + (m.on && i === m.rank ? ' mine' : '')), tx = h('div', 'tx'); tx.append(h('b', null, (m.on && i === m.rank ? '▶ ' : '') + n), h('small', null, `${i === 7 ? 'One seat · ' : ''}${sh} shifts${ap ? ' · Governor\'s approval' : ''}`)); r.append(tx, h('span', 'rt', N(pay * (m.per || 1)))); PL.append(r); }); b.append(PL);
     if ((m.staff || []).length) { b.append(h('div', 'iph-h', 'The staff')); const SL = h('div', 'iph-list'); for (const s2 of m.staff) { const r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, (s2.on ? '🟢 ' : '') + s2.n), h('small', null, `${m.ranks[s2.r][0]} · ${s2.s} shifts`)); r.append(tx); if (s2.can) sackBtn(SL, r, 'cbn:' + s2.n, api.sackWhy(), k => api.cbnSend({ a: 'sack', n: s2.n, why: k })); else SL.append(r); } b.append(SL); }
     if (m.on && !m.isGov) { const r = h('div', 'cb-row'); r.append(btn('fm-btn off', ['Resign'], () => { if (R.cbnSure) { api.cbnSend({ a: 'resign' }); R.cbnSure = 0; } else { R.cbnSure = 1; phToast('Tap again to resign'); setTimeout(() => { R.cbnSure = 0; }, 3000); } })); b.append(r); }
   }
@@ -1079,6 +1086,7 @@ export function createPhone(api) {
     if (kind === 'hustle') { if (R.open && R.app === 'hustle') openApp('hustle'); return; }
     if (kind === 'school' || kind === 'prin') { if (kind === 'prin') R.badge.prin = d | 0; const on = shown('prin') ? 1 : 0; if (on !== (R.prOn || 0)) { R.prOn = on; badges.prin = []; buildHome(); } setBadges(); if (R.open && R.app === 'school') openApp('school', R.scK); if (R.open && R.app === 'prin') openApp('prin'); return; }
     if (kind === 'mega') { if (R.open && R.app === 'mega') openApp('mega', R.mgK); return; }
+    if (kind === 'bankjob') { if (R.open && R.app === 'bankjob') openApp('bankjob', R.bjP); return; }
     if (kind === 'ranks') { if (R.open && R.app === 'ranks') openApp('ranks', R.rkP); return; }
     if (kind === 'orders' || kind === 'daily') { R.badge.daily = kind === 'daily' ? d : R.badge.daily; setBadges(); if (R.open && R.app === kind) openApp(kind); return; }
     if (kind === 'services') { if (R.open && R.app === 'services') servicesApp(0); return; }

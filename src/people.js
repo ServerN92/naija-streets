@@ -128,6 +128,7 @@ export function createPeople(A) {
     } else if (view === 'card') {
       h3.textContent = who; hf.append(face(who, 40)); const fr = A.friend(who), b = D.blk.some(n => same(n, who)); sm.textContent = fr === 1 ? 'Your friend' : fr === 2 ? 'Friend request sent' : b ? 'Blocked' : '';
       const add = (...q) => bd.append(op(...q));
+      if (A.bank && A.bank() && !b) add('Invite to my bank', 'They can take a desk in your branch', '', () => { A.toBank(who); });
       if (!fr && !b) add('Add friend', 'Ride together and visit each other', '', () => { A.addFriend(who); }); if (!T) add(A.muted(who) ? 'Unmute' : 'Mute', 'You do not see what they say in open chat, on this phone', '', () => { A.mute(who); draw(1); });
       add('Report', 'Send their bad messages to the owner of the game', '', () => go('rep')); if (T) add('Delete this chat', 'It goes away for you. They must say hi again', '', () => { if (send({ a: 'del', n: who })) go('list'); });
       if (b) add('Unblock', 'They can say hi to you again', '', () => { send({ a: 'unblock', n: who }); go('near'); }); else { const y2 = sure === 'b' && performance.now() - sureT < 4000; add(y2 ? 'Sure? Tap again to block' : 'Block', 'They can never reach you, and they are not told', 'no', () => { if (y2) { sure = ''; if (send({ a: 'block', n: who })) go('near'); } else { sure = 'b'; sureT = performance.now(); setTimeout(() => draw(1), 4100); draw(1); } }); }

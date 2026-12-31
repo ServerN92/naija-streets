@@ -89,8 +89,8 @@ export function createWorkRooms(P, B) {
   }
 
   // ---------------------------------------------------------------- CBN, 12th floor: Banking Supervision
-  const pod = (K, x, z, n, i0, my) => { const D = [[-.86, -1.02, 0], [.86, -1.02, 0], [-.86, 1.02, PI], [.86, 1.02, PI]]; for (const x2 of [-.86, .86]) { K.box(LW, 1.66, .035, 1.4, x + x2, .715, z); K.box(mat('#dcd9d0'), .05, .715, 1.3, x + x2 * 1.94, 0, z); } K.box(mat('#dcd9d0'), .05, .715, 1.3, x, 0, z); K.box(mat('#5f8a76', { roughness: .95 }), 3.4, .42, .04, x, .75, z); K.box(steel, 3.4, .02, .05, x, 1.17, z);
-    D.forEach(([a, b, y], i) => { K.at(x + a, z + b, y, k => { chair(k, ['#24282b', '#2b4a3c', '#3a3f45'][i % 3]); monitor(k, 0, .8, i + i0); papers(k, -.55, .62, 2 + (i + i0) % 3); k.cyl(mat(['#c23b35', '#2f6fae', '#e9e4da'][(i + i0) % 3]), .038, .032, .09, .52, .75, .6, 12); }); if (i < n) K.mark('worker_' + (i0 + i), x + a, 0, z + b, y); else if (i === my) { K.mark('my_chair', x + a, 0, z + b, y); K.mark('my_desk', x + a, 0, z + b, y); } }); };
+  const pod = (K, x, z, n, i0, my, br) => { const D = [[-.86, -1.02, 0], [.86, -1.02, 0], [-.86, 1.02, PI], [.86, 1.02, PI]]; for (const x2 of [-.86, .86]) { K.box(LW, 1.66, .035, 1.4, x + x2, .715, z); K.box(mat('#dcd9d0'), .05, .715, 1.3, x + x2 * 1.94, 0, z); } K.box(mat('#dcd9d0'), .05, .715, 1.3, x, 0, z); K.box(br || mat('#5f8a76', { roughness: .95 }), 3.4, .42, .04, x, .75, z); K.box(steel, 3.4, .02, .05, x, 1.17, z);
+    D.forEach(([a, b, y], i) => { K.at(x + a, z + b, y, k => { chair(k, ['#24282b', '#2b4a3c', '#3a3f45'][i % 3]); monitor(k, 0, .8, i + i0); papers(k, -.55, .62, 2 + (i + i0) % 3); k.cyl(mat(['#c23b35', '#2f6fae', '#e9e4da'][(i + i0) % 3]), .038, .032, .09, .52, .75, .6, 12); }); if (i < n) K.mark((br ? 'desk_' : 'worker_') + (i0 + i + (br ? 1 : 0)), x + a, 0, z + b, y); else if (i === my) { K.mark('my_chair', x + a, 0, z + b, y); K.mark('my_desk', x + a, 0, z + b, y); } }); };
   function office() {
     const K = new Kit(), F = [], X0 = -13, X1 = 13, Zb = -8, Zf = 8, W = cbnWall(), xl = -9.3, xr = 4.5, zm = .8;
     K.floor(officeCarpet(), xl, Zb, X1, Zf, 1.2, 0, .95).floor(marble(), X0, -3, xl, 3, 1.8, 0, .2).floor(FLOORS.tileG(), X0, Zb, xl, -3, 1.2, 0, .35).floor(FLOORS.bath(), X0, 3, xl, Zf, 1.2, 0, .3);
@@ -270,6 +270,57 @@ export function createWorkRooms(P, B) {
     return [K, F];
   }
 
-  const all = { int_school: school, int_school_vip: schoolVip, int_cbn_hall: hall, int_cbn_office: office, int_cbn_canteen: canteen, int_cbn_vault: vault, int_cbn_gov: governor, int_police: police, int_efcc: efcc };
+  // ---------------------------------------------------------------- a bank branch: the hall, five tellers, two service desks, the back office
+  // with eight desks, the manager behind glass. Fifteen desks, one for each worker; the brand's colour is painted on by the game (bankBrand)
+  function bank() {
+    const K = new Kit(), F = [], hh = 3.7, X = 12, Zf = 9, Zb = -9, xm = 4.5, zt = -1.4, W = tmat(wallPaint('#eef0ee', '', .06), { roughness: .8 }); K.h = hh;
+    const br = new THREE.MeshStandardMaterial({ color: '#0f8a4a', roughness: .5 }); br.name = 'bankBrand'; const top = tmat(marble(), { roughness: .12 }), white2 = mat('#f4f4f1', { roughness: .4 });
+    K.floor(marble(), -X, zt, X, Zf, 2.4, 0, .16).floor(officeCarpet(), -X, Zb, xm, zt, 1.2, 0, .95).floor(FLOORS.wood(), xm, Zb, X, -2, 1.4, 0, .4).floor(marble(), xm, -2, X, zt, 2.4, 0, .16);
+    box4(K, W, -X, Zb, X, Zf, { f: [[X - 3.4, X + 3.4, 0, 2.8]] }); K.wall(W, -X, zt, 1.2, zt); K.wall(W, xm, Zb, xm, -2);
+    K.add(new THREE.PlaneGeometry(6.8, 2.8).rotateY(PI), glow('#dcebf0', .75), 0, 1.4, Zf + .05); for (let i = 0; i <= 5; i++) K.box(steel, .06, 2.8, .1, -3.4 + i * 1.36, 0, Zf); for (const y of [0, 2.2, 2.75]) K.box(steel, 6.8, .06, .1, 0, y, Zf); for (const s of [-1, 1]) K.box(gold, .03, .7, .05, s * .1, .8, Zf - .1);
+    K.box(mat('#2d3331', { roughness: 1 }), 4.4, .012, 1.3, 0, .002, Zf - .9); K.mark('exit', 0, 1, Zf - .7, 0); K.mark('spawn', 0, 0, Zf - 1.6, PI);
+    for (const s of [-1, 1]) { K.box(br, .05, .5, Zf - zt - .3, s * (X - .1), .9, (Zf + zt) / 2); K.box(white2, .06, .8, Zf - zt - .3, s * (X - .1), .1, (Zf + zt) / 2); K.box(gold, .07, .03, Zf - zt - .3, s * (X - .1), 1.4, (Zf + zt) / 2); }
+    // the tellers: one long counter with glass, their name plates, the brand on the wall behind
+    const tx = [-9.8, -7.5, -5.2, -2.9, -.6]; K.box(br, 11.7, 1.02, .08, -5.35, 0, 1.3); K.box(white2, 11.7, .72, .62, -5.35, 0, .92); K.box(top, 11.9, .05, .5, -5.35, 1.02, 1.14); K.box(gold, 11.7, .04, .02, -5.35, .6, 1.35);
+    for (const x of tx) { K.at(x, -.15, 0, k => { chair(k, '#24282b'); monitor(k, .3, .86, 0, .74); papers(k, -.45, .86, 3, .74); }); K.box(pane, 1.9, .8, .02, x, 1.12, 1.12); K.box(steel, 1.9, .04, .05, x, 1.92, 1.12); } for (let i = 0; i <= 5; i++) K.box(steel, .05, .92, .05, -10.95 + i * 2.3, 1.05, 1.12); K.box(white2, .08, 1.02, .9, .5, 0, .8);
+    tx.forEach((x, i) => { K.mark('desk_' + (i + 1), x, 0, -.15, 0); K.mark('sign_desk_' + (i + 1), x, .82, 1.352, 0, { w: 1.5, h: .26 }); });
+    K.box(br, 11.6, 1.2, .04, -5.3, 2.38, zt + T / 2 + .03); K.mark('sign_bank', -5.3, 2.98, zt + T / 2 + .07, 0, { w: 7.2, h: .95 });
+    // the queue, the benches, the cash machines, the screen of rates
+    const rope = mat('#7a1f2a', { roughness: .8 }); for (const z of [2.7, 4.3]) for (let i = 0; i < 4; i++) { const x = -8.4 + i * 1.9; K.cyl(gold, .14, .15, .03, x, 0, z, 18); K.cyl(gold, .022, .022, .95, x, .03, z, 10); if (i < 3) K.box(rope, 1.86, .05, .03, x + .95, .85, z); }
+    for (const x of [-9.6, -6.2]) K.at(x, Zf - .55, PI, k => bench(k, 5, '#33507a')); K.mark('wait_1', -9.6, 0, Zf - .55, PI); K.mark('wait_2', -6.76, 0, Zf - .55, PI);
+    for (const z of [6.6, 5.2]) K.at(-X + .42, z, R, k => { k.box(white2, .86, 1.75, .6, 0, 0, 0); k.box(br, .88, .3, .62, 0, 1.45, 0); k.box(glow('#8fd0ff', .9), .4, .3, .01, 0, 1.05, .305); k.box(dark, .44, .04, .16, 0, .88, .34); }); K.mark('sign_rates', -X + .13, 2.35, 3.1, R, { w: 2.4, h: 1.2 });
+    // customer service on the right: two desks with chairs for the visitors
+    [[10.3, 2.2], [10.3, 5.2]].forEach(([x, z], i) => { K.at(x, z, -R, k => { chair(k); desk(k, 1.7, { pc: 1, side: white2, x: .45 }); }); for (const q of [-.45, .45]) K.at(x - 2.05, z + q, R, k => visitor(k, '#33507a')); K.mark('desk_' + (6 + i), x, 0, z, -R); K.mark('sign_desk_' + (6 + i), x - 1.03, .87, z - .35, -R, { w: .62, h: .15 }); }); K.mark('sign_service', X - .13, 2.35, 3.7, -R, { w: 3, h: .42 });
+    // the back office: two rows of four
+    let n = 8; for (const z of [-4.2, -7.3]) for (const x of [-10.2, -7.3, -4.4, -1.5]) { K.at(x, z, 0, k => { chair(k, ['#24282b', '#2b3a4c', '#3a3f45'][n % 3]); desk(k, 1.7, { pc: n % 3, side: white2 }); k.box(br, 1.7, .36, .03, 0, .75, 1.02); }); K.mark('desk_' + n, x, 0, z, 0); K.mark('sign_desk_' + n, x, .95, z + 1.045, 0, { w: .9, h: .2 }); n++; }
+    // the lift to the desks upstairs
+    K.at(2.5, Zb + T / 2, 0, k => lifts(k, [-.95, .95])); K.box(mat('#3a4a5e', { roughness: 1 }), 1.5, .01, 6.2, 2.75, .002, -4.7); K.mark('lift', 1.55, 1, Zb + .95, PI); K.mark('lift_2', 3.45, 1, Zb + .95, PI); K.mark('sign_up', 2.5, 2.9, Zb + T / 2 + .04, 0, { w: 3.1, h: .34 }); K.at(3.9, -4.4, -R, printer); K.mark('printer', 3, 1, -4.4, R); K.mark('sign_staff', xm - .1, 2.4, -3, -R, { w: 1.5, h: .26 });
+    // the strong room door on the back wall
+    K.at(-11.4, Zb + .12, 0, k => { /* (in the corner, behind the desks) */ k.box(steel, .9, 2.1, .12, 0, 0, 0); k.cyl(gold, .02, .02, .14, 0, 1.1, .1, 8); k.add(new THREE.TorusGeometry(.2, .022, 8, 26), gold, 0, 1.17, .16); for (let i = 0; i < 3; i++) k.box(gold, .4, .022, .022, 0, 1.16, .16); });
+    // the Branch Manager behind glass
+    wallGlass(K, xm + .1, -2, X - .1, -2, 2.5, [[1.2, 2.4]]); K.floor(carpet(['#1d2b44', '#c9a24a', '#121a2a'], 1), xm + .9, Zb + .9, X - .9, -2.9, 1.9, .006, .95); K.at(8.4, -7.4, 0, k => { chair(k, '#3a2417'); desk(k, 2.3, { d: .95, side: wood(), pc: 1, x: .5 }); }); K.mark('mgr_seat', 8.4, 0, -7.4, 0); K.mark('mgr_door', 6.4, 1, -3.2, PI);
+    for (const x of [7.7, 9.1]) K.at(x, -4.9, PI, k => visitor(k, '#3a2417')); K.at(X - .32, -5.4, -R, k => files(k, 2.4)); K.at(6, Zb + .5, 0, k => flags(k, .4)); K.mark('sign_mgr', 9.6, 2.72, -1.96, 0, { w: 3.6, h: .34 }); K.box(br, 2.6, 1, .03, 8.4, 1.6, Zb + T / 2 + .02); K.mark('sign_logo', 8.4, 2.1, Zb + T / 2 + .05, 0, { w: 2.2, h: .6 });
+    K.mark('guard', 2.9, 0, 7.6, PI + .4); K.mark('greet', 4.6, 0, 1.2, .5); K.at(4.6, 1.2, .5, k => { k.box(br, .7, 1.02, .4, 0, 0, .55); k.box(top, .8, .04, .5, 0, 1.02, .55); }); K.mark('atm', -X + 1.15, 1, 6, -R); for (let i = 0; i < 4; i++) K.mark('queue_' + (i + 1), [-9.8, -5.2, -2.9, -6][i], 0, [2.05, 2.05, 2.05, 3.5][i], PI);
+    F.push(['plant_big', X - .8, Zf - .8, 0], ['plant_big', 4.6, Zf - .8, 0], ['plant_big', X - .8, -.6, 0], ['plant_big', X - .8, Zb + .8, 0], ['standing_ac', -X + .5, 1.9, R]);
+    for (const [x, z, p] of [[-8, 5, 240], [0, 5, 240], [8, 4.4, 240], [-8, .4, 0], [-3, .4, 200], [2.8, .4, 0], [-8.7, -4.2, 200], [-3, -4.2, 200], [-8.7, -7, 0], [-3, -7, 0], [8.4, -5.4, 220], [2.8, -6, 0]]) panelLight(K, x, z, 1.6, .5, p, hh);
+    return [K, F];
+  }
+
+  // the bank, upstairs: thirty-five desks in nine islands; every desk has its owner's name on the glass
+  function bankUp() {
+    const K = new Kit(), F = [], hh = 3.1, X0 = -10.4, X1 = 10.2, Z = 7.8, W = tmat(wallPaint('#eef0ee', '', .06), { roughness: .8 }), white2 = mat('#f4f4f1', { roughness: .4 }), night = B.night(), win = [-3.6, 1.6, 6.8]; K.h = hh;
+    const br = new THREE.MeshStandardMaterial({ color: '#0f8a4a', roughness: .5 }); br.name = 'bankBrand';
+    K.floor(officeCarpet(), -7.6, -Z, X1, Z, 1.2, 0, .95).floor(marble(), X0, -Z, -7.6, Z, 2, 0, .2); box4(K, W, X0, -Z, X1, Z, { b: win.map(x => [x - X0 - 1.9, x - X0 + 1.9, .5, 2.5]), f: win.map(x => [x - X0 - 1.9, x - X0 + 1.9, .5, 2.5]) }); for (const x of win) { glass(K, x, -Z, 3.8, 'x', C, 1, night); glass(K, x, Z, 3.8, 'x', C, -1, night); }
+    upstairs(K, X0, 0); K.box(br, .05, .12, 2 * Z - .3, X1 - .1, 1.05, 0); K.box(white2, .05, .95, 2 * Z - .3, X1 - .09, .1, 0);
+    let n = 0; for (const z of [-5, 0, 5]) for (const x of [-4.1, 1.3, 6.7]) { const k = Math.min(4, 35 - n); pod(K, x, z, k, n, -1, br); K.box(pane, 3.4, .36, .012, x, 1.19, z); [[-.86, -1, PI], [.86, -1, PI], [-.86, 1, 0], [.86, 1, 0]].forEach(([a, b, y], i) => { if (i < k) K.mark('sign_desk_' + (n + i + 1), x + a, 1.36, z + b * .022, y, { w: 1.3, h: .24 }); }); n += k; }
+    // by the lifts: water, plants, the copier, the notice board; a table for a short break
+    F.push(['plant_big', X0 + .7, 2.4, 0], ['plant_big', X0 + .7, -2.4, .7], ['plant_big', X1 - .7, -Z + .7, 0], ['plant_big', X1 - .7, Z - .7, .4], ['water_dispenser', X0 + .45, -4, R], ['standing_ac', X0 + .5, 5.2, R]); K.mark('water', X0 + 1.1, 1, -4, -R); K.at(X0 + .5, 3.9, R, printer);
+    K.at(X0 + T / 2 + .02, -6.2, R, k => { k.box(wood(), 2.2, 1.35, .03, 0, .95, 0); k.add(new THREE.PlaneGeometry(2.1, 1.25), tmat(board('notice'), { roughness: .9 }), 0, 1.62, .02); });
+    K.box(br, .04, .9, 5, X1 - T / 2 - .03, 1.75, 0); K.mark('sign_bank', X1 - T / 2 - .06, 2.2, 0, -R, { w: 4.6, h: .7 });
+    for (const x of [-4.1, 1.3, 6.7]) for (const z of [-5, 0, 5]) panelLight(K, x, z, 1.8, .6, (x === 1.3) === (z === 0) ? 190 : 0, hh); panelLight(K, -9, 0, 1.2, .6, 130, hh);
+    return [K, F];
+  }
+
+  const all = { int_bank: bank, int_bank_up: bankUp, int_school: school, int_school_vip: schoolVip, int_cbn_hall: hall, int_cbn_office: office, int_cbn_canteen: canteen, int_cbn_vault: vault, int_cbn_gov: governor, int_police: police, int_efcc: efcc };
   return { names: Object.keys(all), async build(name) { if (name === 'int_cbn_lift') return { scene: B.lift(C) }; const [K, F, more] = all[name](), g = await assemble(K, F, name); if (more) more(g.scene); return g; } };
 }

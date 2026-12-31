@@ -39,6 +39,7 @@ export function createNews(A) {
   }
   function next() {
     const n = Q[0], due = ask && Date.now() - inAt > A.wait; if (cur || !(n || due) || !A.signed() || !A.free()) return;
+    if (n && n.offer) { const o = n.offer(); return card(n, o.title, o.text, o.small, o.btns.map(([t, y, f]) => [t, y, () => { Q = Q.filter(x => x.id !== n.id); f(); }])); }
     if (n) return card(n, 'News from Naija Streets', n.m, '', [['OK', 1, () => { Q = Q.filter(x => x.id !== n.id); A.send({ t: 'nw', a: 'ok', id: n.id }); }]]);
     const say = on => { ask = false; A.send({ t: 'nw', a: 'news', on }); if (on) A.toast('Thank you. You can stop it under your email in Settings.', 3.5); };
     card('ask', 'Game news by email?', 'New places, clothes and events in Lagos, now and then. You can stop it any time.', KEPT, [['Yes, send it', 1, () => say(true)], ['No, thanks', 0, () => say(false)]]);
@@ -66,5 +67,7 @@ export function createNews(A) {
   // an old account just added its email on the card: what they chose next to it
   function mail() { if (no) return; ask = false; A.send({ t: 'nw', a: 'news', on: tI.checked }); tI.checked = false; }
   function bye() { no = false; look(); Q = []; ask = false; cur = null; C.hidden = true; }
-  return { on, hello, bye, mail };
+  // a card made by the game itself (a new career): the words are asked for when it is shown
+  const offer = (id, f) => { if (!Q.some(x => x.id === id)) Q.push({ id, offer: f }); };
+  return { on, hello, bye, mail, offer };
 }
