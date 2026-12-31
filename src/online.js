@@ -125,6 +125,7 @@ export function createOnline(api) {
     if (!api.profile() && $('#profName')) $('#profName').value = m.name;   // (an account that never had a person: they pick one now)
     S.look = ''; S.last = null; S.prop = -1; lookTick();
     if (api.lifeIn) api.lifeIn(m.life || null, m.uid);   // where you sleep, your rent, your clothes: the account's own
+    if (m.gift && api.gift) api.gift(m.gift, m.name, () => send({ t: 'gift' }));   // ₦1,000,000 from Naija Streets: a card, once
     if (api.nwIn) api.nwIn();   // which device this is (src/news.js)
     const want = S.wantLive; S.wantLive = false;
     if (S.panel && (fresh || want)) closePanel();
@@ -467,7 +468,7 @@ export function createOnline(api) {
     if (send(CH.ch === 'r' ? { t: 'gc', a: 'say', m: m.slice(0, 120) } : { t: 'say', m: m.slice(0, 120), ch: CH.ch })) inp.value = '';
     else api.toast('Not connected right now.', 2);
   }
-  setInterval(() => { if (!CH.open && CH.lines.length) drawChat(); }, 2000);
+  let chN = -1; setInterval(() => { if (CH.open || !CH.lines.length) { chN = -1; return; } const now = performance.now(), n = CH.lines.filter(l => now - l.t < 20000).slice(-5).length; if (n !== chN) { chN = n; drawChat(); } }, 2000);   // (only when a line has gone old: writing the same words again every 2 seconds made them flicker on iPhones)
 
   // ---- the sign-in panel
   function openPanel() { S.panel = true; $('#onlinePanel').hidden = false; if (!S.ws && !S.old) { S.tries = 0; S.kicked = false; connect(); } if (S.me && S.tab !== 'mail') S.tab = 'in'; view(); ui(); api.typing(true); }
