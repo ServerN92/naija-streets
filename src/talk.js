@@ -1,0 +1,113 @@
+// Talk fast: tap a player's name (or a message on the screen) and a small box opens right there (server: dm.js `tell`)
+/* Two faces of one box:
+   - the card: tap a player, and beside them: their face, Say hi, Chat, Add friend (a friend: Share map) and More (mute, report, block)
+   - the quick reply: tap a message at the side of the screen, or "Reply" on the band: their words, one line to answer, emojis that go with one tap
+   The answer goes back where the message was said (near, all Lagos, the chat room, a group) or in private. The game goes on behind it.
+   And the band: a first message of a stranger (Reply, Ignore, Block), a friend request (Accept, Ignore, Block), a group (Join, No), one after the other.
+   Colours and faces: src/chatlook.js */
+import { IC, mk, face } from './chatlook.js?v=1';
+const CSS = `#talk{position:fixed;z-index:45;left:50%;top:calc(var(--gvt,0px) + 10px + env(safe-area-inset-top));transform:translateX(-50%);width:min(372px,calc(100vw - 24px));box-sizing:border-box;background:var(--cp2);border-radius:26px;padding:10px;color:var(--ct);font:700 15px/1.3 var(--cfn);box-shadow:var(--csh);pointer-events:auto;user-select:none;-webkit-user-select:none}
+#talk[hidden],#talk [hidden]{display:none!important}#talk button{font:inherit;font-weight:800;color:inherit;cursor:pointer;border:0;background:none;padding:0}#talk button:focus-visible,#pplHi button:focus-visible,#pplBox button:focus-visible{outline:3px solid var(--ca);outline-offset:2px}
+#talk h3{margin:0;font:800 17px/1.2 var(--cfn);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#talk small{display:block;color:var(--cm);font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#talk .ib{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cs);color:var(--cm);display:grid;place-items:center;position:relative}#talk .ib::after{content:"";position:absolute;inset:-5px}#talk .ib svg{width:17px;height:17px}
+#talk header{display:flex;align-items:flex-start;gap:8px}#talk header>div{flex:1;min-width:0}#talk .q{display:inline-block;max-width:100%;box-sizing:border-box;margin:0;padding:6px 12px 7px;background:var(--ci);border:2px solid var(--cb);border-radius:17px 17px 17px 5px;overflow-wrap:anywhere}#talk .q b{display:block;font-size:12px;font-weight:800;color:var(--ca)}#talk .q span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#talk .md{display:flex;align-items:center;gap:4px;margin:9px 0}#talk .sg{display:flex;background:var(--cs);border-radius:99px;padding:3px;margin-right:auto;min-width:0}#talk .sg button{padding:0 10px;height:30px;border-radius:99px;font-size:12.5px;color:var(--cm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}#talk .sg button[aria-pressed=true]{background:var(--ca);color:#fff}
+#talk .md .e{flex:none;width:36px;height:36px;font-size:22px;line-height:1;border-radius:50%}#talk .md .e:active{background:var(--cs)}#talk .qk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:9px 0}#talk .qk button{flex:1 0 auto;height:36px;padding:0 12px;border-radius:99px;background:var(--cs);color:var(--ca);font-size:13px;white-space:nowrap}
+#talk form{display:flex;gap:8px;align-items:center}#talk input{flex:1;min-width:0;height:44px;box-sizing:border-box;font:700 16px/1.2 var(--cfn);color:var(--ct);background:var(--ci);border:2px solid var(--cb);border-radius:99px;padding:0 15px;outline:0;user-select:text;-webkit-user-select:text}#talk input:focus{border-color:var(--ca)}#talk input::placeholder{color:var(--cm);opacity:1}
+#talk .go{flex:none;width:46px;height:46px;border-radius:var(--crd);background:var(--cg);color:#fff;display:grid;place-items:center}#talk .go svg{width:21px;height:21px}#talk .go[disabled]{opacity:.6}#talk .er{margin:8px 4px 0;color:var(--cr);font-size:14px}
+#talk.card{width:min(326px,calc(100vw - 24px));padding:16px 13px 14px;transform:none}#talk.card header{align-items:center;gap:13px;margin-bottom:13px;padding-right:34px}#talk.card h3{font-size:23px}#talk.card header .ib{position:absolute;right:12px;top:12px}#talk.card::after{content:"";position:absolute;width:20px;height:20px;background:var(--cp);transform:rotate(45deg);border-radius:4px;display:none}#talk.card[data-p=r]::after{display:block;right:-8px;top:var(--py)}#talk.card[data-p=l]::after{display:block;left:-8px;top:var(--py)}#talk.card[data-p=t]::after{display:block;top:-8px;left:var(--px)}
+#talk .ch{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}#talk .ch span{font-size:12.5px;font-weight:800;line-height:1.2;padding:4px 10px;border-radius:99px;background:var(--cs);color:var(--cm)}#talk .ac{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#talk .ac button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;line-height:1.15;white-space:nowrap}#talk .ac em{font-style:normal;width:54px;height:54px;border-radius:var(--crd);display:grid;place-items:center;background:var(--cs);color:var(--ca);font-size:27px;line-height:1}#talk .ac em svg{width:25px;height:25px}#talk .ac .hi em{background:var(--ch)}#talk .ac .fr em{background:var(--cf);color:var(--cft)}#talk .ac .pr em{background:var(--cg);color:#fff}#talk .ac button[disabled]{opacity:.7}#talk .ac button:active em{transform:scale(.94)}
+#pplHi{position:fixed;z-index:44;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);width:min(392px,calc(100vw - 24px));box-sizing:border-box;background:var(--cp2);border-radius:26px;padding:11px 12px;color:var(--ct);font:700 14.5px/1.28 var(--cfn);display:flex;align-items:center;gap:10px;pointer-events:auto;box-shadow:var(--csh)}#pplHi[hidden]{display:none}#pplHi .tx{flex:1;min-width:0}#pplHi h4{margin:0;font:800 16.5px/1.2 var(--cfn);overflow-wrap:anywhere}#pplHi h4 small{font-size:12.5px;font-weight:700;color:var(--cm)}#pplHi p{margin:4px 0 0;display:inline-block;max-width:100%;box-sizing:border-box;background:var(--ci);border:2px solid var(--cb);border-radius:16px 16px 16px 5px;padding:5px 11px;overflow-wrap:anywhere}#pplHi .wt{display:block;font-size:12px;color:var(--cm);margin-top:3px}
+#pplHi button{font:800 13px/1 var(--cfn);color:var(--cm);background:var(--cs);border:0;border-radius:99px;min-height:36px;padding:0 11px;cursor:pointer}#pplHi .bs{flex:none;display:flex;flex-direction:column;gap:6px}#pplHi .bs span{display:flex;gap:6px}#pplHi .bs span button{flex:1}#pplHi .go{background:var(--cg);color:#fff;font-size:15px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px}#pplHi .go svg{width:18px;height:18px}#pplHi .no{color:var(--cr)}#pplHi .no.su{background:var(--cr);color:#fff}
+body.fbon #pplHi,body.filming #pplHi{display:none}
+#talkKey{position:fixed;z-index:12;left:50%;bottom:calc(178px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--cp);border-radius:999px;padding:6px 15px 6px 7px;color:var(--ct);font:800 14.5px/1.2 var(--cfn);pointer-events:none;box-shadow:0 3px 12px #0004}#talkKey[hidden]{display:none}#talkKey kbd{display:inline-block;min-width:25px;text-align:center;border-radius:99px;background:var(--ca);color:#fff;font:800 14px/25px var(--cfn);margin-right:8px}
+.chatlog#chatLog{gap:6px;width:min(330px,44vw);align-items:flex-start}#chatLog .cl{display:flex;align-items:center;gap:7px;max-width:100%;box-sizing:border-box;background:var(--cp);color:var(--ct);border:0;border-radius:21px;padding:4px 13px 4px 4px;text-align:left;text-shadow:none;font:700 13.5px/1.2 var(--cfn);box-shadow:0 2px 8px #0003;opacity:.97}#chatLog .cl>div{min-width:0;overflow-wrap:anywhere}#chatLog .cl b{display:block;margin:0;font-size:11.5px;font-weight:800;color:var(--ca)}#chatLog .cl i:not(.fc i){font-size:9.5px;font-weight:800;letter-spacing:.02em;background:var(--cs);color:var(--ca);border-radius:99px;padding:1px 6px;margin:0 0 0 5px;vertical-align:1px}#chatLog .cl.priv i:not(.fc i){background:var(--ca);color:#fff}#chatLog .cl.mine{background:var(--cs)}#chatLog .cl.to{outline:2.5px solid var(--ca)}#chatLog .cl.can{cursor:pointer;touch-action:manipulation}#chatLog .cl>svg{flex:none;width:16px;height:16px;color:var(--ca);margin-left:3px}
+.chatbar#chatBar{background:var(--cp2);border:0;border-radius:26px;box-shadow:var(--csh);color:var(--ct);font-family:var(--cfn)}#chatBar .seg{background:var(--cs);border:0;border-radius:99px;padding:3px}#chatBar .seg button{font:800 13px/1.1 var(--cfn);border-radius:99px;color:var(--cm);background:none}#chatBar .seg button[aria-pressed=true]{background:var(--ca);color:#fff}#chatBar input{font:700 16px/1.2 var(--cfn);color:var(--ct);background:var(--ci);border:2px solid var(--cb);border-radius:99px;padding:8px 15px}#chatBar input::placeholder{color:var(--cm);opacity:1}#chatBar .go{background:var(--cg);color:#fff;border-radius:99px;font:800 15px/1 var(--cfn);padding:0 17px}#chatBar .x{color:var(--cm)}
+body #chatLog.chatlog .cl{margin:0}#chatLog .fc i{margin:0;padding:0;border-radius:50%;color:#3a2540;background:#c9b8ff;font:800 14px/1 var(--cfn)}#chatLog .fc.k1 i{background:#a8dcff}#chatLog .fc.k2 i{background:#ffd59e}#chatLog .fc.k3 i{background:#ffb9d2}#chatLog .fc.k4 i{background:#b5efd6}body.fbon #talk,body.filming #talk,body.fbon #talkKey,body.filming #talkKey{display:none}body.pplon #nwC,body.talkon #nwC{display:none!important}body.talkon #pplHi,body.talkon #talkKey{display:none}
+@media (max-height:480px){#talk:not(.card){top:calc(var(--gvt,0px) + 6px)}#pplHi{top:calc(54px + env(safe-area-inset-top))}#talk .md,#talk .qk{margin:7px 0}}@media (max-height:480px) and (min-width:800px){#pplHi{top:calc(8px + env(safe-area-inset-top));left:calc(50% - 16px)}#talk:not(.card){left:calc(50% - 16px)}}
+@media (max-width:420px){#pplHi{flex-wrap:wrap}#pplHi .bs{flex:1 1 100%;flex-direction:row}#pplHi .bs .go{flex:1.3}#pplHi .bs span{flex:1.6}}
+@media (orientation:portrait) and (max-width:760px){.chatlog#chatLog{width:min(330px,calc(100vw - 118px))}}
+#talk.kb .q span{-webkit-line-clamp:1}`;
+const QUICK = ['How far!', 'I like your style!', 'Make we be friends?'], FAST = ['😂', '❤️', '🔥', '👋'];
+const PLACE = { n: 'Everybody', a: 'All Lagos', r: 'The room' };
+
+export function createTalk(A) {
+  const st = mk('style'); st.textContent = CSS; document.head.append(st);
+  const btn = (t, c, f, svg = '') => { const b = mk('button', c); b.type = 'button'; if (svg) b.innerHTML = svg; b.append(t); b.addEventListener('click', f); return b; };
+  const icb = (svg, label, f) => { const b = mk('button', 'ib'); b.type = 'button'; b.innerHTML = svg; b.setAttribute('aria-label', label); b.title = label; b.addEventListener('click', f); return b; };
+  const P = mk('section'); P.id = 'talk'; P.hidden = true; P.setAttribute('role', 'dialog');
+  const hd = mk('header'), ac = mk('div', 'ac'), md = mk('div', 'md'), qk = mk('div', 'qk'), fm = mk('form'), inp = mk('input'), go = mk('button', 'go'), er = mk('p', 'er'); inp.maxLength = 120; inp.autocomplete = 'off'; inp.enterKeyHint = 'send'; inp.setAttribute('aria-label', 'Your message'); go.innerHTML = IC.send; go.setAttribute('aria-label', 'Send'); er.setAttribute('role', 'alert'); fm.append(inp, go); P.append(hd, ac, md, qk, fm, er);
+  for (const w of QUICK) qk.append(btn(w, '', () => say(w)));
+  const K = mk('div'); K.id = 'talkKey'; K.hidden = true; const kt = mk('span'); K.append(mk('kbd', '', 'Y'), kt); document.body.append(P, K);
+  let o = null, wait = 0, born = 0, busy = false;   // the open box: { n, id, card, ch: 'p' private | 'n' | 'a' | 'r' | 'g' group, say: the message, g, from }
+  const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+  function draw() {
+    if (!o) return; const G = o.ch === 'g', F = G || !o.n ? 0 : A.friend(o.n), w = o.id ? A.who(o.id) : null, T = !G && A.talks(o.n), card = !!o.card; P.classList.toggle('card', card); P.setAttribute('aria-label', o.say ? `Reply to ${o.n}` : o.n || o.gn); hd.textContent = ac.textContent = md.textContent = '';
+    ac.hidden = !card; fm.hidden = card; go.disabled = busy; const d = mk('div'), x = icb(IC.x, 'Close', () => close());
+    if (card) {
+      const c = mk('div', 'ch'); for (const t of [F === 1 ? 'Your friend' : '', w ? w.t : '', w && w.d != null ? `${w.d} m` : ''].filter(Boolean)) c.append(mk('span', '', t)); d.append(mk('h3', '', o.n), c); hd.append(face(o.n, 72, 1), d, x); md.hidden = qk.hidden = true;
+      const em = (e, t, k, f, off) => { const b = mk('button', k), i = mk('em'); b.type = 'button'; if (e[0] === '<') i.innerHTML = e; else i.textContent = e; b.append(i, t); b.disabled = !!off; b.addEventListener('click', f); ac.append(b); };
+      em('👋', 'Say hi', 'hi', () => say(T ? '👋' : 'How far! 👋'), busy); em(IC.chat, 'Chat', 'pr', () => { const n = o.n; if (T) { close(); A.chat(n); } else { o.card = false; draw(); inp.focus(); } });
+      if (F === 1) em(IC.pin, 'Share map', 'fr', () => { const n = o.n; close(); A.share(n); }); else if (F === 2 || o.asked) em(IC.ok, 'Asked', 'fr', () => {}, 1); else em(IC.add, 'Add friend', 'fr', () => { A.addFriend(o.n); o.asked = 1; draw(); }); em(IC.dots, 'More', '', () => { const n = o.n; close(); A.more(n); }); place(); return;
+    }
+    P.style.left = P.style.top = ''; const sub = [F === 1 ? 'Your friend' : '', w ? w.t : '', w && w.d != null ? `${w.d} m away` : ''].filter(Boolean).join(' · ') || (G ? 'Your group reads it' : 'Only the two of you read it');
+    if (o.say) { const q = mk('p', 'q'); q.append(mk('b', '', G ? `${o.n} · ${o.gn}` : o.n), mk('span', '', o.say)); d.append(q); } else d.append(mk('h3', '', G ? o.gn : o.n), mk('small', '', sub));
+    hd.append(face(G && !o.say ? o.gn : o.n, 42), d); if (!G && !F && !o.asked) hd.append(icb(IC.add, `Add ${o.n} as a friend`, () => { A.addFriend(o.n); o.asked = 1; draw(); })); if (!G) hd.append(T ? icb(IC.chat, 'Open the chat', () => { const n = o.n; close(); A.chat(n); }) : icb(IC.dots, 'Mute, report or block', () => { const n = o.n; close(); A.more(n); })); hd.append(x);
+    qk.hidden = !!o.say || o.ch !== 'p' || T; md.hidden = !qk.hidden;   // a stranger: one tap says hi
+    if (o.from) { const sg = mk('div', 'sg'); for (const [c, t] of [[o.from, PLACE[o.from]], ['p', 'Private']]) { const b = mk('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(o.ch === c)); b.addEventListener('click', () => { o.ch = c; er.hidden = true; draw(); inp.focus(); }); sg.append(b); } md.append(sg); }
+    for (const e of o.from ? FAST : [...FAST, '😍', '😭', '🙏', '💃']) { const b = mk('button', 'e', e); b.type = 'button'; b.setAttribute('aria-label', `Send ${e}`); b.addEventListener('click', () => { if (inp.value.trim()) { inp.value = (inp.value + e).slice(0, 120); inp.focus(); } else say(e); }); md.append(b); }
+    inp.placeholder = o.ch === 'p' ? `Only ${o.n} reads it…` : G ? 'Write to the group…' : `Answer ${o.n}…`;
+  }
+  // the card stands beside the player that was tapped, its tip toward them
+  function place() {
+    const W = innerWidth, H = innerHeight, w = P.offsetWidth, h = P.offsetHeight, m = 12; if (o.x == null) { P.style.left = (W - w) / 2 + 'px'; P.style.top = Math.max(m, H * .16) + 'px'; P.dataset.p = ''; return; }
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v)); let p = '', x, y;
+    if (o.x - 46 - w > m) { p = 'r'; x = o.x - 46 - w; } else if (o.x + 46 + w < W - m) { p = 'l'; x = o.x + 46; }
+    if (p) { y = cl(o.y - 58, m, H - h - m); P.style.setProperty('--py', cl(o.y - y - 10, 22, h - 42) + 'px'); } else { x = cl(o.x - w / 2, m, W - w - m); y = o.y + 34; if (y + h > H - m) { y = cl(o.y - h - 40, m, H - h - m); } else { p = 't'; P.style.setProperty('--px', cl(o.x - x - 10, 22, w - 42) + 'px'); } }
+    P.dataset.p = p; P.style.left = x + 'px'; P.style.top = y + 'px';
+  }
+  // `type`: the keyboard comes at once (they tapped a message to answer it); on a name the card comes first
+  function open(n, m = {}) {
+    if (!A.signed()) return A.signIn(); if (A.quiet()) return A.more(); A.look();
+    A.opening(); born = m.tap ? performance.now() : 0; busy = false; o = { n, ch: 'p', ...m, card: !!m.tap && !m.say, from: m.ch && m.ch !== 'p' && m.ch !== 'g' ? m.ch : '' }; er.hidden = true; inp.value = ''; P.hidden = false; document.body.classList.add('talkon'); A.typing(true); draw(); if (o.ch === 'p' && o.say) A.read(n); if (!o.card && (m.type || !A.touch)) inp.focus(); fit();
+  }
+  function close() { if (!o) return; o = null; busy = false; clearTimeout(wait); P.hidden = true; document.body.classList.remove('talkon'); inp.blur(); A.typing(false); next(); }
+  const bad = t => { er.textContent = t; er.hidden = false; busy = go.disabled = false; clearTimeout(wait); if (o && o.card) draw(); };
+  const at = t => (`@${o.n} ` + t).slice(0, 120);
+  function say(t) {
+    if (!o || busy) return; const m = o.ch === 'p' ? { t: 'dm', a: 'tell', n: o.n, m: t } : o.ch === 'g' ? { t: 'gr', a: 'say', g: o.g, m: t } : o.ch === 'r' ? { t: 'gc', a: 'say', m: at(t) } : { t: 'say', ch: o.ch, m: at(t) };
+    if (!A.send(m)) return bad('Not connected right now. Try again.'); busy = go.disabled = true; er.hidden = true; clearTimeout(wait); wait = setTimeout(() => { if (o) bad('No answer from the server. Try again.'); }, 6000);
+  }
+  fm.addEventListener('submit', e => { e.preventDefault(); const t = inp.value.trim().slice(0, 120); if (t) say(t); else inp.focus(); });
+  // ---- the band: what waits for an answer, one at a time
+  const B = []; let H = null, bt = 0, sure = 0;
+  function push(b) { const i = B.findIndex(c => c.k === b.k && same(c.n, b.n)); if (i >= 0) B[i] = b; else if (B.length < 12) B.push(b); if (i === 0 || B.length === 1) sure = 0; next(); }
+  function drop(k, n) { const i = B.findIndex(c => c.k === k && same(c.n, n)); if (i >= 0) { B.splice(i, 1); sure = 0; next(); } }
+  function next() {
+    if (!H) return; clearTimeout(bt); const b = B[0]; if (!b) { H.hidden = true; return; } if (o) return;   // (the box is open: the band waits behind it)
+    A.look(); H.textContent = ''; const p = mk('div', 'tx'), h = mk('h4'), s = mk('div', 'bs'), l = mk('span'), g = b.k === 'g'; h.append(g ? b.by : b.n, ' ', mk('small', '', g ? 'wants you in a group' : b.k === 'f' ? 'wants to be your friend' : b.d != null ? `${b.d} m away` : 'wrote to you')); p.append(h); if (g || b.m) p.append(mk('p', '', g ? b.n : b.m)); if (B.length > 1) p.append(mk('small', 'wt', `${B.length - 1} more waiting`));
+    const done = f => () => { B.shift(); sure = 0; f(); next(); };
+    if (g) l.append(btn('No', '', done(() => A.join(b.i, 0)))), s.append(btn('Join', 'go', done(() => A.join(b.i, 1))), l);
+    else { l.append(btn('Ignore', '', done(() => { if (b.k === 'h') A.ignore(b.n); })), btn(sure ? 'Sure?' : 'Block', 'no' + (sure ? ' su' : ''), () => { if (sure) done(() => A.block(b.n))(); else { sure = 1; next(); } })); s.append(b.k === 'f' ? btn('Accept', 'go', done(() => A.send({ t: 'fr', a: 'acc', u: b.n })), IC.ok) : btn('Reply', 'go', done(() => open(b.n, { id: b.i, say: b.m, type: 1 })), IC.rep), l); }
+    H.append(face(g ? b.by : b.n, 52, 1), p, s); H.hidden = false;
+    bt = setTimeout(() => { B.shift(); sure = 0; next(); }, sure ? 8000 : 25000);   // gone by itself; a message stays under Near me for ten minutes, a request under Friends
+  }
+  // the box opens under the finger: the rest of that same tap (the phone's late click) must not press something in it
+  for (const e of ['mousedown', 'mouseup', 'click']) P.addEventListener(e, v => { if (born && performance.now() - born < 450) { v.stopPropagation(); v.preventDefault(); } }, true);
+  for (const e of ['pointerdown', 'mousedown', 'touchstart', 'wheel', 'click', 'keyup', 'touchmove', 'pointerup']) P.addEventListener(e, v => v.stopPropagation(), { passive: true });
+  for (const e of ['keydown', 'keypress']) P.addEventListener(e, v => { if (e === 'keydown' && v.key === 'Escape') close(); v.stopPropagation(); }); addEventListener('keydown', v => { if (o && v.key === 'Escape') { v.stopPropagation(); close(); } }, true);
+  // a tap beside the box puts it away
+  addEventListener('pointerdown', e => { if (o && !P.contains(e.target) && !(e.target.closest && e.target.closest('#chatLog'))) close(); }, true);
+  const vv = window.visualViewport; function fit() { const k = !!o && document.activeElement === inp && !!vv && vv.height < innerHeight * .8; P.classList.toggle('kb', k); if (k) P.style.setProperty('--gvt', vv.offsetTop + 'px'); else P.style.removeProperty('--gvt'); }
+  if (vv && A.touch) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); inp.addEventListener('blur', () => setTimeout(fit, 60)); }
+  addEventListener('resize', () => { if (o && o.card) { o.x = null; place(); } }); let far = '';
+  setInterval(() => { A.look(); if (!o || document.activeElement === inp || P.matches(':active')) return; const w = o.id ? A.who(o.id) : null, k = JSON.stringify([w, A.friend(o.n)]); if (k !== far) { far = k; draw(); } }, 2000);   // how far they are now
+  return {
+    open, close, drop, get on() { return !!o; }, band: e => { H = e; }, hi: m => push({ k: 'h', n: m.n, i: m.i, m: m.m, d: m.d }), ask: n => push({ k: 'f', n }), group: m => push({ k: 'g', n: m.n, by: m.by, i: m.i }), out: () => { B.length = 0; if (o) close(); next(); }, next,
+    // what the server said to the message just sent: true = it was this box
+    sent(n, ch) { if (!o || !busy || (ch && ch !== o.ch) || (o.ch === 'p' && !same(n, o.n))) return false; close(); return true; },
+    failed(t) { if (!o || !busy) return false; bad(t); return true; },
+    hint(n) { const t = n && !o ? `Talk to ${n}` : ''; if (kt.textContent !== t) kt.textContent = t; if (K.hidden !== !t) K.hidden = !t; },
+    test: () => ({ o, B, sure, busy }),
+  };
+}

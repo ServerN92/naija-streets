@@ -205,7 +205,13 @@ export class MapView {
       const hint = (this.touch && this.touch() ? 'Hold your finger on the map' : 'Right-click the map') + ' to drop a pin';
       g.fillText(this.filter === 'all' && v.s < 1.7 ? 'Zoom in to see shops, food and services  ·  ' + hint : hint, W / 2, H - 28); }
     const drop = (x, y, big) => { const r = big ? 13 : 11; g.fillStyle = GPS_RED; g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.arc(x, y - r * 2, r, Math.PI * .75, Math.PI * .25); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y - r * 2, r * .38, 0, 7); g.fill(); };
-    if (this.dest && !(this.pin && this.dest.place === this.pin)) { const [x, y] = this.toScreen(this.dest.x, this.dest.z); drop(x, y, false); }
+    // friends who share their live place with you: their face where they are
+    if (this.friends) for (const f of this.friends()) { const [x, y] = this.toScreen(f.x, f.z), R = 19, on = this.dest && this.dest.place && this.dest.place.friend === f.n; if (x < -30 || y < -30 || x > W + 30 || y > H + 30) continue;
+      if (f.pic && !(this.fpc = this.fpc || {})[f.pic]) { const i = this.fpc[f.pic] = new Image(); i.onload = again; i.src = f.pic; } const im = f.pic && this.fpc[f.pic];
+      g.beginPath(); g.arc(x, y, R + 9, 0, 7); g.fillStyle = 'rgba(47,211,107,.3)'; g.fill(); g.beginPath(); g.arc(x, y, R + 3, 0, 7); g.fillStyle = on ? GPS_RED : '#ffffff'; g.fill(); g.save(); g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = '#c9b8ff'; g.fill(); g.clip();
+      if (im && im.complete && im.naturalWidth) g.drawImage(im, x - R * 1.05, y - R, R * 2.1, R * 2.1); else { g.font = '800 19px "Barlow Semi Condensed", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#3a2540'; g.fillText(f.n[0].toUpperCase(), x, y + 1); } g.restore();
+      g.font = '700 14px "Barlow Semi Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = 'rgba(11,24,32,.9)'; g.strokeText(f.n, x, y + R + 14); g.fillStyle = '#ffffff'; g.fillText(f.n, x, y + R + 14); }
+    if (this.dest && !(this.dest.place && this.dest.place.friend) && !(this.pin && this.dest.place === this.pin)) { const [x, y] = this.toScreen(this.dest.x, this.dest.z); drop(x, y, false); }
     if (this.pin) { const [x, y] = this.toScreen(this.pin.x, this.pin.z); if (this.sel === this.pin) { g.fillStyle = 'rgba(255,59,48,.25)'; g.beginPath(); g.ellipse(x, y, 16, 7, 0, 0, 7); g.fill(); } drop(x, y, true); }
     // you
     const me = this.getPlayer(), [px, py] = this.toScreen(me.x, me.z);

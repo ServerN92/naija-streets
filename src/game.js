@@ -13,64 +13,64 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=d6938a35ed';
-import * as C2 from './char2.js?v=d6938a35ed';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=d6938a35ed';
-import { createPhone } from './phone.js?v=d6938a35ed';
-import { createGuide } from './guide.js?v=d6938a35ed'; import * as PIN from './pins.js?v=d6938a35ed'; import { createWayLine, createTurnChip } from './wayline.js?v=d6938a35ed'; import { taxiLight } from './taxilight.js?v=d6938a35ed';
+import * as CLOCK from './clock.js?v=34cfdfabed';
+import * as C2 from './char2.js?v=34cfdfabed';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=34cfdfabed';
+import { createPhone } from './phone.js?v=34cfdfabed';
+import { createGuide } from './guide.js?v=34cfdfabed'; import * as PIN from './pins.js?v=34cfdfabed'; import { createWayLine, createTurnChip } from './wayline.js?v=34cfdfabed'; import { taxiLight } from './taxilight.js?v=34cfdfabed';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=d6938a35ed';
-import { createHair } from './hair.js?v=d6938a35ed';
-import { createFaces } from './face.js?v=d6938a35ed';
-import { createHome } from './home.js?v=d6938a35ed';
-import * as INTERIOR from './interior.js?v=d6938a35ed';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=d6938a35ed';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=d6938a35ed';
-import { STAND, createDealer } from './dealer.js?v=d6938a35ed';
-import { createMega } from './mega.js?v=d6938a35ed';
-import { createFans } from './fans.js?v=d6938a35ed';
-import { createGrad, drawCap } from './grad.js?v=d6938a35ed';
-import { createTidy } from './tidy.js?v=d6938a35ed'; import { createPets, petClean } from './pets.js?v=d6938a35ed'; import { createPetBody } from './petbody.js?v=d6938a35ed'; import * as PETWR from './petwear.js?v=d6938a35ed'; import { createServicesApp } from './services.js?v=d6938a35ed'; import { createCraftApp } from './craft.js?v=d6938a35ed';
-import * as RESTOX from './resto.js?v=d6938a35ed'; import { createRestoSale } from './restosale.js?v=d6938a35ed'; import { createChatRoom } from './chatroom.js?v=d6938a35ed'; import { createPeople } from './people.js?v=d6938a35ed'; import { createNews } from './news.js?v=d6938a35ed';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=d6938a35ed';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=d6938a35ed';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=d6938a35ed';
-import * as SHOEB from './shoes.js?v=d6938a35ed'; import * as NAILS from './nails.js?v=d6938a35ed'; import * as LOOKB from './looks.js?v=d6938a35ed'; import { createDress } from './dress.js?v=d6938a35ed';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=d6938a35ed';
-import { createTailor } from './tailor.js?v=d6938a35ed';
-import * as BATHX from './bath.js?v=d6938a35ed';
+import { createFootball } from './football.js?v=34cfdfabed';
+import { createHair } from './hair.js?v=34cfdfabed';
+import { createFaces } from './face.js?v=34cfdfabed';
+import { createHome } from './home.js?v=34cfdfabed';
+import * as INTERIOR from './interior.js?v=34cfdfabed';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=34cfdfabed';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=34cfdfabed';
+import { STAND, createDealer } from './dealer.js?v=34cfdfabed';
+import { createMega } from './mega.js?v=34cfdfabed';
+import { createFans } from './fans.js?v=34cfdfabed';
+import { createGrad, drawCap } from './grad.js?v=34cfdfabed';
+import { createTidy } from './tidy.js?v=34cfdfabed'; import { createPets, petClean } from './pets.js?v=34cfdfabed'; import { createPetBody } from './petbody.js?v=34cfdfabed'; import * as PETWR from './petwear.js?v=34cfdfabed'; import { createServicesApp } from './services.js?v=34cfdfabed'; import { createCraftApp } from './craft.js?v=34cfdfabed';
+import * as RESTOX from './resto.js?v=34cfdfabed'; import { createRestoSale } from './restosale.js?v=34cfdfabed'; import { createChatRoom } from './chatroom.js?v=34cfdfabed'; import { createPeople } from './people.js?v=34cfdfabed'; import { createTalk } from './talk.js?v=34cfdfabed'; import { createLiveMap } from './livemap.js?v=34cfdfabed'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=34cfdfabed';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=34cfdfabed';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=34cfdfabed';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=34cfdfabed';
+import * as SHOEB from './shoes.js?v=34cfdfabed'; import * as NAILS from './nails.js?v=34cfdfabed'; import * as LOOKB from './looks.js?v=34cfdfabed'; import { createDress } from './dress.js?v=34cfdfabed';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=34cfdfabed';
+import { createTailor } from './tailor.js?v=34cfdfabed';
+import * as BATHX from './bath.js?v=34cfdfabed';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=d6938a35ed';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=d6938a35ed';
-import { createWorkRooms } from './work.js?v=d6938a35ed';
-import { createHomeRooms } from './homes.js?v=d6938a35ed';
-import { createLounge, LOUNGE } from './lounge.js?v=d6938a35ed';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=d6938a35ed';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=d6938a35ed';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=d6938a35ed';
-import { createDance } from './dance.js?v=d6938a35ed';
-import { createSecret } from './secret.js?v=d6938a35ed';
-import { createSeller } from './seller.js?v=d6938a35ed';
-import { createBag } from './bag.js?v=d6938a35ed';
-import { createFarm } from './farm.js?v=d6938a35ed';
-import { createCrops } from './farmcrops.js?v=d6938a35ed'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=d6938a35ed'; import { createFarmBody } from './farmbody.js?v=d6938a35ed';
-import { createAnimals } from './animals.js?v=d6938a35ed';
-import { createNature } from './nature.js?v=d6938a35ed';
-import { createBusiness } from './business.js?v=d6938a35ed';
-import { createOnline } from './online.js?v=d6938a35ed';
-import { createPolice } from './police.js?v=d6938a35ed';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=d6938a35ed';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=d6938a35ed';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=d6938a35ed';
-import { createHomeLife } from './homelife.js?v=d6938a35ed';
-import { createShisha } from './shisha.js?v=d6938a35ed';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=34cfdfabed';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=34cfdfabed';
+import { createWorkRooms } from './work.js?v=34cfdfabed';
+import { createHomeRooms } from './homes.js?v=34cfdfabed';
+import { createLounge, LOUNGE } from './lounge.js?v=34cfdfabed';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=34cfdfabed';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=34cfdfabed';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=34cfdfabed';
+import { createDance } from './dance.js?v=34cfdfabed';
+import { createSecret } from './secret.js?v=34cfdfabed';
+import { createSeller } from './seller.js?v=34cfdfabed';
+import { createBag } from './bag.js?v=34cfdfabed';
+import { createFarm } from './farm.js?v=34cfdfabed';
+import { createCrops } from './farmcrops.js?v=34cfdfabed'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=34cfdfabed'; import { createFarmBody } from './farmbody.js?v=34cfdfabed';
+import { createAnimals } from './animals.js?v=34cfdfabed';
+import { createNature } from './nature.js?v=34cfdfabed';
+import { createBusiness } from './business.js?v=34cfdfabed';
+import { createOnline } from './online.js?v=34cfdfabed';
+import { createPolice } from './police.js?v=34cfdfabed';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=34cfdfabed';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=34cfdfabed';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=34cfdfabed';
+import { createHomeLife } from './homelife.js?v=34cfdfabed';
+import { createShisha } from './shisha.js?v=34cfdfabed';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=d6938a35ed';
-const BUILD='d6938a35ed';
-import { createWetBridge } from './wet.js?v=d6938a35ed';
-import { createJets } from './jets.js?v=d6938a35ed';
+import * as SUITEX from './suiteshop.js?v=34cfdfabed';
+const BUILD='34cfdfabed';
+import { createWetBridge } from './wet.js?v=34cfdfabed';
+import { createJets } from './jets.js?v=34cfdfabed';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
   try{ sessionStorage.removeItem('ns-reload'); }catch(e){} }
@@ -120,7 +120,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=d6938a35ed',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=34cfdfabed',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4517,7 +4517,7 @@ function updateHUD(dt){ if(!started) return;
   if(mode==='drive'){ if(SPEEDO.hidden) SPEEDO.hidden=false; const k=Math.round(Math.abs(drive.speed)*3.6); if(k!==SPEEDO.k){ SPEEDO.k=k; SPD.textContent=k; } } else if(!SPEEDO.hidden) SPEEDO.hidden=true;
   if(toastT>0&&!mapView.isOpen){ toastT-=dt; const t=$('#toast'); if(toastT<.4){ t.classList.add('out'); t.classList.remove('show'); } if(toastT<=0) t.hidden=true; }   // (slides back up)
   if(mode!==lastMode){ lastMode=mode; const dv=mode==='drive'&&!drive.ride; $('#tHorn').hidden=!dv; $('#tBrake').hidden=!dv; if(touchUI) drvShow(dv); $('#phoneBtn').hidden=!(mode==='walk'||(mode==='drive'&&drive.ride)); if(PHONE.open&&$('#phoneBtn').hidden) closePhone(); const fb=mode==='walk'&&fightReady(); $('#tJump').hidden=!fb; $('#tCrouch').hidden=!fb; if(!fb){ $('#tGrab').hidden=true; $('#tPunch').hidden=true; } if(mode!=='walk'&&mode!=='interior') crOff(); TB.k=null; weapHUD(true); $('#mmWrap').style.visibility=mode==='interior'?'hidden':''; }
-  if(mapView.dest&&mode!=='interior'){ const me=mapView.getPlayer(), pl=mapView.dest.place, near=14+(pl&&pl.r?pl.r:0); if(Math.hypot(me.x-mapView.dest.x,me.z-mapView.dest.z)<near){ const job=pl&&pl.job; mapView.clearRoute(); if(!job&&!isWork(pl)&&!(FARE&&FARE.trip)) toast('You don reach!'); } else { routeTick-=dt; if(routeTick<=0){ routeTick=1.5; mapView.recompute(); } } }
+  if(mapView.dest&&mode!=='interior'){ const me=mapView.getPlayer(), pl=mapView.dest.place, near=14+(pl&&pl.r?pl.r:0); if(Math.hypot(me.x-mapView.dest.x,me.z-mapView.dest.z)<near){ const job=pl&&pl.job; mapView.clearRoute(); if(!job&&!isWork(pl)&&!(FARE&&FARE.trip)) toast(pl&&pl.friend?`You don reach ${pl.friend}!${pl.in?' They dey inside.':''}`:'You don reach!'); } else { routeTick-=dt; if(routeTick<=0){ routeTick=1.5; mapView.recompute(); } } }
   if(mapView.isOpen){ mapView.draw(); return; }
   if(mode!=='interior'){ mmTick=(mmTick+1)%3; if(!mmTick) drawMinimap(); } }
 
@@ -4579,7 +4579,7 @@ addEventListener('keydown',e=>{ if(e.target&&e.target.tagName==='INPUT') return;
   if(k==='escape'){ if(mapView.isOpen) mapView.close(); $('#settings').hidden=true; closeWard(); closePhone(); return; }
   if(k==='m'&&!K.m){ K.m=true; if(mapView.isOpen) mapView.close(); else if(mode!=='interior') openMap(); return; }
   if(mapView.isOpen) return;
-  if(!K[k]){ if(k==='e'||k==='f') actDown(); else if(k==='g') carryGrab(); else if(k==='c') $('#settings').hidden=!$('#settings').hidden; else if(k==='x') crDown(); else if(k==='h'&&mode==='drive'){ horn(); hornHeard(); } else if(k==='j'){ if(ARMS.cur==='board'&&mode==='walk') boardRide(); else if(gunOut()) ARMS.trig=true; else playerAttack('punch'); } else if(k==='k'){ if(gunOut()) ARMS.aim=!ARMS.aim; else playerAttack('kick'); } else if(k==='q'&&RIDE.btn&&!RIDE.btn.hidden) RIDE.btn.click(); else if(k==='l'||k==='q') playerDodge(); else if(k==='b'&&BAGX&&!MENU.open) BAGX.toggle(); else if(k==='v'&&DNC&&!MENU.open) DNC.toggle(); else if(k==='p') togglePhone(); else if(k>='1'&&k<='7') selectWeapon(WEAP_ORDER[+k-1]); else if(k==='tab') cycleWeapon(); else if(k==='r') reload(); else if(k==='n') radioPress(); else if(k===' '&&mode==='walk') playerJump(); } K[k]=true; });
+  if(!K[k]){ if(k==='e'||k==='f') actDown(); else if(k==='g') carryGrab(); else if(k==='c') $('#settings').hidden=!$('#settings').hidden; else if(k==='x') crDown(); else if(k==='h'&&mode==='drive'){ horn(); hornHeard(); } else if(k==='j'){ if(ARMS.cur==='board'&&mode==='walk') boardRide(); else if(gunOut()) ARMS.trig=true; else playerAttack('punch'); } else if(k==='k'){ if(gunOut()) ARMS.aim=!ARMS.aim; else playerAttack('kick'); } else if(k==='q'&&RIDE.btn&&!RIDE.btn.hidden) RIDE.btn.click(); else if(k==='l'||k==='q') playerDodge(); else if(k==='b'&&BAGX&&!MENU.open) BAGX.toggle(); else if(k==='v'&&DNC&&!MENU.open) DNC.toggle(); else if(k==='p') togglePhone(); else if(k==='y'){ e.preventDefault(); talkKey(); K.y=false; return; } else if(k>='1'&&k<='7') selectWeapon(WEAP_ORDER[+k-1]); else if(k==='tab') cycleWeapon(); else if(k==='r') reload(); else if(k==='n') radioPress(); else if(k===' '&&mode==='walk') playerJump(); } K[k]=true; });
 addEventListener('keyup',e=>{ const k=keyOf(e); K[k]=false; if(k==='e'||k==='f') actUp(); if(FOOT) FOOT.key(k,false); if(k==='j') ARMS.trig=false; if(k==='x') crUp(); });
 addEventListener('blur',()=>{ for(const k in K) K[k]=false; joy.x=joy.y=0; });
 addEventListener('pointerdown',()=>{ if(AC&&started&&AC.state!=='running'&&!document.hidden) AC.resume(); },{passive:true});
@@ -14919,7 +14919,8 @@ const PETS=createPets({ THREE, body:createPetBody, wear:PETWR, dressUp:()=>{ ope
     const w=HOMEX&&HOMEX.where(), fl=w&&w.kind==='est'?w.fl|0:0; return {key:k+':'+fl+':'+v,k,fl,visit:v,R:ROOM,scene:ROOM.scene,free:H.free,nearFree:H.nearFree}; } });
 // a quick tap on a pet (finger or mouse): lie down, or come again. With the mouse held by the game, the middle of the picture counts
 { let d=null; const z='#zoneL,#zoneR'; addEventListener('pointerdown',e=>{ const t=e.target; d=mode==='interior'&&started&&t&&(t===cvs||t.closest&&t.closest(z))?{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),lock:document.pointerLockElement===cvs}:null; },true);
-  addEventListener('pointerup',e=>{ const q=d; if(!q||q.id!==e.pointerId) return; d=null; if(mode!=='interior'||performance.now()-q.t>380||!q.lock&&Math.hypot(e.clientX-q.x,e.clientY-q.y)>12) return; if(q.lock) PETS.tap(innerWidth/2,innerHeight/2); else PETS.tap(q.x,q.y); },true); }
+  addEventListener('pointerup',e=>{ const q=d; if(!q||q.id!==e.pointerId) return; d=null; if(mode!=='interior'||(TALKX&&TALKX.on)||performance.now()-q.t>380||!q.lock&&Math.hypot(e.clientX-q.x,e.clientY-q.y)>12) return; if(!q.lock&&talkFree()&&ON.whoAt(q.x,q.y)) return;   // (a player's name is in front: that one opens)
+    if(q.lock) PETS.tap(innerWidth/2,innerHeight/2); else PETS.tap(q.x,q.y); },true); }
 // customer orders: the five skilled jobs (src/craft.js). Customers stand in front of real houses, a different one each time
 const CRP={L:null}, crPlaces=()=>{ if(CRP.L) return CRP.L; const L=[]; for(const H of LETS.list){ if(H.est) continue; const o=H.out, f=[Math.sin(o.ry),Math.cos(o.ry)], q=[Math.cos(o.ry),-Math.sin(o.ry)], P=(a,b)=>({x:o.x+q[0]*a+f[0]*b,z:o.z+q[1]*a+f[1]*b}), free=(p,r)=>onLand(p.x,p.z,.4)&&Math.hypot(p.x-H.man.x,p.z-H.man.z)>r+.65&&!resolveCircle({x:p.x,z:p.z},r)&&!roadAt(p.x,p.z,.1);
   for(const [a,b] of [[-1,1.1],[.6,1.1],[-2.6,1.1],[1.6,1.1],[-1,2.2],[.6,2.2],[-2.6,2.2],[1.6,2.2],[-4,1.1],[3,1.1],[-1,3.2],[.6,3.2]]){ if(free(P(a,b),.4)&&free(P(a+1.75,b+.1),.75)&&free(P(a+2.4,b+.1),.4)&&free(P(a+1.75,b+.95),.35)&&free(P(a,b+2.95),.35)&&free(P(a,b-.6),.35)){ const p=P(a,b); L.push({x:Math.round(p.x*10)/10,z:Math.round(p.z*10)/10,ry:o.ry,l:H.area||'Lagos'}); break; } } } return CRP.L=L; };
@@ -15461,13 +15462,35 @@ MEGAB=createMega({ THREE, naira, short:nairaShort, small:isTouch, toast, big:big
     if(!s){ console.warn('no room for the sign of',n); continue; } const A0=nodes[s.w.a], sd=((s.x-A0.x)*-s.w.fz+(s.z-A0.z)*s.w.fx)>=0?1:-1, ry=Math.atan2(s.w.fx,s.w.fz)+sd*.5, g=new THREE.Group(); g.position.set(s.x,groundY(s.x,s.z),s.z); g.rotation.y=ry;   // turned to the traffic
     for(const [q,m] of [[g1,stone],[g2,gold]]){ const o=new THREE.Mesh(q,m); o.layers.set(1); o.castShadow=o.receiveShadow=true; g.add(o); } scene.add(g); addOB(s.x,s.z,1.65,.55,-ry,5.2); MEGAB.site(k,{n,e,p,u:'',ask:0},g,s.x,s.z); PLACES.push({name:n,sub:'Head office · Big Business app',kind:'place',x:s.x,z:s.z,minor:true}); } }
 // the real players around you, private chat, and who may message you (src/people.js; the server keeps it: server/src/dm.js)
-var PPL=null; try{ PPL=createPeople({ me:()=>ON?ON.myName:'', send:o=>!!ON&&ON.send(o), toast, touch:isTouch, signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, color:n=>ON?ON.nameCol(n):'#9ad', friends:()=>ON?ON.friends():[],
+// tap a name or a message: the small box to answer right there, and the band for who writes to you (src/talk.js)
+// share your live map in a chat, and find a friend who shares theirs (src/livemap.js; the server: server/src/meet.js)
+const chatSkin=()=>{ chatLook(PROFILE?PROFILE.g==='f':false); if(ON&&ON.myName) know(ON.myName,isV2(WARD.cur)?WARD.cur:myPerson()); };   // Sweet Candy for a woman's account, Soft Sky for a man's
+const friendPlace=f=>({name:f.n+(f.i?' · inside a building':''),sub:'Live map',kind:'place',x:f.x,z:f.z,friend:f.n,in:f.i});
+var LIVEX=null; try{ LIVEX=createLiveMap({ send:o=>!!ON&&ON.send(o), toast, signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, look:chatSkin, me:()=>ON?ON.myName||'':'', pos:()=>mapView.getPlayer(),
+  map:(c,x,z)=>{ const g=c.getContext('2d'), k=c.width/230, w=c.width/k, h=c.height/k; g.setTransform(k,0,0,k,-(x-w/2)*k,-(z-h/2)*k); drawWorldMap(g,x-w/2,z-h/2,x+w/2,z+h/2); },
+  go:f=>{ const p=friendPlace(f); closePhone(); if(PPL&&PPL.open) PPL.close(); mapView.setDest(p.x,p.z,p); openMap(); mapView.pick(p); mapView.showList(false); mapView.fit(); },
+  moved:f=>{ const d=mapView.dest, o=d&&d.place; if(!o||o.friend!==f.n||(RIDE.state&&RIDE.dest===o)) return; const p=friendPlace(f); d.x=p.x; d.z=p.z; d.place=p; if(mapView.sel===o){ mapView.sel=p; if(mapView.isOpen) mapView.showCard(); } mapView.recompute(); if(mapView.isOpen) mapView.draw(); },
+  gone:f=>{ const d=mapView.dest; if(d&&d.place&&d.place.friend===f.n){ if(mapView.sel===d.place) mapView.sel=null; mapView.clearRoute(); if(mapView.isOpen){ mapView.showCard(); mapView.draw(); } toast(`${f.n} no longer shares their place.`,3); } },
+  changed:()=>{ if(PPL&&PPL.open) PPL.redraw(); if(mapView.isOpen) mapView.draw(); }, typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); mapView.friends=()=>LIVEX.list().map(f=>({n:f.n,x:f.x,z:f.z,pic:LIVEX.pic(f.n)})); }catch(e){ console.warn('live map',e); }
+var TALKX=null, PPL=null; try{ TALKX=createTalk({ look:chatSkin, share:n=>{ if(LIVEX) LIVEX.sheet({n}); }, send:o=>!!ON&&ON.send(o), touch:isTouch, signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, quiet:()=>!!PPL&&PPL.quiet, color:n=>ON?ON.nameCol(n):'#9ad',
+  friend:n=>ON?ON.friendState(n):0, addFriend:n=>{ if(ON) ON.send({t:'fr',a:'add',u:n}); }, who:id=>ON?ON.whoIs(id):null, talks:n=>!!PPL&&PPL.talks(n), chat:n=>PPL&&PPL.show('chat',n), more:n=>{ if(PPL) n?PPL.person(n):PPL.show('set'); },
+  read:n=>PPL&&PPL.read(n), ignore:n=>PPL&&PPL.ignore(n), block:n=>PPL&&PPL.block(n), join:(i,y)=>PPL&&PPL.join(i,y), opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); if(PPL&&PPL.open) PPL.close(); },
+  typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('talk',e); }
+const talkFree=()=>!!TALKX&&!!ON&&ON.signedIn&&started&&!busy&&!MENU.open&&!PHONE.open&&!PHONE.cam&&!mapView.isOpen&&!DEALER.open&&!gunOut()&&!(PPL&&PPL.open)&&!(GCX&&GCX.open)&&!(LIVEX&&LIVEX.open)&&$('#onlinePanel').hidden&&$('#settings').hidden;
+// a quick tap on a player's name (or on the person) opens it. With a mouse that is not held by the game, a click on the name
+{ let d=null; const z='#zoneL,#zoneR'; addEventListener('pointerdown',e=>{ d=null; const t=e.target; if(!t||!(t===cvs||t.closest&&t.closest(z))||!talkFree()||document.pointerLockElement===cvs) return;
+    if(e.pointerType==='mouse'){ const h=ON.whoAt(e.clientX,e.clientY,true); if(h&&e.button===0){ e.stopPropagation(); e.preventDefault(); TALKX.open(h.n,{id:h.id,tap:1,x:e.clientX,y:e.clientY}); } return; }
+    if(TALKX.on) return; d={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}; },true);
+  addEventListener('pointerup',e=>{ const q=d; if(!q||q.id!==e.pointerId) return; d=null; if(performance.now()-q.t>380||Math.hypot(e.clientX-q.x,e.clientY-q.y)>12||!talkFree()) return; const h=ON.whoAt(q.x,q.y,true); if(h) TALKX.open(h.n,{id:h.id,tap:1,x:q.x,y:q.y}); },true);
+  if(TALKX&&!isTouch) setInterval(()=>{ const h=document.pointerLockElement===cvs&&mode!=='drive'&&talkFree()?ON.facing(player.x,player.z):null; TALKX.face=h; TALKX.hint(h?h.n:''); },250); }
+function talkKey(){ if(!talkFree()||TALKX.on) return; const b=TALKX.test().B[0]; if(b&&b.k==='h'){ TALKX.drop('h',b.n); TALKX.open(b.n,{id:b.i,say:b.m,type:1}); return; } const h=ON.facing(player.x,player.z), l=ON.lastLine(); if(h) TALKX.open(h.n,{id:h.id}); else if(l) l(); else if(PPL) PPL.show('near'); }
+try{ PPL=createPeople({ look:chatSkin, live:LIVEX, talk:TALKX, line:l=>{ if(ON) ON.line(l); }, me:()=>ON?ON.myName:'', send:o=>!!ON&&ON.send(o), toast, touch:isTouch, signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, color:n=>ON?ON.nameCol(n):'#9ad', friends:()=>ON?ON.friends():[],
   friend:n=>ON?ON.friendState(n):0, addFriend:n=>{ if(ON) ON.send({t:'fr',a:'add',u:n}); }, muted:n=>!!ON&&ON.isMuted(n), mute:n=>{ if(ON) ON.mute(n); }, loud:ch=>{ if(ON) ON.loud(ch); }, hush:()=>{ if(ON) ON.hush(); }, bubble:(i,t)=>{ if(ON) ON.bubble(i,t); },
   job:i=>{ const jb=ON?ON.jobOf(i):'', big=jobLabel(jb), J=jobOf(jb.split(':')[0]); return big||(J?J.n||J.name||'':''); }, opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); }, count:n=>{ if(PH) PH.event('dm',{n}); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('people',e); }
 // game news by email, the owner's messages, and the device you play on (src/news.js; the server keeps them: server/src/contacts.js)
 var NEWS=null; try{ NEWS=createNews({ send:o=>!!ON&&ON.send(o), toast, signed:()=>!!(ON&&ON.signedIn), device:()=>liveBeat.kind(), wait:90e3,
-  free:()=>{ if(!started||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; },
+  free:()=>{ if(!started||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; },
   seen:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } }); }catch(e){ console.warn('news',e); }
 // chat rooms inside a building (src/chatroom.js; the server keeps them: server/src/chatroom.js)
 var GCX=null; try{ GCX=createChatRoom({ send:o=>!!ON&&ON.send(o), toast, touch:isTouch, me:()=>ON?ON.myName:'', color:n=>ON.nameCol(n), muted:n=>!!ON&&ON.isMuted(n), mute:n=>ON.mute(n), friend:n=>ON?ON.friendState(n):0, addFriend:n=>{ ON.send({t:'fr',a:'add',u:n}); toast(`Friend request sent to ${n}.`,2.5); }, said:(n,m)=>ON.roomSaid(n,m), seg:on=>{ if(ON) ON.roomSeg(on); },
@@ -15485,7 +15508,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
-  nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, dm:m=>{ if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
+  talk:TALKX, at:()=>player, nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, live:m=>{ if(LIVEX) LIVEX.on(m); }, dm:m=>{ if(m.t==='dmout'&&LIVEX) LIVEX.out(); if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
   biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });

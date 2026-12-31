@@ -7,6 +7,7 @@
    The server is server/ (Fly.io). The game passes in `api` (its own functions); this file runs the line to the
    server, the sign-in panel, the chat, and draws the other players. Not signed in: nothing changes, nothing is sent. */
 
+import { face, know } from './chatlook.js?v=1';
 const PROTO = 2;
 const KEY = 'naija-online', GUEST_CASH = 'naija-cash-guest';
 const SEND_MS = 100, DELAY = .2;           // our position ten times a second; the others drawn 0.2 s behind, smoothly
@@ -70,9 +71,9 @@ export function createOnline(api) {
       case 'chk': if (S.ask) S.ask(m); break;
       case 'me': signedIn(m); break;
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
-      case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); break;
-      case 'frreq': api.toast(`👥 ${m.n} wants to be your friend. Tap the friends button to accept.`, 4); break;
-      case 'err': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
+      case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); if (api.talk) for (const b of [...api.talk.test().B]) if (b.k === 'f' && !has(FRS.in, b.n)) api.talk.drop('f', b.n); break;
+      case 'frreq': if (api.talk) api.talk.ask(m.n); break;
+      case 'err': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { if (!(api.talk && api.talk.failed(m.m))) api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'say' && api.talk && api.talk.failed(m.m)) break; if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
       case 'ok': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
@@ -84,7 +85,8 @@ export function createOnline(api) {
       case 'polme': api.pol && api.pol(m); break;
       case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
       case 'gc': case 'gclog': case 'gcsay': api.gc && api.gc(m); break;
-      case 'dm': case 'dmnear': case 'dmhi': case 'dmyes': case 'dmlog': case 'dmsay': case 'gr': case 'grlog': case 'grmem': case 'grsay': case 'grask': api.dm && api.dm(m); break;
+      case 'dm': case 'dmnear': case 'dmhi': case 'dmyes': case 'dmsent': case 'dmlog': case 'dmsay': case 'gr': case 'grlog': case 'grmem': case 'grsay': case 'grask': case 'dmheart': api.dm && api.dm(m); break;
+      case 'lome': case 'lop': api.live && api.live(m); break;
       case 'dn': api.dn && api.dn(m); break;
       case 'dl': case 'dlnew': case 'dlgot': case 'dlend': api.dl && api.dl(m); break;
       case 'gw': case 'gwo': case 'gwcut': api.gw && api.gw(m); break;
@@ -165,7 +167,7 @@ export function createOnline(api) {
   // ---- the other players
   function world(m) {
     const now = performance.now() / 1000;
-    if (m.j) for (const j of m.j) joined(j);
+    if (m.j) for (const j of m.j) { know(j.n, j.c); joined(j); }
     if (m.p) for (const p of m.p) { const R = RS.get(p[0]); if (R) heardPos(R, p, now); }
     if (m.l) for (const id of m.l) gone(id);
   }
@@ -423,31 +425,55 @@ export function createOnline(api) {
   // ---- chat
   const CH = { open: false, ch: 'n', lines: [], mute: new Set() };
   try { for (const n of JSON.parse(localStorage.getItem('naija-mute') || '[]')) CH.mute.add(n); } catch (e) { /* ignore */ }
+  // a line in the list at the side. ch: n near, a all Lagos, r the room, p private, g a group (g: which, gn: its name). Tap it to answer (src/talk.js)
+  function line(l) { if (l.n && RS.get(l.i)) know(l.n, RS.get(l.i).c); l.t = performance.now(); if (S.me && !l.mine && l.m.toLowerCase().startsWith('@' + S.me.name.toLowerCase() + ' ')) l.to = 1; CH.lines.push(l); if (CH.lines.length > CHAT_MAX) CH.lines.shift(); drawChat(); }
   function heard(m) {
     if (CH.mute.has(m.n.toLowerCase())) return;
-    const mine = S.me && m.i === S.me.id;
-    CH.lines.push({ n: m.n, m: m.m, ch: m.ch, mine, t: performance.now() }); if (CH.lines.length > CHAT_MAX) CH.lines.shift();
-    drawChat();
+    const mine = S.me && m.i === S.me.id; if (mine && api.talk) api.talk.sent('', m.ch);
+    know(m.n, m.c); line({ n: m.n, i: m.i, m: m.m, ch: m.ch, mine });
     if (m.ch === 'n') bubble(m.i, m.m);
   }
   function bubble(id, text) { const R = RS.get(id);
     if (R) { if (R.bub) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); } R.bub = bubbleSprite(text); scene.add(R.bub); R.bubT = 7; }
   }
   const nameCol = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360},75%,68%)`; };
+  const TAGS = { a: 'All Lagos', r: 'Room', p: 'Private' }, ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M4 12h10a6 6 0 016 6v1"/></svg>';
+  const canAnswer = l => !l.mine || l.ch === 'p' || l.ch === 'g';
+  function answer(l) { if (!api.talk || !canAnswer(l)) return; if (CH.open) closeChat(); api.talk.open(l.n, { id: l.i, ch: l.ch, say: l.mine ? '' : l.m.replace(/^@\S+ /, ''), g: l.g, gn: l.gn, type: 1 }); }
+  let held = false, late = false;   // a finger is on the list: it is not written again under it
   function drawChat() {
-    const box = $('#chatLog'); if (!box) return; const now = performance.now();
-    const show = CH.open ? CH.lines.slice(-12) : CH.lines.filter(l => now - l.t < 20000).slice(-5);
+    const box = $('#chatLog'); if (!box) return; if (held) { late = true; return; } const now = performance.now();
+    const show = CH.open ? CH.lines.slice(innerHeight < 480 ? -4 : -9) : CH.lines.filter(l => now - l.t < 20000).slice(innerHeight < 480 ? -2 : -5);
     box.textContent = '';
     for (const l of show) {
-      const d = document.createElement('div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : l.ch === 'r' ? ' room' : '') + (l.mine ? ' mine' : '');
-      const b = document.createElement('b'); b.textContent = l.n; b.style.color = nameCol(l.n);
-      if (CH.open && !l.mine) { b.className = 'mutable'; b.title = 'Mute, block or report'; b.addEventListener('click', () => { if (api.person) { closeChat(); api.person(l.n); } else muteAsk(l.n); }); }
-      const sp = document.createElement('span'); sp.textContent = l.m;
-      if (l.ch === 'a' || l.ch === 'r') { const k = document.createElement('i'); k.textContent = l.ch === 'a' ? 'ALL' : 'ROOM'; d.appendChild(k); }
-      d.append(b, sp); box.appendChild(d);
+      const can = !!api.talk && canAnswer(l), d = document.createElement(can ? 'button' : 'div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : l.ch === 'r' ? ' room' : l.ch === 'p' || l.ch === 'g' ? ' priv' : '') + (l.mine ? ' mine' : '') + (l.to ? ' to' : '') + (can ? ' can' : '');
+      if (can) { d.type = 'button'; d.tabIndex = -1; d.setAttribute('aria-label', `${l.n}: ${l.m}. Answer`); d.addEventListener('click', () => answer(l)); }
+      const w = document.createElement('div'), b = document.createElement('b'); b.textContent = l.mine ? (l.ch === 'p' ? `You to ${l.n}` : 'You') : l.n; w.append(b);
+      if (TAGS[l.ch] || l.gn) { const k = document.createElement('i'); k.textContent = l.gn || TAGS[l.ch]; b.append(k); }
+      w.append(l.m); d.append(face(l.mine && l.ch !== 'p' ? S.me.name : l.n, 32), w); if (can) d.insertAdjacentHTML('beforeend', ARROW); box.appendChild(d);
     }
     box.hidden = !show.length;
   }
+  { const box = $('#chatLog'); if (box) { for (const e of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(e, q => { q.stopPropagation(); if (e === 'pointerdown') held = true; }, { passive: true });
+    const up = () => { if (held) setTimeout(() => { held = false; if (late) { late = false; drawChat(); } }, 80); }; for (const e of ['pointerup', 'pointercancel']) addEventListener(e, up, true); } }
+  // which player's name (or, with `body`, the person) is at this place of the screen
+  const V = new THREE.Vector3();
+  function whoAt(x, y, body) {
+    const W = innerWidth, H = innerHeight, f = camera.projectionMatrix.elements[5] * H / 2; let best = null, bd = 1e9; if (!S.me) return null;
+    const at2 = (px, py, pz) => { V.set(px, py, pz).applyMatrix4(camera.matrixWorldInverse); const z = -V.z; if (z < .3) return null; V.applyMatrix4(camera.projectionMatrix); return { x: (V.x + 1) * W / 2, y: (1 - V.y) * H / 2, k: f / z, z }; };
+    for (const R of RS.values()) { const s = R.s; if (!s || !R.tag || !R.tag.parent) continue;
+      if (R.tag.visible) { const p = at2(R.tag.position.x, R.tag.position.y, R.tag.position.z); if (p) { const w = Math.max(R.tag.scale.x * p.k / 2, 22) + 6, h = Math.max(R.tag.scale.y * p.k / 2, 18) + 4; if (Math.abs(x - p.x) < w && Math.abs(y - p.y) < h && p.z - 1e4 < bd) { bd = p.z - 1e4; best = R; } } }
+      if (body && !s.v && R.root && R.root.visible && R.d < 30) { const p = at2(s.x, s.y + .9, s.z); if (p && Math.abs(x - p.x) < Math.max(.42 * p.k, 16) && Math.abs(y - p.y) < Math.max(.95 * p.k, 22) && p.z < bd) { bd = p.z; best = R; } } }
+    return best ? { id: best.id, n: best.n } : null;
+  }
+  // the player on foot you look at, close by (for the key on a computer, where the mouse turns the view)
+  function facing(px, pz) {
+    let best = null, bd = 1e9; if (!S.me) return null;
+    for (const R of RS.values()) { const s = R.s; if (!s || s.v || !R.tag || !R.tag.visible || Math.hypot(s.x - px, s.z - pz) > 14) continue; V.set(s.x, s.y + 1.2, s.z).project(camera); if (V.z > 1 || Math.abs(V.x) > .45 || Math.abs(V.y) > 1) continue; const d = Math.abs(V.x) * 10 + Math.hypot(s.x - px, s.z - pz); if (d < bd) { bd = d; best = R; } }
+    return best ? { id: best.id, n: best.n } : null;
+  }
+  // who they are, for the box: their rank or job, and how far
+  function whoIs(id) { const R = RS.get(id); if (!R || !R.s) return null; const j = R.jb && api.jobLabel ? api.jobLabel(R.jb) : ''; return { n: R.n, t: j || (api.rankInfo ? api.rankInfo(R.rk | 0, R.g)[0] : ''), d: Math.round(Math.hypot(R.s.x - api.at().x, R.s.z - api.at().z)) }; }
   function muteAsk(n) {
     const k = n.toLowerCase();
     if (CH.mute.has(k)) CH.mute.delete(k); else CH.mute.add(k);
@@ -641,7 +667,7 @@ export function createOnline(api) {
     $('#chatBar').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeChat(); });
     $('#chatX').addEventListener('click', closeChat);
     for (const b of document.querySelectorAll('#chatSeg button')) b.addEventListener('click', () => { CH.ch = b.dataset.ch; chatSeg(); $('#chatIn').focus(); });
-    addEventListener('keydown', e => { if (e.key === 'Enter' && S.me && api.started() && !CH.open && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) && $('#onlinePanel').hidden) { e.preventDefault(); openChat(); } });
+    addEventListener('keydown', e => { if (e.key === 'Enter' && S.me && api.started() && !CH.open && !/\b(pplon|talkon)\b/.test(document.body.className) && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) && $('#onlinePanel').hidden) { e.preventDefault(); openChat(); } });
   }
 
   bind();
@@ -658,7 +684,8 @@ export function createOnline(api) {
     friendPose: id => { const R = RS.get(id); if (!R || !R.s || !R.s.v || R.s.in || !isFr(R.n)) return null; return R.s; },
     isFriend: isFr, get myId() { return S.me ? S.me.id : 0; },
     // the chat room of a building (src/chatroom.js): its words in the list, the third choice in the chat bar, who is a friend (1) or was asked (2), who is muted
-    roomSaid: (n, m) => { CH.lines.push({ n, m, ch: 'r', mine: !!S.me && n === S.me.name, t: performance.now() }); if (CH.lines.length > CHAT_MAX) CH.lines.shift(); if (!CH.mute.has(n.toLowerCase())) drawChat(); },
+    roomSaid: (n, m) => { if (CH.mute.has(n.toLowerCase())) return; const mine = !!S.me && n === S.me.name; if (mine && api.talk) api.talk.sent('', 'r'); line({ n, m, ch: 'r', mine }); },
+    line, whoAt, facing, whoIs, lastLine: () => { const l = [...CH.lines].reverse().find(l => !l.mine); return l && performance.now() - l.t < 30000 ? () => answer(l) : null; },
     roomSeg: on => { const q = document.querySelector('#chatSeg button[data-ch=r]'); if (q) q.hidden = !on; if (!on) { if (CH.ch === 'r') { CH.ch = 'n'; chatSeg(); } if (CH.lines.some(l => l.ch === 'r')) { CH.lines = CH.lines.filter(l => l.ch !== 'r'); drawChat(); } } },
     friendState: n => (isFr(n) ? 1 : has(FRS.out, n) ? 2 : 0), isMuted: n => CH.mute.has(n.toLowerCase()), mute: n => muteAsk(n), nameCol,
     mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
