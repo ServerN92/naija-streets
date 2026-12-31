@@ -108,7 +108,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   const findUser = name => { const u = db.user(String(name || '')); return u && !u.banned ? { id: u.id, name: u.name } : null; };
   const note = (uid, m) => { const C = online.get(uid); if (C && C.user) send(C, { t: 'note', m }); };
-  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n) => daily.paid(C, n) } });
+  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n) => daily.paid(C, n), bagAdd: (C, k) => bag.add(C, k), bagFull: C => bag.full(C), job: uid => services.job(uid), jobOn: uid => services.jobOn(uid), jobDone: (uid, b, good) => services.jobDone(uid, b, good) } });
   // the park union: a badge on your name (agbero, chairman) that the people near you see
   // (on duty, the police uniform: 'p'; else the union's vest: 'a', or the chairman's: 'c')
   const badgeOf = uid => { const C = online.get(uid); return C && law.onDuty(C) ? 'p' : park.badge(uid); };
@@ -172,7 +172,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     beside: (C, i, r) => { for (const D of online.values()) if (by(C, D) && D.p.id === i && Math.hypot(D.p.x - C.p.x, D.p.z - C.p.z) <= r) return D; return null; } } });
   // the seller: takes the bags from the farmers to the clients
   const deal = createDeal({ db, gold, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, credit, life: uid => db.lifeGet(uid) } });
-  const services = createServices({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, user: n => db.user(n), edu: uid => school.mul(uid), house: (C, h) => (h && h.k === 'resto' ? null : visits.houseOk(C, h)), grant: visits.grant, ungrant: visits.ungrant, sacked: uid => work.sacked(uid, 'cleaning'), worked: C => { work.did(C, 'cleaning'); daily.paid(C); } } });
+  const services = createServices({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, user: n => db.user(n), edu: uid => school.mul(uid), house: (C, h) => (h && h.k === 'resto' ? null : visits.houseOk(C, h)), grant: visits.grant, ungrant: visits.ungrant, joint: (uid, id) => biz.jointOf(uid, id), sacked: uid => work.sacked(uid, 'cleaning'), worked: C => { work.did(C, 'cleaning'); daily.paid(C); } } });
   // coming back every day, and the orders of customers for the five skilled jobs
   const daily = createDaily({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), give } });
   const craft = createCraft({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), give, cert: (uid, k) => school.certs(uid).includes(k), did: (C, c, st, n) => { bank.loanCut(C, n); politics.tax(C, n, c); daily.order(C, c, st, n); } } });

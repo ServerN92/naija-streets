@@ -26,10 +26,10 @@ const PRICE_MIN = .5, PRICE_MAX = 2.5, PHONE_FEE = .1, TAKE_FEE = .05;
 export const BUKA = {
   price: 500000,
   dishes: {
-    jollof: { n: 'Jollof rice & chicken', p: 7500 },
-    amala: { n: 'Amala & ewedu', p: 6000 },
-    eba: { n: 'Eba & egusi', p: 5000 },
-    iyan: { n: 'Pounded yam & efo riro', p: 9000 },
+    jollof: { n: 'Jollof rice & chicken', p: 7500, f: 'jolchick' },
+    amala: { n: 'Amala & ewedu', p: 6000, f: 'amala' },
+    eba: { n: 'Eba & egusi', p: 5000, f: 'eba' },
+    iyan: { n: 'Pounded yam & efo riro', p: 9000, f: 'efo' },
   },
   cost: .4,                       // ingredients for one plate, as a share of its usual price
   phoneFee: PHONE_FEE, takeFee: TAKE_FEE,
@@ -42,11 +42,11 @@ export const BUKA = {
 };
 // Mama Put by the camps: the small stall, plates for a hungry person with little money
 export const MAMA = { ...BUKA, price: 100000,
-  dishes: { rice: { n: 'Rice, beans and dodo', p: 1000 }, spag: { n: 'Jollof spaghetti', p: 1200 }, yamegg: { n: 'Fried yam and egg', p: 1500 }, akpu: { n: 'Akpu and egusi', p: 1800 } },
+  dishes: { rice: { n: 'Rice, beans and dodo', p: 1000, f: 'ricebeans' }, spag: { n: 'Jollof spaghetti', p: 1200, f: 'spag' }, yamegg: { n: 'Fried yam and egg', p: 1500, f: 'yamegg' }, akpu: { n: 'Akpu and egusi', p: 1800, f: 'akpu' } },
   capUp: [0, 40000, 90000], seatUp: [0, 25000, 60000], cook: { 6: 8000, 24: 28000 }, bonus: 4000 };
 // Mama Chichi's canteen in Oja Market
 export const CANTEEN = { ...BUKA, price: 300000,
-  dishes: { jollof: { n: 'Jollof rice and chicken', p: 4500 }, rice: { n: 'Rice, beans and dodo', p: 2400 }, amala: { n: 'Amala, gbegiri and ewedu', p: 3600 }, eba: { n: 'Eba and egusi', p: 3600 }, pepper: { n: 'Goat pepper soup', p: 4500 } },
+  dishes: { jollof: { n: 'Jollof rice and chicken', p: 4500, f: 'jolchick' }, rice: { n: 'Rice, beans and dodo', p: 2400, f: 'ricebeans' }, amala: { n: 'Amala, gbegiri and ewedu', p: 3600, f: 'amala' }, eba: { n: 'Eba and egusi', p: 3600, f: 'eba' }, pepper: { n: 'Goat pepper soup', p: 4500, f: 'peppersoup' } },
   capUp: [0, 120000, 270000], seatUp: [0, 75000, 180000], cook: { 6: 24000, 24: 84000 }, bonus: 12000 };
 // Food joints open in the morning and shut at night. One nobody owns is run by its cook: she sells at the usual price all day.
 // An owned one with nobody selling in the daytime is kept open by a relief cook: usual price, and the owner gets a small share.
@@ -59,6 +59,7 @@ export const STAFF = [
   { id: 'chioma', n: 'Chef Chioma', x: 1.4, c: 1.8, s: 'The sharpest cook in Lagos: people rush her food' },
 ];
 // a shift behind the counter: ten people order, one after another; the owner's sales go in the till with tips, a helper at a joint nobody owns gets a wage
+export const JOB_GOOD = 6;   // a hired player is paid when at least this many of the ten customers got the right plate
 export const SHIFT = { n: 10, ms: 14000, minMs: 900, day: 4, wage: .15, tip: [.1, .25], good: 7 };
 // the produce market: farmers sell crops to bukas; a buka cooks cheaper with them (2 for 10 plates, 15% instead of 40%)
 export const PRODUCE = {
@@ -417,11 +418,14 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   function use(C, b, m) {   // a player eats at the buka, or gets a cut at the salon
     const k = K(b); if (!(m.k in k.items)) return;
     const what = WORD[b.kind]; if (b.kind === 'pos') return;
+    // m.bag: he does not eat it here, it goes in his bag for later
+    const bag = !!(m.bag && k.food && ctx.bagAdd), out = () => bag ? ctx.bagAdd(C, k.items[m.k].f) : ctx.send(C, { t: k.useMsg, id: b.id, k: m.k });
+    if (bag && ctx.bagFull(C)) return ctx.err(C, 'bz', 'Your bag is full. Eat something first, or carry a bigger bag.');
     const t0 = now();
     if (relief(b, t0) && b.owner !== C.user.id) {   // the cook of the house sells: always something in the pot
       const p = k.items[m.k].p, cut = b.owner ? Math.round(p * RELIEF_SHARE) : 0; if (!ctx.spend(C, p, k.useWord + ' ' + b.id)) return ctx.err(C, 'bz', 'You don’t have enough money.');
       if (cut) { b.till += cut; rollDay(b, t0); b.d.day.sold++; b.d.day.earned += cut; b.d.tot.sold++; b.d.tot.earned += cut; touch(b); }
-      return ctx.send(C, { t: k.useMsg, id: b.id, k: m.k });
+      return out();
     }
     if (!b.owner) return ctx.err(C, 'bz', k.food ? 'Night don reach, food don finish. We open for morning.' : `This ${what} is closed. It is for sale.`);
     if (!isOpen(b)) return ctx.err(C, 'bz', k.food ? 'Closed for the night. Come back in the morning.' : `The ${what} is closed right now.`);
@@ -429,38 +433,40 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     const t = now(), p = b.d.pr[m.k];
     if (b.owner === C.user.id) { k.served(b, m.k, t); touch(b); }   // your own: no money changes hands
     else { if (!ctx.spend(C, p, k.useWord + ' ' + b.id)) return ctx.err(C, 'bz', 'You don’t have enough money.'); sell(b, m.k, p, C.user.name, t); }
-    ctx.send(C, { t: k.useMsg, id: b.id, k: m.k });
+    out();
   }
   // ---- a shift behind the counter: {a:'shift'} starts, {a:'serve', k} gives a plate, {a:'off'} goes home. Four shifts a day, at your own joint or helping at one nobody owns
   const shifts = new Map(), worked = new Map();   // account -> the shift now; account -> { k: the day, n: shifts, paid: the bonus of the day }
+  const hired = (uid, b) => { const j = ctx.job ? ctx.job(uid) : null; return !!(j && j.b === b.id && b.owner === j.e); };   // hired by the owner through Services (server/src/services.js): the sales go in the owner's till
   const dayOf = uid => { const k = dayKey(now()); let d = worked.get(uid); if (!d || d.k !== k) worked.set(uid, d = { k, n: 0, paid: 0 }); return d; };
   function nextOrder(C, x) {
-    const b = B.get(x.id), k = K(b), t = now(), mineIt = b.owner === C.user.id, ks = Object.keys(k.items).filter(i => !mineIt || k.has(b, i));
+    const b = B.get(x.id), k = K(b), t = now(), mineIt = b.owner === C.user.id || (x.hire && hired(C.user.id, b)), ks = Object.keys(k.items).filter(i => !mineIt || k.has(b, i));
     if (x.i >= SHIFT.n || !ks.length) return endShift(C, ks.length ? '' : 'pot');
     x.i++; x.k = ks[Math.floor(rand() * ks.length) % ks.length]; x.t = t; if (mineIt) { b.here = Math.max(b.here, t + 40e3); }
     ctx.send(C, { t: 'bzorder', id: b.id, k: x.k, i: x.i, of: SHIFT.n, ms: SHIFT.ms, ok: x.ok, got: x.got, ks: Object.keys(k.items).filter(i => !mineIt || k.has(b, i)) });
   }
   function endShift(C, why = '') {
     const x = shifts.get(C.user.id); if (!x) return; shifts.delete(C.user.id);
-    const b = B.get(x.id), d = dayOf(C.user.id), mineIt = b.owner === C.user.id; let bonus = 0;
-    if (x.ok >= SHIFT.good && !d.paid) { d.paid = 1; bonus = K(b).R.bonus; }
+    const b = B.get(x.id), d = dayOf(C.user.id), mineIt = x.own; let bonus = 0;   // (as it was when the shift began: money that went in a till is never paid a second time)
+    if (x.ok >= SHIFT.good && !d.paid && !x.hire) { d.paid = 1; bonus = K(b).R.bonus; }
     if (!mineIt && x.got + bonus > 0) ctx.give(C, x.got + bonus, 'shift ' + b.id); else if (bonus) ctx.give(C, bonus, 'shift ' + b.id);
-    if (x.ok > 0 && ctx.worked) ctx.worked(C, x.got + bonus);
-    flush(); ctx.send(C, { t: 'bzdone', id: b.id, ok: x.ok, of: SHIFT.n, got: x.got, bonus, own: mineIt ? 1 : 0, why, left: Math.max(0, SHIFT.day - d.n) });
+    if (x.ok > 0 && !x.hire && ctx.worked) ctx.worked(C, x.got + bonus);
+    flush(); ctx.send(C, { t: 'bzdone', id: b.id, ok: x.ok, of: SHIFT.n, got: x.got, bonus, own: x.hire ? 2 : mineIt ? 1 : 0, why, need: JOB_GOOD, left: Math.max(0, SHIFT.day - d.n) });
+    if (x.hire && ctx.jobDone) ctx.jobDone(C.user.id, b.id, x.ok >= JOB_GOOD);
   }
   function shift(C, b, m) {
     const uid = C.user.id, k = K(b), t = now(), x = shifts.get(uid); if (!k.food) return;
     if (m.a === 'off') { if (x) endShift(C, 'off'); return; }
     if (m.a === 'shift') {
-      if (x) shifts.delete(uid); const d = dayOf(uid), mineIt = b.owner === uid;
+      if (x) shifts.delete(uid); const d = dayOf(uid), hire = b.owner !== uid && hired(uid, b), mineIt = b.owner === uid || hire;
       if (b.owner && !mineIt) return ctx.err(C, 'bz', `This is ${b.oname}'s place. Work at your own, or at one nobody has bought.`);
-      if (d.n >= SHIFT.day) return ctx.err(C, 'bz', `You don work ${SHIFT.day} shifts today. Rest, come back tomorrow.`);
-      if (mineIt && !k.ready(b, t)) return ctx.err(C, 'bz', 'No food in the pots. Cook first, then open for customers.');
+      if (!hire && d.n >= SHIFT.day) return ctx.err(C, 'bz', `You don work ${SHIFT.day} shifts today. Rest, come back tomorrow.`);
+      if (mineIt && !k.ready(b, t)) return ctx.err(C, 'bz', hire ? `No food in the pots. Tell ${b.oname} to cook first.` : 'No food in the pots. Cook first, then open for customers.');
       if (!mineIt && !dayTime(t)) return ctx.err(C, 'bz', 'Night don reach. Come and work in the morning.');
-      d.n++; const y = { id: b.id, i: 0, ok: 0, got: 0, k: '', t }; shifts.set(uid, y); if (mineIt) { b.here = t + 40e3; touch(b); } return nextOrder(C, y);
+      if (hire) { if (ctx.jobOn) ctx.jobOn(uid); } else d.n++; const y = { id: b.id, i: 0, ok: 0, got: 0, k: '', t, own: mineIt, hire }; shifts.set(uid, y); if (mineIt) { b.here = t + 40e3; touch(b); } return nextOrder(C, y);
     }
     if (m.a === 'serve') {
-      if (!x || x.id !== b.id || t - x.t < SHIFT.minMs) return; const mineIt = b.owner === uid, late = t - x.t > SHIFT.ms + 3000;
+      if (!x || x.id !== b.id || t - x.t < SHIFT.minMs) return; const mineIt = b.owner === uid || (x.hire && hired(uid, b)), late = t - x.t > SHIFT.ms + 3000;
       if (!mineIt && b.owner) return endShift(C, 'sold');   // somebody bought it in the middle of the work
       if (m.k === x.k && !late && (!mineIt || k.has(b, x.k))) {
         x.ok++; const fast = clamp(1 - (t - x.t) / SHIFT.ms, 0, 1), p = mineIt ? Math.min(b.d.pr[x.k], round50(k.items[x.k].p * 1.25)) : k.items[x.k].p, tip = round50(p * (SHIFT.tip[0] + (SHIFT.tip[1] - SHIFT.tip[0]) * fast));
@@ -529,5 +535,6 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   // somebody takes cash out at a POS stand: null, or why not; and the charge goes to the owner of the stand
   const cashDesk = id => { const b = B.get(id); return !b || b.kind !== 'pos' ? 'Go to a POS stand first.' : b.owner && !isOpen(b) ? (network(b.id, now(), !!b.d.up.sim) ? 'This POS is closed right now. Try an ATM.' : 'Network don jam. Try an ATM.') : null; };
   function cashFee(C, id, fee) { const b = B.get(id), t = now(); if (!b || !b.owner || !(fee > 0)) return; b.till += fee; rollDay(b, t); b.d.day.sold++; b.d.day.earned += fee; b.d.tot.sold++; b.d.tot.earned += fee; b.d.last.push([t, 'withdraw', fee, C.user.name]); if (b.d.last.length > 12) b.d.last.splice(0, b.d.last.length - 12); touch(b); pushAll(); }
-  return { cashDesk, cashFee, worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, bye: C => { if (C.user) endShift(C, 'off'); }, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, staffed, listings: () => [...MK.values()] };
+  const jointOf = (uid, id) => { const b = B.get(id); return b && b.owner === uid && K(b).food ? { id: b.id, n: b.name } : null; };
+  return { jointOf, cashDesk, cashFee, worthOf: uid => { let n = 0; for (const b of B.values()) if (b.owner === uid) n += K(b).R.price + b.till; return n; }, handle, hello, tick, flush, admin, all, bye: C => { if (C.user) endShift(C, 'off'); }, pushAll: () => { pushAll(); mkTick(); }, market: (C, m) => { market(C, m); mkTick(); }, get: id => B.get(id), isOpen, staffed, listings: () => [...MK.values()] };
 }

@@ -2,9 +2,25 @@
 // (kept here). Cash comes out at an ATM or a POS, up to a limit that goes with your money title. It can be sprayed, given to somebody next
 // to you, paid back in, or lost: a robber only ever gets what is in the hand. The bag also carries food and water for later.
 // Everything is counted here, so a changed phone can make neither cash nor food.
+// what each place sells to carry away (the same list as MENU in src/food.js), and the foods that can go in a bag (no open glasses of wine)
+export const MENU = {
+  mama: { water: 500, zobo: 1000, puffpuff: 1500, pie: 2000, jollof: 4500 },
+  canteen: { water: 500, zobo: 1000, pie: 2000, jollof: 4500 },
+  market: { corn: 600, ricestew: 1500, amala: 2400 },
+  street: { puffpuff: 2500, stickmeat: 6000, suya: 12000 }, cold: { bottle: 1500, zobo: 3000, malt: 4000 },
+  bar: { zobo: 2500, palmwine: 4000, beer: 6000, chapman: 7500, champagne: 175000 },
+  minibar: { bottle: 3000, malt: 7200, chapman: 10800, stout: 12000 },
+  lounge: { bottle: 1500, malt: 3000, zobo: 7500, palmwine: 9000, beer: 10000, chapman: 12500, peppersoup: 25000, redwine: 30000 },
+  gbedu: { beer: 21000, chapman: 24000, palmwine: 30000, zobo: 36000, champglass: 108000 }, chops: { suya: 350000, gizzard: 400000, asun: 600000 },
+  velvet: { beer: 20000, chapman: 24000, cocktail: 48000, champagne: 960000 }, pool: { coconut: 16000, beer: 20000, chapman: 24000, cocktail: 48000, sandwich: 48000 },
+  cbn: { pie: 3600, beansdodo: 4200, friedrice: 6600, jolchick: 7200, pounded: 8400 },
+  cellar: { palmwine: 200000, chapman: 280000, whitewine: 440000, redwine: 480000, suya: 560000, vintage: 12000000 },
+  room: { sandwich: 480000, peppersoup: 600000, pounded: 680000, jolchick: 720000, champagne: 6800000 },
+};
+export const TAKE = ['water', 'bottle', 'zobo', 'malt', 'chapman', 'coconut', 'pie', 'puffpuff', 'corn', 'sandwich', 'stickmeat', 'suya', 'gizzard', 'asun', 'jollof', 'jolplate', 'jolchick', 'friedrice', 'ricebeans', 'ricestew', 'ricefish', 'beansdodo', 'spag', 'noodles', 'yamegg', 'akpu', 'eba', 'ebafish', 'pounded', 'efo', 'amala', 'peppersoup'];
 export const BAG = {
   most: [5e5, 5e6, 5e7, 2e8, 5e8, 1e9],                       // cash in hand, by money title (rich.js TIERS)
-  kinds: { pack: { price: 0, room: 12 }, hand: { price: 250000, room: 6 }, purse: { price: 1e6, room: 2 } }, colours: 4,
+  kinds: { pack: { price: 0, room: 20 }, hand: { price: 250000, room: 6 }, purse: { price: 1e6, room: 2 } }, colours: 4,
   food: { water: 500, pie: 2000, jollof: 4500 },
   fee: { atm: [0, 100, 100], pos: [.01, 100, 100000], club: [.02, 200, 200000] },   // part of it, least, most
   min: 1000, near: 5, gap: 2000, rob: .25, robMost: 2e7,
@@ -26,6 +42,9 @@ export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
     const d = get(C.user.id); look(C, d); if (d.day !== today()) { d.day = today(); d.gave = 0; }
     ctx.send(C, { t: 'bg', n: d.cash, most: most(C), k: d.k, c: d.c, on: d.on, own: d.own, it: d.it, room: BAG.kinds[d.k].room, kinds: BAG.kinds, food: BAG.food, fee: BAG.fee, left: Math.max(0, most(C) - d.gave) });
   }
+  // food from a joint a player owns (server/src/biz.js): is there room, and in it goes
+  const full = C => { const d = get(C.user.id); return count(d) >= BAG.kinds[d.k].room; };
+  function add(C, k) { if (!TAKE.includes(k) || full(C)) return false; const d = get(C.user.id); d.it[k] = (d.it[k] || 0) + 1; put(C.user.id, d); ctx.send(C, { t: 'bggot2', k }); me(C); return true; }
   const amount = n => Number.isSafeInteger(n) && n >= BAG.min;
   function handle(C, m) {
     const uid = C.user.id, d = get(uid), err = s => { ctx.err(C, 'bg', s); me(C); }, save = () => put(uid, d);
@@ -69,10 +88,10 @@ export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
       }
       case 'wear': d.on = m.on ? 1 : 0; save(); return me(C);
       case 'buy': {
-        const p = Object.hasOwn(BAG.food, m.k) && BAG.food[m.k]; if (!p) return; if (count(d) >= BAG.kinds[d.k].room) return err('Your bag is full.'); if (!ctx.spend(C, p, 'food for the bag')) return err('You do not have the money.');
+        const M = Object.hasOwn(MENU, m.at || 'mama') && MENU[m.at || 'mama'], p = M && TAKE.includes(m.k) && Object.hasOwn(M, m.k) && M[m.k]; if (!p) return; if (full(C)) return err('Your bag is full. Eat something first, or carry a bigger bag.'); if (!ctx.spend(C, p, 'food for the bag')) return err('You do not have the money.');
         d.it[m.k] = (d.it[m.k] || 0) + 1; save(); ctx.send(C, { t: 'bggot2', k: m.k }); return me(C);
       }
-      case 'eat': case 'drop': if (!Object.hasOwn(d.it, m.k) || !(d.it[m.k] > 0)) return me(C); if (!--d.it[m.k]) delete d.it[m.k]; save(); if (m.a === 'eat') ctx.send(C, { t: 'bgeat', k: m.k }); return me(C);
+      case 'eat': case 'drop': if (!Object.hasOwn(d.it, m.k) || !(d.it[m.k] > 0)) return me(C); if (!--d.it[m.k]) delete d.it[m.k]; save(); if (m.a === 'eat') { ctx.send(C, { t: 'bgeat', k: m.k }); if (C.p && C.p.has && !C.p.v) ctx.near(C, { t: 'bgmunch', i: C.p.id, k: m.k }); } return me(C);
     }
   }
   // knocked out by another player: a part of the cash in hand goes over, as far as the other one can carry it
@@ -80,5 +99,5 @@ export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
     const a = get(A.user.id), b = get(B.user.id), n = Math.max(0, Math.min(BAG.robMost, Math.round(b.cash * BAG.rob / 50) * 50, most(A) - a.cash, b.cash)); if (!n) return 0;
     once(() => { b.cash -= n; a.cash += n; put(A.user.id, a); put(B.user.id, b); }); log('cash robbed', A.user.name, '<-', B.user.name, n); me(A); me(B); return n;
   }
-  return { handle, hello: me, rob, cash: uid => get(uid).cash, of: get };
+  return { full, add, handle, hello: me, rob, cash: uid => get(uid).cash, of: get };
 }

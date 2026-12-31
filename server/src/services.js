@@ -5,7 +5,7 @@
 //   held here (in the database, so a restart loses nothing), and goes to the worker when the work is finished. If it is called off
 //   or nobody finishes it, the money goes back.
 export const SV = { spotMs: 1500, dayMax: 8, takeMs: 40 * 60e3, askMs: 90e3, dealMs: 30 * 60e3, okMs: 3 * 60e3, min: 100000, max: 50e6, p0: 500000, listMax: 40, spotsMax: 16 };
-export const SV_KINDS = ['clean', 'cook', 'laundry', 'driver', 'mechanic', 'security', 'barber', 'photo'];
+export const SV_KINDS = ['clean', 'cook', 'laundry', 'driver', 'mechanic', 'security', 'barber', 'photo', 'sell'];   // sell: one shift at the food joint of the player who hires (server/src/biz.js)
 // n: spots to clean, need: jobs finished before, day: how many of this kind a day
 export const SV_JOBS = {
   room: { pay: 50000, n: 4, need: 0, day: 8, h: /^let:(zinc|wood|single):/ },
@@ -31,11 +31,12 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
   const D = new Map(); let nid = 1;   // deals between players: id -> {id, e, w (user ids), en, wn, k, p, st: ask|on|fin, t, hold, h, spots, left}
   const on = uid => { const C = ctx.online.get(uid); return C && C.user ? C : null; };
   const dealOf = (uid, side) => { for (const d of D.values()) if (d[side] === uid) return d; return null; };
-  const view = (d, uid) => d && { id: d.id, u: d.e === uid ? d.wn : d.en, k: d.k, p: d.p, st: d.st, h: d.h, left: d.left };
+  const lookOf = id => { const Q = ctx.online.get(id); return (Q && Q.p && Q.p.look && Q.p.look.c) || ''; };   // the character a player wears, for the picture
+  const view = (d, uid) => d && { id: d.id, u: d.e === uid ? d.wn : d.en, k: d.k, p: d.p, st: d.st, h: d.h, left: d.left, b: d.b || '', jn: d.jn || '', c: lookOf(uid === d.e ? d.w : d.e) };
   const open = d => SV.dayMax - Object.values(d.c).reduce((a, b) => a + b, 0);
   function me(C) {
     const uid = C.user.id, d = get(uid), all = open(d), L = [];
-    for (const [id, Q] of ctx.online) { if (id === uid || !Q.user || L.length >= SV.listMax) continue; const q = Q.svc || (Q.svc = get(id)); if (q.on && !dealOf(id, 'w')) L.push({ n: Q.user.name, k: q.k, p: q.p, w: q.w, g: edu(id) > 1 ? 1 : 0 }); }
+    for (const [id, Q] of ctx.online) { if (id === uid || !Q.user || L.length >= SV.listMax) continue; const q = Q.svc || (Q.svc = get(id)); if (q.on && !dealOf(id, 'w')) L.push({ n: Q.user.name, k: q.k, p: q.p, w: q.w, g: edu(id) > 1 ? 1 : 0, c: lookOf(id) }); }
     const j = J.get(uid);
     ctx.send(C, { t: 'svme', on: d.on, k: d.k, p: d.p, n: d.n, w: d.w, all, edu: edu(uid), list: L, job: j ? { k: j.k, h: j.h, left: j.left, em: j.em } : null, boss: view(dealOf(uid, 'e'), uid), work: view(dealOf(uid, 'w'), uid),
       jobs: Object.entries(SV_JOBS).map(([k, q]) => ({ k, pay: payFor(uid, k), n: q.n, need: q.need, day: Math.max(0, Math.min(all, q.day - (d.c[k] || 0))) })) });
@@ -77,14 +78,15 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
         const q = get(u.id); if (!q.on || dealOf(u.id, 'w')) return err(`${u.name} is busy now.`); if (dealOf(uid, 'e')) return err('You have somebody working for you already.');
         if (!Number.isInteger(m.p) || m.p !== q.p || m.k !== q.k) { me(C); return err('The price has changed. Look again.'); } if (C.cash < q.p) return err(`You need ${N(q.p)}.`);
         let h = null; if (q.k === 'clean') { h = ctx.house ? ctx.house(C, m.h) : null; if (!h || !inHouse(C, h.k, C.user.name)) return err('Enter the house you want cleaned first, then hire.'); }
-        const id = nid++; D.set(id, { id, e: uid, w: u.id, en: C.user.name, wn: u.name, k: q.k, p: q.p, st: 'ask', t, hold: 0, h, spots: null, left: 0 });
-        ctx.send(W, { t: 'svask', id, u: C.user.name, k: q.k, p: q.p, l: h ? h.l : '' }); ctx.ok(C, 'sv', `We dey call ${u.name}…`); return me(C);
+        let j = null; if (q.k === 'sell') { j = ctx.joint ? ctx.joint(uid, m.b) : null; if (!j) return err('A food seller works in your own food joint. Buy a Mama Put, a buka or the canteen first.'); }
+        const id = nid++; D.set(id, { b: j ? j.id : '', jn: j ? j.n : '', id, e: uid, w: u.id, en: C.user.name, wn: u.name, k: q.k, p: q.p, st: 'ask', t, hold: 0, h, spots: null, left: 0 });
+        ctx.send(W, { t: 'svask', id, u: C.user.name, k: q.k, p: q.p, l: h ? h.l : j ? `One shift at ${j.n}` : '' }); ctx.ok(C, 'sv', `We dey call ${u.name}…`); return me(C);
       }
       case 'yes': case 'no': {
         const q = dealOf(uid, 'w'); if (!q || q.st !== 'ask' || q.id !== m.id) return; if (m.a === 'no') return end(q, false, `${q.wn} no fit come now.`);
         const E = on(q.e); if (!E || !ctx.spend(E, q.p, 'service ' + q.k)) return end(q, false, `You no get ${N(q.p)} again.`, 'The person no get the money again.');
         q.hold = Number(S.hold.run(q.e, q.p, t).lastInsertRowid); q.st = 'on'; q.t = t; if (q.h && ctx.grant) ctx.grant(q.e, q.w, q.h);
-        ctx.send(E, { t: 'svgo', side: 'e', u: q.wn, k: q.k, p: q.p }); ctx.send(C, { t: 'svgo', side: 'w', u: q.en, k: q.k, p: q.p, h: q.h, x: E.p ? Math.round(E.p.x) : 0, z: E.p ? Math.round(E.p.z) : 0 }); return both(q);
+        ctx.send(E, { t: 'svgo', side: 'e', u: q.wn, k: q.k, p: q.p }); ctx.send(C, { t: 'svgo', side: 'w', u: q.en, k: q.k, p: q.p, h: q.h, b: q.b, jn: q.jn, x: E.p ? Math.round(E.p.x) : 0, z: E.p ? Math.round(E.p.z) : 0 }); return both(q);
       }
       case 'spots': {   // the employer's phone says where the dirt is on this floor
         const q = dealOf(uid, 'e'); if (!q || q.st !== 'on' || q.k !== 'clean' || q.spots || !Array.isArray(m.l) || !m.l.length) return;
@@ -97,11 +99,12 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
         q.last = t; q.done.add(m.i); q.left--; const E = on(q.e); if (E) ctx.send(E, { t: 'svdid', i: m.i, left: q.left, u: q.wn });
         if (q.left < 1) return end(q, true, `${q.wn} don clean everywhere. ${N(q.p)} paid.`, `Work done! ${q.en} pay you ${N(q.p)}.`); return ctx.send(C, { t: 'svleft', left: q.left });
       }
-      case 'fin': { const q = dealOf(uid, 'w'); if (!q || q.st !== 'on' || q.k === 'clean') return; q.st = 'fin'; q.t = t; tell(q.e, `${q.wn} say the work don finish. Open Services to pay.`); return both(q); }
+      case 'fin': { const q = dealOf(uid, 'w'); if (!q || q.st !== 'on' || q.k === 'clean' || q.b) return; q.st = 'fin'; q.t = t; tell(q.e, `${q.wn} say the work don finish. Open Services to pay.`); return both(q); }
       case 'pay': { const q = dealOf(uid, 'e'); if (q && q.hold) end(q, true, `You pay ${q.wn} ${N(q.p)}.`, `${q.en} pay you ${N(q.p)}. Well done!`); return; }
       case 'stop': {   // called off: by the worker any time; by the employer until the worker says it is finished
         const q = dealOf(uid, 'w') || dealOf(uid, 'e'); if (!q) return; if (q.e === uid && q.st === 'fin') return err('The work is finished. Pay, or it is paid by itself in 3 minutes.');
         if (q.e === uid && q.spots && q.left < q.spots.length) return err('The cleaning has started. Let them finish.');
+        if (q.e === uid && q.busy) return err('They are serving your customers now. Let them finish.');
         return end(q, false, q.hold ? `The work with ${q.wn} is called off. Your money don come back.` : '', `The work with ${q.en} is called off.`);
       }
     }
@@ -114,9 +117,13 @@ export function createServices({ db, now = () => Date.now(), log = () => {}, ctx
       else if (d.st === 'on' && t - d.t > SV.dealMs) end(d, false, `Time don pass for the work with ${d.wn}. Your money don come back.`, 'Time don pass. The work is called off.');
     }
   }
+  // one shift at a food joint: who the worker works for, the shift has begun, the shift is over (good: paid at once; not good: try again before the time is up)
+  const job = uid => { const q = dealOf(uid, 'w'); return q && q.st === 'on' && q.b ? { b: q.b, e: q.e } : null; };
+  function jobOn(uid) { const q = dealOf(uid, 'w'); if (q) q.busy = 1; }
+  function jobDone(uid, b, good) { const q = dealOf(uid, 'w'); if (!q || q.st !== 'on' || q.b !== b) return; q.busy = 0; if (good) end(q, true, `${q.wn} finished the shift at ${q.jn}. ${N(q.p)} paid, and the sales are in your till.`, `Good shift! ${q.en} pay you ${N(q.p)}.`); }
   function hello(C) { C.svc = get(C.user.id); me(C); }
   // the ranks of the cleaners: the same steps that open the richer houses
   const STEPS = Object.values(SV_JOBS).map(q => q.need || 0), rank = uid => { const n = get(uid).n; return STEPS.filter(k => n >= k).length - 1; };
   function demote(uid, to) { const d = get(uid); d.n = Math.min(d.n, STEPS[to] || 0); put(uid, d); J.delete(uid); const C = on(uid); if (C) { C.svc = d; me(C); } }
-  return { rank, demote, handle, hello, tick, me, deals: () => D.size };
+  return { job, jobOn, jobDone, rank, demote, handle, hello, tick, me, deals: () => D.size };
 }
