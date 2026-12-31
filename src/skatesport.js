@@ -31,7 +31,7 @@ const GOALS = [
 ];
 const CSS = `
 #skh{position:absolute;inset:0;pointer-events:none;z-index:6;color:#fff;font-family:"Barlow Semi Condensed",system-ui,sans-serif}#skh [hidden]{display:none!important}
-body.skating #speedo{display:none}body.touchui.skating:has(#prompt:not([hidden])) #skh .skv{opacity:0}
+body.skating #speedo,body.touchui.skating #loc{display:none}body.touchui.skating:has(#prompt:not([hidden])) #skh .skv{opacity:0}
 /* the speed and the boost */
 #skh .skv{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--sb,0px));display:flex;align-items:baseline;gap:5px;padding:6px 16px 12px;border-radius:14px;background:rgba(14,17,22,.62)}
 #skh .skv b{font:700 30px/1 "Barlow Semi Condensed",system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:1.1em;text-align:right}#skh .skv small{font-size:12.5px;font-weight:600;color:#c9ccd2}
