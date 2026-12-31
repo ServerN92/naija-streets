@@ -22,7 +22,7 @@
 
   // ---- loading ----
   const TIPS = [   // each tip is about the hustle in its picture, in the words of the game's own hustle list
-    ['okada', 'Okada rider', 'People by the road wave you down. Stop by them and carry them where they are going.'],
+    ['okada', 'Okada / keke rider', 'People by the road wave you down. Stop by them and carry them where they are going.'],
     ['dispatch', 'Dispatch rider', 'Open Deliveries on your phone, take a job and carry the package across Lagos.'],
     ['water', 'Pure water hawker', 'A bag costs ₦1,500 at a kiosk. On the street each sachet sells for ₦500.'],
     ['farmer', 'Farmer', 'Your farm by the lagoon is free. Plant, water, harvest, then sell.'],

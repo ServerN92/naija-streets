@@ -21,13 +21,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="34cfdfabed">
+<meta name="ns-build" content="5238dd6912">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=34cfdfabed">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=5238dd6912">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -392,9 +392,10 @@ body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.
 @media (max-height:440px){.tp-top{padding:7px 12px;gap:10px}.tp-top i{transform:scale(.86)}.tp-top p{font-size:17px}}
 .tp-road{position:relative;padding:12px 12px 2px 14px}.tp-road::before{content:'';position:absolute;left:32px;top:26px;bottom:34px;width:5px;background:repeating-linear-gradient(#e9dfc8 0 9px,transparent 9px 17px);opacity:.38}
 .tp-me{position:relative;display:flex;align-items:center;gap:15px;padding:0 0 8px 13px;font-size:14px;font-weight:600;color:var(--muted)}.tp-me i{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #2f7de1}
+.vhp{position:fixed;left:0;top:0;z-index:3;display:flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:14px;background:rgba(10,14,18,.58);pointer-events:none;color:#5fd394;font-weight:700;line-height:1;will-change:transform}.vhp[hidden]{display:none}.vhp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}.vhp b{min-width:2.3em;color:#fff;font-size:14px;font-variant-numeric:tabular-nums}.vhp.calm{opacity:.6}.vhp.mid{color:#e8b84a}.vhp.low,.vhp.bad{color:#ff7a5c}.vhp.low b,.vhp.bad b{color:#ff9d87}.vhp.bad{animation:vhpb 1.2s ease-in-out infinite}@keyframes vhpb{50%{opacity:.68}}
 .tp-stop{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:7px 8px 7px 4px;margin:0 0 3px;border:0;border-radius:14px;background:none;color:#fff;text-align:left;font-family:inherit}.tp-stop>i{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 4px #12161c}.tp-stop>i svg{display:block}
 .tp-stop>span:nth-child(2){flex:1;min-width:0}.tp-stop b{display:block;font-size:16px;line-height:1.15;font-weight:700}.tp-stop small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.tp-stop em{display:block;font-style:normal;font-size:13px;font-weight:700;color:#7ff0ae}.tp-stop u{text-decoration:none;font-size:24px;line-height:1;color:var(--muted)}
-.tp-fare{flex:none;text-align:right}.tp-fare b{font-size:15px;color:#e9dfc8;font-variant-numeric:tabular-nums}.tp-stop.map{background:#17402c;margin:4px 0 8px;padding:10px 8px 10px 4px}.tp-stop.map>i{box-shadow:0 0 0 4px #17402c}.tp-stop.map u{color:#7ff0ae}.tp-stop:active{background:rgba(255,255,255,.1)}.tp-stop:disabled{opacity:.5}.tp-pay{margin:6px 14px 12px;font-size:14px;color:var(--muted)}
+.tp-fare{flex:none;text-align:right}.tp-fare b{font-size:15px;color:#e9dfc8;font-variant-numeric:tabular-nums}.tp-stop.map{background:#17402c;margin:4px 0 8px;padding:10px 8px 10px 4px}.tp-stop.map>i{box-shadow:0 0 0 4px #17402c}.tp-stop.map u{color:#7ff0ae}.tp-stop.bad{margin-top:8px}.tp-stop.bad b,.tp-stop.bad u{color:#ff9a86}.tp-stop:active{background:rgba(255,255,255,.1)}.tp-stop:disabled{opacity:.5}.tp-pay{margin:6px 14px 12px;font-size:14px;color:var(--muted)}
 .sh-buy{min-width:96px;min-height:42px;border-radius:10px;border:none;background:var(--danfo);color:var(--ink);font-weight:700;font-size:14px}.sh-buy:disabled{background:rgba(255,255,255,.12);color:var(--muted)}
 .ward .done{width:100%;margin-top:8px;min-height:48px;background:var(--danfo);color:var(--ink);border:none;border-radius:10px;font-family:var(--fd);font-size:16px}
 .lookhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;backdrop-filter:blur(8px)}
@@ -797,6 +798,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
     <button type="button" class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <button type="button" id="mmWrap" aria-label="Open the map"><canvas id="mm" width="420" height="420"></canvas><span class="mmtag">MAP</span></button>
+  <div class="vhp" id="vhp" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7.5a4.8 4.8 0 0 1-6.7 5.6L7 19.4a1.7 1.7 0 0 1-2.4-2.4l6.3-6.3A4.8 4.8 0 0 1 16.5 4L13.800 6.7l.6 2.9 2.9.6z"/></svg><b>100%</b></div>
   <div class="prompt" id="prompt" hidden role="button" tabindex="-1"><kbd id="promptKey">E</kbd><span id="promptTxt"></span></div>
   <div class="speedo" id="speedo" hidden><b id="spd">0</b><small>KM/H</small></div>
   <div class="goal" id="task" role="button" tabindex="-1" hidden></div>
@@ -1109,7 +1111,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=34cfdfabed"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=5238dd6912"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1139,7 +1141,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=34cfdfabed"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=5238dd6912"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

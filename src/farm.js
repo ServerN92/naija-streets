@@ -94,7 +94,7 @@ export function createFarm(api) {
     'turf', 'turf_low', 'turf_bare', 'turf_wet', 'grain'];
   // the living plants and soil, the baskets and tools, the farmer's moves (src/farmcrops.js, farmkit.js, farmbody.js)
   const crops = api.crops(THREE, { low: api.low, lite: api.lite, url: api.url }), kit = api.kit(THREE, scene, api.lite), body = api.bodyMoves(THREE), UNIT = api.UNIT;
-  function growModels() { M.bed = crops.soilField(); for (const c of Object.keys(CROPS)) [.24, .6, 1].forEach((g, i) => { M[c + '_' + (i + 1)] = crops.field(c, g); }); }
+  async function growModels() { M.bed = crops.soilField(); for (const c of Object.keys(CROPS)) for (const [i, g] of [.24, .6, 1].entries()) { if (api.breathe) await api.breathe(); M[c + '_' + (i + 1)] = crops.field(c, g); } }   // (phones: a crop per picture)
   async function load() {
     if (loading) return; loading = true;
     try {
@@ -105,7 +105,7 @@ export function createFarm(api) {
       jobs.push(api.registerTruck().catch(e => console.warn('truck', e)));
       jobs.push(api.registerLorry().catch(e => console.warn('lorry', e)));
       let left = jobs.length; jobs.forEach(j => j.then(() => { left--; })); loadLeft = () => left;
-      await Promise.all(jobs); growModels();
+      await Promise.all(jobs); await growModels();
       for (const n of ['store', 'store_roof', 'nest', 'coop', 'palm']) for (const g of [M[n] && M[n].geo, M[n] && M[n].geo1]) { const a = g && g.attributes.color; if (!a) continue; const b = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { const R0 = a.getX(i), G0 = a.getY(i), B0 = a.getZ(i), k = 1 + 1.9 * Math.max(0, 1 - (R0 + G0 + B0) / .75), f = .035 * (k - 1); b.set([R0 * k + f * 1.7, G0 * k + f * 1.05, B0 * k + f * .6], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(b, 3)); }   // old sun-bleached planks, not black ones
  ready = true; build(); buildNpcs();
     } catch (e) { console.warn('farm', e); }
