@@ -13,67 +13,68 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=56124d9d59';
-import * as C2 from './char2.js?v=56124d9d59';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=56124d9d59';
-import { createPhone } from './phone.js?v=56124d9d59';
-import { createGuide } from './guide.js?v=56124d9d59'; import * as PIN from './pins.js?v=56124d9d59'; import { createWayLine, createTurnChip } from './wayline.js?v=56124d9d59'; import { taxiLight } from './taxilight.js?v=56124d9d59';
+import * as CLOCK from './clock.js?v=b238debd26';
+import * as C2 from './char2.js?v=b238debd26';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b238debd26';
+import { createPhone } from './phone.js?v=b238debd26';
+import { createGuide } from './guide.js?v=b238debd26'; import * as PIN from './pins.js?v=b238debd26'; import { createWayLine, createTurnChip } from './wayline.js?v=b238debd26'; import { taxiLight } from './taxilight.js?v=b238debd26';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=56124d9d59';
-import { createHair } from './hair.js?v=56124d9d59';
-import { createFaces } from './face.js?v=56124d9d59';
-import { createHome } from './home.js?v=56124d9d59';
-import * as INTERIOR from './interior.js?v=56124d9d59';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=56124d9d59';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=56124d9d59';
-import { STAND, createDealer } from './dealer.js?v=56124d9d59';
-import { createMega } from './mega.js?v=56124d9d59';
-import { createFans } from './fans.js?v=56124d9d59';
-import { createGrad, drawCap } from './grad.js?v=56124d9d59';
-import { createTidy } from './tidy.js?v=56124d9d59'; import { createPets, petClean } from './pets.js?v=56124d9d59'; import { createPetBody } from './petbody.js?v=56124d9d59'; import * as PETWR from './petwear.js?v=56124d9d59'; import { createServicesApp } from './services.js?v=56124d9d59'; import { createCraftApp } from './craft.js?v=56124d9d59';
-import * as BKX from './bankjob.js?v=56124d9d59'; import * as BKY from './bankyard.js?v=56124d9d59'; import * as DCODE from './dresscode.js?v=56124d9d59'; import * as LIFTB from './liftui.js?v=56124d9d59'; import * as RESTOX from './resto.js?v=56124d9d59'; import { createRestoSale } from './restosale.js?v=56124d9d59'; import { createChatRoom } from './chatroom.js?v=56124d9d59'; import { createPeople } from './people.js?v=56124d9d59'; import { createTalk } from './talk.js?v=56124d9d59'; import { createLiveMap } from './livemap.js?v=56124d9d59'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=56124d9d59';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=56124d9d59';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=56124d9d59';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=56124d9d59';
-import * as SHOEB from './shoes.js?v=56124d9d59'; import * as NAILS from './nails.js?v=56124d9d59'; import * as LOOKB from './looks.js?v=56124d9d59'; import { createDress } from './dress.js?v=56124d9d59';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=56124d9d59';
-import { createTailor } from './tailor.js?v=56124d9d59';
-import * as BATHX from './bath.js?v=56124d9d59';
+import { createFootball } from './football.js?v=b238debd26';
+import { createHair } from './hair.js?v=b238debd26';
+import { createFaces } from './face.js?v=b238debd26';
+import { createHome } from './home.js?v=b238debd26';
+import * as INTERIOR from './interior.js?v=b238debd26';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=b238debd26';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=b238debd26';
+import { STAND, createDealer } from './dealer.js?v=b238debd26';
+import { createMega } from './mega.js?v=b238debd26';
+import { createFans } from './fans.js?v=b238debd26';
+import { createGrad, drawCap } from './grad.js?v=b238debd26';
+import { createTidy } from './tidy.js?v=b238debd26'; import { createPets, petClean } from './pets.js?v=b238debd26'; import { createPetBody } from './petbody.js?v=b238debd26'; import * as PETWR from './petwear.js?v=b238debd26'; import { createServicesApp } from './services.js?v=b238debd26'; import { createCraftApp } from './craft.js?v=b238debd26';
+import * as BKX from './bankjob.js?v=b238debd26'; import * as BKY from './bankyard.js?v=b238debd26'; import * as DCODE from './dresscode.js?v=b238debd26'; import * as LIFTB from './liftui.js?v=b238debd26'; import * as RESTOX from './resto.js?v=b238debd26'; import { createRestoSale } from './restosale.js?v=b238debd26'; import { createChatRoom } from './chatroom.js?v=b238debd26'; import { createPeople } from './people.js?v=b238debd26'; import { createTalk } from './talk.js?v=b238debd26'; import { createLiveMap } from './livemap.js?v=b238debd26'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=b238debd26';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=b238debd26';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=b238debd26';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=b238debd26';
+import * as SHOEB from './shoes.js?v=b238debd26'; import * as NAILS from './nails.js?v=b238debd26'; import * as LOOKB from './looks.js?v=b238debd26'; import { createDress } from './dress.js?v=b238debd26';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=b238debd26';
+import { createTailor } from './tailor.js?v=b238debd26';
+import * as BATHX from './bath.js?v=b238debd26';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=56124d9d59';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=56124d9d59';
-import { createWorkRooms } from './work.js?v=56124d9d59';
-import { createHomeRooms } from './homes.js?v=56124d9d59';
-import { createLounge, LOUNGE } from './lounge.js?v=56124d9d59';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=56124d9d59';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=56124d9d59';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=56124d9d59';
-import { createDance } from './dance.js?v=56124d9d59';
-import { createSecret } from './secret.js?v=56124d9d59';
-import { createSeller } from './seller.js?v=56124d9d59';
-import { createBag } from './bag.js?v=56124d9d59';
-import { createSkate } from './skatesport.js?v=56124d9d59';
-import { createFarm } from './farm.js?v=56124d9d59';
-import { createCrops } from './farmcrops.js?v=56124d9d59'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=56124d9d59'; import { createFarmBody } from './farmbody.js?v=56124d9d59';
-import { createAnimals } from './animals.js?v=56124d9d59';
-import { createNature } from './nature.js?v=56124d9d59';
-import { createBusiness } from './business.js?v=56124d9d59';
-import { createOnline } from './online.js?v=56124d9d59';
-import { createPolice } from './police.js?v=56124d9d59';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=56124d9d59';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=56124d9d59';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=56124d9d59';
-import { createHomeLife } from './homelife.js?v=56124d9d59';
-import { createShisha } from './shisha.js?v=56124d9d59';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=b238debd26';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=b238debd26';
+import { createWorkRooms } from './work.js?v=b238debd26';
+import { createHomeRooms } from './homes.js?v=b238debd26';
+import { createLounge, LOUNGE } from './lounge.js?v=b238debd26';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=b238debd26';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=b238debd26';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=b238debd26';
+import { createDance } from './dance.js?v=b238debd26';
+import { createSecret } from './secret.js?v=b238debd26';
+import { createSeller } from './seller.js?v=b238debd26';
+import { createBag } from './bag.js?v=b238debd26';
+import { createSkate } from './skatesport.js?v=b238debd26';
+import { createFarm } from './farm.js?v=b238debd26';
+import { createCrops } from './farmcrops.js?v=b238debd26'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=b238debd26'; import { createFarmBody } from './farmbody.js?v=b238debd26';
+import { createAnimals } from './animals.js?v=b238debd26';
+import { createNature } from './nature.js?v=b238debd26';
+import { createBusiness } from './business.js?v=b238debd26';
+import { createOnline } from './online.js?v=b238debd26';
+import { createPolice } from './police.js?v=b238debd26';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b238debd26';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b238debd26';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=b238debd26';
+import { createHomeLife } from './homelife.js?v=b238debd26';
+import { createShisha } from './shisha.js?v=b238debd26';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=56124d9d59';
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=56124d9d59';   // the twenty places a new player can start from
-const BUILD='56124d9d59';
-import { createWetBridge } from './wet.js?v=56124d9d59';
-import { createSpeedFx } from './speedfx.js?v=56124d9d59';
-import { createJets } from './jets.js?v=56124d9d59';
+import * as SUITEX from './suiteshop.js?v=b238debd26';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=b238debd26';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=b238debd26';   // the twenty places a new player can start from
+const BUILD='b238debd26';
+import { createWetBridge } from './wet.js?v=b238debd26';
+import { createSpeedFx } from './speedfx.js?v=b238debd26';
+import { createJets } from './jets.js?v=b238debd26';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -124,7 +125,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=56124d9d59',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=b238debd26',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4550,6 +4551,7 @@ function drawMinimap(){ if(!mmCW) mmCW=mm.clientWidth||190; const S=mm.width, R0
   const mark=(wx,wz,col,label)=>{ let dx=(wx-px)*sc, dz=(wz-pz)*sc, sx=dx*c-dz*s, sy=dx*s+dz*c; const d=Math.max(Math.abs(sx),Math.abs(sy)), lim=R0-18*k; if(d>lim){ sx*=lim/d; sy*=lim/d; }   // off the map: it sits on the edge, pointing the way
     mg.fillStyle=col; mg.beginPath(); mg.arc(R0+sx,R0+sy,15*k,0,7); mg.fill(); mg.fillStyle='#0E1014'; mg.font=Math.round(20*k)+'px Bungee, Impact, sans-serif'; mg.textAlign='center'; mg.textBaseline='middle'; mg.fillText(label,R0+sx,R0+sy+1); };
   if(ON&&ON.signedIn) for(const [wx,wz,fr] of ON.dots()){ const dx=(wx-px)*sc, dz=(wz-pz)*sc, sx=dx*c-dz*s, sy=dx*s+dz*c; if(Math.max(Math.abs(sx),Math.abs(sy))>R0-10*k) continue; mg.beginPath(); mg.arc(R0+sx,R0+sy,7*k,0,6.29); mg.fillStyle='#12151c'; mg.fill(); mg.beginPath(); mg.arc(R0+sx,R0+sy,5*k,0,6.29); mg.fillStyle=fr?'#6fb6ff':'#6fd08f'; mg.fill(); }   // real players (friends in blue)
+  for(const r of CPB.list){ const dx=(r.x-px)*sc, dz=(r.z-pz)*sc, sx=dx*c-dz*s, sy=dx*s+dz*c; if(Math.max(Math.abs(sx),Math.abs(sy))>R0-12*k) continue; mg.fillStyle='#f6f3ea'; mg.beginPath(); mg.arc(R0+sx,R0+sy,12*k,0,7); mg.fill(); mg.fillStyle='#c3281f'; mg.beginPath(); mg.arc(R0+sx,R0+sy,10*k,0,7); mg.fill(); mg.fillStyle='#f6f3ea'; mg.fillRect(R0+sx-6.5*k,R0+sy-2*k,13*k,4*k); }   // a police checkpoint: the stop sign
   if(DEALER.stall) mark(DEALER.x,DEALER.z,'#e0453a','G'); { const h=homeSpot(); mark(h.x,h.z,'#F2B705','H'); } if(MYLAST&&MYLAST!==drive.v&&MYLAST.mine&&Math.hypot(MYLAST.x-player.x,MYLAST.z-player.z)>14) mark(MYLAST.x,MYLAST.z,'#4fc3f7','C'); mark(STATION.x,STATION.z,'#4c7dff','P'); if(RIDE.v&&RIDE.state!=='riding') mark(RIDE.v.x,RIDE.v.z,'#F2B705','T'); if(mapView.pin&&!(mapView.dest&&mapView.dest.place===mapView.pin)) mark(mapView.pin.x,mapView.pin.z,GPS_RED,'•'); if(mapView.dest) mark(mapView.dest.x,mapView.dest.z,GPS_RED,'•'); if(POLICE) for(const w of POLICE.marks()) mark(w.x,w.z,'#ff3a2a','★');
   { const nk=(R0-22*k)/Math.max(Math.abs(s),Math.abs(c)); mg.fillStyle='#F7EFDF'; mg.font=Math.round(22*k)+'px Bungee, Impact, sans-serif'; mg.textAlign='center'; mg.textBaseline='middle'; mg.fillText('N',R0+s*nk,R0-c*nk); }
   const hd=mode==='drive'?Math.atan2(-Math.sin(drive.v.h),Math.cos(drive.v.h)):Math.atan2(Math.cos(player.yaw),Math.sin(player.yaw));
@@ -7289,18 +7291,18 @@ function fieldTo(s){ let d=FIELDS.get(s); if(d) return d; if(!CHASE.inn){ CHASE.
   d=dijkstra(s,u=>CHASE.inn[u]).dist; FIELDS.set(s,d); if(FIELDS.size>4) FIELDS.delete(FIELDS.keys().next().value); return d; }
 // caught: into the van, and into the cell at Mushin police station for three minutes (with whoever else they picked up)
 function jailNext(){ let n=1; try{ n=(+localStorage.getItem('naija-arrests')||0)+1; }catch(e){} return Math.max(JAIL_TIMES[Math.min(n,JAIL_TIMES.length)-1],JAIL_STAR[JAIL.st||0]); }
-/* ---- running a police checkpoint is serious: three stars at once and the vans come straight for you. Caught: a fine of
-   ₦50,000 to ₦200,000 (the longer you ran, the more), and every life you take while they chase you is ₦200,000–300,000 more,
-   straight. What you can't pay you sit out in the cell (30 s for every ₦50,000). */
-const OFF={cp:0,t0:0,kills:0};
-function ranCheckpoint(){ if(lawless()) return; if(!OFF.cp){ OFF.cp=1; OFF.t0=T0; OFF.kills=0; } addHeat(2.75,CAP.kill); FIGHT.heat=Math.max(FIGHT.heat,2.65); FIGHT.seen=T0; FIGHT.crimeT=0;
+/* ---- running a police checkpoint (after they called you and you still went, see cpRan): one star the first time, two the second time in a
+   quarter of an hour, then three. Caught: a fine of ₦20,000 to ₦200,000 (by the stars, and the longer you ran, the more), and every life
+   you take while they chase you is ₦200,000–300,000 more, straight. What you can't pay you sit out in the cell (30 s for every ₦50,000). */
+const OFF={cp:0,t0:0,kills:0,lv:1};
+function ranCheckpoint(lv=1){ if(lawless()) return; if(!OFF.cp){ OFF.cp=1; OFF.t0=T0; OFF.kills=0; OFF.lv=lv; } OFF.lv=Math.max(OFF.lv,lv); const top=[0,1.5,2.5,CAP.kill][lv]; addHeat([0,.95,1.75,2.65][lv],Math.max(top,FIGHT.heat)); FIGHT.heat=Math.max(FIGHT.heat,[0,.95,1.75,2.65][lv]); FIGHT.seen=T0; FIGHT.crimeT=0;
   if(PH) PH.event('wanted',{area:districtAt(player.x,player.z)}); }
-function offenseFine(){ if(!OFF.cp) return null; const run=Math.round(clamp(50000+(T0-OFF.t0)*800,50000,200000)/500)*500; let kill=0; for(let i=0;i<OFF.kills;i++) kill+=Math.round(mrr(200000,300000)/1000)*1000;
+function offenseFine(){ if(!OFF.cp) return null; const run=cpFine(OFF.lv,T0-OFF.t0); let kill=0; for(let i=0;i<OFF.kills;i++) kill+=Math.round(mrr(200000,300000)/1000)*1000;
   return {run,kill,kills:OFF.kills}; }
 function arrest(){ JAIL.st=Math.max(JAIL.st||0,starCount()); kfAdd(1); if(PH) PH.event('arrest',{place:placeNameAt(player.x,player.z)}); releaseCop(); clearCops(); FIGHT.heat=0; CASE.on=false; carryDrop(true); arrestRest(); const extra=arrestFine(); JAIL.extra=extra; try{ if(!jailSaved()){ localStorage.setItem('naija-jail',String(Math.min(600,jailNext()+extra))); localStorage.setItem('naija-jail-new','1'); } }catch(e){} }   // reload now and you still go to the cell
 // the fine and what the police take (done the moment you are caught, so reloading can't save your money or guns)
 function arrestFine(){ if(COPS.fined&&T0-COPS.fined<10) return 0; COPS.fined=T0; let extra=0;
-  { const O=offenseFine(); OFF.cp=0; const base=Math.round(Math.min(5e7,CASH.n*.15)/50)*50, want=O?Math.max(base,O.run+O.kill):base, fine=Math.min(CASH.n,want), lost=[]; if(fine>0){ addCash(-fine); lost.push(naira(fine)); }
+  { const O=offenseFine(), soft=O&&OFF.lv<2&&!O.kills&&starCount()<2; OFF.cp=0; const base=Math.round(Math.min(5e7,CASH.n*.15)/50)*50, want=O?(soft?O.run:Math.max(base,O.run+O.kill)):base, fine=Math.min(CASH.n,want), lost=[]; if(fine>0){ addCash(-fine); lost.push(naira(fine)); }
     if(O){ const unpaid=want-fine; extra=Math.min(240,Math.ceil(unpaid/50000)*30); setTimeout(()=>toast(`Fine: ${naira(O.run)} for running the checkpoint${O.kills?` + ${naira(O.kill)} for the ${O.kills>1?O.kills+' lives':'life'} you took`:''}. ${unpaid>0?`You no get the rest (${naira(unpaid)}): extra ${extra} s for cell.`:'You don pay am.'}`,6),900); } if(ARMS.own.ak){ delete ARMS.own.ak; ARMS.mag=0; ARMS.ammo=0; lost.push('your AK-47'); } if(ARMS.own.gren||ARMS.own.molo){ delete ARMS.own.gren; delete ARMS.own.molo; lost.push('your bombs'); } if(ARMS.own.katana&&MR()<.5){ delete ARMS.own.katana; lost.push('your katana'); }
     if(!ARMS.own[ARMS.cur]) ARMS.cur='fists'; ARMS.aim=false; ARMS.trig=false; saveArms(); if(lost.length) setTimeout(()=>toast('Police seized '+lost.join(' and ')+'.',3.2),2600); } return extra; }
 function arrestRest(){
@@ -13928,14 +13930,14 @@ function trainTick(dt){ if(RWY.lampM) RWY.lampM.emissiveIntensity=ENV.lamp>0?2.4
 
 
 /* ================= police roadblocks ("checkpoints") on the busy roads of Mushin =================
-   Three roadblocks (built in Blender: tools/blender_checkpoint.py): drums and a striped plank half across the outer
-   lane, a plank of nails, the officers' umbrella and bench by the kerb. Drive up and they wave you down: stop and talk
-   to them. "Roger" them (₦500 for an okada or keke, ₦1,000 a car, ₦1,500 a danfo or bus) and pass; show your papers (your
-   own motor: maybe they let you go, maybe your papers "don expire"); in a motor that is not yours they want to know who
-   owns it. Carry guns and they search you: settle well-well or lose them. Wanted, and they come for you. Drive through
-   without stopping: a star, and over the nails at speed your tyres feel it. On foot they may stop and search you.
-   The Chairman's card from Under Bridge gets you waved through. */
-const CPB={list:[],made:0,ready:false,said:-99,foot:-99};
+   Three roadblocks: the officers' corner by the kerb (built in Blender: tools/blender_checkpoint.py) and, since Dec 2026, a sign over the
+   road, a red and white bar across every lane, barricades, rubber strips and yellow boards (src/checkpoint.js), because players
+   drove past without seeing it and got stars. A card counts the metres from 120 m. Stop at the bar and an officer walks to your window:
+   let them search you (free), show your papers, or "roger" them; then the bar lifts, and the other checkpoints let you pass for ten
+   minutes too. Slower than 43 km/h the bar just stops you. Break it, and they call you: stop within 14 seconds and it is a small fine;
+   keep going and the stars come (one, then two, then three). The first time ever they only warn you. Carry guns and the search finds
+   them. Wanted, and they come for you. On foot they may stop and search you. The Chairman's card gets you waved through. */
+const CPB={list:[],made:0,ready:false,said:-99,foot:-99,runs:[],run:null,card:null,beep:0};
 const RB_SPOTS={sign:{x:-3.5,y:1.35,z:.128,w:1,h:.82},cops:[[-.8,.7,0],[1.9,1.5,0],[.4,-1.2,0]],
   walls:[[-2.4,1.5,.3,.3,.9],[.9,2.3,.3,.3,.9],[-.95,1.25,1.2,.08,.7],[.2,-1.95,.85,.2,.5],[3.4,-1.1,.55,.55,.62],[-3.5,-.18,.55,.05,1.8],[-1.8,-1.7,.3,.2,.45]]};
 const RB_FEE={okada:500,keke:500,bike2:500,sbike:500,danfo:1500,bus:1500,benz:2500,tanker:2500};
@@ -13947,7 +13949,7 @@ const RB_FEE={okada:500,keke:500,bike2:500,sbike:500,danfo:1500,bus:1500,benz:25
     for(const sd of [1,-1]){ const t=e.len*.5, nx=-e.fz*sd, nz=e.fx*sd, kx=A.x+e.fx*t+nx*(e.hw+.7), kz=A.z+e.fz*t+nz*(e.hw+.7);   // the kerb on this side (a little back, so the cars in that lane just get past)
       const side={x:kx+nx*1.6,z:kz+nz*1.6}; if(!onLand(side.x,side.z,2)||resolveCircle({x:side.x,z:side.z},2.2)||roadsNear(side.x,side.z).some(o=>o!==e&&!FLYE.has(o.i)&&segD(o,side.x,side.z)<o.hw+3)) continue;
       if(CPB.list.some(r=>Math.hypot(r.x-kx,r.z-kz)<350)) continue;
-      const ry=Math.atan2(-nx,-nz); CPB.list.push({x:kx,z:kz,ry,e,fx:e.fx,fz:e.fz,nx,nz,guards:[],passT:-99,talked:-99,alarmT:-99,side:0,said:-99,name:e.name||'the road'}); break; } }
+      const ry=Math.atan2(-nx,-nz); CPB.list.push({x:kx,z:kz,ry,sd,A:e.ow?sd:1,e,fx:e.fx,fz:e.fz,nx,nz,guards:[],passT:-99,talked:-99,alarmT:-99,side:0,said:-99,name:e.name||'the road'}); break; } }
   for(const r of CPB.list){ r.at=(lx,lz)=>{ const c=Math.cos(r.ry), s=Math.sin(r.ry); return {x:r.x+lx*c+lz*s,z:r.z-lx*s+lz*c}; }; 
     PLACES.push({name:'Police checkpoint',sub:`${r.name} · they stop motors: roger them or show your papers · police post: join the force, go on duty`,kind:'place',x:r.x,z:r.z}); }
   farmGlb('cp_roadblock').then(M=>{ for(const r of CPB.list) for(const [lx,lz,hx,hz,h] of RB_SPOTS.walls){ const p=r.at(lx,lz); addOB(p.x,p.z,hx,hz,-r.ry,h); }   // solid only once you can see it
@@ -13956,53 +13958,91 @@ const RB_FEE={okada:500,keke:500,bike2:500,sbike:500,danfo:1500,bus:1500,benz:25
     if(items.length) new CullSet(levels,items,{shadowDist:Q.shR,name:'cp_roadblock'});
     const tex=texLabel('POLICE · STOP','#c8241e','#ffffff',512,420);
     for(const r of CPB.list){ const S=RB_SPOTS.sign, p=r.at(S.x,S.z), m=new THREE.Mesh(new THREE.PlaneGeometry(S.w,S.h),new THREE.MeshStandardMaterial({map:tex,roughness:.8})); m.position.set(p.x,groundY(r.x,r.z)+S.y,p.z); m.rotation.y=r.ry; m.layers.set(1); scene.add(m); }
+    { const ok=(x,z)=>!roadAt(x,z,.2)&&onLand(x,z,.5)&&!resolveCircle({x,z},.7);
+      for(const r of CPB.list){ try{ const B=cpBuild(THREE,mergeGeometries,r,ok); B.G.position.set(r.x,groundY(r.x,r.z),r.z); B.G.rotation.y=r.ry; r.B=B; scene.add(B.G);
+        for(const [lx,lz,hx,hz,h] of B.obs){ const p=r.at(lx,lz); addOB(p.x,p.z,hx,hz,-r.ry,h); }
+        const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(B.halo.flatMap(h=>h.slice(0,3)),3)); g.setAttribute('color',new THREE.Float32BufferAttribute(B.halo.flatMap(h=>h[3]?[1,.22,.16]:[.25,.45,1]),3));
+        B.pts=new THREE.Points(g,new THREE.PointsMaterial({map:T.glow,size:2.4,vertexColors:true,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending})); B.G.add(B.pts); }catch(e){ console.warn('checkpoint',e); } } }
     CPB.ready=true; }).catch(e=>console.warn('roadblock model',e)); })();
 function rbPed(){ let q=freePed(); if(!q&&CPB.made<9){ q=newPed('police_m','off'); peds.push(q); CPB.made++; } return q; }   // (the street has few spare people: a few more for the police)
 function rbAlarm(r){ addHeat(.9); for(const q of r.guards) if(q.state==='gateguard'){ q.state='cop'; q.mad=1; q.van=null; q.wid=q.wid||'pistol'; q.atk=null; q.atkT=mrr(.2,.6); } r.guards=[]; r.alarmT=T0; }
 function rbAt(){ const f=mode==='drive'&&drive.v?drive.v:player; let best=null, bd=1e9;
   for(const r of CPB.list){ const dx=f.x-r.x, dz=f.z-r.z, u=dx*r.fx+dz*r.fz, w=-(dx*r.nx+dz*r.nz), d=Math.hypot(dx,dz); if(d<bd){ bd=d; best={r,u,w,d}; } } return best; }
-const rbOpen=r=>T0<r.passT||T0-r.alarmT<90||cardOn();
+const rbOpen=r=>T0<r.passT||T0-r.alarmT<90||cardOn()||!!(POLICE&&POLICE.duty&&POLICE.duty());
+const rbL=(r,f)=>{ const dx=f.x-r.x, dz=f.z-r.z, c=Math.cos(r.ry), s=Math.sin(r.ry); return [dx*c-dz*s,dx*s+dz*c]; };   // where you are in the checkpoint's own numbers: along the road, across it from the kerb
+const rbPassAll=t=>{ for(const o of CPB.list) o.passT=Math.max(o.passT,T0+t); };
 function rbNear(){ if(!CPB.ready||busy) return null; const a=rbAt(); if(!a||rbOpen(a.r)||!a.r.guards.length) return null;
-  if(mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'&&Math.abs(a.u)<11&&a.w>-1&&a.w<2*a.r.e.hw+1.6&&Math.abs(drive.speed)<1.6) return a.r;
+  if(mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'&&Math.abs(a.u)<16&&a.w>-1&&a.w<2*a.r.e.hw+1.6&&Math.abs(drive.speed)<1.6) return a.r;
   if(mode==='walk'&&a.r.stop&&a.d<6) return a.r; return null; }
-function rbPrompt(){ const r=rbNear(); if(!r) return ''; return mode==='drive'?'Police checkpoint · talk to the officers':'Police: "You! Come here" · stop and search'; }
-function rbTalk(){ const r=rbNear(); if(!r) return false; r.talked=T0;
+function rbPrompt(){ const r=rbNear(); if(!r||r.srch) return ''; return mode==='drive'?'Police checkpoint · talk to the officers':'Police: "You! Come here" · stop and search'; }
+function rbTalk(){ const r=rbNear(); if(!r||r.srch||CPB.run) return false; r.talked=T0; r.asked=1;
   if(starCount()>0){ rbAlarm(r); toast(mpick(['Police: "Na you we dey find! Come down! Hands up!"','Police: "Stop there! You be wanted person!"']),2.6); return true; }
   const v=mode==='drive'?drive.v:null, fee=v?(RB_FEE[v.type]||1000):1000, guns=gateGun();
-  const pass=(msg,t=600)=>{ r.passT=T0+t; r.stop=false; closeMenu(); toast(msg,2.6); };
-  const search=()=>{ if(!guns.length) return pass(mpick(['Officer: "You dey clean. Oya go."','Officer: "Nothing dey. Go well."']));
+  const pass=(msg,t=600)=>{ r.passT=T0+t; if(v&&t>=600) rbPassAll(t); r.stop=false; r.srch=null; rbBack(r); closeMenu(); toast(msg,3); };
+  const search=()=>rbSearch(r,v,()=>{ if(!guns.length&&bad.length){ toast(`Officer: "Nothing dey inside. But ${what.toLowerCase()}: pay your fine."`,3); return ask(true); }
+    if(!guns.length){ credAdd('cp',5,false); return pass(mpick(['Officer: "You dey clean. Thank you for stopping. Oya go."','Officer: "Nothing dey. Correct person! Go well."'])+(v?' The other checkpoints go let you pass too.':'')); }
     openMenu('THEY FOUND YOUR GUNS','Officer: "Ehen! Wetin be this? You wan go cell?"',()=>[
       {name:'Settle well-well',sub:'"Make we settle this thing quietly, oga"',price:50000,act(){ pass('Officer: "Hmm. Go. We never see anything."'); }},
       {name:'Let them take the guns',sub:'You lose them, but you go free',btn:'GIVE',price:0,act(){ for(const k of guns) delete ARMS.own[k]; if(guns.includes('ak')){ ARMS.mag=0; ARMS.ammo=0; } if(!ARMS.own[ARMS.cur]) ARMS.cur='fists'; saveArms(); weapHUD(true); pass('They took your guns. "Next time, na cell."'); }},
-      {name:'Run!',sub:'They will come for you',btn:'RUN',price:0,act(){ closeMenu(); rbAlarm(r); toast('Police: "Catch am! Shoot the tyre!"',2.2); }}]); };
+      {name:'Run!',sub:'They will come for you',btn:'RUN',price:0,act(){ closeMenu(); rbAlarm(r); toast('Police: "Catch am! Shoot the tyre!"',2.2); }}]); });
+  const mine=v===myCar||!!(v&&v.mine), bad=[]; let what='', fine=0;
   if(!v){ openMenu('STOP AND SEARCH','Officer: "Wetin dey your bag? Open am."',()=>[
       {name:'Let them search you',sub:guns.length?'They will find your guns':'You have nothing to hide',btn:'OK',price:0,act(){ search(); }},
       {name:'Settle them',sub:'"Officer, make I find something for una"',price:2000,act(){ pass('Officer: "Thank you, my brother. Go."',300); }},
       {name:'Walk away',sub:'They no go like am',btn:'WALK',price:0,act(){ closeMenu(); r.stop=false; r.passT=T0+120; addHeat(.25); toast('Police: "You dey craze? Come back here!"',2.2); }}]); return true; }
-  const mine=v===myCar||v.mine, bad=[], bike=/okada|bike/.test(v.type); if(T0-(r.hmT||-99)>90){ r.hmT=T0; r.hm=MR()<.45; }
-  if(T0-(r.fastT||-99)<40) bad.push(['Over-speeding',20000]); if((v.dmg||0)>=40) bad.push(['The motor no dey roadworthy',30000]); if(bike&&r.hm) bad.push(['No helmet',10000]); const fine=bad.reduce((q,o)=>q+o[1],0), what=bad.map(o=>o[0]).join(' · ');
+  const bike=/okada|bike/.test(v.type); if(T0-(r.hmT||-99)>90){ r.hmT=T0; r.hm=MR()<.15; }
+  if(T0-(r.fastT||-99)<40) bad.push(['Over-speeding',20000]); if((v.dmg||0)>=40) bad.push(['The motor no dey roadworthy',30000]); if(bike&&r.hm) bad.push(['No helmet',5000]); fine=bad.reduce((q,o)=>q+o[1],0); what=bad.map(o=>o[0]).join(' · ');
   const clear=m=>{ r.fastT=-99; r.hm=false; r.hmT=T0; pass(m); };
   const refused=()=>openMenu('BRIBE REFUSED','Inspector: "You wan bribe police? For this checkpoint? That one na offence!"',()=>[
-    {name:'Pay the fine',sub:'With receipt, and say sorry',price:50000+fine,act(){ clear('Inspector: "Take your receipt. Next time na cell."'); }},
+    {name:'Pay the fine',sub:'With receipt, and say sorry',price:15000+fine,act(){ clear('Inspector: "Take your receipt. Next time na cell."'); }},
     {name:'Beg her',sub:'"Madam abeg, na mistake"',btn:'BEG',price:0,act(){ if(MR()<.3) clear('Inspector: "Hmm. Go. No try am again."'); else { closeMenu(); r.passT=T0+20; addHeat(.6); toast('Inspector: "Officer, carry am! Come down from that motor!"',2.6); } }},
-    {name:'Run!',sub:'A serious chase',btn:'RUN',price:0,act(){ closeMenu(); r.passT=T0+5; ranCheckpoint(); toast('Police: "Stop that motor! Radio the others!"',2.4); }}]);
-  openMenu('POLICE CHECKPOINT',bad.length?`${r.name} · Officer: "${what}! You know say na offence?"`:`${r.name} · Officer: "Good day. Switch off your engine. Your particulars."`,()=>[
+    {name:'Run!',sub:'They will chase you: 2 stars',btn:'RUN',price:0,act(){ closeMenu(); r.passT=T0+30; rbBack(r); ranCheckpoint(cpRuns(2)); toast('Police: "Stop that motor! Radio the others!"',2.4); }}]);
+  const ask=done=>openMenu('POLICE CHECKPOINT',bad.length?`${r.name} · Officer: "${what}! You know say na offence?"`:`${r.name} · Officer: "Good day. Switch off your engine. Your particulars."`,()=>[
     ...(bad.length?[{name:'Pay the fine',sub:what+' · with receipt',price:fine,act(){ clear('Officer: "Collect your receipt. Drive well."'); }}]:[]),
-    {name:'Roger them',sub:'"Oga, here, for una pure water" · some officers no dey take am',price:fee+(bad.length?5000:0),act(){ if(MR()<(bad.length?.5:.3)){ addCash(fee+(bad.length?5000:0)); cashHUD(); return refused(); } clear(mpick(['Officer: "Thank you o. Go well, happy weekend!"','Officer: "Ehen, correct person. Pass."'])); }},
+    ...(done?[]:[{name:'Let them search your motor',sub:guns.length?'They will find your guns':'Free. You have nothing to hide',btn:'SEARCH',price:0,act(){ search(); }}]),
+    {name:'Roger them',sub:'"Oga, here, for una pure water" · some officers no dey take am',price:fee+(bad.length?5000:0),act(){ if(MR()<(bad.length?.3:.15)){ addCash(fee+(bad.length?5000:0)); cashHUD(); return refused(); } clear(mpick(['Officer: "Thank you o. Go well, happy weekend!"','Officer: "Ehen, correct person. Pass."'])); }},
     {name:'Show your papers',sub:mine?'It is your own motor':'This motor is not yours…',btn:'PAPERS',price:0,act(){
       if(!mine){ closeMenu(); rbAlarm(r); toast('Officer: "Who get this motor?! Come down! You don steal am!"',2.8); return; }
       if(guns.length){ toast('Officer: "Open your boot."',1.6); return search(); }
       if(bad.length){ toast(`Officer: "Papers correct. But ${what.toLowerCase()}: pay your fine."`,3); return; }
-      if(MR()<.7) return clear('Officer: "Your papers complete. Go well."');
+      if(MR()<.85) return clear('Officer: "Your papers complete. Go well."');
       openMenu('YOUR PAPERS','Officer: "Your papers don expire o. And where your fire extinguisher?"',()=>[
-        {name:'Pay for new papers',sub:'Official, with receipt',price:15000,act(){ clear('Officer: "Correct. Next time, renew am before time."'); }},
+        {name:'Pay for new papers',sub:'Official, with receipt',price:10000,act(){ clear('Officer: "Correct. Next time, renew am before time."'); }},
         {name:'Argue with them',sub:'Maybe they let you go…',btn:'ARGUE',price:0,act(){ if(MR()<.35) clear('Officer: "Hmm. Oya go, before I change my mind."'); else { closeMenu(); r.passT=T0+20; addHeat(.35); toast('Officer: "You dey argue with police? Oya, come down!"',2.6); } }}]); }},
-    {name:'Drive off',sub:'A serious chase: ₦50,000–200,000 if they catch you',btn:'GO',price:0,act(){ closeMenu(); r.passT=T0+5; ranCheckpoint(); toast('Police: "Hey! Stop that motor! Radio the others!"',2.4); }}]);
-  return true; }
+    {name:'Drive off',sub:'They will chase you: 2 stars, and a fine if they catch you',btn:'GO',price:0,act(){ closeMenu(); r.passT=T0+30; rbBack(r); ranCheckpoint(cpRuns(2)); toast('Police: "Hey! Stop that motor! Radio the others!"',2.4); }}]);
+  ask(); return true; }
+// the officer who came to you goes back to his place
+function rbBack(r){ const q=r.off; r.off=null; if(q){ q.eye=null; q.hold=false; q.way=null; q.act='hail'; q.actT=1.6; } }
+// one of them walks up to your window (or up to you on foot)
+function rbCome(r,to){ if(r.ck) r.ck.t=99; let q=r.off; if(!q||q.state!=='gateguard'){ q=r.off=r.guards.filter(q=>q.state==='gateguard'&&q.wid!=='ak').sort((a,b)=>Math.hypot(a.x-to[0],a.z-to[1])-Math.hypot(b.x-to[0],b.z-to[1]))[0]||r.guards[0]; } if(!q) return null; r.next=T0+20; q.hold=true; q.run=true; q.eye=mode==='drive'&&drive.v?drive.v:player; q.way=[to]; q.act=null; return q; }
+const rbWin=(r,v,back)=>{ const sd=rbL(r,v)[1]<r.e.hw+.7?1:-1, W=v.c.def.W/2+.55, fx=Math.cos(v.h), fz=-Math.sin(v.h), k=back?-(v.c.def.L/2+.05):.25; return [v.x+r.nx*W*sd*(back?.7:1)+fx*k,v.z+r.nz*W*sd*(back?.7:1)+fz*k]; };
+// the search: he goes round your motor (or looks in your bag) for a few seconds, then he says what he found
+function rbSearch(r,v,fin){ closeMenu(); r.srch={t:0,T:v?5.5:4,v,fin}; const f=v||player; rbCome(r,v?rbWin(r,v,true):[f.x+(r.x-f.x)*.2,f.z+(r.z-f.z)*.2]); }
+function rbSearchTick(r,dt){ const S=r.srch; if(!S) return; const f=S.v||player; if((S.v?mode!=='drive'||drive.v!==S.v:mode!=='walk')||Math.hypot(f.x-r.x,f.z-r.z)>22||starCount()>0){ r.srch=null; rbBack(r); return; }
+  S.t+=dt; if(S.v){ drive.speed=0; S.v.speed=0; } const q=r.off; if(q&&!(q.way&&q.way.length)&&!q.act){ q.act='argue'; q.actT=6; } r.stopT=T0;
+  if(S.t>=S.T){ r.srch=null; if(q) q.act=null; S.fin(); } }
+const cpRuns=min=>{ CPB.runs=CPB.runs.filter(t=>T0-t<900); CPB.runs.push(T0); return Math.max(min,cpLevel(CPB.runs.length)); };
+// you went through the bar: the first time ever they let it go; after that they call you, and you have some seconds to stop
+function cpRan(r){ rbBack(r); r.srch=null; for(const q of r.guards){ q.act='argue'; q.actT=3; } let old=1; try{ old=localStorage.getItem('naija-cp'); localStorage.setItem('naija-cp','1'); }catch(e){}
+  if(starCount()>0){ r.passT=T0+10; addHeat(.3); toast('Police: "Na the person we dey find! Catch am!"',2.4); return; }
+  if(!old){ rbPassAll(120); CPB.run={first:1,t:0,T:7,r}; return; }
+  rbPassAll(40); CPB.run={t:0,T:14,r,x:r.x,z:r.z}; phoneBeep(880,.18,.2); }
+function cpRunTick(dt){ const R=CPB.run; if(!R) return; R.t+=dt; const C=CPB.card; if(starCount()>0){ CPB.run=null; return; }
+  if(R.first){ C.show({t:'You passed a police checkpoint',s:'They forgive you this time. Next time, stop at the red and white bar.',k:1-R.t/R.T}); if(R.t>R.T) CPB.run=null; return; }
+  if(R.menu){ if(MENU.open||busy) return; R.menu=0; R.st=-1.5; R.t=Math.max(R.t,R.T-6); }   // the card was closed with no answer: they still wait for you
+  const f=mode==='drive'&&drive.v?drive.v:player, still=mode!=='drive'||Math.abs(drive.speed)<1.4;
+  if(still&&(R.st=(R.st||0)+dt)>.35&&!busy){ R.menu=1; C.hide(); return cpCaught(R); } if(!still) R.st=0;
+  C.show({t:'Police: "Stop that motor!"',s:'You passed the checkpoint. Stop now and there is no chase.',m:Math.max(0,Math.ceil(R.T-R.t))+' s',hot:1,k:1-R.t/R.T});
+  if(R.t>R.T||Math.hypot(f.x-R.x,f.z-R.z)>260){ CPB.run=null; const lv=cpRuns(1); ranCheckpoint(lv); toast(lv>1?'Police: "This one again?! Radio the others!"':'Police: "He no gree stop. Follow am!"',2.6); } }
+function cpCaught(R){ const end=m=>{ CPB.run=null; rbPassAll(600); closeMenu(); toast(m,3); };
+  openMenu('YOU STOPPED','Officer on the radio: "Good. Why you no stop at the bar?"',()=>[
+    {name:'Pay the small fine',sub:'With receipt, and you go free',price:5000,act(){ end('Officer: "Correct. Next time, stop at the red and white bar."'); }},
+    {name:'Say sorry',sub:'"Officer, I no see am. Abeg"',btn:'SORRY',price:0,act(){ if(CPB.runs.length<1||MR()<.4){ CPB.runs.push(T0); end('Officer: "Okay. This time go. Open your eye for road."'); } else { CPB.run=null; closeMenu(); addHeat(.85); toast('Officer: "Every time sorry! Bring that motor back!"',2.6); } }},
+    {name:'Drive on',sub:'They will chase you',btn:'GO',price:0,act(){ CPB.run=null; closeMenu(); ranCheckpoint(cpRuns(1)); toast('Police: "He dey run! Follow am!"',2.4); }}]); }
 /* their work with the other drivers: one officer waves a car down, walks to the driver's window, asks for the papers, sometimes looks in the boot,
    then lets it go. One car at a time, and when a queue grows they hurry. In between, the one with the rifle walks his beat. */
 function rbDuty(r,dt,d){ const G=r.guards.filter(q=>q.state==='gateguard'), S=r.ck, end=t=>{ if(S){ if(S.v.ai) S.v.ai.wait=0; if(S.q){ S.q.eye=null; S.q.hold=false; S.q.way=S.back?[S.back]:null; } } r.ck=null; r.next=T0+t; };
-  if(G.length<2||d>120||starCount()>0||mode==='interior'){ if(S) end(6); return; }
+  if(G.length<2||d>120||starCount()>0||mode==='interior'||r.off){ if(S) end(6); return; }
   const loc=v=>{ const dx=v.x-r.x, dz=v.z-r.z; return [dx*r.fx+dz*r.fz,-(dx*r.nx+dz*r.nz)]; };
   if(!S){ if(T0<(r.next||0)) return; r.next=T0+.8;
     { const q=G[2]; if(q&&!q.way&&MR()<.07){ const x=mrr(4,7.5)*(MR()<.5?-1:1), a=r.at(x,-1.35), m=r.at(x/2,-1.6); if(![a,m].some(p=>resolveCircle({x:p.x,z:p.z},.3)||roadAt(p.x,p.z,.1))) q.way=[[a.x,a.z],[m.x,m.z]]; } }
@@ -14016,7 +14056,35 @@ function rbDuty(r,dt,d){ const G=r.guards.filter(q=>q.state==='gateguard'), S=r.
   if((S.T-=dt)>0) return; let n=0; for(const o of vehicles) if(o!==v&&o.ai&&o.speed<1&&Math.hypot(o.x-v.x,o.z-v.z)<40) n++;
   if(S.st==='talk'&&n<3&&!/okada|bike|keke/.test(v.type)&&MR()<.4){ S.st='boot'; S.T=mrr(4,6); q.way=[S.boot]; q.act='argue'; q.actT=9; return; }
   q.act='hail'; q.actT=1.6; end(n>4?mrr(26,40):mrr(9,19)); }
-function updateRoadblocks(dt){ if(!CPB.ready) return; const f=mode==='drive'&&drive.v?drive.v:player;
+// the bars: down for you, up when they let you go; for the other cars they lift one by one
+function rbBars(r,dt,d){ const B=r.B, open=!r.guards.length||rbOpen(r)||mode==='drive'&&(!!drive.ride||drive.v&&drive.v.type==='skate');
+  for(const v of vehicles){ if(!v.ai||v.speed<1||r.ck&&r.ck.v===v) continue; const dx=v.x-r.x, dz=v.z-r.z; if(Math.abs(dx)>22||Math.abs(dz)>22) continue; const [x,z]=rbL(r,v); if(z<0||z>2*r.e.hw+1.6) continue; for(const a of B.arms) if((r.e.ow||a.near===(z<r.e.hw+.7))&&Math.abs(x-a.x)<9) a.ai=T0; }
+  for(const v of vehicles){ if(!v.ai&&v!==drive.v||Math.abs(v.x-r.x)>42||Math.abs(v.z-r.z)>42||v.type==='skate') continue; const me=v===drive.v&&mode==='drive'; rbHumps(r,v,me); if(!me&&v.ai&&!v.ai.chase&&v.speed>6&&v.hx!=null) v.speed=Math.max(6,v.speed-9*dt); }
+  for(const a of B.arms){ const up=open||T0-a.ai<.7||T0-a.brk<6, k=T0-a.brk<6?12:up?4.5:2.6; a.open+=((up?1:0)-a.open)*Math.min(1,dt*k); a.P.rotation.x=-a.d*1.38*a.open; }
+  const M=cpMats(THREE), on=(T0*2.6%1)<.5, n=ENV.lamp>0?1:0; M.blue.emissiveIntensity=on?2.6:.12; M.red.emissiveIntensity=on?.12:2.4; M.sheet.emissiveIntensity=M.road.emissiveIntensity=n?.42:.1; B.pts.material.opacity=n?.75:.28; B.pts.material.color.setRGB(on?.25:1,.6,on?1:.25); }
+// the four bumps: each axle goes up and down, and going over them fast costs you speed (so nobody flies through the bar by mistake)
+function rbHumps(r,v,me){ const [x,z]=rbL(r,v), hw=r.e.hw; if(z<.2||z>2*hw+1.2||Math.abs(x)>38||(v.fh||0)>.3){ v.hx=null; return; } const c=(Math.cos(v.h)*Math.cos(r.ry)+Math.sin(v.h)*Math.sin(r.ry)), sp=me?drive.speed:v.speed, w=v.c.def.L*.31, was=v.hx; v.hx=x; if(was==null||Math.abs(x-was)>4) return;
+  for(const b of BUMPS) for(const g of r.e.ow?[r.A]:[z<hw+.7?r.A:-r.A]) for(const s of [1,-1]){ const p0=was+s*w*c-g*b, p1=x+s*w*c-g*b; if(p0*p1>0||p0===p1) continue; const a=Math.min(16,Math.abs(sp)); v.bobV+=.22+a*(BIKE[v.type]?.1:.075); v.pitchV=(v.pitchV||0)+s*(.05+a*.011);
+    if(me&&s>0){ camState.shake=Math.min(1.1,camState.shake+a*.022); if(a>4) clunk(Math.min(.8,a/16)); if(a>13) carDamage(v,.5); drive.speed=bumpSpeed(drive.speed); v.speed=drive.speed; } } }
+// you, driving up to it
+function rbDrive(r,dt){ const v=drive.v, [x,z]=rbL(r,v), hw=r.e.hw, b=barX(r,z), sp=drive.speed, vx=(Math.cos(v.h)*Math.cos(r.ry)+Math.sin(v.h)*Math.sin(r.ry))*sp, L=v.c.def.L/2, D=x-b, inRoad=z>-1&&z<2*hw+1.7, seen=z>-4&&z<2*hw+(r.e.ow?1.7:5);
+  if(!seen||Math.abs(D)>135||rbOpen(r)){ r.side=0; r.pn=null; r.hold=0; r.asked=0; if(r.off&&!MENU.open&&!r.srch) rbBack(r); return; }
+  const side=r.side||Math.sign(D)||1, nose=side*D-L, to=vx*side<-.5, a=r.B&&r.B.arms.find(a=>r.e.ow?a.near===(z<hw+.7):a.near===(z<hw+.7)), shut=a?a.open<.55:true;
+  if(Math.abs(sp)>1.5) r.asked=0;
+  if(nose>-1&&nose<125&&(to||nose<14&&Math.abs(sp)<1.5)){ const m=Math.max(0,Math.round(nose/5)*5), fast=nose<Math.max(16,sp*sp/7), st=nose<12&&Math.abs(sp)<1.5;
+    CPB.near=st?{t:'Police checkpoint',s:touchUI?'An officer dey come. Tap the button to talk':'An officer dey come. Press E to talk'}:{t:'Police checkpoint ahead',s:fast&&sp>7?'Slow down now! Stop at the red and white bar':nose>34?'Slow down: 4 bumps, then stop at the red and white bar':'Slow down and stop at the red and white bar',m:m+' m',hot:fast&&sp>7,ic:nose<22?'oct':'tri'};
+    if(to&&T0-(r.beepT||-99)>25&&nose<115){ r.beepT=T0; phoneBeep(660,.12,.14); }
+    if(to&&nose<34&&T0-r.said>14){ r.said=T0; for(const q of r.guards){ q.act='hail'; q.actT=2.5; } }
+    if(nose<26&&sp>20) r.fastT=T0; }   // they see you coming far too fast
+  const hop=r.pn!=null&&r.pn>.05&&r.pn-nose<12; r.pn=nose;   // a slow phone can jump right over the bar between two pictures: the way in between counts too
+  if(inRoad&&nose<=.05&&(side*D>-1.5||hop)&&to){
+    if(!shut){ if(D*side<0){ r.passT=T0+45; r.side=0; } }   // the bar was up for the car in front: no wahala
+    else if(Math.abs(sp)<12){ const w=b+side*(L+.12), k=w-x, c=Math.cos(r.ry), s=Math.sin(r.ry); v.x+=k*c; v.z-=k*s; player.x=v.x; player.z=v.z; if(Math.abs(sp)>4){ bump(5); thud(); } drive.speed=-sp*.08; v.speed=drive.speed; if(T0-(r.barT||-99)>5&&Math.abs(sp)>3){ r.barT=T0; toast(mpick(['Police: "Easy, easy! Wait for the bar."','Police: "Stop there first. Officer dey come."']),2); } }
+    else { a.brk=T0; a.open=.6; crashDamage(v,12); smack(1.1); camState.shake=Math.min(1.2,camState.shake+.4); drive.speed*=.8; v.speed=drive.speed; r.side=0; cpRan(r); return; } }
+  r.side=Math.abs(D)<60?(r.side||Math.sign(D)||1):0; if(D*side<-3) r.side=0;
+  // stopped at the bar: an officer comes to the window, and he speaks first
+  if(inRoad&&nose>-1&&nose<12&&Math.abs(sp)<1.4){ r.hold=(r.hold||0)+dt; if(r.hold>.25&&!r.off&&!r.asked) rbCome(r,rbWin(r,v)); const q=r.off, at=q&&!(q.way&&q.way.length); if(!r.asked&&!MENU.open&&(at&&r.hold>.8||r.hold>6)){ for(const k in K) K[k]=false; rbTalk(); } } else { r.hold=0; if(r.off&&!MENU.open&&Math.abs(sp)>3) rbBack(r); } }
+function updateRoadblocks(dt){ if(!CPB.ready) return; if(!CPB.card) CPB.card=cpCard($('#hud')||document.body); const f=mode==='drive'&&drive.v?drive.v:player;
   for(const r of CPB.list){ const d=Math.hypot(f.x-r.x,f.z-r.z);
     // the officers when you are near (not for a while after a fight with them)
     if(d<120&&T0-r.alarmT>90){ r.guards=r.guards.filter(q=>q.state==='gateguard');
@@ -14024,26 +14092,19 @@ function updateRoadblocks(dt){ if(!CPB.ready) return; const f=mode==='drive'&&dr
         Object.assign(q,{x:p.x,z:p.z,y:groundY(p.x,p.z),yaw:r.ry+a,state:'gateguard',cop:1,van:null,post:{x:p.x,z:p.z,ry:r.ry+a+(i===1?Math.PI/2:0)},hp:HP0(cast),wid:i===2?'ak':null,fireT:1,burst:0,atk:null,atkT:.5,speed:0,losT:0,los:false,mad:0,near:false,aimOn:false,aimDir:new THREE.Vector3(0,0,1),recoil:0}); q.seq=(q.seq||0)+1; r.guards.push(q); } }
     else if(d>170&&r.guards.length){ for(const q of r.guards) if(q.state==='gateguard') offPed(q); r.guards=[]; }
     for(const q of r.guards){ if(q.state!=='gateguard') continue; const P=q.post; if(q.actT>0) q.actT-=dt; else q.act=null; const W=q.way&&q.way[0]||(q.hold?null:[P.x,P.z]);
-      if(W&&Math.hypot(W[0]-q.x,W[1]-q.z)>.3){ liveGo(q,W,1.55,dt); continue; } if(q.way&&q.way.length){ q.way.shift(); if(q.way.length) continue; } q.speed=0;
+      if(W&&Math.hypot(W[0]-q.x,W[1]-q.z)>.3){ liveGo(q,W,q===r.off?2.9:1.55,dt); continue; } if(q.way&&q.way.length){ q.way.shift(); if(q.way.length) continue; } q.speed=0;
       const look=q.eye?Math.atan2(q.eye.x-q.x,q.eye.z-q.z):Math.hypot(player.x-q.x,player.z-q.z)<14?Math.atan2(player.x-q.x,player.z-q.z):P.ry; q.yaw=lerpA(q.yaw,look,Math.min(1,dt*4)); }
     rbDuty(r,dt,d);
-    if(!r.guards.length||busy) { r.side=0; continue; }
-    const dx=f.x-r.x, dz=f.z-r.z, u=dx*r.fx+dz*r.fz, w=-(dx*r.nx+dz*r.nz), inRoad=w>-1&&w<2*r.e.hw+1.6;
-    if(mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'&&inRoad&&!rbOpen(r)){
-      if(Math.abs(u)<46&&Math.abs(drive.speed)>15) r.fastT=T0;   // they see you coming too fast
-      if(Math.abs(u)<32&&Math.abs(u)>12&&T0-r.said>12){ r.said=T0; for(const q of r.guards){ q.act='hail'; q.actT=2.5; } toast(mpick(['Police: "Stop! Park for side!"','Police: "Oga, stop there! Checkpoint!"']),2.2); }
-      const sideNow=Math.sign(u)||1;
-      if(r.side&&sideNow!==r.side&&Math.abs(drive.speed)>3&&T0-r.talked>3){   // through without stopping
-        r.passT=T0+8; ranCheckpoint(); for(const q of r.guards){ q.act='argue'; q.actT=3; }
-        if(w<4.2&&Math.abs(drive.speed)>9){ crashDamage(drive.v,18); drive.speed*=.55; drive.v.speed=drive.speed; thud(); toast('Bang! The nails don burst your tyre! Police: "Stop that motor!"',2.8); }
-        else toast(mpick(['Police: "Hey! You no stop! Catch am!"','Police: "Na wa o! Stop that motor!"']),2.4); }
-      r.side=Math.abs(u)<40?sideNow:0;
-    } else r.side=Math.abs(u)<40&&inRoad?Math.sign(u)||1:0;
+    if(r.B){ r.B.G.visible=d<Math.min(460,Q.draw*2.2); if(d<240) rbBars(r,dt,d); }
+    if(!r.guards.length||busy){ r.side=0; continue; }
+    if(r.srch){ rbSearchTick(r,dt); if(r.srch) CPB.near={t:r.srch.v?'They are searching your motor':'They are searching you',s:'Stay calm, it is quick',k:r.srch.t/r.srch.T,pr:9}; continue; }
+    if(mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'&&!CPB.run) rbDrive(r,dt); else { r.side=0; r.hold=0; if(mode!=='walk'||!r.stop) if(r.off&&!MENU.open) rbBack(r); }
     // a gun in your hand in front of them: one warning, then they come
     if(mode==='walk'&&d<17&&ARMS.cur==='ak'&&!rbOpen(r)){ if(T0-(r.warnT||-99)>25){ r.warnT=T0; for(const q of r.guards){ q.act='hail'; q.actT=3; q.eye=null; } toast('Police: "Drop that gun! Put am away now now!"',3); } else if(T0-r.warnT>4){ rbAlarm(r); toast('Police: "Weapon! Take cover! Fire!"',2.4); continue; } }
     // on foot: sometimes they stop you as you pass
     if(mode==='walk'&&d<5&&!rbOpen(r)&&!r.stop&&T0-CPB.foot>90){ CPB.foot=T0; if(MR()<(ENV.hour>=21||ENV.hour<5.5?.85:.45)){ r.stop=true; r.stopT=T0; toast('Police: "You! Come here. Wetin dey your bag?"',2.4); } }
     if(r.stop&&(d>9||T0-r.stopT>25)){ if(d>9&&T0-r.stopT<25&&mode==='walk'){ addHeat(.2); toast('Police: "You dey run? Come back here!"',2); } r.stop=false; } }
+  cpRunTick(dt); { const n=CPB.near; CPB.near=null; if(!CPB.run) if(n&&!MENU.open&&!busy) CPB.card.show(n); else CPB.card.hide(); }
   mechTick(dt);
   // the cars on the road slow down for the roadblock
   for(const v of vehicles){ const ai=v.ai; if(!ai) continue; for(const r of CPB.list){ if(!r.guards.length) continue; const dx=v.x-r.x, dz=v.z-r.z; if(Math.abs(dx)>14||Math.abs(dz)>14) continue; if(Math.hypot(dx,dz)<12) v.speed=Math.min(v.speed,4.5); } } }
