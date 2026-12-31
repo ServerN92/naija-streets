@@ -271,6 +271,12 @@ test('a life over the line: kept with the account, checked for sense, back at th
   d.close();
 });
 
+test('the first home over the line: a life with a starting place keeps it, even when an old page does not know it', async () => {
+  const [c] = await account('Start_Man'); c.send({ t: 'life', d: { home: 'room', sp: 3, sb: 2, sl: 'zinc:-16:389', let: 'zinc:-16:389', t: 1 } }); c.send({ t: 'life', d: { home: 'tent', t: 2 } });
+  await new Promise(r => setTimeout(r, 200)); c.close(); const d = client(); await d.open; d.send({ t: 'login', u: 'start_man', p: 'secret77' }); const me = await d.next('me');
+  assert.equal(me.life.sp, 3); assert.equal(me.life.sb, 2); assert.equal(me.life.sl, 'zinc:-16:389'); d.close();
+});
+
 test('a big life over the line: a house full of furniture (more than 4 KB) is kept', async () => {
   const [c] = await account('Deco_Man');
   const deco = { A07: Array.from({ length: 150 }, (_, i) => ['sofa_grey', i % 2, i / 10, -i / 10, 1.571]) };

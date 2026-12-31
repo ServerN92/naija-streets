@@ -53,6 +53,7 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/newpass') return links.handle(req, res, ipOf(req), originOk(req.headers.origin));
   const cors = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
   if (url.pathname === '/health') { res.writeHead(200, { ...cors, 'Content-Type': 'text/plain' }); return res.end('ok'); }
+  if (url.pathname === '/start') return world.starts.handle(req, res, url, ipOf(req), cors);
   if (url.pathname === '/stats') { res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ online: world.online, proto: PROTO })); }
   if (url.pathname === '/') { res.writeHead(200, { ...cors, 'Content-Type': 'text/plain' }); return res.end('Naija Streets game server. Players connect at /ws.'); }
   res.writeHead(404, cors); res.end();
