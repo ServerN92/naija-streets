@@ -7,6 +7,7 @@
 import { dayKey } from './banker.js';
 const K = 1e3, M = 1e6;
 export const NANNY = {
+  back: 90e3,   // so long a class waits for a phone that lost the line
   // name, good cleanings to reach it, pay for a full day
   posts: [['Nanny Helper', 0, 300 * K], ['Nanny', 6, 700 * K], ['Senior Nanny', 18, 1.6 * M], ['Head Nanny', 39, 3.6 * M], ['School Matron', 72, 8 * M]],
   perDay: 3, good: 80, low: .5, bell: 210e3, slack: 6e3, task: 1300, care: 3, drops: 3, desks: 3, hold: 8 * 60e3,
@@ -34,13 +35,16 @@ export function createNanny({ db, now = () => Date.now(), rnd = Math.random, log
   const save = (uid, d) => S.put.run(uid, JSON.stringify(d)), err = (C, m) => ctx.err(C, 'nny', m), ok = (C, m) => ctx.ok(C, 'nny', m);
   const shuffle = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const live = new Map();   // nanny -> the class she cleans now
+  // a phone that loses the line for a moment (a tunnel, a call, the screen off) keeps its class for this long
+  const tidyUp = () => { for (const [u, L] of live) if (L.gone && now() - L.gone > NANNY.back) live.delete(u); };
+  function hello(C) { tidyUp(); const L = C.user && live.get(C.user.id); if (L) L.gone = 0; return me(C); }
   const taken = uid => { for (const L of live.values()) if (L.u && L.u === uid && now() - L.t0 < NANNY.hold) return true; return false; };
   function me(C) {
     const d = recOf(C.user.id), T = dayKey(now());
-    ctx.send(C, { t: 'nnyme', m: { on: d.on, p: nannyPost(d.sh), sh: d.sh, all: d.all, n: d.day === T ? d.n : 0, earned: d.earned, wait: ctx.teach.dirty().filter(q => q.uid !== C.user.id && !taken(q.uid)).slice(0, 5).map(q => ({ n: q.n, c: q.c, cl: q.cl, fl: q.fl })) } });
+    ctx.send(C, { t: 'nnyme', m: { on: d.on, w: live.has(C.user.id) ? 1 : 0, p: nannyPost(d.sh), sh: d.sh, all: d.all, n: d.day === T ? d.n : 0, earned: d.earned, wait: ctx.teach.dirty().filter(q => q.uid !== C.user.id && !taken(q.uid)).slice(0, 5).map(q => ({ n: q.n, c: q.c, cl: q.cl, fl: q.fl })) } });
   }
   function handle(C, m) {
-    const uid = C.user.id, t = now(), T = dayKey(t), d = recOf(uid), L = live.get(uid);
+    const uid = C.user.id, t = now(), T = dayKey(t), d = recOf(uid), L = live.get(uid); if (L) L.gone = 0;
     switch (m.a) {
       case 'info': return me(C);
       case 'join': { if (d.on) return me(C); const b = ctx.busy && ctx.busy(uid); if (b) return err(C, b); d.on = 1; save(uid, d); log('nanny join', C.user.name);
@@ -49,10 +53,10 @@ export function createNanny({ db, now = () => Date.now(), rnd = Math.random, log
       case 'start': {
         if (!d.on) return err(C, 'Become a nanny first: School Nanny on your phone.'); if (ctx.school && !ctx.school(C)) return err(C, 'Go to a school to work.');
         if (d.day === T && d.n >= NANNY.perDay) return err(C, 'You have cleaned your three classes today. Come back tomorrow.');
-        live.delete(uid); const q = ctx.teach.dirty().find(x => x.uid !== uid && !taken(x.uid)) || ctx.teach.spare(), s = floorOf(q.cl), kid = shuffle(Array.from({ length: 20 }, (_, i) => i)), kinds = shuffle(NK);
+        live.delete(uid); tidyUp(); const q = ctx.teach.dirty().find(x => x.uid !== uid && !taken(x.uid)) || ctx.teach.spare(), s = floorOf(q.cl), kid = shuffle(Array.from({ length: 20 }, (_, i) => i)), kinds = shuffle(NK);
         const N = { u: q.uid, c: q.c, t0: t, work: s + NANNY.drops + NANNY.desks + 1, need: kid.slice(0, NANNY.care).map((k, i) => ({ k, K: kinds[i], o: shuffle([0, 1, 2]), r: -1 })) }; live.set(uid, N);
         return ctx.send(C, { t: 'nnygo', no: (d.day === T ? d.n : 0) + 1, who: q.n, c: q.c, cl: q.cl, fl: q.fl, kids: q.kids, f: q.f, s, drops: NANNY.drops, dk: kid.slice(8, 8 + NANNY.desks), bell: NANNY.bell, need: N.need.map(n => ({ k: n.k, K: n.K, x: NEEDS[n.K][0], o: n.o.map(i => NEEDS[n.K][1 + i]) })) }); }
-      case 'need': { const n = L && Number.isInteger(m.i) ? L.need[m.i] : null; if (!n || n.r >= 0 || ![0, 1, 2].includes(m.v)) return; n.r = n.o[m.v]; return ctx.send(C, { t: 'nnyr', i: m.i, ok: n.r }); }
+      case 'need': { const n = L && Number.isInteger(m.i) ? L.need[m.i] : null; if (!n || ![0, 1, 2].includes(m.v)) return; if (n.r < 0) n.r = n.o[m.v];   /* (asked again after a lost line: the first answer stays) */ return ctx.send(C, { t: 'nnyr', i: m.i, ok: n.r }); }
       case 'stop': live.delete(uid); return me(C);
       case 'end': {
         if (!L) return err(C, 'You have no class to clean now.'); live.delete(uid); const w = t - L.t0;
@@ -65,5 +69,5 @@ export function createNanny({ db, now = () => Date.now(), rnd = Math.random, log
         if (ctx.worked) ctx.worked(C); if (p1 > p0 && ctx.badge) ctx.badge(uid); return me(C); }
     }
   }
-  return { handle, hello: me, bye: C => { if (C.user) live.delete(C.user.id); }, recOf, post: uid => { const d = recOf(uid); return d.on ? nannyPost(d.sh) : -1; } };
+  return { handle, hello, bye: C => { const L = C.user && live.get(C.user.id), o = L && ctx.online.get(C.user.id); if (L && (!o || o === C)) L.gone = now(); }, recOf, post: uid => { const d = recOf(uid); return d.on ? nannyPost(d.sh) : -1; } };
 }

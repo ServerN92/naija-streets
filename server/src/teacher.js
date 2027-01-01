@@ -9,6 +9,7 @@ import { dayKey, missed } from './banker.js';
 import { weekOf } from './work.js';
 const M = 1e6;
 export const TCH = {
+  back: 90e3,   // so long a lesson waits for a phone that lost the line
   // name, pay for a full day
   classes: [['Nursery', .3 * M], ['Primary 1', .45 * M], ['Primary 2', .65 * M], ['Primary 3', .95 * M], ['Primary 4', 1.35 * M], ['Primary 5', 1.9 * M], ['Primary 6', 2.7 * M],
     ['JSS 1', 3.8 * M], ['JSS 2', 5.3 * M], ['JSS 3', 7.5 * M], ['SSS 1', 10.5 * M], ['SSS 2', 14.5 * M], ['SSS 3', 20 * M], ['University', 30 * M]],
@@ -59,7 +60,7 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
   const D0 = raw.prepare(`SELECT t.uid, t.data, u.name FROM teacher t JOIN users u ON u.id=t.uid WHERE u.banned=0 AND json_extract(t.data,'$.on')=1 AND json_extract(t.data,'$.last')>=? ORDER BY COALESCE(json_extract(t.data,'$.fl'),0) DESC, COALESCE(json_extract(t.data,'$.cl'),${CL.start}) LIMIT 60`);
   const look = (uid, n, d) => ({ uid, n, c: d.c, cl: clOf(d), fl: d.fl ? 1 : 0, kids: kidsOf(d), f: d.m.map(x => moodOf(x, d.c)) });
   // the classes that need a nanny, the Principal's first, then the dirtiest (nobody is giving a lesson there now)
-  const classes = () => D0.all(T(now() - 7 * 864e5)).map(r => [r.uid, r.name, recOf(r.uid)]).filter(([u, , d]) => d.m && !live.has(u)).map(q => look(...q));
+  const classes = () => gone() || D0.all(T(now() - 7 * 864e5)).map(r => [r.uid, r.name, recOf(r.uid)]).filter(([u, , d]) => d.m && !live.has(u)).map(q => look(...q));
   const dirty = () => classes().filter(q => q.cl < CL.glad).sort((a, b) => b.fl - a.fl || a.cl - b.cl);
   // a class of the school that no player teaches
   const spare = () => { const c = Math.floor(rnd() * 7), d = { c, sd: 1 + Math.floor(rnd() * 1e9), m: each(() => clamp(startOf(c) + rnd() * 9)), cl: rnd() < .35 ? 64 + Math.floor(rnd() * 30) : 12 + Math.floor(rnd() * 30), cd: T(now()), fl: 0 }; return look(0, '', d); };
@@ -80,7 +81,7 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
 
   function me(C) {
     week(); const uid = C.user.id, d = recOf(uid), t = T(now()), w = weekOf(now());
-    ctx.send(C, { t: 'tchme', m: { on: d.on, c: d.c, s: d.s, l: d.l, v: d.on && d.l >= TCH.season ? 1 : 0, n: d.day === t ? d.n : 0, earned: d.earned, all: d.all, open, kids: d.m ? kidsOf(d) : [], f: d.m ? d.m.map(x => moodOf(x, d.c)) : [], cert: ctx.certs ? ctx.certs(uid).length : 0, cl: clOf(d), fl: d.fl ? 1 : 0, pn: d.pn && d.pn.t === t ? d.pn : null,
+    ctx.send(C, { t: 'tchme', m: { on: d.on, w: live.has(C.user.id) ? 1 : 0, c: d.c, s: d.s, l: d.l, v: d.on && d.l >= TCH.season ? 1 : 0, n: d.day === t ? d.n : 0, earned: d.earned, all: d.all, open, kids: d.m ? kidsOf(d) : [], f: d.m ? d.m.map(x => moodOf(x, d.c)) : [], cert: ctx.certs ? ctx.certs(uid).length : 0, cl: clOf(d), fl: d.fl ? 1 : 0, pn: d.pn && d.pn.t === t ? d.pn : null,
       wp: d.wk === w ? Math.round(d.wp) : 0, star: W.uid ? { n: W.n, p: W.pts, me: W.uid === uid ? 1 : 0 } : null, lead: lead(w) } });
   }
 
@@ -105,10 +106,14 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
     if (!cut) { if (L.cl >= CL.glad) all(CL.up); else if (L.cl < CL.low) for (let k = 0; k < TCH.pupils; k++) if (!L.ab.includes(k)) add(k, CL.down, d.w[k] ? '' : 'dirt'); }   // (what the teacher did is the stronger reason)
     if (cut && L.t1) all(F.left, 'left');
   }
+  // the line went away: the lesson waits a little (a tunnel, a call, the screen off), then it counts as left
+  const gone = () => { for (const [u, L] of live) if (L.gone && now() - L.gone > TCH.back) drop(u); };
+  function hello(C) { gone(); const L = C.user && live.get(C.user.id); if (L) L.gone = 0; return me(C); }
   function drop(uid) { const L = live.get(uid); if (!L) return; live.delete(uid); const d = recOf(uid); if (d.m && d.c === L.c) { feelings(L, d, true); save(uid, d); } }
   const scoreOf = L => { const k = (l, n) => l.filter(x => x === 1 || x === true).length / n; return Math.round(100 * (L.cl < CL.low ? CL.k : L.cl < CL.mid ? CL.kMid : 1) * (.1 * k(L.ro, L.roll.length) + .4 * k(L.qa, L.qs.length) + .4 * L.need.reduce((s, n) => s + (n.r === 0 ? 1 : n.r === 1 ? .4 : 0), 0) / L.need.length + .1 * k(L.ba, L.bk.length))); };
 
   function handle(C, m) {
+    { const q = live.get(C.user.id); if (q) q.gone = 0; }
     const uid = C.user.id, t = now(), d = recOf(uid), L = live.get(uid), i = Number.isInteger(m.i) ? m.i : -1, v = m.v, r = o => ctx.send(C, { t: 'tchr', ...o });
     switch (m.a) {
       case 'info': return me(C);
@@ -151,5 +156,5 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
         save(uid, d); log('teacher vote', C.user.name, c0, yes, pass ? 'up' : 'again'); ctx.send(C, { t: 'tchvote', c: c0, kids, y, why, yes, pass: pass ? 1 : 0, to: d.c, cert: cert ? 1 : 0, last: last ? 1 : 0 }); if (d.c !== c0 && ctx.badge) ctx.badge(uid); return me(C); }
     }
   }
-  return { dirty, classes, spare, cleaned, seen, handle, hello: me, bye: C => { if (C.user) drop(C.user.id); }, tick: week, recOf, on: uid => !!recOf(uid).on, classOf: uid => { const d = recOf(uid); return d.on ? d.c : -1; }, star: uid => W.uid === uid && !!uid };
+  return { dirty, classes, spare, cleaned, seen, handle, hello, bye: C => { const L = C.user && live.get(C.user.id), o = L && ctx.online.get(C.user.id); if (L && (!o || o === C)) L.gone = now(); }, tick: week, recOf, on: uid => !!recOf(uid).on, classOf: uid => { const d = recOf(uid); return d.on ? d.c : -1; }, star: uid => W.uid === uid && !!uid };
 }

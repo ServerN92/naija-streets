@@ -52,7 +52,9 @@ export function createNanny(A) {
   function doneCard() { const m = V.done, more = m.n < m.of; A.point(null); A.card.show({ k: 'vd', main: 1, tag: `Visit ${m.n} of ${m.of} done`, right: `${m.right} of 3`, q: `${N(m.pay)} paid`, sub: [!m.sure ? 'You did not see the floor well, so nothing changes in this class.' : m.good ? 'The teacher and the children are happy with your word.' : 'A nanny will come to this class first.'], o: more ? ['Visit the next class', 'Finish'] : ['Finish'], pick: i => { stop(); calm(); A.mess(null); if (more && i === 0) A.send({ a: 'insp' }, 1); else A.out(); } }); }
 
   function on(m) {
-    if (m.t === 'nnyme') { S.me = m.m; if (!m.m.on && W.on) { stop(); A.out(); } A.changed(); return; }
+    if (m.t === 'nnyme') { S.me = m.m; if (!m.m.on && W.on) { stop(); A.out(); }
+      else if (W.on && W.in && !W.paid) { if (m.m.w === 0) { stop(); A.out(); A.toast('The line was lost for too long. Start the class again.', 4); } else if (W.sent) A.send({ a: 'end', ok: W.did + W.skip }); }   // (back on the line: the class is still yours, and the bell is not forgotten)
+      A.changed(); return; }
     if (m.t === 'nnygo') return begin(m); if (m.t === 'nnyr') return helped(m);
     if (m.t === 'nnypaid') { W.paid = m; A.card.free(); A.mess(null); calm(); A.paid(m); if (m.up) A.promoted(m.up, POSTS[m.p][2]); return; }
     if (m.t === 'schinsp') return visit(m); if (m.t === 'schinspr') return looked(m); if (m.t === 'schinspd') { V.done = m; A.card.free(); A.paid(m); return; }
