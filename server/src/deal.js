@@ -65,7 +65,7 @@ export function createDeal({ db, gold, now = () => Date.now(), log = () => {}, r
       case 'quit': if (d.job) { d.job = null; d.late++; put(uid, d); } return me(C);
       case 'give': {
         const j = d.job; if (!j) return err('No client is waiting for you.'); if (!by(C, SPOTS[j.s], DL.hand)) return err('Stand by your client.'); if (C.p.v) return err('Come down from the motor first.'); if (d.bags < j.n) return err(`Your client wants ${j.n} bags. You have ${d.bags}.`);
-        const sum = j.n * j.p; d.bags -= j.n; d.sold += j.n; d.made += sum; d.job = null; put(uid, d); ctx.give(C, sum, 'gold delivered'); log('gold delivered', C.user.name, j.n, sum); ctx.send(C, { t: 'dlend', k: 'paid', n: j.n, sum }); return me(C);
+        const sum = j.n * j.p; d.bags -= j.n; d.sold += j.n; d.made += sum; d.job = null; put(uid, d); ctx.give(C, sum, 'gold delivered'); if (ctx.integ) ctx.integ(uid, 'drugs'); log('gold delivered', C.user.name, j.n, sum); ctx.send(C, { t: 'dlend', k: 'paid', n: j.n, sum }); return me(C);
       }
     }
   }

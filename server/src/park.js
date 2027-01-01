@@ -271,7 +271,7 @@ export function createPark({ db, now = () => Date.now(), rand = Math.random, log
       case 'ko': return ko(C);
       case 'down': if (F && sideOf(uid)) F.down.set(uid, t + 25e3); return;
     }
-    if (!inPark(C, 25)) return err(C, `Come to the union office at ${S.name} for that.`);
+    if (m.a !== 'leave' && !inPark(C, 25)) return err(C, `Come to the union office at ${S.name} for that.`);
     switch (m.a) {
       case 'join': {
         if (x && x.on) return err(C, 'You are in the union already.');
