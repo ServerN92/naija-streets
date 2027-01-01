@@ -8,9 +8,10 @@
 // it), your hustle pays more (the game adds that: BOOST per certificate, three count) and the Central Bank pays more to
 // people who read Business or Law. The server keeps the days, the questions and the answers, so nobody can fake any of it.
 import { COURSES } from './courses.js';
+import { questions } from './lessons.js';
 export { COURSES };
 export const SCH = { classMs: 40e3, workMs: 60e3, open: 15 * 60e3, ask: 3, pass: 2, again: 60e3, steps: [0, 5, 15, 30], mul: [1, 1.3, 1.7, 2.2], boost: .5, cbn: 1.5, gov: .3, vip: .5, vipFee: 10,
-  prin: { certs: 2, days: 7, away: 3 * 864e5, rest: 864e5, pay: 2000000, share: .05, slow: 5 * 60e3, gone: 45e3, noMax: 2, noDay: 10, again: 10 * 60e3, letter: 7 * 864e5, list: 40 },
+  prin: { certs: 2, teach: 4, insp: 2, inspPay: 20000000, inspMs: 12e3, inspOld: 10 * 60e3, clean: 60, days: 7, away: 3 * 864e5, rest: 864e5, pay: 2000000, share: .05, slow: 5 * 60e3, gone: 45e3, noMax: 2, noDay: 10, again: 10 * 60e3, letter: 7 * 864e5, list: 40 },
   why: { full: 'The class is full', busy: 'Come back with more time to study', dress: 'Dress well and come again', rude: 'Bad behaviour' } };
 const dayKey = t => new Date(t + 3600e3).toISOString().slice(0, 10);
 export function createSchool({ db, now = () => Date.now(), rnd = Math.random, log = () => {}, ctx }) {
@@ -22,7 +23,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   const A = { get: raw.prepare('SELECT * FROM school_app WHERE uid=?'), put: raw.prepare('INSERT INTO school_app(uid,k,s,t,st,why,no,by) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET k=excluded.k, s=excluded.s, t=excluded.t, st=excluded.st, why=excluded.why, no=excluded.no, by=excluded.by'),
     wait: raw.prepare("SELECT a.*, u.name FROM school_app a JOIN users u ON u.id=a.uid WHERE a.st='wait' ORDER BY a.t LIMIT ?"), seat: raw.prepare('SELECT data FROM school_seat WHERE id=1'), sit: raw.prepare('INSERT INTO school_seat(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data') };
   const setApp = a => A.put.run(a.uid, a.k, a.s, a.t, a.st, a.why || '', a.no | 0, a.by | 0);
-  const P = { uid: 0, n: '', since: 0, seen: 0, day: '', done: 0, no: 0, paid: '', rest: {} }; try { Object.assign(P, JSON.parse(A.seat.get()?.data || '{}')); } catch (e) { /* an empty seat */ }
+  const P = { uid: 0, n: '', since: 0, seen: 0, day: '', done: 0, no: 0, paid: '', rest: {}, iday: '', in: 0, last: 0 }; try { Object.assign(P, JSON.parse(A.seat.get()?.data || '{}')); } catch (e) { /* an empty seat */ }
   const keep = () => A.sit.run(JSON.stringify(P));
   const S = { get: raw.prepare('SELECT data FROM school WHERE uid=?'), put: raw.prepare('INSERT INTO school(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data') };
   const get = uid => { let d = null; try { const r = S.get.get(uid); d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { c: '', n: 0, day: '', certs: {}, cs: {}, sc: '', work: {}, wday: '', ...(d || {}) }; };
@@ -38,7 +39,9 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   const feeOf = (k, s) => COURSES[k].fee * (s === 'vip' ? SCH.vipFee : 1);
   const isSchool = s => s === 'gov' || s === 'vip';
   function appOf(uid) { const a = A.get.get(uid); return a && has(a.k) && !(a.st === 'ok' && now() - a.t > SCH.prin.letter) ? a : null; }
-  const prinInfo = uid => ({ n: P.n, on: P.uid && ctx.online && ctx.online.has(P.uid) ? 1 : 0, me: P.uid === uid && uid ? 1 : 0, end: P.uid ? P.since + SCH.prin.days * 864e5 : 0, need: SCH.prin.certs });
+  // who can be the Principal: two certificates, or a teacher who has come up to Primary 4
+  const fit = uid => Object.keys(get(uid).certs).filter(has).length >= SCH.prin.certs || !!ctx.teach && ctx.teach.classOf(uid) >= SCH.prin.teach, inspOf = () => P.iday === dayKey(now()) ? P.in : 0;
+  const prinInfo = uid => ({ n: P.n, on: P.uid && ctx.online && ctx.online.has(P.uid) ? 1 : 0, me: P.uid === uid && uid ? 1 : 0, end: P.uid ? P.since + SCH.prin.days * 864e5 : 0, need: SCH.prin.certs, can: fit(uid) ? 1 : 0, ...(P.uid === uid && uid ? { insp: inspOf(), of: SCH.prin.insp, ipay: SCH.prin.inspPay } : {}) });
   function me(C, d = get(C.user.id)) {
     const t = now(), D = dayKey(t); ctx.send(C, { t: 'schme', m: { c: d.c, sc: d.sc, n: d.n, ap: (a => a ? { k: a.k, s: a.s, st: a.st, why: SCH.why[a.why] || '', t: a.t, wait: a.st === 'no' ? Math.max(0, a.t + SCH.prin.again - t) : 0 } : null)(appOf(C.user.id)), pr: prinInfo(C.user.id), sum: sum(d), gov: SCH.gov, vip: SCH.vip, today: d.day === D ? 1 : 0, worked: d.wday === D ? 1 : 0, boost: SCH.boost, list: LIST,
       certs: Object.keys(d.certs).filter(has).map(id => { const n = d.work[id] || 0, L = level(n); return { id, s: d.cs[id] || '', up: Math.round(plus(d, id) * 100), t: d.certs[id], n, title: COURSES[id].titles[L], pay: payOf(id, n, SCH.ask), next: SCH.steps[L + 1] || 0 }; }) } }); }
@@ -68,7 +71,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
     list: A.wait.all(SCH.prin.list).filter(a => a.uid !== P.uid && has(a.k)).map(a => { const d = get(a.uid); return { u: a.uid, n: a.name, k: a.k, s: a.s, t: a.t, no: a.no, certs: Object.keys(d.certs).filter(has).length }; }) }); }
   const prinC = () => P.uid && ctx.online ? ctx.online.get(P.uid) : null;
   const refresh = () => { const C = prinC(); if (C && C.user) office(C); };
-  function vacate(why) { const old = P.uid; if (!old) return; P.rest = { [old]: now() }; Object.assign(P, { uid: 0, n: '', since: 0, seen: 0 }); keep(); log('school principal left', old, why); const C = ctx.online && ctx.online.get(old); if (C && C.user) { me(C); ctx.send(C, { t: 'note', m: '🏫 ' + why }); } }
+  function vacate(why) { const old = P.uid; if (!old) return; P.rest = { [old]: now() }; Object.assign(P, { uid: 0, n: '', since: 0, seen: 0 }); keep(); log('school principal left', old, why); if (ctx.badge) ctx.badge(old); const C = ctx.online && ctx.online.get(old); if (C && C.user) { me(C); ctx.send(C, { t: 'note', m: '🏫 ' + why }); } }
   function answer(a, ok, why, by) {
     setApp({ ...a, st: ok ? 'ok' : 'no', why: ok ? '' : why, no: ok ? 0 : a.no + 1, by, t: now() }); log('school answer', a.uid, a.k, a.s, ok ? 'yes' : 'no', by || 'board');
     const C = ctx.online && ctx.online.get(a.uid); if (C && C.user) { me(C); ctx.send(C, { t: 'schans', ok: ok ? 1 : 0, k: a.k, s: a.s, why: ok ? '' : SCH.why[why] || '', by: by ? P.n : '' }); }
@@ -105,9 +108,9 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       case 'seat': {
         if (P.uid === uid) return err('You are the Principal already.');
         if (P.uid) return err(`${P.n} is the Principal now. The seat opens again when the week is over.`);
-        if (Object.keys(d.certs).filter(has).length < SCH.prin.certs) return err(`A Principal needs ${SCH.prin.certs} certificates.`);
+        if (!fit(uid)) return err(`A Principal needs ${SCH.prin.certs} certificates, or must be a teacher of Primary 4 and above.`);
         if (P.rest[uid] && t - P.rest[uid] < SCH.prin.rest) return err('You just left the seat. Give another graduate one day first.');
-        Object.assign(P, { uid, n: C.user.name, since: t, seen: t, day: '', done: 0, no: 0 }); keep(); log('school principal', C.user.name);
+        Object.assign(P, { uid, n: C.user.name, since: t, seen: t, day: '', done: 0, no: 0 }); keep(); log('school principal', C.user.name); if (ctx.badge) ctx.badge(uid);
         if (ctx.broadcast) ctx.broadcast({ t: 'schprin', n: C.user.name }); if (ctx.online) for (const D of ctx.online.values()) { if (D.user) me(D); } else me(C, d);
         office(C); return ctx.ok(C, 'sch', 'You are the Principal of both schools for one week. Open the Principal app on your phone.');
       }
@@ -122,6 +125,19 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
         if (P.paid !== D) { P.paid = D; if (ctx.credit) ctx.credit(uid, SCH.prin.pay, 'principal pay', '🏫 Your Principal pay for today is in your bank.'); }
         keep(); return office(C);
       }
+      // the Principal looks at a class: the sum on the board, a book the teacher marked, the floor. What is said about the floor counts
+      // for the class: "well done" makes the children a bit happier, "clean it up" sends a nanny (server/src/teacher.js)
+      case 'insp': {
+        if (P.uid !== uid) return err('Only the Principal can inspect a class.'); if (!ctx.teach) return; if (inspOf() >= SCH.prin.insp) return err('You have inspected your two classes today. Come back tomorrow.');
+        const L = ctx.teach.classes().filter(q => q.uid !== uid), M = L.filter(q => q.uid !== P.last), q = M.length ? M[Math.floor(rnd() * M.length)] : ctx.teach.spare();
+        const Q = questions(Math.min(q.c, 6), 2, rnd).map(z => { const good = rnd() < .5; return { q: z.q, a: good ? z.o[z.a] : z.o[(z.a + 1 + Math.floor(rnd() * 2)) % 3], good }; });
+        C.insp = { t, u: q.uid, r: [-1, -1, -1], ok: [Q[0].good, Q[1].good, q.cl >= SCH.prin.clean] }; return ctx.send(C, { t: 'schinsp', no: inspOf() + 1, who: q.n, c: q.c, cl: q.cl, kids: q.kids, f: q.f, k: Math.floor(rnd() * 20), bd: { q: Q[0].q, a: Q[0].a }, bk: { q: Q[1].q, a: Q[1].a } }); }
+      case 'inspa': {   // 0 the board, 1 the book, 2 the floor: is it good? true or false
+        const I = C.insp; if (!I || P.uid !== uid || ![0, 1, 2].includes(m.i) || I.r[m.i] >= 0 || typeof m.v !== 'boolean') return; if (t - I.t > SCH.prin.inspOld || ctx.at && !ctx.at(C)) { C.insp = null; return err('You left the class. Start the visit again.'); }
+        I.r[m.i] = m.v === I.ok[m.i] ? 1 : 0; if (m.i === 2) I.v = m.v; const left = I.r.filter(x => x < 0).length; ctx.send(C, { t: 'schinspr', i: m.i, ok: I.r[m.i], left }); if (left) return;
+        C.insp = null; if (t - I.t < SCH.prin.inspMs) return err('That was too fast. Look at the class well.'); if (inspOf() >= SCH.prin.insp) return; if (P.iday !== D) { P.iday = D; P.in = 0; } P.in++; P.last = I.u; keep();
+        const right = I.r.filter(x => x === 1).length, pay = Math.round(SCH.prin.inspPay * (.4 + .2 * right)); if (I.u && I.r[2]) ctx.teach.seen(I.u, I.v, P.n); ctx.give(C, pay, 'principal inspection'); log('school inspection', C.user.name, I.u, right, pay); if (ctx.worked) ctx.worked(C, '');
+        ctx.send(C, { t: 'schinspd', pay, right, n: P.in, of: SCH.prin.insp, good: I.v ? 1 : 0, sure: I.r[2] }); return me(C, d); }
       case 'quit': if (!d.c) return; d.c = ''; d.sc = ''; d.n = 0; C.sch = null; put(uid, d); me(C, d); return ctx.ok(C, 'sch', 'You left the course.');
       case 'class':
         if (!has(d.c)) return err('Join a course at the registrar first.');
@@ -140,7 +156,7 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       case 'ans': { const s = C.sch; if (!s || s.i < 0 || !Number.isInteger(m.o) || m.o < 0 || m.o > 2 || m.i !== s.i + 1) return;
         const ok = s.o[m.o] === 1, q = COURSES[s.k].q[s.qs[s.i]]; if (ok) s.right++; ctx.send(C, { t: 'schr', ok: ok ? 1 : 0, right: q[1] });
         s.i++; if (s.i < SCH.ask) return ask(C); return finish(C, d); }
-      case 'up': C.sch = null;
+      case 'up': C.sch = null; C.insp = null;
     }
   }
   const rank = (uid, k) => { const d = get(uid); return d.certs[k] ? level(d.work[k] || 0) : -1; };
