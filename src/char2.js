@@ -125,13 +125,13 @@ export function footOffset(root, D, clip) {
 export const outfitChar = i => (i >= 0 && i < 36 ? i.toString(36) : '-');
 // the outfits whose clothes are in this file (some files leave out what that person never wears)
 const outfitsIn = root => { let s = ''; root.traverse(o => { const m = /^o([0-9a-z])~/.exec(o.name); if (m && !s.includes(m[1])) s += m[1]; }); return s; };
-export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(+i)) || !!lateFit(root, i); };
+export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(baseFit(root, i))) || !!lateFit(root, i); };
 
 // clothes that come in a file of their own (assets/wear), fetched the first time somebody puts them on, so nobody downloads clothes
 // they never see. list: { person: [{ id, name, sw, file }] }, they come after the ones in the person's own file. load(file) -> gltf
 export const WEAR = { list: {}, load: null, look: null, in: new Map() };
 const lateFit = (root, i) => { const o = root.userData.outfits && root.userData.outfits[+i]; return o && o.file ? o : null; };
-export function moreOutfits(tpl, id) { const L = WEAR.list[id], u = tpl.userData; if (!L || !u.outfits || u.outfits.some(o => o.file)) return 0; u.outfits.push(...L.map(o => ({ ...o }))); return L.length; }
+export function moreOutfits(tpl, id) { const L = WEAR.list[id], u = tpl.userData; if (!L || !u.outfits || u.outfits.some(o => o.file || o.as)) return 0; u.outfits.push(...L.map(o => ({ ...o }))); return L.length; }
 const WEAR_IN = WEAR.in;   // file -> its parts, ready (shared by every copy of her)
 async function wearParts(root, o) {
   if (WEAR_IN.has(o.file)) return WEAR_IN.get(o.file);
@@ -157,7 +157,36 @@ export async function addOutfit(root, i) {
   root.traverse(q => { const m = /^hair~([0-9a-z]*)~/.exec(q.name); if (m && W.noHair && !m[1].includes(s)) q.name = 'hair~' + m[1] + s + '~' + q.name.slice(m[0].length); });
   return true;
 }
+// a work uniform: clothes the person already has (as: which ones), in the uniform's colours and with a name tag on the chest. It has a
+// number of its own, so it is saved, sent to other players and hung in the wardrobe like any other outfit. (wear.json: as, uni)
+const UNI = {
+  staff: { cloth: 0x7a1f34, parts: { pshirt: 0x7a1f34, pcollar: 0x5c1426, collar: 0x5c1426, placket: 0x5c1426, btn: 0xc9a24a, ptrousers: 0x1d1c20, pskirt: 0x1d1c20, pbelt: 0x111013, buckle: 0xc9a24a, belt: 0x111013 }, hide: /~(beret|flash|star|tagp)/, tag: 'pshirt', at: [.43, .085] },
+  desk: { cloth: 0x7a1f34, parts: { jacket: 0x7a1f34, blazer: 0x7a1f34, lapels: 0x66182b, flapL: 0x66182b, flapR: 0x66182b, tie: 0xc9a24a, btn: 0xc9a24a, button: 0xc9a24a, trousers: 0x1d1c20, pencil: 0x1d1c20, blouse: 0xf6efe2 }, tag: /jacket|blazer/, at: [.395, .085], atM: [.385, .152] } };
+const uniOf = (root, i) => { const o = root.userData.outfits && root.userData.outfits[+i]; return o && o.as ? o : null; };
+export const baseFit = (root, i) => { const o = uniOf(root, i); return o ? root.userData.outfits.findIndex(q => o.as.includes(q.id)) : +i; };
+const PLAIN = new WeakMap(), TINT = new Map(), partOf = o => { const m = /_o[0-9a-z]~([A-Za-z]\w*?)_\d+$/.exec((o.material && o.material.name) || ''); return m ? m[1] : ''; };
+function tinted(m, c) { const k = m.uuid + c; let q = TINT.get(k); if (q) return q; q = m.clone(); q.name = m.name; q.onBeforeCompile = m.onBeforeCompile; q.customProgramCacheKey = m.customProgramCacheKey; if (q.emissive && m.emissive.equals(m.color)) q.emissive.set(c); q.color.set(c); if (/trousers|skirt|pbelt|~belt|buckle/.test(q.name)) { q.polygonOffset = true; q.polygonOffsetFactor = -3; q.polygonOffsetUnits = /buckle/.test(q.name) ? -1800 : /belt/.test(q.name) ? -1200 : -600; }   // (the shirt tucked in does not peep out over the waist)
+  TINT.set(k, q); if (WEAR.look) WEAR.look([q]); return q; }
+let TAGM = null; function tagMat() { if (TAGM) return TAGM; const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#d9b45a'; x.fillRect(0, 0, 256, 96); x.strokeStyle = '#5c4310'; x.lineWidth = 6; x.strokeRect(5, 5, 246, 86); x.fillStyle = '#2a1a08'; x.textAlign = 'center'; x.font = 'bold 44px sans-serif'; x.fillText('HOTEL', 128, 50); x.font = 'bold 24px sans-serif'; x.fillText('STAFF', 128, 78);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; TAGM = new THREE.MeshStandardMaterial({ map: t, roughness: .6, metalness: 0, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0 }); TAGM.name = 'uniform_tag'; if (WEAR.look) WEAR.look([TAGM]); return TAGM; }
+// the little gold plate lies on the cloth over the heart and moves with it: every corner is tied to the bones of the nearest point of the cloth
+function tagOn(root, cloth, pu, ps) {
+  const g = cloth.geometry, P = g.attributes.position, N = g.attributes.normal, I = g.attributes.skinIndex, W = g.attributes.skinWeight, S = cloth.skeleton; if (!I || !N) return;
+  const bi = re => S.bones.findIndex(b => re.test(b.name)), at = k => new THREE.Vector3().setFromMatrixPosition(S.boneInverses[k].clone().invert()).applyMatrix4(cloth.bindMatrix.clone().invert()), h = bi(/Hips$/), t = bi(/Head$/), l = bi(/LeftArm$/), r = bi(/RightArm$/); if (h < 0 || t < 0 || l < 0 || r < 0) return;
+  const hip = at(h), head = at(t), u = .62 / hip.distanceTo(head), up = head.clone().sub(hip).normalize(), side = at(l).sub(at(r)); side.addScaledVector(up, -side.dot(up)).normalize(); const fw = side.clone().cross(up).normalize(), m = 1 / u;
+  const spot = hip.clone().addScaledVector(up, pu * m).addScaledVector(side, ps * m), v = new THREE.Vector3(), find = p => { let b = -1, bd = 1e9; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).sub(p); const f = v.dot(fw) * u; if (f < .02) continue; const d = Math.hypot(v.dot(up), v.dot(side)) * u - f * .25; if (d < bd) { bd = d; b = i; } } return b; };
+  const c = find(spot); if (c < 0) return; const n = new THREE.Vector3().fromBufferAttribute(N, c).normalize(), o = new THREE.Vector3().fromBufferAttribute(P, c).addScaledVector(n, .007 * m), x = side.clone().addScaledVector(n, -side.dot(n)).normalize(), y = n.clone().cross(x).normalize();
+  const pos = [], nor = [], uv = [], si = [], sw = []; for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { v.copy(o).addScaledVector(x, a * .034 * m).addScaledVector(y, b * .013 * m); pos.push(v.x, v.y, v.z); nor.push(n.x, n.y, n.z); uv.push((a + 1) / 2, (b + 1) / 2); si.push(I.getX(c), I.getY(c), I.getZ(c), I.getW(c)); sw.push(W.getX(c), W.getY(c), W.getZ(c), W.getW(c)); }
+  const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); q.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); q.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); q.setIndex([0, 1, 2, 0, 2, 3]); q.userData.worn = 1;
+  const k = new THREE.SkinnedMesh(q, tagMat()); k.name = 'unitag'; k.userData.worn = 1; k.position.copy(cloth.position); k.quaternion.copy(cloth.quaternion); k.scale.copy(cloth.scale); k.frustumCulled = false; k.receiveShadow = true; k.layers.mask = cloth.layers.mask; k.bindMode = cloth.bindMode; k.bind(S, cloth.bindMatrix); cloth.parent.add(k); k.updateMatrixWorld(true);
+}
+function uniformOff(root) { const gone = []; root.traverse(o => { if (o.name === 'unitag') gone.push(o); else if (o.isMesh && PLAIN.has(o)) { o.material = PLAIN.get(o); PLAIN.delete(o); } }); for (const o of gone) { o.geometry.dispose(); o.removeFromParent(); } }
+function uniformOn(root, i) { const U = UNI[uniOf(root, i).uni], s = outfitChar(baseFit(root, i)); let cloth = null; if (!U) return;
+  root.traverse(o => { if (U.hide && o.name.startsWith('o' + s + '~') && U.hide.test(o.name)) o.visible = false; if (U.hide && o.name.startsWith('hair~') && !o.userData.hairOff) o.visible = true;   // (no beret: the hair shows)
+    if (!o.isMesh || !(o.material && (o.material.name || '').includes('_o' + s + '~'))) return; const p = partOf(o), c = U.parts[p]; if (c !== undefined) { PLAIN.set(o, o.material); o.material = tinted(o.material.toneOf || o.material, c); } if (!cloth && o.isSkinnedMesh && (U.tag.test ? U.tag.test(p) : U.tag === p)) cloth = o; });
+  if (cloth) try { tagOn(root, cloth, ...(U.atM && partOf(cloth) === 'jacket' ? U.atM : U.at)); } catch (e) { console.warn('name tag', e); } }
 export function setOutfit(root, i) {
+  uniformOff(root); if (uniOf(root, i)) { const b = baseFit(root, i); if (b >= 0 && outfitsIn(root).includes(outfitChar(b))) { const r = setOutfit(root, b); root.userData.wantFit = +i; root.userData.outfitChar = outfitChar(+i); root.userData.outfitAs = UNI[uniOf(root, i).uni].hide ? '-' : outfitChar(b); uniformOn(root, i); return r; } i = 0; } root.userData.outfitAs = null;
   const have = outfitsIn(root); let go = null; root.userData.wantFit = +i;
   if (+i >= 0 && lateFit(root, i) && !have.includes(outfitChar(+i)) && WEAR.load) {   // it is on its way: she keeps on what she wears until it comes
     const w = +i; go = addOutfit(root, w).then(ok => { if (ok && root.userData.wantFit === w) setOutfit(root, w); return ok; }).catch(e => { console.warn('clothes', e); return false; }); root.userData.fitJob = null; Object.defineProperty(root.userData, 'fitJob', { value: go, enumerable: false, configurable: true, writable: true });

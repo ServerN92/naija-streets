@@ -27,12 +27,12 @@ export const BRANCHES = [
   .map(([name, x, z, ry, gap], i) => ({ i, name, x, z, ry, gap, brand: BRANDS[name.split(' ')[0].toLowerCase()], bank: name.split(' · ')[0], area: name.split(' · ')[1], door: null }));
 
 /* ---------------- what the Bank Job app looks like: one thing to do on top, then big tiles with one short line each ---------------- */
-const IC = {
+export const IC = {
   walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M12.5 8 10 13l3.5 2.5V21M10 13l-2.5 8M12.5 8l3.5 3h3M12.5 8 8.5 9.5 7 12.5"/>', cap: '<path d="M12 4.5 22 9l-10 4.5L2 9z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v5.5"/>',
   tie: '<path d="M8 3h8l-2.5 4h-3zM10.5 7 8.5 17l3.5 4 3.5-4-2-10"/>', stairs: '<path d="M3 20h5v-5h5v-5h5V5h3"/>', team: '<circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.4-4 2.8-6 6.2-6s5.8 2 6.2 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.5c2 .8 3 2.6 3.2 5.5"/>',
   bank: '<path d="M4 10v9M9.3 10v9M14.7 10v9M20 10v9M2.5 20.5h19M3 9 12 3.5 21 9z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2M12 17v.1"/>', warn: '<path d="M12 4 2.5 20h19zM12 10v4.500M12 17.3v.1"/>',
   ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', go: '<path d="m9 5 7 7-7 7"/>', crown: '<path d="M3.5 18h17L22 7l-5.5 4L12 4.5 7.5 11 2 7z"/>', plus: '<path d="M12 5v14M5 12h14"/>', up: '<path d="M12 17V5M6.5 10.5 12 5l5.5 5.500M4 20h16"/>', mail: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.500L20.5 7"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>' };
-const CSS = `.bk{--ac:#14508f;--bg:#eef1f5;--cd:#fff;--ink:#17202c;--so:#566273;--ln:#e3e7ed;--ok:#12734a;--okb:#e3f3ea;--wa:#8f4a00;--wab:#fff3df;--tl:#e8eff7;background:var(--bg)!important;color:var(--ink)!important}
+export const CSS = `.bk{--ac:#14508f;--bg:#eef1f5;--cd:#fff;--ink:#17202c;--so:#566273;--ln:#e3e7ed;--ok:#12734a;--okb:#e3f3ea;--wa:#8f4a00;--wab:#fff3df;--tl:#e8eff7;background:var(--bg)!important;color:var(--ink)!important}
 .bk{--bg:#f3f1ec;--tl:color-mix(in srgb,var(--ac) 11%,#fff)}
 .bk button+.g{margin-top:2.6cqw}.bk .iph-nav h1{color:var(--ink)!important}.bk .iph-back{color:var(--ac)!important}.bk p,.bk h2,.bk h3{margin:0}.bk svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk .c{background:var(--cd);border-radius:4.6cqw;padding:4.4cqw;margin:0 0 3.4cqw}.bk h2{font-size:max(15px,4.7cqw);font-weight:700;line-height:1.2}.bk .s{font-size:max(12.5px,3.7cqw);color:var(--so);line-height:1.35}.bk .iph-body>.s{margin:.4cqw 1cqw 3.2cqw}.bk h3{font-size:max(13px,4cqw);font-weight:700;margin:5cqw 1cqw 2.2cqw}

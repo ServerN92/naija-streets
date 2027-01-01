@@ -30,7 +30,7 @@ export function createHair(A) {
   }
   const fileFor = (s, pid) => (H.J.caps && H.J.caps[s.id] && H.J.caps[s.id][pid] ? `hair_${s.id}_${pid}` : s.fits && s.fits[pid] ? `hair_${s.id}` : null);
   // the person's own hair groups (and a man's cut) on or off
-  function own(root, on, scalpOff) { const s = root.userData.outfitChar || '-';   // a woman's dark scalp cap stays under a style (it hides the skin between the strands); a man's cut goes
+  function own(root, on, scalpOff) { const s = root.userData.outfitAs || root.userData.outfitChar || '-';   // a woman's dark scalp cap stays under a style (it hides the skin between the strands); a man's cut goes
     root.traverse(o => { let m; if ((m = /^hair~([0-9a-z]*)~/.exec(o.name)) && !o.userData.hairx) { o.userData.hairOff = !on; o.visible = on && !m[1].includes(s); } else if (/^scalp/.test(o.name)) o.visible = on || !scalpOff; }); }
   function clear(root) { const gone = []; root.traverse(o => { if (o.userData.hairx) gone.push(o); }); for (const o of gone) o.parent.remove(o);
     let un = false; root.traverse(o => { if (o.userData.bareMat) { o.material = o.userData.bareMat; o.userData.bareMat = null; un = true; } }); if (un && A.skin) A.skin(root, null); }
@@ -87,7 +87,7 @@ export function createHair(A) {
     const mesh = new THREE.SkinnedMesh(geo, d.mat); mesh.name = `hair~${hairList}~x`; mesh.userData.hairx = 1; mesh.frustumCulled = false; mesh.castShadow = true; mesh.receiveShadow = true; mesh.layers.mask = body.layers.mask;
     body.parent.add(mesh); mesh.bind(body.skeleton, new THREE.Matrix4());   // the hair is in the person's own rest frame (metres), the frame the skin's bind matrices expect; the body itself is quantized and carries its own bind
     if (long && A.shaped) A.shaped(root, mesh, body);   // (long hair lies on her back: it follows her size)
-    mesh.visible = !(hairList && root.userData.outfitChar && hairList.includes(root.userData.outfitChar));
+    mesh.visible = !(hairList && root.userData.outfitChar && hairList.includes(root.userData.outfitAs || root.userData.outfitChar));
     return mesh;
   }
   // put a style on a person's body (root: the cloned person; pid: who they are). style null: their own hair back
