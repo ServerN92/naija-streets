@@ -13,73 +13,74 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=4c571b3660';
-import * as C2 from './char2.js?v=4c571b3660';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=4c571b3660';
-import { createPhone } from './phone.js?v=4c571b3660';
-import { createGuide } from './guide.js?v=4c571b3660'; import * as PIN from './pins.js?v=4c571b3660'; import { createWayLine, createTurnChip } from './wayline.js?v=4c571b3660'; import { taxiLight } from './taxilight.js?v=4c571b3660';
+import * as CLOCK from './clock.js?v=9a47a0feae';
+import * as C2 from './char2.js?v=9a47a0feae';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=9a47a0feae';
+import { createPhone } from './phone.js?v=9a47a0feae';
+import { createGuide } from './guide.js?v=9a47a0feae'; import * as PIN from './pins.js?v=9a47a0feae'; import { createWayLine, createTurnChip } from './wayline.js?v=9a47a0feae'; import { taxiLight } from './taxilight.js?v=9a47a0feae';
 import { createSound } from './sound.js?v=4c571b3660';
-import { createFootball } from './football.js?v=4c571b3660';
-import { createHair } from './hair.js?v=4c571b3660';
-import { createFaces } from './face.js?v=4c571b3660';
-import { createHome } from './home.js?v=4c571b3660';
-import * as INTERIOR from './interior.js?v=4c571b3660';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=4c571b3660'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=4c571b3660'; import * as FMC from './faceme.js?v=4c571b3660'; import { createOutside } from './outside.js?v=4c571b3660';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=4c571b3660';
-import { STAND, createDealer } from './dealer.js?v=4c571b3660';
-import { createMega } from './mega.js?v=4c571b3660';
-import { createFans } from './fans.js?v=4c571b3660';
-import { createGrad, drawCap } from './grad.js?v=4c571b3660';
-import { createTidy } from './tidy.js?v=4c571b3660'; import { createPets, petClean } from './pets.js?v=4c571b3660'; import { createPetBody } from './petbody.js?v=4c571b3660'; import * as PETWR from './petwear.js?v=4c571b3660'; import { createServicesApp } from './services.js?v=4c571b3660'; import { createCraftApp } from './craft.js?v=4c571b3660';
-import * as BKX from './bankjob.js?v=4c571b3660'; import * as HJX from './hoteljob.js?v=4c571b3660'; import * as SJX from './storejob.js?v=4c571b3660'; import * as FCSX from './faces.js?v=4c571b3660'; import * as BNX from './bouncer.js?v=4c571b3660'; import * as BKY from './bankyard.js?v=4c571b3660'; import * as DCODE from './dresscode.js?v=4c571b3660'; import * as LIFTB from './liftui.js?v=4c571b3660'; import * as RESTOX from './resto.js?v=4c571b3660'; import { createRestoSale } from './restosale.js?v=4c571b3660'; import { createChatRoom } from './chatroom.js?v=4c571b3660'; import { createPeople } from './people.js?v=4c571b3660'; import { createTalk } from './talk.js?v=4c571b3660'; import { createLiveMap } from './livemap.js?v=4c571b3660'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=4c571b3660';
-import * as GDX from './guardjob.js?v=4c571b3660';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=4c571b3660';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=4c571b3660';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=4c571b3660';
-import * as SHOEB from './shoes.js?v=4c571b3660'; import * as NAILS from './nails.js?v=4c571b3660'; import * as LOOKB from './looks.js?v=4c571b3660'; import { createDress } from './dress.js?v=4c571b3660';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=4c571b3660';
-import { createTailor } from './tailor.js?v=4c571b3660';
-import * as BATHX from './bath.js?v=4c571b3660';
+import { createFootball } from './football.js?v=9a47a0feae';
+import { createHair } from './hair.js?v=9a47a0feae';
+import { createFaces } from './face.js?v=9a47a0feae';
+import { createHome } from './home.js?v=9a47a0feae';
+import * as INTERIOR from './interior.js?v=9a47a0feae';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=9a47a0feae'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=9a47a0feae'; import * as FMC from './faceme.js?v=9a47a0feae'; import { createOutside } from './outside.js?v=9a47a0feae';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=9a47a0feae';
+import { STAND, createDealer } from './dealer.js?v=9a47a0feae';
+import { createMega } from './mega.js?v=9a47a0feae';
+import { createFans } from './fans.js?v=9a47a0feae';
+import { createGrad, drawCap } from './grad.js?v=9a47a0feae';
+import { createTidy } from './tidy.js?v=9a47a0feae'; import { createPets, petClean } from './pets.js?v=9a47a0feae'; import { createPetBody } from './petbody.js?v=9a47a0feae'; import * as PETWR from './petwear.js?v=9a47a0feae'; import { createServicesApp } from './services.js?v=9a47a0feae'; import { createCraftApp } from './craft.js?v=9a47a0feae';
+import { HOSPITALS, BEDS as HSP_BEDS, tallAt as hspTall, createHospital } from './hospital.js?v=9a47a0feae'; import * as HSX from './hospjob.js?v=9a47a0feae';
+import * as BKX from './bankjob.js?v=9a47a0feae'; import * as HJX from './hoteljob.js?v=9a47a0feae'; import * as SJX from './storejob.js?v=9a47a0feae'; import * as FCSX from './faces.js?v=9a47a0feae'; import * as BNX from './bouncer.js?v=9a47a0feae'; import * as BKY from './bankyard.js?v=9a47a0feae'; import * as DCODE from './dresscode.js?v=9a47a0feae'; import * as LIFTB from './liftui.js?v=9a47a0feae'; import * as RESTOX from './resto.js?v=9a47a0feae'; import { createRestoSale } from './restosale.js?v=9a47a0feae'; import { createChatRoom } from './chatroom.js?v=9a47a0feae'; import { createPeople } from './people.js?v=9a47a0feae'; import { createTalk } from './talk.js?v=9a47a0feae'; import { createLiveMap } from './livemap.js?v=9a47a0feae'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=9a47a0feae';
+import * as GDX from './guardjob.js?v=9a47a0feae';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=9a47a0feae';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=9a47a0feae';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=9a47a0feae';
+import * as SHOEB from './shoes.js?v=9a47a0feae'; import * as NAILS from './nails.js?v=9a47a0feae'; import * as LOOKB from './looks.js?v=9a47a0feae'; import { createDress } from './dress.js?v=9a47a0feae';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=9a47a0feae';
+import { createTailor } from './tailor.js?v=9a47a0feae';
+import * as BATHX from './bath.js?v=9a47a0feae';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=4c571b3660';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=4c571b3660';
-import { createWorkRooms } from './work.js?v=4c571b3660';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=4c571b3660';
-import * as TCHX from './teach.js?v=4c571b3660';
-import { createHomeRooms } from './homes.js?v=4c571b3660';
-import { createLounge, LOUNGE } from './lounge.js?v=4c571b3660';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=4c571b3660';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=4c571b3660';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=4c571b3660';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=4c571b3660';
-import { createDance } from './dance.js?v=4c571b3660';
-import { createSecret } from './secret.js?v=4c571b3660';
-import { createSeller } from './seller.js?v=4c571b3660';
-import { createBag } from './bag.js?v=4c571b3660';
-import { createSkate } from './skatesport.js?v=4c571b3660';
-import { createFarm } from './farm.js?v=4c571b3660';
-import { createCrops } from './farmcrops.js?v=4c571b3660'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=4c571b3660'; import { createFarmBody } from './farmbody.js?v=4c571b3660';
-import { createAnimals } from './animals.js?v=4c571b3660';
-import { createNature } from './nature.js?v=4c571b3660';
-import { createBusiness } from './business.js?v=4c571b3660';
-import { createOnline } from './online.js?v=4c571b3660';
-import { createPolice } from './police.js?v=4c571b3660';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=4c571b3660';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=4c571b3660';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=4c571b3660';
-import { createHomeLife } from './homelife.js?v=4c571b3660';
-import { createShisha } from './shisha.js?v=4c571b3660';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=4c571b3660';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=9a47a0feae';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=9a47a0feae';
+import { createWorkRooms } from './work.js?v=9a47a0feae';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=9a47a0feae';
+import * as TCHX from './teach.js?v=9a47a0feae';
+import { createHomeRooms } from './homes.js?v=9a47a0feae';
+import { createLounge, LOUNGE } from './lounge.js?v=9a47a0feae';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=9a47a0feae';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=9a47a0feae';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=9a47a0feae';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=9a47a0feae';
+import { createDance } from './dance.js?v=9a47a0feae';
+import { createSecret } from './secret.js?v=9a47a0feae';
+import { createSeller } from './seller.js?v=9a47a0feae';
+import { createBag } from './bag.js?v=9a47a0feae';
+import { createSkate } from './skatesport.js?v=9a47a0feae';
+import { createFarm } from './farm.js?v=9a47a0feae';
+import { createCrops } from './farmcrops.js?v=9a47a0feae'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=9a47a0feae'; import { createFarmBody } from './farmbody.js?v=9a47a0feae';
+import { createAnimals } from './animals.js?v=9a47a0feae';
+import { createNature } from './nature.js?v=9a47a0feae';
+import { createBusiness } from './business.js?v=9a47a0feae';
+import { createOnline } from './online.js?v=9a47a0feae';
+import { createPolice } from './police.js?v=9a47a0feae';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=9a47a0feae';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=9a47a0feae';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=9a47a0feae';
+import { createHomeLife } from './homelife.js?v=9a47a0feae';
+import { createShisha } from './shisha.js?v=9a47a0feae';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=9a47a0feae';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=4c571b3660';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=4c571b3660';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=4c571b3660';   // the twenty places a new player can start from
-const BUILD='4c571b3660';
-import { createWetBridge } from './wet.js?v=4c571b3660';
-import { createSpeedFx } from './speedfx.js?v=4c571b3660';
-import { createJets } from './jets.js?v=4c571b3660';
+import * as SUITEX from './suiteshop.js?v=9a47a0feae';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=9a47a0feae';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=9a47a0feae';   // the twenty places a new player can start from
+const BUILD='9a47a0feae';
+import { createWetBridge } from './wet.js?v=9a47a0feae';
+import { createSpeedFx } from './speedfx.js?v=9a47a0feae';
+import { createJets } from './jets.js?v=9a47a0feae';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -130,7 +131,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=4c571b3660',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=9a47a0feae',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4035,7 +4036,7 @@ function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','
   if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
 function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   // stand still for a while and you take out your phone (moves arrive with the people files)
-  if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)||(STOJ.J&&STOJ.J.W.on)))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
+  if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)||(STOJ.J&&STOJ.J.W.on)||(HSP.J&&HSP.J.W.on)))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
   // (the new people's walks slow right down instead of mixing with standing)
   else { hero.still=0; hero.fid=null; const wb=hero.look&&hero.look.wv?Math.min(WALK_V,.6):WALK_V; if(speed<=WALK_V){ const k=Math.min(1,speed/wb); ti=1-k; tw=k; } else if(CARRY.p) tw=1; else { const k=clamp((speed-WALK_V)/(RUN_V-WALK_V),0,1); tw=1-k; tr=k; } }
   const s=1-Math.exp(-10*dt), w=hero.w; w.idle+=(ti-w.idle)*s; w.walk+=(tw-w.walk)*s; w.run+=(tr-w.run)*s;
@@ -8572,6 +8573,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
   setDest:pl=>{ mapView.setDest(pl.x,pl.z,pl); if(!PHONE.open) toast(`Your map don show the way to ${pl.name}.`,2.6); },
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
+  hospitaljob:T=>HSP.J.view(T), hospitaljobAsk:()=>hspSend({a:'info'}),
   cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), teachjob:T=>TCH.J.view(T), teachAsk:()=>tchSend({a:'info'}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), hoteljob:T=>HTL.J.view(T), hoteljobAsk:()=>htlSend({a:'info'}), storejob:T=>STOJ.J.view(T), storejobAsk:()=>stoSend({a:'info'}), bouncerjob:T=>BNC.J.view(T), bouncerjobAsk:()=>bncSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   guardjob:T=>GRD.J.view(T), guardjobAsk:()=>grdSend({a:'info'}),
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
@@ -14009,6 +14011,7 @@ const GUIDE={scene:null,key:'',path:[],t:0,re:0,
 for(const o of [GUIDE.ring,GUIDE.arrow,GUIDE.lab]) o.layers.enableAll(); GUIDE.lab.material.depthTest=false; GUIDE.lab.renderOrder=5;
 function guideTarget(){ if(mode!=='interior'||!ROOM||!ROOM.marks) return null; const R=ROOM, M=R.marks, mine=STAY&&STAY.h===H.cur, wk=hotelGuide(); if(wk!==undefined) return wk;
   { const sg=STOJ.F.guide(); if(sg!==undefined) return sg; }
+  if(HSP.R===R) return hspGuide();
   if(R.name==='int_hotel_lobby'||R.name==='int_eko_lobby') return mine?{m:M.lift,txt:`LIFT TO FLOOR ${stayTier().f}`}:{m:M.desk,txt:'RECEPTION · BOOK A ROOM'};
   if(/^hot_corr/.test(R.name)){ if(mine&&stayTier().f===H.floor&&M['door_'+STAY.n]) return {m:M['door_'+STAY.n],txt:`ROOM ${roomNo(H.floor,STAY.n)} · YOUR ROOM`}; return {m:M.lift,txt:mine?`LIFT TO FLOOR ${stayTier().f}`:'LIFT TO THE LOBBY'}; }
   return null; }
@@ -14497,11 +14500,12 @@ const noShift=()=>!!HUS.shl&&HUS.shl.n<=0&&HUS.shl.d===new Date().toDateString()
    src/hoteljob.js and src/bouncer.js have the posts, the work and the apps; the servers' files of the same names keep shifts and pay.
    Here: the staff and the guests who walk through the lobby, what the places in the hotel say to a worker, and the gate at night. */
 const STOJ={J:null,F:null}, stoSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'sto',...o}); };   // the furniture store: src/storejob.js
-const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='store'?STOJ.J:id==='hotel'?HTL.J:id==='bouncer'?BNC.J:id==='guard'?GRD.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); };
+const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='store'?STOJ.J:id==='hotel'?HTL.J:id==='bouncer'?BNC.J:id==='guard'?GRD.J:id==='hospital'?HSP.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); };
 const GRD={J:null,at:[],door:null,kT:-99,qT:-99}, grdSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'grd',...o}); };   // the security officer (see below)
+const HSP={J:null,R:null,i:0,t:0,sites:[],rooms:{},kit:null,prop:null}, hspSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'hsp',...o}); };   // the hospitals: everything else is in one block, further down
 const jobPos=()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player, hotelCur=()=>{ const h=HOTELS[H.cur]; return mode==='interior'&&h&&ROOM&&typeof ROOM.label==='string'&&ROOM.label.startsWith(h.name)?h:null; };
 // one work at a time: taking this one leaves the bank, the hotel or the club you worked for
-function jobOnly(id){ if(id!=='store'&&STOJ.J.me&&STOJ.J.me.on) stoSend({a:'quit'}); if(id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(id!=='hotel'&&HTL.J.me&&HTL.J.me.on) htlSend({a:'quit'}); if(id!=='bouncer'&&BNC.J.me&&BNC.J.me.on) bncSend({a:'quit'}); if(id!=='teacher'&&tchIn()) tchSend({a:'quit'}); }
+function jobOnly(id){ if(id!=='store'&&STOJ.J.me&&STOJ.J.me.on) stoSend({a:'quit'}); if(id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(id!=='hotel'&&HTL.J.me&&HTL.J.me.on) htlSend({a:'quit'}); if(id!=='bouncer'&&BNC.J.me&&BNC.J.me.on) bncSend({a:'quit'}); if(id!=='teacher'&&tchIn()) tchSend({a:'quit'}); if(id!=='hospital'&&HSP.J&&HSP.J.me&&HSP.J.me.on) hspSend({a:'quit'}); }
 function jobTake(id){ if(LIFE.job!==id){ LIFE.job=id; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } jobOnly(id); }
 const jobWay=p=>{ closePhone(); if(!p) return; if(mode==='interior'&&hotelCur()&&hotelCur().name===p.name) return toast('You are in your hotel. Go to the staff board in the lobby.',3); mapView.setDest(p.x,p.z,{name:p.name,x:p.x,z:p.z,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); };
 const jobAct=(id,who,c,e)=>({naira,pos:jobPos,toast,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },way:jobWay,beep:()=>phoneBeep(1250,.05,.1),ui:{CSS:BKX.CSS,IC:BKX.IC},changed:()=>{ if(PH){ PH.event(id); PH.event('hustle'); } },
@@ -14517,9 +14521,10 @@ function hotelKit(){ const J=HTL.J, me=J&&J.me, id=WARD.cur; if(!hero||!hero.cOb
   if(GRD.J.W.on||WKIT.on&&WKIT.on.k==='guard') return;   // (guardKit looks after that uniform)
   if(me&&me.on){ const add=['hotel',...(me.p>=4?['hoteldesk']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('hoteldesk')&&me.p>=4?'👔 Your front desk suit is in your wardrobe.':'👔 Your hotel uniform is in your wardrobe. You wear it at work.',4.5); } }
   const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
-  const gate=!!(BNC.J&&BNC.J.W.on), inn=!!(J&&J.W.on&&mode==='interior');   // (the club lends its bouncers a black suit for the night: it is not theirs, so it is not in the wardrobe)
-  if(gate||inn){ const i=fitsOf(C,gate?['suit','office']:[me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0}; wearFit(i,true); keep(); } }
-  else if(WKIT.on&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&(w.g?/^(suit|office)$/:/^(hotel|store)/).test(o.id)) wearFit(w.i,true); } }
+  if(BNC.J&&BNC.J.me&&BNC.J.me.on&&!LIFE.own.includes('bouncer')&&outs.some(o=>o.id==='bouncer')){ LIFE.own.push('bouncer'); lifeSave(true); toast('🕶️ Your bouncer suit is in your wardrobe. You wear it at work, and outside too if you like.',4.5); }
+  const gate=!!(BNC.J&&BNC.J.W.on), inn=!!(J&&J.W.on&&mode==='interior');   // (the club's own black suit with the gold plate: it goes into the wardrobe like the others)
+  if(gate||inn){ const i=fitsOf(C,gate?['bouncer','suit','office']:[me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0}; wearFit(i,true); keep(); } }
+  else if(WKIT.on&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&(w.g?/^(bouncer|suit|office)$/:/^(hotel|store|nurse|doctor)/).test(o.id)) wearFit(w.i,true); } }
 // the dirt of a worker's shift (src/tidy.js does the sweeping and the mopping)
 function hotelDirt(){ const J=HTL.J, W=J&&J.W; if(!W||!W.on||mode!=='interior'||!J.atWork()) return null; const lob=ROOM.name==='int_hotel_lobby', q=HTL.room, at=q&&q.R===ROOM&&q.i===W.i&&W.k==='rooms'?'room':lob?0:/^hot_corr/.test(ROOM.name)?H.floor:-1, n=at===-1?0:J.dirt(at); return n?{key:`hotel:${W.n}:${W.i}`,R:ROOM,mode:'hotel',n,ok:lob?(x,z)=>z<7.4&&x<11.4:null}:null; }
 async function hotelWorkRoom(f,n){ if(busy) return; const b=Object.keys(HOTEL_KINDS).find(k=>HOTEL_KINDS[k].f===f&&n>=HOTEL_KINDS[k].d[0]&&n<=HOTEL_KINDS[k].d[1])||'std', L=hotLook(H.cur), v=n%3, R=await hotGet(`${b}_${L}_${v}`,k=>k.room(b,L,v,hotNight()),'Opening the door…'); if(!R) return;
@@ -14578,7 +14583,7 @@ const hotelFront=act=>()=>{ if(!hotelDeskWork()) return act(); const b=ROOM.hote
 // a room was really paid for: the managers of this hotel hear of it
 const hotelBooked=(h,price)=>{ const i=HJX.NAMES.indexOf(HOTELS[h].name); if(i>=0&&price>0) setTimeout(()=>htlSend({a:'book',h:i}),2500); };
 function jobMsg(m){ const J=m.t.startsWith('bnc')||m.w==='bnc'?BNC.J:HTL.J, was=J.me; J.on(m); if(m.t==='htlpaid') JOBEV('hotel_shift'); if(m.t==='bncpaid') JOBEV('gate_night'); if(was===null&&J.me&&J.me.on&&LIFE.job&&LIFE.job!==(J===HTL.J?'hotel':'bouncer')) (J===HTL.J?htlSend:bncSend)({a:'quit'}); }
-function jobTick(dt){ storeTick(dt); HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); guardTick(dt); }
+function jobTick(dt){ storeTick(dt); hspTick(dt); HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); guardTick(dt); }
 /* ---- the furniture store: the work, the customers and the staff are in src/storejob.js */
 STOJ.J=SJX.createStoreJob({...jobAct('storejob','Your store','#1f4d3a','🛋️'),send:stoSend,openMenu,closeMenu,fade:f=>fadeSwap(f),stores:()=>[{name:'NAIJA HOME',door:GRA_DOOR.naijahome}],
   cur:()=>mode==='interior'&&ROOM&&ROOM.name==='int_naija_home'?'NAIJA HOME':null,way:p=>{ if(mode==='interior'&&ROOM&&ROOM.name==='int_naija_home'){ closePhone(); return toast('You are in your store. Go to the staff board by the door.',3); } jobWay(p); },
@@ -14773,7 +14778,7 @@ DAY_WORK.store=()=>({t:'Today: work your 4 shifts at the store',ok:()=>STOJ.J.do
 function bizSpot(){ try{ const b=Object.values(BIZ.sites()).find(b=>b.mine); return b?{x:b.x,z:b.z,name:'Your business'}:null; }catch(e){ return null; } }
 // the week: Monday to Friday you must work; Saturday and Sunday are yours
 const WEEKDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], weekDay=(d=gameDay())=>WEEKDAYS[((d%7)+7)%7], weekend=(d=gameDay())=>(d%7)>=5;
-function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='teacher') return !tchIn()||TCH.J.left()>0?{...DAY_WORK.teacher(),day:true}:null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null; if(PJ(J.id)) return (J.id==='hotel'?HTL.J.left()<=0:PJ(J.id).done())?null:{...DAY_WORK[J.id](),day:true};   // (a bank day is a real day, kept by the server; the game's own week does not count)
+function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='teacher') return !tchIn()||TCH.J.left()>0?{...DAY_WORK.teacher(),day:true}:null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null; if(PJ(J.id)) return (PJ(J.id).left?PJ(J.id).left()<=0:PJ(J.id).done())?null:{...DAY_WORK[J.id](),day:true};   // (a bank day is a real day, kept by the server; the game's own week does not count)
   if(LIFE.dy!==d){ const was=LIFE.dy; if(was&&!weekend(was)&&LIFE.dd!==was) absent(J,was); LIFE.dy=d; LIFE.tkn=0; LIFE.dd=0; HUS.dd=HUS.bd=HUS.fd=0; HUS.nag=0; lifeSave(); }
   if(LIFE.dd===d||weekend(d)) return null; return {...DAY_WORK[J.id](jobRank(J.id)),day:true}; }
 // you played a work day and never did the work: a query from your oga, pay cut the next day, and the second time in a row
@@ -15052,6 +15057,64 @@ const JOB_STEPS={teacher:[['door','Dress well, go to any school'],['person','Tea
   resto:[['person','Serve food for a wage'],['door','Buy your own small place'],['cash','Grow it and hire workers']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
   agbero:[['bus','Join the park union'],['walk','Stop the danfos'],['cash','Collect the ticket money']],police:[['shield','Join at a police desk'],['walk','Patrol the streets'],['cash','Arrest wanted people']],
   boss:[['cash','Save your money'],['door','Buy a buka or a shop'],['person','Customers pay you']],seller:[['bag','Buy the side bag'],['leaf','Take from a farmer'],['cash','Deliver to clients']]};
+/* ================= THE HOSPITALS: the doors, the inside, the work of a doctor and nurse =================
+   The room and its signs: src/hospital.js. The work: src/hospjob.js, and the server's side server/src/hospjob.js. Two hospitals: LUTH
+   at Idi-Araba (the building nearest to its gate) and LASUTH at Ikeja. Waking up at the LUTH gate after a bad day stays as it was. */
+HSP.sites=(()=>{ const L=BLD.filter(b=>b.kind==='hospital'&&!b.skip&&(b.model==='hospital'||b.model==='clinic'));
+  const at=b=>{ const h=(houseInst[b.model]||[]).find(q=>Math.hypot(q.x-b.cx,q.z-b.cz)<.1); if(!h) return null; const f=[Math.sin(h.ry),Math.cos(h.ry)], hd=(b.model==='hospital'?8.4:5.6)*h.sz, free=d=>!resolveCircle({x:b.cx+f[0]*(hd+d),z:b.cz+f[1]*(hd+d)},.5); let d=1.4; while(d<14&&!free(d)) d+=.3; if(d>=14) return null;
+    let open=0; for(let q=1;q<=8;q++) if(free(d+q*1.5)) open++; const x=b.cx+f[0]*(hd+d), z=b.cz+f[1]*(hd+d); return {x,z,ry:h.ry,b,h,open}; };   // (open: how free the way to the door is)
+  return HOSPITALS.map((H,i)=>{ let best=null, bs=1e9; for(const b of L){ if(!!distAt(b.cx,b.cz)!==(i===1)) continue; const s=at(b); if(!s) continue; const v=(i?nearestRoad(s.x,s.z)[1]:Math.hypot(s.x-(LUTH.gx??LUTH.x),s.z-(LUTH.gz??LUTH.z)))+(b.model==='hospital'?0:400)+(8-s.open)*60; if(v<bs){ bs=v; best=s; } } return best&&{...best,i,name:H.name,where:H.where}; }); })();
+for(const s of HSP.sites) if(s){ const o={kind:s.b.model,sx:s.h.sx,sy:s.h.sy,sz:s.h.sz}, t=hspTall(o), c=Math.cos(s.ry), q=Math.sin(s.ry), X=s.b.cx+c*t.x+q*t.z, Z=s.b.cz-q*t.x+c*t.z, rd=nearestRoad(X,Z); o.tall=!rd||rd[1]>.9; s.o=o; if(o.tall) addOB(X,Z,t.hx,t.hz,-s.ry,t.h);
+  doorRing(s.x,s.z); DOORS.push({x:s.x,z:s.z,r:2.3,label:'Enter '+s.name,act:()=>enterHospital(s.i)}); PLACES.push({name:s.name,sub:'Hospital · nurses and doctors work here',kind:'service',x:s.x,z:s.z,door:{x:s.x,z:s.z,nx:Math.sin(s.ry),nz:Math.cos(s.ry),m:1}}); }
+const hspKit=()=>HSP.kit||(HSP.kit=createHospital(letKit().parts)), hspLite=()=>Q.npc<14, hspBeds=()=>hspLite()?HSP_BEDS.slice(0,4):HSP_BEDS;
+HSP.J=HSX.createHospJob({...jobAct('hospitaljob','Your hospital','#0f6b4f','🩺'),send:hspSend,sites:()=>HSP.sites,cur:()=>mode==='interior'&&HSP.R===ROOM&&HSP.R?HOSPITALS[HSP.i].name:'',beds:()=>HSP.R&&HSP.R.beds||hspBeds(),openMenu,closeMenu,caller:hspCaller,
+  way:p=>{ if(mode==='interior'&&HSP.R===ROOM&&p&&p.name===HOSPITALS[HSP.i].name){ closePhone(); return toast('You are in your hospital. Go to the staff board in the hall.',3); } jobWay(p); },join:h=>{ jobTake('hospital'); hspSend({a:'join',h}); },quit:()=>hspSend({a:'quit'})});
+function hspMsg(m){ const J=HSP.J, was=J.me; J.on(m); if(m.t==='hsppaid') JOBEV('hospital_shift'); if(was===null&&J.me&&J.me.on&&LIFE.job&&LIFE.job!=='hospital') hspSend({a:'quit'}); }
+// the card in My Job
+JOBS.push({id:'hospital',n:'Doctor and nurse',e:'🩺',now:0,d:'Start as a nursing aide in one of 2 hospitals. Check patients, give medicine, test blood, then see patients as a doctor and do surgery. Climb 10 posts up to Head Doctor.',start:()=>{ const q=HSP.J.place(), s=q&&HSP.sites.find(o=>o&&o.name===q.name); return s?{x:s.x,z:s.z,ry:s.ry}:null; },
+  steps:[{t:'Apply at a hospital: Hospital Job on your phone (play online)',ok:()=>!!(HSP.J.me&&HSP.J.me.on),go:()=>HSP.J.place()},{t:'Work your first shift in the hospital',ok:()=>!!(HSP.J.me&&HSP.J.me.sh>0),go:()=>HSP.J.place()},{t:'Work a full day: 4 shifts',ok:()=>!!(HSP.J.me&&HSP.J.me.sh>=4),go:()=>HSP.J.place()}]});
+JOB_RANK.hospital=HSX.POSTS.map(q=>q[0]); JOB_HOW.hospital='shifts in the hospital'; DAY_WORK.hospital=()=>({t:'Today: work your 4 shifts at the hospital',ok:()=>HSP.J.left()<=0,go:()=>HSP.J.place()});
+HUS_INFO.hospital={pay:'₦400,000 a day, up to ₦14,500,000 a day',need:'Nothing. Apply and start · play online',hard:2,tag:'NEW · 10 POSTS TO CLIMB'}; JOB_STEPS.hospital=[['phone','Apply in Hospital Job'],['door','Work at the hospital'],['cash','Get paid and move up']];
+// ---- inside
+async function enterHospital(i){ if(busy) return; const s=HSP.sites[i]; if(!s) return; let R=HSP.rooms[i];
+  if(!R){ busy=true; toast('Opening the hospital…',2.5); v2Moves().catch(()=>{}); try{ const beds=hspBeds(); R=buildSimsRoom('hot_hospital_'+i,hspKit().build(i,beds)); R.beds=beds; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{});
+      for(const k in HSP.rooms) HSP.rooms[k].scene.traverse(o=>{ if(o.isMesh&&/^(WALL_|PIECES)/.test(o.name)) o.geometry.dispose(); if(o.isDirectionalLight&&o.shadow.map) o.shadow.map.dispose(); }); HSP.rooms={[i]:R}; }   // (one is kept)
+    catch(e){ console.warn('hospital',e); R=null; } busy=false; if(!R) return toast('The door no gree open. Try again small time.'); }
+  HSP.i=i; HSP.R=R; hspKit().night(hotNight()); R.label=s.name; R.out=()=>s; setupHospital(R); goRoom(R,'spawn',HSP.J.me&&HSP.J.me.on&&HSP.J.me.h===i?null:`Welcome to ${s.name}. Read the signs: every room has its name.`); }
+const hspFit=(id,k)=>{ const VC=npcCast(PEOPLE.casts[id].who||id); return VC&&fitsOf(VC,[k]).length?[k]:['office','suit']; };
+// a patient on a bed: on the back, the head on the pillow. The bones say where the head and the hips are, so it fits everybody. They keep still (and cost a phone no work)
+function hspLie(R,id,m,fit){ const C=PEOPLE.casts[id], k=C&&(C.clips.lie||C.clips.f_lie), f=k&&m?cbnPerson(R.scene,id,{x:m.bx,z:m.bz,yaw:0},k,null,fit):null; if(!f) return null; f.mixer.update(0); let hp=null, hd=null; f.root.traverse(o=>{ if(!o.isBone) return; if(!hp&&/Hips$/.test(o.name)) hp=o; if(!hd&&/Head$/.test(o.name)) hd=o; }); if(!hp||!hd) return f;
+  const a=new THREE.Vector3(), b=new THREE.Vector3(), r=f.root; r.updateMatrixWorld(true); hp.getWorldPosition(a); hd.getWorldPosition(b); r.rotation.y=m.head-Math.atan2(b.x-a.x,b.z-a.z); r.updateMatrixWorld(true); hp.getWorldPosition(a); r.position.x+=m.bx-a.x; r.position.z+=m.bz-a.z; r.position.y+=m.by+.12-a.y; return f; }
+function setupHospital(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, J=HSP.J, hide=(s,on)=>Object.defineProperty(s,'r',{get:on}); R.camDist=2.9; R.staff={}; R.call=[];
+  R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(gbWait(R,W,Mn)||!V2.movesDone){ R.filled=false; return; } const lite=hspLite(), L=R.folk, w=i=>W[i%W.length], m=i=>Mn[i%Mn.length], cl=(id,...n)=>{ const C=PEOPLE.casts[id]; return n.map(q=>C.clips[q]).find(Boolean)||C.clips[C.idle0]; }, S=(k,id,fit,...n)=>{ const f=cbnPerson(R.scene,id,M[k],cl(id,...n),L,hspFit(id,fit)); if(f) R.staff[k]=f; }, sit=(k,id,fit,type)=>{ const f=workSit(R,id,M[k],type,fit); if(f) R.staff[k]=f; };
+    S('recep',w(0),'nurse','f_talk','idle_1'); S('pharm_man',w(1),'nurse','idle_1'); S('surgeon',m(1),'doctor','idle_1'); S('doc_man',m(0),'doctor','idle_1','talk'); if(!lite){ S('recep_2',w(2),'nurse','idle_1'); S('lab_man',w(3),'doctor','idle_1','f_think'); S('nurse_s',w(4),'nurse','idle_1'); sit('head_man',m(2),hspFit(m(2),'doctor'),true); }
+    R.beds.forEach((b,i)=>hspLie(R,b[0]==='m'?m(i+1):w(i+1),M[b],b[0]==='m'?['singlet','tee_jeans','polo']:['night','joggers','gown'])); hspLie(R,m(3),M.theatre_pt,['singlet','tee_jeans']); sit('doc_pt',w(2));
+    (lite?[1,7]:[1,3,4,7,9,11,14]).forEach((n,i)=>guestOf(workSit(R,i%2?m(i):w(i),M['wait_'+n]),'seat_'+n));
+    const rd=[[1.5,6.2,2],[1.6,.65],[-.6,.65],[-4.4,.7,6],[-7.6,.6,4],[-.6,.65],[1.6,.65],[1.6,-7.1],[-.6,-7.1],[-4.4,-7.1,6],[-7.6,-7.1,4],[-.6,-7.1],[2.1,-7.1],[2.1,3.6]]; cbnWalker(R,w(4),rd,{fit:hspFit(w(4),'nurse'),speed:1.1}); if(!lite) cbnWalker(R,m(2),[...rd.slice(7),...rd.slice(0,7)],{fit:hspFit(m(2),'doctor'),speed:1}); };
+  fillRoom(R);
+  for(const k of ['exit','exit_2']) R.spot(M[k],'Go outside',()=>leaveRoom(HSP.sites[HSP.i]),1.3);
+  for(const k of ['back','pharm','lab','doc','scrub','table','head',...R.beds]) hide(R.spot(M[k],()=>{ const w=J.at(k); return w?w.label:''; },()=>{ const w=J.at(k); if(w) w.act(); },1.1),()=>J.at(k)?1.15:0);
+  hide(R.spot(M.desk,'Ask the nurse',()=>toast('Nurse: "The wards are on the left of the corridor: male first, then female. Doctor, laboratory and surgery on the right. The pharmacy is that window."',5.5),1.2),()=>J.W.on?0:1.2);
+  staffBoard(R,{x:M.board.x,z:M.board.z,yaw:0}); hide(R.spot(M.board_go,()=>{ const w=J.at('board'); return w?w.label:'Staff board · ask for work here'; },()=>{ const w=J.at('board'); if(w) return w.act(); openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('hospitaljob'); },1.3),()=>J.W.on?0:1.3);
+  let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } const k=J.W.on&&J.atWork()?J.W.k:''; for(const [q,n] of [['doc_man','diagnose'],['doc_pt','diagnose'],['surgeon','surgery'],['head_man','run'],['recep','triage']]){ const f=R.staff[q]; if(f) f.root.visible=k!==n; }   /* you take their place */
+    cbnWalkTick(R,dt); hspCalls(R,Math.min(dt,.1)); }; }
+// the patient who comes to you on your shift: to the reception, or into the doctor's office
+function hspCaller(where){ const o={here:false,away:0}, R=HSP.R; if(!R) return null; const g={o,doc:where==='doc',b:hotelBody(R,Math.random()<.5?1:0,['jeans','tee_jeans','polo','ankara','iro_buba','kaftan'],false)}; if(!g.b){ setTimeout(()=>{ o.here=true; },1500); return o; }   // (the people are still on their way: the work goes on)
+  const M=R.marks, a=R.nearFree(...(g.doc?[M.in.x,M.in.z]:[M.spawn.x,M.spawn.z])), t=g.doc?R.nearFree(6.15,2.95):R.nearFree(M.desk.x,M.desk.z); hotelPut(g,a); g.way=hotelPath(R,a,t); R.call.push(g); return o; }
+function hspCalls(R,dt){ for(const g of [...R.call]){ const r=g.b.root; if(g.o.away&&!g.go){ g.go=1; g.o.here=false; g.way=hotelPath(R,r.position,R.nearFree(R.marks.exit.x,R.marks.exit.z)); } const end=hotelStep(g,dt,1.5); if(!end) continue; if(g.go){ g.b.mixer.stopAllAction(); r.removeFromParent(); const i=R.folk.indexOf(g.b); if(i>=0) R.folk.splice(i,1); R.call.splice(R.call.indexOf(g),1); } else { if(!g.o.here){ g.o.here=true; phoneBeep(1046,.12,.15); } r.rotation.y=lerpA(r.rotation.y,g.doc?Math.PI/2:Math.PI,Math.min(1,dt*6)); } } }
+function hspGuide(){ const g=HSP.J.guide(), m=g&&HSP.R.marks[g.to]; return m&&Math.hypot(m.x-player.x,m.z-player.z)>.9?{m,txt:g.txt}:null; }
+// the clothes: the nurse uniform comes with the job, the white coat from the laboratory up. You wear them when a shift starts; your own clothes come back outside (they wait in WKIT, like the hotel's)
+function hspWear(){ const J=HSP.J, me=J.me, id=WARD.cur; if(!hero||!hero.cObj||WARD.busy) return; const C=isV2(id)?V2.casts[id]:null, outs=C&&C.meta&&C.meta.outfits; if(!outs) return; const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
+  if(me&&me.on){ const add=['nurse',...(me.p>=HSX.DOCTOR?['doctor']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('doctor')?'🥼 Your white coat is in your wardrobe.':'🩺 Your nurse uniform is in your wardrobe. You wear it at work, and outside too if you like.',4.5); } }
+  if(J.W.on&&mode==='interior'&&me){ const i=fitsOf(C,[me.p>=HSX.DOCTOR?'doctor':'nurse'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),h:1}; wearFit(i,true); keep(); } }
+  else if(WKIT.on&&WKIT.on.h&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&/^(nurse|doctor)$/.test(o.id)) wearFit(w.i,true); } }
+// a small tray in your hands: medicine, or the tube of blood
+function hspTray(){ const on=mode==='interior'&&HSP.R===ROOM&&HSP.J.W.on&&!!HSP.J.W.carry; if(!on){ if(HSP.prop) HSP.prop.visible=false; return; } let o=HSP.prop; if(!o){ o=HSP.prop=new THREE.Group(); const add=(g,c,x,y,z)=>{ const q=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.6})); q.position.set(x,y,z); o.add(q); }; add(new THREE.BoxGeometry(.34,.02,.24),'#b9c2c4',0,0,0); add(new THREE.BoxGeometry(.1,.07,.06),'#f2f4f3',-.08,.045,0); add(new THREE.CylinderGeometry(.03,.025,.09,12),'#9cc7dd',.08,.055,.02); }
+  if(o.parent!==ROOM.scene) ROOM.scene.add(o); o.visible=true; const s=Math.sin(player.yaw), c=Math.cos(player.yaw); o.position.set(player.x+s*.42,1.06,player.z+c*.42); o.rotation.y=player.yaw; }
+// ---- every picture: the work, the clothes, and the signs outside (made when you come near, so a phone far away carries nothing)
+function hspTick(dt){ HSP.J.tick(dt); hspWear(); hspTray(); if((HSP.t-=dt)>0) return; HSP.t=.5; const p=mode==='drive'&&drive.v?drive.v:player; for(const s of HSP.sites) if(s){ const near=mode!=='interior'&&Math.hypot(s.x-p.x,s.z-p.z)<Math.min(Q.draw,260);
+    if(near&&!s.g&&!s.bad) try{ const g=s.g=hspKit().front(s.i,s.o); g.position.set(s.b.cx,groundY(s.x,s.z),s.b.cz); g.rotation.y=s.ry; g.traverse(o=>{ o.layers.set(1); if(o.isMesh) o.castShadow=Q.shadows; }); scene.add(g); }catch(e){ s.bad=1; console.warn('hospital signs',e); } if(s.g) s.g.visible=near; } }
+
 // the security officer among the works (the work itself: guardjob.js)
 JOBS.splice(JOBS.findIndex(j=>j.id==='bouncer')+1,0,{id:'guard',n:'Security officer',e:'🛡️',now:0,d:'Guard a school, the Central Bank gate, the airport, a car stand and more. You get a uniform and a gun. Climb 8 ranks, and save people from kidnappers and robbers.',
   start:()=>{ const q=GRD.J.place(); return q?{x:q.x,z:q.z,ry:0}:null; },
@@ -16325,6 +16388,7 @@ function frTick(){ const v=FRIDE.v; if(!v) return; if(drive.v!==v||mode!=='drive
 // ---- public places: how many real people one room holds before new ones get their own copy of it (server/src/rooms.js).
 // From the walking space (Club Gbedu 346 m2, a hotel lobby 402 m2, the lounge 186 m2) and what a phone can draw (one person is 60-100 thousand triangles)
 const PUB_ROOM={int_church:36,int_mosque:36,int_gbedu:30,int_dance:30,int_queen:36,int_queen_in:36,int_hotel_lobby:30,int_eko_lobby:30,int_lounge:24,int_bank:30,int_bank_up:36,int_staff:15,int_club:24,int_eko_velvet:24,int_cbn_hall:24,int_cbn_office:30,int_cbn_gov:12,int_eko_cellar:16,int_showroom:16,int_police:24,int_efcc:16,int_naija_motors:16,int_naija_home:16,int_adunni:12,int_maison_adunni:12,int_blessing_salon:12,int_kings_court:12,int_iroko_room:12,int_glow_luxe:12};
+for(let i=0;i<HOSPITALS.length;i++) PUB_ROOM['hot_hospital_'+i]=24;   // real players see each other inside
 // when real players come in, the game's own guests make room for them (never the staff), so the place stays full but not too crowded
 const CRWD={t:0,v:new THREE.Vector3(),f:new THREE.Frustum(),m:new THREE.Matrix4()}, crowdMax=()=>Q===QUAL.low?16:Q===QUAL.medium?26:36;
 const isGuest=k=>/^(dance|booth|tub|round|stool|stand|seat|smoke|couch)_/.test(k);
@@ -16514,7 +16578,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   smokes:(R,s,dt)=>shOther(R,s,dt), visit:m=>visitMsg(m), homes:m=>hmMsg(m), family:famApi, rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), htl:m=>jobMsg(m), tch:m=>tchOn(m), sto:m=>stoMsg(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
+  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), htl:m=>jobMsg(m), tch:m=>tchOn(m), sto:m=>stoMsg(m), hsp:m=>hspMsg(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
   grd:m=>guardMsg(m),
   talk:TALKX, at:()=>player, nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, live:m=>{ if(LIVEX) LIVEX.on(m); }, dm:m=>{ if(m.t==='dmout'&&LIVEX) LIVEX.out(); if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
   biz:m=>{ if(BIZ) BIZ.on(m); if(m.t==='bzdone') shiftDone(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },

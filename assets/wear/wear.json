@@ -196,6 +196,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_amaka": [
@@ -395,6 +433,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_basira": [
@@ -594,6 +670,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_bisi": [
@@ -793,6 +907,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_chidi": [
@@ -947,6 +1099,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_chioma": [
@@ -1146,6 +1336,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_funmi": [
@@ -1345,6 +1573,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_halima": [
@@ -1532,6 +1798,56 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_kemi": [
@@ -1731,6 +2047,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_kola": [
@@ -1885,6 +2239,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_nkechi": [
@@ -2084,6 +2476,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_simi": [
@@ -2271,6 +2701,56 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_tunde": [
@@ -2335,6 +2815,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_emeka": [
@@ -2399,6 +2917,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_dayo": [
@@ -2463,6 +3019,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_musa": [
@@ -2527,6 +3121,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_femi": [
@@ -2591,6 +3223,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_segun": [
@@ -2655,6 +3325,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_sule": [
@@ -2719,6 +3427,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_okon": [
@@ -2783,6 +3529,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_tundeg": [
@@ -2847,6 +3631,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ],
 "p_temi": [
@@ -2911,6 +3733,44 @@
 "police"
 ],
 "uni": "guard"
+},
+{
+"id": "nurse",
+"name": "Nurse uniform",
+"sw": [
+"#2f8580",
+"#24686a"
+],
+"as": [
+"police"
+],
+"uni": "nurse"
+},
+{
+"id": "doctor",
+"name": "Doctor's white coat",
+"sw": [
+"#f2f4f3",
+"#26414f"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "doctor"
+},
+{
+"id": "bouncer",
+"name": "Club bouncer suit",
+"sw": [
+"#17181c",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "bouncer"
 }
 ]
 }
