@@ -111,5 +111,5 @@ export function createNews(A) {
   function bye() { no = false; look(); Q = []; G = []; ask = false; T0 = null; shut(); }
   // a card made by the game itself (a new career): the words are asked for when it is shown
   const offer = (id, f) => { if (!Q.some(x => x.id === id)) Q.push({ id, offer: f }); };
-  return { on, hello, bye, mail, offer, ticket };
+  return { on, hello, bye, mail, offer, ticket, busy: () => !!cur || G.length > 0 };
 }

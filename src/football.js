@@ -364,14 +364,14 @@ export function createFootball(api) {
   function menu(PI) {
     if (FB.M) return; const K = PI.K;
     if (PI.kind === 'stadium') { const job = api.career ? api.career(PI) : []; const opp = STAD_TEAMS[(Math.random() * STAD_TEAMS.length) | 0];
-      api.openMenu(`${PI.name.toUpperCase()}`, `11-a-side under the lights. ${opp[0]} dey come. ${Math.round(K.len / 60)} minutes. The crowd don full.`, [
+      api.openMenu(`${PI.name.toUpperCase()}`, `11-a-side under the lights. ${opp[0]} dey come. ${Math.round(K.len / 60)} minutes. The crowd don full.`, [{ hero: ['stadium'] },
         ...job,
         { name: 'League match', sub: `Win ${api.naira(100000)} and big respect · draw ${api.naira(30000)}`, price: 0, btn: 'PLAY', act: () => { api.closeMenu(); start(PI, opp, 0, { win: 100000, draw: 30000, cred: [150, 50, 25] }); } },
         { name: 'Cup final', sub: `Stake ${api.naira(200000)} · win ${api.naira(600000)} · draw, you keep your stake`, price: 200000, rank: 3, act: () => { api.closeMenu(); start(PI, opp, 200000, { win: 600000, draw: 200000, cred: [300, 80, 30] }); } },
         { name: 'How to play', sub: HOWTO(),price: 0, btn: 'OK', act: () => api.closeMenu() }]);
       return; }
     const opp = TEAMS[(FB.pitches.indexOf(PI) * 2 + (Math.random() * 2 | 0)) % TEAMS.length];
-    api.openMenu(`${PI.name.toUpperCase()} · 5-A-SIDE`, `The boys dey wait. ${opp[0]} wan play una. ${Math.round(K.len / 60)} minutes, winner takes it.`, [
+    api.openMenu(`${PI.name.toUpperCase()} · 5-A-SIDE`, `The boys dey wait. ${opp[0]} wan play una. ${Math.round(K.len / 60)} minutes, winner takes it.`, [{ hero: ['pitch'] },
       { name: 'Friendly match', sub: `Win ${api.naira(30000)} and respect · draw ${api.naira(10000)}`, price: 0, btn: 'PLAY', act: () => { api.closeMenu(); start(PI, opp, 0, { win: 30000, draw: 10000, cred: [80, 30, 15] }); } },
       { name: 'Money match', sub: `Stake ${api.naira(50000)} · win ${api.naira(150000)} · draw, you keep your stake`, price: 50000, act: () => { api.closeMenu(); start(PI, opp, 50000, { win: 150000, draw: 50000, cred: [100, 35, 15] }); } },
       { name: 'How to play', sub: HOWTO(),price: 0, btn: 'OK', act: () => api.closeMenu() }]);

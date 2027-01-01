@@ -71,6 +71,7 @@ test('life: where you left off, your hustle points and the oga badge are kept, c
   assert.deepEqual(d.jp, { okada: 170.3, water: 0, farmer: 1e6 });
   assert.deepEqual(d.pos, { x: 12.3, z: -9000, r: 7, t: t + 60000, st: 5, car: 1, hp: 100, in: null });
   const inn = q => lifeOk({ ...d, pos: { ...d.pos, hp: 250, in: q } }, t).pos;   // the house you were inside: only a real house and a plain name
+  for (const k of ['yacht', 'yacht:f1']) assert.equal(inn({ k, n: 'Ada', x: 1, z: 2, r: 0 }).in.k, k); assert.ok(!inn({ k: 'yacht:f2', n: '', x: 1, z: 2, r: 0 }).in);   // on board a yacht, on deck or in the saloon
   assert.deepEqual(inn({ k: 'resto', n: 'Bola_x', x: 1, z: 2, r: 0 }).in, { k: 'resto', n: 'Bola_x', x: 1, z: 2, r: 0 });   // a friend's restaurant too
   assert.deepEqual(inn({ k: 'est:A05:f1', n: 'Ada_1', x: 500, z: 2, r: 1, more: 1 }).in, { k: 'est:A05:f1', n: 'Ada_1', x: 99, z: 2, r: 1 }); assert.equal(inn(null).hp, 100);
   assert.equal(inn({ k: 'bank', n: '', x: 1, z: 1 }).in, null); assert.equal(inn({ k: 'flat', n: '<b>x</b>', x: 1, z: 1 }).in.n, '');
@@ -126,4 +127,8 @@ test('pet clothes: only what exists and what you own, one thing for each place',
 test('furniture in a house you rent: kept under its TO LET name, nothing else gets through', () => {
   const k = 'let:self:-120:455', L = lifeOk({ deco: { [k]: [['bed_queen', 0, 1, 2, 0]], 'let:<b>:1:2': [['bed_queen', 0, 1, 2, 0]], 'let:self:1': [['bed_queen', 0, 1, 2, 0]] }, store: { [k]: ['tv_55'] }, boxes: [['tv_55', k, 5, 'door']] });
   assert.deepEqual(L.deco, { [k]: [['bed_queen', 0, 1, 2, 0]] }); assert.deepEqual(L.store, { [k]: ['tv_55'] }); assert.equal(L.boxes.length, 1);
+});
+test('cooked plates in your kitchen are kept: known dishes, whole plates, nine at most', async () => {
+  assert.deepEqual(lifeOk({ plates: { jollof: 2, eba: 40, yam: 1.9, noodles: 0, beans: '3', gold: 5, __proto__: { ofada: 3 } } }).plates, { jollof: 2, eba: 9, yam: 1 }); assert.deepEqual(lifeOk({ plates: [1, 2] }).plates, {}); assert.deepEqual(lifeOk({}).plates, {});
+  const { HOMEFOOD } = await import('../src/bag.js'), { DISH_PIC } = await import('../../src/food.js'); assert.deepEqual([...HOMEFOOD].sort(), Object.values(DISH_PIC).sort(), 'the kitchen and the bag know the same dishes');
 });

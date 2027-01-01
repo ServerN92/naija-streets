@@ -25,7 +25,7 @@ export function createBag(api) {
       case 'bgin': beep(700, .1, .12); api.toast(`🏦 ${naira(m.n)} is safe in your bank.`, 3.4); S.view = 'home'; draw(); break;
       case 'bggave': beep(760, .1, .12); api.toast(`🤝 You gave ${m.to} ${naira(m.n)}.`, 3.4); S.view = 'home'; draw(); break;
       case 'bggot': beep(980, .12, .14); api.toast(`💵 ${m.from} gave you ${naira(m.n)} in cash!`, 4.5); break;
-      case 'bggot2': beep(660, .08, .1); api.toast(`🎒 ${foodName(m.k)} is in your bag.`, 2.2); break;
+      case 'bggot2': if (m.h) api.homeGot(m.k); beep(660, .08, .1); api.toast(`🎒 ${foodName(m.k)} is in your bag.`, 2.2); break;
       case 'bgeat': close(); munch('me', m.k); break;
       case 'bgsprayed': close(); start('me', m.n); api.sprayed(m.n); break;
       case 'bgspray': start(m.i, m.n); break;
@@ -88,7 +88,7 @@ body.fbon #onlN,body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
     if (L.length) { A.before(g); if (px) g.after(px); }   // food in the bag: it comes first
     UI.append(line(`👜 ${BAGS[d.k].n}`, d.k === 'pack' ? 'It stays on your screen, not on your body' : d.on ? 'Change the bag or its colour' : 'Hidden now', B('by bw', 'CHANGE', () => go('bags'))));
   }
-  const isFull = () => !S.d || Object.values(S.d.it).reduce((s, n) => s + n, 0) >= S.d.room, buy = (k, at) => { api.sync(); send({ a: 'buy', k, at }); };
+  const isFull = () => !S.d || Object.values(S.d.it).reduce((s, n) => s + n, 0) >= S.d.room, buy = (k, at) => { api.sync(); send({ a: 'buy', k, at }); }, home = k => send({ a: 'home', k });   // (home: a plate from your own kitchen)
 
   // ---------------------------------------------------------------- eating from the bag, standing anywhere: the pack in the left hand, the right hand to the mouth. The people near you see it too
   const MU = new Map(), PK = { pack: null, wrap: null, cup: null };
@@ -216,5 +216,5 @@ body.fbon #onlN,body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
 
   let ut = 0; function update(dt) { if (!api.started()) return; atmTick(dt); atmPose(dt, true); munchTick(dt, true); sprayTick(dt, true); notesTick(dt); bagsTick(dt); holdTick(dt, true); if ((ut -= dt) <= 0) { ut = .2; const v = api.button(); BTN.hidden = !v; if (!v && S.open) close(); if (on() && !S.d && !S.ask) { S.ask = 1; send({ a: 'me' }); } } }
   function reset() { S.d = null; S.ask = 0; atmEnd('me'); munchEnd('me'); close(); }
-  return { on: onMsg, ready: () => on() && !!S.d, hand, lose: n => { n = Math.min(Math.round(n), hand()); if (n > 0) { S.d.n -= n; send({ a: 'lose', n }); draw(); } }, open, close, toggle: () => S.open ? close() : open(), isOpen: () => S.open, update, late: dt => { if (!api.started()) return; atmPose(dt, false); munchTick(dt, false); sprayTick(dt, false); holdTick(dt, false); }, pre: BD.restore, reset, near: () => atHere != null && !AT.has('me'), prompt: () => 'Use the ATM', action: () => { if (atHere == null || AT.has('me')) return false; if (!on()) { open(); return true; } atmStart(); return true; }, isFull, buy, munch, eating: () => MU.has('me'), nearest, state: S, atms: ATMS, wear, start, W, busy: () => SP.has('me') || AT.has('me') || MU.has('me'), spraying: () => SP.has('me'), AT };
+  return { on: onMsg, home, full: isFull, ready: () => on() && !!S.d, hand, lose: n => { n = Math.min(Math.round(n), hand()); if (n > 0) { S.d.n -= n; send({ a: 'lose', n }); draw(); } }, open, close, toggle: () => S.open ? close() : open(), isOpen: () => S.open, update, late: dt => { if (!api.started()) return; atmPose(dt, false); munchTick(dt, false); sprayTick(dt, false); holdTick(dt, false); }, pre: BD.restore, reset, near: () => atHere != null && !AT.has('me'), prompt: () => 'Use the ATM', action: () => { if (atHere == null || AT.has('me')) return false; if (!on()) { open(); return true; } atmStart(); return true; }, isFull, buy, munch, eating: () => MU.has('me'), nearest, state: S, atms: ATMS, wear, start, W, busy: () => SP.has('me') || AT.has('me') || MU.has('me'), spraying: () => SP.has('me'), AT };
 }

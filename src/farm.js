@@ -893,7 +893,7 @@ export function createFarm(api) {
 
   // ---------------------------------------------------------------- the panels
   function seedMenu(i) { api.openMenu('PLANT A CROP', 'Seeds from the farm office. Water after planting and once more half way.', () => Object.entries(CROPS).map(([k, C]) => ({
-    name: `${C.em} ${C.n}`, sub: `Ready in ~${fmtT(C.stage * 2)} · ${C.yield} ${C.unit}s · today ${naira(price(k))} each`, btn: naira(C.seed), act: () => { api.closeMenu(); plantWork(i, k); } }))); }
+    card: 1, name: `${C.em} ${C.n}`, sub: `Ready in ~${fmtT(C.stage * 2)} · ${C.yield} ${C.unit}${/ch$/.test(C.unit) ? 'es' : 's'} · today ${naira(price(k))} each`, btn: naira(C.seed), act: () => { api.closeMenu(); plantWork(i, k); } }))); }
   function storeRows() {
     const rows = [];
     for (const [k, n] of Object.entries(S.store)) if (n > 0) { const L1 = L(api.player().x, api.player().z), inn = inStore(L1) && api.walking(); rows.push({ name: `${GOODS[k].em} ${GOODS[k].n}: ${n}`, sub: `Market price today ${naira(price(k))} each · ${naira(price(k) * n)}`, btn: inn ? 'TAKE' : '·', off: !inn || !!S.hold || !!WORK, act: () => { api.closeMenu(); takeFrom(k); } }); }

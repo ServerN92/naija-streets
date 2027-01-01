@@ -71,7 +71,7 @@ export function createClassRooms(P, B) {
 /* ================= THE TWENTY PUPILS =================
    One thinner body for the boys and one for the girls (the same points, fewer triangles), shared by everybody in the class. Each
    child has their own seat, name, face and way of sitting. createPupils gives: fill, set (names and feelings), pose, sign, tick. */
-const FACE_C = ['#e07a5f', '#e9c46a', '#7cc08f'], SIGN = { hand: '✋', cry: '😢', hungry: '🍽️', sleep: '💤', fight: '😠', wc: '🚻', sick: '🤒', pen: '✏️' };
+const FACE_C = ['#e07a5f', '#e9c46a', '#7cc08f'], SIGN = { hand: '✋', cry: '😢', hungry: '🍽️', sleep: '💤', fight: '😠', wc: '🚻', sick: '🤒', pen: '✏️', mud: '🧼', nose: '🤧', shoe: '👟', water: '🥤', knee: '🩹', button: '👕' };   // (from mud on: for the nanny, src/nanny.js)
 export const POSE_OF = { hand: 'hand', cry: 'cry', hungry: 'tummy', sleep: 'sleep', fight: 'fight', wc: 'wc', sick: 'sick', pen: 'pen' };
 export function createPupils({ THREE, C2, clone, casts, simp, scaleOf, tris, half }) {
   const LEG = C2.POSES.sit[0].d, L0 = { LeftUpLeg: LEG.LeftUpLeg, RightUpLeg: LEG.RightUpLeg, LeftLeg: LEG.LeftLeg, RightLeg: LEG.RightLeg, LeftFoot: LEG.LeftFoot, RightFoot: LEG.RightFoot }, U = (f = 0, s = 0) => [s, 1, f];

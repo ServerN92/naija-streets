@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPvp, PVP } from '../src/pvp.js';
+import { SITES, R, peaceful } from '../src/peace.js';
 
 function setup() {
   let t = Date.UTC(2026, 9, 17, 12, 0, 0), id = 1;
@@ -47,4 +48,17 @@ test('damage wears off when nobody hits you for a while', () => {
   const p0 = T.last('Bisi', 'hurt').p; assert.ok(p0 >= 75);
   T.adv(PVP.rest + 20000); assert.ok(T.pvp.points(b) <= p0 - 70, 'it wore off');
   T.adv(400); T.pvp.hit(a, { i: b.p.id, k: 'jab' }); assert.ok(!T.last('Bisi', 'pko'));
+});
+
+test('peace ground: no blows at any church or mosque, or within 20 metres of the plot; the same for both, and further away the street is the street', () => {
+  for (const [x, z, , , vx, vz, , , , v1] of SITES) {
+    const T = setup(), at = d => [x + vx * (v1 + d), z + vz * (v1 + d)], kola = T.mk('Kola', 5000), ada = T.mk('Ada', 200000);
+    T.pvp.hello(kola); T.pvp.hello(ada); T.adv(PVP.fresh + 1000);
+    const hits = () => T.sent.filter(([, o]) => o.t === 'hurt').length, blow = (a, b) => { [kola.p.x, kola.p.z] = at(a); [ada.p.x, ada.p.z] = at(b); kola.p.r = Math.atan2(ada.p.x - kola.p.x, ada.p.z - kola.p.z); T.adv(600); T.pvp.hit(kola, { i: ada.p.id, k: 'jab' }); };
+    blow(-5, -6); assert.equal(hits(), 0); assert.match(T.last('Kola', 'pvno').m, /Peace ground/);
+    blow(15, 16); assert.equal(hits(), 0, 'outside the gate');
+    blow(R + .5, R - .5); assert.equal(hits(), 0, 'from outside, at somebody inside');
+    blow(R + 3, R + 4); assert.equal(hits(), 1, 'past the peace ground');
+  }
+  assert.ok(peaceful({ in: 'Mosque@0,0' }) && peaceful({ in: 'Church@0,0' }) && !peaceful({ in: 'Lagos Queen@0,0' }));
 });
