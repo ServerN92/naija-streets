@@ -7,15 +7,18 @@ import { CBN } from './cbn.js';
 import { PARK } from './park.js';
 import { JOB_PTS, jobRankOf } from './life.js';
 import { TCH } from './teacher.js';
+import { HOTELJOB, hotelPost } from './hoteljob.js';
+import { BOUNCER, bouncerPost } from './bouncer.js';
 import { COURSES } from './courses.js';
 
 const R4 = { boss: ['Petty trader', 'Business owner', 'Big oga', 'Chairman', 'Odogwu'], seller: ['New face', 'Street plug', 'The connect', 'Big connect', 'The ghost'] };   // (the game's own words: src/game.js JOB_RANK)
 export const CAREERS = [
-  ...['okada', 'resto', 'farmer'].map(c => [c, PLACES[c].title]), ['banker', 'Branch Manager'], ['cbn', 'Governor'], ['teacher', TCH.classes[TCH.classes.length - 1][0] + ' teacher'], ['police', PLACES.police.title], ['cleaning', PLACES.cleaning.title],
+  ...['okada', 'resto', 'farmer'].map(c => [c, PLACES[c].title]), ['banker', 'Branch Manager'], ['cbn', 'Governor'], ['teacher', TCH.classes[TCH.classes.length - 1][0] + ' teacher'], ['hotel', 'Hotel Manager'], ['bouncer', 'Chief of Security'], ['police', PLACES.police.title], ['cleaning', PLACES.cleaning.title],
   ['agbero', 'Park Chairman'], ['boss', R4.boss[4]], ['seller', R4.seller[4]], ...Object.keys(COURSES).map(c => [c, PLACES[c].title])];
 const GOV = CBN.ranks.length - 1, parse = s => { try { return JSON.parse(s) || {}; } catch (e) { return {}; } };
 // the payments that prove a start or the top, from before dates were written down
-const STARTS = [[/^bank salary/, 'banker'], [/^CBN salary/, 'cbn'], [/^teacher salary/, 'teacher'], [/^cleaning /, 'cleaning'], [/^(ticket|street ticket|park union) /, 'agbero'], [/^buy /, 'boss'], [/^gold delivered/, 'seller'], [/^restaurant$/, 'resto'], [/^work (\w+)$/, 0]];
+const SHIFTS = [['hotel', 'hoteljob', hotelPost, HOTELJOB.posts.length - 1, HOTELJOB.posts, 'shift'], ['bouncer', 'bouncer', bouncerPost, BOUNCER.posts.length - 1, BOUNCER.posts, 'night']];
+const STARTS = [[/^bank salary/, 'banker'], [/^CBN salary/, 'cbn'], [/^teacher salary/, 'teacher'], [/^hotel wage/, 'hotel'], [/^bouncer wage/, 'bouncer'], [/^cleaning /, 'cleaning'], [/^(ticket|street ticket|park union) /, 'agbero'], [/^buy /, 'boss'], [/^gold delivered/, 'seller'], [/^restaurant$/, 'resto'], [/^work (\w+)$/, 0]];
 const TOPS = [[/^boss (\w+)$/, 0], [/^manager bonus/, 'banker']];
 
 export function createCareers({ db, work, park, law, now = () => Date.now() }) {
@@ -33,6 +36,7 @@ export function createCareers({ db, work, park, law, now = () => Date.now() }) {
     if (W.cleaning) { const [t, d] = seat('cleaning'); o.cleaning = [t, 0, d]; }
     const l = row('law', uid); if (l && (l.cop || l.joined)) { const [t, d] = seat('police'); o.police = [t, l.joined || 0, d]; }
     const b = row('banker', uid); if (b && (b.on || b.sh > 0)) o.banker = [b.on && b.h ? 1 : 0, 0, 0];
+    for (const [k, tb, post, top] of SHIFTS) { const s = row(tb, uid); if (s && (s.on || s.sh > 0)) o[k] = [post(s.sh | 0) >= top ? 1 : 0, 0, 0]; }
     const h = row('teacher', uid); if (h && (h.on || h.all > 0)) o.teacher = [(h.c | 0) >= TCH.classes.length - 1 ? 1 : 0, 0, 0];
     const g = row('cbn', uid); if (g && (g.joined || g.shifts > 0)) o.cbn = [g.rank === GOV || g.wasGov ? 1 : 0, g.joined || 0, g.rank === GOV && !g.wasGov ? g.govT || 0 : 0];
     const m = q('SELECT data FROM park_m WHERE uid=?').get(uid), P = park.state; if (m) { const d = parse(m.data), on = P.chair === uid; o.agbero = [on ? 1 : 0, d.joined || 0, on ? P.since || 0 : 0]; }
@@ -62,6 +66,9 @@ export function createCareers({ db, work, park, law, now = () => Date.now() }) {
       return { now: L.filter(r => r.d.h).map(r => ({ id: r.uid, name: r.name, x: BRANCHES[r.d.b] || '' })), next: L.filter(r => !r.d.h).slice(0, 3).map(r => ({ id: r.uid, name: r.name, x: `${BANKER.posts[postOf(r.d)][0]}, ${S(r.d.sh, 'shift')}. ${BRANCHES[r.d.b] || ''}` })) }; }
     if (c === 'cbn') { const L = q("SELECT b.uid, b.data, u.name FROM cbn b JOIN users u ON u.id=b.uid WHERE json_extract(b.data,'$.on')=1 AND u.banned=0").all().map(r => ({ ...r, d: parse(r.data) })).sort((a, b) => b.d.rank - a.d.rank || b.d.shifts - a.d.shifts);
       return { now: L.filter(r => r.d.rank === GOV).map(r => ({ id: r.uid, name: r.name, t: r.d.govT || 0 })), next: L.filter(r => r.d.rank !== GOV).slice(0, 3).map(r => ({ id: r.uid, name: r.name, x: `${CBN.ranks[r.d.rank | 0][0]}, ${r.d.shifts} of ${S(CBN.ranks[GOV][1], 'shift')}`, ok: r.d.rank === GOV - 1 && r.d.shifts >= CBN.ranks[GOV][1] })) }; }
+    const SH = SHIFTS.find(s => s[0] === c);   // hotel work and the club door: shifts bring the next post
+    if (SH) { const [, tb, post, top, posts, unit] = SH, L = q(`SELECT t.uid, t.data, u.name FROM ${tb} t JOIN users u ON u.id=t.uid WHERE json_extract(t.data,'$.on')=1 AND u.banned=0`).all().map(r => ({ ...r, sh: parse(r.data).sh | 0 })).sort((a, b) => b.sh - a.sh || a.uid - b.uid);
+      return { now: L.filter(r => post(r.sh) >= top).map(r => ({ id: r.uid, name: r.name })), next: L.filter(r => post(r.sh) < top).slice(0, 3).map(r => ({ id: r.uid, name: r.name, x: `${posts[post(r.sh)][0]}, ${S(r.sh, unit)}` })) }; }
     if (c === 'teacher') { const L = q("SELECT t.uid, t.data, u.name FROM teacher t JOIN users u ON u.id=t.uid WHERE json_extract(t.data,'$.on')=1 AND u.banned=0").all().map(r => ({ ...r, d: parse(r.data) })).sort((a, b) => (b.d.c | 0) - (a.d.c | 0) || (b.d.all | 0) - (a.d.all | 0)), top = TCH.classes.length - 1;
       return { now: L.filter(r => r.d.c >= top).map(r => ({ id: r.uid, name: r.name })), next: L.filter(r => !(r.d.c >= top)).slice(0, 3).map(r => ({ id: r.uid, name: r.name, x: `${TCH.classes[r.d.c | 0][0]}, ${S(r.d.all | 0, 'lesson')}` })) }; }
     if (c === 'agbero') { const P = park.state, L = q('SELECT m.uid, m.data, u.name FROM park_m m JOIN users u ON u.id=m.uid WHERE u.banned=0').all().map(r => ({ ...r, d: parse(r.data) })).filter(r => r.d.on && r.uid !== P.chair).sort((a, b) => (b.d.rp | 0) - (a.d.rp | 0)).slice(0, 3);

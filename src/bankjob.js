@@ -27,7 +27,7 @@ export const BRANCHES = [
   .map(([name, x, z, ry, gap], i) => ({ i, name, x, z, ry, gap, brand: BRANDS[name.split(' ')[0].toLowerCase()], bank: name.split(' · ')[0], area: name.split(' · ')[1], door: null }));
 
 /* ---------------- what the Bank Job app looks like: one thing to do on top, then big tiles with one short line each ---------------- */
-const IC = {
+export const IC = {
   walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M12.5 8 10 13l3.5 2.5V21M10 13l-2.5 8M12.5 8l3.5 3h3M12.5 8 8.5 9.5 7 12.5"/>', cap: '<path d="M12 4.5 22 9l-10 4.5L2 9z"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v5.5"/>',
   tie: '<path d="M8 3h8l-2.5 4h-3zM10.5 7 8.5 17l3.5 4 3.5-4-2-10"/>', stairs: '<path d="M3 20h5v-5h5v-5h5V5h3"/>', team: '<circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.4-4 2.8-6 6.2-6s5.8 2 6.2 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.5c2 .8 3 2.6 3.2 5.5"/>',
   bank: '<path d="M4 10v9M9.3 10v9M14.7 10v9M20 10v9M2.5 20.5h19M3 9 12 3.5 21 9z"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2M12 17v.1"/>', warn: '<path d="M12 4 2.5 20h19zM12 10v4.500M12 17.3v.1"/>',

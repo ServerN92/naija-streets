@@ -134,6 +134,31 @@
 "#e2b04a"
 ],
 "file": "ada_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_amaka": [
@@ -271,6 +296,31 @@
 "#e2b04a"
 ],
 "file": "amaka_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_basira": [
@@ -408,6 +458,31 @@
 "#e2b04a"
 ],
 "file": "basira_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_bisi": [
@@ -545,6 +620,31 @@
 "#e2b04a"
 ],
 "file": "bisi_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_chidi": [
@@ -637,6 +737,31 @@
 "#1a0d06"
 ],
 "file": "chidi_zuluw.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_chioma": [
@@ -774,6 +899,31 @@
 "#e2b04a"
 ],
 "file": "chioma_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_funmi": [
@@ -911,6 +1061,31 @@
 "#e2b04a"
 ],
 "file": "funmi_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_halima": [
@@ -1048,6 +1223,31 @@
 "#e2b04a"
 ],
 "file": "halima_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_kemi": [
@@ -1185,6 +1385,31 @@
 "#e2b04a"
 ],
 "file": "kemi_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_kola": [
@@ -1277,6 +1502,31 @@
 "#1a0d06"
 ],
 "file": "kola_zuluw.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_nkechi": [
@@ -1414,6 +1664,31 @@
 "#e2b04a"
 ],
 "file": "nkechi_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ],
 "p_simi": [
@@ -1551,6 +1826,301 @@
 "#e2b04a"
 ],
 "file": "simi_yoruba.glb"
+},
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_tunde": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_emeka": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_dayo": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_musa": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_femi": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_segun": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_sule": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_okon": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_tundeg": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
+}
+],
+"p_temi": [
+{
+"id": "hotel",
+"name": "Hotel staff uniform",
+"sw": [
+"#7a1f34",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "staff"
+},
+{
+"id": "hoteldesk",
+"name": "Hotel front desk suit",
+"sw": [
+"#7a1f34",
+"#c9a24a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "desk"
 }
 ]
 }

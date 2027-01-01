@@ -13,72 +13,72 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=7f7b98f263';
-import * as C2 from './char2.js?v=7f7b98f263';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=7f7b98f263';
-import { createPhone } from './phone.js?v=7f7b98f263';
-import { createGuide } from './guide.js?v=7f7b98f263'; import * as PIN from './pins.js?v=7f7b98f263'; import { createWayLine, createTurnChip } from './wayline.js?v=7f7b98f263'; import { taxiLight } from './taxilight.js?v=7f7b98f263';
-import { createSound } from './sound.js?v=182f91e51e';
-import { createFootball } from './football.js?v=7f7b98f263';
-import { createHair } from './hair.js?v=7f7b98f263';
-import { createFaces } from './face.js?v=7f7b98f263';
-import { createHome } from './home.js?v=7f7b98f263';
-import * as INTERIOR from './interior.js?v=7f7b98f263';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=7f7b98f263'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=7f7b98f263'; import * as FMC from './faceme.js?v=7f7b98f263'; import { createOutside } from './outside.js?v=7f7b98f263';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=7f7b98f263';
-import { STAND, createDealer } from './dealer.js?v=7f7b98f263';
-import { createMega } from './mega.js?v=7f7b98f263';
-import { createFans } from './fans.js?v=7f7b98f263';
-import { createGrad, drawCap } from './grad.js?v=7f7b98f263';
-import { createTidy } from './tidy.js?v=7f7b98f263'; import { createPets, petClean } from './pets.js?v=7f7b98f263'; import { createPetBody } from './petbody.js?v=7f7b98f263'; import * as PETWR from './petwear.js?v=7f7b98f263'; import { createServicesApp } from './services.js?v=7f7b98f263'; import { createCraftApp } from './craft.js?v=7f7b98f263';
-import * as BKX from './bankjob.js?v=7f7b98f263'; import * as BKY from './bankyard.js?v=7f7b98f263'; import * as DCODE from './dresscode.js?v=7f7b98f263'; import * as LIFTB from './liftui.js?v=7f7b98f263'; import * as RESTOX from './resto.js?v=7f7b98f263'; import { createRestoSale } from './restosale.js?v=7f7b98f263'; import { createChatRoom } from './chatroom.js?v=7f7b98f263'; import { createPeople } from './people.js?v=7f7b98f263'; import { createTalk } from './talk.js?v=7f7b98f263'; import { createLiveMap } from './livemap.js?v=7f7b98f263'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=7f7b98f263';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=7f7b98f263';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=7f7b98f263';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=7f7b98f263';
-import * as SHOEB from './shoes.js?v=7f7b98f263'; import * as NAILS from './nails.js?v=7f7b98f263'; import * as LOOKB from './looks.js?v=7f7b98f263'; import { createDress } from './dress.js?v=7f7b98f263';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=7f7b98f263';
-import { createTailor } from './tailor.js?v=7f7b98f263';
-import * as BATHX from './bath.js?v=7f7b98f263';
+import * as CLOCK from './clock.js?v=5047875cbb';
+import * as C2 from './char2.js?v=5047875cbb';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=5047875cbb';
+import { createPhone } from './phone.js?v=5047875cbb';
+import { createGuide } from './guide.js?v=5047875cbb'; import * as PIN from './pins.js?v=5047875cbb'; import { createWayLine, createTurnChip } from './wayline.js?v=5047875cbb'; import { taxiLight } from './taxilight.js?v=5047875cbb';
+import { createSound } from './sound.js?v=7f7b98f263';
+import { createFootball } from './football.js?v=5047875cbb';
+import { createHair } from './hair.js?v=5047875cbb';
+import { createFaces } from './face.js?v=5047875cbb';
+import { createHome } from './home.js?v=5047875cbb';
+import * as INTERIOR from './interior.js?v=5047875cbb';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=5047875cbb'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=5047875cbb'; import * as FMC from './faceme.js?v=5047875cbb'; import { createOutside } from './outside.js?v=5047875cbb';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=5047875cbb';
+import { STAND, createDealer } from './dealer.js?v=5047875cbb';
+import { createMega } from './mega.js?v=5047875cbb';
+import { createFans } from './fans.js?v=5047875cbb';
+import { createGrad, drawCap } from './grad.js?v=5047875cbb';
+import { createTidy } from './tidy.js?v=5047875cbb'; import { createPets, petClean } from './pets.js?v=5047875cbb'; import { createPetBody } from './petbody.js?v=5047875cbb'; import * as PETWR from './petwear.js?v=5047875cbb'; import { createServicesApp } from './services.js?v=5047875cbb'; import { createCraftApp } from './craft.js?v=5047875cbb';
+import * as BKX from './bankjob.js?v=5047875cbb'; import * as HJX from './hoteljob.js?v=5047875cbb'; import * as FCSX from './faces.js?v=5047875cbb'; import * as BNX from './bouncer.js?v=5047875cbb'; import * as BKY from './bankyard.js?v=5047875cbb'; import * as DCODE from './dresscode.js?v=5047875cbb'; import * as LIFTB from './liftui.js?v=5047875cbb'; import * as RESTOX from './resto.js?v=5047875cbb'; import { createRestoSale } from './restosale.js?v=5047875cbb'; import { createChatRoom } from './chatroom.js?v=5047875cbb'; import { createPeople } from './people.js?v=5047875cbb'; import { createTalk } from './talk.js?v=5047875cbb'; import { createLiveMap } from './livemap.js?v=5047875cbb'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=5047875cbb';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=5047875cbb';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=5047875cbb';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=5047875cbb';
+import * as SHOEB from './shoes.js?v=5047875cbb'; import * as NAILS from './nails.js?v=5047875cbb'; import * as LOOKB from './looks.js?v=5047875cbb'; import { createDress } from './dress.js?v=5047875cbb';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=5047875cbb';
+import { createTailor } from './tailor.js?v=5047875cbb';
+import * as BATHX from './bath.js?v=5047875cbb';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=7f7b98f263';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=7f7b98f263';
-import { createWorkRooms } from './work.js?v=7f7b98f263';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=7f7b98f263';
-import * as TCHX from './teach.js?v=7f7b98f263';
-import { createHomeRooms } from './homes.js?v=7f7b98f263';
-import { createLounge, LOUNGE } from './lounge.js?v=7f7b98f263';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=7f7b98f263';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=7f7b98f263';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=7f7b98f263';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=7f7b98f263';
-import { createDance } from './dance.js?v=7f7b98f263';
-import { createSecret } from './secret.js?v=7f7b98f263';
-import { createSeller } from './seller.js?v=7f7b98f263';
-import { createBag } from './bag.js?v=7f7b98f263';
-import { createSkate } from './skatesport.js?v=7f7b98f263';
-import { createFarm } from './farm.js?v=7f7b98f263';
-import { createCrops } from './farmcrops.js?v=7f7b98f263'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=7f7b98f263'; import { createFarmBody } from './farmbody.js?v=7f7b98f263';
-import { createAnimals } from './animals.js?v=7f7b98f263';
-import { createNature } from './nature.js?v=7f7b98f263';
-import { createBusiness } from './business.js?v=7f7b98f263';
-import { createOnline } from './online.js?v=7f7b98f263';
-import { createPolice } from './police.js?v=7f7b98f263';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=7f7b98f263';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=7f7b98f263';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=7f7b98f263';
-import { createHomeLife } from './homelife.js?v=7f7b98f263';
-import { createShisha } from './shisha.js?v=7f7b98f263';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=7f7b98f263';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=5047875cbb';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=5047875cbb';
+import { createWorkRooms } from './work.js?v=5047875cbb';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=5047875cbb';
+import * as TCHX from './teach.js?v=5047875cbb';
+import { createHomeRooms } from './homes.js?v=5047875cbb';
+import { createLounge, LOUNGE } from './lounge.js?v=5047875cbb';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=5047875cbb';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=5047875cbb';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=5047875cbb';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=5047875cbb';
+import { createDance } from './dance.js?v=5047875cbb';
+import { createSecret } from './secret.js?v=5047875cbb';
+import { createSeller } from './seller.js?v=5047875cbb';
+import { createBag } from './bag.js?v=5047875cbb';
+import { createSkate } from './skatesport.js?v=5047875cbb';
+import { createFarm } from './farm.js?v=5047875cbb';
+import { createCrops } from './farmcrops.js?v=5047875cbb'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=5047875cbb'; import { createFarmBody } from './farmbody.js?v=5047875cbb';
+import { createAnimals } from './animals.js?v=5047875cbb';
+import { createNature } from './nature.js?v=5047875cbb';
+import { createBusiness } from './business.js?v=5047875cbb';
+import { createOnline } from './online.js?v=5047875cbb';
+import { createPolice } from './police.js?v=5047875cbb';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=5047875cbb';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=5047875cbb';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=5047875cbb';
+import { createHomeLife } from './homelife.js?v=5047875cbb';
+import { createShisha } from './shisha.js?v=5047875cbb';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=5047875cbb';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=7f7b98f263';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=7f7b98f263';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=7f7b98f263';   // the twenty places a new player can start from
-const BUILD='7f7b98f263';
-import { createWetBridge } from './wet.js?v=7f7b98f263';
-import { createSpeedFx } from './speedfx.js?v=7f7b98f263';
-import { createJets } from './jets.js?v=7f7b98f263';
+import * as SUITEX from './suiteshop.js?v=5047875cbb';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=5047875cbb';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=5047875cbb';   // the twenty places a new player can start from
+const BUILD='5047875cbb';
+import { createWetBridge } from './wet.js?v=5047875cbb';
+import { createSpeedFx } from './speedfx.js?v=5047875cbb';
+import { createJets } from './jets.js?v=5047875cbb';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -129,7 +129,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=7f7b98f263',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=5047875cbb',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4034,7 +4034,7 @@ function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','
   if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
 function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   // stand still for a while and you take out your phone (moves arrive with the people files)
-  if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
+  if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
   // (the new people's walks slow right down instead of mixing with standing)
   else { hero.still=0; hero.fid=null; const wb=hero.look&&hero.look.wv?Math.min(WALK_V,.6):WALK_V; if(speed<=WALK_V){ const k=Math.min(1,speed/wb); ti=1-k; tw=k; } else if(CARRY.p) tw=1; else { const k=clamp((speed-WALK_V)/(RUN_V-WALK_V),0,1); tw=1-k; tr=k; } }
   const s=1-Math.exp(-10*dt), w=hero.w; w.idle+=(ti-w.idle)*s; w.walk+=(tw-w.walk)*s; w.run+=(tr-w.run)*s;
@@ -7936,7 +7936,8 @@ const gownWho=()=>{ const P=v2Of(WARD.cur); return !!(P&&!P.mx&&!P.npc&&isV2(WAR
 const gownsMine=()=>GOWNS.filter(G=>!G.man===isF()), lvName=i=>`Level ${i+1} (${rankName(i)})`;
 // a grand one can be bought by anybody with the money, but is worn only from its level up (the ones bought before the levels came: always)
 const gownMay=(id,c)=>myRank()>=GOWN[id].lv||!!((LIFE.gf[id]||0)>>c&1), gownToGo=G=>Math.max(0,RANKS[G.lv][3]-(LIFE.cr|0)).toLocaleString();
-const gownOn=()=>{ if(!LIFE.gon||!gownWho()) return null; const o=gownParse(LIFE.gon); return o&&!GOWN[o.id].man===isF()&&gownMay(o.id,o.c)?o:null; };
+const WKIT={on:null};   // the hotel uniform while you work: {id, i: the clothes you had on}; they come back when you leave
+const gownOn=()=>{ if(WKIT.on||!LIFE.gon||!gownWho()) return null; const o=gownParse(LIFE.gon); return o&&!GOWN[o.id].man===isF()&&gownMay(o.id,o.c)?o:null; };
 const gownLocked=G=>toast(`🔒 ${G.name} is yours, but you can wear it from ${lvName(G.lv)}. You are ${lvName(myRank())}: ${gownToGo(G)} street cred to go. Keep playing!`,5);
 const gownWant=()=>!!gownOn()&&!SWIM.on&&!SWD.w&&!(HL.act&&HL.act.kind==='bath')&&!(POLICE&&POLICE.duty())&&!FIGHT.dead;
 const gownOwn=(id,c)=>!!((LIFE.gw[id]||0)>>c&1), umOwn=(id,c)=>gownOwn(id,c)||!!((LIFE.gu[id]||0)>>c&1);
@@ -8569,7 +8570,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
   setDest:pl=>{ mapView.setDest(pl.x,pl.z,pl); if(!PHONE.open) toast(`Your map don show the way to ${pl.name}.`,2.6); },
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
-  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), teachjob:T=>TCH.J.view(T), teachAsk:()=>tchSend({a:'info'}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), teachjob:T=>TCH.J.view(T), teachAsk:()=>tchSend({a:'info'}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), hoteljob:T=>HTL.J.view(T), hoteljobAsk:()=>htlSend({a:'info'}), bouncerjob:T=>BNC.J.view(T), bouncerjobAsk:()=>bncSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); }, chats:()=>PPL?PPL.chats():[], chat:(v,n)=>{ closePhone(); if(PPL) PPL.show(v,n); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
@@ -11500,7 +11501,7 @@ function freeDoor(h,t){ const day=Math.floor(Date.now()/864e5), n=t.d[1]-t.d[0]+
 function hotelRows(){ const h=H.cur, G=HOTELS[h].grand; return tiers(h).map((t,ti)=>[t,ti]).sort((a,b)=>a[0].price-b[0].price).map(([t,ti])=>{ const mine=STAY&&STAY.h===h&&STAY.t===ti, n=G?t.n:mine?STAY.n:freeDoor(h,t);
   return {name:`${t.name} · ${roomNo(t.f,n)}`,sub:t.what+` · floor ${t.f}`,price:mine?0:t.price,btn:mine?'Your room':naira(t.price),off:mine,rank:G&&!mine?(ti<2?4:ti<4?5:7):0,
     act:()=>{ const was=STAY; STAY={h,t:ti,n,until:Date.now()+864e5}; try{ localStorage.setItem('naija-hotel',JSON.stringify(STAY)); }catch(e){}
-      closeMenu(); toast(`${was?'You don change room. ':''}Here is your key card for Room ${roomNo(t.f,n)}. Take the lift to floor ${t.f}.`,4); } }; }); }
+      hotelBooked(h,t.price); closeMenu(); toast(`${was?'You don change room. ':''}Here is your key card for Room ${roomNo(t.f,n)}. Take the lift to floor ${t.f}.`,4); } }; }); }
 function hotelMenu(){ const G=HOTELS[H.cur].grand; openMenu(HOTELS[H.cur].name.toUpperCase()+' · RECEPTION',G?'Five stars · a night in Ikeja GRA':'A night in Lagos',hotelRows); toast(mpick(['"Welcome! Which room would you like?"','"Good evening sir/ma. We have rooms available."','"Welcome to our hotel. How many nights?"']),2.6); }
 async function enterLobby(i){ if(busy) return; if(HOTELS[i]&&HOTELS[i].grand) return enterEko(); const R=await intGet('int_hotel_lobby','Opening the hotel…'); if(!R) return; H.cur=i; setupLobby(R); R.label=HOTELS[i].name;
   setSign(R.signs.sign_reception,HOTELS[i].name.toUpperCase()+'\nRECEPTION',HOTEL_NAMES[hotLook(i)][1],'#f6e3b4');
@@ -11513,10 +11514,10 @@ function setupLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R
       if(!R.free(x,z,.7)||Math.hypot(x-M.spawn.x,z-M.spawn.z)<5||Math.hypot(x-M.desk.x,z-M.desk.z)<3||Math.hypot(x-M.lift.x,z-M.lift.z)<3) continue; folk(R.scene,who[k][0],{x,z,yaw:rnd()*6.28},who[k][1],R.folk); k++; } };
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(HOTELS[H.cur].door),1.8);
-  R.spot(M.desk,'Talk to the receptionist',hotelMenu,1.8);
-  R.spot(M.lift,()=>STAY&&STAY.h===H.cur?`Take the lift to floor ${stayTier().f}`:'Take the lift',()=>{ if(!(STAY&&STAY.h===H.cur)){ toast('"You need a key card for the lift. Book a room at reception."',3); return; } liftRide(0,stayTier().f); },1.8);
-  R.spot(M.bar_door,'Go to the lounge bar',enterLounge,1.8);
-  setSign(R.signs.sign_bar,'LOUNGE BAR','#2a1d14','#e9c46a'); }
+  R.spot(M.desk,()=>hotelDeskWork()?'Go behind the desk':'Talk to the receptionist',hotelFront(hotelMenu),1.8);
+  hotelSpot(R,'lift',M.lift,()=>STAY&&STAY.h===H.cur?`Take the lift to floor ${stayTier().f}`:'Take the lift',()=>{ if(!(STAY&&STAY.h===H.cur)){ toast('"You need a key card for the lift. Book a room at reception."',3); return; } liftRide(0,stayTier().f); },1.8);
+  hotelSpot(R,'bar',M.bar_door,'Go to the lounge bar',enterLounge,1.8);
+  setSign(R.signs.sign_bar,'LOUNGE BAR','#2a1d14','#e9c46a'); hotelLife(R,{far:M.bar_door,board:{x:3.5,z:2.6,yaw:-.62}}); }
 async function goFloor(f,door){ if(busy) return; const L=hotLook(H.cur), R=await hotGet(`corr_${L}`,k=>k.corridor(L,hotNight())); if(!R) return; H.floor=f; setupCorridor(R);
   for(let n=1;n<=8;n++) setSign(R.signs['plate_'+n],n<=doorsOn(f)?String(roomNo(f,n)):'STAFF','#b08a3e','#1b140c');
   setSign(R.signs.sign_floor,HOTELS[H.cur].grand?`FLOOR ${f}\n${f===1?'ROOMS 101 - 105':'SUITES 201 - 205'}`:`FLOOR ${f}\n${['ROOMS','DELUXE ROOMS','EXECUTIVE SUITES','FAMILY SUITES',L?'ROYAL SUITES':'PRESIDENTIAL'][f-1]}`,'#1d1712','#f3e3c3'); R.label=`${HOTELS[H.cur].name} · floor ${f}`;
@@ -11524,11 +11525,11 @@ async function goFloor(f,door){ if(busy) return; const L=hotLook(H.cur), R=await
 function setupCorridor(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks;
   R.camDist=2.9; R.fill=R=>{ folk(R.scene,'mama',{x:.35,z:-9,yaw:Math.PI/2},['idle_2','idle_1'],R.folk); folk(R.scene,'suit_lady',{x:1.7,z:2.5,yaw:-1.9},['phone','f_talk','idle_suit'],R.folk); };   // the housekeeper at her trolley, a guest by the lifts
   fillRoom(R);
-  for(const k of ['lift','lift_2']) R.spot(M[k],'Take the lift down to the lobby',()=>liftRide(H.floor,0),1.2);
+  for(const k of ['lift','lift_2']) hotelSpot(R,'lift',M[k],'Take the lift down to the lobby',()=>liftRide(H.floor,0),1.2);
   for(let n=1;n<=8;n++){ const m=M['door_'+n]; if(!m) continue;
-    R.spot(m,()=>{ const f=H.floor; if(n>doorsOn(f)) return 'Staff only'; const mine=STAY&&STAY.h===H.cur&&stayTier().f===f&&STAY.n===n; return mine?`Open Room ${roomNo(f,n)} (your room)`:`Room ${roomNo(f,n)}`; },
+    hotelSpot(R,'door',m,()=>{ const f=H.floor; if(n>doorsOn(f)) return 'Staff only'; const mine=STAY&&STAY.h===H.cur&&stayTier().f===f&&STAY.n===n; return mine?`Open Room ${roomNo(f,n)} (your room)`:`Room ${roomNo(f,n)}`; },
       ()=>{ const f=H.floor; if(n>doorsOn(f)){ toast('Staff only. Locked.'); return; } const mine=STAY&&STAY.h===H.cur&&stayTier().f===f&&STAY.n===n;
-        if(mine) openHotelRoom(); else toast(mpick(['Locked. Someone dey inside.','"Do not disturb" dey the door.','Locked. Book this room at reception.']),2.4); },1.1); } }
+        if(mine) openHotelRoom(); else toast(mpick(['Locked. Someone dey inside.','"Do not disturb" dey the door.','Locked. Book this room at reception.']),2.4); },1.1,n); } }
 async function enterLobbyFrom(at){ if(HOTELS[H.cur]&&HOTELS[H.cur].grand) return enterEko(at); const R=await intGet('int_hotel_lobby'); if(!R) return; setupLobby(R); goRoom(R,backOf(R.marks[at])); }
 async function openHotelRoom(){ if(busy||!STAY) return; const t=stayTier(), G=HOTELS[STAY.h].grand; if(G) ekoDrop(t.m); const L=hotLook(STAY.h), v=STAY.n%3, R=t.b?await hotGet(`${t.b}_${L}_${v}`,k=>k.room(t.b,L,v,hotNight()),'Opening the door…'):await intGet(t.m,'Opening the door…'); if(!R) return; if(G) setupEkoRoom(R,t); else if(t.b) setupHotRoom(R,t); else setupHotelRoom(R,STAY.t);
   R.label=`${HOTELS[H.cur].name} · Room ${roomNo(t.f,STAY.n)}`; goRoom(R,'spawn',mpick([`Room ${roomNo(t.f,STAY.n)}. Enjoy your stay!`,`Room ${roomNo(t.f,STAY.n)}. Na correct room be this!`])); }
@@ -11635,7 +11636,7 @@ function gbDoorside(c){ const r=c.r, ry=r.ry, g=new THREE.Group(), d=c.door, gol
     const rope=l=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,.9],[.25,.77],[.5,.72],[.75,.77],[1,.9]].map(([t,y])=>new THREE.Vector3((t-.5)*l,y,0))),14,.026,7);
     for(const u of [-1.2,1.2]) at(new THREE.Mesh(rope(1.35).rotateY(Math.PI/2),red),u,-.075,0); GB.rope=at(new THREE.Mesh(rope(2.4),red),0,.6,0); scene.add(g); }
   worldGroup(c.x,c.z,G=>{ const ids=gbIds(GB_M); ['bouncer_1','bouncer_2'].forEach((k,i)=>{ const m=markAt(r,k); if(!m) return; const id=ids[(i*2+1)%Math.max(1,ids.length)], C=PEOPLE.casts[id];
-      const f=C?cbnPerson(scene,id,{...m,yaw:ry},C.clips.idle_1||C.clips[C.idle0],G.list,['suit']):folk(scene,'areaboy',m,['idle_1'],G.list); if(f){ f.yaw0=ry; GB.men.push(f); } });
+      const f=C?cbnPerson(scene,id,{...m,yaw:ry},C.clips.idle_1||C.clips[C.idle0],G.list,['suit']):folk(scene,'areaboy',m,['idle_1'],G.list); if(f){ f.yaw0=ry; GB.men.push(f); if(i){ BNC.men[0]=f; if(BNC.on&&BNC.c===0) f.root.visible=false; } } });
     G.tick=dt=>{ GB.noT-=dt; GB.rope.visible=myRank()<GB.need;   // closed for you until your rank is right
       const near=mode==='walk'&&Math.hypot(player.x-c.door.x,player.z-c.door.z)<6; for(const f of GB.men){ const q=f.root.position, want=near?Math.atan2(player.x-q.x,player.z-q.z):f.yaw0; f.root.rotation.y=lerpA(f.root.rotation.y,want,Math.min(1,dt*4)); if(f.no&&GB.noT<=0){ f.no=false; folkDo(f,['idle_1','idle_suit']); } } }; }); }
 function gbNo(line){ GB.tries++; GB.noT=3.6; for(const f of GB.men){ f.no=true; folkDo(f,['no','argue','talk']); } toast('Bouncer: "'+line+'"',5.5); return false; }
@@ -11917,15 +11918,15 @@ function setupEkoLobby(R){ fillRoom(R); if(R.ready) return; R.ready=true; const 
     roomGuests(R,7,[-10,-15,10,6],41,TALK,[M.spawn,M.desk,M.concierge,M.piano]); };
   fillRoom(R);
   R.spot(M.exit,'Go back outside',()=>leaveRoom(EKO.door),1.6);
-  R.spot(M.desk,'Talk to the receptionist',hotelMenu,1.8);
+  R.spot(M.desk,()=>hotelDeskWork()?'Go behind the desk':'Talk to the receptionist',hotelFront(hotelMenu),1.8);
   R.spot(M.concierge,'Talk to the concierge',ekoConcierge,1.6);
   const up=k=>()=>{ if(!(STAY&&STAY.h===EKO.i)){ toast(k?'Security: "Upstairs na for guests only. Book a room at reception."':'"You need a key card for the lift. Book a room at reception."',3); return; } if(k) goFloor(stayTier().f); else liftRide(0,stayTier().f); };
-  for(const k of ['lift','lift_l','lift_r']) R.spot(M[k],()=>STAY&&STAY.h===EKO.i?`Take the lift to floor ${stayTier().f}`:'Take the lift',up(0),1.5);
+  for(const k of ['lift','lift_l','lift_r']) hotelSpot(R,'lift',M[k],()=>STAY&&STAY.h===EKO.i?`Take the lift to floor ${stayTier().f}`:'Take the lift',up(0),1.5);
   for(const k of ['stairs_l','stairs_r']) R.spot(M[k],()=>STAY&&STAY.h===EKO.i?`Walk up the grand stairs to floor ${stayTier().f}`:'Walk up the grand stairs',up(1),1.6);
   R.spot(M.wine,'Go into The Cellar (wine bar)',enterCellar,1.6);
   R.spot(M.club,()=>CLUB.paid==='velvet'||(STAY&&STAY.h===EKO.i)?'Go into VELVET (club)':`Go into VELVET (club · ${naira(EKO.fee)})`,enterVelvet,1.6);
   for(const k of ['pool','pool_2']) R.spot(M[k],'Go out to the pool and garden',()=>leaveRoom(EKO.back),1.8);
-  R.spot(M.piano,'Play the grand piano',()=>toast(mpick(['You play small Fela tune. The whole lobby dey clap!','Soft jazz from the white piano. Classy!','You press two keys. The pianist look you somehow.']),2.8),1.5); }
+  R.spot(M.piano,'Play the grand piano',()=>toast(mpick(['You play small Fela tune. The whole lobby dey clap!','Soft jazz from the white piano. Classy!','You press two keys. The pianist look you somehow.']),2.8),1.5); hotelLife(R,{far:M.concierge,back:{x:M.receptionist.x,z:(M.receptionist.z+M.receptionist_2.z)/2},board:{x:3.9,z:11.4,yaw:-.6}}); }
 function ekoConcierge(){ toast(mpick(['"Good day. How may I help you today?"','"Welcome. Anything you need, just ask."']),2.2);
   openMenu('CONCIERGE · EKO GRAND','Golf, spa, cars and the helipad',[
     {name:'Round of golf (6 holes)',sub:'Clubs, caddie and cart. Course behind the hotel',price:5000000,act:()=>{ closeMenu(); golfRound(); }},
@@ -12159,7 +12160,7 @@ function folkCrowd(){ for(const G of [...WFOLK.groups,...SETS.filter(S=>S.people
 function updateWorldFolk(dt){ if(!PEOPLE.n) return; for(const G of WFOLK.groups){ const d=Math.hypot(G.x-player.x,G.z-player.z);
     if(!G.list&&d<230){ G.list=[]; G.make(G); } if(!G.list) continue; const on=d<260; if(on!==G.on){ G.on=on; for(const f of G.list) f.root.visible=on; } if(!on) continue;
     if(G.tick) G.tick(dt); if(FOLK_FAR) folkFar(G); for(const f of G.list) if(!f.far&&Math.hypot(f.root.position.x-camera.position.x,f.root.position.z-camera.position.z)<120) f.mixer.update(dt); } }
-for(const c of VENUES.clubs){ const r=c.r; if(c.i===0){ gbDoorside(c); continue; } worldGroup(c.x,c.z,G=>{ folk(scene,'areaboy',markAt(r,'bouncer_1'),['fight_idle','idle_1'],G.list); folk(scene,'areaboy',markAt(r,'bouncer_2'),['idle_1','phone'],G.list); }); }
+for(const c of VENUES.clubs){ const r=c.r; if(c.i===0){ gbDoorside(c); continue; } worldGroup(c.x,c.z,G=>{ folk(scene,'areaboy',markAt(r,'bouncer_1'),['fight_idle','idle_1'],G.list); const f=folk(scene,'areaboy',markAt(r,'bouncer_2'),['idle_1','phone'],G.list); if(f){ BNC.men[c.i]=f; if(BNC.on&&BNC.c===c.i) f.root.visible=false; } }); }
 if(STATION.r&&STATION.r.M.marks) worldGroup(STATION.x,STATION.z,G=>folk(scene,'police_m',markAt(STATION.r,'guard'),['idle_1','phone'],G.list));
 if(VENUES.carstand) worldGroup(VENUES.carstand.x,VENUES.carstand.z,G=>{ const V=VENUES.carstand; folk(scene,'baba',V.at(-1.7,4.6,.5),['talk','idle_baba'],G.list); folk(scene,'suit_lady',V.at(2.6,3.4,-.4),['idle_suit','f_talk'],G.list); });
 // two brand new ones behind the glass
@@ -12945,7 +12946,7 @@ const BKJ={J:null,at:null,R:null,desk:null,line:null}, isBk=R=>!!R&&/^int_bank(_
 const cbnPlace=()=>{ const p=PLACES.find(p=>p.name==='Central Bank of Nigeria')||{x:0,z:0}; return {x:p.x,z:p.z,name:'Central Bank of Nigeria'}; };
 BKJ.J=BKX.createBankJob({naira,dress:()=>dressInfo(),cbn:()=>CBNO.me,pos:()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player,cbnPlace,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   way:p=>{ closePhone(); if(mode==='interior'&&isBk(ROOM)&&BKJ.at&&p.name===BKJ.at.name) return toast('You are in your bank. Follow the arrows on the floor to your desk.',3); mapView.setDest(p.x,p.z,{name:p.name,x:p.x,z:p.z,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); },
-  join:b=>{ if(tchIn()) tchSend({a:'quit'}); if(LIFE.job!=='banker'){ LIFE.job='banker'; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } BKJ.go=1; bkrSend({a:'join',b}); }, quit:()=>bkrSend({a:'quit'}), find:()=>bkrSend({a:'find'}), cert:k=>bkrSend({a:'cert',k}), invite:n=>bkrSend({a:'invite',n})});
+  join:b=>{ jobTake('banker'); BKJ.go=1; bkrSend({a:'join',b}); }, quit:()=>bkrSend({a:'quit'}), find:()=>bkrSend({a:'find'}), cert:k=>bkrSend({a:'cert',k}), invite:n=>bkrSend({a:'invite',n})});
 const bkrIn=()=>!!(BKJ.J.me&&BKJ.J.me.on||CBNO.me&&CBNO.me.on), bkrSh=()=>CBNO.me&&CBNO.me.on?99:BKJ.J.me?BKJ.J.me.sh:0, bkrOpen=()=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('bankjob'); };
 function bkrOn(m){ const J=BKJ.J;
   if(m.t==='bkrme'){ const was=J.me; J.me=m.m; if(m.m.out&&CBNO.me&&CBNO.me.may===0) ON.send({t:'cbn',a:'info'}); if(m.m.on&&NEWS) for(let b=0;b<20;b++) NEWS.on({x:'bkinv'+b}); if(PH){ PH.event('bankjob'); PH.event('hustle'); } if(BKJ.at) bankDesks(); if(!was) bkrOffer(); bkrPaper(was); return; }
@@ -13029,7 +13030,7 @@ const tchNeed=()=>DCODE.needTeach(TCH.J&&TCH.J.S.me?TCH.J.S.me.c:0), tchDress=()
 const tchOpen=p=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('teachjob',p); }, tchSms=x=>{ if(PH) PH.event('sms',{id:'teachjob',n:'The school',c:'#2f6f4f',e:'📚',x}); };
 TCH.J=TCHX.createTeach({naira,send:tchSend,kids:()=>TCH.K,pos:()=>player,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},desk:()=>ROOM.marks.desk||player,poseOf:k=>POSE_OF[k],board:L=>tchBoard(L),point:on=>{ if(on===TCH.ptr) return; TCH.ptr=on; TCH.line=arrowsOff(TCH.line); const d=ROOM.marks&&ROOM.marks.desk; if(on&&d&&ROOM.name==='int_class') TCH.line=arrowLine(ROOM.scene,[[player.x,player.z],[player.x<-1?player.x:-1,Math.min(player.z,d.z)],[d.x,d.z]]); },
   beep:k=>k===2?phoneBeep(880,.08,.14):k===3?phoneBeep(1180,.05,.1):k?phoneBeep(1320,.1,.16):phoneBeep(300,.14,.14),toast,css:()=>BKX.bkCss(),dress:()=>tchDress(),signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
-  join:()=>{ const J=jobOf('teacher'); if(cbnStaff()) return toast(CBN_STAY,4); if(bkrIn()) bkrSend({a:'quit'}); if(LIFE.job!=='teacher'&&J){ LIFE.job='teacher'; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } TCH.go=1; tchSend({a:'join'}); },
+  join:()=>{ const J=jobOf('teacher'); if(cbnStaff()) return toast(CBN_STAY,4); if(J) jobTake('teacher'); TCH.go=1; tchSend({a:'join'}); },
   go:()=>{ closePhone(); if(mode==='interior'&&isCls(ROOM)) return toast(ROOM.name==='int_class'?'You are in your class. Stand in front of the board.':'Go through the door of your class.',3); const p=tchPlace(); if(p){ mapView.setDest(p.x,p.z,{...p,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); } },
   paid:m=>{ credAdd('work',10,false,'lesson'); JOBEV('lesson'); if(m.v) tchSms('Ten lessons are done. Your class is ready to vote. Go and stand in front of the board.'); },
   up:V=>{ const up=V.pass&&V.to>V.c; bigMsg(up?'PROMOTED 🎉':V.pass?'THEY SAID YES':'NOT THIS TIME',V.pass?'ok':'',`${V.yes} yes, ${20-V.yes} no`); if(V.pass) credAdd('promo',100,true); tchSms(up?`Congratulations! ${V.yes} of 20 pupils said yes. You now teach ${TCHX.CLASSES[V.to][0]}: ${naira(TCHX.CLASSES[V.to][1])} a day.${DCODE.needTeach(V.to)>DCODE.needTeach(V.c)?' This class needs better clothes. Look in Teacher, Work clothes.':''}`:V.pass?`${V.yes} of 20 pupils said yes. The next class is not open yet, so you get a new class here.`:`Only ${V.yes} of 20 pupils said yes. Teach the class for another season and take good care of them.`); }});
@@ -13936,7 +13937,7 @@ function cookQuick(m){ if(HL.act||busy) return; cookMenu(k=>{ if(mode!=='interio
 function careEat(k){ LIFE.eat=Math.max(0,LIFE.eat-k); if(LIFE.eat<.75) LIFE_SYNC.warnEat=false; lifeSave(); }
 function careSleep(to){ LIFE.sleep=Math.min(LIFE.sleep,to); if(LIFE.sleep<.75) LIFE_SYNC.warnSleep=false; lifeSave(); }
 // what you wear must be yours: rags until you buy better (the police uniform goes on by itself on duty)
-function lifeWear(){ const id=WARD.cur; if(!hero||!isV2(id)||WARD.busy) return; const C=V2.casts[id]; if(!C||!C.meta||!C.meta.outfits) return;
+function lifeWear(){ const id=WARD.cur; if(!hero||!isV2(id)||WARD.busy||WKIT.on) return; const C=V2.casts[id]; if(!C||!C.meta||!C.meta.outfits) return;
   const outs=C.meta.outfits, o=outs[fitOf(id)]; if(o&&o.id!=='police'&&owns(o.id)) return; const r=outs.findIndex(x=>x.id==='rags'); if(r>=0) wearFit(r,true); }
 if(LIFEC){ const C=LIFEC;
   if(C.tentDoor) DOORS.push({x:C.tentDoor.x,z:C.tentDoor.z,r:1.8,label:()=>myNet()||LIFE.sl?'':homeNow()==='tent'?'Your tent · sleep, change clothes':'Empty tent · you don pack comot',act:()=>myNet()||LIFE.sl?0:homeNow()==='tent'?tentMenu():toast('You no dey live for here again. Go your own house.',3)});
@@ -14002,7 +14003,7 @@ const GUIDE={scene:null,key:'',path:[],t:0,re:0,
     const g=new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI/2); g.rotateY(Math.PI); const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:0xFFC21A,transparent:true,opacity:.92,depthWrite:false,fog:false,side:THREE.DoubleSide}),48); m.count=0; m.frustumCulled=false; m.renderOrder=3; return m; })(),
   lab:PIN.plate(' ',0xF2B705,.32), txt:''};
 for(const o of [GUIDE.ring,GUIDE.arrow,GUIDE.lab]) o.layers.enableAll(); GUIDE.lab.material.depthTest=false; GUIDE.lab.renderOrder=5;
-function guideTarget(){ if(mode!=='interior'||!ROOM||!ROOM.marks) return null; const R=ROOM, M=R.marks, mine=STAY&&STAY.h===H.cur;
+function guideTarget(){ if(mode!=='interior'||!ROOM||!ROOM.marks) return null; const R=ROOM, M=R.marks, mine=STAY&&STAY.h===H.cur, wk=hotelGuide(); if(wk!==undefined) return wk;
   if(R.name==='int_hotel_lobby'||R.name==='int_eko_lobby') return mine?{m:M.lift,txt:`LIFT TO FLOOR ${stayTier().f}`}:{m:M.desk,txt:'RECEPTION · BOOK A ROOM'};
   if(/^hot_corr/.test(R.name)){ if(mine&&stayTier().f===H.floor&&M['door_'+STAY.n]) return {m:M['door_'+STAY.n],txt:`ROOM ${roomNo(H.floor,STAY.n)} · YOUR ROOM`}; return {m:M.lift,txt:mine?`LIFT TO FLOOR ${stayTier().f}`:'LIFT TO THE LOBBY'}; }
   return null; }
@@ -14487,6 +14488,105 @@ function foodSpot(){ const L=foodMine(); return foodGo(L.find(b=>b.kind==='buka'
 function shiftDone(m){ if(m.ok>0){ JOBEV('food_plate',m.ok); JOBEV(m.own===1?'food_own':'food_shift'); }
   HUS.shl=m.own===2?HUS.shl:{d:new Date().toDateString(),n:m.left|0}; const up=m.own===0?Math.round(m.got*(jobMul('resto')-1)/50)*50:0; if(up>0){ addCash(up,undefined,'Work: resto'); cashHUD(); toast(`+${naira(up)} extra for a ${jobTitle('resto').toLowerCase()}.`,3); } }
 const noShift=()=>!!HUS.shl&&HUS.shl.n<=0&&HUS.shl.d===new Date().toDateString();
+/* ================= working in a hotel, and the bouncer at the club =================
+   src/hoteljob.js and src/bouncer.js have the posts, the work and the apps; the servers' files of the same names keep shifts and pay.
+   Here: the staff and the guests who walk through the lobby, what the places in the hotel say to a worker, and the gate at night. */
+const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='hotel'?HTL.J:id==='bouncer'?BNC.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); };
+const jobPos=()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player, hotelCur=()=>{ const h=HOTELS[H.cur]; return mode==='interior'&&h&&ROOM&&typeof ROOM.label==='string'&&ROOM.label.startsWith(h.name)?h:null; };
+// one work at a time: taking this one leaves the bank, the hotel or the club you worked for
+function jobOnly(id){ if(id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(id!=='hotel'&&HTL.J.me&&HTL.J.me.on) htlSend({a:'quit'}); if(id!=='bouncer'&&BNC.J.me&&BNC.J.me.on) bncSend({a:'quit'}); if(id!=='teacher'&&tchIn()) tchSend({a:'quit'}); }
+function jobTake(id){ if(LIFE.job!==id){ LIFE.job=id; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } jobOnly(id); }
+const jobWay=p=>{ closePhone(); if(!p) return; if(mode==='interior'&&hotelCur()&&hotelCur().name===p.name) return toast('You are in your hotel. Go to the staff board in the lobby.',3); mapView.setDest(p.x,p.z,{name:p.name,x:p.x,z:p.z,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); };
+const jobAct=(id,who,c,e)=>({naira,pos:jobPos,toast,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },way:jobWay,beep:()=>phoneBeep(1250,.05,.1),ui:{CSS:BKX.CSS,IC:BKX.IC},changed:()=>{ if(PH){ PH.event(id); PH.event('hustle'); } },
+  paid:()=>{ credAdd('work',10,false,who); cashHUD(); if(PH) PH.event('hustle'); }, hired:(t,p)=>{ closePhone(); toast(t,5); if(p&&mode!=='interior') jobWay(p); },
+  promoted:(up,pay)=>{ bigMsg('PROMOTED 🎉','ok',up); if(PH) PH.event('sms',{id,n:who,c,e,x:`Congratulations! You are now ${up}. Your new pay is ${naira(pay)} for a full ${id==='bouncer'?'night':'day'}.`}); }});
+HTL.J=HJX.createHotelJob({...jobAct('hoteljob','Your hotel','#7a2636','🏨'),send:htlSend,hotels:()=>HOTELS,cur:hotelCur,room:()=>ROOM,floor:()=>H.floor,tiers:()=>tiers(H.cur),openMenu,closeMenu,fade:f=>fadeSwap(f),
+  join:h=>{ jobTake('hotel'); htlSend({a:'join',h}); },quit:()=>htlSend({a:'quit'}),isLobby:R=>!!R&&/^int_(hotel|eko)_lobby$/.test(R.name),isCorridor:R=>!!R&&/^hot_corr/.test(R.name),inRoom:()=>!!HTL.room&&ROOM===HTL.room.R,
+  dirtLeft:()=>{ const w=hotelDirt(); return w?TIDY.key()===w.key&&TIDY.mode()==='hotel'?TIDY.left():w.n:0; },lift:f=>liftRide(/^hot_corr/.test(ROOM.name)?H.floor:0,f),corridor:(f,n)=>goFloor(f,n),enterRoom:hotelWorkRoom,guest:hotelCaller});
+// the uniform: it goes into your wardrobe when you get the job (the front desk suit when you get to the desk). You wear it when a shift
+// starts, and your own clothes come back when you walk out of the hotel. Kept over a reload, so nobody stays in uniform by accident.
+try{ WKIT.on=JSON.parse(localStorage.getItem('naija-workwear')||'null'); }catch(e){}
+function hotelKit(){ const J=HTL.J, me=J&&J.me, id=WARD.cur; if(!hero||!hero.cObj||WARD.busy) return; const C=isV2(id)?V2.casts[id]:null, outs=C&&C.meta&&C.meta.outfits; if(!outs) return;
+  if(me&&me.on){ const add=['hotel',...(me.p>=4?['hoteldesk']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('hoteldesk')&&me.p>=4?'👔 Your front desk suit is in your wardrobe.':'👔 Your hotel uniform is in your wardrobe. You wear it at work.',4.5); } }
+  const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
+  const gate=!!(BNC.J&&BNC.J.W.on), inn=!!(J&&J.W.on&&mode==='interior');   // (the club lends its bouncers a black suit for the night: it is not theirs, so it is not in the wardrobe)
+  if(gate||inn){ const i=fitsOf(C,gate?['suit','office']:[me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0}; wearFit(i,true); keep(); } }
+  else if(WKIT.on&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&(w.g?/^(suit|office)$/:/^hotel/).test(o.id)) wearFit(w.i,true); } }
+// the dirt of a worker's shift (src/tidy.js does the sweeping and the mopping)
+function hotelDirt(){ const J=HTL.J, W=J&&J.W; if(!W||!W.on||mode!=='interior'||!J.atWork()) return null; const lob=ROOM.name==='int_hotel_lobby', q=HTL.room, at=q&&q.R===ROOM&&q.i===W.i&&W.k==='rooms'?'room':lob?0:/^hot_corr/.test(ROOM.name)?H.floor:-1, n=at===-1?0:J.dirt(at); return n?{key:`hotel:${W.n}:${W.i}`,R:ROOM,mode:'hotel',n,ok:lob?(x,z)=>z<7.4&&x<11.4:null}:null; }
+async function hotelWorkRoom(f,n){ if(busy) return; const b=Object.keys(HOTEL_KINDS).find(k=>HOTEL_KINDS[k].f===f&&n>=HOTEL_KINDS[k].d[0]&&n<=HOTEL_KINDS[k].d[1])||'std', L=hotLook(H.cur), v=n%3, R=await hotGet(`${b}_${L}_${v}`,k=>k.room(b,L,v,hotNight()),'Opening the door…'); if(!R) return;
+  const J=HTL.J, M=R.marks; R.spots.length=0; HTL.room={R,i:J.W.i}; const x=J.leave(); R.spot(M.exit,()=>J.leave().label,()=>J.leave().act(),1.1); void x; const s=R.spot(M.bed,()=>'Make the bed',()=>{ const q=J.bed(); if(q) q.act(); },1.3); if(s) Object.defineProperty(s,'r',{get:()=>J.bed()?1.3:0});
+  R.label=`${HOTELS[H.cur].name} · Room ${roomNo(f,n)}`; goRoom(R,'spawn','Make the bed, then clean the floor.'); }
+// a place in the hotel that says something else to a worker on shift
+const hotelSpot=(R,k,m,label,act,r,n)=>R.spot(m,()=>{ const w=HTL.J.at(k,n); return w?w.label:typeof label==='function'?label():label; },()=>{ const w=HTL.J.at(k,n); return w?w.act():act(); },r);
+const hotelDeskWork=()=>{ const W=HTL.J.W; return W.on&&!W.sent&&/^(desk|pay|guests)$/.test(W.k)&&HTL.J.atWork(); };
+const hotelPath=(R,a,b)=>{ const G=R.hgrid||(R.hgrid=TIDY.grid(R)), p=G.path({x:a.x,z:a.z},{x:b.x,z:b.z}); return (p&&p.length?p:[{x:b.x,z:b.z}]).map(q=>({x:q.x,z:q.z})); };
+// where the gold trail on the floor leads a worker (the nearest dirt for the cleaner)
+function hotelGuide(){ const g=HTL.J.guide(); if(!g) return g; const R=ROOM, M=R.marks, h=R.hotel||{}, near=L=>L.reduce((b,p)=>{ const d=Math.hypot(p.x-player.x,p.z-player.z); return !b||d<b.d?{d,x:p.x,z:p.z}:b; },null);
+  const m=g.to==='dirt'?TIDY.busy()?null:near(TIDY.spots().map(([x,z])=>({x,z}))):g.to==='guest'?h.gs:g.to==='board'?h.board:g.to==='desk'?h.back:g.to==='lift'?near(['lift','lift_2','lift_l','lift_r'].map(k=>M[k]).filter(Boolean)):M[g.to]; return m&&Number.isFinite(m.x)&&Math.hypot(m.x-player.x,m.z-player.z)>(g.to==='desk'?1.2:0)?{m,txt:g.txt}:null; }
+// ---- suitcase, food trolley, staff board
+function suitcase(col){ const g=new THREE.Group(), M=(c,r=.55,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m}), add=(geo,mt,x,y,z)=>{ const o=new THREE.Mesh(geo,mt); o.position.set(x,y,z); o.castShadow=true; g.add(o); return o; }, b=M(col), d=M('#1b1c1f',.5,.3), s=M('#b9bdc4',.3,.8);
+  add(new THREE.BoxGeometry(.38,.56,.22),b,0,.34,0); for(const x of [-.12,0,.12]) for(const z of [-.113,.113]) add(new THREE.BoxGeometry(.018,.5,.008),d,x,.34,z); for(const x of [-.14,.14]) for(const z of [-.08,.08]) add(new THREE.CylinderGeometry(.032,.032,.024,12).rotateZ(Math.PI/2),d,x,.032,z);
+  for(const x of [-.09,.09]) add(new THREE.CylinderGeometry(.008,.008,.42,8),s,x,.8,-.07); add(new THREE.CylinderGeometry(.014,.014,.21,10).rotateZ(Math.PI/2),d,0,1.01,-.07); return g; }
+function foodCart(){ const g=new THREE.Group(), M=(c,r,m)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m||0}), add=(geo,mt,x,y,z)=>{ const o=new THREE.Mesh(geo,mt); o.position.set(x,y,z); o.castShadow=true; o.receiveShadow=true; g.add(o); return o; }, br=M('#b08a3e',.35,.8), cl=M('#f4efe4',.9), st=M('#d5d8dc',.25,.9), dk=M('#1b1c1f',.6);
+  add(new THREE.BoxGeometry(.52,.03,.82),cl,0,.86,0); for(const x of [-.255,.255]) add(new THREE.BoxGeometry(.012,.26,.82),cl,x,.74,0); for(const z of [-.405,.405]) add(new THREE.BoxGeometry(.52,.26,.012),cl,0,.74,z); add(new THREE.BoxGeometry(.48,.025,.78),br,0,.24,0);
+  for(const x of [-.23,.23]) for(const z of [-.37,.37]){ add(new THREE.CylinderGeometry(.013,.013,.78,8),br,x,.47,z); add(new THREE.CylinderGeometry(.045,.045,.03,14).rotateZ(Math.PI/2),dk,x,.045,z); } add(new THREE.CylinderGeometry(.014,.014,.5,10).rotateZ(Math.PI/2),br,0,.98,-.43); for(const x of [-.23,.23]) add(new THREE.CylinderGeometry(.011,.011,.13,8),br,x,.92,-.42);
+  for(const z of [-.18,.2]){ add(new THREE.CylinderGeometry(.155,.15,.014,28),st,0,.882,z); add(new THREE.SphereGeometry(.128,24,12,0,Math.PI*2,0,Math.PI/2),st,0,.888,z); add(new THREE.SphereGeometry(.015,10,8),br,0,1.022,z); } return g; }
+function staffBoard(R,p){ const g=new THREE.Group(), wd=new THREE.MeshStandardMaterial({color:'#4a2d1a',roughness:.6}), add=(geo,m,x,y,z)=>{ const o=new THREE.Mesh(geo,m); o.position.set(x,y,z); o.castShadow=true; g.add(o); return o; }; add(new THREE.BoxGeometry(1.06,.76,.05),wd,0,1.34,0); for(const x of [-.46,.46]){ add(new THREE.BoxGeometry(.05,1.7,.05),wd,x,.86,-.02); add(new THREE.BoxGeometry(.07,.04,.46),wd,x,.02,0); }
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(.96,.66),new THREE.MeshStandardMaterial({roughness:.85})); s.position.set(0,1.34,.027); g.add(s); setSign(s,'STAFF BOARD\nWORK STARTS HERE','#16241c','#f3e3c3'); g.position.set(p.x,0,p.z); g.rotation.y=p.yaw||0; R.scene.add(g); const G=R.grid, c=Math.cos(p.yaw||0), q=Math.sin(p.yaw||0); for(let u=-.5;u<=.5;u+=.05){ const i=Math.floor((p.x+u*c-G.x0)/G.CS), j=Math.floor((p.z-u*q-G.z0)/G.CS); G.grid[j*G.gw+i]=1; } return g; }   // (solid: nobody walks through it)
+// what the worker takes along: the bag rolls behind, the food trolley goes in front
+function hotelProp(){ const c=HTL.J.W.on?HTL.J.W.carry:''; if(c!==HTL.kind){ if(HTL.prop) HTL.prop.removeFromParent(); HTL.kind=c; HTL.prop=c?c==='bag'?suitcase('#8a1f2d'):foodCart():null; } const o=HTL.prop; if(!o) return; if(o.parent!==ROOM.scene) ROOM.scene.add(o); o.visible=mode==='interior'; propAt(o,c==='bag',player.x,player.z,player.yaw,player.speed>.1); }
+function propAt(o,bag,x,z,yaw,mv){ const s=Math.sin(yaw), c=Math.cos(yaw), f=bag?-.38:.74, r=bag?-.3:0; o.position.set(x+s*f+c*r,0,z+c*f-s*r); o.rotation.set(bag&&mv?-.34:0,yaw,0,'YXZ'); }
+// ---- the people of a hotel: guests come in, pay at the desk and go up; others come down and go out. The staff walk about.
+const HFIT={m:['senator','ankara','polo','nativeset','suit'],f:['ankara','gown','office','iro_buba','jumpsuit']};
+function hotelBody(R,f,fit,bag){ const P=gbPool(f?GB_F:GB_M); if(!P.length) return null; const id=P[(Math.random()*P.length)|0], C=PEOPLE.casts[id], wk=C.clips.walk||C.clips.walk2, idc=C.clips.idle_1||C.clips[C.idle0]; if(!wk||!idc) return null; const b=cbnPerson(R.scene,id,{x:0,z:0,yaw:0},idc,R.folk,fit); if(!b) return null;
+  b.ai=b.mixer.clipAction(idc); b.aw=b.mixer.clipAction(wk); b.aw.play(); b.aw.setEffectiveWeight(0); b.v=0; if(bag){ b.bag=suitcase(['#1f3d6b','#2b2b30','#8a1f2d','#3b5a45'][(Math.random()*4)|0]); R.scene.add(b.bag); } return b; }
+const hotelShow=(g,on)=>{ if(g.b){ g.b.root.visible=on; if(g.b.bag) g.b.bag.visible=on; } };
+function hotelDrop(R,g){ if(g.b){ g.b.mixer.stopAllAction(); g.b.root.removeFromParent(); if(g.b.bag) g.b.bag.removeFromParent(); const i=R.folk.indexOf(g.b); if(i>=0) R.folk.splice(i,1); } hotelTag(R,g,''); R.hotel.L=R.hotel.L.filter(q=>q!==g); }
+function hotelTag(R,g,t){ if(g.tag){ g.tag.removeFromParent(); g.tag.material.map.dispose(); g.tag.material.dispose(); g.tag=null; } if(!t) return; const s=g.tag=new THREE.Sprite(new THREE.SpriteMaterial({map:texLabel(t,'#14532d','#ffffff',768,128),transparent:true,depthWrite:false})); s.scale.set(1.25,.21,1); s.userData.t=0; R.scene.add(s); }
+// one step of walking; true when the way is finished
+function hotelStep(g,dt,sp=1.15){ const b=g.b, r=b.root, p=g.way&&g.way[0]; let v=0; if(p){ const dx=p.x-r.position.x, dz=p.z-r.position.z, d=Math.hypot(dx,dz), ax=player.x-r.position.x, az=player.z-r.position.z; if(d<.1) g.way.shift(); else { v=Math.hypot(ax,az)<.8&&ax*dx+az*dz>0&&(g.stuck=(g.stuck||0)+dt)<2.5?0:sp; if(v){ const q=Math.min(d,v*dt); r.position.x+=dx/d*q; r.position.z+=dz/d*q; if(Math.hypot(ax,az)>1) g.stuck=0; } r.rotation.y=lerpA(r.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*7)); } }
+  b.v+=((v>.1?1:0)-b.v)*Math.min(1,dt*8); b.aw.setEffectiveWeight(b.v); b.ai.setEffectiveWeight(1-b.v); b.aw.timeScale=sp/1.2; if(b.bag) propAt(b.bag,true,r.position.x,r.position.z,r.rotation.y,v>.1); return !g.way||!g.way.length; }
+const hotelPut=(g,p,yaw=0)=>{ g.b.root.position.set(p.x,0,p.z); g.b.root.rotation.y=yaw; hotelShow(g,true); };
+function hotelLife(R,o){ const M=R.marks, E=M.exit, T=M.desk, rc=M.receptionist, l=Math.hypot(M.lift.x-E.x,M.lift.z-E.z)||1, u={x:(M.lift.x-E.x)/l,z:(M.lift.z-E.z)/l}, near=(x,z)=>R.nearFree(x,z), lite=Q.npc<14, h=R.hotel={L:[],door:near(E.x+u.x*.9,E.z+u.z*.9),lift:near(M.lift.x-u.x*.5,M.lift.z-u.z*.5),desk:near(T.x,T.z),gs:{x:0,z:0},busy:null,t:0}; h.face=Math.atan2(rc.x-T.x,rc.z-T.z); h.hall=near(E.x+u.x*3.4+u.z*1.6,E.z+u.z*3.4-u.x*1.6);
+  { const a=Math.sin(h.face), c=Math.cos(h.face); h.back=o.back?near(o.back.x,o.back.z):near(rc.x+c*1.05,rc.z-a*1.05); }   // where you stand behind the desk, beside the receptionist
+  for(let i=0;i<(lite?2:4);i++) h.L.push({k:'guest',f:i%2,bag:i%3===0,st:i%2?'up':'out',t:1+i*4.5}); h.L.push({k:'round',f:0,fit:['hoteldesk'],t:2,sp:1,stops:[h.desk,near((h.desk.x+h.lift.x)/2,(h.desk.z+h.lift.z)/2),h.hall,o.far?near(o.far.x,o.far.z):h.lift]});   // the manager on his round
+  h.L.push({k:'round',f:0,fit:['hotel'],bag:true,t:4,sp:1.2,stops:[h.hall,h.lift,h.desk]}); if(!lite) h.L.push({k:'round',f:1,fit:['hotel'],t:6,sp:.95,stops:[h.lift,near(-h.desk.x*.6,h.desk.z),h.hall]}); cbnGuard(R.scene,{...near(E.x+u.x*1.1-u.z*2.2,E.z+u.z*1.1+u.x*2.2),yaw:Math.atan2(u.x,u.z)},R.folk);
+  const gs=R.spot({x:0,z:0},()=>{ const w=HTL.J.at('guest'); return w?w.label:''; },()=>{ const w=HTL.J.at('guest'); if(w) w.act(); },1.6); Object.defineProperties(gs,{x:{get:()=>h.gs.x},z:{get:()=>h.gs.z},r:{get:()=>HTL.J.at('guest')?1.7:0}});
+  const ds=R.spot(h.back,()=>{ const w=HTL.J.at('desk'); return w?w.label:''; },()=>{ const w=HTL.J.at('desk'); if(w) w.act(); },1.5); Object.defineProperty(ds,'r',{get:()=>hotelDeskWork()?1.5:0});
+  const B=o.board; staffBoard(R,B); h.board={x:B.x+Math.sin(B.yaw)*.9,z:B.z+Math.cos(B.yaw)*.9}; R.spot({x:B.x+Math.sin(B.yaw)*.9,z:B.z+Math.cos(B.yaw)*.9},()=>{ const w=HTL.J.at('staff'); return w?w.label:HTL.J.W.on&&HTL.J.atWork()?'Staff board · you are on shift':'Staff board · ask for work here'; },()=>{ const w=HTL.J.at('staff'); if(w) return w.act(); if(HTL.J.W.on) return; openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('hoteljob'); },1.5);
+  const tk=R.tick; R.tick=dt=>{ if(tk) tk(dt); hotelPeople(R,Math.min(dt,.1)); }; }
+function hotelPeople(R,dt){ const h=R.hotel, at=g=>g.b.root.position, real=ON&&ON.signedIn?ON.shownHere():0; let rn=0; for(const g of [...h.L]){ if(g.k==='round'&&g.b){ const off=++rn>1&&real>=rn*2; if(g.off!==off){ g.off=off; hotelShow(g,!off); } if(off) continue; }   /* real workers take the place of the game's own staff */ if(!g.b){ if((g.t-=dt)>0) continue; g.b=hotelBody(R,g.f,g.fit||HFIT[g.f?'f':'m'],g.bag); if(!g.b){ g.t=2; continue; } if(g.k==='round'){ hotelPut(g,g.stops[0]); g.i=0; g.w=3; } else if(g.k!=='call') hotelShow(g,false); g.t=0; }
+    if(g.tag){ g.tag.userData.t+=dt; const k=g.tag.userData.t, p=at(g); g.tag.position.set(p.x,2+k*.12,p.z); g.tag.material.opacity=clamp(3.4-k,0,1); if(k>3.4) hotelTag(R,g,''); }
+    if(g.k==='round'){ if(hotelStep(g,dt,g.sp)&&(g.w-=dt)<=0){ g.i=(g.i+1)%g.stops.length; g.way=hotelPath(R,at(g),g.stops[g.i]); g.w=3+Math.random()*7; } continue; }
+    if(g.k==='call'){ const o=g.o; if(!g.st){ hotelPut(g,h.door); g.way=hotelPath(R,h.door,g.to); g.st='come'; } if(g.st==='come'&&hotelStep(g,dt,1.5)){ g.st='stay'; o.here=true; h.gs.x=g.to.x; h.gs.z=g.to.z; phoneBeep(1046,.12,.15); } else if(g.st==='stay'){ hotelStep(g,dt); const w=g.desk?h.face:Math.atan2(player.x-at(g).x,player.z-at(g).z); g.b.root.rotation.y=lerpA(g.b.root.rotation.y,w,Math.min(1,dt*6)); }
+      if(o.away&&g.st!=='go'){ o.here=false; g.st='go'; if(g.b.bag&&!g.desk){ g.b.bag.removeFromParent(); g.b.bag=null; } g.way=hotelPath(R,at(g),h.lift); } if(g.st==='go'&&hotelStep(g,dt,1.4)) hotelDrop(R,g); continue; }
+    // a guest of the hotel
+    if(g.st==='out'||g.st==='up'){ if((g.t-=dt)>0) continue; if(real>=8&&g.st==='out'&&h.L.some(q=>q.k==='guest'&&q!==g&&q.st!=='out')){ g.t=4; continue; } const from=g.st==='out'?h.door:h.lift; hotelPut(g,from); if(g.st==='out'){ const ask=!h.busy&&!hotelDeskWork(); if(ask) h.busy=g; g.way=hotelPath(R,from,ask?h.desk:h.lift); g.st=ask?'desk':'lift'; } else { g.way=hotelPath(R,from,h.door); g.st='leave'; } }
+    if(!hotelStep(g,dt)) continue; if(g.st==='desk'){ g.st='pay'; g.t=6; g.told=0; } else if(g.st==='pay'){ g.b.root.rotation.y=lerpA(g.b.root.rotation.y,h.face,Math.min(1,dt*6)); g.t-=dt; if(!g.told&&g.t<3.6){ g.told=1; const T=tiers(H.cur), q=T[(Math.random()*T.length)|0]; hotelTag(R,g,`${q.name} · ${naira(q.price)} paid`); } if(g.t<=0){ h.busy=null; g.way=hotelPath(R,at(g),h.lift); g.st='lift'; } } else if(g.st==='lift'){ hotelShow(g,false); g.st='up'; g.t=9+Math.random()*22; } else { hotelShow(g,false); g.st='out'; g.t=5+Math.random()*16; } } }
+// the guest who comes to you on your shift
+function hotelCaller(R,where,bag){ const h=R.hotel, o={here:false,away:0}; if(!h) return null; for(const g of h.L) if(g.k==='guest'&&(g.st==='desk'||g.st==='pay')&&where==='desk'){ g.way=g.b?hotelPath(R,g.b.root.position,h.lift):[]; g.st='lift'; h.busy=null; } const old=h.L.filter(g=>g.k==='call'&&g.st!=='go'); for(const g of old) g.o.away=1; h.L.push({k:'call',o,f:Math.random()<.5?1:0,bag,t:.4,desk:where==='desk',to:where==='desk'?h.desk:h.hall}); return o; }
+const hotelFront=act=>()=>{ if(!hotelDeskWork()) return act(); const b=ROOM.hotel&&ROOM.hotel.back; if(b) fadeSwap(()=>{ player.x=b.x; player.z=b.z; player.speed=0; player.yaw=Math.atan2(ROOM.marks.desk.x-ROOM.marks.receptionist.x,ROOM.marks.desk.z-ROOM.marks.receptionist.z); camState.yaw=player.yaw; }); };
+// a room was really paid for: the managers of this hotel hear of it
+const hotelBooked=(h,price)=>{ const i=HJX.NAMES.indexOf(HOTELS[h].name); if(i>=0&&price>0) setTimeout(()=>htlSend({a:'book',h:i}),2500); };
+function jobMsg(m){ const J=m.t.startsWith('bnc')||m.w==='bnc'?BNC.J:HTL.J, was=J.me; J.on(m); if(m.t==='htlpaid') JOBEV('hotel_shift'); if(m.t==='bncpaid') JOBEV('gate_night'); if(was===null&&J.me&&J.me.on&&LIFE.job&&LIFE.job!==(J===HTL.J?'hotel':'bouncer')) (J===HTL.J?htlSend:bncSend)({a:'quit'}); }
+function jobTick(dt){ HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); }
+/* ---- the gate of the club at night: you take the place of the second bouncer; people come to enter, and some make trouble */
+const gateOf=c=>{ const V=VENUES.clubs.find(q=>q.i===c); if(!V) return null; if(!V.gate){ const m=markAt(V.r,'bouncer_2'), d=V.door; if(!m) return null; V.gate={x:m.x,z:m.z,ry:d.ry??V.r.ry,d}; } return V.gate; };
+BNC.J=BNX.createBouncer({...jobAct('bouncerjob','Your club','#2b2f45','🕶️'),send:bncSend,now:()=>CLOCK.now(),hour:()=>ENV.hour,gate:gateOf,onFoot:()=>mode==='walk',key:()=>EKEY(),join:c=>{ jobTake('bouncer'); bncSend({a:'join',c}); },quit:()=>bncSend({a:'quit'}),
+  duty(c,on){ const q=gateOf(c), f=BNC.men[c]; if(f){ f.off=on; f.root.visible=!on; } for(const g of BNC.list) g.end=1; if(on&&q&&mode==='walk'){ player.yaw=q.ry; BNC.c=c; BNC.t=3; } BNC.on=on; },
+  trouble(c){ for(const s of [-1,1]) gatePerson(c,s,true); }, calm(){ for(const g of BNC.list) if(g.bad) g.end=1; }});
+function gatePerson(c,s,bad){ const q=gateOf(c), P=gbPool(!bad&&Math.random()<.5?GB_F:GB_M); if(!q||!P.length) return; const id=P[(Math.random()*P.length)|0], C=PEOPLE.casts[id], wk=C.clips.walk||C.clips.walk2, ic=C.clips.idle_1||C.clips[C.idle0], sx=Math.sin(q.ry), cx=Math.cos(q.ry), at=(u,v)=>({x:q.d.x+u*cx+v*sx,z:q.d.z-u*sx+v*cx}); if(!wk) return;
+  const L=[], a=at(s*(bad?2.6:4),bad?6:9), b=cbnPerson(scene,id,{...a,y:groundY(a.x,a.z),yaw:q.ry+Math.PI},ic,L,bad?HFIT.m:C.f?GB_FW:GB_MW); if(!b) return; b.ai=b.mixer.clipAction(ic); b.aw=b.mixer.clipAction(wk); b.aw.play(); b.v=1; const ar=C.clips.argue||C.clips.talk; if(bad&&ar){ b.ar=b.mixer.clipAction(ar); b.ar.play(); b.ar.setEffectiveWeight(0); }
+  BNC.list.push({b,bad,s,way:bad?[at(s*.55,2.5)]:[at(s*.5,2.3),at(0,.2)],home:at(s*6,10),face:bad?Math.atan2(-s*cx,s*sx):q.ry+Math.PI,wait:bad?0:2.2}); }
+function gateTick(dt){ if(BNC.on&&(BNC.t-=dt)<0){ BNC.t=9+Math.random()*10; if(BNC.list.length<(Q.npc<14?2:4)) gatePerson(BNC.c,Math.random()<.5?-1:1,false); }
+  for(const g of [...BNC.list]){ const r=g.b.root, p=r.position; if(g.end&&!g.gone){ g.gone=1; if(g.bad||g.way.length>1) g.way=[g.home]; } if(g.wait&&g.way.length===1&&!g.gone&&!g.bad&&g.wait>0&&(g.wait-=dt)>0){ gateAnim(g,0,dt); continue; }
+    const w=g.way[0]; if(!w){ if(g.bad&&!g.gone){ r.rotation.y=lerpA(r.rotation.y,g.face,Math.min(1,dt*6)); gateAnim(g,0,dt,1); continue; } g.b.mixer.stopAllAction(); scene.remove(r); BNC.list=BNC.list.filter(q=>q!==g); continue; }
+    const dx=w.x-p.x, dz=w.z-p.z, d=Math.hypot(dx,dz); if(d<.12){ g.way.shift(); continue; } const q=Math.min(d,1.35*dt); p.x+=dx/d*q; p.z+=dz/d*q; p.y=groundY(p.x,p.z); r.rotation.y=lerpA(r.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*7)); gateAnim(g,1,dt); } }
+function gateAnim(g,v,dt,ar=0){ const b=g.b; b.v+=(v-b.v)*Math.min(1,dt*8); b.aw.setEffectiveWeight(b.v); const k=b.ar?(b.k=(b.k||0)+(ar-(b.k||0))*Math.min(1,dt*6)):0; if(b.ar) b.ar.setEffectiveWeight(k); b.ai.setEffectiveWeight(Math.max(0,1-b.v-k)); b.mixer.update(dt); }
+for(const c of VENUES.clubs){ const q=gateOf(c.i); if(q) DOORS.push({x:q.x,z:q.z,get r(){ return BNC.J.S.me&&BNC.J.S.me.on&&BNC.J.S.me.c===c.i?1.7:0; },label:()=>BNC.J.gate(c.i),act:()=>BNC.J.act(c.i)}); }
+// the card in My Job: your post, the pay and how far the next one is
+function postRank(P,id){ const g=P.prog(), m=P.me, L=id==='hotel'?HJX.POSTS:BNX.POSTS, i=m?m.p:0, u=id==='hotel'?'shifts':'nights'; return {n:`${P.title()} · ${naira(id==='hotel'?P.dayPay(i):L[i][2])} a ${id==='hotel'?'day':'night'}`,pay:0,next:g.next,pts:m?m.sh:0,of:g.to,from:g.from,by:u,u,pol:false,set:''}; }
 const JOBS=[
   {id:'okada',n:'Rider: okada and dispatch',e:'🏍️',now:1,d:'Carry passengers on your okada or keke, and take packages across Lagos from Deliveries on your phone. Do the one you like: both pay you and both make you rise.',
     start:()=>myCar.lost?null:({x:myCar.x+1.4,z:myCar.z+.6,ry:myCar.h}),
@@ -14505,6 +14605,12 @@ const JOBS=[
   {id:'banker',n:'Banker',e:'🏦',now:0,d:'Work at your own desk in one of 20 banks. Be the first in a bank and you are its manager. Climb 15 posts, then the Central Bank, from Clerk up to Governor.',
     start:()=>{ const q=BKJ.J&&BKJ.J.near().door; return q?{x:q.x,z:q.z,ry:q.ry}:null; },
     steps:[{t:'Pick your bank: Bank Job on your phone (play online)',ok:()=>bkrIn(),go:()=>BKJ.J.place()},{t:'Work your first shift at your desk',ok:()=>bkrSh()>0,go:()=>BKJ.J.place()},{t:'Work a full day: 4 shifts',ok:()=>bkrSh()>=4,go:()=>BKJ.J.place()}]},
+  {id:'hotel',n:'Hotel worker',e:'🏨',now:0,d:'Start as a cleaner in one of 4 hotels. Mop, make rooms ready, carry bags, serve food, then the front desk. Climb 10 posts up to Hotel Manager.',
+    start:()=>{ const q=HTL.J.place(), h=q&&HOTELS.find(o=>o.name===q.name); return h?{x:h.door.x,z:h.door.z,ry:h.door.ry}:null; },
+    steps:[{t:'Apply at a hotel: Hotel Job on your phone (play online)',ok:()=>!!(HTL.J.me&&HTL.J.me.on),go:()=>HTL.J.place()},{t:'Work your first shift in the hotel',ok:()=>!!(HTL.J.me&&HTL.J.me.sh>0),go:()=>HTL.J.place()},{t:'Work a full day: 4 shifts',ok:()=>!!(HTL.J.me&&HTL.J.me.sh>=4),go:()=>HTL.J.place()}]},
+  {id:'bouncer',n:'Club bouncer',e:'🕶️',now:0,d:'Guard the gate of a night club, only at night. Stand there from 8 pm till 5 am, keep trouble away, and get paid for every hour.',
+    start:()=>{ const q=BNC.J.place(); return q?{x:q.x,z:q.z,ry:0}:null; },
+    steps:[{t:'Ask a club for work: Security Job on your phone (play online)',ok:()=>!!(BNC.J.me&&BNC.J.me.on),go:()=>BNC.J.place()},{t:'Stand one night at the gate, from 8 pm',ok:()=>!!(BNC.J.me&&BNC.J.me.sh>0),go:()=>BNC.J.place()},{t:'Work 3 nights',ok:()=>!!(BNC.J.me&&BNC.J.me.sh>=3),go:()=>BNC.J.place()}]},
   {id:'teacher',n:'Teacher',e:'📚',now:0,d:'Teach your own class of 20 pupils. Help them when they need you. After 10 lessons they vote: if most say yes, you go up to the next class, from Nursery to University.',
     start:()=>{ const q=tchDoor(); return q?{x:q.x,z:q.z,ry:q.ry}:null; },
     steps:[{t:'Become a teacher: open Teacher on your phone (play online)',ok:()=>tchIn(),go:()=>tchPlace()},{t:'Dress well. Work clothes are sold at the school gate',ok:()=>{ const d=tchDress(); return !d||d.ok||tchAll()>0; },go:()=>tchPlace()},{t:'Teach your first lesson',ok:()=>tchAll()>0,go:()=>tchPlace()},{t:'Teach a full day: 2 lessons',ok:()=>tchAll()>=2,go:()=>tchPlace()}]},
@@ -14532,16 +14638,16 @@ function policeDesk(){ const f=mode==='drive'&&drive.v?drive.v:player, L=[{x:STA
    boys bring you settlement every game day, and people see the crown over your name. The police use the force's own ranks
    (arrests). The top-ranked player of a hustle near you is the oga of the area (MY HUSTLE shows who). */
 const JOB_PTS=[0,15,60,160,400];
-const JOB_RANK={teacher:TCHX.CLASSES.map(q=>q[0]+' teacher'),banker:[...BKX.POSTS.map(q=>q[0]),...BKX.CBN_POSTS.map(q=>'CBN '+q[0])],okada:['New rider','Rider','Senior rider','Rider oga','Fleet oga'],
+const JOB_RANK={teacher:TCHX.CLASSES.map(q=>q[0]+' teacher'),banker:[...BKX.POSTS.map(q=>q[0]),...BKX.CBN_POSTS.map(q=>'CBN '+q[0])],hotel:HJX.POSTS.map(q=>q[0]),bouncer:BNX.POSTS.map(q=>q[0]),okada:['New rider','Rider','Senior rider','Rider oga','Fleet oga'],
   resto:['Kitchen helper','Cook','Head chef','Restaurant oga','Food chain boss'],farmer:['Small farmer','Farmer','Big farmer','Farm oga','Agric boss'],
   agbero:['Agbero','Ticket collector','Loader boss','Union secretary','Union elder'],police:['Constable','Corporal','Sergeant','Inspector','DPO'],boss:['Petty trader','Business owner','Big oga','Chairman','Odogwu'],seller:['New face','Street plug','The connect','Big connect','The ghost']};
-const JOB_HOW={teacher:'lessons',banker:'shifts at your desk',okada:'passengers and deliveries',resto:'customers you serve, and time your place runs',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs',seller:'bags delivered'};
+const JOB_HOW={teacher:'lessons',banker:'shifts at your desk',hotel:'shifts in the hotel',bouncer:'nights at the gate',okada:'passengers and deliveries',resto:'customers you serve, and time your place runs',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs',seller:'bags delivered'};
 const JOB_EVP={fare:['okada',1],delivery:['okada',2],food_plate:['resto',.5],farm_harvest:['farmer',1],farm_sell:['farmer',2],ticket:['agbero',1],gold_sale:['seller',1]};
 const JOB_PAY=[1,1.05,1.1,1.2,1.3], OGA_PAY=[0,0,0,30000,80000];
 const jobPts=id=>(LIFE.jp&&LIFE.jp[id])||0;
 function jobRank(id=LIFE.job){ if(id==='police'){ const r=policeRank(); return r>=0?r:0; } const p=jobPts(id); let r=0; while(r<JOB_PTS.length-1&&p>=JOB_PTS[r+1]) r++; return r; }
 function policeRank(){ try{ const M=POLICE&&POLICE.debug().me; if(!M||!M.cop) return -1; const i=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'].indexOf(M.rank); return Math.min(4,Math.max(0,i)); }catch(e){ return -1; } }
-function jobTitle(id=LIFE.job,r=jobRank(id)){ if(id==='teacher'&&TCH.J) return TCH.J.title(); if(id==='banker'&&BKJ.J) return BKJ.J.title(); if(id==='police'){ try{ const M=POLICE&&POLICE.debug().me; if(M&&M.cop&&M.rank) return M.rank; }catch(e){} } return r===5?BOSS_T[id]||'':(JOB_RANK[id]||[])[r]||''; }
+function jobTitle(id=LIFE.job,r=jobRank(id)){ if(id==='teacher'&&TCH.J) return TCH.J.title(); if(id==='banker'&&BKJ.J) return BKJ.J.title(); if(PJ(id)) return PJ(id).title(); if(id==='police'){ try{ const M=POLICE&&POLICE.debug().me; if(M&&M.cop&&M.rank) return M.rank; }catch(e){} } return r===5?BOSS_T[id]||'':(JOB_RANK[id]||[])[r]||''; }
 const jobMul=id=>LIFE.job===id?JOB_PAY[jobRank(id)]*(FRESH.on?1.1:1)*(LIFE.rel&&LIFE.rel.love>=70?1.05:1)*(LIFE.pen===gameDay()?.8:1)*eduMul():1;   // (a pay cut the day after you skip work)
 function jobPoint(id,n){ if(!id||!JOB_RANK[id]||!(n>0)||LIFE.job!==id) return; const r0=jobRank(id); LIFE.jp=LIFE.jp||{}; LIFE.jp[id]=Math.min(1e6,Math.round(((LIFE.jp[id]||0)+n)*10)/10); const r1=jobRank(id);
   if(r1>r0){ credAdd('promo',100*r1,true); lifeSave(true); const J=jobOf(id);
@@ -14551,10 +14657,10 @@ function jobPoint(id,n){ if(!id||!JOB_RANK[id]||!(n>0)||LIFE.job!==id) return; c
 function ogaTick(){ const r=jobRank(); if(!LIFE.job||r<3||!OGA_PAY[r]) return; const day=Math.floor(CLOCK.now()/(CLOCK.DAY_MINUTES*60000)); if(LIFE.ogd===day) return;
   LIFE.ogd=day; addCash(OGA_PAY[r],undefined,'Settlement from your boys'); cashHUD(); lifeSave(true); toast(`👑 Your boys bring settlement: ${naira(OGA_PAY[r])}. Oga at the top!`,4.5); }
 // who is the oga around here: the highest rank of your hustle among the players near you (and you)
-function ogaHere(){ if(!LIFE.job||realDay(LIFE.job)) return null; const mine=jobRank(); let best=mine>=3?{n:'You',r:mine,me:true}:null;
+function ogaHere(){ if(!LIFE.job||realDay(LIFE.job)||PJ(LIFE.job)) return null; const mine=jobRank(); let best=mine>=3?{n:'You',r:mine,me:true}:null;
   try{ for(const q of (ON&&ON.nearby?ON.nearby():[])){ const [j,r]=(q.jb||'').split(':'), rr=+r||0; if(j!==LIFE.job||rr<3) continue; if(!best||rr>best.r) best={n:q.n,r:rr,me:false}; } }catch(e){}
   return best||{n:'',r:mine,me:true}; }
-const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(j==='teacher') return r===undefined?'':TCH.J.label(rr); if(j==='banker') return BKJ.J?BKJ.J.label(rr):''; if(rr===6) return MEGAB?MEGAB.label(j.slice(2)):''; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
+const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(j==='teacher') return r===undefined?'':TCH.J.label(rr); if(j==='banker') return BKJ.J?BKJ.J.label(rr):''; if(PJ(j)) return rr>=10?PJ(j).label(rr-10):''; if(rr===6) return MEGAB?MEGAB.label(j.slice(2)):''; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
 // ---- the workplaces (server/src/work.js): the staff, the one boss each, how the seat goes round, who may sack who
 const BOSS_T={okada:'Riders Chairman',resto:'Food Chain CEO',farmer:'Farm Director',cleaning:'Cleaning Company MD',police:'Commissioner',fashion:'Fashion House CEO',catering:'Hotel General Manager',interior:'Design Studio CEO',computer:'Chief Tech Officer',business:'Managing Director',law:'Head of Chambers',medicine:'Chief Medical Director'};
 const WKR={me:null,ls:{},asked:{}}, SACK_WHY={late:'Always late',lazy:'Not working',rude:'Rude to customers',money:'Money is missing'}, POL_R=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'];
@@ -14596,7 +14702,8 @@ const stepOf=()=>{ const J=myJob(); if(!J) return null; return LIFE.tk<J.steps.l
 // pointing where the work is; harder as you rise). Done: a bonus, and the line shows the next big thing in your life. A new
 // day, a new target. Your oga texts you in the morning, and again if you never start by noon.
 const realDay=id=>id==='banker'||id==='teacher';   // (work that counts real days, kept by the server)
-const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class votes':'Today: teach your 2 lessons',ok:()=>tchIn()&&TCH.J.left()<=0,go:()=>tchPlace()}),banker:()=>({t:'Today: work your 4 shifts at the bank',ok:()=>bkrIn()&&BKJ.J.left()<=0,go:()=>BKJ.J.place()}),okada:r=>({t:`Today: carry ${4+2*r} passengers (a delivery counts as 2)`,ev:'ride',n:4+2*r}),
+const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class votes':'Today: teach your 2 lessons',ok:()=>tchIn()&&TCH.J.left()<=0,go:()=>tchPlace()}),banker:()=>({t:'Today: work your 4 shifts at the bank',ok:()=>bkrIn()&&BKJ.J.left()<=0,go:()=>BKJ.J.place()}),hotel:()=>({t:'Today: work your 4 shifts at the hotel',ok:()=>HTL.J.left()<=0,go:()=>HTL.J.place()}),
+  bouncer:()=>({t:BNC.J.night()?'Tonight: stand at the gate of your club':`Work starts at 8 pm, in ${BNC.J.wait()}`,ok:()=>BNC.J.done(),go:()=>BNC.J.place()}),okada:r=>({t:`Today: carry ${4+2*r} passengers (a delivery counts as 2)`,ev:'ride',n:4+2*r}),
   resto:()=>foodMine().length?{t:'Today: run your food place for 15 minutes',ok:()=>HUS.fd>=900,go:foodSpot}:{t:'Today: serve customers, one shift',ev:'food_shift',n:1,go:foodWork},
   farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null}),
   agbero:r=>({t:`Today: collect ${4+r} tickets from danfos`,ev:'ticket',n:4+r,go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null}),
@@ -14605,12 +14712,12 @@ const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class vote
 function bizSpot(){ try{ const b=Object.values(BIZ.sites()).find(b=>b.mine); return b?{x:b.x,z:b.z,name:'Your business'}:null; }catch(e){ return null; } }
 // the week: Monday to Friday you must work; Saturday and Sunday are yours
 const WEEKDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], weekDay=(d=gameDay())=>WEEKDAYS[((d%7)+7)%7], weekend=(d=gameDay())=>(d%7)>=5;
-function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='teacher') return !tchIn()||TCH.J.left()>0?{...DAY_WORK.teacher(),day:true}:null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null;   // (a bank day is a real day, kept by the server; the game's own week does not count)
+function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='teacher') return !tchIn()||TCH.J.left()>0?{...DAY_WORK.teacher(),day:true}:null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null; if(PJ(J.id)) return (J.id==='hotel'?HTL.J.left()<=0:BNC.J.done())?null:{...DAY_WORK[J.id](),day:true};   // (a bank day is a real day, kept by the server; the game's own week does not count)
   if(LIFE.dy!==d){ const was=LIFE.dy; if(was&&!weekend(was)&&LIFE.dd!==was) absent(J,was); LIFE.dy=d; LIFE.tkn=0; LIFE.dd=0; HUS.dd=HUS.bd=HUS.fd=0; HUS.nag=0; lifeSave(); }
   if(LIFE.dd===d||weekend(d)) return null; return {...DAY_WORK[J.id](jobRank(J.id)),day:true}; }
 // you played a work day and never did the work: a query from your oga, pay cut the next day, and the second time in a row
 // you drop a rank (an oga loses the crown). Days you never opened the game don't count.
-function absent(J,day){ if(realDay(J.id)) return; /* (the bank keeps its own days: server/src/banker.js) */ LIFE.miss=(LIFE.miss|0)+1; LIFE.pen=day+1; LIFE.cr=Math.max(0,(LIFE.cr|0)-40); rankHUD(); const r0=jobRank(J.id); let demo=false;   // (street cred drops too)
+function absent(J,day){ if(realDay(J.id)||PJ(J.id)) return; /* (the bank keeps its own days: server/src/banker.js) */ LIFE.miss=(LIFE.miss|0)+1; LIFE.pen=day+1; LIFE.cr=Math.max(0,(LIFE.cr|0)-40); rankHUD(); const r0=jobRank(J.id); let demo=false;   // (street cred drops too)
   if(LIFE.miss>=2&&J.id!=='police'&&r0>0){ LIFE.jp=LIFE.jp||{}; LIFE.jp[J.id]=Math.max(0,JOB_PTS[r0]-1); LIFE.miss=0; demo=true; }
   const x=demo?`QUERY! Two days you no come work. You don drop to ${jobTitle(J.id)}. Pay cut today too.`:`QUERY! Yesterday (${weekDay(day)}) you no do your work. Your pay is cut 20% today. Do it again and you lose your rank.`;
   if(PH) PH.event('sms',{id:'hustle',n:'Your oga',c:'#c0392b',e:'📩',x}); setTimeout(()=>{ bigMsg(demo?'DEMOTED 📉':'QUERY 📩','jam',demo?`Now ${jobTitle(J.id)}`:'Pay cut 20% today'); toast(`📩 ${x}`,7); },1500); }
@@ -14796,22 +14903,23 @@ function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode===
     if(N){ const T=WAY.tg||wayTarget(), pr=promptIs(GOAL_RE[N[0]]), d=T?farTo(T):0, on=T&&mapView.dest&&Math.hypot(mapView.dest.x-T.x,mapView.dest.z-T.z)<25; return {id:'body_'+N[0],ic:N[1],hot:true,tag:'Your body',t:T&&d<8&&pr?`${EKEY()}: ${pr}`:N[2],m:T?farTxt(d):'',pt:T&&d<8&&pr?EPT('body'):null,...(T&&!on?{btn:'SHOW WAY',act:()=>mapView.setDest(T.x,T.z,{name:T.t.split(' · ')[0],x:T.x,z:T.z})}:{})}; } }
   if(!inn){ const b=lowGoal(ph); if(b) return b; }
   if(!ph&&!inn&&mapView.dest&&!isWork(mapView.dest.place)){ const d=mapView.dest; return {id:'dest',ic:'map',tag:'Follow the red arrows',t:`To ${(d.place&&d.place.name)||'your place'}`,m:farTxt(farTo(d)),quiet:true,calm:true}; }
-  { const g=bkrGoal(ph)||tchGoal(ph); if(g) return g; }
-  const S=stepOf(); if(!S){ const h=homeNow(), r=RENT_OPTS[0][1], G=lifeGoal(), g=!inn&&G.go&&G.go(), low=spLow(), need=low?r:h==='room'?FLAT_PRICE:0, wt=weekend()&&!realDay(J.id)?`${weekDay()}: no work`:'Work is done for today';
+  { const g=bkrGoal(ph)||PJ(J.id)&&PJ(J.id).goal()||tchGoal(ph); if(g) return g; }
+  const S=stepOf(); if(!S){ const h=homeNow(), r=RENT_OPTS[0][1], G=lifeGoal(), g=!inn&&G.go&&G.go(), low=spLow(), need=low?r:h==='room'?FLAT_PRICE:0, wt=weekend()&&!realDay(J.id)&&!PJ(J.id)?`${weekDay()}: no work`:'Work is done for today';
     if(!need) return {id:'free',ic:'flag',tag:wt,t:'Enjoy your money. More work tomorrow',quiet:true};
     return {id:'life_'+h,ic:'home',tag:wt,t:CASH.n>=need?low?`Rent a room, ${naira(r)} a day`:`Buy your own flat, ${naira(need)}`:`Save for ${low?'a room':'your own flat'}`,n:Math.min(CASH.n,need),of:need,m:CASH.n>=need?'':`${nairaShort(CASH.n)} of ${nairaShort(need)}`,quiet:true,calm:true,...(g?{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name,x:g.x,z:g.z})}:{})}; }
   const n=S.save?Math.min(CASH.n,S.save):S.n?Math.min(LIFE.tkn|0,S.n):0, of=S.save||S.n||0, B={id:`w_${J.id}_${S.day?'day':LIFE.tk}`,ic:PIN.iconFor(S.ev==='delivery'?'package':J.id==='resto'?'food':J.id==='okada'?'okada':J.id==='farmer'?'farm':J.id==='police'?'officer':S.t),n,of,
     tag:S.save&&!(S.go&&CASH.n>=S.save)?`Save ${nairaShort(S.save)}`:S.n>1?`${n} of ${S.n} ${GUNIT[S.ev]||''}`:S.day?`${J.n} · today`:`${J.n} · first tasks`,...(S.save?{m0:nairaShort(CASH.n)}:{})};
+  if(inn&&!ph&&LIFE.job==='hotel'&&!(HTL.J.me&&HTL.J.me.on)&&inHotel()) return {...B,t:'Apply here: read the STAFF BOARD',calm:true};
   if(inn&&!ph) return {...B,t:'Your work is outside',quiet:true,calm:true};
   const by=J.id==='resto'?S.save&&noShift()&&CASH.n<S.save?'delivery':'':S.ev==='ride'?'fare':S.ev||(S.save?{okada:'fare'}[J.id]||'delivery':J.id==='okada'?'fare':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
   let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
-  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
+  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',bouncer:'to the gate of your club',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
   const o={...B,...L}; if(!o.m&&B.m0) o.m=B.m0; if(ph&&!o.btn) o.btn='SHOW ME'; return o; }
 // a tap on the card, or the big button in My Job: do it, or show it
 function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act(); else { const S=stepOf(), h=S&&stepPlace(S); if(h&&mode!=='interior'&&!mapView.dest) mapView.setDest(h.x,h.z,{name:h.name||S.t,x:h.x,z:h.z,work:true}); }
   if(ph&&!/DELIVERIES/.test(g.btn||'')){ closePhone(); if(GD) GD.show(); } }
 // the morning text, and the nag if you never start work by noon
-function dayTexts(){ if(realDay(LIFE.job)) return; const J=myJob(), S=stepOf(), d=gameDay(), h=ENV.hour; if(J&&PH&&weekend()&&HUS.morn!==d&&h>=6&&h<12&&LIFE.tk>=J.steps.length){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`${weekDay()}: no work today. Rest, chop well, go see your babe. Monday we go again.`}); }
+function dayTexts(){ if(realDay(LIFE.job)||PJ(LIFE.job)) return; const J=myJob(), S=stepOf(), d=gameDay(), h=ENV.hour; if(J&&PH&&weekend()&&HUS.morn!==d&&h>=6&&h<12&&LIFE.tk>=J.steps.length){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`${weekDay()}: no work today. Rest, chop well, go see your babe. Monday we go again.`}); }
   if(!J||!S||!S.day||!PH) return;
   if(HUS.morn!==d&&h>=6&&h<12){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`Good morning, ${weekDay()}! ${S.t}. Bonus ${naira(DAY_BONUS(jobRank(J.id)))} when you finish. Skip it and your oga go query you.`,nb:1}); }
   if(!HUS.nag&&h>=12&&h<20&&!(LIFE.tkn>0)&&!(S.ok&&(HUS.dd>0||HUS.bd>0||HUS.fd>0))){ HUS.nag=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:mpick(['Where you dey? Work dey wait o. No money for sleeping.','Afternoon don reach and you never start? Oya move!','Lagos no dey wait for anybody. Go hustle!']),nb:1}); } }
@@ -14823,6 +14931,8 @@ function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POL
 // what each hustle pays, what you need and how hard it is (the numbers are the game's own: fares, sachets, the park's ticket, the police reward)
 const HUS_INFO={
   banker:{pay:'₦400,000 a day, up to ₦5 billion a day',need:'Nothing. Your desk is free · play online',hard:2,tag:'NEW · 23 POSTS TO CLIMB'},
+  hotel:{pay:'₦300,000 a day, up to ₦9,000,000 a day',need:'Nothing. Apply and start · play online',hard:1,tag:'NEW · 10 POSTS TO CLIMB'},
+  bouncer:{pay:'₦300,000 a night, up to ₦1,400,000 a night',need:'Nothing. Only at night · play online',hard:1,tag:'NEW · NIGHT WORK'},
   teacher:{pay:'₦300,000 a day, up to ₦30 million a day',need:'Good clothes, from ₦90,000 · play online',hard:2,tag:'NEW · 14 CLASSES TO CLIMB'},
   okada:{pay:'₦3,000 to ₦30,000 a passenger, from ₦30,000 a package',need:'Nothing. Your okada dey ready',hard:1},
   resto:{pay:'A wage first. Then every plate is yours',need:'Nothing to start. ₦100,000 to buy your first place · play online',hard:2,tag:'NEW · START SMALL'},
@@ -14833,7 +14943,7 @@ const HUS_INFO={
   seller:{pay:'₦30 million to over ₦1 billion a delivery',need:'₦50,000,000 for the side bag · play online',hard:3,tag:'MOST ILLEGAL WORK'}};
 const HUS_IMG=(id,s='')=>`assets/ui/hustle/${id}${s}.webp?v=1`;
 // the picker: the job you point at fills the screen, its card is lit in the row below; arrows, a tap or a swipe change it, the yellow button takes it
-function hustleShow(J,scroll=true){ HUS.sel=J; const I=HUS_INFO[J.id], mine=J.id===LIFE.job, r=J.id==='teacher'?TCH.J.S.me?TCH.J.S.me.c:0:J.id==='banker'&&BKJ.J?BKJ.J.step():jobRank(J.id), T=JOB_RANK[J.id];
+function hustleShow(J,scroll=true){ HUS.sel=J; const I=HUS_INFO[J.id], mine=J.id===LIFE.job, r=J.id==='teacher'?TCH.J.S.me?TCH.J.S.me.c:0:J.id==='banker'&&BKJ.J?BKJ.J.step():PJ(J.id)?PJ(J.id).me?PJ(J.id).me.p:0:jobRank(J.id), T=JOB_RANK[J.id];
   const A=$('#husA'), B=$('#husB'), on=A.classList.contains('on')?A:B, off=on===A?B:A, src=HUS_IMG(J.id);
   if(on.dataset.id!==J.id){ HUS.want=J.id; const im=new Image(); im.onload=()=>{ if(HUS.want!==J.id) return; off.style.backgroundImage=`url(${src})`; off.dataset.id=J.id; off.classList.add('on'); on.classList.remove('on'); }; im.src=src; }
   const tag=$('#husTag'); tag.textContent=mine?'YOUR HUSTLE NOW':J.now?'START TODAY':I.tag; tag.className='hus-tag'+(mine?' me':J.now?'':' later');
@@ -14858,7 +14968,7 @@ function hustleOpen(first=false){ const box=$('#hus'), L=$('#husList'); HUS.open
   $('#husGo').addEventListener('click',hustleTake); $('#husPrev').addEventListener('click',()=>hustleStep(-1)); $('#husNext').addEventListener('click',()=>hustleStep(1)); }
 function hustleClose(){ $('#hus').hidden=true; $('#story').hidden=true; HUS.open=false; NOMOVE=false; if(!touchUI&&started){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} } }
 function hustlePick(J){ if(J.id==='teacher'&&cbnStaff()) return toast(CBN_STAY,4); { const o=wkOut(J.id); if(o) return toast(`📦 ${o.by} sacked you from this work. Come back in ${wkLeft(o.until-Date.now())}, or pick another one.`,5); } $('#hus').hidden=true; const fresh=HUS.first&&!LIFE.job; LIFE.job=J.id; LIFE.tk=0; LIFE.tkn=0; HUS.duty=0; HUS.biz=0;
-  if(J.id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(J.id==='teacher') tchSend({a:'join'}); else if(tchIn()) tchSend({a:'quit'}); if(fresh) startFresh(J);
+  jobOnly(J.id); if(J.id==='teacher') tchSend({a:'join'}); if(fresh) startFresh(J);
   lifeSave(true);
   const f=isF(), S=J.steps[0];
   $('#stT').textContent=fresh?'NOTHING FOR YOUR NAME':`YOU BE ${J.n.toUpperCase()} NOW`;
@@ -14866,7 +14976,7 @@ function hustlePick(J){ if(J.id==='teacher'&&cbnStaff()) return toast(CBN_STAY,4
       :`No house, no motor, no connection. Na only ${naira(CASH.n)}, torn clothes and one old okada you get, and your bed na tent under the ${LIFEC?LIFEC.fo.name:'bridge'}. Hustle from scratch and become a real man.`)
     :`Your new hustle: ${J.d}`;
   $('#stJob').textContent=`${J.e} ${J.n}`; $('#stTask').textContent=`First task: ${S.t}`; $('#story').hidden=false; }
-$('#stGo').addEventListener('click',()=>{ hustleClose(); if(LIFE.job==='banker'&&!bkrIn()) return bkrOpen(); if(LIFE.job==='teacher'&&!tchIn()) return tchOpen(); const S=stepOf(); if(S) hustleGo(S); });
+$('#stGo').addEventListener('click',()=>{ hustleClose(); if(LIFE.job==='banker'&&!bkrIn()) return bkrOpen(); { const P=PJ(LIFE.job); if(P&&!(P.me&&P.me.on)){ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo(LIFE.job+'job'); return; } } if(LIFE.job==='teacher'&&!tchIn()) return tchOpen(); const S=stepOf(); if(S) hustleGo(S); });
 $('#husLater').addEventListener('click',()=>{ const had=!!LIFE.job; hustleClose(); if(!had) toast('Choose your work anytime: My Job on your phone.',3.5); });
 // the first time you play: you start where your job is (so a crowd of new players is spread over Lagos), women in their room
 function startFresh(J){ if(LIFE.sp!=null){ LIFE_SYNC.intro=1; return; }   // (a first home: you walk out of it and the arrows lead you to the work)
@@ -14876,7 +14986,7 @@ function startFresh(J){ if(LIFE.sp!=null){ LIFE_SYNC.intro=1; return; }   // (a 
     fadeSwap(()=>{ player.x=p.x; player.z=p.z; player.y=groundY(p.x,p.z); player.yaw=p.ry||0; camState.yaw=player.yaw; rig.root.position.set(player.x,player.y,player.z); }); }
   LIFE_SYNC.intro=1; }
 // My Job on your phone: what to do now with one big button, how the work goes in three pictures, your tasks, your rank
-const JOB_STEPS={teacher:[['door','Dress well, go to any school'],['person','Teach and help 20 pupils'],['cash','Get paid after every lesson']],banker:[['phone','Pick a bank in Bank Job'],['door','Sit at your own desk'],['cash','Get paid for every shift']],okada:[['key','Ride your okada'],['person','Carry people who wave, or packages'],['cash','Drop them and get paid']],
+const JOB_STEPS={teacher:[['door','Dress well, go to any school'],['person','Teach and help 20 pupils'],['cash','Get paid after every lesson']],banker:[['phone','Pick a bank in Bank Job'],['door','Sit at your own desk'],['cash','Get paid for every shift']],hotel:[['phone','Apply in Hotel Job'],['door','Work at the hotel'],['cash','Get paid and move up']],bouncer:[['phone','Ask a club in Security Job'],['shield','Stand at the gate at night'],['cash','Get paid for every hour']],okada:[['key','Ride your okada'],['person','Carry people who wave, or packages'],['cash','Drop them and get paid']],
   resto:[['person','Serve food for a wage'],['door','Buy your own small place'],['cash','Grow it and hire workers']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
   agbero:[['bus','Join the park union'],['walk','Stop the danfos'],['cash','Collect the ticket money']],police:[['shield','Join at a police desk'],['walk','Patrol the streets'],['cash','Arrest wanted people']],
   boss:[['cash','Save your money'],['door','Buy a buka or a shop'],['person','Customers pay you']],seller:[['bag','Buy the side bag'],['leaf','Take from a farmer'],['cash','Deliver to clients']]};
@@ -14890,8 +15000,8 @@ function hustleApp(){ const J=myJob(), pick={name:J?'Change your work':'Choose y
   const today=[...(J.id==='seller'&&GOLDS?GOLDS.rows():[]),...sideRows()], B=BOSS_T[J.id]&&WKR.me?WKR.me.places.find(q=>q.id===J.id)||{}:null;
   const rows=[...(og?[{name:og.me?r>=3?'You are the oga of this area':'No oga here yet':`Oga of this area: ${og.n}`,sub:og.me?r>=3?'Players of your work near you pay you settlement':'Rise and take the place':r>=3?'A bigger oga than you':`Takes ${r>=2?5:10}% of your pay near you`}]:[]),...(B?[{name:`Boss: ${B.b||'the seat is empty'}`,sub:'See the staff and the ranks',btn:'SEE',act:()=>setTimeout(()=>PH&&PH.openTo('ranks',J.id),70)}]:[])];
   if(J.id==='resto'&&foodMine().length) rows.unshift({name:LIFE.resto?'Your big restaurant':'The next big step: your own restaurant',sub:LIFE.resto?'Eko Food Plaza · cook, open, hire a cook and a waiter':`Eko Food Plaza · ${naira(RESTOX.RESTO_PRICE)} · you have ${nairaShort(CASH.n)}`,btn:'GO',act:()=>{ closePhone(); mapView.setDest(RESTO_AT.door.x,RESTO_AT.door.z,{name:'Eko Food Plaza',x:RESTO_AT.door.x,z:RESTO_AT.door.z}); }});
-  return {job:J.n,e:J.e,d:J.d,img:HUS_IMG(J.id,'_s'),how:JOB_STEPS[J.id].map(([k,t])=>({svg:PIN.iconSvg(k),t})),tasks,day,done:day&&!D,today,bonus:D&&!realDay(J.id)?naira(DAY_BONUS(r)):'',
-    rank:J.id==='teacher'?tchRank():J.id==='banker'?bkrRank():{n:jobTitle(J.id),pay:Math.round((JOB_PAY[r]-1)*100),next:nx!=null?jobTitle(J.id,r+1):'',pts,of:nx||0,from:nx!=null?JOB_PTS[r]:0,by:JOB_HOW[J.id],pol,set:OGA_PAY[r]?naira(OGA_PAY[r]):''},rows,pick}; }
+  return {job:J.n,e:J.e,d:J.d,img:HUS_IMG(J.id,'_s'),how:JOB_STEPS[J.id].map(([k,t])=>({svg:PIN.iconSvg(k),t})),tasks,day,done:day&&!D,today,bonus:D&&!realDay(J.id)&&!PJ(J.id)?naira(DAY_BONUS(r)):'',
+    rank:J.id==='teacher'?tchRank():J.id==='banker'?bkrRank():PJ(J.id)?postRank(PJ(J.id),J.id):{n:jobTitle(J.id),pay:Math.round((JOB_PAY[r]-1)*100),next:nx!=null?jobTitle(J.id,r+1):'',pts,of:nx||0,from:nx!=null?JOB_PTS[r]:0,by:JOB_HOW[J.id],pol,set:OGA_PAY[r]?naira(OGA_PAY[r]):''},rows,pick}; }
 // coming back: where you are and what to do now
 function welcomeBack(){ const back=RESUME&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<40;
   const where=back?`You dey ${locationName()}, where you stop.`:LEFT_WANTED?'Police been dey find you when you comot, so you sleep for house (and dem know your face better now).':`You wake up for ${homeNow()==='tent'||letFree(LIFE.let)&&homeNow()==='room'?spName():homeNow()==='room'?'your room':'your house'}.`;
@@ -15615,10 +15725,10 @@ function tidyMenu(){ const k=TIDY.key(), n=TIDY.left(); openMenu('CLEANING',`Thi
 const TIDY=createTidy({ THREE, body:createFarmBody, player, life:()=>LIFE, save:now=>lifeSave(now), say:(t,s)=>toast(t,s), lerpA, busy:()=>busy, input:inputVec, beep:()=>phoneBeep(1250,.05,.1),
   quiet:()=>{ if(PHONE.open) closePhone(); crOff(); }, stand:(dt,v)=>{ player.y=0; rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw; if(hero) heroAnim(dt,v); },
   hero:()=>{ if(tidyMe.o!==hero.cObj){ tidyMe.o=hero.cObj; tidyMe.D=homeInfo(); } return {obj:hero.cObj,D:tidyMe.D,rest:hero.rest,yaw:player.yaw,y:0}; },
-  hold:()=>SERV.hold(), spot:(m,s,n)=>SERV.spot(m,s,n),
+  hold:()=>SERV.hold(), spot:(m,s,n)=>m==='hotel'?HTL.J.spot(n):SERV.spot(m,s,n),
   done:(k,did)=>{ FIGHT.hp=Math.min(100,FIGHT.hp+15); if(did>=3) credAdd('fresh',20,false); const rent=/^(face|let:)/.test(k)&&!letMine(k.slice(4)); if(did>=3&&rent) addCash(5000,undefined,'Cleaned the house'); toast(rent&&did>=3?'This place dey shine! The landlord happy, he dash you ₦5,000.':'Everywhere dey shine! Fresh air, clear mind.',4); },
   // where you are: your own house, a house you clean for the game's employer, or for another player
-  where:()=>{ if(mode!=='interior'||!ROOM||!hero||!ROOM.scene||!ROOM.free||HOMEX&&HOMEX.active()||homeKey()==='resto') return null; const v=ROOM.visit;
+  where:()=>{ if(mode!=='interior'||!ROOM||!hero||!ROOM.scene||!ROOM.free||HOMEX&&HOMEX.active()||homeKey()==='resto') return null; const hw=hotelDirt(); if(hw) return hw; const v=ROOM.visit;
     if(!v) return homeHere()?{key:tidyKey(),R:ROOM,mode:'mine'}:null; const j=SERV.jobAt(tidyKey()); if(j&&j.em===v) return {key:tidyKey(),R:ROOM,mode:'job',n:j.left};
     const D=SERV.S.deal, q=SERV.S.spots; return D&&q&&D.u===v&&roomKey()===q.r?{key:tidyKey(),R:ROOM,mode:'deal',list:q.l}:null; },
   person:(R,who,at)=>{ const ids=townCasts().filter(k=>PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===!!who.f&&PEOPLE.casts[k].clips.walk), id=ids.find(k=>(PEOPLE.casts[k].who||k)==='p_'+who.img)||ids[who.n.length%Math.max(1,ids.length)]; if(!id) return null; const C=PEOPLE.casts[id], f=cbnPerson(R.scene,id,{x:0,z:0,yaw:0},C.clips.idle_1||C.clips[C.idle0],null,['tee_jeans','jeans','polo']); if(!f) return null;
@@ -15680,7 +15790,7 @@ function simulate(dt){ DRS.pre(); SHU.pre(); GWN.pre(); TIDY.pre(); petFB.restor
   huntTick(dt); if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); gatesTick(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); vehTick(dt); kekeTick(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); if(FANS&&started) FANS.tick(dt); updateStr(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); siteTick(dt); liveTick(dt); boardTick(dt); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); bankCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); if(atSea()) updateWorld(dt); guideTick(dt); }
   if(!started){ rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false); camState.yaw+=dt*.05; }
   if(SHQ&&mode==='interior') SHQ.tick(dt); if(RSALE&&started) RSALE.update(dt);
-  trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(atSea()) shipCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); vehHud(dt); if(SECRET) SECRET.pre(); if(FARM) FARM.update(dt); if(SECRET) SECRET.update(dt); if(GOLDS) GOLDS.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); if(BAGX) BAGX.update(dt); DRS.update(dt); dsUpdate(dt); cbnUpdate(dt); TIDY.tick(dt); PETS.tick(dt); SERV.tick(dt); if(CRAFT&&started) CRAFT.tick(dt); hustleTick(dt); if(started){ if(mode!=='interior') wship().remind(dt); wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); gownTick(dt); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
+  trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(atSea()) shipCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); vehHud(dt); if(SECRET) SECRET.pre(); if(FARM) FARM.update(dt); if(SECRET) SECRET.update(dt); if(GOLDS) GOLDS.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); if(BAGX) BAGX.update(dt); DRS.update(dt); dsUpdate(dt); cbnUpdate(dt); jobTick(dt); TIDY.tick(dt); PETS.tick(dt); SERV.tick(dt); if(CRAFT&&started) CRAFT.tick(dt); hustleTick(dt); if(started){ if(mode!=='interior') wship().remind(dt); wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); gownTick(dt); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
 // dynamic resolution: if frames run long, draw fewer pixels; if the browser itself caps at 30 fps (iOS Low Power Mode),
 // one test step down shows no gain, so the original sharpness is restored and kept
 let capped30=false, probe=null; const THINQ={t:4};
@@ -15780,7 +15890,7 @@ function loop(ts){ const t=typeof ts==='number'?ts:performance.now(), raw=t-last
   T0+=dt; warm++; const t1=performance.now();
   try{ simulate(dt); }catch(e){ reportErr(e); }
   if(ON&&started) try{ ON.frame(dt); if(RSALE) RSALE.late(); if(BAGX) BAGX.late(dt); }catch(e){ reportErr(e); }
-  try{ frTick(); visitTick(dt); crowdTick(dt); sanity(); if(isTouch&&(PICS.t-=dt)<=0){ PICS.t=1.5; sweepPics(); } if(LEAN&&started&&SLIM.ok&&!SLIM.busy&&(THINQ.t-=dt)<=0) THINQ.t=slimCar()||thinSeen(scene)?.4:2; }catch(e){}
+  try{ frTick(); visitTick(dt); crowdTick(dt); if(FCX) FCX.tick(dt); sanity(); if(isTouch&&(PICS.t-=dt)<=0){ PICS.t=1.5; sweepPics(); } if(LEAN&&started&&SLIM.ok&&!SLIM.busy&&(THINQ.t-=dt)<=0) THINQ.t=slimCar()||thinSeen(scene)?.4:2; }catch(e){}
   try{ if(mode!=='interior'||atSea()) updateCulls(); if(isTouch||EASE.n) smallTick(); if(PH&&PH.camHook(camera)){ if(atSea()) shipCam(); camera.updateMatrixWorld(); } FACES.tick(dt,camera,player); if(prDue){ prDue=false; applyPR(); } renderFrame(dt); if(SOON.q.length) SOON.tick(); if(FILM.post) try{ FILM.post(dt); }catch(e){ console.warn('film post',e); FILM.post=null; } if(PHONE.snapCb){ const cb=PHONE.snapCb; PHONE.snapCb=null; cb(grabFrame()); } }catch(e){ reportErr(e); }
   FRN++;
   if(started&&!ctxLost&&!document.hidden&&!FILM.step&&(isTouch||Q===QUAL.low)){ const F=performance.now()-t1; EASE.cpu+=F; EASE.cn++; if(isTouch) REP.tick(raw);
@@ -16148,6 +16258,7 @@ const PUB_ROOM={int_church:36,int_mosque:36,int_gbedu:30,int_dance:30,int_queen:
 // when real players come in, the game's own guests make room for them (never the staff), so the place stays full but not too crowded
 const CRWD={t:0,v:new THREE.Vector3(),f:new THREE.Frustum(),m:new THREE.Matrix4()}, crowdMax=()=>Q===QUAL.low?16:Q===QUAL.medium?26:36;
 const isGuest=k=>/^(dance|booth|tub|round|stool|stand|seat|smoke|couch)_/.test(k);
+const inHotel=()=>mode==='interior'&&!!ROOM&&HOTELS.some(h=>String(ROOM.label||'').startsWith(h.name)), pubRoom=()=>PUB_ROOM[ROOM.name]||(/^hot_corr/.test(ROOM.name||'')?30:0);   // (the floors of a hotel are for everybody too)
 function crowdTick(dt){ if((CRWD.t-=dt)>0||mode!=='interior'||!ON||!ON.signedIn) return; CRWD.t=.5; const L=ROOM.folk; if(!L||!PUB_ROOM[ROOM.name]) return; const G=L.filter(f=>f.guest); if(!G.length) return;
   const real=ON.shownHere(), keep=Math.max(0,Math.min(G.length,crowdMax()-(L.length-G.length)-real)), on=G.filter(f=>!f.away).length; if(on===keep) return;
   camera.updateMatrixWorld(); CRWD.f.setFromProjectionMatrix(CRWD.m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
@@ -16239,7 +16350,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   if(!c) return; X.off[name]=0; X.clips[name]=c; }
 function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
   if(mode==='drive'&&drive.v){ const v=drive.v; return {x:v.x,y:v.y,z:v.z,r:v.h,a:'d',s:drive.ride?v.speed:drive.speed,v:v.type,vc:typeof v.color==='string'?v.color:'',q:ONME.q,...(v.fr?{rd:v.fr}:{})}; }
-  if(mode==='interior') return {...onlineWalk(),in:roomKey(),...(PUB_ROOM[ROOM.name]?{pb:PUB_ROOM[ROOM.name]}:{}),...(homeHere()?{hm:1}:{})};   // inside: friends in the same building see you
+  if(mode==='interior') return {...onlineWalk(),in:roomKey(),...(pubRoom()?{pb:pubRoom()}:{}),...(homeHere()?{hm:1}:{})};   // inside: friends in the same building see you
   { const w=onlineWalk(), y=mode==='walk'?yardOf(player.x,player.z):0; return y?{...w,yd:y}:w; } }   // in the yard of a church or a mosque: the same copies as inside, when it is full
 function onlineWalk(){
   { const A=CB.act, p=rig.root.position; if(A&&A.ph==='faith'&&A.X&&!A.out) return {x:p.x,y:p.y,z:p.z,r:rig.root.rotation.y,a:A.X.code(),s:0,v:'',q:ONME.q}; }
@@ -16314,6 +16425,8 @@ try{ PPL=createPeople({ look:chatSkin, bank:()=>BKJ.J.boss(), toBank:n=>bkrSend(
 var NEWS=null; try{ NEWS=createNews({ send:o=>!!ON&&ON.send(o), toast, name:()=>ON&&ON.myName||'', daily:()=>CRAFT?CRAFT.get('gift'):false, signed:()=>!!(ON&&ON.signedIn), device:()=>liveBeat.kind(), wait:90e3,
   free:()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; },
   seen:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } }); }catch(e){ console.warn('news',e); }
+// the four faces inside a hotel (src/faces.js), made once the online part is there
+var FCX=null; setTimeout(()=>{ try{ if(ON&&ON.FACE) FCX=FCSX.createFaces({faces:ON.FACE,sprite:k=>ON.faceSprite(k),send:o=>ON.send(o),toast,here:()=>started&&ON.signedIn&&inHotel(),hush:()=>ON.closeChat(),free:()=>!document.body.classList.contains('phoneon')&&!document.querySelector('[role=dialog]:not([hidden])'),where:()=>mode==='interior'&&ROOM.scene?{hold:ROOM.scene,x:player.x,y:player.y||0,z:player.z,cx:camera.position.x,cz:camera.position.z}:null}); }catch(e){ console.warn('faces',e); } },0);
 // chat rooms inside a building (src/chatroom.js; the server keeps them: server/src/chatroom.js)
 var GCX=null; try{ GCX=createChatRoom({ send:o=>!!ON&&ON.send(o), toast, touch:isTouch, me:()=>ON?ON.myName:'', color:n=>ON.nameCol(n), muted:n=>!!ON&&ON.isMuted(n), mute:n=>ON.mute(n), friend:n=>ON?ON.friendState(n):0, addFriend:n=>{ ON.send({t:'fr',a:'add',u:n}); toast(`Friend request sent to ${n}.`,2.5); }, said:(n,m)=>ON.roomSaid(n,m), seg:on=>{ if(ON) ON.roomSeg(on); },
   place:()=>mode!=='interior'||!ROOM?'':ROOM.visit?`${ROOM.visit}'s ${homeKey()==='resto'?'restaurant':'place'}`:homeKey()?(homeKey()==='resto'?'Your restaurant':'Your house'):String(ROOM.label||'This place'), typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('chat room',e); }
@@ -16327,11 +16440,11 @@ try{ ON=createOnline({ THREE, scene, camera,
   loadCast:id=>loadV2(isV2(id)&&v2Of(id)?id:'p_dayo'), moves:onlineMoves, extra:onlineExtra, beat:dsBeat, clone:o=>SkeletonUtils.clone(o), setOutfit:(o,i)=>C2.setOutfit(o,i),
   makeCar:(type,color)=>{ if(!MODELS[type]) type=({keke:'sedan',okada:'sedan',bus:'suv',police:'suv',sedan:'sedan',car2:'sedan',benz:'sedan',tanker:'suv',bike2:'okada',sbike:'okada'})[type]||type; if(!MODELS[type]&&!CAR_T[type]) type='sedan'; try{ return makeCar(type,color,true); }catch(e){ return null; } },
   gripOn, gripOff, gripPose, frontTurn, lowLegs:(c,hips)=>heroLowLegs({c},hips), restOf:o=>snapRest(o), seats:t=>SEATS[t], ride:t=>HERO_RIDE[t], holder:()=>mode==='interior'&&ROOM.scene?ROOM.scene:scene, roomKey:()=>mode==='interior'?roomKey():'', camAt:()=>atSea()?SHP.lc:camera.position,
-  myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, maxBodies:()=>mode==='interior'?(Q===QUAL.low?8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
+  myCar:()=>mode==='drive'&&drive.v&&!drive.ride?drive.v:null, ridingWith:()=>FRIDE.v?FRIDE.v.fr:0, friendCarObj:()=>FRIDE.v, noChat:()=>inHotel(), maxBodies:()=>mode==='interior'?(Q===QUAL.low?inHotel()?12:8:Q===QUAL.medium?16:28):Q===QUAL.low?6:Q===QUAL.medium?10:16,
   smokes:(R,s,dt)=>shOther(R,s,dt), visit:m=>visitMsg(m), homes:m=>hmMsg(m), family:famApi, rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), tch:m=>tchOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
+  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), htl:m=>jobMsg(m), tch:m=>tchOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
   talk:TALKX, at:()=>player, nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, live:m=>{ if(LIVEX) LIVEX.on(m); }, dm:m=>{ if(m.t==='dmout'&&LIVEX) LIVEX.out(); if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
   biz:m=>{ if(BIZ) BIZ.on(m); if(m.t==='bzdone') shiftDone(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),

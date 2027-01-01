@@ -73,13 +73,14 @@ export function createOnline(api) {
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
       case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); if (api.talk) for (const b of [...api.talk.test().B]) if (b.k === 'f' && !has(FRS.in, b.n)) api.talk.drop('f', b.n); break;
       case 'frreq': if (api.talk) api.talk.ask(m.n); break;
-      case 'err': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'tch') { api.tch && api.tch(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { if (!(api.talk && api.talk.failed(m.m))) api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'say' && api.talk && api.talk.failed(m.m)) break; if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
-      case 'ok': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'tch') { api.tch && api.tch(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
+      case 'err': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'htl' || m.w === 'bnc') { api.htl && api.htl(m); break; } if (m.w === 'tch') { api.tch && api.tch(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { if (!(api.talk && api.talk.failed(m.m))) api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'say' && api.talk && api.talk.failed(m.m)) break; if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
+      case 'ok': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'htl' || m.w === 'bnc') { api.htl && api.htl(m); break; } if (m.w === 'tch') { api.tch && api.tch(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'bzorder': case 'bzdone': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
       case 'pk': case 'pkme': case 'pkd': case 'pkt': case 'pkf': api.park && api.park(m); break;
       case 'hurt': case 'hitok': case 'pko': case 'pkowin': case 'pvno': api.pvp && api.pvp(m); break;
       case 'lawme': case 'wanted': case 'lawcuff': case 'lawhands': case 'arrested': case 'arrestok': case 'settleask': case 'settled': api.law && api.law(m); break;
+      case 'htlme': case 'htlshift': case 'htlpaid': case 'htlwait': case 'htlshare': case 'bncme': case 'bncshift': case 'bncpaid': api.htl && api.htl(m); break;
       case 'tchme': case 'tchgo': case 'tchr': case 'tchpaid': case 'tchvote': case 'tchstar': api.tch && api.tch(m); break;
       case 'bkrme': case 'bkrshift': case 'bkrpaid': case 'bkrcert': case 'bkrboss': case 'bkrfind': case 'bkrinv': case 'bkrbonus': api.bkr && api.bkr(m); break;
       case 'cbnme': case 'cbnshift': case 'cbnpaid': case 'cbnblk': api.cbn && api.cbn(m); break;
@@ -112,6 +113,7 @@ export function createOnline(api) {
       case 'n': S.n = m.n; cnt(m); ui(); break;
       case 'w': world(m); break;
       case 'say': heard(m); break;
+      case 'face': bubble(m.i, '', m.k); break;
       case '$': money(m); break;
       case 'kick': S.kicked = true; S.me = null; dropAll(); api.bizOut && api.bizOut(); api.bgOut && api.bgOut(); api.bank && api.bank({ t: 'bkout' }); api.toast(m.m || 'You signed in somewhere else.', 4); ui(); break;
       case 'out': if (m.gone) api.toast('Your account has been deleted.', 4); S.me = null; save(null); dropAll(); api.bizOut && api.bizOut(); api.bgOut && api.bgOut(); api.bank && api.bank({ t: 'bkout' }); restoreGuest(); api.lifeOut && api.lifeOut(); S.st = 'guest'; ui(); api.toast('Signed out.', 3); toStart(); break;
@@ -317,6 +319,11 @@ export function createOnline(api) {
     if (et) { g.fillStyle = '#2f6fe0'; rr(g, x + 10, 52, r4 - 12, 24, 12); g.fill(); g.font = F2; g.fillStyle = '#ffffff'; g.fillText(ET, x + 17, 71.5); }
     const sp = spriteOf(cv, .58 * TS); sp.userData.medal = hasM; sp.userData.mx = MS / 2 / w; sp.userData.ms = Math.max(MS, 1) / H; return sp;
   }
+  const FACE = ['😂', '😊', '❤️', '😖'];   // laugh, smile, love, wrinkled: what people send each other in a hotel (server/src/hoteljob.js FACES)
+  function faceSprite(k) {
+    const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 128; cv.height = 144; g.fillStyle = 'rgba(247,239,223,.95)'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(50, 122); g.lineTo(64, 142); g.lineTo(78, 122); g.fill(); g.font = '84px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#d3263a'; g.fillText(FACE[k] || FACE[1], 64, 70); return spriteOf(cv, .62);
+  }
   function bubbleSprite(text) {
     const cv = document.createElement('canvas'), g = cv.getContext('2d'), fs = 36, pad = 18, maxW = 520;
     g.font = `600 ${fs}px ${FONT}`;
@@ -364,13 +371,13 @@ export function createOnline(api) {
     let nb = 0;
     const list = [...RS.values()]; for (const R of list) { const s = at(R, t); R.s = s; R.d = s ? Math.hypot(s.x - cam.x, s.z - cam.z) : 1e9; R.sd = R.d - (R.shown ? 10 : 0); }
     list.sort((a, b) => a.sd - b.sd);   // whoever is drawn keeps their place until another one is clearly nearer: no blinking at the limit
-    let nn = 0, nearN = 0;
+    let nn = 0, nearN = 0; const calm = !!(api.noChat && api.noChat());   // a hotel: the name of everybody in it
     list.forEach((R, i) => {
       const s = R.s, fr = isFr(R.n), here = !!s && (s.in || '') === myRoom && (!inside || !!s.in);
       const show = here && (fr ? R.d < 900 : (nb < maxB && R.d < 200)); if (show && !fr) nb++; R.shown = show;   // friends: always drawn (and inside the same building)
       if (here && R.d < 60) nearN++;
       // the name stays over every real player you can see from here, also when this phone draws no more bodies; in a building your friends and the nearest ones
-      const tagOn = here && R.d < TAG_FAR && (fr || !inside || (nn < 12 && R.d < 24)); if (tagOn && !fr) nn++;
+      const tagOn = here && R.d < TAG_FAR && (fr || !inside || (nn < (calm ? 30 : 12) && R.d < (calm ? 45 : 24))); if (tagOn && !fr) nn++;
       R.here = show && inside;
       if (!show && tagOn && !inside && !s.v && !s.rd && R.d < 75 && api.farBody) api.farBody(s, R.c, R.n);   // more people here than this phone draws in full: a simple figure stands under the name
       if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = tagOn; if (tagOn) { put(R.tag); const k = clamp(R.d / 11, .34, 5); R.tag.position.set(s.x, s.y + (s.v || s.rd ? 2.3 : 2.05), s.z); R.tag.scale.set(R.tag.userData.w * k, R.tag.userData.h * k, 1); } if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
@@ -427,7 +434,7 @@ export function createOnline(api) {
           R.glow.material.opacity = Math.max(0, P[1] + P[2] * Math.sin(t * P[3] + R.glow.userData.ph)); if (P[4]) R.glow.material.rotation = t * (P[4] > 1 ? .9 : .5); } }
       if (R.bub) {
         R.bubT -= dt; if (R.bubT <= 0 || R.d > 60) { R.bub.visible = false; if (R.bubT <= 0) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); R.bub = null; } }
-        else { R.bub.visible = true; const bs = clamp(R.d / 11, 1, 3); R.bub.position.set(s.x, topY + (R.tag.userData.h * sc) * .5 + R.bub.userData.h * bs * .55, s.z); R.bub.scale.set(R.bub.userData.w * bs, R.bub.userData.h * bs, 1); R.bub.material.opacity = Math.min(1, R.bubT); }
+        else { R.bub.visible = true; const bs = R.bubF ? clamp(R.d / 9, .36, 3) : clamp(R.d / 11, 1, 3); R.bub.position.set(s.x, topY + (R.tag.userData.h * sc) * .5 + R.bub.userData.h * bs * .55, s.z); R.bub.scale.set(R.bub.userData.w * bs, R.bub.userData.h * bs, 1); R.bub.material.opacity = Math.min(1, R.bubT); }
       }
     });
     nearSay(nearN, dt);
@@ -444,8 +451,8 @@ export function createOnline(api) {
     know(m.n, m.c); line({ n: m.n, i: m.i, m: m.m, ch: m.ch, mine });
     if (m.ch === 'n') bubble(m.i, m.m);
   }
-  function bubble(id, text) { const R = RS.get(id);
-    if (R) { if (R.bub) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); } R.bub = bubbleSprite(text); scene.add(R.bub); R.bubT = 7; }
+  function bubble(id, text, k = -1) { const R = RS.get(id);
+    if (R) { if (R.bub) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); } R.bub = k < 0 ? bubbleSprite(text) : faceSprite(k); scene.add(R.bub); R.bubT = k < 0 ? 7 : 4; R.bubF = k >= 0; }
   }
   const nameCol = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360},75%,68%)`; };
   const TAGS = { a: 'All Lagos', r: 'Room', p: 'Private' }, ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M4 12h10a6 6 0 016 6v1"/></svg>';
@@ -494,6 +501,7 @@ export function createOnline(api) {
   }
   function openChat() {
     if (!S.me) { openPanel(); return; }
+    if (api.noChat && api.noChat()) { api.toast('No chat inside the hotel. Send a face instead.', 2.5); return; }
     if (api.quiet && api.quiet()) { api.people('set'); return; }   // on quiet: the setting, not the chat
     CH.open = true; $('#chatBar').hidden = false; drawChat(); api.typing(true);
     const inp = $('#chatIn'); setTimeout(() => inp.focus(), 30); chatSeg();
@@ -694,7 +702,7 @@ export function createOnline(api) {
   ui();
 
   return {
-    frame, cash, tell, openPanel, openChat, send, bubble, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
+    frame, cash, tell, openPanel, openChat, send, bubble, faceSprite, FACE, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
     loud: ch => { CH.ch = ch; openChat(); }, closeChat: () => { if (CH.open) closeChat(); }, hush: () => { if (CH.open) closeChat(); CH.lines = []; drawChat(); for (const R of RS.values()) if (R.bub) R.bubT = 0; }, lookNow: lookTick, openFriends,
     // a friend's motor right by you, stopped or slow (to ride with them), and where it is now while you ride
     friendCar: (x, z) => { let best = null, bd = 1e9; for (const R of RS.values()) { const s = R.s; if (!s || !isFr(R.n) || !s.v || s.rd || s.in || s.v === 'skate' || Math.abs(s.s) > 3 || ridersOf(R.id).length >= seatsFor(s.v).length) continue;

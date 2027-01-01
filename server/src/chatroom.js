@@ -3,10 +3,12 @@
 // - every home has its own chat by itself: who comes in is in it at once and reads the last lines. The owner can turn it off and on
 // - in your own restaurant only you can open one, and the people you let in may join
 // - in a home a grown-up and an under-18 are not put in one chat with each other: who is not like the owner does not see it
-// - in a public place (club, hotel, bank, shop) any player can open one; they become its boss
+// - a hotel has no chat at all: only the four faces (world.js)
+// - in a public place (club, bank, shop) any player can open one; they become its boss
 // - the boss can remove somebody (they may join again after a minute) or block them (until the boss unblocks them), and close the room
 // The room, its boss and who is blocked are kept. What people say is only in memory: the last lines, for who joins later.
 import { roomBase } from './visit.js';
+import { inHotel } from './hoteljob.js';
 export const GC = { max: 40, pub: 5, nameMin: 3, nameMax: 24, log: 30, outMs: 60e3, pubMs: 30 * 60e3, homeMs: 30 * 864e5, bans: 100, newCd: 20e3 };
 
 export function createChatRooms({ db, now = () => Date.now(), log = () => {}, ctx }) {
@@ -30,7 +32,7 @@ export function createChatRooms({ db, now = () => Date.now(), log = () => {}, ct
   const online = uid => { const C = ctx.online.get(uid); return C && C.user && C.p ? C : null; };
   // where this player stands: { k: the building, home, own } or null (outside, or a place without rooms)
   function placeOf(C) {
-    const P = C.p; if (!P || !P.in) return null;   // (a player whose screen is off for a moment stays where they were)
+    const P = C.p; if (!P || !P.in || inHotel(P.in)) return null;   // (a player whose screen is off for a moment stays where they were)
     const k = roomBase(P.in), h = ctx.mayBeIn(P.in, C.user.id);
     if (h === false) return null; if (h) return { k, home: 1, own: k.slice(k.indexOf('@') + 1) === C.user.name };
     return P.pb ? { k, home: 0, own: true } : null;

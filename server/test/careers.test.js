@@ -33,3 +33,10 @@ test('the boss of a workplace, and the best worker behind', () => {
   const { w, get } = open(db), o = get('okada'); assert.equal(o.top[0].name, 'P0'); assert.equal(o.top[0].t, t - D); assert.equal(o.now[0].name, 'P0');
   assert.deepEqual(o.next.map(x => [x.name, x.ok]), [['P1', true], ['P2', false]]); assert.match(o.next[1].x, /rank still too low/); w.stop();
 });
+
+test('teachers, hotel workers and club bouncers are on the page too', () => {
+  const { db, id } = made(3), { w, get } = open(db), put = (tb, u, d) => db.raw.prepare(`INSERT INTO ${tb}(uid,data) VALUES(?,?)`).run(u, JSON.stringify(d));
+  put('hoteljob', id[0], { on: 1, sh: 72 }); put('hoteljob', id[1], { on: 1, sh: 5 }); put('bouncer', id[2], { on: 1, sh: 3 }); put('teacher', id[1], { on: 1, c: 2, all: 6 }); for (const u of id) w.careers.see(u);
+  const h = get('hotel'), b = get('bouncer'), t = get('teacher'); assert.equal(h.top[0].name, 'P0'); assert.equal(h.now[0].name, 'P0'); assert.deepEqual(h.next.map(x => [x.name, x.x]), [['P1', 'Room Cleaner, 5 shifts']]);
+  assert.deepEqual(b.next.map(x => [x.name, x.x]), [['P2', 'Bouncer, 3 nights']]); assert.equal(b.tops, 0); assert.equal(t.next[0].name, 'P1'); w.stop();
+});
