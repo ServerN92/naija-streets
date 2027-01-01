@@ -187,7 +187,8 @@ export function createBusiness(api) {
     else if (m.t === 'bzcut') { const D = RK.barber && RK.barber.items[m.k]; api.heal(10); api.toast(`Fresh ${D ? D.n.toLowerCase() : 'cut'}! You look clean. +10 health`, 3); if (api.hairCut) api.hairCut(m.k); }
     else if ((m.t === 'err' || m.t === 'ok') && m.w === 'bz') { api.toast(m.m, 3); if (api.menuOpen() && CUR) setTimeout(refresh, 50); }
   }
-  function signedOut() { if (WORK) stopWork(); for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
+  function lineOff() { stopWork(); api.toast('The line went off in the middle of your shift. You are paid for the customers you served.', 5); }   // (the server closed the shift and paid it)
+  function signedOut() { if (WORK) lineOff(); for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
 
   // ---- at the counter (or the salon door)
   function at() {
@@ -372,7 +373,7 @@ export function createBusiness(api) {
     if ((pplT -= dt) <= 0) { pplT = 2; for (const b of Object.values(B)) people(b); }
     if ((glowT -= dt) <= 0) { glowT = 1; const k = api.glow(); for (const b of Object.values(B)) if (b.sign) b.sign.material.emissiveIntensity = b.pub && b.pub.open ? .08 + k * .55 : k * .08; }
     if (CUR && !api.menuOpen()) CUR = null;
-    if (WORK && !api.signedIn()) { stopWork(); api.toast('The line went off in the middle of your shift. You are paid for the customers you served.', 5); }   // (the server closed the shift and paid it)
+    if (WORK && !api.signedIn()) lineOff();
     if (WORK && !api.working()) leave();   // hurt, fainted or taken away in the middle of the shift
   }
 

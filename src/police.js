@@ -42,17 +42,19 @@ export function createPolice(api) {
     return best;
   }
   const stars = n => '★'.repeat(Math.max(0, Math.min(5, n)));
+  const canCuff = a => !!a && (a.a === 'k' || !!(ST.cuff && ST.cuff.i === a.id && performance.now() - ST.cuff.t < 12e3));   // down, or hands up
   function prompt() {
+    const c = arrestable(); if (canCuff(c)) return `Arrest ${c.n} ${stars(c.w)}`;   // (before the desk: somebody can give up right beside it)
     if (atDesk()) return !api.signedIn() ? 'Police desk · sign in online to join the police' : ST.me && ST.me.cop ? `Police front desk · ${ST.me.rank} ${api.myName()} · ${duty() ? 'on duty' : 'off duty'}` : 'Police front desk · join the police';
-    const a = arrestable(); if (a) return a.a === 'k' || (ST.cuff && ST.cuff.i === a.id && performance.now() - ST.cuff.t < 12e3) ? `Arrest ${a.n} ${stars(a.w)}` : `${a.n} ${stars(a.w)} is wanted · knock am down, then arrest`;
+    if (c) return `${c.n} ${stars(c.w)} is wanted · knock am down, then arrest`;
     const o = officer(); if (o) return `Police: ${o.n} · surrender or settle`;
     return null;
   }
   // the desk menu, from the front desk or from the counter inside the station
   function menu() { if (!api.signedIn()) { api.openSignIn(); return true; } MENU = true; api.send({ t: 'law', a: 'info' }); refresh(true); return true; }
   function action() {
-    if (atDesk()) return menu();
-    const a = arrestable(); if (a) { send({ t: 'law', a: 'arrest', i: a.id }); return true; }
+    const a = arrestable(); if (atDesk() && !canCuff(a)) return menu();
+    if (a) { send({ t: 'law', a: 'arrest', i: a.id }); return true; }
     const o = officer(); if (o) { OFF = o; MENU = 'cop'; refresh(true); return true; }
     return false;
   }
@@ -105,7 +107,7 @@ export function createPolice(api) {
 
   // ---- messages from the server
   function on(m) {
-    if (m.t === 'lawme') { const was = duty(); ST.me = m.m; if (was !== duty() && !duty()) ST.wanted = []; if (api.menuOpen() && MENU) refresh(); }
+    if (m.t === 'lawme') { const was = duty(); if (ST.me && m.m && m.m.arrests > ST.me.arrests) ST.cuff = null; ST.me = m.m; if (was !== duty() && !duty()) ST.wanted = []; if (api.menuOpen() && MENU) refresh(); }
     else if (m.t === 'wanted') ST.wanted = m.l || [];
     else if (m.t === 'lawcuff') { ST.cuff = { i: m.i, n: m.n, t: performance.now() }; api.toast(m.up ? `${m.n} put up their hands! Go and arrest them now.` : `${m.n} is down! Arrest am now: stand by am and press E.`, 3); }
     else if (m.t === 'lawhands') { api.handsUp(); api.toast('You put your hands up. The officer can cuff you now.', 2.6); }
