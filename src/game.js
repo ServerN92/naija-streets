@@ -4032,7 +4032,7 @@ try{
   scene.remove(rig.root); rig={root}; scene.add(root); WALK_V=1.7; RUN_V=4.9; { let l2=null; try{ l2=localStorage.getItem('naija-look2'); }catch(e){} if(isF()||(PROFILE&&l2!=='me')) root.visible=false; cObj.visible=false; }   // (the first built-in man is never drawn, however slow the network: only your own person)   // you appear once your own person (Tunde, Amaka, Ada) is on
 }catch(e){ console.warn('Character files could not load, using the built-in model.',e); }
 function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','walk2','run','text','phone']) if(a[k]){ a[k].setEffectiveWeight(0); hero.w[k]=0; } hero.fid=null; hero.still=0;
-  if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
+  if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } if(hero.out){ hero.out.a.stop(); hero.out=null; } FIGHT.cx=FIGHT.cz=0; }
 function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   // stand still for a while and you take out your phone (moves arrive with the people files)
   if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
@@ -6974,6 +6974,7 @@ function synthMoves(){ const C=PEOPLE.clips, at=(tr,t)=>Array.from(tr.createInte
 // ---- the player's moves (played over walking/standing); from/to play only part of a move
 function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!a) return false; const cur=hero.ov;
   if(cur&&cur.lock&&!o.force) return false;
+  if(hero.out){ if(hero.out.a!==a) hero.out.a.fadeOut(.15); hero.out=null; }
   if(cur&&cur.a!==a) cur.a.fadeOut(o.atk&&cur.atk?.08:.15);
   const cd=a.getClip().duration, f0=o.from||0, f1=o.to||1, ts=o.ts||1;
   a.reset(); if(ONCE.has(name)){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } a.timeScale=ts; a.time=f0*cd; a.setEffectiveWeight(0); a.play();
@@ -6982,8 +6983,8 @@ function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!
   return true; }
 function heroEnd(){ const o=hero.ov; if(!o) return; hero.ov=null;
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); player.x=p.x; player.z=p.z; FIGHT.cx=FIGHT.cz=0; }   // the move travelled: keep where it ended
-  if(o.root) o.a.stop(); else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }
-function heroOverlay(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) return o.mix(o,dt);
+  if(o.root) o.a.stop(); else if(o.soft){ hero.out={a:o.a,w:o.a.getEffectiveWeight(),t:0}; } else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }   // (soft: standing comes back only as fast as the dance goes, so the body never snaps)
+function heroOverlay(dt){ const o=hero.ov; if(!o){ const q=hero.out; if(!q) return 0; q.t+=dt; const k=clamp(1-q.t/.28,0,1), w=q.w*k*k*(3-2*k); q.a.setEffectiveWeight(w); if(w<=0){ q.a.stop(); hero.out=null; } return w; } o.t+=dt; if(o.mix) return o.mix(o,dt);
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); FIGHT.cx=p.x-player.x; FIGHT.cz=p.z-player.z; }
   if(o.pause){ const w=Math.min(1,o.t/.35); o.a.setEffectiveWeight(w); return w; }
   for(const h of o.hits) if(!h.done&&o.t>=h.at*o.dur){ h.done=true; h.fn(); }
@@ -16137,7 +16138,7 @@ function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); re
 const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:null}, joyOn=()=>{ const o=hero&&hero.ov, on=o&&o.name==='joy'; return on?1:0; };
 function joyMake(info){ if(JOY.for!==hero.cObj){ JOY.clip=null; JOY.for=hero.cObj; } return JOY.clip=JOY.clip||roomWise(()=>JOYX.joyClip(info)); }
 function joyStart(){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(C.info), key='joy', a=hero.act[key]=hero.mixer.clipAction(c);
-  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.3; hero.ov.outW=.35; JOY.last=T0; return c.duration; }
+  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.3; hero.ov.outW=.35; hero.ov.soft=true; JOY.last=T0; return c.duration; }
 function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
   const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
   if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw+Math.PI*JOYX.joyTurn(hero.ov.t),1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }   // first his back to you, then round to you
