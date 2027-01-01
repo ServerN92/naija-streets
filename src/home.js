@@ -249,7 +249,7 @@ export function createHome(A) {
     const empty = !(L().deco.resto || []).length; A.goRoom(R, 'door', host ? `Welcome to ${host.n}'s restaurant. Sit down at a table to order.` : L().boxes.some(b => b[1] === 'resto' && b[3] === 'in' && ready(b)) ? 'Your box dey wait for you inside.' : empty ? 'Your own restaurant! Order cooker, tables and more: Naija Home on your phone, or press Arrange, then Buy more.' : 'Welcome, Oga! Business time.');
   }
   function restoMenu() { const l = L(); if (l.resto) return enterResto();
-    A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty: you buy the cooker, tables and signs and arrange it your way. Then cook, open the door, and customers come, eat and pay you.', [{ name: 'Your own restaurant', sub: 'Yours for good · up to 200 customers a day', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
+    A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty: you buy the cooker, tables and signs and arrange it your way. Then cook, open the door, and customers come, eat and pay you.', [{ hero: ['resto'], tags: ['Big hall', 'Kitchen', 'Store', 'Toilet'] }, { name: 'Your own restaurant', sub: 'Yours for good · up to 200 customers a day', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
   function enterFlat(R, host = null) { Promise.all([loadCat()]).then(() => { if (A.room() !== R) return; if (!R.grid) return; prep(R, { kind: 'flat', house: 'flat', fl: 0, info: null, name: 'Your flat', host }); }).catch(() => {}); }
   function enterLet(R, house, name, host = null) { R.onEnter = () => { R.onEnter = null; prep(R, { kind: 'let', house, fl: 0, info: null, name, host }); }; }
   // where you get up in the morning: beside the first bed of that house
@@ -433,7 +433,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     if (storeOpen === 'shop') for (const it of H.cat) { if (DM.cat && it.cat !== DM.cat) continue; const x = el('button'), im = el('i'); im.style.cssText = thumbCss(it, 76); x.append(im, el('span', null, it.name), el('b', null, A.naira(appTotal(it)))); x.type = 'button';
       x.addEventListener('click', e => { e.stopPropagation(); const ctx = H.cur; if (!ctx) return;
         A.openMenu(it.name, `${A.naira(appPrice(it))} + ${A.naira(delFee(it))} delivery. The box go reach your door in about 3 minutes. (At the showroom in Ikeja GRA: ${A.naira(it.price)}, no delivery fee.)`,
-          [{ name: 'Deliver to this house', sub: ctx.name, btn: `Order · ${A.naira(appTotal(it))}`, off: A.cash() < appTotal(it), act: () => { const r = order(it.id, ctx.house, 'app'); if (r.ok) A.closeMenu(); } }]); });
+          [{ hero: [{ css: thumbCss(it, 168) }] }, { name: 'Deliver to this house', sub: ctx.name, btn: `Order · ${A.naira(appTotal(it))}`, off: A.cash() < appTotal(it), act: () => { const r = order(it.id, ctx.house, 'app'); if (r.ok) A.closeMenu(); } }]); });
       H.ui.store.append(x); }
   }
 
@@ -486,8 +486,8 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     const it = H.by[id], hs = A.houses(); if (!it) return;
     if (!hs.length) { A.toast('You need your own house first: the flat in Mushin, or a house in one of the estates.', 4); return; }
     A.openMenu(it.name, `Showroom price ${A.naira(it.price)}, no delivery fee (in the app: ${A.naira(appTotal(it))}). It go dey inside the house you pick, waiting for you to arrange, in about 5 minutes.`,
-      hs.map(h => ({ name: h.name, sub: 'Put it inside this house', btn: `Buy · ${A.naira(it.price)}`, off: A.cash() < it.price,
-        act: () => { const r = order(id, h.id, 'shop'); if (r.ok) A.closeMenu(); } })));
+      [{ hero: [{ css: thumbCss(it, 168) }] }].concat(hs.map(h => ({ name: h.name, sub: 'Put it inside this house', btn: `Buy · ${A.naira(it.price)}`, off: A.cash() < it.price,
+        act: () => { const r = order(id, h.id, 'shop'); if (r.ok) A.closeMenu(); } }))));
   }
 
   // ---------------------------------------------------------------- Tokunbo Market: second-hand furniture. You sell from your store (the lower the price, the

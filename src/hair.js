@@ -16,6 +16,9 @@ export function createHair(A) {
   const styles = () => (H.J ? H.J.styles : []), byId = id => H.by && H.by[id];
   const thumb = (s, px) => { const J = H.J; if (!J || !J.atlas || s.ti == null) return ''; const c = J.atlas.cols, r = J.atlas.rows, x = s.ti % c, y = Math.floor(s.ti / c);
     return `background:url(${A.assetUrl('hair/' + J.atlas.file)}) ${-x * px}px ${-y * px}px/${c * px}px ${r * px}px no-repeat`; };
+  // the same picture filling a square card of any size
+  const tile = s => { const J = H.J; if (!J || !J.atlas || s.ti == null) return ''; const c = J.atlas.cols, r = J.atlas.rows, p = (i, n) => n > 1 ? (i / (n - 1) * 100).toFixed(3) : 0;
+    return `width:100%;height:100%;background:url(${A.assetUrl('hair/' + J.atlas.file)}) ${p(s.ti % c, c)}% ${p(Math.floor(s.ti / c), r)}%/${c * 100}% ${r * 100}% no-repeat`; };
   // the style's mesh for a person: the shared one, or the cap made on that head
   function glb(name) {
     if (H.glbs.has(name)) return H.glbs.get(name);
@@ -173,7 +176,7 @@ export function createHair(A) {
     load().then(() => {
       const pid = A.myId(), cur = myStyle(pid), rows = list(sex, kinds, mult), cash = A.cash();
       const R = rows.map(r => { const on = cur === r.id, have = r.wig && ownsWig(r.id), p = have ? 0 : r.price;
-        return { name: r.name, sub: on ? 'On you now' : have ? 'Your wig · put it on' : CAT[r.cat] || r.cat, price: on ? 0 : p, btn: on ? 'Wearing' : have ? 'Wear' : A.naira(p), off: on || (!have && cash < p), rank: 0, css: r.s ? thumb(r.s, 56) : '',
+        return { name: r.name, sub: on ? 'On you now' : have ? 'Your wig · put it on' : CAT[r.cat] || r.cat, price: on ? 0 : p, btn: on ? 'Wearing' : have ? 'Wear' : A.naira(p), off: on || (!have && cash < p), rank: 0, css: r.s ? tile(r.s) : '', card: 1, shape: 'sq',
           act: () => { A.closeMenu(); start(r, on ? 0 : p, sex, opt); } }; });   // (the menu takes the money before act)
       if (sex === 'm' && kinds.includes('cut')) { const b0 = myBeard(pid), B = beardsOf(pid);   // a barber does beards too
         if (B.length) R.unshift({ name: 'Clean shaven', sub: b0 ? 'Beards' : 'On you now', btn: b0 ? A.naira(5000) : 'Wearing', price: b0 ? 5000 : 0, off: !b0 || cash < 5000, act: () => { A.closeMenu(); start({ id: null, name: 'Clean shave', cat: 'beard', beard: 1 }, 1000, sex, opt); } },
