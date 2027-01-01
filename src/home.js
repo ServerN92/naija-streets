@@ -373,7 +373,7 @@ export function createHome(A) {
   function onWheel(e) { if (!DM.on) return; e.preventDefault(); DM.dist = Math.max(4, Math.min(16, DM.dist * (e.deltaY > 0 ? 1.1 : .91))); }
 
   // ---------------------------------------------------------------- the buttons
-  const CSS = `#homeArr{position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(50% - 100px);z-index:14;background:#F2B705;color:#0E1014;border:0;border-radius:14px;padding:10px 14px;font:800 15px "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  const CSS = `body:has(.iph) #homeArr{visibility:hidden}#homeArr{position:fixed;right:max(14px,env(safe-area-inset-right));top:calc(50% - 100px);z-index:14;background:#F2B705;color:#0E1014;border:0;border-radius:14px;padding:10px 14px;font:800 15px "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #homeDM{position:fixed;inset:0;z-index:9;touch-action:none}
 body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint,body.homedm #xhair,body.homedm #speedo{display:none!important}body.homedm .toast{top:calc(132px + var(--st,0px))}#homeDM .pad{position:absolute;inset:0;touch-action:none}
 #homeDM .dock{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;width:96vw;pointer-events:none}#homeDM .dock>*{pointer-events:auto}
