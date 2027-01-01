@@ -3,7 +3,7 @@
 // Any Mixamo move (the game's moves.glb, the new moves2.glb, the hero's clips) is fitted onto it here: every bone is turned
 // so it points where the Mixamo bone points (our A-pose first lined up with Mixamo's T-pose), keeping its twist.
 import * as THREE from 'three';
-import { makeCoat, coatSkeleton } from './coat.js?v=426ffe52db';
+import { makeCoat, coatSkeleton } from './coat.js?v=1979dc7b74';
 
 export const bname = n => n.replace(/^.*mixamorig\d*:?/, '');
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
