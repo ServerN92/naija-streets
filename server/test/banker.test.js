@@ -72,6 +72,7 @@ test('the certificate at the Central Bank: staff are cut too, the Governor never
   const T = setup(), a = T.mk('Ada'); let r = 0; const filed = []; T.ctx.certs = () => [{ id: 'law' }]; T.ctx.rank = () => r; T.ctx.cbn = () => r >= 0; T.ctx.filed = C => filed.push(C.user.name);
   assert.equal(T.bk.held(a.user.id), .3); r = 7; assert.equal(T.bk.held(a.user.id), 0); r = 3; T.bk.handle(a, { a: 'cert', k: 'law' }); assert.equal(T.bk.held(a.user.id), 0); assert.equal(T.last('Ada', 'bkrcert').up, ''); assert.deepEqual(filed, ['Ada']);
 });
+// (the page is read here, so a push that changes both must carry src/bankjob.js and server/ together)
 test('the page shows the same posts, pay and branches as the server', async () => {
   const P = await import('../../src/bankjob.js'); const { CBN } = await import('../src/cbn.js');
   assert.deepEqual(P.POSTS, BANKER.posts); assert.deepEqual(P.BRANCHES.map(b => b.name), BRANCHES); assert.ok(P.BRANCHES.every(b => b.brand));
