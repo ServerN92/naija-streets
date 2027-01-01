@@ -247,6 +247,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_amaka": [
@@ -497,6 +571,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_basira": [
@@ -747,6 +895,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_bisi": [
@@ -997,6 +1219,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_chidi": [
@@ -1202,6 +1498,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_chioma": [
@@ -1452,6 +1822,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_funmi": [
@@ -1702,6 +2146,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_halima": [
@@ -1952,6 +2470,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_kemi": [
@@ -2202,6 +2794,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_kola": [
@@ -2407,6 +3073,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_nkechi": [
@@ -2657,6 +3397,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_simi": [
@@ -2907,6 +3721,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_tunde": [
@@ -3022,6 +3910,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_emeka": [
@@ -3137,6 +4099,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_dayo": [
@@ -3252,6 +4288,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_musa": [
@@ -3367,6 +4477,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_femi": [
@@ -3482,6 +4666,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_segun": [
@@ -3597,6 +4855,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_sule": [
@@ -3712,6 +5044,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_okon": [
@@ -3827,6 +5233,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_tundeg": [
@@ -3942,6 +5422,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ],
 "p_temi": [
@@ -4057,6 +5611,80 @@
 "joggers"
 ],
 "uni": "football"
+},
+{
+"id": "tailor",
+"name": "Tailor shirt",
+"sw": [
+"#6d3550",
+"#2a2529"
+],
+"as": [
+"police"
+],
+"uni": "tailor"
+},
+{
+"id": "chef",
+"name": "Chef uniform",
+"sw": [
+"#f1f2ee",
+"#1d1e20"
+],
+"as": [
+"police"
+],
+"uni": "chef"
+},
+{
+"id": "decorator",
+"name": "Designer shirt",
+"sw": [
+"#5f7f8a",
+"#a8926a"
+],
+"as": [
+"police"
+],
+"uni": "decorator"
+},
+{
+"id": "developer",
+"name": "Tech shirt",
+"sw": [
+"#27405c",
+"#3a4a63"
+],
+"as": [
+"police"
+],
+"uni": "developer"
+},
+{
+"id": "business",
+"name": "Business suit",
+"sw": [
+"#22334d",
+"#7a1f34"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "business"
+},
+{
+"id": "lawyer",
+"name": "Lawyer suit",
+"sw": [
+"#1a1a1d",
+"#f2f0ea"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "lawyer"
 }
 ]
 }

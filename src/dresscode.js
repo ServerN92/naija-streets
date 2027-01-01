@@ -11,6 +11,7 @@ const O = {
   // everybody
   bouncer: [80], store: [50], storesuit: [80],
   nurse: [65], doctor: [90],
+  tailor: [60], chef: [55], decorator: [60], developer: [60], business: [90], lawyer: [90],
   football: [20, 'c'],
   hotel: [50], hoteldesk: [80], rags: [0, 'r'], towel: [0, 'c'], police: [95], efcc: [95],
   guard: [65],

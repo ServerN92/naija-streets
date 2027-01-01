@@ -8,6 +8,7 @@ const KIND = { zinc: ['zinc'], wood: ['wood'], faceme: ['single', 'double'], bun
 export const RENT_KINDS = Object.keys(KIND);
 export const RENT_SHARE = .64;   // of the houses picked; with the blocked doors taken out more than half of all homes are to let
 const hash = (x, z, n) => { let h = (Math.imul(Math.round(x) + 20011, 73856093) ^ Math.imul(Math.round(z) + 20021, 19349663) ^ Math.imul(n + 1, 83492791)) >>> 0; h = Math.imul(h ^ h >>> 15, 2246822519) >>> 0; h = Math.imul(h ^ h >>> 13, 3266489917) >>> 0; return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+export const mayLet = (k, x, z) => k in KIND && hash(x, z, 0) < RENT_SHARE;   // (a house that is never to let can be a place of work: game.js DSK.sites)
 export const rentType = (k, x, z) => { const T = KIND[k]; return T ? T[hash(x, z, 1) * T.length | 0] : ''; };
 
 // the face of a board, 256 x 170: TO LET with the kind of house and its price, or (T null) the green RENTING of a house somebody lives in

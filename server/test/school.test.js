@@ -9,7 +9,7 @@ function setup() {
   const online = new Map(), ctx = { online, credit: (uid, n) => { const C = online.get(uid); if (C) C.cash += n; }, send: (C, o) => sent.push([C.user.name, o]), err: (C, w, m) => sent.push([C.user.name, { t: 'err', w, m }]), ok: (C, w, m) => sent.push([C.user.name, { t: 'ok', w, m }]),
     give: (C, n) => { C.cash += n; }, spend: (C, n) => { if (C.cash < n) return false; C.cash -= n; return true; } };
   const sc = createSchool({ db, now: () => t, ctx }), last = (C, k) => [...sent].reverse().find(([n, o]) => n === C.user.name && o.t === k)?.[1];
-  const quiz = (C, good) => { t += SCH.workMs; sc.handle(C, { a: 'quiz' }); for (let i = 1; i <= SCH.ask; i++) { const q = last(C, 'schq'), Q = COURSES[q.k].q.find(x => x[0] === q.q); assert.equal(q.i, i); const r = q.o.indexOf(Q[1]); sc.handle(C, { a: 'ans', i, o: i <= good ? r : (r + 1) % 3 }); } };
+  const quiz = (C, good) => { t += 60e3; sc.handle(C, { a: 'quiz' }); for (let i = 1; i <= SCH.ask; i++) { const q = last(C, 'schq'), Q = COURSES[q.k].q.find(x => x[0] === q.q); assert.equal(q.i, i); const r = q.o.indexOf(Q[1]); sc.handle(C, { a: 'ans', i, o: i <= good ? r : (r + 1) % 3 }); } };
   const enrol = (C, k, s = 'gov') => { sc.handle(C, { a: 'apply', k, s }); t += SCH.prin.gone; sc.tick(); sc.handle(C, { a: 'enrol', k }); };
   return { sc, mk, last, quiz, enrol, online, adv: ms => { t += ms; } };
 }
@@ -31,22 +31,11 @@ test('pay the fee, one class a day, two right to pass, then the certificate', ()
   assert.equal(T.last(a, 'schend').done, 1); assert.deepEqual(T.sc.certs(a.user.id), ['fashion']); assert.equal(T.last(a, 'schme').m.c, '');
   T.sc.handle(a, { a: 'apply', k: 'fashion', s: 'gov' }); assert.match(T.last(a, 'err').m, /already/);
 });
-test('work needs the certificate, pays once a day by the answers, and grows', () => {
-  const T = setup(), a = T.mk('Bayo', 1000000); T.sc.handle(a, { a: 'work', k: 'fashion' }); assert.match(T.last(a, 'err').m, /certificate/);
-  T.enrol(a, 'fashion'); for (let i = 0; i < 3; i++) { T.sc.handle(a, { a: 'class' }); T.quiz(a, 3); T.adv(864e5); }
-  a.cash = 0; T.sc.handle(a, { a: 'work', k: 'fashion' }); T.quiz(a, 3); assert.equal(a.cash, 500000);
-  T.sc.handle(a, { a: 'work', k: 'fashion' }); assert.match(T.last(a, 'err').m, /tomorrow/);
-  T.adv(864e5); a.cash = 0; T.sc.handle(a, { a: 'work', k: 'fashion' }); T.quiz(a, 0); assert.equal(a.cash, 200000);
-  for (let i = 0; i < 3; i++) { T.adv(864e5); T.sc.handle(a, { a: 'work', k: 'fashion' }); T.quiz(a, 3); }
-  assert.equal(T.last(a, 'schend').up, 'Fashion Designer'); T.adv(864e5); a.cash = 0; T.sc.handle(a, { a: 'work', k: 'fashion' }); T.quiz(a, 3); assert.equal(a.cash, 650000);
-  // an answer sent twice, or after getting up, counts for nothing
-  T.adv(864e5); a.cash = 0; T.sc.handle(a, { a: 'work', k: 'fashion' }); T.sc.handle(a, { a: 'up' }); T.sc.handle(a, { a: 'quiz' }); T.sc.handle(a, { a: 'ans', i: 1, o: 0 }); assert.equal(a.cash, 0);
-});
 test('the graduate sign: none before, the best title and the count after, and it grows with the work', () => {
   const T = setup(), a = T.mk('Chi', 9000000); a.p = { lv: 0, ver: 0 }; T.sc.hello(a); assert.equal(a.p.ed, undefined); assert.equal(a.p.lv, 0);
   T.enrol(a, 'fashion'); for (let i = 0; i < COURSES.fashion.days; i++) { assert.equal(a.p.ed, undefined); T.sc.handle(a, { a: 'class' }); T.quiz(a, 3); T.adv(864e5); }
   assert.equal(a.p.ed, 'Tailor|1'); assert.equal(a.p.lv, 1);
-  for (let i = 0; i < SCH.steps[1]; i++) { T.sc.handle(a, { a: 'work', k: 'fashion' }); T.quiz(a, 2); T.adv(864e5); } assert.equal(a.p.ed, 'Fashion Designer|1'); assert.equal(a.p.lv, 2);
+  T.sc.handle(a, { a: 'work', k: 'fashion' }); assert.match(T.last(a, 'err').m, /Office Job/); for (let i = 0; i < SCH.steps[1]; i++) { assert.equal(T.sc.day(a, 'fashion', true, ''), i === SCH.steps[1] - 1 ? 'Fashion Designer' : ''); T.adv(864e5); } assert.equal(a.p.ed, 'Fashion Designer|1'); assert.equal(a.p.lv, 2);
   T.enrol(a, 'catering'); for (let i = 0; i < COURSES.catering.days; i++) { T.sc.handle(a, { a: 'class' }); T.quiz(a, 3); T.adv(864e5); } assert.equal(a.p.ed, 'Fashion Designer|2');
   const b = { user: a.user, p: { lv: 0, ver: 0 } }; T.sc.hello(b); assert.equal(b.p.ed, 'Fashion Designer|2', 'it is there again after signing in');
 });
