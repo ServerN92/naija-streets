@@ -15,7 +15,7 @@ const TAG_FAR = 150, CHAT_MAX = 40;   // a name is read from this far away (m)
 const TS = matchMedia && matchMedia('(pointer:coarse)').matches ? 1.2 : 1;   // names a little bigger on phones
 const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl']);
 const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault',
-  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread', q0: 'on_q0', q1: 'on_q1', q2: 'on_q2', q3: 'on_q3', q4: 'on_q4', q5: 'on_q5', q6: 'on_q6', q7: 'on_q7', q8: 'on_q8', q9: 'on_q9' };   // the on_ moves are made the first time somebody does them (api.extra)
+  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread', q0: 'on_q0', q1: 'on_q1', q2: 'on_q2', q3: 'on_q3', q4: 'on_q4', q5: 'on_q5', q6: 'on_q6', q7: 'on_q7', q8: 'on_q8', q9: 'on_q9', qa: 'on_qa' };   // the on_ moves are made the first time somebody does them (api.extra)
 const FALLBACK = { jump3: 'jump', jump_run: 'jump', cr_idle: 'idle', cr_walk: 'walk', cr_slide: 'run', prone_idle: 'lie', prone_fwd: 'lie', vault: 'jump', fight_idle: 'idle', text: 'idle', hit_head: 'idle', punch: 'idle', kick: 'idle', lie: 'idle', walk2: 'walk', run: 'walk' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const $ = s => document.querySelector(s);
@@ -73,14 +73,15 @@ export function createOnline(api) {
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
       case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); if (api.talk) for (const b of [...api.talk.test().B]) if (b.k === 'f' && !has(FRS.in, b.n)) api.talk.drop('f', b.n); break;
       case 'frreq': if (api.talk) api.talk.ask(m.n); break;
-      case 'err': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'htl' || m.w === 'bnc') { api.htl && api.htl(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { if (!(api.talk && api.talk.failed(m.m))) api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'say' && api.talk && api.talk.failed(m.m)) break; if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
-      case 'ok': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'htl' || m.w === 'bnc') { api.htl && api.htl(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
+      case 'err': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'htl' || m.w === 'bnc') { api.htl && api.htl(m); break; } if (m.w === 'tch') { api.tch && api.tch(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { if (!(api.talk && api.talk.failed(m.m))) api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'say' && api.talk && api.talk.failed(m.m)) break; if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
+      case 'ok': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'htl' || m.w === 'bnc') { api.htl && api.htl(m); break; } if (m.w === 'tch') { api.tch && api.tch(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
       case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'bzorder': case 'bzdone': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
       case 'pk': case 'pkme': case 'pkd': case 'pkt': case 'pkf': api.park && api.park(m); break;
       case 'hurt': case 'hitok': case 'pko': case 'pkowin': case 'pvno': api.pvp && api.pvp(m); break;
       case 'lawme': case 'wanted': case 'lawcuff': case 'lawhands': case 'arrested': case 'arrestok': case 'settleask': case 'settled': api.law && api.law(m); break;
       case 'htlme': case 'htlshift': case 'htlpaid': case 'htlwait': case 'htlshare': case 'bncme': case 'bncshift': case 'bncpaid': api.htl && api.htl(m); break;
+      case 'tchme': case 'tchgo': case 'tchr': case 'tchpaid': case 'tchvote': case 'tchstar': api.tch && api.tch(m); break;
       case 'bkrme': case 'bkrshift': case 'bkrpaid': case 'bkrcert': case 'bkrboss': case 'bkrfind': case 'bkrinv': case 'bkrbonus': api.bkr && api.bkr(m); break;
       case 'cbnme': case 'cbnshift': case 'cbnpaid': case 'cbnblk': api.cbn && api.cbn(m); break;
       case 'romme': case 'romask': case 'romok': case 'rompart': case 'romno': case 'romend': case 'kissfx': api.rom && api.rom(m); break;
@@ -104,6 +105,7 @@ export function createOnline(api) {
       case 'note': api.toast(m.m, 4); break;
       case 'nw': api.nw && api.nw(m); break;
       case 'vs': case 'vsin': case 'vsout': case 'vsknock': case 'vsno': case 'vsparty': case 'vslook': api.visit && api.visit(m); break;
+      case 'hmme': case 'hmfam': case 'hmask': case 'hmyes': case 'hmout': case 'hmone': case 'hmnear': case 'hmtake': api.homes && api.homes(m); break;
       case 'oga': api.toast(`Your oga ${m.n} collect ₦${(+m.c || 0).toLocaleString('en-NG')} settlement from your work. Rise, and you go be oga too.`, 3.6); if (api.ogaNews) api.ogaNews(m, false); break;
       case 'ogaget': api.toast(`👑 ${m.n} bring you ₦${(+m.c || 0).toLocaleString('en-NG')} settlement.`, 3.2); if (api.ogaNews) api.ogaNews(m, true); break;
       case 'tok': if (saved) save({ ...saved, tok: m.tok }); break;
@@ -124,7 +126,7 @@ export function createOnline(api) {
     S.me = { id: m.id, name: m.name, email: m.email || '' }; S.st = 'in'; S.busy = false; S.kicked = false; if (m.n) S.n = m.n; cnt(m);
     save({ tok: m.tok, name: m.name });
     S.srv = Math.max(0, Math.trunc(+m.cash) || 0);   // (not | 0: past ₦2.1bn that gives a wrong number)
-    for (const p of S.cpend) send({ t: '$', d: p.d, s: p.s, e: S.ep, ...(p.j ? { j: p.j } : {}) });   // money made while the line was down
+    for (const p of S.cpend) send({ t: '$', d: p.d, s: p.s, e: S.ep, ...(p.j ? { j: p.j } : {}), ...(p.w ? { w: p.w } : {}) });   // money made while the line was down
     showCash();
     if (m.look && !api.started() && (!api.profile() || (fresh && S.tab === 'in'))) api.adopt(m.look, m.name);   // signed in on a new phone, or on one where somebody else played: the person of this account
     if (!api.profile() && $('#profName')) $('#profName').value = m.name;   // (an account that never had a person: they pick one now)
@@ -142,12 +144,14 @@ export function createOnline(api) {
   function restoreGuest() { let g = null; try { g = localStorage.getItem(GUEST_CASH); localStorage.removeItem(GUEST_CASH); } catch (e) { /* ignore */ } S.cpend = []; if (g !== null && isFinite(+g)) api.setCash(+g); }
 
   // ---- money: the server's number, plus what is on its way to it
-  function cash(d, j) {
+  function cash(d, j, w) {
     if (!S.me && !(saved && saved.tok)) return;   // a guest: the phone keeps the money as before
     d = Math.round(d); if (!d) return;
-    const s = ++S.cseq, o = { s, d }; if (j && d > 0) o.j = j; S.cpend.push(o); if (S.cpend.length > 200) S.cpend.shift();   // j: money from your hustle's work (your oga takes a part)
-    if (S.me) send({ t: '$', d, s, e: S.ep, ...(o.j ? { j: o.j } : {}) });
+    const s = ++S.cseq, o = { s, d }; if (j && d > 0) o.j = j; if (w) o.w = String(w).slice(0, 60); S.cpend.push(o); if (S.cpend.length > 200) S.cpend.shift();   // j: money from your hustle's work (your oga takes a part)
+    if (S.me) send({ t: '$', d, s, e: S.ep, ...(o.j ? { j: o.j } : {}), ...(o.w ? { w: o.w } : {}) });
   }
+  // something happened to you that only the phone knows (the street police, the cell, a death): one line in your account's record
+  const tell = (a, o) => { if (S.me) send({ t: 'ev', a, ...o }); };
   function money(m) { S.srv = m.n; S.cpend = S.cpend.filter(p => p.s > m.s); showCash(); }
   function showCash() { let n = S.srv; for (const p of S.cpend) n = Math.max(0, n + p.d); if (n !== api.getCash()) api.setCash(n); }
 
@@ -162,8 +166,8 @@ export function createOnline(api) {
     const L = S.last;
     if (st.h) { if (!L || !L.h) { send({ t: 'p', h: 1 }); S.last = { h: 1, t: now }; S.lastSend = now; } return; }
     const o = { t: 'p', x: Math.round(st.x * 100) / 100, y: Math.round(st.y * 100) / 100, z: Math.round(st.z * 100) / 100, r: Math.round(st.r * 1000) / 1000, a: st.a, s: Math.round(Math.abs(st.s) * 10) / 10 * Math.sign(st.s || 0), v: st.v || '', vc: st.vc || '', q: st.q | 0 };
-    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1; if (st.pb) o.pb = st.pb;
-    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm && L.pb === o.pb) return;
+    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1; if (st.pb) o.pb = st.pb; if (st.yd) o.yd = st.yd;
+    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm && L.pb === o.pb && L.yd === o.yd) return;
     send(o); o.t = now; S.last = o; S.lastSend = now;
   }
 
@@ -361,7 +365,7 @@ export function createOnline(api) {
     if (S.me && api.started()) { sendTick(now); if ((lookT += dt) > 1) { lookT = 0; lookTick(); const p = api.property ? api.property() : -1; if (p >= 0 && p !== S.prop && send({ t: 'rich', a: 'own', p })) S.prop = p; } }
     if (S.panel && S.me && (frameN % 90) === 0) frUI();
     if (!RS.size) { frameN++; nearSay(0, dt); return; }
-    frameN++; const t = now / 1000, cam = camera.position, maxB = api.maxBodies(), inside = api.inside();
+    frameN++; const t = now / 1000, cam = api.camAt ? api.camAt() : camera.position, maxB = api.maxBodies(), inside = api.inside();
     const myRoom = api.roomKey ? api.roomKey() : '', hold = api.holder ? api.holder() : scene, myId = S.me ? S.me.id : -1, riding = api.ridingWith ? api.ridingWith() : 0;
     const put = o => { if (o && o.parent !== hold) hold.add(o); };
     let nb = 0;
@@ -375,6 +379,7 @@ export function createOnline(api) {
       // the name stays over every real player you can see from here, also when this phone draws no more bodies; in a building your friends and the nearest ones
       const tagOn = here && R.d < TAG_FAR && (fr || !inside || (nn < (calm ? 30 : 12) && R.d < (calm ? 45 : 24))); if (tagOn && !fr) nn++;
       R.here = show && inside;
+      if (!show && tagOn && !inside && !s.v && !s.rd && R.d < 75 && api.farBody) api.farBody(s, R.c, R.n);   // more people here than this phone draws in full: a simple figure stands under the name
       if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = tagOn; if (tagOn) { put(R.tag); const k = clamp(R.d / 11, .34, 5); R.tag.position.set(s.x, s.y + (s.v || s.rd ? 2.3 : 2.05), s.z); R.tag.scale.set(R.tag.userData.w * k, R.tag.userData.h * k, 1); } if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
       for (const o of [R.tag, R.glow, R.bub]) put(o);
       let topY = s.y + 2.05, up = 0;
@@ -410,7 +415,7 @@ export function createOnline(api) {
         if (R.root && R.mixer) {
           R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.lean = (R.lean || 0) + ((s.a === 's1' ? 1.32 : 0) - (R.lean || 0)) * Math.min(1, dt * 5); if (Math.abs(R.lean) < .01) R.lean = 0; R.root.rotation.set(R.lean, s.r, 0);   // a swimmer lies forward on the water
           pose(R, s, dt);
-          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (/^q[3456]$/.test(s.a)) topY = 1.35; else if (s.a === 'q0') topY = 1.5; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
+          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (/^q[3456a]$/.test(s.a)) topY = 1.35; else if (s.a === 'q0') topY = 1.5; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
         }
       }
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
@@ -639,7 +644,9 @@ export function createOnline(api) {
     if (FRS.f.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = `Your friends (${FRS.f.length})`; ls.append(h); }
     for (const f of FRS.f) {
       const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : /^resto@/.test(f.h || '') ? 'in their restaurant: you can visit' : f.h ? 'at home: you fit visit' : 'online';
-      ls.append(frRow(f.n, where, !!f.on, [['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
+      const fam = api.family && api.family.st(), q = fam && fam.on && fam.own.find(o => o.n === f.n), B = [];
+      if (fam && fam.at && fam.at.n === f.n) B.push(['YOUR FAMILY', 'fam', () => api.family.way()]); else if (q) B.push([q.st ? 'FAMILY' : 'ASKED', 'fam', () => { if (confirm(q.st ? `Remove ${f.n} from your family? They can no longer enter your house.` : `Cancel your family invitation to ${f.n}?`)) api.family.rm(f.n); }]); else if (fam && fam.can) B.push(['ADD AS FAMILY', 'yes', () => api.family.add(f.n)]);
+      ls.append(frRow(f.n, where, !!f.on, [...B, ['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
     }
     const rk = api.roomKey ? api.roomKey() : '', near = [...RS.values()].filter(R => R.s && !isFr(R.n) && !has(FRS.out, R.n) && !has(FRS.in, R.n) && (rk ? R.s.in === rk : !R.s.in && R.d < 40)).sort((a, b) => a.d - b.d).slice(0, 30);
     if (near.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = rk ? `New people in here (${near.length})` : `New people near you (${near.length})`; rq.append(h); }
@@ -695,7 +702,7 @@ export function createOnline(api) {
   ui();
 
   return {
-    frame, cash, openPanel, openChat, send, bubble, faceSprite, FACE, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
+    frame, cash, tell, openPanel, openChat, send, bubble, faceSprite, FACE, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
     loud: ch => { CH.ch = ch; openChat(); }, closeChat: () => { if (CH.open) closeChat(); }, hush: () => { if (CH.open) closeChat(); CH.lines = []; drawChat(); for (const R of RS.values()) if (R.bub) R.bubT = 0; }, lookNow: lookTick, openFriends,
     // a friend's motor right by you, stopped or slow (to ride with them), and where it is now while you ride
     friendCar: (x, z) => { let best = null, bd = 1e9; for (const R of RS.values()) { const s = R.s; if (!s || !isFr(R.n) || !s.v || s.rd || s.in || s.v === 'skate' || Math.abs(s.s) > 3 || ridersOf(R.id).length >= seatsFor(s.v).length) continue;
@@ -708,12 +715,13 @@ export function createOnline(api) {
     roomSeg: on => { const q = document.querySelector('#chatSeg button[data-ch=r]'); if (q) q.hidden = !on; if (!on) { if (CH.ch === 'r') { CH.ch = 'n'; chatSeg(); } if (CH.lines.some(l => l.ch === 'r')) { CH.lines = CH.lines.filter(l => l.ch !== 'r'); drawChat(); } } },
     friendState: n => (isFr(n) ? 1 : has(FRS.out, n) ? 2 : 0), isMuted: n => CH.mute.has(n.toLowerCase()), mute: n => muteAsk(n), nameCol,
     mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
+    frUI: () => frUI(),
     friendHomes: key => (S.me ? FRS.f.filter(f => f.on && f.h && f.h === `${key}@${f.n}`).map(f => f.n) : []),   // the friends who are home in that house now
     friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h && !/^resto@/.test(f.h) })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
     shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
     carAt: (x, z, r) => { for (const R of RS.values()) if (R.s && !R.s.in && R.s.v && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },   // another player's car stands there
-    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^q\d$/.test(R.s.a) || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
+    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^q[\da]$/.test(R.s.a) || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
     bodyOf: n => { for (const R of RS.values()) if (R.n === n && R.inner && R.s) return R; return null; },   // the body drawn for a player you see
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)

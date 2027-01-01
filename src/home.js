@@ -18,9 +18,18 @@ export function createHome(A) {
   const CAT_NAME = { living: 'Living room', dining: 'Dining', bedroom: 'Bedroom', kitchen: 'Kitchen', luxury: 'Luxury', shop: 'Restaurant', ...SUITE_CATS }, { RESTO, RESTO_PRICE, WLET, WSIZE, WMAX, WLEN, DESIGNS, badWall, cleanWall, wordTex } = A.resto, BOX_S = .48;   // (a box one person can carry)
   const L = () => { const l = A.life(); if (!l.deco || typeof l.deco !== 'object') l.deco = {}; if (!l.store || typeof l.store !== 'object') l.store = {}; if (!Array.isArray(l.boxes)) l.boxes = []; if (!l.paint || typeof l.paint !== 'object') l.paint = {}; if (!l.words || typeof l.words !== 'object' || Array.isArray(l.words)) l.words = {}; if (!Array.isArray(l.tok)) l.tok = []; if (!Array.isArray(l.tokb)) l.tokb = []; return l; };
   // your store is one invisible place on the phone: what you pack in one house can come out in another (kept per house in the record, as before)
-  const stored = () => { const st = L().store, ok = new Set(A.houses().map(h => h.id)); return Object.entries(st).filter(([k]) => ok.has(k)).flatMap(([, x]) => x); };
-  const takeStored = (id, first) => { const st = L().store; for (const k of [first, ...Object.keys(st)]) { const i = (st[k] || []).indexOf(id); if (i >= 0) { st[k].splice(i, 1); if (!st[k].length) delete st[k]; return k; } } return null; };
-  const putStored = (id, house) => { const st = L().store; const k = (st[house] || []).length < 200 ? house : A.houses().map(h => h.id).find(q => (st[q] || []).length < 200); if (!k) return false; (st[k] = st[k] || []).push(id); return true; };
+  // a rented (or bought) house to let comes with the landlord's furniture: you move it, turn it or keep it in the store, but it stays with the house
+  const PI2 = Math.PI / 2, isLet = k => typeof k === 'string' && k.startsWith('let:'), num = (X, id) => X.reduce((n, x) => n + (x === id ? 1 : 0), 0), lent = (k, id) => (isLet(k) ? num(A.stock(k).map(f => f[0]), id) : 0);
+  const first = k => { const q = (L().store[k] || []).slice(); return A.stock(k).filter(f => { const i = q.indexOf(f[0]); if (i >= 0) { q.splice(i, 1); return false; } return true; }).map(f => [f[0], 0, r2(f[1]), r2(f[2]), Math.round(f[3] * 1000) / 1000]); };
+  const settle = k => { const l = L(); if (isLet(k) && !l.deco[k]) { const F = first(k); if (F.length) l.deco[k] = F; } };
+  const mineIn = (k, id) => { const S = L().store[k] || [], q = num(S, id); return isLet(k) ? Math.max(0, Math.min(q, num((L().deco[k] || first(k)).map(r => r[0]), id) + q - lent(k, id))) : q; };   // how many of these in that store are your own
+  const stored = (house = null) => { const st = L().store, ok = new Set(A.houses().map(h => h.id)); return Object.entries(st).filter(([k]) => ok.has(k)).flatMap(([k, x]) => (k === house || !isLet(k) ? x : [...new Set(x)].flatMap(id => Array(mineIn(k, id)).fill(id)))); };
+  // you left a rented house: your own pieces come with you to the house you have now
+  function sweep() { const l = L(), hs = A.houses(), ok = new Set(hs.map(h => h.id)); if (!hs.length) return; const to = (hs.find(h => h.now) || hs[0]).id; let n = 0, ch = false;
+    for (const k of new Set([...Object.keys(l.deco), ...Object.keys(l.store)])) { if (!isLet(k) || ok.has(k)) continue; const all = (l.deco[k] || first(k)).map(r => r[0]).concat(l.store[k] || []); delete l.deco[k]; delete l.store[k]; ch = true; for (const id of new Set(all)) for (let i = num(all, id) - lent(k, id); i > 0; i--) if (putStored(id, to)) n++; }
+    for (const b of l.boxes) if (isLet(b[1]) && !ok.has(b[1])) { b[1] = to; ch = true; } if (ch) A.save(true); if (n) A.toast(`Your ${n} thing${n > 1 ? 's' : ''} don reach the store of your new house.`, 4); }
+  const takeStored = (id, first) => { const st = L().store; for (const k of [first, ...Object.keys(st)]) { if (k !== first && mineIn(k, id) < 1) continue; const i = (st[k] || []).indexOf(id); if (i >= 0) { st[k].splice(i, 1); if (!st[k].length) delete st[k]; return k; } } return null; };
+  const putStored = (id, house) => { settle(house); const st = L().store; const k = (st[house] || []).length < 200 ? house : A.houses().map(h => h.id).find(q => (st[q] || []).length < 200); if (!k) return false; (st[k] = st[k] || []).push(id); return true; };
   const r2 = v => Math.round(v * 100) / 100, { PAINTS, FINISHES } = A.interior, IN = A.interior.createInterior(A), RUG_Y = .018, SU = createSuiteShop({ THREE, interior: IN, detail: matchMedia("(pointer:coarse)").matches ? .55 : .85 }), yOf = it => it.suite ? SU.yOf(it) : it.kind === 'rug' ? RUG_Y : 0, solid = it => it.kind !== 'rug' && it.kind !== 'ceil' && it.kind !== 'wall' && it.kind !== 'set';
 
   // ---------------------------------------------------------------- the catalogue and the models
@@ -100,8 +109,9 @@ export function createHome(A) {
 
   // ---------------------------------------------------------------- inside your house
   const roomsOf = (info, fl) => (info ? info.rooms.filter(r => r[0] === fl && r[2] !== 'stair' && r[2] !== 'void') : []);
+  const small = ctx => ctx.kind === 'flat' || ctx.kind === 'let';   // one floor without a plan of rooms
   function inside(ctx, x, z) {
-    if (ctx.kind === 'flat') { const b = ctx.R.bounds; return x > b.x0 + .05 && x < b.x1 - .05 && z > b.z0 + .05 && z < b.z1 - .05; }
+    if (small(ctx)) { const b = ctx.R.bounds; return x > b.x0 + .05 && x < b.x1 - .05 && z > b.z0 + .05 && z < b.z1 - .05; }
     for (const r of ctx.rooms) if (x > r[3] + .02 && x < r[5] - .02 && z > r[4] + .02 && z < r[6] - .02) return true; return false;
   }
   const cellOf = (G, base, x, z) => { const i = Math.floor((x - G.x0) / G.CS), j = Math.floor((z - G.z0) / G.CS); return i < 1 || j < 1 || i >= G.gw - 1 || j >= G.gd - 1 ? 1 : base[j * G.gw + i]; };
@@ -113,8 +123,9 @@ export function createHome(A) {
   function canPlace(ctx, I, x, z, r) {
     if (I.it.kind === 'wall') { const q = SU.onWall(ctx.R.dress, I.it, x, z); return !!q && Math.hypot(q.x - x, q.z - z) < .06 && !ctx.items.some(O => O !== I && O.it.kind === 'wall' && Math.hypot(O.x - x, O.z - z) < (O.it.w + I.it.w) / 2 && Math.abs(Math.sin(O.r - q.r)) < .1); }
     const it = I.it, c = Math.cos(r), s = Math.sin(r), hw = it.w / 2 - .05, hd = it.d / 2 - .05, nu = Math.max(1, Math.ceil(hw * 2 / .2)), nv = Math.max(1, Math.ceil(hd * 2 / .2)), G = ctx.R.grid;
+    const keep = ctx.kind === 'let' && solid(it) ? [ctx.R.marks.spawn, ctx.R.marks.exit].filter(Boolean) : [];   // the doorway stays free
     for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) { const lu = -hw + 2 * hw * a / nu, lv = -hd + 2 * hd * b / nv, px = x + lu * c + lv * s, pz = z - lu * s + lv * c;
-      if (!inside(ctx, px, pz)) return false;
+      if (!inside(ctx, px, pz) || keep.some(m => Math.hypot(m.x - px, m.z - pz) < .4)) return false;
       if (!solid(it)) continue;
       if (G && cellOf(G, ctx.base, px, pz)) return false;
       for (const O of ctx.items) if (O !== I && solid(O.it) && inRect(O, px, pz)) return false; }
@@ -158,7 +169,8 @@ export function createHome(A) {
   }
   function actSpots(ctx) {   // sit on the chairs and sofas, sleep on the beds you put down (visitors only sit)
     ctx.acts = 1; const R = ctx.R; R.spots = (R.spots || []).filter(s => !s.act2); if (!A.doAct) return;
-    for (const I of ctx.items) { const u = I.it.use; if (!u || (u === 'tv' && I.id !== 'gaming_setup') || (u === 'sleep' && ctx.host)) continue; if (u === 'shisha') { const h = I.hub && I.hub.model === I.o ? I.hub : (I.hub = A.shisha().hub(R.scene, { model: I.o, id: I.id })), sp = addSpot(ctx, { x: I.x, z: I.z }, `Smoke shisha (${h.n} pipe${h.n > 1 ? 's' : ''})`, () => A.smoke(h, ctx.host), Math.max(I.it.w, I.it.d) / 2 + .6); if (sp) sp.act2 = 1; continue; } const c = Math.cos(I.r), s = Math.sin(I.r), W = (x, z) => ({ x: I.x + x * c + z * s, z: I.z - x * s + z * c });
+    for (const I of ctx.items) { const u = I.it.use, q = ctx.kind === 'let' && A.letUse(I, !ctx.host || ctx.host.fam); if (q) { const d = I.it.d / 2 + .38, x = I.x + Math.sin(I.r) * d, z = I.z + Math.cos(I.r) * d, sp = addSpot(ctx, !R.free || R.free(x, z) ? { x, z } : R.nearFree(x, z), q[0], () => q[1]({ x, y: .9, z, yaw: I.r + Math.PI }), 1.1); if (sp) sp.act2 = 1; }
+      if (!u || (u === 'tv' && I.id !== 'gaming_setup') || (u === 'sleep' && ctx.host && !ctx.host.fam)) continue; if (u === 'shisha') { const h = I.hub && I.hub.model === I.o ? I.hub : (I.hub = A.shisha().hub(R.scene, { model: I.o, id: I.id })), sp = addSpot(ctx, { x: I.x, z: I.z }, `Smoke shisha (${h.n} pipe${h.n > 1 ? 's' : ''})`, () => A.smoke(h, ctx.host), Math.max(I.it.w, I.it.d) / 2 + .6); if (sp) sp.act2 = 1; continue; } const c = Math.cos(I.r), s = Math.sin(I.r), W = (x, z) => ({ x: I.x + x * c + z * s, z: I.z - x * s + z * c });
       for (const S of seatsOf(I.it, H.tpl.get(I.id) || I.o)) { const p = W(S.x, S.z);
         if (S.bed) { const h = W(0, -1), dir = { x: h.x - I.x, z: h.z - I.z }, sides = [W(I.it.w / 2 + .42, 0), W(-I.it.w / 2 - .42, 0), W(0, I.it.d / 2 + .42)], at = sides.find(q => !R.free || R.free(q.x, q.z)) || (R.nearFree ? R.nearFree(sides[0].x, sides[0].z) : sides[0]);
           for (const q of sides) if (!R.free || R.free(q.x, q.z)) { const sp = addSpot(ctx, q, 'Sleep', () => A.doAct({ kind: 'bed', x: p.x, z: p.z, y: S.y, dir, len: I.it.d - .16, at: q }), 1); if (sp) sp.act2 = 1; } void at; continue; }
@@ -174,18 +186,18 @@ export function createHome(A) {
   }
   function addSpot(ctx, at, label, act, r = 1.4) { if (!at) return null; const s = { x: at.x, z: at.z, r, label, act, home: true }; ctx.R.spots = ctx.R.spots || []; ctx.R.spots.push(s); return s; }
   function prep(R, ctx) {
-    if (!R.homeInit) { R.homeInit = true; R.homeG = new THREE.Group(); R.scene.add(R.homeG); if (ctx.kind !== 'flat') { R.scene.background = new THREE.Color(0xc9dcea); R.camDist = 3.0; const b = R.cam; if (b) R.cam = { ...b, x0: b.x0 + .55, x1: b.x1 - .55, z0: b.z0 + .55, z1: b.z1 - .55 }; }   /* the camera stays in front of the curtains */ }
+    if (!R.homeInit) { R.homeInit = true; R.homeG = new THREE.Group(); R.scene.add(R.homeG); if (!small(ctx)) { R.scene.background = new THREE.Color(0xc9dcea); R.camDist = 3.0; const b = R.cam; if (b) R.cam = { ...b, x0: b.x0 + .55, x1: b.x1 - .55, z0: b.z0 + .55, z1: b.z1 - .55 }; }   /* the camera stays in front of the curtains */ }
     if (R.grid && !R.homeBase) R.homeBase = R.grid.grid.slice();
     for (const o of [...R.homeG.children]) R.homeG.remove(o);
     R.spots = (R.spots || []).filter(s => !s.home);
     Object.assign(ctx, { R, items: [], boxes: [], base: R.homeBase || null, rooms: roomsOf(ctx.info, ctx.fl) });
     if (R.grid && ctx.base) R.grid.grid.set(ctx.base);
-    H.cur = ctx; const M = R.marks || {};
-    if (ctx.kind !== 'flat') {
+    H.cur = ctx; const M = R.marks || {}; if (ctx.kind === 'let' && !ctx.host) settle(ctx.house);
+    if (!small(ctx)) {
       IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]); if (ctx.kind === 'est' && A.villaDress) A.villaDress(R, ctx.p, ctx.fl);
       R.label = ctx.kind === 'shop' ? ctx.name : `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
-      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && !ctx.host && ctx.kind !== 'shop') { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
+      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && (!ctx.host || ctx.host.fam) && ctx.kind !== 'shop') { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
       if (M.down) addSpot(ctx, M.down, 'Go downstairs', () => enterEst(ctx.p, ctx.fl - 1, 'up', ctx.host), 1.3);
       // the lift to the private floor (src/lux.js)
@@ -239,6 +251,9 @@ export function createHome(A) {
   function restoMenu() { const l = L(); if (l.resto) return enterResto();
     A.openMenu('EKO FOOD PLAZA', 'A restaurant of your own: a big hall, kitchen, store and toilet. It comes empty: you buy the cooker, tables and signs and arrange it your way. Then cook, open the door, and customers come, eat and pay you.', [{ name: 'Your own restaurant', sub: 'Yours for good · up to 200 customers a day', btn: `Buy · ${A.naira(RESTO_PRICE)}`, off: A.cash() < RESTO_PRICE, act: () => { if (L().resto || !A.pay(RESTO_PRICE)) return; L().resto = 1; A.save(true); A.closeMenu(); A.toast('Congratulations! You be restaurant owner now. 🍲', 4); if (A.bought) A.bought(); enterResto(); } }]); }
   function enterFlat(R, host = null) { Promise.all([loadCat()]).then(() => { if (A.room() !== R) return; if (!R.grid) return; prep(R, { kind: 'flat', house: 'flat', fl: 0, info: null, name: 'Your flat', host }); }).catch(() => {}); }
+  function enterLet(R, house, name, host = null) { R.onEnter = () => { R.onEnter = null; prep(R, { kind: 'let', house, fl: 0, info: null, name, host }); }; }
+  // where you get up in the morning: beside the first bed of that house
+  function bedSide(R, house) { settle(house); const r = (L().deco[house] || []).find(r => H.by[r[0]] && H.by[r[0]].use === 'sleep'); if (!r) return null; const c = Math.cos(r[4]), s = Math.sin(r[4]), d = H.by[r[0]].w / 2 + .45; for (const k of [1, -1]) { const x = r[2] + c * d * k, z = r[3] - s * d * k; if (R.free(x, z)) return { x, z, yaw: r[4] + PI2 * k }; } return null; }
   function leave() { const ctx = H.cur; if (!ctx) return; if (DM.on) dmEnd(); const o = ctx.kind === 'est' ? A.estOut(ctx.p) : ctx.kind === 'shop' ? A.doorOut('resto') : null; H.cur = null; H.ui.arr.hidden = true; if (o) A.leaveRoom(o); }
 
   // ---------------------------------------------------------------- writing on the walls: [floor, x, y, z, side, text, colour, letters, size, light]
@@ -274,7 +289,7 @@ export function createHome(A) {
   function nearValid(ctx, I, x, z, r) { if (I.it.kind === 'wall') { const q = SU.onWall(ctx.R.dress, I.it, x, z); return q && canPlace(ctx, I, q.x, q.z, q.r) ? q : null; } if (canPlace(ctx, I, x, z, r)) return { x, z }; for (let d = .25; d < 8; d += .25) for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d; if (canPlace(ctx, I, px, pz, r)) return { x: px, z: pz }; } return null; }
   async function placeNew(id, at) {
     const ctx = H.cur; if (!ctx) return; const it = H.by[id]; if (!it) return; if (ctx.items.filter(I => !I.fix).length >= MAX_ITEMS) { A.toast('The house don full! Pack something away first.'); return; }
-    if (!stored().includes(id)) return;
+    if (!stored(ctx.house).includes(id)) return;
     if (Object.values(L().deco).reduce((a, x) => a + x.length, 0) >= MAX_ALL) { A.toast(`You don put ${MAX_ALL} pieces for all your houses. Pack something away first.`, 3.5); return; }
     if ((it.kind === 'set' || it.kind === 'wall') && !ctx.R.dress) { A.toast('This one is made for the estate houses.', 3); return; }
     if (it.kind === 'set') { const rm = IN.roomAt(ctx.R.dress, at.x, at.z); if (!rm) { A.toast('Move the picture to the room you want first.', 3); return; } const from = takeStored(id, ctx.house); if (from == null) return; const part = id.split('_')[1], old = ctx.items.find(I => I.room === rm.id && I.id.split('_')[1] === part); if (old) unset(old, true);
@@ -293,13 +308,13 @@ export function createHome(A) {
   function turnTo(deg) { const ctx = H.cur, I = DM.sel; if (!ctx || !I) return; const nr = Math.round(deg * Math.PI / 180 * 1000) / 1000; restamp(ctx, I); const ok = canPlace(ctx, I, I.x, I.z, nr); if (ok) { I.r = nr; I.o.rotation.y = nr; } restamp(ctx); I.bad = !ok; markFor(I); I.bad = false; return ok; }
   function dmStart(opt = {}) {
     const ctx = H.cur; if (!ctx || DM.on) return; DM.on = true; ctx.R.sims = true; const P = A.player; DM.keep = { x: P.x, z: P.z, yaw: P.yaw };
-    DM.f = opt.at ? { ...opt.at } : { x: P.x, z: P.z }; DM.yaw = A.camState.yaw + Math.PI; DM.dist = ctx.kind === 'flat' ? 6.5 : 9; DM.pitch = ctx.kind === 'flat' ? 1.1 : .98;
-    const rig = A.rigRoot(); if (rig) rig.visible = false; H.ui.dm.hidden = false; H.ui.arr.hidden = true; document.body.classList.add('homedm'); if (ctx.kind === 'flat') hideHigh(ctx, true);
+    DM.f = opt.at ? { ...opt.at } : { x: P.x, z: P.z }; DM.yaw = A.camState.yaw + Math.PI; DM.dist = small(ctx) ? 6.5 : 9; DM.pitch = small(ctx) ? 1.1 : .98;
+    const rig = A.rigRoot(); if (rig) rig.visible = false; H.ui.dm.hidden = false; H.ui.arr.hidden = true; document.body.classList.add('homedm'); if (small(ctx)) hideHigh(ctx, true);
     select(null); if (opt.place) placeNew(opt.place, DM.f); else ui();
   }
   function dmEnd() {
     const ctx = H.cur; if (!DM.on) return; DM.on = false; DM.paint = null; DM.undo = null; DM.write = DM.word = null; DM.drag = DM.pan = DM.pinch = null; DM.pts.clear(); select(null);
-    if (ctx) { ctx.R.sims = false; for (const I of ctx.items) if (I.ly) { I.o.position.y -= I.ly; I.ly = 0; } for (const w of ctx.R.walls || []) { w.k = 1; w.o.scale.y = 1; w.o.visible = true; } if (ctx.kind === 'flat') hideHigh(ctx, false); restamp(ctx); saveLayout(ctx);
+    if (ctx) { ctx.R.sims = false; for (const I of ctx.items) if (I.ly) { I.o.position.y -= I.ly; I.ly = 0; } for (const w of ctx.R.walls || []) { w.k = 1; w.o.scale.y = 1; w.o.visible = true; } if (small(ctx)) hideHigh(ctx, false); restamp(ctx); saveLayout(ctx);
       const P = A.player, k = DM.keep || { x: P.x, z: P.z, yaw: P.yaw }, q = ctx.R.nearFree ? ctx.R.nearFree(k.x, k.z) : k; Object.assign(P, { x: q.x, z: q.z, yaw: k.yaw, speed: 0 }); A.camState.yaw = k.yaw; }
     const rig = A.rigRoot(); if (rig) rig.visible = true; H.ui.dm.hidden = true; H.ui.arr.hidden = !ctx || !!ctx.R.visit; document.body.classList.remove('homedm');
   }
@@ -383,7 +398,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
   for (const ev of ['pointerdown', 'pointerup', 'click', 'touchstart']) for (const n of [H.ui.bar, H.ui.store, H.ui.cats]) n.addEventListener(ev, e => e.stopPropagation(), { passive: ev !== 'touchstart' });
   let storeOpen = false;
   function ui() {
-    if (!H.cur) return; const sel = DM.sel, st = stored();
+    if (!H.cur) return; const sel = DM.sel, st = stored(H.cur.house);
     H.ui.hint.textContent = sel ? `${sel.it.name}: drag to move it` : (A.touch() ? 'Drag the floor to look around · two fingers to turn and zoom · tap a piece to pick it' : 'Drag the floor to look around · right-drag to turn · wheel to zoom · click a piece to pick it');
     H.ui.bar.textContent = '';
     const b = (t, fn, cls, off) => { const x = el('button', cls || null, t); x.type = 'button'; x.disabled = !!off; x.addEventListener('click', e => { e.stopPropagation(); fn(); }); H.ui.bar.append(x); return x; };
@@ -486,7 +501,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     if (L().boxes.length >= 60) return { ok: false, msg: 'Open some of your boxes first.' }; if (!A.pay(o.price + o.fee)) return { ok: false, msg: 'Not enough money' };
     const l = L(); l.tokb = l.tokb.filter(q => q.startsWith(O.d + ':')).concat(k); l.boxes.push([o.it.id, house, Date.now() + DELIVER_MS, 'door']); A.save(true); boxesChanged(); return { ok: true, msg: 'Bought! 📦' }; }
   function tokSell(id, t) { const it = H.by[id], T = TIERS[t], l = L(); if (!it || !T || !stored().includes(id)) return { ok: false, msg: 'That one no dey your store.' }; if (l.tok.length >= 20) return { ok: false, msg: 'You get 20 things for sale already.' };
-    takeStored(id); l.tok.push([id, r500(it.price * T[1]), Math.round(Date.now() + T[2] * 6e4 * (.7 + Math.random() * .6))]); A.save(true); return { ok: true, msg: 'Listed! 🏷️' }; }
+    if (takeStored(id) == null) return { ok: false, msg: 'That one no dey your store.' }; l.tok.push([id, r500(it.price * T[1]), Math.round(Date.now() + T[2] * 6e4 * (.7 + Math.random() * .6))]); A.save(true); return { ok: true, msg: 'Listed! 🏷️' }; }
   function tokBack(i, id) { const l = L(), q = l.tok[i]; if (!q || q[0] !== id || q[2] <= Date.now()) return { ok: false, msg: 'E don sell already.' }; const h = A.houses()[0]; if (!h || !putStored(id, h.id)) return { ok: false, msg: 'Your store don full.' }; l.tok.splice(i, 1); A.save(true); return { ok: true, msg: 'Back in your store' }; }
   function tokTick() { const l = L(), now = Date.now(); if (!H.cat.length || !l.tok.some(q => q[2] <= now)) return; const done = l.tok.filter(q => q[2] <= now); l.tok = l.tok.filter(q => q[2] > now); let sum = 0; for (const q of done) { const it = H.by[q[0]]; if (it) { const n = Math.min(q[1], r500(it.price * .45)); sum += n; A.earn(n); } }
     A.save(true); A.toast(done.length > 1 ? `🏷️ ${done.length} things sold on Tokunbo Market: ${A.naira(sum)} don enter.` : `🏷️ Your ${(H.by[done[0][0]] || { name: 'item' }).name.toLowerCase()} don sell: ${A.naira(sum)} don enter.`, 4.5); }
@@ -509,7 +524,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     return { cats: H.cats.map(k => ({ k, name: CAT_NAME[k] || k })), items: H.cat.map(it => ({ id: it.id, name: it.name, cat: it.cat, shop: it.price, app: appPrice(it), fee: delFee(it), total: appTotal(it), css: px => thumbCss(it, px), w: it.w, d: it.d })),
       houses: houses.map(h => ({ id: h.id, name: h.name, short: h.short })), boxes };
   }
-  return { market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, enterResto, restoMenu, seatsAt, here: () => H.cur, drop: () => { H.carry = null; H.dirty = 1; }, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
+  return { enterLet, bedSide, sweep, has: k => !!H.by[k], market, tokBuy, tokSell, tokBack, packFrom, place, interior: IN, tick, cam, order, enterEst, enterFlat, leave, hostSet, enterResto, restoMenu, seatsAt, here: () => H.cur, drop: () => { H.carry = null; H.dirty = 1; }, where: () => (H.cur && A.room() === H.cur.R ? { kind: H.cur.kind, house: H.cur.house, fl: H.cur.fl, p: H.cur.p } : null), app, lifeChanged, loadCat, showroom, shopBuy, dmStart, dmEnd, active: () => DM.on, busyDM: () => DM.on,
     shopItems: () => H.cat, byId: id => H.by[id], thumbCss, appPrice, delFee, appTotal,
     test: w => { const ctx = H.cur; if (w && w.place && ctx) placeNew(w.place, w.at || { ...DM.f }); if (w && w.drag && ctx) { const I = ctx.items[w.drag.i | 0]; if (I && canPlace(ctx, I, w.drag.x, w.drag.z, I.r)) { restamp(ctx, I); Object.assign(I, { x: w.drag.x, z: w.drag.z }); I.o.position.set(I.x, I.o.position.y, I.z); restamp(ctx); saveLayout(ctx); } }
       return { cur: ctx && { house: ctx.house, fl: ctx.fl, items: ctx.items.map(I => [I.id, r2(I.x), r2(I.z), r2(I.r)]), boxes: ctx.boxes.length, spots: (ctx.R.spots || []).filter(s => s.home).map(s => s.label) }, dm: DM.on, sel: DM.sel && DM.sel.id, f: DM.f, out: H.out.length, outAt: H.out[0] ? { x: r2(H.out[0].mesh.position.x), z: r2(H.out[0].mesh.position.z) } : null, cat: H.cat.length,

@@ -99,7 +99,7 @@ def write_glb(name, faces, marks=None):
         n = (nx / L, ny / L, nz / L)
         ids = []
         for p, c in zip(P, cols):
-            col = tuple(int(round(lin(min(1, max(0, v))) * 255)) for v in c[:3]) + (255,)
+            col = tuple(int(round(lin(min(1, max(0, v))) * 255)) for v in c[:3]) + (int(round((c[3] if len(c) > 3 else 1) * 255)),)
             key = (round(p[0], 4), round(p[1], 4), round(p[2], 4), round(n[0], 3), round(n[1], 3), round(n[2], 3), col)
             k = index.get(key)
             if k is None:

@@ -115,10 +115,12 @@ function bankView(A, J, T) {   // T: { h, btn, open(page), app(name, page), toas
 
   const PAGES = { road: ['Posts and pay', road], team: ['Workmates', team], find: ['Find workers', find], move: ['Banks', move], dress: ['Clothes', clothes], help: ['Help', help], cert: ['Certificate', cert] };
   return (p, frame) => {
-    if (!document.getElementById('bkCss')) { const e = document.createElement('style'); e.id = 'bkCss'; e.textContent = CSS; document.head.append(e); }
+    bkCss();
     const in1 = A.signed(), ok = in1 && S.me, on = ok && (S.me.on || J.cbn()); if (p === 'team' && !(ok && S.me.on)) p = ''; if (!in1 && p !== 'road' && p !== 'help') p = ''; if (p !== 'move') S.sure = 0; const P = PAGES[p], b = frame(P ? P[0] : 'Bank Job', !!P), v = b.parentNode, B = on ? J.cbn() ? CB0 : J.mine() : null;
     v.classList.add('bk'); if (B) v.style.setProperty('--ac', B.brand[1]); if (in1 && !S.me) return b.append(s('Loading…')); if (P) P[1](b); else if (on) home(b); else start(b, in1); };
 }
+
+export function bkCss() { if (!document.getElementById('bkCss')) { const e = document.createElement('style'); e.id = 'bkCss'; e.textContent = CSS; document.head.append(e); } }   // (the Teacher app in teach.js has the same look)
 
 export function createBankJob(A) {
   const S = { me: null }, N = A.naira, day = v => `${N(v)} a day`, km = d => d < 950 ? `${Math.round(d / 10) * 10} m` : `${(d / 1000).toFixed(1)} km`;

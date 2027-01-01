@@ -115,14 +115,16 @@ export function createCraftApp(A) {
   addEventListener('keydown', e => { const b = S.bench; if (!b) return; const k = e.key.toLowerCase(); if (k === 'e' || k === ' ' || k === 'enter') { if (e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (b.st === 'work') tap(); else { const g = b.el && b.el.querySelector('.go'); if (g) g.click(); } } else if (b.st === 'pick' && k >= '1' && k <= '4') { const g = b.el.querySelectorAll('.o')[+k - 1]; if (g) g.click(); } else if (k === 'escape') { const x = b.el && b.el.querySelector('.x'); if (x) x.click(); } else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
 
   // ---------------------------------------------------------------- messages, and what the phone shows
+  // the daily bonus is a bus ticket on the screen (src/news.js)
+  const next = day => S.day ? S.day.gifts[day % 7] : 0, ticket = () => { const d = S.day; if (d && !d.took) A.ticket({ day: d.i + 1, n: d.gifts[d.i], next: next(d.i + 1), end: d.end }); };
   function onMsg(m) {
     if (m.t === 'crme') { const was = S.me && S.me.job; S.me = m; if (m.job && !(was && was.id === m.job.id)) { if (S.spot && !S.bench) clear(); if (S.took === m.job.id) { S.took = 0; way(); A.closePhone(); A.toast(`${KIND[m.job.c].e} ${who(m.job.who).n} dey wait for you${m.job.l ? ' at ' + m.job.l : ''}. Follow the line on your map.`, 5); } } A.up('orders'); }
     else if (m.t === 'crmeet') begin(m); else if (m.t === 'crdone') { result(m); A.undest(); }
-    else if (m.t === 'dyme') { S.day = m; A.up('daily'); }
-    else if (m.t === 'dyopen') A.toast(`🎁 Your day ${m.day} gift is ready: ${N(m.n)}. Open Daily Rewards on your phone.`, 6);
+    else if (m.t === 'dyme') { S.day = m; A.up('daily'); if (!m.took && !m.wait) ticket(); else A.ticket({ off: 1 }); }
+    else if (m.t === 'dyopen') { if (S.day) { S.day = { ...S.day, wait: 0, took: 0, i: m.day - 1 }; A.up('daily'); } ticket(); }
     else if (m.t === 'dyok') A.toast(`${m.e} Task done: ${m.m}. Collect your money in Daily Rewards.`, 5);
-    else if (m.t === 'dygot') { A.big(m.n); A.toast(m.k === 'gift' ? `🎁 Day ${m.day} gift: ${N(m.n)}! ${m.day === 7 ? 'Seven days! You be strong person.' : 'Come back tomorrow for a bigger one.'}` : m.k === 'all' ? `🏆 All three tasks done: ${N(m.n)} bonus!` : `Task money: ${N(m.n)}`, 4.5); }
-    else if (m.t === 'err') { A.toast(m.m, 3.4); const b = S.bench; if (b && b.st === 'end') close(); } }
+    else if (m.t === 'dygot') { A.big(m.n); if (m.k === 'task') A.toast(`Task money: ${N(m.n)}`, 4.5); else A.ticket(m.k === 'gift' ? { got: 1, day: m.day, n: m.n, next: next(m.day) } : { got: 1, n: m.n, tasks: 1 }); }
+    else if (m.t === 'err') { A.toast(m.m, 3.4); if (m.w === 'dy') A.send({ t: 'dy', a: 'me' }); const b = S.bench; if (b && b.st === 'end') close(); } }
   function way() { const j = S.me && S.me.job; if (j) A.dest(j.x, j.z, who(j.who).n); }
   function take(o) { if (!A.out()) return A.toast('Go outside first, then take the order.', 3); const p = place(o); if (!p) return A.toast('No customer near here. Move to a street with houses.', 3); S.took = o.id; send({ a: 'take', id: o.id, x: p.x, z: p.z, l: p.l }); }
   function orders() {   // the rows of the Customer Orders app

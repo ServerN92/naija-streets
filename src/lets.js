@@ -13,6 +13,8 @@ export const LET_TYPES = {
   self:   { n: 'Self-contain',           sub: 'One big room · your own toilet, bath and small kitchen',           k: ['bungalow', 'storey', 'flats3'],      p: 60000,  buy: 60e6,   wc: '',     kitchen: 1, out: 0, num: 10 },
   mini:   { n: 'Mini flat',              sub: 'Parlour, bedroom, kitchen, toilet and bath',                       k: ['flats3', 'flats4', 'storey'],        p: 120000, buy: 100e6,  wc: '',     kitchen: 1, out: 0, num: 9 },
   two:    { n: '2-bedroom flat',         sub: 'Parlour, two bedrooms, kitchen, toilet and bath',                  k: ['flats4', 'house', 'storey'],         p: 220000, buy: 160e6,  wc: '',     kitchen: 1, out: 0, num: 8 },
+  fma:    { n: 'Face-me flat',           bn: 'Room and parlour', plan: 'double', sub: 'Room and parlour in a fenced compound · stove for corner · toilet in the yard · car park', k: [], p: 35000, buy: 42e6, wc: 'zinc', kitchen: 1, out: 1, num: 0 },
+  fmb:    { n: 'Compound flat',          bn: 'Mini flat', plan: 'mini', sub: 'Parlour, bedroom, kitchen, toilet and bath in a fenced compound · car park', k: [], p: 100000, buy: 90e6, wc: '', kitchen: 1, out: 0, num: 0 },
   dup:    { n: 'Duplex, ground floor',   sub: 'Big parlour, two big bedrooms, fine kitchen, bath',                k: ['dup1', 'dup2', 'dup3', 'dup4', 'dup5'], p: 450000, buy: 280e6, wc: '',     kitchen: 1, out: 0, num: 8 },
 };
 // the real front doors of the house models (metres from the middle, along the front, before the house's own scale)
@@ -55,6 +57,45 @@ export function createLetRooms(A) {
   const MATS = new Map();
   const mat = (c, o = {}) => { const k = c + JSON.stringify(o); if (!MATS.has(k)) MATS.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: .8, ...o })); return MATS.get(k); };
   const tmat = (t, o = {}) => { const k = 't' + t.uuid + JSON.stringify(o); if (!MATS.has(k)) MATS.set(k, new THREE.MeshStandardMaterial({ map: t, roughness: .8, ...o })); return MATS.get(k); };
+  // painted walls that really age: paint falling off, the blocks under it, water from the roof, black mould, cracks (never the same twice)
+  const PLAS = `float y=vLp.y, q0=lu+dot(vLp.xz,ln.xz)*.37; vec2 q=vec2(q0,y); float gr=ln2(q*22.)*.5+ln2(q*55.)*.5, bl=ln2(vec2(q0*.45,y*.6))*.6+ln2(vec2(q0*1.7+9.,y*1.9))*.4, nk=1.-smoothstep(.004,.03,fwidth(q0)+fwidth(y));
+        if(uLow.x>-.5){ c=mix(uLow,c,smoothstep(1.046,1.054,y)); c*=1.-.3*(1.-smoothstep(.004,.012,abs(y-1.05))); } c*=1.+(bl-.5)*(.06+.24*uLv)+(gr-.5)*(.04+.14*uLv);
+        if(uLv>.02){ float pn=ln2(q*vec2(.8,1.)+31.)*.5+ln2(q*3.1+3.)*.3+ln2(q*9.)*.2, lim=.99-.35*uLv-.10*uLv*(1.-smoothstep(.1,1.2,y)), pe=smoothstep(lim,lim+.022,pn), bare=smoothstep(lim+.06,lim+.085,pn);
+          vec3 pl=mix(vec3(.30,.26,.21),vec3(.36,.29,.21),ln2(q*1.7+8.))*(.72+.5*gr); vec2 bq=vec2(q0/.46+.5*mod(floor(y/.24),2.),y/.24), bf=abs(fract(bq)-.5); float jt=max(smoothstep(.45,.485,bf.x),smoothstep(.40,.47,bf.y)); pl=mix(pl,vec3(.22,.205,.185)*(.7+.6*gr)*(1.-.4*jt),bare);
+          c*=1.-.4*smoothstep(lim-.03,lim,pn)*(1.-pe); c=mix(c,pl,pe*.96);
+          float rc=.4+1.9*ln2(vec2(q0*2.3,7.)), dm=smoothstep(.42,.75,ln2(vec2(q0*1.1+5.,2.)))*smoothstep(2.9-rc,2.9,y)*(.55+.45*ln2(vec2(q0*9.,y*.6))); c=mix(c,c*vec3(.60,.47,.31),dm*uLv);
+          c=mix(c,c*vec3(.38,.41,.34),smoothstep(.60,.85,ln2(vec2(q0*1.6,y*1.1+40.))*(.68+.45*smoothstep(1.6,2.8,y)+.3*(1.-smoothstep(0.,.5,y))))*.75*uLv);
+          float ck=abs(ln2(q*vec2(1.3,.7)+ln2(q*5.)*.25+17.)-.5); c*=1.-.5*(1.-smoothstep(0.,.010,ck))*step(.5,ln2(q*.33+2.))*uLv*nk; }
+        c*=1.-(.12+.34*uLv)*(1.-smoothstep(0.,.35,y+ln2(vec2(q0*4.,1.))*.2));`;
+  // a cement floor with holes down to the red earth, or a ceiling of boards with rings from the rain
+  const FLAT = `vec2 p=vLp.xz; float gr=ln2(p*22.)*.5+ln2(p*55.)*.5, bl=ln2(p*.6)*.6+ln2(p*2.1+9.)*.4;
+        if(uLow.x<-1.5){ vec2 b=p/1.2+.37, f=abs(fract(b)-.5); c*=1.-.14*uLv*lh2(floor(b)+3.); c*=1.-.42*smoothstep(.484,.491,max(f.x,f.y)); c*=1.+(gr-.5)*.1;
+          float s=ln2(p*.9+11.)*.6+ln2(p*2.6)*.4, l=.92-.36*uLv, g=smoothstep(l,l+.02,s); c=mix(c,c*vec3(.64,.47,.27),g*(.35+.55*(1.-smoothstep(l+.02,l+.1,s)))); c=mix(c,c*vec3(.33,.32,.27),smoothstep(l+.12,l+.22,s)*.85); }
+        else { c*=.80+.4*bl+(gr-.5)*.28; float s=ln2(p*.8+5.)*.55+ln2(p*3.+1.)*.3+ln2(p*9.)*.15, l=1.02-.44*uLv, h=smoothstep(l,l+.02,s); c*=1.-.45*smoothstep(l-.03,l,s)*(1.-h); c=mix(c,vec3(.27,.115,.055)*(.55+.7*ln2(p*6.)+.35*gr),h);
+          float ck=abs(ln2(p*vec2(.9,1.2)+ln2(p*5.)*.25+17.)-.5); c*=1.-.55*(1.-smoothstep(0.,.012,ck))*step(.42,ln2(p*.5+2.))*(.3+.7*uLv); c=mix(c,c*vec3(.55,.50,.42),smoothstep(.55,.8,ln2(p*1.3+21.))*.6); }`;
+  // real boards and corrugated sheets, drawn by the shader like the outside of these houses (houseWear in game.js): sharp on every phone, no picture
+  // lev: how broken it is (0: like new, 1: falling apart). low: the colour of the lower wall (''  none, 'board': ceiling boards, 'cement': a cement floor)
+  const REAL = (kind, color, { lev = .5, low = '', ...o } = {}) => { const k = 'r' + kind + color + lev + low + JSON.stringify(o); if (MATS.has(k)) return MATS.get(k); const lo = low && low[0] === '#' ? new THREE.Color(low) : { r: low === 'board' ? -2 : -1, g: 0, b: 0 }, uLow = { value: new THREE.Vector3(lo.r, lo.g, lo.b) }, uLv = { value: lev };
+    const m = new THREE.MeshStandardMaterial({ color, roughness: .85, ...o }); m.onBeforeCompile = sh => { sh.uniforms.uNz = A.nz; sh.uniforms.uLow = uLow; sh.uniforms.uLv = uLv;
+      sh.vertexShader = 'varying vec3 vLp; varying vec3 vLn; varying vec3 vLu;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position; vLn=normal; vLu=normalize(normalMatrix*vec3(-normal.z,0.,normal.x)+vec3(1e-5,0.,0.));');
+      sh.fragmentShader = `varying vec3 vLp; varying vec3 vLn; varying vec3 vLu; uniform sampler2D uNz; uniform vec3 uLow; uniform float uLv;
+        float ln2(vec2 p){ vec2 i=floor(p), f=p-i; f=f*f*(3.-2.*f); return textureLod(uNz,(i+f+.5)/256.,0.).r; } float lh2(vec2 p){ return fract(sin(dot(p,vec2(12.99,78.23)))*4375.5); }
+        ` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        vec3 ln=normalize(vLn); float flat_=step(.6,abs(ln.y)), lu=dot(vLp.xz,normalize(vec2(-ln.z,ln.x)+vec2(1e-4,0.))), lt=0.; vec3 c=diffuseColor.rgb;
+        ${kind === 'plas' ? PLAS : kind === 'flat' ? FLAT : kind === 'wood' ? `float al=mix(lu,vLp.z,flat_), ac=mix(vLp.y,vLp.x,flat_), bw=.178, bi=floor(ac/bw), bf=fract(ac/bw)*bw, off=lh2(vec2(bi,3.))*2.3, bj=floor((al+off)/2.3), jf=fract((al+off)/2.3)*2.3;
+        float sd=lh2(vec2(bi,bj))*97., pa=fwidth(ac), pl=fwidth(al), k1=1.-smoothstep(.006,.022,pa), k2=1.-smoothstep(.02,.08,pa);
+        float w0=ln2(vec2(al*.8+sd,ac*3.+sd)), rg=sin(ac*105.+w0*17.+ln2(vec2(al*2.6+sd,ac*9.))*3.), fi=ln2(vec2(al*3.+sd,ac*120.)), st=ln2(vec2(al*1.1+sd*2.,ac*26.));
+        c*=.78+.44*fract(sd*1.7); c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(1.1,1.02,.92),min(.9,(.15+.75*uLv)*(.35+.65*fract(sd*3.1)))); c*=1.-.5*uLv*smoothstep(.5,.8,ln2(vec2(al*.9+sd,ac*1.3+7.)))-.35*uLv*(1.-smoothstep(0.,.8,vLp.y+ln2(vec2(lu*3.,1.))*.4))*(1.-flat_);
+        c*=1.+(rg*.13+(fi-.5)*.34)*k1+(st-.5)*.42*k2; c=mix(c,c*vec3(.36,.29,.24),smoothstep(.88,.95,ln2(vec2(al*3.1+sd,ac*8.+sd)))*k2*.85);
+        float sm=min(1.-smoothstep(.003,.003+pa,bf),1.), sj=1.-smoothstep(.002,.002+pl,jf); c*=1.-.78*max(sm,sj)*k2; c*=1.-.28*(1.-smoothstep(0.,.03,bf))*(1.-flat_)*k2;
+        c*=mix(1.,.62+.38*smoothstep(0.,.5,vLp.y),1.-flat_);`
+        : `float pr=lu/.076, pw=fwidth(pr), kc=1.-smoothstep(.22,.55,pw), a=pr*6.2832, si=floor(lu/.8), sf=fract(lu/.8)*.8; float lap=step(1.62+.25*lh2(vec2(si,7.)),vLp.y)*(1.-flat_);
+        c*=.86+.28*lh2(vec2(si,lap)); c=mix(c,c*vec3(1.05,.82,.66),step(.72,lh2(vec2(si+4.,lap)))*.8); c*=1.+sin(a)*.24*kc; lt=-cos(a)*.6*kc;
+        float r1=ln2(vec2(lu*1.7,vLp.y*.9+3.))*.6+ln2(vec2(lu*11.,vLp.y*1.6))*.4, sp=ln2(vec2(lu*30.,vLp.y*30.)); c=mix(c,vec3(.23,.095,.042)*(.6+.8*sp),smoothstep(.64-.14*uLv,.91-.14*uLv,r1+.16*(1.-smoothstep(.1,.9,vLp.y)))*.75);
+        c*=1.-.45*(1.-smoothstep(0.,.006+fwidth(lu),sf))*kc;`}
+        diffuseColor.rgb=c;`).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal=normalize(normal-vLu*lt*faceDirection);'); };
+    m.customProgramCacheKey = () => 'let-real-' + kind; MATS.set(k, m); return m; };
+  const planks = ({ color = '#a5794c', ...o } = {}) => A.nz ? REAL('wood', color, { lev: .25, ...o }) : tmat(FLOORS.planks(), o), zincs = (c, o = {}) => A.nz ? REAL('zinc', c, o) : tmat(zincWall(c), o);
   class Kit {
     constructor() { this.g = new THREE.Group(); this.by = new Map(); this.n = 0; }
     add(geo, m, x = 0, y = 0, z = 0, ry = 0) { if (ry) geo.rotateY(ry); geo.translate(x, y, z); const q = geo.index ? geo.toNonIndexed() : geo; for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k)) q.deleteAttribute(k); (this.by.get(m) || this.by.set(m, []).get(m)).push(q); return this; }
@@ -73,7 +114,7 @@ export function createLetRooms(A) {
       for (const [a, b, y0, y1] of [...open].sort((q, r) => q[0] - r[0])) { put(p, a, 0, HH); put(a, b, 0, y0); put(a, b, y1, HH); p = b; } put(p, L, 0, HH);
       const o = new THREE.Mesh(merge(parts, false), m); o.name = 'WALL_' + (++this.n); this.g.add(o); return this;
     }
-    floor(t, x0, z0, x1, z1, s = 1.2, y = 0, rough = .7) { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * (x1 - x0) / s, U.getY(i) * (z1 - z0) / s); this.add(g, tmat(t, { roughness: rough }), (x0 + x1) / 2, y, (z0 + z1) / 2); return this; }
+    floor(t, x0, z0, x1, z1, s = 1.2, y = 0, rough = .7) { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * (x1 - x0) / s, U.getY(i) * (z1 - z0) / s); this.add(g, t.isMaterial ? t : tmat(t, { roughness: rough }), (x0 + x1) / 2, y, (z0 + z1) / 2); return this; }
   }
   // door frame round an opening; a closed leaf when it is the way out. along: 'x' or 'z'
   function frame(K, x, z, w, along, leaf, col = '#5a3a22') {
@@ -81,11 +122,31 @@ export function createLetRooms(A) {
     K.at(x, z, r, k => { for (const s of [-1, 1]) k.box(m, .07, h + .07, T + .06, s * (w / 2 + .0), 0, 0); k.box(m, w + .07, .07, T + .06, 0, h, 0);
       if (leaf) { const l = mat(leaf, { roughness: .5 }), d = mat(shade(leaf, .72), { roughness: .5 }); k.box(l, w - .06, h, .05, 0, 0, 0); for (const y of [.22, 1.16]) k.box(d, w - .34, .76, .064, 0, y, 0); k.cyl(mat('#c9a24a', { metalness: .8, roughness: .3 }), .022, .022, .1, w / 2 - .14, .98, 0, 10); } });
   }
+  const DAY = new THREE.MeshStandardMaterial({ color: '#dcecf4', emissive: '#cfe6f2', emissiveIntensity: .75, roughness: .2 }), HOLE = new THREE.MeshBasicMaterial({ color: '#eaf4fb' }), RAY = new THREE.MeshBasicMaterial({ color: '#fff0cc', transparent: true, opacity: .1, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }), SPOT = new THREE.MeshBasicMaterial({ color: '#ffedc4', transparent: true, opacity: .42, depthWrite: false, blending: THREE.AdditiveBlending });
+  // after dark no sun comes in by the windows and the holes of the roof
+  const night = on => { DAY.color.set(on ? '#1c2530' : '#dcecf4'); DAY.emissive.set(on ? '#101a26' : '#cfe6f2'); HOLE.color.set(on ? '#16202e' : '#eaf4fb'); RAY.opacity = on ? 0 : .1; SPOT.opacity = on ? 0 : .42; };
+  // the underside of the roof. zinc and wood rooms: the bare sheets on their beams; the others: ceiling boards. cd 0 broken, 1 used, 2 good
+  const LEV = [1, .45, .05];
+  function lid(K, type, cd) {
+    const b = new THREE.Box3(), q = new THREE.Box3(); for (const o of K.g.children) if (/^WALL_/.test(o.name)) { o.geometry.computeBoundingBox(); b.union(q.copy(o.geometry.boundingBox)); } const x0 = b.min.x, x1 = b.max.x, z0 = b.min.z, z1 = b.max.z, w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, C = new Kit(), G = new Kit(), shed = type === 'zinc' || type === 'wood', beam = mat('#5d3f25', { roughness: .85 });
+    const down = (m, y = H) => C.add(new THREE.PlaneGeometry(w, d).rotateX(Math.PI / 2), m, cx, y, cz), blob = (r, n, k) => { const S = new THREE.Shape(); for (let i = 0; i < n; i++) { const a = i / n * 6.2832, e = r * (.72 + .5 * Math.abs(Math.sin(i * 2.7 + k * 1.9))); S[i ? 'lineTo' : 'moveTo'](Math.cos(a) * e, Math.sin(a) * e); } return new THREE.ShapeGeometry(S).rotateX(Math.PI / 2); };
+    const hole = (x, z, r, k, y) => { C.add(blob(r * 1.45, 11, k), mat('#33190e', { roughness: 1 }), x, y - .006, z); C.add(blob(r, 11, k), HOLE, x, y - .012, z); const tx = .42, tz = -.3, g = new THREE.CylinderGeometry(r * .8, r * 1.5, y, 12, 1, true), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const f = .5 - P.getY(i) / y; P.setX(i, P.getX(i) + tx * f); P.setZ(i, P.getZ(i) + tz * f); } G.add(g, RAY, x, y / 2, z); G.add(new THREE.CircleGeometry(r * 1.45, 18).scale(1.25, 1, 1).rotateX(-Math.PI / 2), SPOT, x + tx, .022, z + tz); };
+    if (shed) { down(zincs(['#8d8a84', '#a3a6a6', '#b4bbbd'][cd], { lev: [1, .6, .2][cd], metalness: .15, roughness: .7 })); for (let i = 1; i < 4; i++) C.box(beam, w, .09, .07, cx, H - .09, z0 + d * i / 4); C.box(beam, .08, .12, d, cx, H - .2, cz);
+      const P = [[-.52, -.28, .085], [.42, .34, .06], [.12, -.62, .05], [-.3, .58, .04], [.62, -.1, .035]].slice(0, [5, 1, 0][cd]); P.forEach(([a, e, r], i) => hole(cx + a * w / 2, cz + e * d / 2, r, i + 1, H - .002)); }
+    else { down(A.nz ? REAL('flat', ['#c9bda6', '#e6dfd0', '#f5f2eb'][cd], { lev: LEV[cd], low: 'board', roughness: .92 }) : mat('#efe9dc', { roughness: .95 }));
+      if (!cd) { // one board has come down: the dark under the roof, its beams, a hole in the zinc, and the board hanging by its last nails
+        const n = type === 'single' ? 1 : 2; for (let i = 0; i < n; i++) { const hx = i ? cx + w * .26 : cx - w * .1, hz = i ? cz - d * .3 : cz + d * .06, s = 1.12; C.box(mat('#15100b', { roughness: 1 }), s, .004, s, hx, H - .008, hz); for (const e of [-.3, .18]) C.box(beam, .06, .05, s, hx + e, H - .055, hz); hole(hx + .05, hz - .1, .07, i + 2, H - .012);
+          const g = new THREE.BoxGeometry(s, .014, .66); g.translate(0, 0, .33); g.rotateX(.95); C.add(g, mat('#a8997e', { roughness: .95 }), hx, H - .02, hz + s / 2 - .04 - .5); for (const e of [-.4, .2]) C.add(new THREE.CylinderGeometry(.004, .004, .5, 5), mat('#1c1a18'), hx + e, H - .25, hz - .35); } }
+      if (cd === 2) { const m = mat('#fbf8f1'); for (const s of [-1, 1]) { C.box(m, w, .09, .09, cx, H - .09, cz + s * (d / 2 - T / 2 - .045)); C.box(m, .09, .09, d, cx + s * (w / 2 - T / 2 - .045), H - .09, cz); } } }
+    for (const k of [C, G]) for (const o of [...k.done().children]) { o.name = k === C ? 'CEIL' : 'GLOW'; K.g.add(o); }
+  }
   // a window: louvre glass with daylight behind it, iron bars, and a curtain drawn to the side
+  let BAD = false;   // the room being built is a broken one
   function win(K, x, z, w, along, cur, y0 = 1, y1 = 2.05, inward = -1) {
-    const h = y1 - y0, fr = mat('#e9e4d8'), bar = mat('#2b2a28', { metalness: .5, roughness: .5 }), day = mat('#dcecf4', { emissive: '#cfe6f2', emissiveIntensity: .75, roughness: .2 });
+    const h = y1 - y0, fr = mat('#e9e4d8'), bar = mat('#2b2a28', { metalness: .5, roughness: .5 }), day = DAY;
     K.at(x, z, along === 'x' ? 0 : Math.PI / 2, k => { k.box(day, w, h, .02, 0, y0, 0); for (const s of [-1, 1]) k.box(fr, .05, h, T + .04, s * w / 2, y0, 0); for (const y of [y0 - .03, y1 - .02]) k.box(fr, w + .1, .05, T + .1, 0, y, 0);
-      for (let i = 1; i < 6; i++) k.box(mat('#9db4be', { roughness: .15 }), w - .06, .014, .06, 0, y0 + h * i / 6, 0); const n = Math.max(3, Math.round(w / .16)); for (let i = 1; i < n; i++) k.box(bar, .014, h, .014, -w / 2 + w * i / n, y0, inward * .05);
+      if (BAD) { k.box(mat('#9a7448', { roughness: .95 }), w * .44, h * .52, .012, -w * .24, y0 + h * .44, inward * .03); k.box(mat('#7d5c38', { roughness: .95 }), w * .2, h * .3, .012, w * .3, y0 + .02, inward * .034, 0); }   // carton where the glass broke
+      for (let i = 1; i < 6; i++) if (!BAD || i % 3) k.box(mat('#9db4be', { roughness: .15 }), w - .06, .014, .06, 0, y0 + h * i / 6, 0); const n = Math.max(3, Math.round(w / .16)); for (let i = 1; i < n; i++) k.box(bar, .014, h, .014, -w / 2 + w * i / n, y0, inward * .05);
       if (cur) { const c = tmat(cur, { side: THREE.DoubleSide, roughness: .95 }), pz = inward * (T / 2 + .06); k.add(new THREE.CylinderGeometry(.014, .014, w + .5, 8).rotateZ(Math.PI / 2), mat('#b08d4a', { metalness: .6, roughness: .4 }), 0, y1 + .16, pz);
         for (const s of [-1, 1]) { const g = new THREE.PlaneGeometry(w * .36, h + .5, 14, 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin(P.getX(i) * 42) * .025); g.computeVertexNormals(); k.add(g, c, s * (w * .5 - .02), y0 + h / 2 - .08, pz); } } });
   }
@@ -122,15 +183,23 @@ export function createLetRooms(A) {
   const pick = (v, ...L) => L[v % L.length];
 
   // ---------------------------------------------------------------- the plans
-  function plan(type, v) {
+  // v: 0-2 one of three looks, +3 a house in a normal street, +6 in a good area (below 3: a poor area, the house is falling apart)
+  const POOR = { sofa_cream: 'sofa_grey', sofa_navy: 'sofa_grey', sofa_emerald: 'sofa_grey', sofa_L: 'sofa_grey', sofa_leather: 'sofa_navy', tv_75: 'tv_55', bed_king: 'bed_queen', armchair_leather: 'armchair_ankara', bean_bag: 'armchair_ankara', armchair_royal: 'armchair_ankara', coffee_marble: 'coffee_wood', coffee_round: 'coffee_wood', standing_ac: 'standing_fan', home_bar: 'sideboard', aquarium: 'sideboard', dining_6: 'dining_4', rug_persian: 'rug_beige', water_dispenser: '', plant_big: '', dresser: '' },
+    FINE = { standing_fan: 'standing_ac', armchair_ankara: 'armchair_leather', bean_bag: 'armchair_leather', rug_beige: 'rug_persian', coffee_wood: 'coffee_marble', bed_single: 'bed_single' };
+  function plan(type, v) { const cd = Math.min(2, v / 3 | 0); BAD = !cd; const [K, F] = plan0(type, v % 3, cd); BAD = false; lid(K, type, cd); const big = /^(self|mini|two|dup)$/.test(type), M = cd === 0 ? POOR : cd === 2 && big ? FINE : {}; return [K, F.map(f => [M[f[0]] ?? f[0], ...f.slice(1)]).filter(f => f[0])]; }
+  function plan0(type, v, cd) {
+    const lev = LEV[cd], paint = (top, low, old, o) => A.nz ? REAL('plas', top, { ...o, low, lev }) : tmat( wallPaint(top, low, old), o), cem = (lv = lev) => A.nz ? REAL('flat', '#8d877d', { low: 'cement', lev: lv, roughness: .92 }) : FLOORS.cement();
+    const flr = (n, cheap) => n === 'cement' ? cd === 2 ? FLOORS.tileG() : cem() : cd || n === 'planks' ? FLOORS[n]() : cheap ? cem() : tmat(FLOORS[n](), { color: '#a8987c', roughness: .85 });
     const K = new Kit(), L = LOOK[v % 3], F = [], fur = (id, x, z, ry = 0) => F.push([id, x, z, ry]), cl = cloth(...L.cl), cur = cloth(...L.cur);
     const exit = (x, z, y = 0) => { K.mark('exit', x, 1, z - .55, 0); K.mark('spawn', x, 0, z - 1.0, Math.PI); };
     if (type === 'zinc' || type === 'wood' || type === 'single') {
       const X = type === 'zinc' ? 1.8 : 1.95, Z = type === 'zinc' ? 1.9 : 2.15, dx = -X + .75;
-      const W = type === 'zinc' ? tmat(zincWall(pick(v, '#a9b0b4', '#9aa8a0', '#b3aba0')), { metalness: .25, roughness: .6 }) : type === 'wood' ? tmat(FLOORS.planks(), { roughness: .85 }) : tmat(wallPaint(L.top, L.low, 2), { roughness: .85 });
-      K.floor(type === 'wood' ? FLOORS.planks() : FLOORS[type === 'zinc' ? 'cement' : L.fl[0]](), -X, -Z, X, Z, 1.2, 0, .9);
+      const W = type === 'zinc' ? zincs(pick(v, '#a9b0b4', '#9aa8a0', '#b3aba0'), { lev: [1, .55, .1][cd], metalness: .15, roughness: .65 }) : type === 'wood' ? planks({ roughness: .85, color: ['#86694c', '#96724c', '#a5794c'][cd], lev: [1, .5, .1][cd] }) : paint(L.top, L.low, 2, { roughness: .85 });
+      K.floor(type === 'wood' ? planks({ roughness: .9, color: ['#755b42', '#8a6947', '#a5794c'][cd], lev: [1, .5, .1][cd] }) : type === 'zinc' ? cem() : flr(L.fl[0], true), -X, -Z, X, Z, 1.2, 0, .9);
       K.wall(W, -X, Z, X, Z, [[dx + X - .42, dx + X + .42, 0, 2.1], [X + .35, X + 1.25, 1, 1.95]]).wall(W, -X, -Z, X, -Z).wall(W, -X, -Z, -X, Z).wall(W, X, -Z, X, Z);
       if (type !== 'single') { const b = mat('#5d3f25', { roughness: .8 }); for (const sx of [-1, 1]) for (const sz of [-1, 1]) K.box(b, .09, H, .09, sx * (X - .1), 0, sz * (Z - .1)); for (const y of [1.3, 2.6]) { K.box(b, X * 2 - .1, .07, .05, 0, y, -Z + .1); for (const s of [-1, 1]) K.box(b, .05, .07, Z * 2 - .1, s * (X - .1), y, 0); } }
+      if (!cd && type === 'zinc') { const o = { lev: 1, metalness: .15, roughness: .7 }, f = T / 2 + .012; K.box(zincs('#5f8296', o), .95, .8, .02, .55, .25, -Z + f).box(zincs('#a07a5c', o), .7, .62, .02, -.75, 1.5, -Z + f).box(zincs('#7d8a72', o), .02, .9, .8, -X + f, .1, .3).box(zincs('#9c6a4c', o), .02, .7, .95, X - f, 1.25, -.5); for (const [a, y, e] of [[-.2, 2.1, .022], [.95, 1.45, .016], [-1.2, .8, .014], [.3, 1.25, .012]]) K.add(new THREE.CircleGeometry(e, 8), HOLE, a, y, -Z + f + .014); }
+      if (!cd && type === 'wood') { const f = T / 2 + .012; for (const [a, y, w] of [[-.7, 1.068, .8], [.6, 1.78, 1.1], [-.2, 2.314, .5], [.9, .534, .6]]) K.box(HOLE, w, .007, .004, a, y, -Z + f - .01); K.box(planks({ roughness: .95 }), 1.1, .16, .03, .35, 1.3, -Z + f, 0).box(mat('#8f8a80', { metalness: .3, roughness: .7 }), .5, .42, .012, -1.1, .3, -Z + f); }
       frame(K, dx, Z, .84, 'x', type === 'single' ? pick(v, '#7a3b22', '#1f5a7a', '#7a1f2a') : '#6a4626'); win(K, .8, Z, .9, 'x', cur, 1, 1.95);
       exit(dx, Z); K.lamp(0, 0, 75);
       K.at(X - .72, -Z + 1.12, 0, k => (type === 'single' && v !== 1 ? S.bedWood : S.foam)(k, cl)); K.mark('bed', X - 1.45, .3, -Z + 1.2, Math.PI / 2);
@@ -143,8 +212,8 @@ export function createLetRooms(A) {
       return [K, F];
     }
     if (type === 'double') {
-      const X = 2.1, Zf = 3.9, Zb = -3.7, dx = -1.2, W = tmat(wallPaint(L.top, L.low, 1.5), { roughness: .8 });
-      K.floor(FLOORS[L.fl[0]](), -X, 0, X, Zf).floor(FLOORS[pick(v, 'cement', 'carpetB', 'carpetR')](), -X, Zb, X, 0);
+      const X = 2.1, Zf = 3.9, Zb = -3.7, dx = -1.2, W = paint(L.top, L.low, 1.5, { roughness: .8 });
+      K.floor(flr(L.fl[0], true), -X, 0, X, Zf).floor(flr(pick(v, 'cement', 'carpetB', 'carpetR')), -X, Zb, X, 0);
       K.wall(W, -X, Zf, X, Zf, [[.48, 1.32, 0, 2.1], [2.6, 3.8, 1, 2.05]]).wall(W, -X, Zb, X, Zb, [[1.5, 2.7, 1, 2.05]]).wall(W, -X, Zb, -X, Zf).wall(W, X, Zb, X, Zf).wall(W, -X, 0, X, 0, [[2.9, 3.74, 0, 2.1]]);
       frame(K, dx, Zf, .84, 'x', L.door); frame(K, 1.22, 0, .84, 'x', null); win(K, 1.1, Zf, 1.2, 'x', cur); win(K, 0, Zb, 1.2, 'x', cur, 1, 2.05, 1);
       exit(dx, Zf); K.lamp(0, 2, 80).lamp(0, -2, 65);
@@ -156,13 +225,13 @@ export function createLetRooms(A) {
       return [K, F];
     }
     // a bathroom: tiled walls and floor, toilet, basin, shower; [x0,z0,x1,z1], the wall with the fittings is at the back (z0)
-    const bath = (x0, z0, x1, z1) => { const w = x1 - x0, d = z1 - z0, tl = tmat(tex('batht' + v, 128, 128, (g, a, b, r) => tiles(g, a, b, r, 4, pick(v, '#e8efee', '#dfe9ef', '#f0eadf'), '#b5bcbb', 5)), { roughness: .2 });
-      K.floor(FLOORS.bath(), x0, z0, x1, z1, 1.2, .012, .35); const pn = (len, x, z, ry) => { const g = new THREE.PlaneGeometry(len, 2.1), U = g.attributes.uv; for (let i = 0; i < 4; i++) U.setXY(i, U.getX(i) * len / .8, U.getY(i) * 2.1 / .8); K.add(g, tl, x, 1.05, z, ry); };
+    const bath = (x0, z0, x1, z1) => { const w = x1 - x0, d = z1 - z0, tl = tmat(tex('batht' + v, 128, 128, (g, a, b, r) => tiles(g, a, b, r, 4, pick(v, '#e8efee', '#dfe9ef', '#f0eadf'), '#b5bcbb', 5)), cd ? { roughness: .2 } : { roughness: .5, color: '#b3a382' });
+      K.floor(cd ? FLOORS.bath() : tmat(FLOORS.bath(), { color: '#a8987c', roughness: .7 }), x0, z0, x1, z1, 1.2, .012, .35); const pn = (len, x, z, ry) => { const g = new THREE.PlaneGeometry(len, 2.1), U = g.attributes.uv; for (let i = 0; i < 4; i++) U.setXY(i, U.getX(i) * len / .8, U.getY(i) * 2.1 / .8); K.add(g, tl, x, 1.05, z, ry); };
       pn(w - T, (x0 + x1) / 2, z0 + T / 2 + .012, 0); pn(d - T, x1 - T / 2 - .012, (z0 + z1) / 2, -Math.PI / 2);
       K.at(x1 - .55, z0 + .55, 0, k => S.shower(k)); K.mark('bath', x1 - .7, .1, Math.min(z1 - .4, z0 + 1.25), Math.PI); K.at(x1 - 1.38, z0 + .4, 0, k => S.wc(k)); K.mark('toilet', x1 - 1.4, .4, z0 + 1.1, Math.PI); if (w > 2.2) K.at(x1 - 2.05, z0 + .3, 0, k => S.basin(k)); else K.at(x1 - .32, z1 - .5, -Math.PI / 2, k => S.basin(k)); K.at(x1 - .28, z0 + 1.2, 0, k => S.bucket(k, '#3a8a55')); K.lamp((x0 + x1) / 2, (z0 + z1) / 2, 45); };
     if (type === 'self') {
-      const X = 2.9, Z = 2.7, W = tmat(wallPaint(L.top, v === 1 ? '' : L.low, .8), { roughness: .75 }), bx = .75, bz = -.55;
-      K.floor(FLOORS[L.fl[2]](), -X, -Z, X, Z); K.wall(W, -X, Z, X, Z, [[.65, 1.55, 0, 2.1], [2.35, 3.65, 1, 2.05]]).wall(W, -X, -Z, X, -Z, [[1, 2.3, 1, 2.05], [4.9, 5.4, 1.6, 2.1]]).wall(W, -X, -Z, -X, Z).wall(W, X, -Z, X, Z).wall(W, bx, -Z, bx, bz, [[1.1, 1.86, 0, 2.1]]).wall(W, bx, bz, X, bz);
+      const X = 2.9, Z = 2.7, W = paint(L.top, v === 1 ? '' : L.low, .8, { roughness: .75 }), bx = .75, bz = -.55;
+      K.floor(flr(L.fl[2], true), -X, -Z, X, Z); K.wall(W, -X, Z, X, Z, [[.65, 1.55, 0, 2.1], [2.35, 3.65, 1, 2.05]]).wall(W, -X, -Z, X, -Z, [[1, 2.3, 1, 2.05], [4.9, 5.4, 1.6, 2.1]]).wall(W, -X, -Z, -X, Z).wall(W, X, -Z, X, Z).wall(W, bx, -Z, bx, bz, [[1.1, 1.86, 0, 2.1]]).wall(W, bx, bz, X, bz);
       frame(K, -X + 1.1, Z, .9, 'x', L.door); frame(K, bx, -Z + 1.48, .76, 'z', null); win(K, .1, Z, 1.3, 'x', cur); win(K, -X + 1.65, -Z, 1.3, 'x', cur, 1, 2.05, 1); win(K, 2.25, -Z, .5, 'x', null, 1.6, 2.1, 1);
       exit(-X + 1.1, Z); K.lamp(-.9, 0, 90).lamp(1.9, 1.2, 55); bath(bx, -Z, X, bz);
       fur('bed_queen', -X + 1.25, -Z + 1.25, 0); K.mark('bed', -X + 2.75, .4, -Z + 1.3, -Math.PI / 2); fur('nightstand', -X + 2.7, -Z + .36, 0); fur('wardrobe_2', -X + .42, .75, Math.PI / 2); K.mark('ward', -X + 1.05, 1, .75, -Math.PI / 2);
@@ -171,8 +240,8 @@ export function createLetRooms(A) {
       return [K, F];
     }
     if (type === 'mini') {
-      const X = 3.8, Z = 3.7, m = .7, R = RICH[v % 3], W = tmat(wallPaint(v === 2 ? L.top : R.top, '', .5), { roughness: .75 }), zb = -.2, zk = -1.25;
-      K.floor(FLOORS[L.fl[2]](), -X, zb, m, Z).floor(FLOORS[pick(v, 'tileC', 'wood', 'tileG')](), -X, -Z, m, zb).floor(FLOORS.tileG(), m, zk, X, Z);
+      const X = 3.8, Z = 3.7, m = .7, R = RICH[v % 3], W = paint(v === 2 ? L.top : R.top, '', .5, { roughness: .75 }), zb = -.2, zk = -1.25;
+      K.floor(cd === 2 ? FLOORS.marble() : flr(L.fl[2]), -X, zb, m, Z).floor(flr(pick(v, 'tileC', 'wood', 'tileG')), -X, -Z, m, zb).floor(flr('tileG'), m, zk, X, Z);
       K.wall(W, -X, Z, X, Z, [[.75, 1.65, 0, 2.1], [2.3, 3.9, .9, 2.1], [5.5, 6.6, 1.1, 2.05]]).wall(W, -X, -Z, X, -Z, [[1.2, 2.7, 1, 2.05], [6.4, 6.9, 1.6, 2.1]]).wall(W, -X, -Z, -X, Z).wall(W, X, -Z, X, Z).wall(W, -X, zb, m, zb, [[2.18, 3.02, 0, 2.1]]).wall(W, m, -Z, m, Z, [[1.28, 2.18, 0, 2.1], [6.25, 7.15, 0, 2.1]]).wall(W, m, zk, X, zk);
       frame(K, -X + 1.2, Z, .9, 'x', L.door); frame(K, -X + 2.6, zb, .84, 'x', null); frame(K, m, -Z + 1.73, .9, 'z', null); frame(K, m, -Z + 6.7, .9, 'z', null);
       win(K, -.7, Z, 1.6, 'x', cur, .9, 2.1); win(K, 2.25, Z, 1.1, 'x', null, 1.1, 2.05); win(K, -X + 1.95, -Z, 1.5, 'x', cur, 1, 2.05, 1); win(K, 2.85, -Z, .5, 'x', null, 1.6, 2.1, 1);
@@ -184,7 +253,7 @@ export function createLetRooms(A) {
     }
     // two bedrooms (a flat; a duplex's ground floor is the same idea, bigger and finer)
     const D = type === 'dup', x0 = D ? -6.4 : -5, xc = D ? 0 : -.2, xd = D ? 1.6 : 1.2, x1 = D ? 6.4 : 5, z0 = D ? -5 : -4.2, zm = D ? -.4 : -.2, z1 = D ? 5.2 : 4.2, zs = D ? -2 : -1.4, zk = D ? 1 : 1, R = RICH[v % 3];
-    const W = tmat(wallPaint(R.top, '', .25), { roughness: .7 }), fl = FLOORS[D ? 'marble' : L.fl[2]](), wood = FLOORS[D ? 'wood' : pick(v, 'wood', 'tileC', 'tileG')](), dw = .9;
+    const W = paint(R.top, '', .25, { roughness: .7 }), fl = flr(D || cd === 2 ? 'marble' : L.fl[2]), wood = flr(D ? 'wood' : pick(v, 'wood', 'tileC', 'tileG')), dw = .9;
     K.floor(fl, x0, zm, xd, z1, D ? 1.6 : 1.2, 0, D ? .18 : .5).floor(fl, xc, z0, xd, zm, D ? 1.6 : 1.2, 0, D ? .18 : .5).floor(wood, x0, z0, xc, zm).floor(wood, xd, z0, x1, zs).floor(FLOORS[D ? 'marble' : 'tileG'](), xd, zk, x1, z1, 1.2, 0, .4);
     const ex = D ? -2.4 : -3.7, op = (c, w = dw) => [c - w / 2, c + w / 2, 0, 2.1], b1 = z0 + (D ? 3.4 : 3), b2 = z0 + (D ? 1.8 : 1.6), bb = D ? -1.25 : -.8, kk = D ? 3 : 2.6;
     K.wall(W, x0, z1, x1, z1, [op(ex - x0, D ? 1.1 : .9), D ? [5.0, 7.2, .5, 2.3] : [2.3, 4.7, .8, 2.15], [xd - x0 + 1.2, xd - x0 + 2.6, 1.15, 2.1]].concat(D ? [[.7, 2.6, .5, 2.3]] : [])).wall(W, x0, z0, x1, z0, [[1.4, 3.2, .9, 2.1], [xd - x0 + 1.1, xd - x0 + 2.7, .9, 2.1]]).wall(W, x0, z0, x0, z1, D ? [[6.6, 8.4, .8, 2.2]] : []).wall(W, x1, z0, x1, z1, [[zs - z0 + .9, zs - z0 + 1.5, 1.6, 2.15]]);
@@ -210,7 +279,10 @@ export function createLetRooms(A) {
   }
   // a piece of NAIJA HOME furniture (the file once, then copies that share it)
   function piece(id) { if (!FUR.has(id)) { const p = glb('fur_' + id).then(g => { g.scene.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m.transparent || m.opacity < 1) { m.depthWrite = false; m.side = THREE.DoubleSide; } }); return g.scene; }); p.catch(() => FUR.delete(id)); FUR.set(id, p); } return FUR.get(id); }
-  const build = (type, v) => assemble(...plan(type, v), type);
+  // bare: without the shop furniture, which your own arranging puts there piece by piece (home.js); the spots that belong to it go too
+  const OF = { bed: /^bed_/, ward: /^wardrobe/, tv: /^tv_/, sofa: /^(sofa|loveseat)/, stove: /^cooker/ }, STOCK = new Map();
+  const build = (type, v, bare) => { const [K, F] = plan(type, v); STOCK.set(type + v, F); if (!bare) return assemble(K, F, type); for (const [m, re] of Object.entries(OF)) if (F.some(f => re.test(f[0]))) for (const o of K.g.children.filter(o => o.name === 'MARK_' + m)) K.g.remove(o); return assemble(K, [], type); };
+  const stock = (type, v) => { if (!STOCK.has(type + v)) STOCK.set(type + v, plan(type, v)[1]); return STOCK.get(type + v); };
   async function assemble(K, F, type) {   // (the hotel rooms in hotel.js are put together here too)
     const root = K.done(), miss = [];
     await Promise.all(F.map(async ([id, x, z, ry]) => { try { const o = (await piece(id)).clone(); o.position.set(x, /^rug_/.test(id) ? .018 : 0, z); o.rotation.y = ry; o.name = 'FUR_' + id; root.add(o); } catch (e) { miss.push(id); } }));
@@ -219,13 +291,13 @@ export function createLetRooms(A) {
   }
   // an outside toilet to stand behind a house: zinc sheets or planks on a frame, a leaning door, a vent pipe, a drum of water
   function outhouse(kind) {
-    const K = new Kit(), zi = kind === 'zinc', W = zi ? tmat(zincWall('#a3a9ab'), { metalness: .3, roughness: .6, side: THREE.DoubleSide }) : tmat(FLOORS.planks(), { roughness: .9 }), b = mat('#54381f', { roughness: .9 }), w = 1.35, d = 1.45, h = 2.15;
+    const K = new Kit(), zi = kind === 'zinc', W = zi ? zincs('#a3a9ab', { metalness: .15, roughness: .65, side: THREE.DoubleSide }) : planks({ roughness: .9 }), b = mat('#54381f', { roughness: .9 }), w = 1.35, d = 1.45, h = 2.15;
     K.box(mat('#8d877d'), w + .3, .1, d + .3, 0, 0, 0); for (const sx of [-1, 1]) for (const sz of [-1, 1]) K.box(b, .08, h + (sz < 0 ? -.1 : .15), .08, sx * w / 2, .1, sz * d / 2);
     for (const s of [-1, 1]) K.box(W, .035, h - .12, d, s * w / 2, .16, 0); K.box(W, w, h - .15, .035, 0, .16, -d / 2); for (const s of [-1, 1]) K.box(W, .24, h - .05, .035, s * (w / 2 - .12), .16, d / 2);
-    K.at(-w / 2 + .24, d / 2, -.5, k => { k.box(zi ? tmat(zincWall('#7d8f97'), { metalness: .3, roughness: .6 }) : W, .82, h - .4, .035, .41, .18, 0); for (const y of [.5, 1.5]) k.box(b, .8, .07, .06, .41, y, .03); });
-    const r = new THREE.BoxGeometry(w + .4, .03, d + .55); r.rotateX(.12); K.add(r, tmat(zincWall('#9a7b66'), { metalness: .3, roughness: .65 }), 0, h + .22, .02); for (const [x, z] of [[-.4, .5], [.35, -.3]]) K.box(mat('#6e665c'), .3, .1, .2, x, h + .24 - z * .12, z);
+    K.at(-w / 2 + .24, d / 2, -.5, k => { k.box(zi ? zincs('#7d8f97', { metalness: .15, roughness: .65 }) : W, .82, h - .4, .035, .41, .18, 0); for (const y of [.5, 1.5]) k.box(b, .8, .07, .06, .41, y, .03); });
+    const r = new THREE.BoxGeometry(w + .4, .03, d + .55); r.rotateX(.12); K.add(r, zincs('#9a7b66', { metalness: .15, roughness: .7 }), 0, h + .22, .02); for (const [x, z] of [[-.4, .5], [.35, -.3]]) K.box(mat('#6e665c'), .3, .1, .2, x, h + .24 - z * .12, z);
     K.at(0, -.35, 0, k => S.wc(k, '#d9d3c4')); K.cyl(mat('#d9d6cc'), .045, .045, 2.7, w / 2 + .1, 0, -d / 2 + .1, 8); K.cyl(mat('#2c5a8a', { roughness: .5 }), .28, .28, .85, -w / 2 - .42, 0, .1, 18); K.cyl(mat('#5d8a96', { roughness: .1 }), .26, .26, .01, -w / 2 - .42, .82, .1, 18); K.at(-w / 2 - .35, .65, 0, k => S.bucket(k, '#c23b35'));
     return K.done();
   }
-  return { build, outhouse, parts: { THREE, Kit, S, FLOORS, H, T, frame, mat, tmat, tex, tiles, noise, cloth, wallPaint, shade, pick, assemble, piece } };
+  return { build, stock, outhouse, night, parts: { THREE, Kit, S, FLOORS, H, T, frame, mat, tmat, tex, tiles, noise, cloth, wallPaint, shade, pick, assemble, piece } };
 }
