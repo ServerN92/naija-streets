@@ -283,6 +283,8 @@ export function createWorship(A) {
   function khutbah(R, m, s) { const i = Math.floor(s.left / 20); if (R.kh === i) return; R.kh = i; A.toast(`Imam: "${IMAM[(i + A.day()) % IMAM.length]}"`, 5); }
 
   // ---- you
+  // your own quiet prayer, no meeting on: a little street cred once in a game day, the same in both places
+  function quiet(k, say, s) { const d = A.day(); if (W.quiet !== d) { W.quiet = d; if (!pref) setPref(k); if (A.cred('pray', 5, 'you took time to pray')) return; } A.toast(say, s); }
   function reward(m, k) { const id = `${A.day()}|${m.n}`; if (W.got.has(id)) return; W.got.add(id); if (W.got.size > 40) W.got = new Set([...W.got].slice(-20)); if (!pref) setPref(k); A.heal(m.big ? 30 : 12); A.cred('faith', m.big ? 40 : 12, k === 'church' ? (m.big ? 'you went to Sunday service' : 'you joined the ' + m.n.toLowerCase()) : 'you prayed ' + m.n.replace(' prayer', '')); }
   function sitIn() { const s = place('church'); if (!s) return; A.act({ kind: 'faith', k: 'church', x: s.x, z: s.z, yaw: PI, at: { x: s.x, z: s.z - .66 } }); }
   function prayNow() {
@@ -303,10 +305,10 @@ export function createWorship(A) {
       a.on += dt; const q = pick(); if (q.p !== a.pose) { a.pose = q.p; A.swap(a, q.p === 'sit' ? sit : T[q.p].clip, .85); } const [x, y, z] = spot(a.pose), e = Math.min(1, dt * 4.6); if (a.t > .5) { a.p1.x += (x - a.p1.x) * e; a.p1.y += (y - a.p1.y) * e; a.p1.z += (z - a.p1.z) * e; }
       a.camH += ((a.pose === 'sj' ? .7 : a.pose === 'jl' || a.pose === 'du' || a.pose === 'sit' ? .95 : 1.3) - a.camH) * Math.min(1, dt * 2);
       if (s.k === 'wash') { W.wt = A.time(); waterTick(dt, a.pose === 'wf'); if (a.on > WASH_T && !a.done) { a.done = 1; washDone(); A.stop(); } }
-      else if (s.k === 'altar') { const m = on('church'); if (m) { if ((a.with = (a.with || 0) + dt) > 60) reward(m, 'church'); } else if (a.on > 20 && !a.done) { a.done = 1; A.toast('You pray quietly at the altar. Your heart is calm.', 3); } }
-      else if (s.k === 'church') { if (q.m && (a.with = (a.with || 0) + dt) > 60) reward(q.m, 'church'); }
+      else if (s.k === 'altar') { const m = on('church'); if (m) { if ((a.with = (a.with || 0) + dt) > 60) reward(m, 'church'); } else if (a.on > 20 && !a.done) { a.done = 1; quiet('church', 'You pray quietly at the altar. Your heart is calm.', 3); } }
+      else if (s.k === 'church') { if (q.m) { if ((a.with = (a.with || 0) + dt) > 60) reward(q.m, 'church'); } else if (a.on > 20 && !a.done) { a.done = 1; quiet('church', 'You pray quietly. Your heart is calm.', 3); } }
       else if (q.end) { if (!a.done) { a.done = 1; if (a.with > 20) reward(a.m, 'mosque'); A.toast('The prayer is finished. You greet the people beside you.', 3); A.stop(); } }
-      else if (a.alone) { if (a.on - a.t0 >= SALAT_T - .2 && !a.done) { a.done = 1; A.toast('You finish your prayer. Your heart is calm.', 2.6); A.stop(); } }
+      else if (a.alone) { if (a.on - a.t0 >= SALAT_T - .2 && !a.done) { a.done = 1; quiet('mosque', 'You finish your prayer. Your heart is calm.', 2.6); A.stop(); } }
       else if (!q.wait) { a.with = (a.with || 0) + dt; if (a.r0 === undefined) a.r0 = q.round; if (q.round > a.r0 && !a.done) { if (a.with > 40) { a.done = 1; reward(q.m, 'mosque'); A.toast('The prayer is finished. You greet the people beside you.', 3); A.stop(); } else a.r0 = q.round; } }
     };
     a.prompt = () => s.k === 'wash' ? washSay(a.on) : s.k === 'altar' ? 'Praying… (press to stand up)' : s.k === 'church' ? 'Stand up and go' : a.alone ? 'Praying… (move to stop)' : on('mosque') && salat(on('mosque')).wait ? 'Waiting for the prayer to start' : 'Praying with the imam';
@@ -321,7 +323,7 @@ export function createWorship(A) {
       step(dt) {
         t += dt; if (k === 'wash') { p = washAt(t)[0]; waterTick(dt, p === 'wf'); if (t > WASH_T && !done) { done = true; washDone(); } }
         else if (k === 'sit') { const m = on('church'); p = m ? service(m).p : 'sit'; if (m && (wth += dt) > 60) reward(m, 'church'); }
-        else { const m = m0 && on('mosque'), q = m ? salat(m) : m0 ? { p: 'du', end: true } : salat(null, Math.min(t, SALAT_T - .1)); p = q.p; if (m && !q.wait) { wth += dt; if (r0 === undefined) r0 = q.round; } const over = m0 ? q.end || r0 !== undefined && q.round > r0 && wth > 40 : t > SALAT_T; if (r0 !== undefined && q.round > r0 && wth <= 40) r0 = q.round; if (over && !done) { done = true; if (m0 && wth > 20) reward(m0, 'mosque'); A.toast(m0 ? 'The prayer is finished. You greet the people beside you.' : 'You finish your prayer. Your heart is calm.', 2.8); } }
+        else { const m = m0 && on('mosque'), q = m ? salat(m) : m0 ? { p: 'du', end: true } : salat(null, Math.min(t, SALAT_T - .1)); p = q.p; if (m && !q.wait) { wth += dt; if (r0 === undefined) r0 = q.round; } const over = m0 ? q.end || r0 !== undefined && q.round > r0 && wth > 40 : t > SALAT_T; if (r0 !== undefined && q.round > r0 && wth <= 40) r0 = q.round; if (over && !done) { done = true; if (m0 && wth > 20) reward(m0, 'mosque'); if (m0) A.toast('The prayer is finished. You greet the people beside you.', 2.8); else quiet('mosque', 'You finish your prayer. Your heart is calm.', 2.8); } }
         if (p === 'sit') return { p, done, clip: sit, x: s.x - (h.x * c + h.z * n), y: .45 + .09 - h.y, z: s.z - (-h.x * n + h.z * c) };
         const f = k === 'sit' ? .5 : 0; return { p, done, clip: T[p].clip, x: s.x + n * f, y: T[p].y, z: s.z + c * f };
       },
