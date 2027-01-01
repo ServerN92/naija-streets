@@ -13,7 +13,7 @@ const KEY = 'naija-online', GUEST_CASH = 'naija-cash-guest';
 const SEND_MS = 100, DELAY = .2;           // our position ten times a second; the others drawn 0.2 s behind, smoothly
 const TAG_FAR = 150, CHAT_MAX = 40;   // a name is read from this far away (m)
 const TS = matchMedia && matchMedia('(pointer:coarse)').matches ? 1.2 : 1;   // names a little bigger on phones
-const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl']);
+const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl', 'y1', 'y2', 'y3']);
 const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault',
   si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread', q0: 'on_q0', q1: 'on_q1', q2: 'on_q2', q3: 'on_q3', q4: 'on_q4', q5: 'on_q5', q6: 'on_q6', q7: 'on_q7', q8: 'on_q8', q9: 'on_q9', qa: 'on_qa' };   // the on_ moves are made the first time somebody does them (api.extra)
 const FALLBACK = { jump3: 'jump', jump_run: 'jump', cr_idle: 'idle', cr_walk: 'walk', cr_slide: 'run', prone_idle: 'lie', prone_fwd: 'lie', vault: 'jump', fight_idle: 'idle', text: 'idle', hit_head: 'idle', punch: 'idle', kick: 'idle', lie: 'idle', walk2: 'walk', run: 'walk' };
@@ -233,7 +233,7 @@ export function createOnline(api) {
     const C = R.cast, a = s.a, sp = Math.abs(s.s);
     R.code = a;
     const dn = /^d\d+$/.test(a);
-    let name = CLIP[a] || (dn ? 'on_dance' + (a.slice(1) - 1) : /^sh\d/.test(a) ? 'on_sit' : /^m[123]$/.test(a) ? 'on_spray' + a[1] : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
+    let name = CLIP[a] || (dn ? 'on_dance' + (a.slice(1) - 1) : /^sh\d/.test(a) ? 'on_sit' : /^m[123]$/.test(a) ? 'on_spray' + a[1] : /^y[123]$/.test(a) ? 'on_joy' + a[1] : 'idle'), ts = 1;   // (sh..: smoking shisha, src/shisha.js)
     if (a === 'w') ts = clamp(Math.max(sp, .5) / (C.wv || 1.4), .6, 1.6);
     else if (a === 'w2') ts = clamp(Math.max(sp, .4) / (C.w2v || .9), .6, 1.3);
     else if (a === 'r') ts = clamp(Math.max(sp, 2.5) / (C.rv || 4.5), .7, 1.5);
@@ -242,7 +242,7 @@ export function createOnline(api) {
     else if (a === 'sl') ts = 1.15;
     else if (a === 'pu' || a === 'ki') ts = 1.25;
     const again = ONCE.has(a) && s.q !== R.q; R.q = s.q;
-    play(R, name, ts, again);
+    play(R, name, ts, again); if (/^on_joy/.test(name)) R.inner.userData.joyT = .25;
     if (dn && s.q && R.cn === name && api.beat) api.beat(R.cur, s.q);   // an emote: q is when it began, so everybody in the dance is on the same beat
     const off = (R.X.off[R.cn] || 0); R.oy += (off - R.oy) * Math.min(1, dt * 6); R.inner.position.y = R.oy;
   }

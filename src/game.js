@@ -32,6 +32,7 @@ import { createFans } from './fans.js?v=5047875cbb';
 import { createGrad, drawCap } from './grad.js?v=5047875cbb';
 import { createTidy } from './tidy.js?v=5047875cbb'; import { createPets, petClean } from './pets.js?v=5047875cbb'; import { createPetBody } from './petbody.js?v=5047875cbb'; import * as PETWR from './petwear.js?v=5047875cbb'; import { createServicesApp } from './services.js?v=5047875cbb'; import { createCraftApp } from './craft.js?v=5047875cbb';
 import * as BKX from './bankjob.js?v=5047875cbb'; import * as HJX from './hoteljob.js?v=5047875cbb'; import * as FCSX from './faces.js?v=5047875cbb'; import * as BNX from './bouncer.js?v=5047875cbb'; import * as BKY from './bankyard.js?v=5047875cbb'; import * as DCODE from './dresscode.js?v=5047875cbb'; import * as LIFTB from './liftui.js?v=5047875cbb'; import * as RESTOX from './resto.js?v=5047875cbb'; import { createRestoSale } from './restosale.js?v=5047875cbb'; import { createChatRoom } from './chatroom.js?v=5047875cbb'; import { createPeople } from './people.js?v=5047875cbb'; import { createTalk } from './talk.js?v=5047875cbb'; import { createLiveMap } from './livemap.js?v=5047875cbb'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=5047875cbb';
+import * as JOYX from './joy.js?v=5047875cbb';
 import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=5047875cbb';
 import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=5047875cbb';
 import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=5047875cbb';
@@ -16131,6 +16132,17 @@ const sprClip=(D,k)=>C2.retargetClip(SPR.g.g.animations.find(a=>a.name==='spray_
 const sprFree=()=>hero&&(mode==='walk'||mode==='interior')&&!HL.act&&!SWIM.on&&!CLIMB.on&&!FIGHT.ko&&dsEmote()<0&&!(DNC&&DNC.busy())&&player.speed<.4;
 function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); return 0; } let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; if(SPR.for!==hero.cObj){ SPR.clip={}; SPR.for=hero.cObj; } const c=SPR.clip[k]=SPR.clip[k]||sprClip(C.info,k), key='spray_'+k;
   const a=hero.act[key]=hero.mixer.clipAction(c); a.setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!(hero.ov&&hero.ov.name===key)&&!heroDo(key,{lock:false,force:true,to:1e6})) return 0; hero.ov.inW=.25; camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; return c.duration; }
+/* THE MONEY DANCE (src/joy.js). Whatever brings money in, he is happy about it: the pocket is watched, so every kind of money counts. He waits until he
+   stands free (out of the car, no card on the screen, no police, no fight), turns to you and dances; a step stops it. */
+const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:{}}, joyOn=()=>{ const o=hero&&hero.ov, m=o&&/^joy_(\d)$/.exec(o.name); return m?+m[1]:0; };
+function joyStart(k){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; if(JOY.for!==hero.cObj){ JOY.clip={}; JOY.for=hero.cObj; } const c=JOY.clip[k]=JOY.clip[k]||roomWise(()=>JOYX.joyClip(C.info,k)), key='joy_'+k, a=hero.act[key]=hero.mixer.clipAction(c);
+  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.14; JOY.last=T0; return c.duration; }
+function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
+  const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
+  if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw-Math.PI,1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }
+  if(!JOY.n) return; if(T0-JOY.t>180){ JOY.n=0; return; }   // too long ago
+  if(!hero||hero.ov||SPQ.on||CB.act||!sprFree()||!cardFree()||mode==='drive'||(NEWS&&NEWS.busy())||starCount()||FIGHT.near||BEG.on||CARRY.p||(CRAFT&&CRAFT.busy())||(mode==='interior'&&/mosque|church/.test(ROOM.name))){ JOY.calm=0; return; }
+  if((JOY.calm+=dt)<.35) return; const k=JOYX.joySize(JOY.n); if(k===1&&T0-JOY.last<15){ JOY.n=0; return; } JOY.n=0; JOY.calm=0; joyStart(k); }
 function sprTick(){ if(!sprOn()) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')||!BAGX.spraying()){ heroEnd(); return; } hero.still=0; hero.fid=null; }
 /* THE PEOPLE AROUND SOMEBODY SPRAYING MONEY. Only real players spray; the street people never do: they come, stand round and look, wave and hail, or
    jump with both hands up. Two or more players spraying in one place: everybody turns to the one who has sprayed the most there (each player's sprays add
@@ -16189,7 +16201,7 @@ function hypeTick(dt){ if(!HYPE.who.size){ if(HYPE.top||HYPE.room){ HYPE.top=nul
     if(T){ if(T.noise&&(T.ps.length>2||mode==='interior')){ T.noise=false; if(SND&&SND.has('cheer')) SND.play('cheer',{b:'voice',gain:T.last>=1e6?.6:.35}); }
       if(HYPE.had&&HYPE.had!==T.id&&me&&T0-HYPE.said>2){ if(T===me&&HYPE.who.has(HYPE.had)){ HYPE.said=T0; toast(`You don pass ${HYPE.who.get(HYPE.had).name}! Everybody dey hail you now.`,3.4); } else if(HYPE.had==='me'){ HYPE.said=T0; toast(`${T.name} don spray pass you! Everybody don face am.`,3.4); } } HYPE.had=T.id; } else HYPE.had=null; }
   if(mode==='interior'){ HYPE.room=2; hypeRoom(HYPE.top&&HYPE.top.on?HYPE.top:null,dt); } }
-function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTick(); hypeTick(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
+function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTick(); joyTick(dt); hypeTick(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
   DS_LIT+=((DNC&&DNC.loud()&&d<30?1.9:0)-DS_LIT)*Math.min(1,dt*2.5); const on=d<Math.min(700,Q.draw*1.5); DSX.B.root.visible=on; if(on) DSX.B.tick(dt,ENV.lamp,d,DSX.bpm); }
 // the emotes made from real dancers' videos: the first three share moves8.glb, each other one has its own file, fetched when somebody picks it (or a friend near you dances it)
 const V8={job:{},done:{},for:null,clip:{}}, V8N=['dance_street','dance_shuffle','dance_groove','dance_sharp','dance_cowprint','dance_blue','dance_kungfu','dance_redcap','dance_spin','dance_squad','dance_bridge','dance_sway','dance_street2','dance_variations'], v8File=k=>k<3?'moves8':V8N[k];
@@ -16338,7 +16350,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   const fit=n=>C.clips&&C.clips[n]?C.clips[n]:(PEOPLE.clips[n]?fitClip(PEOPLE.clips[n],names,hips.position):null), pc=n=>C2.poseClip(D,'on_'+n,C2.POSES[n]);
   const sit=async()=>{ const M=V2.movesDone||await v2Moves(), c=M&&M.g.animations.find(a=>a.name==='v2_sit'); return c?C2.retargetClip(c,M.S,D,{norm:true,travel:true}):pc('sit'); };
   let c=null;
-  if(k==='sit') c=await sit();
+  if(/^joy\d$/.test(k)) c=JOYX.joyClip(D,+k.slice(3)); else if(k==='sit') c=await sit();
   else if(k==='eat'){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=pc('eat'); c=(await sit()).clone(); c.tracks=c.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); c.duration=eat.duration; }
   else if(k==='cook'||k==='sweep'||k==='bath') c=pc(k);
   else if(k==='bed'){ c=fit('f_lie')||fit('lie'); }
@@ -16360,6 +16372,7 @@ function onlineWalk(){
     if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:H.rsEat?'ea':'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(H.code) return at(H.code()); else if(k&&(!H.fade||H.faded)) return {...at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k),...(H.kind==='dance'?{q:0}:{})}; }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     { const e=dsEmote(); if(e>=0) return {...at('d'+(e+1)),q:hero.ov.dq||0,x:player.x,y:player.y,z:player.z,r:player.yaw}; }
+    { const e=joyOn(); if(e) return {...at('y'+e),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     { const e=sprOn(); if(e) return {...at('m'+e),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y,q:0}; }
   const sp=player.speed; let a='i';
@@ -16422,8 +16435,9 @@ try{ PPL=createPeople({ look:chatSkin, bank:()=>BKJ.J.boss(), toBank:n=>bkrSend(
   jobWord:jb=>{ const big=jobLabel(jb||''), J=jobOf(String(jb||'').split(':')[0]); return big||(J?J.n||J.name||'':''); }, job:i=>{ const jb=ON?ON.jobOf(i):'', big=jobLabel(jb), J=jobOf(jb.split(':')[0]); return big||(J?J.n||J.name||'':''); }, opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); }, count:n=>{ if(PH) PH.event('dm',{n}); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('people',e); }
 // game news by email, the owner's messages, and the device you play on (src/news.js; the server keeps them: server/src/contacts.js)
+const cardFree=()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; };   // nothing else is going on: a card may open, he may dance
 var NEWS=null; try{ NEWS=createNews({ send:o=>!!ON&&ON.send(o), toast, name:()=>ON&&ON.myName||'', daily:()=>CRAFT?CRAFT.get('gift'):false, signed:()=>!!(ON&&ON.signedIn), device:()=>liveBeat.kind(), wait:90e3,
-  free:()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; },
+  free:()=>cardFree(),
   seen:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } }); }catch(e){ console.warn('news',e); }
 // the four faces inside a hotel (src/faces.js), made once the online part is there
 var FCX=null; setTimeout(()=>{ try{ if(ON&&ON.FACE) FCX=FCSX.createFaces({faces:ON.FACE,sprite:k=>ON.faceSprite(k),send:o=>ON.send(o),toast,here:()=>started&&ON.signedIn&&inHotel(),hush:()=>ON.closeChat(),free:()=>!document.body.classList.contains('phoneon')&&!document.querySelector('[role=dialog]:not([hidden])'),where:()=>mode==='interior'&&ROOM.scene?{hold:ROOM.scene,x:player.x,y:player.y||0,z:player.z,cx:camera.position.x,cz:camera.position.z}:null}); }catch(e){ console.warn('faces',e); } },0);
