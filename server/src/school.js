@@ -4,12 +4,11 @@
 // refused more than twice. Certificates from before the two schools keep their +50%.
 // School. You pay a course once, go to class once a day (Lagos day), sit through the lesson and answer three short
 // questions; two right and the class counts. All classes done: the certificate, for life. With a certificate you can do
-// one day of professional work a day (three small cases to decide; it pays by your answers and by how long you have done
-// it), your hustle pays more (the game adds that: BOOST per certificate, three count) and the Central Bank pays more to
+// its work (server/src/deskjob.js: four shifts a day at the place of work; the pay and the ranks are here), your hustle pays more (the game adds that: BOOST per certificate, three count) and the Central Bank pays more to
 // people who read Business or Law. The server keeps the days, the questions and the answers, so nobody can fake any of it.
 import { COURSES } from './courses.js';
 export { COURSES };
-export const SCH = { classMs: 40e3, workMs: 60e3, open: 15 * 60e3, ask: 3, pass: 2, again: 60e3, steps: [0, 5, 15, 30], mul: [1, 1.3, 1.7, 2.2], boost: .5, cbn: 1.5, gov: .3, vip: .5, vipFee: 10,
+export const SCH = { classMs: 40e3, open: 15 * 60e3, ask: 3, pass: 2, again: 60e3, steps: [0, 5, 15, 30], mul: [1, 1.3, 1.7, 2.2], boost: .5, cbn: 1.5, gov: .3, vip: .5, vipFee: 10,
   prin: { certs: 2, days: 7, away: 3 * 864e5, rest: 864e5, pay: 2000000, share: .05, slow: 5 * 60e3, gone: 45e3, noMax: 2, noDay: 10, again: 10 * 60e3, letter: 7 * 864e5, list: 40 },
   why: { full: 'The class is full', busy: 'Come back with more time to study', dress: 'Dress well and come again', rude: 'Bad behaviour' } };
 const dayKey = t => new Date(t + 3600e3).toISOString().slice(0, 10);
@@ -46,8 +45,8 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   const sign = d => { const L = Object.keys(d.certs).filter(has); if (!L.length) return ''; const b = L.reduce((a, k) => { const v = level(d.work[k] || 0), w = level(d.work[a] || 0); return v > w || (v === w && COURSES[k].pay > COURSES[a].pay) ? k : a; }); return `${COURSES[b].titles[level(d.work[b] || 0)]}|${L.length}`; };
   function wear(C, d) { if (!C.p) return; const e = sign(d); if ((C.p.ed || '') !== e) { C.p.ed = e; C.p.lv++; C.p.ver++; } }
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  // one sitting: a lesson or a day of work (kept with the connection: leave and it is gone)
-  function sit(C, kind, k) { C.sch = { kind, k, t: now(), qs: shuffle(COURSES[k].q.map((_, i) => i)).slice(0, SCH.ask), i: -1, right: 0, o: null }; ctx.send(C, { t: 'schsit', kind, k, ms: kind === 'class' ? SCH.classMs : SCH.workMs }); }
+  // one sitting: a lesson (kept with the connection: leave and it is gone)
+  function sit(C, kind, k) { C.sch = { kind, k, t: now(), qs: shuffle(COURSES[k].q.map((_, i) => i)).slice(0, SCH.ask), i: -1, right: 0, o: null }; ctx.send(C, { t: 'schsit', kind, k, ms: SCH.classMs }); }
   function ask(C) { const s = C.sch, q = COURSES[s.k].q[s.qs[s.i]]; s.o = shuffle([1, 2, 3]); ctx.send(C, { t: 'schq', kind: s.kind, k: s.k, i: s.i + 1, n: SCH.ask, q: q[0], o: s.o.map(j => q[j]) }); }
   function finish(C, d) {
     const s = C.sch, uid = C.user.id, t = now(), D = dayKey(t); C.sch = null;
@@ -57,12 +56,12 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
       d.day = D; d.n++; const done = d.n >= COURSES[s.k].days; if (done) { d.certs[s.k] = t; if (d.sc) d.cs[s.k] = d.sc; else delete d.cs[s.k]; d.c = ''; d.sc = ''; d.n = 0; log('school grad', C.user.name, s.k); }
       put(uid, d); me(C, d); if (done) { wear(C, d); if (ctx.broadcast) ctx.broadcast({ t: 'schnew', n: C.user.name, c: COURSES[s.k].n }); } return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 1, right: s.right, of: SCH.ask, done: done ? 1 : 0, left: done ? 0 : COURSES[s.k].days - d.n });
     }
-    if (!d.certs[s.k] || d.wday === D) return me(C, d);
-    const n = d.work[s.k] || 0, pay = payOf(s.k, n, s.right), up = level(n + 1) > level(n) ? COURSES[s.k].titles[level(n + 1)] : '';
-    d.wday = D; d.work[s.k] = n + 1; put(uid, d); ctx.give(C, pay, 'work ' + s.k); log('school work', C.user.name, s.k, pay); me(C, d); wear(C, d);
-    if (ctx.worked) ctx.worked(C, s.k);
-    ctx.send(C, { t: 'schend', kind: 'work', k: s.k, ok: 1, right: s.right, of: SCH.ask, pay, up });
   }
+  // the work of a certificate, for its place of work (server/src/deskjob.js): the post held there, and a full day of it done
+  const post = (uid, k) => { const d = get(uid), n = d.work[k] || 0, L = level(n); return { p: L, title: COURSES[k].titles[L], n, next: SCH.steps[L + 1] || 0, pay: payOf(k, n, SCH.ask) }; };
+  function day(C, k, full, over) {   // full: one more day for the rank; over: the day on which the work is finished. Gives the new title, if there is one
+    const d = get(C.user.id), n = d.work[k] || 0; let up = ''; if (full) { d.work[k] = n + 1; if (level(n + 1) > level(n)) up = COURSES[k].titles[level(n + 1)]; } if (over) d.wday = over;
+    if (full || over) { put(C.user.id, d); me(C, d); wear(C, d); } return up; }
   // ---- the principal's office
   function office(C) { ctx.send(C, { t: 'schpr', why: SCH.why, day: { done: P.day === dayKey(now()) ? P.done : 0, no: P.day === dayKey(now()) ? P.no : 0, max: SCH.prin.noDay, paid: P.paid === dayKey(now()) ? 1 : 0, pay: SCH.prin.pay },
     list: A.wait.all(SCH.prin.list).filter(a => a.uid !== P.uid && has(a.k)).map(a => { const d = get(a.uid); return { u: a.uid, n: a.name, k: a.k, s: a.s, t: a.t, no: a.no, certs: Object.keys(d.certs).filter(has).length }; }) }); }
@@ -129,12 +128,9 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
         if (C.schNo && t - C.schNo < SCH.again) return err(`Read your book small. Try again in ${Math.ceil((SCH.again - t + C.schNo) / 1000)} seconds.`);
         return sit(C, 'class', d.c);
       case 'work':
-        if (!has(m.k) || !d.certs[m.k]) return err('You need the certificate for that work.');
-        if (d.wday === D) return err('You have worked today. Come back tomorrow.');
-        if (ctx.sacked && ctx.sacked(uid, m.k)) return err('The boss sacked you from that work. You can come back tomorrow.');
-        return sit(C, 'work', m.k);
+        return err('This work has its own place now. Open Office Job on your phone.');   // (a page from before the places of work)
       case 'quiz': { const s = C.sch; if (!s || s.i >= 0) return; const w = t - s.t;
-        if (w < (s.kind === 'class' ? SCH.classMs : SCH.workMs) - 2000) return;
+        if (w < SCH.classMs - 2000) return;
         if (w > SCH.open) { C.sch = null; return err('That took too long. Start again.'); }
         s.i = 0; return ask(C); }
       case 'ans': { const s = C.sch; if (!s || s.i < 0 || !Number.isInteger(m.o) || m.o < 0 || m.o > 2 || m.i !== s.i + 1) return;
@@ -145,6 +141,6 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   }
   const rank = (uid, k) => { const d = get(uid); return d.certs[k] ? level(d.work[k] || 0) : -1; };
   function demote(uid, k, to) { const d = get(uid), n = SCH.steps[Math.max(0, Math.min(SCH.steps.length - 1, to))]; if ((d.work[k] || 0) > n) { d.work[k] = n; put(uid, d); } const C = ctx.online && ctx.online.get(uid); if (C && C.user) { wear(C, d); me(C, d); } }
-  return { rank, demote, mul, tick, principal: () => P.uid, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, put, certs: uid => Object.keys(get(uid).certs),
+  return { rank, demote, post, day, worked: (uid, D) => get(uid).wday === D, mul, tick, principal: () => P.uid, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, put, certs: uid => Object.keys(get(uid).certs),
     papers: uid => { const d = get(uid); return Object.keys(d.certs).filter(has).map(id => ({ id, n: COURSES[id].n, e: COURSES[id].e, s: d.cs[id] || '', t: d.certs[id] })); } };
 }
