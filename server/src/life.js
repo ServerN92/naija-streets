@@ -24,7 +24,7 @@ export function lifeOk(d, now = Date.now()) {
     letOwn: Array.isArray(d.letOwn) ? [...new Set(d.letOwn.filter(LETID))].slice(0, 40) : [],
     rent: Math.round(num(d.rent, 0, 60 * 24 * 3600)),     // seconds of play the paid rent still covers
     rented: num(d.rented, 0, 1e6) | 0,                    // rent paid so far (how many times)
-    flat: d.flat === true,
+    flat: d.flat === true, fh: d.fh ? 1 : 0,             // fh: you live in your family's house (homes.js)
     ...petsOk(d),                                         // your dogs and cats, and their food and shampoo
     own, ...jewelsOk(d), ...nailsOk(d), ...shoesOk(d), ...looksOk(d), ...gownsOk(d),                                   // the royal collection: colours owned of each gown and umbrella (bits), the one she has on
     ease: Math.round(num(d.ease, 0, 1) * 1000) / 1000,
@@ -61,7 +61,7 @@ export function lifeOk(d, now = Date.now()) {
   };
 }
 function yhOk(y) { if (!y || typeof y !== 'object') return null; const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo); return { st: ['learn', 'free', 'dropped', 'caught'].includes(y.st) ? y.st : '', days: (Array.isArray(y.days) ? y.days : []).map(v => v | 0).filter(v => v > 0).slice(0, 8), t0: num(y.t0, 0, 2e13), grad: num(y.grad, 0, 2e13), last: num(y.last, 0, 2e13), n: num(y.n, 0, 9999) | 0, dirty: num(y.dirty, 0, 1e12), jail: num(y.jail, 0, 2e13), caught: num(y.caught, 0, 2e13), heat: num(y.heat, 0, 100), legit: num(y.legit, 0, 1e12), desk: y.desk ? 1 : 0, hd: num(y.hd, 0, 1e8) | 0 }; }
-const FUR = /^[a-z0-9_]{2,24}$/, HOUSEID = k => k === 'flat' || k === 'resto' || HOUSE.test(k);
+const FUR = /^[a-z0-9_]{2,24}$/, HOUSEID = k => k === 'flat' || k === 'resto' || HOUSE.test(k) || /^let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k);   // (let: a house you rent or bought from the TO LET ones)
 const FOOD = new Set(['rice', 'beans', 'garri', 'yam', 'plantain', 'pepper', 'oil', 'fish', 'egg', 'noodles']);
 function panOk(d) {
   if (!d.pan || typeof d.pan !== 'object' || Array.isArray(d.pan)) return {};   // a life from before kitchens: the game gives the starting food

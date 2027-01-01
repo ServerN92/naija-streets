@@ -40,6 +40,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
   function mayLook(host, gid, k) {
     const o = H.get(host); if (o && o.pt && o.pt.till > now() && o.pt.h.k === k) return !o.pt.out.has(gid);
     if (o && o.inv.has(gid) && o.inv.get(gid).work) return invited(host, gid) === k;   // hired to work there (src/services.js)
+    if (ctx.family && ctx.family(host, gid, k)) return true;   // they live there together (homes.js)
     if (!ctx.are(host, gid)) return false; return !k.startsWith('est:') || invited(host, gid) === k;
   }
   // two strangers see each other only inside a house where a party is on
@@ -81,8 +82,8 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (m.a === 'end') return endParty(uid, 'You close the party.');
     if (m.a === 'kick') { const o = H.get(uid); if (!u || !D || !o || u.id === uid || roomBase(D.p.in) !== roomBase(C.p.hm) || !C.p.hm) return; if (o.pt) o.pt.out.add(u.id); o.inv.delete(u.id); ctx.send(D, { t: 'vsout', n: C.user.name, now: 1 }); push(C); push(D); return; }
     if (m.a === 'look') {   // the owner's furniture and paint, for a visitor who may be there
-      if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
-      const id = m.k === 'flat' || m.k === 'resto' ? m.k : m.k.startsWith('est:') ? m.k.slice(4) : '', L = ctx.life(u.id) || {};
+      if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) && !(ctx.family && ctx.family(u.id, uid, m.k)) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
+      const id = m.k === 'flat' || m.k === 'resto' ? m.k : m.k.startsWith('est:') ? m.k.slice(4) : m.k.startsWith('let:') ? m.k : '', L = ctx.life(u.id) || {};
       ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {}, words: (id && L.words && L.words[id]) || [], bath: (id && L.bath && L.bath[id]) || null,
         pets: (L.pets || []).filter(p => p[4] || p[5] === m.k).map(p => { const n = ctx.clean(p[1]); return [p[0], typeof n === 'string' && n ? n : 'Pet', 0, p[3], p[4], p[5], p[6], p[7], p[8], p[9] || '']; }) });   // the pets you see there
     }

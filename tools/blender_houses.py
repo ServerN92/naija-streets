@@ -35,6 +35,8 @@ class Builder:
     """Collects boxes and faces into one bmesh with a colour per face corner."""
 
     def __init__(self, detail=True, simple=False):
+        self.mat = 1.0                            # what the face is made of, for the shader (kept in the colour's alpha, see TIMBER)
+        self.lim = None
         self.simple = simple                      # big buildings: windows drawn with fewer pieces
         self.bm = bmesh.new()
         self.col = self.bm.loops.layers.color.new('Col')
@@ -46,11 +48,13 @@ class Builder:
         self.marks[name] = dict(x=x, y=y, z=z, **extra)
 
     def face(self, pts, c, shade=None):
+        if self.lim:                              # the outside size stays what the game knows (doors, walls you bump into)
+            X, Y, Z = self.lim; pts = [(max(-X, min(X, p[0])), min(Y, p[1]), max(0, p[2])) for p in pts]
         vs = [self.bm.verts.new(p) for p in pts]
         f = self.bm.faces.new(vs)
         for i, l in enumerate(f.loops):
             k = shade[i] if shade else 1.0
-            l[self.col] = hexc(c, k)
+            l[self.col] = hexc(c, k)[:3] + (self.mat,)
         return f
 
     def box(self, x0, x1, y0, y1, z0, z1, c, grime=False, bottom=False):
@@ -818,60 +822,345 @@ def face_me(detail):
 ZINC = ['#8d8f8c', '#7b6250', '#9a9a95', '#86593b', '#a3a59f', '#6f6a62']
 
 
+# ---------------------------------------------------------------- boards and sheets (the plank house and the zinc house)
+# What a face is made of goes in the colour's alpha, and the game's shader draws the grain of the timber or the waves of the sheet
+# there (houseWear in src/game.js): sharp on every phone, and no picture to load.
+TIMBER, TIMBERV, TIMBERD, SHEET, SHEETH = .9, .8, .7, .55, .45      # grain along, grain upright, grain front to back; waves upright, waves lying down
+ZINC2 = ['#a3a9a9', '#8f9696', '#aeb2ae', '#84604a', '#93877b', '#8f6a50', '#7f959d', '#98a09a', '#9b9f9b', '#a7a49c']
+
+
+def _rnd(seed):
+    st = [seed * 7919 + 13]
+
+    def f():
+        st[0] = (st[0] * 1103515245 + 12345) & 0x7fffffff
+        return (st[0] >> 8) % 100000 / 100000
+    return f
+
+
+def wpt(w, u, z, o):
+    """The point u along a wall, z up, o out from it."""
+    return {'F': (u, w.y0 - o, z), 'B': (-u, w.y1 + o, z), 'L': (w.x0 - o, -u, z), 'R': (w.x1 + o, u, z)}[w.side]
+
+
+def _cut(a, b, z0, z1, ops):
+    """The rectangle a..b, z0..z1 without the openings in it."""
+    out = [(a, b, z0, z1)]
+    for (p, q, m, n) in ops:
+        nx = []
+        for (c, d, e, f) in out:
+            if q <= c or p >= d or n <= e or m >= f:
+                nx.append((c, d, e, f)); continue
+            if p > c: nx.append((c, p, e, f))
+            if q < d: nx.append((q, d, e, f))
+            if m > e: nx.append((max(c, p), min(d, q), e, m))
+            if n < f: nx.append((max(c, p), min(d, q), n, f))
+        out = nx
+    return out
+
+
+def beam(B, a, b, w, h, c):
+    """A straight piece of timber from a to b."""
+    d = [b[i] - a[i] for i in range(3)]; L = math.sqrt(sum(v * v for v in d)); d = [v / L for v in d]
+    s = (d[1], -d[0], 0); l = math.hypot(*s[:2]); s = (1, 0, 0) if l < .05 or abs(d[0]) < .02 else (s[0] / l, s[1] / l, 0)
+    n = (s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0])
+    P = [[tuple(e[i] + s[i] * p * w / 2 + n[i] * q * h / 2 for i in range(3)) for (p, q) in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for e in (a, b)]
+    for i in range(4):
+        j = (i + 1) % 4; B.face([P[0][i], P[0][j], P[1][j], P[1][i]], c)
+    B.face(P[0][::-1], c); B.face(P[1], c)
+
+
+def tyre(B, x, y, z, r, t, n=12):
+    c = '#26231f'; ring = lambda rr, h: [(x + rr * math.cos(6.2832 * i / n), y + rr * math.sin(6.2832 * i / n), z + h + rr * math.sin(6.2832 * i / n) * t) for i in range(n)]
+    A, C, D_, E_ = ring(r, 0), ring(r, .13), ring(r * .58, .13), ring(r * .58, 0)
+    for i in range(n):
+        j = (i + 1) % n; B.face([A[i], A[j], C[j], C[i]], c); B.face([C[i], C[j], D_[j], D_[i]], shade(c, 1.25)); B.face([D_[i], D_[j], E_[j], E_[i]], c)
+
+
+def sheet_roof(B, X0, X1, Y0, Y1, cy, ze, t, cols, R):
+    """Two slopes of corrugated sheets, two courses each, every sheet its own age, with timber along the edges and a ridge cap."""
+    hy = (Y1 - Y0) / 2; H = ze + hy * t; n = max(4, round((X1 - X0) / .84))
+    for sg, ye in ((1, Y0), (-1, Y1)):
+        at = lambda k, o: (ye + (cy - ye) * k, ze + (H - ze) * k + o)
+        for i in range(n):
+            a, b = X0 + (X1 - X0) * i / n - (.03 if i else 0), X0 + (X1 - X0) * (i + 1) / n; ks = .5 + (R() - .5) * .14; o = .012 * (i % 2)
+            for (k0, k1, oo) in ((-.012 - R() * .012, ks + .04, o), (ks, 1.0, o + .022)):
+                c = cols[int(R() * len(cols))]; (ya, za), (yb, zb) = at(k0, oo), at(k1, oo)
+                B.mat = SHEET; B.face([(a, ya, za), (b, ya, za), (b, yb, zb), (a, yb, zb)][::sg], c)
+        B.mat = TIMBER; e = ye + sg * .03
+        B.box(X0 + .02, X1 - .02, e - .02, e + .02, ze - .15, ze - .015, '#7a5532')
+        for x in (X0 - .012, X1 + .012):                                         # barge boards
+            for (o, q) in ((-.018, 1), (.018, -1)):
+                B.face([(x + o, ye, ze - .17), (x + o, cy, H - .17), (x + o, cy, H - .012), (x + o, ye, ze - .012)][::q], '#80593a')
+        B.mat = SHEETH; B.face([(X0, cy - sg * .2, H - .2 * t + .05), (X1, cy - sg * .2, H - .2 * t + .05), (X1, cy, H + .06), (X0, cy, H + .06)][::sg], cols[1])
+
+
+def plank_door(w, u, z, wd, h, c, frame='#7a5532'):
+    """A door of upright planks held by ledges and a brace, in its frame."""
+    B = w.B; a, b = u - wd / 2, u + wd / 2; n = 5 if B.detail else 1
+    B.mat = 1.0; w.box(a, b, z, z + h, 0, .02, '#17110c'); B.mat = TIMBERV
+    for i in range(n):
+        g = .005 if n > 1 else 0; w.box(a + wd * i / n + g, a + wd * (i + 1) / n - g, z + .03, z + h, .02, .05, shade(c, (1, .9, 1.08, .95, 1.03)[i]))
+    for (p, q) in ((a - .1, a), (b, b + .1)):
+        w.box(p, q, z, z + h + .1, .02, .1, frame)
+    B.mat = TIMBER; w.box(a - .14, b + .14, z + h, z + h + .11, .02, .115, frame)
+    if B.detail:
+        for k in (.12, .5, .86):
+            w.box(a + .04, b - .04, z + h * k, z + h * k + .11, .05, .075, shade(c, .82))
+        for (k0, k1) in ((.18, .5), (.56, .86)):
+            p = [wpt(w, a + .06, z + h * k0, .07), wpt(w, a + .18, z + h * k0, .07), wpt(w, b - .06, z + h * k1, .07), wpt(w, b - .18, z + h * k1, .07)]; B.face(p, shade(c, .8))
+        B.mat = 1.0; w.box(b - .13, b - .07, z + h * .47, z + h * .47 + .16, .075, .1, '#2c2926')
+        for k in (.16, .9):
+            w.box(a - .02, a + .2, z + h * k, z + h * k + .035, .076, .086, '#2c2926')
+
+
+def shutter_window(w, u, z, wd, h, frame, leaf, open_=True, cloth=None):
+    B = w.B; a, b = u - wd / 2, u + wd / 2
+    B.mat = 1.0; w.box(a, b, z, z + h, 0, .012, '#12100e')
+    if cloth and B.detail:                                                      # a curtain, pulled to one side
+        for i in range(5):
+            w.box(a + .02 + i * .075, a + .095 + i * .075, z + .04, z + h - .03, .013, .02 + .012 * (i % 2), shade(cloth, 1 if i % 2 else .8))
+    if B.detail and open_:
+        for i in (1, 2, 3):
+            w.box(a + wd * i / 4 - .012, a + wd * i / 4 + .012, z, z + h, .03, .05, '#2c2926')
+    B.mat = TIMBERV
+    for (p, q) in ((a - .08, a), (b, b + .08)):
+        w.box(p, q, z - .02, z + h + .02, .02, .09, frame)
+    B.mat = TIMBER; w.box(a - .12, b + .12, z + h, z + h + .09, .02, .1, frame); w.box(a - .14, b + .14, z - .09, z, .02, .14, frame)
+    for sg, e in ((-1, a), (1, b)):
+        l = wd / 2 - .01
+        if open_:                                                               # leaves swung right back, standing a little off the wall
+            p, q = e + sg * .06, e + sg * (.06 + l * .97); o0, o1 = .1, .2
+            pts = [wpt(w, p, z, o0), wpt(w, q, z, o1), wpt(w, q, z + h, o1), wpt(w, p, z + h, o0)]; B.mat = TIMBERV; B.face(pts if sg > 0 else [pts[1], pts[0], pts[3], pts[2]], leaf)
+            if B.detail:
+                B.mat = TIMBER
+                for k in (.12, .78):
+                    pt = lambda v, zz: wpt(w, p + (q - p) * v, zz, o0 + (o1 - o0) * v + .016)
+                    pp = [pt(.05, z + h * k), pt(.95, z + h * k), pt(.95, z + h * k + .09), pt(.05, z + h * k + .09)]; B.face(pp if sg > 0 else [pp[1], pp[0], pp[3], pp[2]], shade(leaf, .78))
+        else:
+            m = u + sg * .005; p, q = sorted((m, u + sg * l)); B.mat = TIMBERV; w.box(p, q, z + .01, z + h - .01, .03, .055, leaf)
+            if B.detail:
+                B.mat = TIMBER
+                for k in (.12, .78):
+                    w.box(p + .03, q - .03, z + h * k, z + h * k + .09, .055, .07, shade(leaf, .78))
+
+
 def zinc_house(detail):
-    """A zinc 'batcher': walls and roof of rusty corrugated sheets, a wooden door, a shuttered opening."""
-    B = Builder(detail)
-    W, D, E = 6.4, 5.2, 2.6
+    """A zinc 'batcher': sheets of corrugated iron nailed on a timber frame, each sheet its own age, patches, a plank door
+    under a small awning, a flap window held open with a stick, stones and a tyre keeping the roof down."""
+    B = Builder(detail); R = _rnd(11); B.lim = (3.58, 2.98, 9)
+    W, D, E, F = 6.4, 5.2, 2.6, .15
     x0, x1, y0, y1 = -W / 2, W / 2, -D / 2, D / 2
-    B.box(x0 - .3, x1 + .3, y0 - .9, y1 + .3, 0, .15, '#7d776e', bottom=True)
-    corrugated_walls(B, x0, x1, y0, y1, .15, E, ZINC)
+    B.box(x0 - .3, x1 + .3, y0 - .9, y1 + .3, 0, F, '#8d867b', bottom=True)
+    ov, t = .35, math.tan(math.radians(16)); Y0, Y1 = y0 - ov, y1 + ov
+    top = lambda y: E + (min(y, -y) + D / 2 + ov) * t - .03                    # the roof's underside over y
+    B.mat = 1.0
+    B.box(x0, x1, y0, y1, F, E + ov * t - .06, '#2a2622')
+    openF = [(-1.68, -.67, F, 2.16), (.72, 1.68, 1.0, 1.86)]; openR = [(-.42, .42, 1.05, 1.8)]
+    for side, op in (('F', openF), ('B', []), ('L', []), ('R', openR)):
+        w = Wall(B, side, x0, x1, y0, y1); a, b = (x0, x1) if side in 'FB' else (y0, y1)
+        if side in 'LR':                                                       # the triangle behind the sheets
+            B.face([wpt(w, a, F, 0), wpt(w, b, F, 0), wpt(w, b, top(b), 0), wpt(w, 0, top(0), 0), wpt(w, a, top(a), 0)], '#2a2622')
+        u, k = a, 0
+        while u < b - .05:
+            u2 = min(b, u + .8); u2 = b if b - u2 < .3 else u2; c = ZINC2[int(R() * len(ZINC2))]; c2 = ZINC2[int(R() * len(ZINC2))]; mid = 1.55 + R() * .5
+            for (za, zb, cc, o) in ((F + .02 + R() * .05, mid + .1, c, .022 + .014 * (k % 2)), (mid, 9, c2, .034 + .014 * (k % 2))):
+                for (p, q, m, n) in _cut(u - .03, u2 + .03, za, zb, op):
+                    p, q = max(p, a - .02), min(q, b + .02)
+                    if q - p < .02:
+                        continue
+                    lim = (lambda v: top(v)) if side in 'LR' else (lambda v: E + ov * t - .03)
+                    sk = (R() - .5) * .02
+                    if n > 5 and side in 'LR' and p < 0 < q:
+                        B.mat = SHEET; B.face([wpt(w, p, m, o), wpt(w, q, m, o), wpt(w, q, lim(q), o), wpt(w, 0, lim(0), o), wpt(w, p, lim(p), o)], cc)
+                    else:
+                        B.mat = SHEET; B.face([wpt(w, p, m, o), wpt(w, q, m + sk, o), wpt(w, q, min(n, lim(q)), o), wpt(w, p, min(n, lim(p)), o)], cc)
+            u, k = u2, k + 1
+        if detail:                                                              # old sheets turned on their side to close a hole
+            for (u, z, l, h, c) in {'F': [(2.45, .75, 1.1, .5, '#7f553d')], 'L': [(-.9, 1.1, 1.3, .62, '#b4babb'), (1.3, .5, .9, .5, '#7f553d')], 'B': [(-1.2, .8, 1.5, .62, '#7b929b'), (1.5, 1.5, .9, .5, '#8f6a50')], 'R': [(1.6, .7, 1.0, .6, '#93a08f')]}[side]:
+                B.mat = SHEETH; w.box(u - l / 2, u + l / 2, z, z + h, .05, .062, c); B.mat = 1.0
+                for (i, j) in ((-1, .06), (1, .06), (-1, h - .06), (1, h - .06)):
+                    w.box(u + i * (l / 2 - .06) - .016, u + i * (l / 2 - .06) + .016, z + j - .016, z + j + .016, .062, .072, '#3b3530')
+    B.mat = TIMBERV
     for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
-        B.box(x - .06, x + .06, y - .06, y + .06, .15, E, '#5a4632')
+        B.box(x - .075, x + .075, y - .075, y + .075, F, E + .02, '#8a653f')
     f = Wall(B, 'F', x0, x1, y0, y1)
-    f.box(-1.6, -.75, .15, 2.1, .03, .07, '#6a4a2c')                          # door
-    for (p, q) in ((-1.7, -1.6), (-.75, -.65)):
-        f.box(p, q, .15, 2.15, .03, .09, '#4a3420')
-    wood_window(f, 1.2, 1.0, .9, .8)
-    wood_window(Wall(B, 'R', x0, x1, y0, y1), 0, 1.0, .8, .7)
-    gable_roof(B, x0, x1, y0, y1, E, .35, 16, '#7b6250', '#86593b', fascia='#5a4632', gutter=False)
-    if detail:                                                              # patch sheets and stones holding the roof
-        B.box(-2.6, -1.0, y0 - .4, y0 + 1.2, E + .2, E + .26, '#9a9a95')
-        for (x, y) in ((-2, -1.5), (1.4, -.8), (-.4, 1.2), (2.2, 1.6)):
-            B.box(x - .12, x + .12, y - .1, y + .1, E + .25 + (abs(y) * .1), E + .45 + (abs(y) * .1), '#6d6a64')
-    B.box(-1.8, -.5, y0 - .9, y0 - .3, 0, .3, '#8a847a')                      # step
+    B.mat = TIMBER
+    f.box(x0 + .07, x1 - .07, E - .12, E - .02, .03, .1, '#8f6a43')
+    plank_door(f, -1.175, F, .86, 1.94, '#9a6b3d')
+    # the window: a hole with sticks in it and a sheet that opens upwards
+    B.mat = 1.0; f.box(.78, 1.62, 1.05, 1.8, 0, .03, '#12100e'); B.mat = TIMBER
+    for (p, q, m, n) in ((.7, .78, .97, 1.88), (1.62, 1.7, .97, 1.88), (.66, 1.74, .95, 1.04), (.7, 1.7, 1.8, 1.88)):
+        f.box(p, q, m, n, .02, .1, '#8a653f')
+    if detail:
+        for u in (1.0, 1.2, 1.4):
+            f.box(u - .02, u + .02, 1.04, 1.8, .03, .06, '#6d4d2e')
+        B.mat = SHEET
+        B.face([wpt(f, .72, 1.42, .55), wpt(f, 1.68, 1.42, .55), wpt(f, 1.68, 1.88, .09), wpt(f, .72, 1.88, .09)], '#a9b0b1')
+        B.mat = TIMBERV
+        for u in (.78, 1.62):
+            beam(B, wpt(f, u, 1.04, .08), wpt(f, u, 1.44, .52), .03, .03, '#8a653f')
+    r_ = Wall(B, 'R', x0, x1, y0, y1); B.mat = 1.0; r_.box(-.4, .4, 1.07, 1.78, 0, .03, '#12100e'); B.mat = TIMBER
+    for (p, q, m, n) in ((-.48, -.4, 1.0, 1.86), (.4, .48, 1.0, 1.86), (-.5, .5, .99, 1.07), (-.5, .5, 1.78, 1.86)):
+        r_.box(p, q, m, n, .02, .1, '#8a653f')
+    if detail:
+        r_.box(-.4, .02, 1.07, 1.78, .05, .08, '#9a6b3d')
+    sheet_roof(B, x0 - ov, x1 + ov, Y0, Y1, 0, E, t, ZINC2 + ['#7f553d', '#8f6a50'], R)
+    if detail:
+        B.mat = TIMBERV                                                         # the poles that carry the roof show at the eaves
+        for i in range(6):
+            x = x0 + .1 + (W - .2) * i / 5
+            for sg in (-1, 1):
+                ya, yb = sg * (D / 2 + ov - .04), sg * (D / 2 - .25)
+                beam(B, (x, ya, E + .04 * t - .07), (x, yb, E + (ov + .25) * t - .07), .06, .08, '#7d5a38')
+        # an awning over the door
+        B.mat = SHEET; B.face([(-2.15, -3.46, 2.2), (-.2, -3.46, 2.24), (-.2, y0 - .02, 2.5), (-2.15, y0 - .02, 2.5)], '#8f6a50')
+        B.mat = TIMBERV
+        for x in (-2.08, -.28):
+            beam(B, (x, -3.4, F), (x + .02, -3.4, 2.2), .07, .07, '#8a653f')
+        B.mat = TIMBER; B.box(-2.18, -.18, -3.44, -3.37, 2.12, 2.19, '#8a653f')
+        B.mat = 1.0                                                             # stones and a tyre on the roof
+        for (x, y) in ((-2.3, -1.5), (1.5, -.9), (-.5, 1.2), (2.4, 1.7), (.3, -2.2)):
+            z = E + (D / 2 + ov - abs(y)) * t; B.box(x - .13, x + .13, y - .1, y + .1, z - .03, z + .15, '#77736c'); B.box(x - .08, x + .1, y - .07, y + .08, z + .15, z + .2, '#837f77')
+        tyre(B, 2.35, -1.35, E + (D / 2 + ov - 1.35) * t + .06, .32, t)
+        B.mat = TIMBER                                                          # a bench by the wall, a yellow can and a basin
+        B.box(1.95, 3.05, y0 - .5, y0 - .2, .55, .6, '#a27a4d')
+        for x in (2.05, 2.9):
+            B.box(x, x + .06, y0 - .46, y0 - .24, F, .55, '#8a653f')
+        B.mat = 1.0; B.box(.05, .33, y0 - .3, y0 - .1, F, .56, '#d9a514'); B.box(.12, .26, y0 - .23, y0 - .17, .56, .63, '#b98a0e')
+    B.mat = 1.0; B.box(-1.8, -.5, y0 - .9, y0 - .45, 0, .3 if not detail else .2, '#9a948a')
     return B.finish('ns_zinc' + ('' if detail else '_lod1'))
 
 
-PLANKS = ['#8a6a4a', '#7a5c3e', '#94775a', '#6f5539', '#87705a']
-
-
-def wood_house(detail):
-    """A plank house on short block piers: timber boards, a verandah on posts, zinc roof, shutters."""
-    B = Builder(detail)
+def wood_house(detail, style=0):
+    """A plank house on timber stumps: lapped boards on every side right up into the gables, a boarded verandah with posts,
+    braces and a balustrade, a ledged door, shutters, rafters under a roof of corrugated sheets.
+    style 0 lapped boards, 1 upright boards with battens, 2 lapped boards in old blue paint."""
+    B = Builder(detail); R = _rnd(5 + style); B.lim = (4.23, 3.53, 9)
     W, D, F, E = 7.6, 6.2, .5, 3.0
     x0, x1, y0, y1 = -W / 2, W / 2, -D / 2, D / 2
-    for x in (x0 + .2, 0, x1 - .2):                                         # block piers
-        for y in (y0 - 1.4, y0 + .2, 0, y1 - .2):
-            B.box(x - .2, x + .2, y - .2, y + .2, 0, F, '#8e8a83')
-    B.box(x0 - .1, x1 + .1, y0 - 1.6, y1 + .1, F - .12, F, '#6e5236', bottom=True)   # floor deck
-    plank_walls(B, x0, x1, y0, y1, F, E, PLANKS)
+    v0, ov, t = y0 - 1.6, .4, math.tan(math.radians(18)); Y0, Y1 = v0 - ov, y1 + ov; cy = (Y0 + Y1) / 2; hy = (Y1 - Y0) / 2
+    top = lambda y: E + (hy - abs(y - cy)) * t - .05
+    BD = [['#a57a4c', '#986d42', '#ab8154', '#8d633a', '#9d7750', '#875f3a', '#a48a68'], ['#a98057', '#94694a', '#b8926a', '#8a6242', '#a58466'], ['#6f98a3', '#668d98', '#7ba4ad', '#5f848f', '#86a7a8', '#9b8d74']][style]
+    TR = '#7a5532' if style != 2 else '#e0d6c0'; PO = '#8a623b'
+    for x in (x0 + .15, -1.2, 1.2, x1 - .15):                                  # stumps on pads, and the beams they carry
+        for y in (v0 + .12, y0, 0, y1 - .12):
+            B.mat = 1.0; B.box(x - .19, x + .19, y - .19, y + .19, 0, .13, '#9a958b'); B.mat = TIMBERV; B.box(x - .09, x + .09, y - .09, y + .09, .13, F - .2, '#6e4c2c')
+    B.mat = TIMBER
+    for y in (v0 + .12, y0, y1 - .12):
+        B.box(x0, x1, y - .06, y + .06, F - .22, F - .07, '#7a5532')
+    B.mat = TIMBERD
+    if detail:                                                                  # the floor: boards running out to the street
+        x = x0 - .08
+        while x < x1 + .06:
+            x2 = min(x + .185, x1 + .08); B.box(x, x2 - .012, v0 - .04 - R() * .05, y0 + .02, F - .06, F + (R() - .5) * .008, ['#a88258', '#9a744a', '#b5906a', '#8f6a44'][int(R() * 4)]); x = x2
+        B.box(x0 - .05, x1 + .05, y0, y1 + .05, F - .06, F, '#8a653f')
+    else:
+        B.box(x0 - .08, x1 + .08, v0 - .06, y1 + .05, F - .06, F, '#a07a50')
+    B.mat = 1.0; B.box(x0, x1, y0, y1, F, E, '#241a12')
+    DH = 2.14; ws, wh = F + .893, .893
+    ops = {'F': [(-.64, .64, F, F + DH + .1)] + [(u - .52, u + .52, ws, ws + wh) for u in (-2.4, 2.35)]}
+    for q in 'LRB':
+        ops[q] = [(-.52, .52, ws, ws + wh)]
+    row = .1786
+    for side in 'FBLR':
+        w = Wall(B, side, x0, x1, y0, y1); a, b = {'F': (x0, x1), 'B': (-x1, -x0), 'L': (-y1, -y0), 'R': (y0, y1)}[side]
+        sgn = {'L': -1, 'R': 1}.get(side, 0); H = lambda u, s=side, g=sgn: top(u * g) if g else top(y0 if s == 'F' else y1)
+        apex = cy * sgn if sgn else None
+        poly = [wpt(w, a, F, 0), wpt(w, b, F, 0), wpt(w, b, H(b), 0)] + ([wpt(w, apex, H(apex), 0)] if sgn else []) + [wpt(w, a, H(a), 0)]
+        B.mat = 1.0; B.face(poly, '#241a12')
+        if style == 1:                                                          # upright boards, a batten over every joint
+            u = a
+            while u < b - .02:
+                u2 = min(b, u + (.24 if detail else .72)); c = BD[int(R() * len(BD))]
+                for (p, q, m, n) in _cut(u + .004, u2 - .004, F, 9, ops[side]):
+                    B.mat = TIMBERV
+                    pts = [wpt(w, p, m, .03), wpt(w, q, m, .03), wpt(w, q, min(n, H(q)), .03)] + ([wpt(w, apex, H(apex), .03)] if sgn and n > 5 and p < apex < q else []) + [wpt(w, p, min(n, H(p)), .03)]
+                    B.face(pts, c)
+                if detail:
+                    for (p, q, m, n) in _cut(u - .022, u + .022, F, 9, ops[side]):
+                        if q - p > .03:
+                            w.box(p, q, m, min(n, H(p), H(q)) - .01, .028, .055, shade(c, .86))
+                u = u2
+        else:
+            z = F
+            while z < 4.6:
+                z2 = z + row; lo = [a, b]
+                if sgn:                                                         # under the gable the rows get shorter
+                    def ends(zz):
+                        d = (zz - E + .05) / t
+                        return (a, b) if zz <= min(H(a), H(b)) else (max(a, apex - (hy - d)), min(b, apex + (hy - d)))
+                    if z + .03 >= H(apex):
+                        break
+                    e0, e1 = ends(z), ends(min(z2, H(apex) - .004))
+                else:
+                    if z > H(a) - .04:
+                        break
+                    e0 = e1 = (a, b)
+                zt = min(z2 + .012, H(apex) if sgn else H(a)); u = e0[0]
+                while u < e0[1] - .02:
+                    u2 = e0[1] if not detail else min(e0[1], u + 1.5 + R() * 1.7); u2 = e0[1] if e0[1] - u2 < .5 else u2; c = BD[int(R() * len(BD))]
+                    for (p, q, m, n) in _cut(u, u2, z + .001, z2 - .001, ops[side]):
+                        g = .004 if detail else 0; p, q = p + (g if p > a + .01 else -.045), q - (g if q < b - .01 else -.045)
+                        pt, qt = max(p, e1[0]) if sgn else p, min(q, e1[1]) if sgn else q; j = (R() - .5) * .008 if detail else 0
+                        B.mat = TIMBER; o0, o1 = .046, .014
+                        B.face([wpt(w, p, z + j, o0), wpt(w, q, z - j, o0), wpt(w, qt, zt, o1), wpt(w, pt, zt, o1)], c)
+                        if detail:
+                            B.face([wpt(w, p, z + j, .0), wpt(w, q, z - j, .0), wpt(w, q, z - j, o0), wpt(w, p, z + j, o0)], shade(c, .5))
+                    u = u2
+                z = z2
+        # corner boards and the head board
+        B.mat = TIMBERV; w.box(a - .05, a + .08, F - .03, H(a) - .02, .04, .066, TR); w.box(b - .08, b + .05, F - .03, H(b) - .02, .04, .066, TR)
+    for side, us in (('F', (-2.4, 2.35)), ('L', (0,)), ('R', (0,)), ('B', (0,))):
+        w = Wall(B, side, x0, x1, y0, y1)
+        for i, u in enumerate(us):
+            shutter_window(w, u, ws, .9, wh, TR, ['#8f6238', '#8f6238', '#c9b48c'][style], open_=(side == 'F' or side == 'R'), cloth=['#a03a2c', '#2f6a78'][i % 2] if side == 'F' else None)
     f = Wall(B, 'F', x0, x1, y0, y1)
-    f.box(-.5, .45, F, F + 2.05, .03, .07, '#5a3d24')
-    for (p, q) in ((-.6, -.5), (.45, .55)):
-        f.box(p, q, F, F + 2.12, .03, .1, '#3f2b19')
-    for u in (-2.4, 2.3):
-        wood_window(f, u, F + 1.0, 1.0, .9)
-    for s_ in 'LRB':
-        wood_window(Wall(B, s_, x0, x1, y0, y1), 0, F + 1.0, 1.0, .9)
-    for x in (x0 + .1, -1.0, 1.0, x1 - .1):                                 # verandah posts and rail
-        B.box(x - .07, x + .07, y0 - 1.55, y0 - 1.41, F, E, '#5a4028')
+    plank_door(f, 0, F, 1.0, DH - .04, '#9c6a3a' if style != 2 else '#c9b48c', TR)
+    # the verandah
+    xs = (x0 + .1, -1.0, 1.0, x1 - .1); yp = v0 + .1
+    B.mat = TIMBERV
+    for x in xs:
+        B.box(x - .065, x + .065, yp - .065, yp + .065, F - .06, E + (yp - Y0) * t - .1, PO)
+        if detail:
+            for sg in (-1, 1):
+                if x0 + .3 < x + sg * .45 < x1 - .3 or (x < 0) == (sg > 0):
+                    beam(B, (x, yp, E - .42), (x + sg * .42, yp, E + .02), .05, .06, PO)
+    B.mat = TIMBER; zb = E + (yp - Y0) * t - .12
+    B.box(x0 - .1, x1 + .1, yp - .05, yp + .05, zb - .13, zb, PO)
+    for (a, b) in ((xs[0], xs[1]), (xs[2], xs[3])):
+        B.mat = TIMBER; B.box(a, b, yp - .05, yp + .05, F + .9, F + .97, TR); B.box(a, b, yp - .03, yp + .03, F + .14, F + .2, TR)
+        if detail:
+            n = int((b - a) / .17); B.mat = TIMBERV
+            for i in range(1, n):
+                x = a + (b - a) * i / n; B.box(x - .032, x + .032, yp - .014, yp + .014, F + .2, F + .9, BD[i % len(BD)] if style != 2 else '#d5cbb4')
+    for x in (xs[0], xs[3]):                                                    # its two ends
+        B.mat = TIMBERD; B.box(x - .04, x + .04, yp, y0, F + .9, F + .97, TR); B.box(x - .03, x + .03, yp, y0, F + .14, F + .2, TR)
+        if detail:
+            B.mat = TIMBERV
+            for i in range(1, 9):
+                y = yp + (y0 - yp) * i / 9; B.box(x - .014, x + .014, y - .032, y + .032, F + .2, F + .9, BD[i % len(BD)] if style != 2 else '#d5cbb4')
+    sheet_roof(B, x0 - ov, x1 + ov, Y0, Y1, cy, E, t, ['#8f8a82', '#9a9a95', '#7d6655', '#8c5a3e', '#a19c93', '#80604a'], R)
     if detail:
-        for (a, b) in ((x0 + .1, -1.0), (1.0, x1 - .1)):
-            B.box(a, b, y0 - 1.56, y0 - 1.48, F + .9, F + .98, '#6a4a2e')
-            B.box(a, b, y0 - 1.56, y0 - 1.48, F + .45, F + .52, '#6a4a2e')
-    gable_roof(B, x0, x1, y0 - 1.6, y1, E, .4, 18, '#8a7a6a', '#7a5c3e', fascia='#5a4028', gutter=False)
-    steps(B, -.7, .7, y0 - 1.6, F, 2, .3)
+        B.mat = TIMBERV
+        for i in range(8):                                                      # rafters
+            x = x0 + .05 + (W - .1) * i / 7
+            beam(B, (x, Y0 + .05, E + .05 * t - .09), (x, y0 + .05, E + (y0 + .05 - Y0) * t - .09), .055, .1, '#7a5532')
+            beam(B, (x, Y1 - .05, E + .05 * t - .09), (x, y1 - .05, E + (Y1 - y1 + .05) * t - .09), .055, .1, '#7a5532')
+        B.mat = TIMBER                                                          # a bench on the verandah
+        B.box(1.5, 2.95, y0 - .5, y0 - .18, F + .42, F + .47, '#b08a5c')
+        for x in (1.6, 2.78):
+            B.box(x, x + .06, y0 - .46, y0 - .22, F, F + .42, '#8a623b')
+    B.mat = TIMBER                                                              # two plank steps between stringers
+    for (ya, yb, z) in ((v0 - .02, v0 - .32, F - .17), (v0 - .3, v0 - .6, F - .34)):
+        B.box(-.72, .72, yb, ya, z - .05, z, '#a88258')
+    B.mat = TIMBERV
+    for x in (-.72, .66):
+        beam(B, (x + .03, v0 - .56, .04), (x + .03, v0 + .02, F - .14), .05, .16, '#7a5532')
     return B.finish('ns_wood' + ('' if detail else '_lod1'))
+
+
+PLANKS = ['#8a6a4a', '#7a5c3e', '#94775a', '#6f5539', '#87705a']
 
 
 def export(ob, path):
@@ -1320,9 +1609,18 @@ def bank(detail):
     x0, x1, y0, y1 = -W / 2, W / 2, -D / 2, D / 2
     slab(B, x0 - .4, x1 + .4, y0 - 2.6, y1 + .4, F)
     top = F + FH * 3
-    w = walls(B, x0, x1, y0, y1, F, top, '#d8d2c8', 0)
-    stone(w['F'], x0, x1, F, F + FH, '#b7ad9d')
+    w = walls(B, x0, x1, y0, y1, F, top, '#e6e2d9', 0)
+    stone(w['F'], x0, x1, F, F + FH, '#8d8578')
     glass_wall(w['F'], 0, F + .1, 8, 3.3, panes=4, frame='#202224', glass='#2a3a44')
+    f_ = w['F']                                                 # the way in: a lit lobby behind two glass doors in a pale frame, a porch, a mat
+    f_.box(-1.75, 1.75, F, F + 3.35, .06, .2, '#f6f4ee'); f_.box(-1.4, 1.4, F + .02, F + 2.6, .2, .215, '#ffe2a0')
+    for (a, b) in ((-1.4, -.02), (.02, 1.4)):
+        for (p, q, m, n) in ((a, a + .09, 0, 2.6), (b - .09, b, 0, 2.6), (a, b, 0, .16), (a, b, 2.5, 2.6), (a, b, 1.02, 1.1)):
+            f_.box(p, q, F + .02 + m, F + n, .215, .27, '#2d3236')
+    for u in (-.22, .22):
+        f_.box(u - .025, u + .025, F + .7, F + 1.7, .29, .34, '#e6e8e8')
+    f_.box(-1.75, 1.75, F + 2.7, F + 3.25, .2, .26, '#7a1e2b'); f_.box(-2.1, 2.1, F + 3.35, F + 3.5, 0, 1.5, '#f6f4ee')
+    B.box(-1.35, 1.35, y0 - 1.55, y0 - .4, F, F + .025, '#2f6b48')
     for f in (1, 2):
         glass_wall(w['F'], 0, F + FH * f + .3, W - 2, 3.0, panes=8, frame='#202224', glass='#2a3a44')
     for s_ in 'LR':
@@ -1332,7 +1630,9 @@ def bank(detail):
         column(B, x, y0 - 2.0, F, F + FH * 2, .5)
     B.box(x0, x1, y0 - 2.4, y0, F + FH * 2, F + FH * 2 + .6, '#e9e4dc', bottom=True)
     B.box(-6, 6, y0 - 2.45, y0 - 2.4, F + FH * 2 + .05, F + FH * 2 + .55, '#7a1e2b')   # logo band
-    flat_roof(B, x0, x1, y0, y1, top, 1.0, '#d8d2c8')
+    for x in [-8.6, -8.2, -7.8, 7.8, 8.2, 8.6]:                     # slim dark fins up both ends of the face
+        f_.box(x - .07, x + .07, F + FH, top, 0, .3, '#2a2e31')
+    flat_roof(B, x0, x1, y0, y1, top, 1.0, '#e6e2d9')
     return B.finish('ns_bank' + ('' if detail else '_lod1'))
 
 
