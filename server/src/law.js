@@ -35,6 +35,7 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
   function crime(C, n, why) {
     const s = st(C), t = now(); srvNow(C, t); s.srv = Math.min(LAW.max, s.srv + n); s.last = t; remember(C); refresh(C);
     if (s.duty && stars(C, t) > LAW.dutyMaxStars) { s.duty = false; ctx.badge(C.user.id); ok(C, 'Wanted officers cannot be on duty. You are off duty.'); me(C); }
+    if (ctx.ev && C.user) ctx.ev(C.user.id, 'crime', why, 0, stars(C, t));
     log('crime', C.user && C.user.name, why, stars(C, t));
   }
   function refresh(C) {   // the stars on your name, for everybody near you
@@ -68,7 +69,7 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
     const t = now(), s = st(C), uid = C.user.id, d = C.lawRec || (C.lawRec = recOf(uid));
     switch (m.a) {
       case 'info': return me(C);
-      case 'stars': { const n = Number.isInteger(m.n) ? Math.max(0, Math.min(LAW.max, m.n)) : 0; s.local = n; refresh(C); if (s.duty && stars(C, t) > LAW.dutyMaxStars) { s.duty = false; ctx.badge(uid); ok(C, 'Wanted officers cannot be on duty. You are off duty.'); me(C); } return; }
+      case 'stars': { const n = Number.isInteger(m.n) ? Math.max(0, Math.min(LAW.max, m.n)) : 0; s.local = n; refresh(C); if (ctx.wanted) ctx.wanted(C, stars(C, t)); if (s.duty && stars(C, t) > LAW.dutyMaxStars) { s.duty = false; ctx.badge(uid); ok(C, 'Wanted officers cannot be on duty. You are off duty.'); me(C); } return; }
       case 'surrender': if (stars(C, t) >= 1) { s.hands = t + LAW.surrender; ctx.send(C, { t: 'lawhands' }); } return;
       case 'join': {
         if (d.cop) return err(C, 'You are in the force already.');
@@ -110,6 +111,7 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
     save(A.user.id, d);
     if (reward > 0) ctx.give(A, reward, 'arrest ' + D.user.name);
     Object.assign(sD, { srv: 0, local: 0, last: 0, cuffT: 0, hands: 0 }); remember(D); refresh(D);
+    if (ctx.arrested) { ctx.arrested(D, A.user.name, n); ctx.ev(A.user.id, 'cuff', D.user.name, reward, n); }
     ctx.send(D, { t: 'arrested', by: A.user.name, n });
     ctx.send(A, { t: 'arrestok', i: Q.id, n: D.user.name, s: n, reward, rank: rankName(d.arrests), up: rankName(d.arrests) !== r0 });
     if (ctx.worked) ctx.worked(A);
@@ -144,6 +146,7 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
     } else ctx.give(K, o.n, 'settle from ' + W.user.name);
     ctx.send(W, { t: 'settled', by: K.user.name, amt: o.n, caught: caught ? 1 : 0 });
     if (!caught) ok(K, `${W.user.name} settled you with ₦${o.n.toLocaleString('en-NG')}. You never see am.`);
+    if (ctx.ev) { ctx.ev(W.user.id, 'settle', K.user.name, o.n, 0); ctx.ev(K.user.id, 'settleget', W.user.name, caught ? 0 : o.n, 0); }
     log('settle', W.user.name, '->', K.user.name, o.n, caught ? 'caught' : '');
     pushWanted();
   }
