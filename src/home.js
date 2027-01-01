@@ -472,7 +472,7 @@ body.homedm #touch,body.homedm #mmWrap,body.homedm #prompt,body.homedm #lookhint
     if (!hs.length) { A.toast('You need your own house first: the flat in Mushin, or a house in one of the estates.', 4); return; }
     A.openMenu(it.name, `Showroom price ${A.naira(it.price)}, no delivery fee (in the app: ${A.naira(appTotal(it))}). It go dey inside the house you pick, waiting for you to arrange, in about 5 minutes.`,
       hs.map(h => ({ name: h.name, sub: 'Put it inside this house', btn: `Buy · ${A.naira(it.price)}`, off: A.cash() < it.price,
-        act: () => { const r = order(id, h.id, 'shop'); if (r.ok) A.closeMenu(); } })));
+        act: () => { const r = order(id, h.id, 'shop'); if (r.ok) { A.closeMenu(); if (A.sold) A.sold(); } } })));
   }
 
   // ---------------------------------------------------------------- Tokunbo Market: second-hand furniture. You sell from your store (the lower the price, the
