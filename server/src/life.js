@@ -35,6 +35,7 @@ export function lifeOk(d, now = Date.now()) {
     job: typeof d.job === 'string' && /^[a-z_]{2,16}$/.test(d.job) ? d.job : '',   // the hustle you picked
     tk: num(d.tk, 0, 20) | 0, tkn: num(d.tkn, 0, 1e5) | 0,                       // how far along its tasks
     hk: num(d.hk, 0, 40) | 0,                              // pure water sachets in your bag
+    ...(d.sp ? { sp: num(d.sp, 0, 19) | 0, sb: num(d.sb, 0, 9) | 0, sl: LETID(d.sl) ? d.sl : '' } : {}),   // where you started (starts.js), your bed in a camp, the house of it: free until you rent or buy
     est,                                                  // houses bought in the estates
     estAll,                                               // whole estates bought
     estHome,                                              // the estate house you live in ('' = none)
@@ -55,6 +56,7 @@ export function lifeOk(d, now = Date.now()) {
     dy: num(d.dy, 0, 1e8) | 0, dd: num(d.dd, 0, 1e8) | 0, miss: num(d.miss, 0, 9) | 0, pen: num(d.pen, 0, 1e8) | 0,   // work days skipped in a row, the day of the pay cut   // the day of today's work target, the day it was done   // the day you last took free food (church/mosque), Mama's tips sent
     rel: relOk(d.rel, now), relNo: relNoOk(d.relNo), relHype: num(d.relHype, 0, 1e8) | 0,
     yh: yhOk(d.yh),
+    ...(/^[okx]$/.test(d.sv) ? { sv: d.sv } : {}), vd: num(d.vd, 0, 99) | 0,   // the vehicle you started with (o okada, k keke, x burnt) and its damage
     aso: num(d.aso, 0, 60) | 0, asoS: num(d.asoS, 0, 1e8) | 0, asoW: num(d.asoW, 0, 1e8) | 0,   // aso-ebi pieces in hand, sold this week, the week (Owambe)   // the yahoo story on the phone (the money side lives in yahoo.js): the heat, legit money, the desk   // your babe (or guy) in the game: who, how much love, a money request; who you broke up with today
   };
 }

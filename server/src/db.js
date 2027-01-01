@@ -77,6 +77,11 @@ const SCHEMA = [
      FROM users u JOIN before10 b ON b.uid = u.id;`,
   // sign in with the email
   `CREATE INDEX IF NOT EXISTS users_email ON users(email);`,
+  // a gift from Naija Streets: ₦1,000,000 for everybody who has an account, once (an account in this list has had its gift; told: they have seen the card)
+  `CREATE TABLE IF NOT EXISTS gift(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, n INTEGER NOT NULL, w INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0);
+   INSERT INTO ledger(uid, t, d, held, bal, k) SELECT id, CAST(strftime('%s','now') AS INTEGER) * 1000, 1000000, 0, cash + 1000000, 'gift' FROM users WHERE id NOT IN (SELECT uid FROM gift);
+   UPDATE users SET cash = cash + 1000000 WHERE id NOT IN (SELECT uid FROM gift);
+   INSERT INTO gift(uid, n) SELECT id, 1000000 FROM users WHERE id NOT IN (SELECT uid FROM gift);`,
 ];
 
 export function openDb(file) {
@@ -111,6 +116,7 @@ export function openDb(file) {
     reset: q('SELECT * FROM resets WHERE uid=?'),
     tryReset: q('UPDATE resets SET tries=tries+1 WHERE uid=?'),
     dropReset: q('DELETE FROM resets WHERE uid=?'),
+    giftAdd: q('INSERT OR IGNORE INTO gift(uid, n, w) VALUES(?, ?, 1)'), giftOf: q('SELECT n, w FROM gift WHERE uid=? AND told=0'), giftTold: q('UPDATE gift SET told=1 WHERE uid=?'),
     log: q('INSERT INTO ledger(uid,t,d,held,bal,k) VALUES(?,?,?,?,?,?)'),
     bizAll: q('SELECT b.*, u.name AS oname FROM biz b LEFT JOIN users u ON u.id=b.owner'),
     mkAll: q('SELECT * FROM market ORDER BY id'),
@@ -185,6 +191,9 @@ export function openDb(file) {
     lawGet: uid => S.lawGet.get(uid) || null,
     lawPut: (uid, data) => S.lawPut.run(uid, data),
     lostBiz: uid => { const r = S.lostOf.all(uid); if (r.length) S.lostTold.run(uid); return r.map(x => x.kind); },   // once
+    giftAdd: (uid, n) => S.giftAdd.run(uid, n),   // the welcome package of a new account
+    giftOf: uid => { const r = S.giftOf.get(uid); return r ? { n: r.n, w: r.w } : null; },   // until they have seen the card
+    giftTold: uid => S.giftTold.run(uid),
     lifeGet: uid => { const r = S.lifeGet.get(uid); if (!r) return null; try { return JSON.parse(r.data); } catch (e) { return null; } },
     lifePut: (uid, d) => S.lifePut.run(uid, JSON.stringify(d)),
     parkGet: id => S.parkGet.get(id) || null,
@@ -208,7 +217,7 @@ export function openDb(file) {
     deleteUser(uid) {
       db.exec('BEGIN');
       try {
-        for (const t of ['ledger', 'before6', 'mkback', 'park_m', 'law', 'life', 'rich', 'bank', 'sessions', 'resets']) db.prepare(`DELETE FROM ${t} WHERE uid=?`).run(uid);
+        for (const t of ['ledger', 'before6', 'mkback', 'park_m', 'law', 'life', 'rich', 'gift', 'bank', 'sessions', 'resets']) db.prepare(`DELETE FROM ${t} WHERE uid=?`).run(uid);
         db.prepare('DELETE FROM market WHERE seller=?').run(uid);
         db.prepare('DELETE FROM before7 WHERE owner=?').run(uid);
         db.prepare('UPDATE biz SET owner=NULL, name=NULL, till=0, bought=NULL WHERE owner=?').run(uid);

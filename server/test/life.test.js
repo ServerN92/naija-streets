@@ -12,7 +12,7 @@ test('the start-over: money to ₦1,000 for everybody, the old amount kept, a le
   let db = openDb(f);
   const a = db.addUser({ name: 'Rich', salt: Buffer.from('s'), hash: Buffer.from('h'), now: 1, cash: 900000 });
   const b = db.addUser({ name: 'Poor', salt: Buffer.from('s'), hash: Buffer.from('h'), now: 1, cash: 20 });
-  db.raw.exec('DROP TABLE life; DROP TABLE before6; DROP TABLE before7; DROP TABLE bank; DROP TABLE bank_tx; DROP TABLE admin_log; ALTER TABLE users DROP COLUMN ban_until; ALTER TABLE users DROP COLUMN ban_why; ALTER TABLE users DROP COLUMN frozen; DROP TABLE IF EXISTS rich; DROP TABLE before10; PRAGMA user_version=5;'); db.close();   // as the database was before this version
+  db.raw.exec('INSERT OR IGNORE INTO gift(uid, n) SELECT id, 0 FROM users'); db.raw.exec('DROP TABLE life; DROP TABLE before6; DROP TABLE before7; DROP TABLE bank; DROP TABLE bank_tx; DROP TABLE admin_log; ALTER TABLE users DROP COLUMN ban_until; ALTER TABLE users DROP COLUMN ban_why; ALTER TABLE users DROP COLUMN frozen; DROP TABLE IF EXISTS rich; DROP TABLE before10; PRAGMA user_version=5;'); db.close();   // as the database was before this version
   db = openDb(f);
   assert.equal(db.userById(a).cash, 10000); assert.equal(db.userById(b).cash, 10000);
   assert.equal(db.raw.prepare('SELECT cash FROM before6 WHERE uid=?').get(a).cash, 900000);
@@ -29,7 +29,7 @@ test('the start-over takes back the businesses (v7): back on sale, kept in befor
   db.bizPut({ id: 'buka1', kind: 'buka', owner: a, name: "Owner's Buka", d: { x: 1 }, till: 5000, bought: 7 });
   db.bizPut({ id: 'pos1', kind: 'pos', owner: a, name: 'Owner POS', d: { y: 2 }, till: 300, bought: 8 });
   db.bizPut({ id: 'cut1', kind: 'barber', owner: null, name: null, d: {}, till: 0, bought: null });
-  db.raw.exec('DROP TABLE before7; DROP TABLE bank; DROP TABLE bank_tx; DROP TABLE admin_log; ALTER TABLE users DROP COLUMN ban_until; ALTER TABLE users DROP COLUMN ban_why; ALTER TABLE users DROP COLUMN frozen; DROP TABLE IF EXISTS rich; DROP TABLE before10; PRAGMA user_version=6;'); db.close();   // as the database was before this version
+  db.raw.exec('INSERT OR IGNORE INTO gift(uid, n) SELECT id, 0 FROM users'); db.raw.exec('DROP TABLE before7; DROP TABLE bank; DROP TABLE bank_tx; DROP TABLE admin_log; ALTER TABLE users DROP COLUMN ban_until; ALTER TABLE users DROP COLUMN ban_why; ALTER TABLE users DROP COLUMN frozen; DROP TABLE IF EXISTS rich; DROP TABLE before10; PRAGMA user_version=6;'); db.close();   // as the database was before this version
   db = openDb(f);
   for (const r of db.bizAll()) { assert.equal(r.owner, null); assert.equal(r.till, 0); }
   const k = db.raw.prepare('SELECT id, kind, owner, till FROM before7 ORDER BY id').all().map(r => ({ ...r }));
@@ -47,6 +47,7 @@ test('a life record is cleaned: unknown homes, bad clothes, numbers out of range
 
 test('estate houses in the life record: good ids kept, bad ones dropped, home only where you own', () => {
   const L = lifeOk({ est: ['A07', 'A07', 'B27', 'E01', 'A28', 'A00', 5], estAll: ['C', 'Z', 'CC'], estHome: 'C14' });
+  { const v = lifeOk({ sv: 'k', vd: 63.7 }); assert.equal(v.sv, 'k'); assert.equal(v.vd, 63); assert.equal(lifeOk({ sv: 'zz' }).sv, undefined); assert.equal(lifeOk({ vd: 900 }).vd, 99); }   // the starter vehicle and its damage
   assert.deepEqual(L.est, ['A07', 'B27']); assert.deepEqual(L.estAll, ['C']); assert.equal(L.estHome, 'C14');
   assert.equal(lifeOk({ est: ['A07'], estHome: 'B01' }).estHome, '');
   assert.equal(lifeOk({ est: ['A07'], estHome: 'A07' }).estHome, 'A07');

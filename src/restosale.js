@@ -3,6 +3,7 @@
    The server (server/src/resto.js) decides who comes, what they want and what they pay; here they get a body, a way to their
    chair and a plate, and you get a tray in your hands. A cook and a waiter you hire do the same work for a share.
    A friend who visits sees the same room and the same people, sits at a free table, orders from the menu and pays when the plate comes. Nothing to download: bodies of the town, food of src/homelife.js. */
+import { DISH_PIC } from './food.js?v=1';
 import * as THREE from 'three';
 
 const COOK = ['ind_cooker', 'cooker', 'charcoal_grill'], TABLES = ['cafe_set', 'booth_set', 'dining_4', 'dining_6', 'kitchen_island'];
@@ -131,7 +132,7 @@ export function createRestoSale(A) {
     if (!guest()) return; if (!on()) return A.toast(`${host()} has not opened yet. Ask them to open.`, 3); if (my < 0 || !A.act()) return A.toast('Sit down at a free table first.', 2.6);
     A.openMenu('FOOD MENU', `${host()}'s restaurant · you pay when the food comes`, () => { const g = mine(); if (g) return [{ name: D(g.k), sub: g.st === 'eat' ? 'Enjoy your food' : S.wt ? 'The waiter will bring it' : `${host()} will bring it`, btn: g.st === 'eat' ? 'Eating' : 'Ordered', off: true, act() {} }];
       const L = S.menu.filter(([k]) => ready(k) > 0); if (!L.length) return [{ name: 'No food is ready yet', sub: S.pot ? `${D(S.pot)} is on the fire. Wait small.` : `Ask ${host()} to cook a pot`, btn: 'Wait', off: true, act() {} }];
-      return L.map(([k, p]) => ({ name: D(k), sub: `${ready(k)} plate${ready(k) > 1 ? 's' : ''} ready`, btn: `Order · ${A.naira(p)}`, off: A.cash() < p, act: () => { A.closeMenu(); A.ding(660); tell({ a: 'order', k, p }); } })); });
+      return L.map(([k, p]) => ({ food: DISH_PIC[k], stuff: 1, name: D(k), sub: `${ready(k)} plate${ready(k) > 1 ? 's' : ''} ready`, tag: A.naira(p), btns: [{ t: 'Order', off: A.cash() < p, act: () => { A.closeMenu(); A.ding(660); tell({ a: 'order', k, p }); } }] })); });
   }
   function guestTick(dt) {   // are you still on that chair?
     if (my < 0) return; const a = A.act(); myT += dt; if (a && a.s && a.s.rs === my) { if (!sat && myT > 1.1) { sat = true; if (on()) order(); } if (!a.use) { a.use = () => { if (!on() || mine()) return false; order(); return true; }; a.prompt = () => { const g = mine(); return a.rsEat ? `Eating… ${Math.min(100, Math.round(a.rsEat.t / a.rsEat.T * 100))}%` : g ? (g.st === 'eat' ? 'Stand up' : 'Your food is coming · press to stand up') : on() ? 'See the menu · walk to stand up' : 'Stand up'; }; } if (bill) { A.eat(bill.k, seats[my].pl, 13); bill = null; } }
@@ -231,10 +232,10 @@ export function createRestoSale(A) {
   }
   function cookMenu() {
     if (!S) return; if (!S.need.cook) return menu(); const ck = S.ck;
-    A.openMenu('COOK FOR CUSTOMERS', S.pot ? (ck ? `Your cook is making ${low(S.pot)}` : `The pot of ${low(S.pot)} is still on the fire`) : `One pot is ${S.plates} plates`, () => S.menu.map(([k, p, c]) => ({ name: D(k), sub: `${A.naira(p)} a plate · ${ready(k)} ready`, ...(S.pot ? { btn: S.pot === k ? (ck ? 'Cooking' : 'Finish it') : 'Wait', off: ck || S.pot !== k } : { btn: `Cook · ${A.naira(c)}`, off: A.cash() < c || (S.st[k] | 0) + S.plates > S.cap }), act: () => { A.closeMenu(); send({ a: 'cook', k }); if (ck) A.toast(`Your cook will make ${low(k)}.`, 2.2); } })));
+    A.openMenu('COOK FOR CUSTOMERS', S.pot ? (ck ? `Your cook is making ${low(S.pot)}` : `The pot of ${low(S.pot)} is still on the fire`) : `One pot is ${S.plates} plates`, () => S.menu.map(([k, p, c]) => ({ food: DISH_PIC[k], stuff: 1, name: D(k), sub: `${ready(k)} plates ready to sell`, tag: `${A.naira(p)} a plate`, btns: [{ ...(S.pot ? { t: S.pot === k ? (ck ? 'Cooking' : 'Finish it') : 'Wait', off: ck || S.pot !== k } : { t: `Cook · ${A.naira(c)}`, off: A.cash() < c || (S.st[k] | 0) + S.plates > S.cap }), act: () => { A.closeMenu(); send({ a: 'cook', k }); if (ck) A.toast(`Your cook will make ${low(k)}.`, 2.2); } }] })));
   }
   function workers() {
-    if (!S) return; const row = (k, what) => { const pc = Math.round(S.share[k] * 100); return S[k] ? { name: `Your ${STAFF[k]}`, sub: `${what} · takes ${pc}% of each plate`, btn: sure === k ? 'Sure? Press again' : 'Let go', act: () => { if (sure === k) { sure = ''; send({ a: 'fire', w: k }); } else { sure = k; A.redraw(); } } } : { name: `Hire a ${STAFF[k]}`, sub: `${what} · ${A.naira(S.hire[k])} once, then ${pc}% of each plate`, btn: `Hire · ${A.naira(S.hire[k])}`, off: A.cash() < S.hire[k], act: () => { sure = ''; send({ a: 'hire', w: k }); } }; };
+    if (!S) return; const row = (k, what) => { const pc = Math.round(S.share[k] * 100); const who = k === 'ck' ? ['Emeka', 'emeka', 4.8] : ['Femi', 'femi', 4.6], fc = { face: [A.face(who[1])], stars: who[2], name: `${who[0]}, your ${STAFF[k]}` }; return S[k] ? { ...fc, sub: `${what} · takes ${pc}% of each plate`, tag: 'Works for you', btns: [{ alt: 1, t: sure === k ? 'Sure? Press again' : 'Let go', act: () => { if (sure === k) { sure = ''; send({ a: 'fire', w: k }); } else { sure = k; A.redraw(); } } }] } : { ...fc, name: `${who[0]}, ${STAFF[k]}`, sub: `${what}. You pay once, then ${pc}% of each plate`, tag: A.naira(S.hire[k]), btns: [{ t: 'Hire', off: A.cash() < S.hire[k], act: () => { sure = ''; send({ a: 'hire', w: k }); } }] }; };
     sure = ''; A.openMenu('YOUR WORKERS', 'Serve people yourself for bigger tips', () => [row('ck', 'Cooks all the pots'), row('wt', 'Carries the food'),
       { name: `Sell while I am away: ${S.aw ? 'Yes' : 'No'}`, sub: !S.ck || !S.wt ? 'You need a cook and a waiter for this' : S.aw ? `Up to ${S.hours} hours after you leave, also when you are offline` : 'The restaurant closes when you leave', btn: 'Change', off: !S.ck || !S.wt, act: () => send({ a: 'away' }) },
       { name: 'Back', sub: '', btn: 'Back', act: menu }]);

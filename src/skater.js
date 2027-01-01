@@ -100,7 +100,7 @@ export function skMove(S, dt, inp) {
         S.pump = false; S.top = Math.min(cap, S.sp); S.restT = 2.5; S.push = { st: 'home', t: 0, dur: .3 }; }
       else if (p.st === 'swing' && p.t >= p.dur) {   // the foot comes down: it stays on that spot of the road
         if (inp.rest) S.plantSp = S.sp;
-        const pl = PLANT(k), [wx, wz] = toWorld(pl[0], pl[2]), dv = Math.max(0, cap - S.sp) * (inp.hard ? .34 : .28) / Math.sqrt(inp.rough || 1), tc = clamp(.62 * k / Math.max(S.sp, .8), .14, .38);
+        const pl = PLANT(k), [wx, wz] = toWorld(pl[0], pl[2]), dv = Math.max(0, cap - S.sp) * (inp.hard ? .34 : .28) * (inp.power || 1) / Math.sqrt(inp.rough || 1), tc = clamp(.62 * k / Math.max(S.sp, .8), .14, .38);
         Object.assign(p, { st: 'contact', t: 0, wx, wz, a: dv / tc, hard: inp.hard }); ev.plant = true; }
       if (p.st === 'contact') { const [bx] = toBoard(p.wx, p.wz); S.sp += p.a * dt; ev.kick = p.a * dt;
         if (bx < -.34 * k || p.t > .42) {   // the leg is stretched out behind: lift it, push again or step back on
@@ -131,6 +131,7 @@ export function skPose(B, S, dt, env) {
   const pivX = .225 * L; let al = 0;
   if (!S.air && S.crouch > 0 && S.crouch < .06) al = .42 * smoother(.06, 0, S.crouch);
   else if (S.air) { const t = S.popT; al = t < .22 ? .42 * (1 - smoother(0, .22, t)) : -.05 * smooth(.22, .32, t) * (1 - smooth(.42, .62, t)); }
+  const man = S.air ? 0 : env.man || 0, tuck = S.air ? 0 : env.tuck || 0; al += .42 * man;   // a manual: the nose up, rolling on the back wheels; a tuck: low and forward at speed
   const Rb = Rz(al), tb = [-pivX + pivX * Math.cos(al), pivX * Math.sin(al), 0];
   const trick = env.trick;   // a flip or a shove-it: the feet come off and the legs pull up over the board
   const deckH = env.deckAt || (() => deck), slopeAt = x => env.deckAt ? Math.atan((deckH(x + .02) - deckH(x - .02)) / .04) : 0;
@@ -165,7 +166,7 @@ export function skPose(B, S, dt, env) {
   let ankB, RfB, depth = 0, legBack = 0;
   const p = S.push, yawOf = R => Math.atan2(R[0][2], R[2][2]);
   if (p && p.st === 'contact') {   // planted: the foot stays on its spot of the road, the heel lifts as it trails behind
-    const [bx, bz] = toBoard(p.wx, p.wz), prog = clamp((.30 * k - bx) / (.64 * k), 0, 1); RfB = mm(Ry(Math.PI / 2), Rx(.45 * smooth(.5, 1, prog)));
+    const [bx0, bz0] = toBoard(p.wx, p.wz), bx = clamp(bx0, -.4 * k, .34 * k), bz = clamp(bz0, .1 * k, .36 * k), prog = clamp((.30 * k - bx) / (.64 * k), 0, 1); RfB = mm(Ry(Math.PI / 2), Rx(.45 * smooth(.5, 1, prog)));
     ankB = sub([bx, 0, bz], mv(RfB, ball)); depth = smooth(0, .7, prog); legBack = clamp((.05 * k - bx) / (.35 * k), -1, 1);
   } else if (p) {   // in the air: from where it was to the next spot on the road (or back onto the tail)
     const u = smoother(0, 1, p.t / p.dur), from = p.from || (p.from = st.lastB || { a: ankTail, R: RfTail });
@@ -182,16 +183,17 @@ export function skPose(B, S, dt, env) {
   let extT = ride;
   if (S.crouch > 0) extT = B.ankH + .63 * leg;
   else if (S.air) { const v0 = env.vy0 || 4.4, r = clamp(S.vy / v0, -1, 1); extT = B.ankH + (r > 0 ? lerp(.62, .92, r * r) : lerp(.62, .86, Math.sqrt(-r))) * leg; if (trick) extT = Math.min(extT, B.ankH + .6 * leg); extT = lerp(extT, B.ankH + .22 * leg, grab); }
+  if (!S.air && S.crouch <= 0) extT = lerp(extT, B.ankH + .6 * leg, Math.max(tuck, man * .5));
   if (st.ext == null) st.ext = ride;
   if (S.land > .24 && S.landV < 0) { st.extV = Math.min(st.extV, S.landV * .32); S.landV = 0; }   // touchdown: the legs give
   if (S.air && !st.popped) { st.extV += 2.2 * k; st.popped = true; } else if (!S.air) st.popped = false;   // the pop: the legs drive up
   { const w = S.crouch > 0 ? 22 : 15, z = .78, n = Math.max(1, Math.ceil(dts / .008)), h = dts / n; for (let i = 0; i < n; i++) { st.extV += (w * w * (extT - st.ext) - 2 * z * w * st.extV) * h; st.ext += st.extV * h; } }
   st.ext = clamp(st.ext, B.ankH + lerp(.5, .2, grab) * leg, B.ankH + .99 * leg);
-  const hipRide = [(xfF + xb) / 2, deck + st.ext, -.02 * k], hipPush = [(.06 - .04 * depth) * k, deck + B.ankH + (.79 - .07 * depth) * leg, .075 * k];
+  const hipRide = [(xfF + xb) / 2 - .13 * L * man, deck + st.ext, -.02 * k], hipPush = [(.06 - .04 * depth) * k, deck + B.ankH + (.79 - .07 * depth) * leg, .075 * k];
   let hipT = lerpv(hipPush, hipRide, sb);
   // ---- turns of the hips, chest and head
   const crouchW = S.crouch > 0 ? 1 : S.land > 0 ? .7 * S.land / .25 : 0;
-  const yawP = lerp(1.45, .12, sb), pitP = lerp(.26, .12, sb) + .18 * crouchW + .4 * grab, yawC = lerp(1.52, .40, sb) + .6 * st.lean * sb - .35 * grab, pitC = lerp(.36 + .12 * depth, .2, sb) + .3 * crouchW - (S.air ? .08 : 0) + .85 * grab;
+  const yawP = lerp(1.45, .12, sb), pitP = lerp(.26, .12, sb) + .18 * crouchW + .4 * grab, yawC = lerp(1.52, .40, sb) + .6 * st.lean * sb - .35 * grab, pitC = lerp(.36 + .12 * depth, .2, sb) + .3 * crouchW - (S.air ? .08 : 0) + .85 * grab + .42 * tuck;
   const yawH = lerp(1.57, 1.2, sb), pitH = lerp(.22, .12, sb) + .15 * crouchW;
   const Rp = partR(leanX, yawP, pitP), Rc = partR(leanX, yawC, pitC), Rh = partR(.35 * leanX, yawH, pitH);
   const pivot = [0, deck, 0];
@@ -212,7 +214,7 @@ export function skPose(B, S, dt, env) {
   if (S.air) aRaw[1] = -(env.grav || 11.5);   // in the air the upper body just falls; the legs tucking under it don't shake the arms
   for (let i = 0; i < 3; i++) st.acc[i] += (clamp(aRaw[i], -25, 25) - st.acc[i]) * Math.min(1, dts * 20);
   const ac = mtv(Rc, st.acc).map(v => clamp(v, -30, 30));
-  const airW = S.air ? smooth(0, .06, S.popT) : 0, landW = !S.air && S.land > 0 ? S.land / .25 : 0;
+  const airW = Math.max(S.air ? smooth(0, .06, S.popT) : 0, env.arms || 0), landW = !S.air && S.land > 0 ? S.land / .25 : 0;
   const mix = (c, g, w) => c.map((v, i) => lerp(v, g[i], w));
   let tL = [lerp(.20, .26 + .2 * carve, sb), lerp(.12 - .5 * legBack, .12, sb), lerp(.55, .5, sb)], tR = [lerp(.20, .2 + .16 * carve, sb), lerp(.12 + .5 * legBack, .04, sb), lerp(.55, .55, sb)];
   tL = mix(tL, [.22, -.45, .3], crouchK); tR = mix(tR, [.22, -.45, .3], crouchK);

@@ -42,7 +42,7 @@ export function createCrops(THREE, o = {}) {
     cell('silk', () => { for (let i = 0; i < 26; i++) { const a = (Math.random() - .5) * 1.1; g.strokeStyle = col(44 + Math.random() * 10, 55, 48 + Math.random() * 22); g.lineWidth = 2.1; g.beginPath(); g.moveTo(50 + a * 6, 100); g.quadraticCurveTo(50 + a * 18, 50, 50 + a * 82, 4 + Math.random() * 18); g.stroke(); } });
     cell('flower', () => { for (let i = 0; i < 5; i++) leaf(50, 50, i / 5 * TAU, 44, 13, oval, 52, 88, 56, 0); g.fillStyle = col(42, 90, 46); g.beginPath(); g.arc(50, 50, 9, 0, TAU); g.fill(); });
     cell('plain', () => { g.fillStyle = '#fff'; g.fillRect(0, 0, 100, 100); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(0,0,0,${Math.random() * .13})`; g.fillRect(Math.random() * 100, Math.random() * 100, 1 + Math.random() * 2, 3 + Math.random() * 12); } });
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; return t; })();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.generateMipmaps = true; t._once = 1; return t; })();
 
   // ---------------------------------------------------------------- building a plant
   // kinds: 0 stem or leaf, 1 fruit (greens, ripens, is picked), 2 flower (comes and goes), 3 stake (there from the start)

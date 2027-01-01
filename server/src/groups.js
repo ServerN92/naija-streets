@@ -14,18 +14,20 @@ export function createGroups({ db, now = () => Date.now(), log = () => {}, ctx }
     CREATE INDEX IF NOT EXISTS grp_mem_uid ON grp_mem(uid, st);
     CREATE TABLE IF NOT EXISTS grp_msg(id INTEGER PRIMARY KEY AUTOINCREMENT, g ${gref}, src ${ref}, m TEXT NOT NULL, t INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS grp_msg_g ON grp_msg(g, id);`);
+  if (!raw.prepare('PRAGMA table_info(grp_msg)').all().some(c => c.name === 'k')) raw.exec('ALTER TABLE grp_msg ADD COLUMN k INTEGER NOT NULL DEFAULT 0');   // k: 1 a live place (meet.js)
   // st: 0 asked, 1 in the group, 2 said no or left
   const q = s => raw.prepare(s), S = {
     get: q('SELECT * FROM grp WHERE id=?'), add: q('INSERT INTO grp(name,owner,age,t,last) VALUES(?,?,?,?,?)'), del: q('DELETE FROM grp WHERE id=?'), boss: q('UPDATE grp SET owner=? WHERE id=?'), used: q('UPDATE grp SET last=? WHERE id=?'),
     owned: q('SELECT COUNT(*) n FROM grp WHERE owner=?'), mine: q('SELECT g.*, m.start, m.read FROM grp_mem m JOIN grp g ON g.id=m.g WHERE m.uid=? AND m.st=1 ORDER BY g.last DESC'), asks: q('SELECT g.*, u.name AS boss FROM grp_mem m JOIN grp g ON g.id=m.g JOIN users u ON u.id=g.owner WHERE m.uid=? AND m.st=0 AND m.t>? ORDER BY m.t DESC'),
     memDel: q('DELETE FROM grp_mem WHERE g=? AND uid=?'), mem: q('SELECT * FROM grp_mem WHERE g=? AND uid=?'), mems: q('SELECT m.uid, m.st, m.t, u.name, u.banned FROM grp_mem m JOIN users u ON u.id=m.uid WHERE m.g=? AND m.st<2 ORDER BY m.st DESC, m.t, m.uid'),
     put: q('INSERT INTO grp_mem(g,uid,st,t,start,read) VALUES(?,?,?,?,?,?) ON CONFLICT(g,uid) DO UPDATE SET st=excluded.st, t=excluded.t, start=excluded.start, read=excluded.read'), read: q('UPDATE grp_mem SET read=? WHERE g=? AND uid=?'),
-    say: q('INSERT INTO grp_msg(g,src,m,t) VALUES(?,?,?,?)'), trim: q('DELETE FROM grp_msg WHERE g=? AND id NOT IN (SELECT id FROM grp_msg WHERE g=? ORDER BY id DESC LIMIT ?)'), top: q('SELECT COALESCE(MAX(id),0) n FROM grp_msg WHERE g=?'),
-    log: q('SELECT x.id, x.src, x.m, x.t, u.name FROM grp_msg x JOIN users u ON u.id=x.src WHERE x.g=? AND x.id>? ORDER BY x.id'),
+    say: q('INSERT INTO grp_msg(g,src,m,t,k) VALUES(?,?,?,?,?)'), trim: q('DELETE FROM grp_msg WHERE g=? AND id NOT IN (SELECT id FROM grp_msg WHERE g=? ORDER BY id DESC LIMIT ?)'), top: q('SELECT COALESCE(MAX(id),0) n FROM grp_msg WHERE g=?'),
+    log: q('SELECT x.id, x.src, x.m, x.t, x.k, u.name FROM grp_msg x JOIN users u ON u.id=x.src WHERE x.g=? AND x.id>? ORDER BY x.id'),
     both: q('SELECT x.m, x.t FROM grp_msg x JOIN grp_mem m ON m.g=x.g AND m.uid=? AND m.st=1 WHERE x.src=? AND x.id>m.start ORDER BY x.id DESC LIMIT 15'),
     msgOld: q('DELETE FROM grp_msg WHERE t<?'), old: q('DELETE FROM grp WHERE last<?'), askOld: q('DELETE FROM grp_mem WHERE st<>1 AND t<?'), empty: q('DELETE FROM grp WHERE NOT EXISTS(SELECT 1 FROM grp_mem m WHERE m.g=grp.id AND m.st=1)'), lost: q('SELECT g.id FROM grp g WHERE NOT EXISTS(SELECT 1 FROM grp_mem m WHERE m.g=g.id AND m.uid=g.owner AND m.st=1)'),
   };
   const online = uid => { const C = ctx.online.get(uid); return C && C.user ? C : null; };
+  const face = uid => { const c = ctx.face ? ctx.face(uid) : ''; return c ? { c } : {}; };
   const since = () => now() - GR.askDays * 864e5, live = m => m.st === 1 || m.t > since();
   const lines = (g, uid, from) => S.log.all(g, from).filter(x => x.src === uid || !ctx.blocked(uid, x.src));
   function push(C) {
@@ -36,9 +38,9 @@ export function createGroups({ db, now = () => Date.now(), log = () => {}, ctx }
   }
   function who(g, uid) {   // the people of a group, as `uid` sees it
     const L = S.mems.all(g.id).filter(live), B = L.find(m => m.uid === g.owner);
-    return { i: g.id, n: g.name, o: g.owner === uid ? 1 : 0, b: B ? B.name : '', mem: L.map(m => ({ n: m.name, on: m.st === 1 && online(m.uid) ? 1 : 0, w: m.st ? 0 : 1 })) };
+    return { i: g.id, n: g.name, o: g.owner === uid ? 1 : 0, b: B ? B.name : '', mem: L.map(m => ({ n: m.name, on: m.st === 1 && online(m.uid) ? 1 : 0, w: m.st ? 0 : 1, ...face(m.uid) })) };
   }
-  function info(C, g) { const uid = C.user.id, me = S.mem.get(g.id, uid); ctx.send(C, { t: 'grlog', ...who(g, uid), l: lines(g.id, uid, me.start).map(x => [x.src === uid ? '' : x.name, x.m, x.t]) }); }
+  function info(C, g) { const uid = C.user.id, me = S.mem.get(g.id, uid); ctx.send(C, { t: 'grlog', ...who(g, uid), l: lines(g.id, uid, me.start).map(x => [x.src === uid ? '' : x.name, x.m, x.t, x.k]) }); }
   const tell = (g, skip) => { g = S.get.get(g.id); if (!g) return; for (const m of S.mems.all(g.id)) if (m.uid !== skip) { const D = online(m.uid); if (!D) continue; push(D); if (m.st === 1) ctx.send(D, { t: 'grmem', ...who(g, m.uid) }); } };   // everybody's list is fresh again
   function out(g, uid) {   // they are out; the oldest member takes over, and an empty group goes
     S.put.run(g.id, uid, 2, now(), 0, 0); const L = S.mems.all(g.id).filter(m => m.st === 1); if (!L.length) return S.del.run(g.id); if (g.owner !== uid) return;
@@ -52,6 +54,13 @@ export function createGroups({ db, now = () => Date.now(), log = () => {}, ctx }
     const L = S.mems.all(g.id).filter(live); if (L.length >= GR.mem) return `The group is full (${GR.mem} people).`; if (S.asks.all(u.id, since()).length >= GR.ask) return `${u.name} is not taking group requests now.`;
     S.put.run(g.id, u.id, 0, now(), 0, 0); const D = online(u.id); if (D) { ctx.send(D, { t: 'grask', i: g.id, n: g.name, by: C.user.name }); push(D); } return '';
   }
+  const hears = (p, uid, g) => p.st === 1 && p.uid !== uid && !ctx.deaf(p.uid, uid) && ctx.age(p.uid) === g.age;
+  function put(C, g, x, k) {
+    const uid = C.user.id, t = now(), id = Number(S.say.run(g.id, uid, x, t, k).lastInsertRowid); S.trim.run(g.id, g.id, GR.keep); S.used.run(t, g.id); S.read.run(id, g.id, uid);
+    for (const p of S.mems.all(g.id)) { const D = p.st === 1 && online(p.uid); if (D && (p.uid === uid || hears(p, uid, g))) ctx.send(D, { t: 'grsay', i: g.id, n: C.user.name, me: p.uid === uid ? 1 : 0, m: x, at: t, ...(k ? { k } : {}), ...face(uid) }); }
+  }
+  // a live place (meet.js): the group by its number if `uid` may write there, and who sees it
+  const mineOf = (uid, i) => { const g = S.get.get(i), me = g && S.mem.get(g.id, uid); return me && me.st === 1 && !ctx.quiet(uid) && ctx.age(uid) === g.age ? g : null; };
   function handle(C, m) {
     const uid = C.user.id, bad = s => ctx.err(C, 'dm', s), ok = s => ctx.ok(C, 'dm', s), t = now(), quiet = () => ctx.quiet(uid) && (bad('You are on quiet. Change "Who can message me" first.'), true);
     if (m.a === 'list') return push(C);
@@ -72,9 +81,7 @@ export function createGroups({ db, now = () => Date.now(), log = () => {}, ctx }
     if (m.a === 'open') { S.read.run(S.top.get(g.id).n, g.id, uid); return info(C, g); }
     if (m.a === 'read') { S.read.run(S.top.get(g.id).n, g.id, uid); return; }
     if (m.a === 'say') {
-      if (quiet()) return; if (ctx.age(uid) !== g.age) return push(C); C.grSay = C.grSay || new Bucket(5, .7); if (!C.grSay.take()) return bad('Slow down small.'); const x = ctx.clean(m.m); if (!x) return;
-      const id = Number(S.say.run(g.id, uid, x, t).lastInsertRowid); S.trim.run(g.id, g.id, GR.keep); S.used.run(t, g.id); S.read.run(id, g.id, uid);
-      for (const p of S.mems.all(g.id)) { const D = p.st === 1 && online(p.uid); if (D && (p.uid === uid || (!ctx.deaf(p.uid, uid) && ctx.age(p.uid) === g.age))) ctx.send(D, { t: 'grsay', i: g.id, n: C.user.name, me: p.uid === uid ? 1 : 0, m: x, at: t }); } return;
+      if (quiet()) return; if (ctx.age(uid) !== g.age) return push(C); C.grSay = C.grSay || new Bucket(5, .7); if (!C.grSay.take()) return bad('Slow down small.'); const x = ctx.clean(m.m); if (x) put(C, g, x, 0); return;
     }
     if (m.a === 'out') { out(g, uid); push(C); tell(g, uid); return ok(`You left "${g.name}".`); }
     if (g.owner !== uid) return bad('Only the boss of the group can do that.');
@@ -83,6 +90,7 @@ export function createGroups({ db, now = () => Date.now(), log = () => {}, ctx }
     if (m.a === 'end') { const L = S.mems.all(g.id); S.del.run(g.id); log('group end', C.user.name, g.name); for (const p of L) { const D = online(p.uid); if (D) push(D); } return ok(`The group "${g.name}" is deleted.`); }
   }
   return {
+    nameOf: (uid, i) => { const g = mineOf(uid, i); return g ? g.name : ''; }, members: (uid, i) => { const g = mineOf(uid, i); return g ? S.mems.all(g.id).filter(p => hears(p, uid, g)).map(p => p.uid) : null; }, line: (C, i, x) => { const g = mineOf(C.user.id, i); if (g) put(C, g, x, 1); },
     handle, push, hello: push, said: (uid, who) => S.both.all(uid, who).reverse(),   // what `who` wrote in groups the two share (for a report)
     prune: () => { const t = now(); S.msgOld.run(t - GR.days * 864e5); S.old.run(t - GR.idle * 864e5); S.askOld.run(since()); S.empty.run(); for (const { id } of S.lost.all()) { const L = S.mems.all(id).filter(m => m.st === 1); if (L.length) S.boss.run(L[0].uid, id); } },   // (an account that was deleted leaves its groups to the others)
   };

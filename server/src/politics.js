@@ -42,8 +42,8 @@ export function createPolitics({ db, now = () => Date.now(), log = () => {}, ctx
   function tag(C) { if (!C.p || !C.user) return; const po = titleOf(C.user.id); if ((C.p.po || '') !== po) { C.p.po = po; C.p.lv++; C.p.ver++; } }
   const market = () => Math.trunc(get('market', 0)) || 0;
   const addMarket = n => { const v = Math.max(0, market() + Math.round(n)); put('market', v); return v; };
-  // 5% of every job payment: the market women's levy on pure water money, the Lagos purse for the rest (on top of the oga cut)
-  function tax(C, g, job) { const n = Math.round(g * POL.tax); if (n <= 0) return 0; if (job === 'water') addMarket(n); else addPurse(n); return n; }
+  // 5% of every job payment: the market women's levy on the food money, the Lagos purse for the rest (on top of the oga cut)
+  function tax(C, g, job) { const n = Math.round(g * POL.tax); if (n <= 0) return 0; if (job === 'resto' || job === 'water') addMarket(n); else addPurse(n); return n; }
   function cands(w, sid) { const R = weekRec(w), L = R.cands[sid] || []; const s = seatOf(sid); return [...s.npc.map((n, i) => ({ uid: -(i + 1), name: n, npc: true })), ...L]; }
   function state(C) {
     const t = now(), w = weekOf(t), R = weekRec(w), H = holders(), ph = phase(t), uid = C.user.id, f = frac(t);

@@ -78,7 +78,7 @@ const TIPS = [
   { id: 'drive', ic: 'car', ctx: 'play', when: s => s.veh && s.veh !== 'skate' && !s.ride && !s.pointing, t: s => s.veh === 'okada' ? 'Riding okada' : 'Driving',
     k: '[W] go, [S] slow down or reverse, [A] [D] turn. [E] to come down.',
     m: s => s.drv === 'joy' ? 'Drag the left side: up to go, down to slow, sideways to turn. {BRAKE} stops.' : s.drv === 'wheel' ? 'Hold {GAS} to go, {BRAKE} to stop or reverse. Turn the wheel with your thumb.' : 'Hold {GAS} to go, {BRAKE} to stop or reverse. The arrows turn.' },
-  { id: 'skate', ic: 'walk', ctx: 'play', when: s => s.veh === 'skate', atM: '#tSk2', t: 'Skateboard', k: '[W] pushes, [A] [D] turn, [Space] jumps. [J] [K] [L] do tricks.', m: s => s.drv === 'joy' ? 'Drag the left side to push. {OLLIE} jumps, {FLIP} and {SPIN} do tricks.' : 'Hold {PUSH} to go. {OLLIE} jumps, {FLIP} and {SPIN} do tricks.' },
+  { id: 'skate', ic: 'walk', ctx: 'play', when: s => s.veh === 'skate', atM: '#tSk4', t: 'Skateboard', k: '[W] pushes, [Shift] boosts, [Space] jumps. [J] [K] [L] [I] [O] do tricks. Hold [U] for a manual.', m: s => s.drv === 'joy' ? 'Drag the left side to push. {OLLIE} jumps, {TRICK} does tricks, {BOOST} makes you fly.' : 'Hold {PUSH} to go. {OLLIE} jumps, {TRICK} does tricks, {BOOST} makes you fly.' },
   { id: 'board', ic: 'walk', ctx: 'play', when: s => s.board && s.mode === 'walk', at: '#weap', atM: '#tPunch|#weap', t: 'Your skateboard', k: 'Press [E] or [J] to put it down and ride.', m: 'Tap {RIDE} to put it down and ride.' },
   { id: 'ride', ic: 'key', ctx: 'play', when: s => s.ride, t: 'Your ride', k: 'Relax, the driver knows the way. In a hurry? Press [Q].', m: 'Relax, the driver knows the way. In a hurry? Tap {Reach now}.' },
   { id: 'weapon', ic: 'fist', ctx: 'play', when: s => s.armed && s.mode === 'walk', at: '#weap', t: 'You have a weapon', k: '[1] to [6] changes it. Right mouse aims, click fires.', m: 'Tap here to change it. {GRAB} aims, {ATTACK} fires.' },
@@ -134,8 +134,9 @@ export function createGuide(api) {
     setT(cTag, esc(g.tag || '')); setT(cM, esc(g.m || '')); cM.hidden = !g.m; setT(cL, fmt(g.t)); setT(cI, G.okT > 0 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.700 4.700L19.500 7.400"/></svg>' : icon(g.ic || 'flag'));
     const p = g.of ? Math.min(1, g.n / g.of) : -1; cB.hidden = p < 0; if (p >= 0) cBi.style.width = Math.round(p * 100) + '%';
     setT(cGo, esc(g.btn || '')); cGo.hidden = !g.btn;
-    card.classList.toggle('hot', !!g.hot); card.classList.toggle('slim', G.gS > (g.stay || 9) && !G.force || !!g.quiet && G.gS > 4);
-    const mn = touch() && !g.hot && !G.les && G.okT <= 0 && !G.force && (g.quiet || g.btn) && !/^(dest|ride)$/.test(g.id) && G.gS > 5; if (card.classList.contains('mini') !== mn) { card.classList.toggle('mini', mn); G.plT = 0; } card.style.setProperty('--gp', p < 0 ? 0 : Math.round(p * 100));
+    // always a plain yes or no: a goal with no button gave `undefined` here, and classList.toggle(x, undefined) flips the card every time (it flickered 20 times a second on phones)
+    const mn = !!(touch() && !g.hot && !G.les && G.okT <= 0 && !G.force && (g.quiet || g.btn) && !/^(dest|ride)$/.test(g.id) && G.gS > 5), sl = !mn && !!(G.gS > (g.stay || 9) && !G.force || g.quiet && G.gS > 4);
+    card.classList.toggle('hot', !!g.hot); card.classList.toggle('slim', sl); if (card.classList.contains('mini') !== mn) { card.classList.toggle('mini', mn); G.plT = 0; } card.style.setProperty('--gp', p < 0 ? 0 : Math.round(p * 100));
   }
   // where it stands: between your money and the clock when there is room (a phone held sideways, a computer); else under your money
   let gtV = -1; const gt = v => { v = Math.round(v); if (v !== gtV) { gtV = v; document.body.style.setProperty('--gt', v + 'px'); } };
@@ -184,7 +185,7 @@ export function createGuide(api) {
   const sec = t => Math.max(6, Math.min(12, 2.5 + t.split(/\s+/).length * .42));
   function showTip(t, s) { G.cur = t; G.tipT = 0; const w = word(touch() ? t.m || t.k : t.k, s); G.dur = sec(w); tip.className = 'gd-tip gd-in'; tip.innerHTML = `<span class="gi">${icon(t.ic)}</span><div><b>${esc(word(t.t, s))}</b><p>${fmt(w)}</p></div><u style="animation-duration:${G.dur}s"></u>`; tip.hidden = false; seat(); }
   function endTip(done) { if (!G.cur) return; if (done) mark(G.cur.id); G.cur = null; tip.hidden = true; if (hand.hidden) ring.hidden = true; G.gap = 9; }
-  function showNews(n) { G.nw = n; G.tipT = 0; G.dur = 8; tip.className = 'gd-tip news'; tip.innerHTML = `<span class="gi">${icon('phone')}</span><div style="flex:1;min-width:0"><b>${esc(n.n)}</b><p>${esc(n.x)}</p></div>${n.btn ? `<span class="go">${esc(n.btn)}</span>` : ''}`; tip.hidden = false; seat(); }
+  function showNews(n) { G.nw = n; G.tipT = 0; G.dur = n.dur || 8; tip.className = 'gd-tip news'; tip.innerHTML = `<span class="gi">${n.svg || icon('phone')}</span><div style="flex:1;min-width:0"><b>${esc(n.n)}</b><p>${esc(n.x)}</p></div>${n.btn ? `<span class="go">${esc(n.btn)}</span>` : ''}`; tip.hidden = false; seat(); }
   function endNews() { G.nw = null; tip.hidden = true; G.gap = Math.max(G.gap, 4); }
   function seat() {   // near the thing it is about, else at the top, under the card and any message
     const W = innerWidth, H = innerHeight, w = tip.offsetWidth, h = tip.offsetHeight, t = G.cur, e = t && find(touch() ? t.atM || t.at : t.at), r = e && e.getBoundingClientRect(), to = document.getElementById('toast'), tr = to && !to.hidden ? to.getBoundingClientRect() : null, cr = card.hidden ? null : card.getBoundingClientRect();
@@ -233,5 +234,5 @@ export function createGuide(api) {
     if (cmd && cmd.startsWith('show:')) { const t = byId(cmd.slice(5)); if (t) { G.gap = 0; showTip(t, api.state()); } return t ? 1 : 0; }
     if (cmd === 'cur') return G.cur ? G.cur.id : 'none';
     return JSON.stringify({ card: card.hidden ? null : cL.textContent, tag: cTag.textContent, m: cM.textContent, slim: card.classList.contains('slim'), hand: hand.hidden ? null : G.pt && G.pt.k, tip: G.cur && G.cur.id, news: G.nw && G.nw.x, ctx: G.ctx, know: D.know, seen: Object.keys(D.seen) }); }
-  return { update, hit, news, test, show: () => { G.force = 12; G.gS = 0; }, reset, setOn, isOn: () => !D.off, busy: () => false };
+  return { update, hit, news, test, show: () => { G.force = 12; G.gS = 0; }, reset, setOn, isOn: () => !D.off, busy: () => false, ready: () => !!seen(RUN) && !G.nw && G.ctx === 'play' };
 }

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
-import { createBiz, BUKA } from '../src/biz.js';
+import { createBiz, BUKA, MAMA, SHIFT, RELIEF_SHARE, dayTime } from '../src/biz.js';
 import { gameHour } from '../src/clock.js';
 
 function setup(seed = 1) {
@@ -31,7 +31,7 @@ test('buy a buka, cook, sell to customers while the cook works, collect the till
   T.biz.handle(tunde, { a: 'buy', id: 'buka_1' }); assert.match(T.last('Tunde', 'err').m, /owns this buka/);
   T.biz.handle(tunde, { a: 'cook', id: 'buka_1', k: 'jollof', n: 10 }); assert.match(T.last('Tunde', 'err').m, /not your buka/);
   // closed: no food, no cook
-  assert.equal(T.biz.isOpen(T.biz.get('buka_1')), false);
+  assert.equal(T.biz.staffed(T.biz.get('buka_1')), false);
   T.biz.handle(ada, { a: 'cook', id: 'buka_1', k: 'jollof', n: 40 });
   assert.equal(ada.cash, 500000 - 40 * 7500 * BUKA.cost);
   T.biz.handle(ada, { a: 'cook', id: 'buka_1', k: 'eba', n: 500 });   // only 20 more fit in the pots (60)
@@ -181,4 +181,49 @@ test('taken back in the start over: the old owner is told once when they sign in
   const n = T.sent.filter(([w, o]) => w === 'Old' && o.t === 'bzlost').length; T.biz.hello(old);
   assert.equal(T.sent.filter(([w, o]) => w === 'Old' && o.t === 'bzlost').length, n);
   assert.equal(T.biz.get('buka_2').owner, null);
+});
+
+test('food joints nobody owns: open all day at the usual price, shut at night; the first to buy gets it; a relief cook when nobody is selling', () => {
+  const T = setup(), ada = T.mk('Ada', 2000000), tunde = T.mk('Tunde', 100000), b = T.biz.get('mama_1');
+  T.biz.hello(tunde); let p = T.last('Tunde', 'bz').s.find(x => x.id === 'mama_1'); assert.equal(p.open, 1); assert.equal(p.sale, MAMA.price); assert.deepEqual(p.m.rice, [1000, 1]);
+  T.biz.handle(tunde, { a: 'use', id: 'mama_1', k: 'rice' }); assert.equal(tunde.cash, 99000); assert.equal(T.last('Tunde', 'bzate').k, 'rice'); assert.equal(b.till, 0);
+  T.biz.tick(600); assert.equal(b.till, 0, 'nobody owns it: no till');
+  while (dayTime(T.now())) T.adv(30); T.biz.handle(tunde, { a: 'use', id: 'mama_1', k: 'rice' }); assert.match(T.last('Tunde', 'err').m, /Night/); assert.equal(tunde.cash, 99000);
+  T.biz.pushAll(); assert.equal(T.last('Tunde', 'bz').s.find(x => x.id === 'mama_1').open, 0); while (!dayTime(T.now())) T.adv(30); T.adv(60);
+  // two ask for it: the first one owns it
+  T.biz.handle(tunde, { a: 'buy', id: 'mama_1' }); assert.match(T.last('Tunde', 'err').m, /enough money/); T.biz.handle(ada, { a: 'buy', id: 'mama_1' }); assert.equal(b.oname, 'Ada'); tunde.cash = 500000; T.biz.handle(tunde, { a: 'buy', id: 'mama_1' }); assert.match(T.last('Tunde', 'err').m, /owns this Mama Put/);
+  // nobody selling in the day: still open, her share goes in the till, her own pots untouched
+  T.biz.handle(ada, { a: 'price', id: 'mama_1', k: 'rice', p: 2500 }); T.biz.handle(tunde, { a: 'use', id: 'mama_1', k: 'rice' }); assert.equal(tunde.cash, 499000, 'the usual price'); assert.equal(b.till, 1000 * RELIEF_SHARE); T.biz.tick(600); assert.equal(b.till, 1000 * RELIEF_SHARE);
+  // her cook sells her food at her price, day and night
+  T.biz.handle(ada, { a: 'cook', id: 'mama_1', k: 'rice', n: 20 }); T.biz.handle(ada, { a: 'hire', id: 'mama_1', h: 24, w: 'chioma' }); assert.equal(b.d.who, 'chioma'); T.biz.handle(ada, { a: 'hire', id: 'mama_1', h: 6, w: 'chinedu' }); assert.match(T.last('Ada', 'err').m, /Chef Chioma is still working/);
+  while (dayTime(T.now())) T.adv(30); assert.equal(T.biz.isOpen(b), true, 'a paid cook sells at night too'); T.biz.handle(tunde, { a: 'use', id: 'mama_1', k: 'rice' }); assert.equal(tunde.cash, 496500); assert.equal(b.d.st.rice, 19);
+});
+
+test('a shift behind the counter: right plates pay, wrong ones do not, four a day, the bonus once; an owner sells their own pots', () => {
+  const T = setup(), ada = T.mk('Ada', 1000000), tunde = T.mk('Tunde', 0);
+  const work = (C, id, good) => { T.biz.handle(C, { a: 'shift', id }); for (let i = 0; i < SHIFT.n; i++) { const o = T.last(C.user.name, 'bzorder'); T.adv(2); T.biz.handle(C, { a: 'serve', id, k: i < good ? o.k : 'nothing' }); } return T.last(C.user.name, 'bzdone'); };
+  let r = work(tunde, 'buka_2', 9); assert.equal(r.ok, 9); assert.equal(r.own, 0); assert.equal(r.bonus, BUKA.bonus); assert.equal(tunde.cash, r.got + r.bonus); assert.ok(r.got >= 9 * 5000 * SHIFT.wage && r.got < 9 * 9000 * .3, 'wage ' + r.got);
+  const c1 = tunde.cash; r = work(tunde, 'buka_2', 10); assert.equal(r.bonus, 0); assert.equal(tunde.cash, c1 + r.got); r = work(tunde, 'canteen_1', 3); assert.equal(r.left, 1); work(tunde, 'mama_2', 0); T.biz.handle(tunde, { a: 'shift', id: 'mama_2' }); assert.match(T.last('Tunde', 'err').m, /4 shifts/);
+  // too quick to be a person, and too late
+  T.adv(86400); T.biz.handle(tunde, { a: 'shift', id: 'buka_2' }); let o = T.last('Tunde', 'bzorder'); T.biz.handle(tunde, { a: 'serve', id: 'buka_2', k: o.k }); assert.equal(T.last('Tunde', 'bzorder').i, 1); T.adv(30); T.biz.handle(tunde, { a: 'serve', id: 'buka_2', k: o.k }); assert.equal(T.last('Tunde', 'bzorder').ok, 0);
+  // bought in the middle of the work: the helper is paid and goes
+  T.biz.handle(ada, { a: 'buy', id: 'buka_2' }); T.adv(2); T.biz.handle(tunde, { a: 'serve', id: 'buka_2', k: 'jollof' }); assert.equal(T.last('Tunde', 'bzdone').why, 'sold'); T.biz.handle(tunde, { a: 'shift', id: 'buka_2' }); assert.match(T.last('Tunde', 'err').m, /Ada's place/);
+  // the owner: only what is in the pots, into the till, open while they work
+  T.biz.handle(ada, { a: 'shift', id: 'buka_2' }); assert.match(T.last('Ada', 'err').m, /Cook first/); T.biz.handle(ada, { a: 'cook', id: 'buka_2', k: 'eba', n: 4 }); T.biz.handle(ada, { a: 'price', id: 'buka_2', k: 'eba', p: 12500 });
+  const b = T.biz.get('buka_2'), c2 = ada.cash; r = work(ada, 'buka_2', 10); assert.equal(r.ok, 4); assert.equal(r.why, 'pot'); assert.equal(r.own, 1); assert.equal(b.d.st.eba, 0); assert.equal(b.till, r.got); assert.ok(r.got <= 4 * 6250 * 1.25 && r.got > 4 * 6250); assert.equal(ada.cash, c2);
+  // leaving in the middle pays what was earned
+  T.adv(86400); T.biz.handle(tunde, { a: 'shift', id: 'buka_3' }); o = T.last('Tunde', 'bzorder'); T.adv(2); const c3 = tunde.cash; T.biz.handle(tunde, { a: 'serve', id: 'buka_3', k: o.k }); T.biz.bye(tunde); assert.ok(tunde.cash > c3); T.biz.bye(tunde);
+});
+test('food from a joint can go in the bag: paid the same, one plate less, and nothing is taken when the bag is full', () => {
+  const T = setup(), ada = T.mk('Ada', 5e6), tunde = T.mk('Tunde', 1e6), bags = []; let full = false; T.ctx.bagAdd = (C, k) => bags.push([C.user.name, k]); T.ctx.bagFull = () => full;
+  T.biz.handle(tunde, { a: 'use', id: 'mama_1', k: 'yamegg', bag: 1 }); assert.deepEqual(bags, [['Tunde', 'yamegg']]); assert.equal(tunde.cash, 998500); assert.equal(T.last('Tunde', 'bzate'), undefined, 'not eaten here');
+  T.biz.handle(ada, { a: 'buy', id: 'buka_2' }); T.biz.handle(ada, { a: 'cook', id: 'buka_2', k: 'iyan', n: 3 }); T.biz.handle(ada, { a: 'hire', id: 'buka_2', h: 6, w: 'basira' }); const st = () => T.biz.get('buka_2').d.st.iyan; assert.equal(st(), 3); const c = tunde.cash; T.biz.handle(tunde, { a: 'use', id: 'buka_2', k: 'iyan', bag: 1 }); assert.equal(st(), 2); assert.equal(tunde.cash, c - 9000); assert.deepEqual(bags[1], ['Tunde', 'efo']);
+  full = true; T.biz.handle(tunde, { a: 'use', id: 'buka_2', k: 'iyan', bag: 1 }); assert.match(T.last('Tunde', 'err').m, /full/); assert.equal(st(), 2); assert.equal(tunde.cash, c - 9000);
+});
+test('a player hired for a shift sells for the owner; selling the place in the middle of a shift pays nobody twice', () => {
+  const T = setup(), ada = T.mk('Ada', 5e6), tunde = T.mk('Tunde', 0), over = []; let job = null; Object.assign(T.ctx, { job: uid => uid === tunde.user.id ? job : null, jobOn: () => {}, jobDone: (u, b, g) => over.push([b, g]) }); assert.equal(T.biz.jointOf(ada.user.id, 'mama_1'), null);
+  T.biz.handle(ada, { a: 'buy', id: 'mama_1' }); T.biz.handle(ada, { a: 'cook', id: 'mama_1', k: 'spag', n: 20 }); assert.equal(T.biz.jointOf(ada.user.id, 'mama_1').id, 'mama_1'); assert.equal(T.biz.jointOf(tunde.user.id, 'mama_1'), null); T.biz.handle(tunde, { a: 'shift', id: 'mama_1' }); assert.match(T.last('Tunde', 'err').m, /Ada's place/);
+  const run = (C, n) => { T.biz.handle(C, { a: 'shift', id: 'mama_1' }); for (let i = 0; i < SHIFT.n; i++) { const o = T.last(C.user.name, 'bzorder'); T.adv(2); T.biz.handle(C, { a: 'serve', id: 'mama_1', k: i < n ? o.k : 'x' }); } };
+  job = { b: 'mama_1', e: ada.user.id }; const t0 = T.biz.get('mama_1').till; run(tunde, 3); assert.deepEqual(over, [['mama_1', false]]); run(tunde, 8); assert.deepEqual(over[1], ['mama_1', true]); assert.equal(tunde.cash, 0, 'the sales are the owner’s'); assert.ok(T.biz.get('mama_1').till >= t0 + 11 * 1200); assert.equal(T.last('Tunde', 'bzdone').own, 2);
+  T.biz.handle(ada, { a: 'shift', id: 'mama_1' }); for (let i = 0; i < 4; i++) { const o = T.last('Ada', 'bzorder'); T.adv(2); T.biz.handle(ada, { a: 'serve', id: 'mama_1', k: o.k }); } T.biz.handle(ada, { a: 'sell', id: 'mama_1' }); const c = ada.cash; T.biz.bye(ada); assert.equal(ada.cash, c, 'the till was paid with the sale, not again with the shift');
 });

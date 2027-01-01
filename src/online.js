@@ -7,14 +7,15 @@
    The server is server/ (Fly.io). The game passes in `api` (its own functions); this file runs the line to the
    server, the sign-in panel, the chat, and draws the other players. Not signed in: nothing changes, nothing is sent. */
 
+import { face, know } from './chatlook.js?v=1';
 const PROTO = 2;
 const KEY = 'naija-online', GUEST_CASH = 'naija-cash-guest';
 const SEND_MS = 100, DELAY = .2;           // our position ten times a second; the others drawn 0.2 s behind, smoothly
-const TAG_FAR = 80, CHAT_MAX = 40;
+const TAG_FAR = 150, CHAT_MAX = 40;   // a name is read from this far away (m)
 const TS = matchMedia && matchMedia('(pointer:coarse)').matches ? 1.2 : 1;   // names a little bigger on phones
 const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl']);
 const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault',
-  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread' };   // the on_ moves are made the first time somebody does them (api.extra)
+  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread', q0: 'on_q0', q1: 'on_q1', q2: 'on_q2', q3: 'on_q3', q4: 'on_q4', q5: 'on_q5', q6: 'on_q6', q7: 'on_q7', q8: 'on_q8', q9: 'on_q9' };   // the on_ moves are made the first time somebody does them (api.extra)
 const FALLBACK = { jump3: 'jump', jump_run: 'jump', cr_idle: 'idle', cr_walk: 'walk', cr_slide: 'run', prone_idle: 'lie', prone_fwd: 'lie', vault: 'jump', fight_idle: 'idle', text: 'idle', hit_head: 'idle', punch: 'idle', kick: 'idle', lie: 'idle', walk2: 'walk', run: 'walk' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const $ = s => document.querySelector(s);
@@ -66,25 +67,27 @@ export function createOnline(api) {
 
   function on(m) {
     switch (m.t) {
-      case 'guest': S.st = 'guest'; if (m.n != null) S.n = m.n; cnt(m); if (m.m && saved) { save(null); api.toast(m.m, 3); toStart(); } if (S.panel) view(); ui(); break;
+      case 'guest': S.st = 'guest'; if (m.n != null) S.n = m.n; cnt(m); if (m.m && saved) { save(null); api.toast(m.m, 3); toStart(); } if (S.panel) { view(); if (S.tab === 'new' && S.step === 1 && !$('#olUserN').className) nameLook(); } ui(); break;
       case 'chk': if (S.ask) S.ask(m); break;
       case 'me': signedIn(m); break;
       case 'frhm': { const f = FRS.f.find(f => f.n === m.n); if (f) { f.h = m.h || ''; frUI(); } break; }
-      case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); break;
-      case 'frreq': api.toast(`👥 ${m.n} wants to be your friend. Tap the friends button to accept.`, 4); break;
-      case 'err': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 1; else if (m.f === 'u') nameSay(m.m, 'bad'); view(); } showErr(m.w, m.m); break;
-      case 'ok': if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
-      case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
+      case 'frme': FRS.f = m.f || []; FRS.in = m.in || []; FRS.out = m.out || []; FRS.names = new Set(FRS.f.map(f => f.n.toLowerCase())); api.gc && api.gc({ t: 'gcfr' }); for (const R of RS.values()) R.retagNow = true; frUI(); if (api.talk) for (const b of [...api.talk.test().B]) if (b.k === 'f' && !has(FRS.in, b.n)) api.talk.drop('f', b.n); break;
+      case 'frreq': if (api.talk) api.talk.ask(m.n); break;
+      case 'err': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'gc') { if (!(api.talk && api.talk.failed(m.m))) api.gc && api.gc(m); break; } if (m.w === 'bg') { api.bg && api.bg(m); break; } if (m.w === 'dn') { api.dn && api.dn(m); break; } if (m.w === 'dl') { api.dl && api.dl(m); break; } if (m.w === 'cr' || m.w === 'dy') { api.craft && api.craft(m); break; } if (m.w === 'gw') { api.gw && api.gw(m); break; } if (m.w === 'rs') { api.rs && api.rs(m); break; } if (m.w === 'vs') { api.toast(m.m, 4); break; } if (m.w === 'fr') { frMsg(m.m, false); break; } if (m.w === 'say' && api.talk && api.talk.failed(m.m)) break; if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bk') { api.bank && api.bank(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; if (m.w === 'reg' && S.tab === 'new') { if (m.f === 'e' || m.f === 'p') S.step = 2; else if (m.f === 'u') { S.step = 1; nameSay(m.m, 'bad'); } view(); } showErr(m.w, m.m); break;
+      case 'ok': if (m.w === 'bkr') { api.bkr && api.bkr(m); break; } if (m.w === 'dm') { api.dm && api.dm(m); break; } if (m.w === 'vs') { api.toast(m.m, 3.6); break; } if (m.w === 'fr') { frMsg(m.m, true); break; } if (m.w === 'pol') { api.pol && api.pol(m); break; } if (m.w === 'sch') { api.sch && api.sch(m); break; } if (m.w === 'wk') { api.wk && api.wk(m); break; } if (m.w === 'mg') { api.mega && api.mega(m); break; } if (m.w === 'jt') { api.jets && api.jets(m); break; } if (m.w === 'sv') { api.sv && api.sv(m); break; } if (m.w === 'yh') { api.yahoo && api.yahoo(m); break; } if (m.w === 'rom') { api.rom && api.rom(m); break; } if (m.w === 'bz') { api.biz && api.biz(m); break; } if (m.w === 'pk') { api.park && api.park(m); break; } if (m.w === 'law') { api.law && api.law(m); break; } if (m.w === 'cbn') { api.cbn && api.cbn(m); break; } S.busy = false; showOk(m.w, m.m); break;
+      case 'bz': case 'bzd': case 'bzlost': case 'bzate': case 'bzcut': case 'bzsent': case 'bzorder': case 'bzdone': case 'mk': case 'mkmine': case 'mkback': case 'mkerr': api.biz && api.biz(m); break;
       case 'bk': case 'bkwho': case 'bkfind': case 'bkname': case 'bksent': case 'bktx': case 'bkloan': api.bank && api.bank(m); break;
       case 'pk': case 'pkme': case 'pkd': case 'pkt': case 'pkf': api.park && api.park(m); break;
       case 'hurt': case 'hitok': case 'pko': case 'pkowin': case 'pvno': api.pvp && api.pvp(m); break;
       case 'lawme': case 'wanted': case 'lawcuff': case 'lawhands': case 'arrested': case 'arrestok': case 'settleask': case 'settled': api.law && api.law(m); break;
-      case 'cbnme': case 'cbnshift': case 'cbnpaid': api.cbn && api.cbn(m); break;
+      case 'bkrme': case 'bkrshift': case 'bkrpaid': case 'bkrcert': case 'bkrboss': case 'bkrfind': case 'bkrinv': case 'bkrbonus': api.bkr && api.bkr(m); break;
+      case 'cbnme': case 'cbnshift': case 'cbnpaid': case 'cbnblk': api.cbn && api.cbn(m); break;
       case 'romme': case 'romask': case 'romok': case 'rompart': case 'romno': case 'romend': case 'kissfx': api.rom && api.rom(m); break;
       case 'polme': api.pol && api.pol(m); break;
-      case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
+      case 'bg': case 'bgout': case 'bgin': case 'bggave': case 'bggot': case 'bggot2': case 'bgeat': case 'bgmunch': case 'bgsprayed': case 'bgspray': case 'bgatm': api.bg && api.bg(m); break;
       case 'gc': case 'gclog': case 'gcsay': api.gc && api.gc(m); break;
-      case 'dm': case 'dmnear': case 'dmhi': case 'dmyes': case 'dmlog': case 'dmsay': case 'gr': case 'grlog': case 'grmem': case 'grsay': case 'grask': api.dm && api.dm(m); break;
+      case 'dm': case 'dmnear': case 'dmall': case 'dmhi': case 'dmyes': case 'dmsent': case 'dmlog': case 'dmsay': case 'gr': case 'grlog': case 'grmem': case 'grsay': case 'grask': case 'dmheart': api.dm && api.dm(m); break;
+      case 'lome': case 'lop': api.live && api.live(m); break;
       case 'dn': api.dn && api.dn(m); break;
       case 'dl': case 'dlnew': case 'dlgot': case 'dlend': api.dl && api.dl(m); break;
       case 'gw': case 'gwo': case 'gwcut': api.gw && api.gw(m); break;
@@ -125,10 +128,11 @@ export function createOnline(api) {
     if (!api.profile() && $('#profName')) $('#profName').value = m.name;   // (an account that never had a person: they pick one now)
     S.look = ''; S.last = null; S.prop = -1; lookTick();
     if (api.lifeIn) api.lifeIn(m.life || null, m.uid);   // where you sleep, your rent, your clothes: the account's own
+    if (m.gift && api.gift) api.gift(m.gift, m.name, () => send({ t: 'gift' }));   // ₦1,000,000 from Naija Streets: a card, once
     if (api.nwIn) api.nwIn();   // which device this is (src/news.js)
-    const want = S.wantLive; S.wantLive = false;
-    if (S.panel && (fresh || want)) closePanel();
-    if (want && api.goLive) setTimeout(() => api.goLive(), 150);
+    const want = S.wantLive, go = () => { if (want && api.goLive) setTimeout(() => api.goLive(), 150); }; S.wantLive = false;
+    if (S.panel && fresh && S.tab === 'new' && S.step === 2) passDone(go);
+    else { if (S.panel && (fresh || want)) closePanel(); go(); }
     if (fresh) api.toast(`Welcome, ${m.name}! You are online · ${m.n || 1} in Lagos${m.c ? ` · ${m.c} on the street` : ''}.`, 3.5);
     ui();
   }
@@ -164,7 +168,7 @@ export function createOnline(api) {
   // ---- the other players
   function world(m) {
     const now = performance.now() / 1000;
-    if (m.j) for (const j of m.j) joined(j);
+    if (m.j) for (const j of m.j) { know(j.n, j.c); joined(j); }
     if (m.p) for (const p of m.p) { const R = RS.get(p[0]); if (R) heardPos(R, p, now); }
     if (m.l) for (const id of m.l) gone(id);
   }
@@ -216,7 +220,7 @@ export function createOnline(api) {
     if (once || n === 'lie' || n === 'car') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } else { a.setLoop(THREE.LoopRepeat, Infinity); if (!R.cur) a.time = Math.random() * k.duration; }
     if (n === 'lie') a.time = 0;
     a.play();
-    if (R.cur && R.cur !== a) a.crossFadeFrom(R.cur, n === 'car' || R.cn === 'car' ? .05 : .2, false); else if (!R.cur) R.mixer.update(0);
+    if (R.cur && R.cur !== a) a.crossFadeFrom(R.cur, n === 'car' || R.cn === 'car' ? .05 : /^on_q/.test(n) ? .8 : .2, false); else if (!R.cur) R.mixer.update(0);
     R.cur = a; R.cn = n;
   }
   function pose(R, s, dt) {
@@ -349,18 +353,22 @@ export function createOnline(api) {
     const now = performance.now();
     if (S.me && api.started()) { sendTick(now); if ((lookT += dt) > 1) { lookT = 0; lookTick(); const p = api.property ? api.property() : -1; if (p >= 0 && p !== S.prop && send({ t: 'rich', a: 'own', p })) S.prop = p; } }
     if (S.panel && S.me && (frameN % 90) === 0) frUI();
-    if (!RS.size) { frameN++; return; }
+    if (!RS.size) { frameN++; nearSay(0, dt); return; }
     frameN++; const t = now / 1000, cam = camera.position, maxB = api.maxBodies(), inside = api.inside();
     const myRoom = api.roomKey ? api.roomKey() : '', hold = api.holder ? api.holder() : scene, myId = S.me ? S.me.id : -1, riding = api.ridingWith ? api.ridingWith() : 0;
     const put = o => { if (o && o.parent !== hold) hold.add(o); };
     let nb = 0;
-    const list = [...RS.values()]; for (const R of list) { const s = at(R, t); R.s = s; R.d = s ? Math.hypot(s.x - cam.x, s.z - cam.z) : 1e9; }
-    list.sort((a, b) => a.d - b.d);
+    const list = [...RS.values()]; for (const R of list) { const s = at(R, t); R.s = s; R.d = s ? Math.hypot(s.x - cam.x, s.z - cam.z) : 1e9; R.sd = R.d - (R.shown ? 10 : 0); }
+    list.sort((a, b) => a.sd - b.sd);   // whoever is drawn keeps their place until another one is clearly nearer: no blinking at the limit
+    let nn = 0, nearN = 0;
     list.forEach((R, i) => {
       const s = R.s, fr = isFr(R.n), here = !!s && (s.in || '') === myRoom && (!inside || !!s.in);
-      const show = here && (fr ? R.d < 900 : (nb < maxB && R.d < 170)); if (show && !fr) nb++;   // friends: always drawn (and inside the same building)
+      const show = here && (fr ? R.d < 900 : (nb < maxB && R.d < 200)); if (show && !fr) nb++; R.shown = show;   // friends: always drawn (and inside the same building)
+      if (here && R.d < 60) nearN++;
+      // the name stays over every real player you can see from here, also when this phone draws no more bodies; in a building your friends and the nearest ones
+      const tagOn = here && R.d < TAG_FAR && (fr || !inside || (nn < 12 && R.d < 24)); if (tagOn && !fr) nn++;
       R.here = show && inside;
-      if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = false; if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
+      if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = tagOn; if (tagOn) { put(R.tag); const k = clamp(R.d / 11, .34, 5); R.tag.position.set(s.x, s.y + (s.v || s.rd ? 2.3 : 2.05), s.z); R.tag.scale.set(R.tag.userData.w * k, R.tag.userData.h * k, 1); } if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
       for (const o of [R.tag, R.glow, R.bub]) put(o);
       let topY = s.y + 2.05, up = 0;
       // a passenger: in their friend's motor (another player's, mine, or the one I ride in with them)
@@ -395,13 +403,13 @@ export function createOnline(api) {
         if (R.root && R.mixer) {
           R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.lean = (R.lean || 0) + ((s.a === 's1' ? 1.32 : 0) - (R.lean || 0)) * Math.min(1, dt * 5); if (Math.abs(R.lean) < .01) R.lean = 0; R.root.rotation.set(R.lean, s.r, 0);   // a swimmer lies forward on the water
           pose(R, s, dt);
-          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
+          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (/^q[3456]$/.test(s.a)) topY = 1.35; else if (s.a === 'q0') topY = 1.5; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
         }
       }
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
       if (R.mixer) { if ((R.jw || R.jx) && api.jewels) api.jewels().other(R, api.gownMax() + 1); if ((R.nl || R.nx) && api.nails) api.nails().other(R, api.gownMax() + 1); if ((R.fc || R.lx) && api.looks) { if (R.g === 'm' && /^(bd|sl|sh\d)/.test(s.a)) api.looks().otherOff(R); else api.looks().other(R, api.gownMax() + 2); } R.acc += dt; const k = R.d < 25 ? 1 : R.d < 60 ? 2 : 3; if ((frameN + R.slot) % k === 0) { const G = R.gw || R.dr ? api.gowns && api.gowns() : null, on = G && G.other(R, api.gownMax(), R.jw && api.jewelKinds ? api.jewelKinds(R.jw) : ''), foot = !s.v && !s.rd; if (R.sx && api.shoes) api.shoes().otherPre(R); if (on) G.otherPre(R); R.mixer.update(R.acc); if (on) { G.otherLive(R, foot ? s.y : -1e4, R.acc, foot && /^(i|w|w2)$/.test(s.a), !s.in); if (foot) R.inner.position.y = R.oy + (R.gw.slim ? 0 : R.gw.lift); } if ((R.fs || R.sx) && api.shoes) { if (on || /^(s1|bd|sl|sh\d)/.test(s.a)) api.shoes().otherOff(R); else api.shoes().otherLive(R, !foot ? 0 : /^(si|ea|c|cw)$/.test(s.a) ? .3 : 1, R.acc, api.gownMax() + 1); } R.acc = 0; } if (inside && api.smokes) api.smokes(R, s, dt); }
       // the name, the same size on screen near or far
-      const tagOn = R.d < TAG_FAR && (fr || !inside || (nb <= 5 && R.d < 9)), sc = clamp(R.d / 11, .34, 5);   // in a full room: your friends' names and the nearest few
+      const sc = clamp(R.d / 11, .34, 5);
       if (R.retagNow && R.tag) { R.retagNow = false; const vis = R.tag.visible; R.tag.removeFromParent(); R.tag.material.map.dispose(); R.tag.material.dispose(); R.tag = tagSprite(R.n, R.w, R.b, R.rk, R.jb, R.pt, R.po, R.g, R.rt, R.ed); R.tag.visible = vis; scene.add(R.tag); }
       R.tag.visible = tagOn; if (tagOn) { if (up) topY += up * R.tag.userData.h * sc * 1.02; R.tag.position.set(s.x, topY, s.z); R.tag.scale.set(R.tag.userData.w * sc, R.tag.userData.h * sc, 1); }
       // they smell (their bath bar is full): the dirt on their skin and clothes, for everybody near to see
@@ -417,36 +425,61 @@ export function createOnline(api) {
         else { R.bub.visible = true; const bs = clamp(R.d / 11, 1, 3); R.bub.position.set(s.x, topY + (R.tag.userData.h * sc) * .5 + R.bub.userData.h * bs * .55, s.z); R.bub.scale.set(R.bub.userData.w * bs, R.bub.userData.h * bs, 1); R.bub.material.opacity = Math.min(1, R.bubT); }
       }
     });
+    nearSay(nearN, dt);
   }
 
   // ---- chat
   const CH = { open: false, ch: 'n', lines: [], mute: new Set() };
   try { for (const n of JSON.parse(localStorage.getItem('naija-mute') || '[]')) CH.mute.add(n); } catch (e) { /* ignore */ }
+  // a line in the list at the side. ch: n near, a all Lagos, r the room, p private, g a group (g: which, gn: its name). Tap it to answer (src/talk.js)
+  function line(l) { if (l.n && RS.get(l.i)) know(l.n, RS.get(l.i).c); l.t = performance.now(); if (S.me && !l.mine && l.m.toLowerCase().startsWith('@' + S.me.name.toLowerCase() + ' ')) l.to = 1; CH.lines.push(l); if (CH.lines.length > CHAT_MAX) CH.lines.shift(); drawChat(); }
   function heard(m) {
     if (CH.mute.has(m.n.toLowerCase())) return;
-    const mine = S.me && m.i === S.me.id;
-    CH.lines.push({ n: m.n, m: m.m, ch: m.ch, mine, t: performance.now() }); if (CH.lines.length > CHAT_MAX) CH.lines.shift();
-    drawChat();
+    const mine = S.me && m.i === S.me.id; if (mine && api.talk) api.talk.sent('', m.ch);
+    know(m.n, m.c); line({ n: m.n, i: m.i, m: m.m, ch: m.ch, mine });
     if (m.ch === 'n') bubble(m.i, m.m);
   }
   function bubble(id, text) { const R = RS.get(id);
     if (R) { if (R.bub) { R.bub.removeFromParent(); R.bub.material.map.dispose(); R.bub.material.dispose(); } R.bub = bubbleSprite(text); scene.add(R.bub); R.bubT = 7; }
   }
   const nameCol = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `hsl(${h % 360},75%,68%)`; };
+  const TAGS = { a: 'All Lagos', r: 'Room', p: 'Private' }, ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M4 12h10a6 6 0 016 6v1"/></svg>';
+  const canAnswer = l => !l.mine || l.ch === 'p' || l.ch === 'g';
+  function answer(l) { if (!api.talk || !canAnswer(l)) return; if (CH.open) closeChat(); api.talk.open(l.n, { id: l.i, ch: l.ch, say: l.mine ? '' : l.m.replace(/^@\S+ /, ''), g: l.g, gn: l.gn, type: 1 }); }
+  let held = false, late = false;   // a finger is on the list: it is not written again under it
   function drawChat() {
-    const box = $('#chatLog'); if (!box) return; const now = performance.now();
-    const show = CH.open ? CH.lines.slice(-12) : CH.lines.filter(l => now - l.t < 20000).slice(-5);
+    const box = $('#chatLog'); if (!box) return; if (held) { late = true; return; } const now = performance.now();
+    const show = CH.open ? CH.lines.slice(innerHeight < 480 ? -4 : -9) : CH.lines.filter(l => now - l.t < 20000).slice(innerHeight < 480 ? -2 : -5);
     box.textContent = '';
     for (const l of show) {
-      const d = document.createElement('div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : l.ch === 'r' ? ' room' : '') + (l.mine ? ' mine' : '');
-      const b = document.createElement('b'); b.textContent = l.n; b.style.color = nameCol(l.n);
-      if (CH.open && !l.mine) { b.className = 'mutable'; b.title = 'Mute, block or report'; b.addEventListener('click', () => { if (api.person) { closeChat(); api.person(l.n); } else muteAsk(l.n); }); }
-      const sp = document.createElement('span'); sp.textContent = l.m;
-      if (l.ch === 'a' || l.ch === 'r') { const k = document.createElement('i'); k.textContent = l.ch === 'a' ? 'ALL' : 'ROOM'; d.appendChild(k); }
-      d.append(b, sp); box.appendChild(d);
+      const can = !!api.talk && canAnswer(l), d = document.createElement(can ? 'button' : 'div'); d.className = 'cl' + (l.ch === 'a' ? ' all' : l.ch === 'r' ? ' room' : l.ch === 'p' || l.ch === 'g' ? ' priv' : '') + (l.mine ? ' mine' : '') + (l.to ? ' to' : '') + (can ? ' can' : '');
+      if (can) { d.type = 'button'; d.tabIndex = -1; d.setAttribute('aria-label', `${l.n}: ${l.m}. Answer`); d.addEventListener('click', () => answer(l)); }
+      const w = document.createElement('div'), b = document.createElement('b'); b.textContent = l.mine ? (l.ch === 'p' ? `You to ${l.n}` : 'You') : l.n; w.append(b);
+      if (TAGS[l.ch] || l.gn) { const k = document.createElement('i'); k.textContent = l.gn || TAGS[l.ch]; b.append(k); }
+      w.append(l.m); d.append(face(l.mine && l.ch !== 'p' ? S.me.name : l.n, 32), w); if (can) d.insertAdjacentHTML('beforeend', ARROW); box.appendChild(d);
     }
     box.hidden = !show.length;
   }
+  { const box = $('#chatLog'); if (box) { for (const e of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(e, q => { q.stopPropagation(); if (e === 'pointerdown') held = true; }, { passive: true });
+    const up = () => { if (held) setTimeout(() => { held = false; if (late) { late = false; drawChat(); } }, 80); }; for (const e of ['pointerup', 'pointercancel']) addEventListener(e, up, true); } }
+  // which player's name (or, with `body`, the person) is at this place of the screen
+  const V = new THREE.Vector3();
+  function whoAt(x, y, body) {
+    const W = innerWidth, H = innerHeight, f = camera.projectionMatrix.elements[5] * H / 2; let best = null, bd = 1e9; if (!S.me) return null;
+    const at2 = (px, py, pz) => { V.set(px, py, pz).applyMatrix4(camera.matrixWorldInverse); const z = -V.z; if (z < .3) return null; V.applyMatrix4(camera.projectionMatrix); return { x: (V.x + 1) * W / 2, y: (1 - V.y) * H / 2, k: f / z, z }; };
+    for (const R of RS.values()) { const s = R.s; if (!s || !R.tag || !R.tag.parent) continue;
+      if (R.tag.visible) { const p = at2(R.tag.position.x, R.tag.position.y, R.tag.position.z); if (p) { const w = Math.max(R.tag.scale.x * p.k / 2, 22) + 6, h = Math.max(R.tag.scale.y * p.k / 2, 18) + 4; if (Math.abs(x - p.x) < w && Math.abs(y - p.y) < h && p.z - 1e4 < bd) { bd = p.z - 1e4; best = R; } } }
+      if (body && !s.v && R.root && R.root.visible && R.d < 30) { const p = at2(s.x, s.y + .9, s.z); if (p && Math.abs(x - p.x) < Math.max(.42 * p.k, 16) && Math.abs(y - p.y) < Math.max(.95 * p.k, 22) && p.z < bd) { bd = p.z; best = R; } } }
+    return best ? { id: best.id, n: best.n } : null;
+  }
+  // the player on foot you look at, close by (for the key on a computer, where the mouse turns the view)
+  function facing(px, pz) {
+    let best = null, bd = 1e9; if (!S.me) return null;
+    for (const R of RS.values()) { const s = R.s; if (!s || s.v || !R.tag || !R.tag.visible || Math.hypot(s.x - px, s.z - pz) > 14) continue; V.set(s.x, s.y + 1.2, s.z).project(camera); if (V.z > 1 || Math.abs(V.x) > .45 || Math.abs(V.y) > 1) continue; const d = Math.abs(V.x) * 10 + Math.hypot(s.x - px, s.z - pz); if (d < bd) { bd = d; best = R; } }
+    return best ? { id: best.id, n: best.n } : null;
+  }
+  // who they are, for the box: their rank or job, and how far
+  function whoIs(id) { const R = RS.get(id); if (!R || !R.s) return null; const j = R.jb && api.jobLabel ? api.jobLabel(R.jb) : ''; return { n: R.n, t: j || (api.rankInfo ? api.rankInfo(R.rk | 0, R.g)[0] : ''), d: Math.round(Math.hypot(R.s.x - api.at().x, R.s.z - api.at().z)) }; }
   function muteAsk(n) {
     const k = n.toLowerCase();
     if (CH.mute.has(k)) CH.mute.delete(k); else CH.mute.add(k);
@@ -467,11 +500,11 @@ export function createOnline(api) {
     if (send(CH.ch === 'r' ? { t: 'gc', a: 'say', m: m.slice(0, 120) } : { t: 'say', m: m.slice(0, 120), ch: CH.ch })) inp.value = '';
     else api.toast('Not connected right now.', 2);
   }
-  setInterval(() => { if (!CH.open && CH.lines.length) drawChat(); }, 2000);
+  let chN = -1; setInterval(() => { if (CH.open || !CH.lines.length) { chN = -1; return; } const now = performance.now(), n = CH.lines.filter(l => now - l.t < 20000).slice(-5).length; if (n !== chN) { chN = n; drawChat(); } }, 2000);   // (only when a line has gone old: writing the same words again every 2 seconds made them flicker on iPhones)
 
   // ---- the sign-in panel
   function openPanel() { S.panel = true; $('#onlinePanel').hidden = false; if (!S.ws && !S.old) { S.tries = 0; S.kicked = false; connect(); } if (S.me && S.tab !== 'mail') S.tab = 'in'; view(); ui(); api.typing(true); }
-  function closePanel() { S.panel = false; S.wantLive = false; const p = $('#onlinePanel'); if (p) p.hidden = true; hideMsg(); api.typing(false); const f = S.tab === 'mail' && S.mailThen; S.mailThen = null; if (S.tab === 'mail') S.tab = 'in'; if (f) f(); if (!S.me && !(saved && saved.tok) && S.ws) { try { S.ws.close(); } catch (e) { /* ignore */ } } }
+  function closePanel() { S.panel = false; if (S.done) { S.done = false; $('#onlinePanel').classList.remove('done'); } S.wantLive = false; const p = $('#onlinePanel'); if (p) p.hidden = true; hideMsg(); api.typing(false); const f = S.tab === 'mail' && S.mailThen; S.mailThen = null; if (S.tab === 'mail') S.tab = 'in'; if (f) f(); if (!S.me && !(saved && saved.tok) && S.ws) { try { S.ws.close(); } catch (e) { /* ignore */ } } }
   function hideMsg() { for (const id of ['#olErr', '#olMsg']) { const e = $(id); if (e) e.hidden = true; } }
   const msgBox = w => $((w === 'email' || w === 'pw' || w === 'del') && S.tab !== 'mail' ? '#olMsg' : '#olErr');
   function showErr(w, m) { const e = msgBox(w); if (!e) { api.toast(m, 3); return; } e.textContent = m; e.className = 'oerr'; e.hidden = false; if (w === 'say') api.toast(m, 2); buttons(); }
@@ -483,7 +516,7 @@ export function createOnline(api) {
     buttons();
   }
   function buttons() { for (const b of document.querySelectorAll('#onlinePanel button[type=submit]')) b.disabled = S.busy; }
-  // ---- the account card: 'new' (step 1 email and password, step 2 name and birthday), 'in' (sign in), 'mail' (an old account with no email yet), 'wait' (known here, the line is on its way)
+  // ---- the account card: 'new' (step 1 name and birthday, step 2 email and password), 'in' (sign in), 'mail' (an old account with no email yet), 'wait' (known here, the line is on its way)
   const mailOk = e => /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}$/.test(e), nameFix = s => s.trim().replace(/\s+/g, '_').replace(/[^A-Za-z0-9_]/g, '').slice(0, 16);
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dobPick() {   // the birthday in three small lists: a phone's own calendar opens on this month and asks for hundreds of taps
@@ -494,39 +527,57 @@ export function createOnline(api) {
   function dobRead() { const y = $('#olDobY').value, m = $('#olDobM').value, d = $('#olDobD').value; if (!y || !m || !d) return ''; const t = new Date(Date.UTC(+y, +m - 1, +d)); return t.getUTCDate() === +d && t.getTime() <= Date.now() ? `${y}-${m}-${d}` : ''; }
   function setTab(k) { S.tab = k; S.step = 1; $('#olForgotF').hidden = true; $('#olResetF').hidden = true; hideMsg(); view(); }
   function view() {
+    if (S.done) return;   // the finished pass is on the screen
     const wait = !S.me && !!(saved && saved.tok), k = wait ? 'wait' : S.tab, s2 = k === 'new' && S.step === 2, s1 = k === 'new' && !s2, show = (id, on) => { $(id).hidden = !on; };
-    const guest = !S.me || k === 'mail'; $('#onlinePanel .obox').classList.toggle('ac', guest); show('#olH', !guest); show('#olStat', !guest || S.st !== 'guest' || S.old);
+    const p = api.profile(), oldName = k === 'new' && p && p.name ? nameFix(p.name) : ''; const guest = !S.me || k === 'mail'; $('#onlinePanel .obox').classList.toggle('ac', guest); $('#onlinePanel').classList.toggle('acp', guest); $('#onlinePanel .ac-g').classList.toggle('dob', s1); show('#olH', !guest); show('#olStat', !guest || (!S.me && S.st !== 'guest') || S.old);
     show('#olGuest', guest); show('#olIn', !guest); if (!guest) return;
-    show('#olForm', !wait && $('#olForgotF').hidden); show('#olMailF', s1 || k === 'mail'); show('#olPassF', s1 || k === 'in'); show('#olLogF', k === 'in'); show('#olUserF', s2); show('#olDobF', s2); show('#olBack', s2); show('#acDots', k === 'new');
-    $('#onlinePanel .ac-g').classList.toggle('one', k === 'mail');
-    $('#acT').textContent = wait ? `Welcome back, ${saved.name}` : s1 ? 'Create your account' : s2 ? 'Who are you in Naija Streets?' : k === 'mail' ? 'Add your email' : 'Welcome back';
-    $('#acS').textContent = wait ? (S.kicked ? 'You are playing on another phone.' : 'Taking you in as soon as Lagos answers.') : s1 ? 'Free. Your money, house and cars stay safe on any phone.' : s2 ? 'Last step, then you enter Lagos.' : k === 'mail' ? 'So your account stays yours, and you can sign in with it.' : 'Sign in and continue your hustle.';
-    $('#olGo').textContent = s1 ? 'NEXT' : s2 ? 'ENTER LAGOS' : k === 'mail' ? 'SAVE MY EMAIL' : 'SIGN IN';
-    $('#olPass').autocomplete = s1 ? 'new-password' : 'current-password'; $('#olPass').placeholder = s1 ? '6 or more characters' : 'Your password';
+    show('#olForm', !wait && $('#olForgotF').hidden); show('#olMailF', s2 || k === 'mail'); show('#olPassF', s2 || k === 'in'); show('#olLogF', k === 'in'); show('#olUserF', s1); show('#olDobF', s1); show('#olBack', s2); show('#acDots', k === 'new');
+    
+    $('#acT').textContent = wait ? `Welcome back, ${saved.name}` : s1 ? 'Make your Street Pass' : s2 ? `Nice one, ${nameFix($('#olUser').value)}!` : k === 'mail' ? 'Add your email' : 'Show your Street Pass';
+    $('#acS').textContent = wait ? (S.kicked ? 'You are playing on another phone.' : 'Taking you in as soon as Lagos answers.') : s1 ? (oldName ? `Keep the name ${oldName} or type a new one.` : 'Your name goes on it as you type. It is free.') : s2 ? 'Last step: your email and password, then you enter Lagos.' : k === 'mail' ? 'So your account stays yours, and you can sign in with it.' : 'Continue from where you stopped.';
+    $('#olGo').textContent = s1 ? 'Next: email and password' : k === 'mail' ? 'Save my email' : 'Enter Lagos';
+    $('#olPass').autocomplete = s2 ? 'new-password' : 'current-password'; $('#olPass').placeholder = s2 ? '6 or more characters' : 'Your password';
     [...$('#acDots').children].forEach((d, i) => d.classList.toggle('on', i < S.step));
-    show('#olSwap', !wait && !s2); $('#olSwap').textContent = k === 'mail' ? 'Later' : k === 'new' ? 'I have an account already' : 'New here? Create an account'; show('#olForgot', k === 'in');
+    show('#olSwap', !wait && !s2); $('#olSwap').textContent = k === 'mail' ? 'Later' : k === 'new' ? 'I have a pass already' : 'I am new here'; show('#olForgot', k === 'in');
     // somebody who played alone on this phone before: what they have comes along
-    const p = api.profile(), old = k === 'new' && !!p; show('#acKeep', old); if (old) $('#acKeep').textContent = `Your things on this phone come with you${api.getCash() > 500000 ? ', with up to ₦500,000 of your money' : ''}.`;
-    const f = $('#acFace'), id = k === 'new' && api.face ? api.faceId() : ''; f.hidden = !id; if (id) f.src = `assets/people/face_${id.slice(2)}.jpg`;
-    if (s2) { const u = $('#olUser'); if (!u.value && p && p.name) { u.value = nameFix(p.name); nameLook(); } }
-    buttons();
+    const old = k === 'new' && !!p; show('#acKeep', old && s1); if (old) $('#acKeep').textContent = `Your things come with you${api.getCash() > 500000 ? ', and ₦500,000 of your money' : ''}.`;
+    const f = $('#acFace'), id = k !== 'in' && api.face ? api.faceId() : ''; f.hidden = !id; if (id) f.src = `assets/people/face_${id.slice(2)}.jpg`;
+    if (s1 && oldName && !S.nameIn) { S.nameIn = true; const u = $('#olUser'); if (!u.value) { u.value = oldName; nameLook(); } }   // (once: a box they empty stays empty)
+    buttons(); pass(k);
   }
+  // the Street Pass beside the form: it fills in while they type. The birthday shows without the year, so a picture of the pass gives little away.
+  function pass(k) {
+    const isNew = k === 'new', p = api.profile(), log = $('#olLog').value.trim(), n = isNew ? nameFix($('#olUser').value) : k === 'in' ? (log.includes('@') ? '' : nameFix(log)) : (S.me || saved || {}).name || '';
+    const put = (id, t, no) => { const e = $(id); e.textContent = t; e.classList.toggle('no', !!no); }, N = $('#psN');
+    if (!$('#psG').firstChild) { let d = ''; for (let i = 0; i < 20; i++) for (let x = 0; x <= 408; x += 8) d += `${x ? 'L' : 'M'}${x} ${(20 + i * 13 + Math.sin(x / 26 + i * .5) * 11 + Math.sin(x / 9) * 2).toFixed(1)}`; const w = document.createElementNS('http://www.w3.org/2000/svg', 'path'); w.setAttribute('d', d); $('#psG').append(w); }
+    put('#psN', n || 'Your name', !n); N.style.fontSize = `${Math.min(1.75, 20 / Math.max(9, n.length)).toFixed(2)}em`;
+    const m = +$('#olDobM').value, d = +$('#olDobD').value; put('#psB', !isNew ? 'Safe with us' : m && d ? `${d} ${MON[m - 1]}` : 'Your birthday', isNew && !(m && d));
+    put('#psC', S.done ? `₦${S.srv.toLocaleString('en-US')}` : isNew ? `₦${(1e6 + (p ? Math.min(500000, Math.max(0, Math.floor(api.getCash() || 0))) : 10000)).toLocaleString('en-US')}` : 'Just as you left it');   // what the server gives a new account (START_CASH, START_MAX and WELCOME in world.js)
+    put('#psD', isNew ? `Given ${new Date().getDate()} ${MON[new Date().getMonth()]} ${new Date().getFullYear()}` : '');
+    const st = $('#psS'); st.className = `ps-s${isNew ? S.done ? ' red' : '' : ' green'}`; st.textContent = ''; if (!isNew || S.done) { const b = document.createElement('b'); b.textContent = isNew ? 'New\nin\ntown' : 'Wel\ncome\nback'; st.append(b); }
+  }
+  function passDone(then) { S.done = true; pass('new'); $('#onlinePanel').classList.add('done'); setTimeout(() => { if (S.panel) closePanel(); then(); }, 1900); }   // the account is ready: the stamp lands on the pass, then the game
   // "is it free?": one question at a time; no answer in 3 s means go on, the server looks again at the end
   function ask(o) { return new Promise(res => { const k = o.e !== undefined ? 'e' : 'u', v = o.e !== undefined ? o.e : o.u; const t = setTimeout(() => { S.ask = null; res({ ok: 1, late: 1 }); }, 3000); S.ask = m => { if (m.k && (m.k !== k || m.v !== v)) return; clearTimeout(t); S.ask = null; res(m); }; if (!send({ t: 'chk', ...o })) { clearTimeout(t); S.ask = null; res({ ok: 1, late: 1 }); } }); }
-  function nameSay(m, cls, sug) { const n = $('#olUserN'), b = $('#olSug'); n.textContent = m; n.className = cls || ''; b.textContent = ''; b.hidden = !(sug && sug.length); for (const x of sug || []) { const k = document.createElement('button'); k.type = 'button'; k.textContent = x; k.addEventListener('click', () => { $('#olUser').value = x; nameSay(`${x} is free`, 'good'); hideMsg(); }); b.append(k); } }
+  function nameSay(m, cls, sug) { const n = $('#olUserN'), b = $('#olSug'); n.textContent = m; n.className = cls || ''; b.textContent = ''; b.hidden = !(sug && sug.length); for (const x of sug || []) { const k = document.createElement('button'); k.type = 'button'; k.textContent = x; k.addEventListener('click', () => { $('#olUser').value = x; nameSay(`${x} is free`, 'good'); hideMsg(); pass(S.tab); }); b.append(k); }
+    if (sug && sug.length) { const k = document.createElement('button'), v = nameFix($('#olUser').value); k.type = 'button'; k.className = 'mine'; k.textContent = 'Is it yours? Sign in'; k.addEventListener('click', () => { $('#olLog').value = v; setTab('in'); $('#olPass').focus(); }); n.append(' ', k); } }
   function nameLook() { clearTimeout(S.nameT); const v = $('#olUser').value.trim(); if (v.length < 3) { nameSay('Other players see this name.'); return; } S.nameT = setTimeout(async () => { if (S.busy) return; const u = nameFix(v), r = await ask({ u }); if (nameFix($('#olUser').value) !== u || r.late || !r.k) return; nameSay(r.ok ? `${u} is free` : r.m, r.ok ? 'good' : 'bad', r.s); }, 450); }
   async function submit() {
     if (S.busy) return; hideMsg(); const k = S.tab, bad = (m, id) => { S.busy = false; showErr('login', m); if (id) $(id).focus(); };
     const em = $('#olMail').value.trim(), p = $('#olPass').value;
-    if ((k === 'mail' || (k === 'new' && S.step === 1)) && !mailOk(em)) return bad(em ? 'That email does not look right.' : 'Type your email.', '#olMail');
+    if ((k === 'mail' || (k === 'new' && S.step === 2)) && !mailOk(em)) return bad(em ? 'That email does not look right.' : 'Type your email.', '#olMail');
     if (k === 'mail') { if (!send({ t: 'email', e: em })) bad('Not connected yet. Try again in a moment.'); return; }
-    if ((k === 'in' || S.step === 1) && p.length < 6) return bad('Password: at least 6 characters.', '#olPass');
+    if ((k === 'in' || S.step === 2) && p.length < 6) return bad('Password: at least 6 characters.', '#olPass');
     if (S.st !== 'guest' || !S.ws) { connect(); return bad('Not connected yet. Try again in a moment.'); }
     if (k === 'in') { const u = $('#olLog').value.trim(); if (u.length < 3) return bad('Type your email or your player name.', '#olLog'); S.busy = true; buttons(); send({ t: 'login', u, p }); return; }
-    if (S.step === 1) { S.busy = true; buttons(); const r = await ask({ e: em }); S.busy = false; if (S.tab !== 'new' || S.step !== 1) return buttons(); if (!r.ok) { if (r.used) { $('#olLog').value = em; setTab('in'); } return bad(r.m, r.used ? '#olPass' : '#olMail'); } S.step = 2; view(); $('#olUser').focus(); return; }
-    const u = nameFix($('#olUser').value), dob = dobRead(); if (u.length < 3) return bad('Your name: at least 3 letters.', '#olUser'); $('#olUser').value = u;
-    if (!dob) return bad('Pick your day, month and year of birth.');
-    S.busy = true; buttons(); clearTimeout(S.nameT); const r = await ask({ u }); if (!r.ok) { nameSay(r.m, 'bad', r.s); return bad(r.m); }
+    const u = nameFix($('#olUser').value), dob = dobRead();
+    if (S.step === 1) {
+      if (u.length < 3) return bad('Your name: at least 3 letters.', '#olUser'); $('#olUser').value = u;
+      if (!dob) return bad('Pick your day, month and year of birth.');
+      S.busy = true; buttons(); clearTimeout(S.nameT); const r = await ask({ u }); S.busy = false; if (S.tab !== 'new' || S.step !== 1) return buttons(); if (!r.ok) { nameSay(r.m, 'bad', r.s); return bad(r.m); }
+      S.step = 2; view(); $('#olMail').focus(); return;
+    }
+    S.busy = true; buttons(); const r = await ask({ e: em }); if (S.tab !== 'new' || S.step !== 2) { S.busy = false; return buttons(); } if (!r.ok) { if (r.used) { $('#olLog').value = em; setTab('in'); } return bad(r.m, r.used ? '#olPass' : '#olMail'); }
     api.newMe(u); const L = api.look();   // from here on the person they picked is theirs
     if (!send({ t: 'reg', u, p, e: em, dob, cash: api.getCash(), look: L || undefined, life: api.getLife ? api.getLife() : undefined })) bad('Not connected yet. Try again in a moment.');
   }
@@ -534,6 +585,10 @@ export function createOnline(api) {
   // by Lagos time of day), d = players seen in the last 24 h. Both are real numbers; the first
   // is the NPC population, never passed off as players.
   function cnt(m) { if (m.c != null) S.c = m.c; if (m.d != null) S.d = m.d; }
+  // the green count at the top: how many real players are online, and how many of them are close to you
+  let nearN = 0, nearT = 0;
+  function nearSay(n, dt) { if (n === nearN) { nearT = 0; return; } if (n < nearN && (nearT += dt) < 1.5) return; nearT = 0; nearN = n; chipText(); }   // (going down waits a moment)
+  function chipText() { const chip = $('#onlN'); if (!chip) return; chip.hidden = !S.me; const t = `${S.n} online`, w = nearN ? `${nearN} near you` : ''; if (chip.dataset.t === t + w) return; chip.dataset.t = t + w; chip.textContent = ''; const b = document.createElement('b'); b.textContent = t; chip.append(b); if (w) { const e = document.createElement('i'); e.textContent = w; chip.append(e); } chip.setAttribute('aria-label', `${t}${w ? ', ' + w : ''}. See who is online`); }
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   function cityText() { const a = []; if (S.c) a.push(`${S.c.toLocaleString()} Lagosians on the street`); if (S.d) a.push(`${S.d} played today`); return a.join(' · '); }
   function ui() {
@@ -542,11 +597,11 @@ export function createOnline(api) {
     const sub = $('#onlSub'), set = $('#olSetSub');
     const line = S.old ? 'New version out: reload the page' : S.kicked ? 'Signed in on another phone · tap to play here' : S.me ? `Online as ${S.me.name} · ${S.n} in Lagos` : saved && saved.tok ? (st === 'connecting' ? 'Connecting…' : 'Can’t reach the server · trying again') : 'Sign in to see other players';
     if (set) set.textContent = line;
-    if (sub) sub.textContent = S.old ? 'New version out. Reload the page.' : S.kicked ? 'Signed in on another phone. Tap to play here.' : S.me ? `As ${S.me.name}${S.n ? ` · ${plural(S.n, 'player')} in Lagos` : ''}${S.c ? ` · ${S.c.toLocaleString()} on the street` : ''}` : saved && saved.tok ? (st === 'connecting' ? 'Connecting…' : 'Can’t reach the server. Trying again.') : `Play with real people${S.n ? ` · ${plural(S.n, 'player')} in Lagos` : ''}${S.c ? ` · ${S.c.toLocaleString()} on the street` : ''}`;
+    if (sub) sub.textContent = S.old ? 'New version out. Reload the page.' : S.kicked ? 'Signed in on another phone. Tap to play here.' : S.me ? `As ${S.me.name}${S.n ? ` · ${plural(S.n, 'player')} in Lagos` : ''}${S.c ? ` · ${S.c.toLocaleString()} on the street` : ''}` : saved && saved.tok ? (st === 'connecting' ? 'Connecting…' : 'Can’t reach the server. Trying again.') : 'New here? It is free';
     lobbyText();
     const btn = $('#onlBtn'); if (btn) btn.classList.toggle('on', !!S.me);
     // the HUD
-    const chip = $('#onlN'); if (chip) { chip.hidden = !S.me; chip.textContent = `${S.n} online`; }
+    chipText();
     const cb = $('#chatBtn'); if (cb) cb.hidden = !S.me; frUI();
     if (!S.me && CH.open) closeChat();
     // the panel
@@ -585,7 +640,7 @@ export function createOnline(api) {
   }
   function openFriends() { openPanel(); setTimeout(() => { const h = $('#olFrH'); if (h) h.scrollIntoView({ block: 'start' }); const i = $('#olFrIn'); if (i && !FRS.in.length) i.focus(); }, 60); }
   // the start screen: a new face sees "Create account" and "Sign in", a known one goes straight in
-  function lobbyText() { const h = $('#haveBtn'), b = $('#onlBtn b'), known = !!S.me || !!(saved && saved.tok); if (h) h.hidden = known; if (b) b.textContent = known ? 'Enter Lagos' : 'Create account'; }
+  function lobbyText() { const h = $('#haveBtn'), b = $('#onlBtn b'), known = !!S.me || !!(saved && saved.tok); if (h) h.hidden = known; if (b) b.textContent = known ? 'Enter Lagos' : 'Get your pass'; }
   function openLive(k) { S.wantLive = true; if (!S.me) setTab(k || (saved && saved.name ? 'in' : 'new')); openPanel(); S.wantLive = true; const i = $(S.tab === 'in' ? '#olLog' : '#olMail'); if (i && !i.value && !api.touch()) setTimeout(() => i.focus(), 50); }
   // an account from before emails: ask for it on the way in, once a day; true = the card is open and `then` comes after it
   function askMail(then) { if (!S.me || S.me.email) return false; const d = String(Math.floor(Date.now() / 864e5)); try { if (localStorage.getItem('naija-askmail') === d) return false; localStorage.setItem('naija-askmail', d); } catch (e) { return false; } setTab('mail'); openPanel(); S.mailThen = then; return true; }
@@ -598,13 +653,13 @@ export function createOnline(api) {
     $('#olSetBtn') && $('#olSetBtn').addEventListener('click', openPanel);
     $('#olClose').addEventListener('click', closePanel);
     P.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closePanel(); });
-    dobPick(); for (const s of ['#olDobD', '#olDobM', '#olDobY']) $(s).addEventListener('change', hideMsg);
+    dobPick(); for (const s of ['#olDobD', '#olDobM', '#olDobY']) $(s).addEventListener('change', () => { hideMsg(); pass(S.tab); });
     $('#olForm').addEventListener('submit', e => { e.preventDefault(); submit(); });
     $('#haveBtn').addEventListener('click', () => openLive('in'));
     $('#olBack').addEventListener('click', () => { S.step = 1; hideMsg(); view(); });
     $('#olSwap').addEventListener('click', () => { if (S.tab === 'mail') { closePanel(); return; } if (S.tab === 'in' && api.needPick && api.needPick()) { closePanel(); return; } setTab(S.tab === 'new' ? 'in' : 'new'); });
     $('#olEye').addEventListener('click', () => { const i = $('#olPass'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; $('#olEye').textContent = on ? 'Hide' : 'Show'; $('#olEye').setAttribute('aria-pressed', String(on)); });
-    $('#olUser').addEventListener('input', () => { hideMsg(); nameLook(); });
+    $('#olUser').addEventListener('input', () => { hideMsg(); nameLook(); pass(S.tab); }); $('#olLog').addEventListener('input', () => pass(S.tab));
     $('#olForgot').addEventListener('click', () => { const f = $('#olForgotF'); f.hidden = !f.hidden; $('#olResetF').hidden = true; if (!f.hidden) $('#olFUser').value = $('#olLog').value; hideMsg(); view(); });
     $('#olForgotF').addEventListener('submit', e => { e.preventDefault(); if (S.busy) return; const u = $('#olFUser').value.trim(); if (u.length < 3) return showErr('forgot', 'Type your email or player name.'); S.busy = true; buttons(); send({ t: 'forgot', u }); });
     $('#olResetF').addEventListener('submit', e => { e.preventDefault(); if (S.busy) return; S.busy = true; buttons(); send({ t: 'reset', u: $('#olFUser').value.trim(), code: $('#olCode').value.trim(), p: $('#olRPass').value }); });
@@ -617,12 +672,13 @@ export function createOnline(api) {
     $('#olFrForm') && $('#olFrForm').addEventListener('submit', e => { e.preventDefault(); const u = $('#olFrIn').value.trim(); if (u.length < 3) return frMsg('Type your friend\'s username.', false); if (send({ t: 'fr', a: 'add', u })) $('#olFrIn').value = ''; });
     $('#frBtn') && $('#frBtn').addEventListener('click', openFriends);
     // chat
+    { const q = $('#onlN'); if (q) q.addEventListener('click', () => { if (api.people) api.people('near'); }); }
     $('#chatBtn').addEventListener('click', () => { if (CH.open) closeChat(); else if (api.people) api.people(); else openChat(); });
     $('#chatBar').addEventListener('submit', e => { e.preventDefault(); sendChat(); });
     $('#chatBar').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') closeChat(); });
     $('#chatX').addEventListener('click', closeChat);
     for (const b of document.querySelectorAll('#chatSeg button')) b.addEventListener('click', () => { CH.ch = b.dataset.ch; chatSeg(); $('#chatIn').focus(); });
-    addEventListener('keydown', e => { if (e.key === 'Enter' && S.me && api.started() && !CH.open && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) && $('#onlinePanel').hidden) { e.preventDefault(); openChat(); } });
+    addEventListener('keydown', e => { if (e.key === 'Enter' && S.me && api.started() && !CH.open && !/\b(pplon|talkon)\b/.test(document.body.className) && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) && $('#onlinePanel').hidden) { e.preventDefault(); openChat(); } });
   }
 
   bind();
@@ -639,7 +695,8 @@ export function createOnline(api) {
     friendPose: id => { const R = RS.get(id); if (!R || !R.s || !R.s.v || R.s.in || !isFr(R.n)) return null; return R.s; },
     isFriend: isFr, get myId() { return S.me ? S.me.id : 0; },
     // the chat room of a building (src/chatroom.js): its words in the list, the third choice in the chat bar, who is a friend (1) or was asked (2), who is muted
-    roomSaid: (n, m) => { CH.lines.push({ n, m, ch: 'r', mine: !!S.me && n === S.me.name, t: performance.now() }); if (CH.lines.length > CHAT_MAX) CH.lines.shift(); if (!CH.mute.has(n.toLowerCase())) drawChat(); },
+    roomSaid: (n, m) => { if (CH.mute.has(n.toLowerCase())) return; const mine = !!S.me && n === S.me.name; if (mine && api.talk) api.talk.sent('', 'r'); line({ n, m, ch: 'r', mine }); },
+    line, whoAt, facing, whoIs, lastLine: () => { const l = [...CH.lines].reverse().find(l => !l.mine); return l && performance.now() - l.t < 30000 ? () => answer(l) : null; },
     roomSeg: on => { const q = document.querySelector('#chatSeg button[data-ch=r]'); if (q) q.hidden = !on; if (!on) { if (CH.ch === 'r') { CH.ch = 'n'; chatSeg(); } if (CH.lines.some(l => l.ch === 'r')) { CH.lines = CH.lines.filter(l => l.ch !== 'r'); drawChat(); } } },
     friendState: n => (isFr(n) ? 1 : has(FRS.out, n) ? 2 : 0), isMuted: n => CH.mute.has(n.toLowerCase()), mute: n => muteAsk(n), nameCol,
     mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
@@ -647,7 +704,8 @@ export function createOnline(api) {
     friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h && !/^resto@/.test(f.h) })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
     shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
-    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
+    carAt: (x, z, r) => { for (const R of RS.values()) if (R.s && !R.s.in && R.s.v && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },   // another player's car stands there
+    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^q\d$/.test(R.s.a) || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
     bodyOf: n => { for (const R of RS.values()) if (R.n === n && R.inner && R.s) return R; return null; },   // the body drawn for a player you see
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
@@ -656,6 +714,7 @@ export function createOnline(api) {
     // everybody near you: where they are, what they are doing ('k': lying down), their stars and badge
     nearby: () => { const out = []; for (const R of RS.values()) { const s = R.s; if (!s || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z, r: s.r, a: s.a, q: s.q | 0, v: s.v, w: R.w | 0, b: R.b || '', jb: R.jb || '', pt: R.pt || '', ed: R.ed || '', g: R.g || 'm' }); } return out; },
     bodies: () => [...RS.values()].filter(R => R.root && R.root.visible && R.inner && !R.seat).map(R => ({ id: R.id, n: R.n, jb: R.jb || '', bg: R.bg || '', cn: R.cn, inner: R.inner, f: R.f, body: R.bodyI && R.bodyI.inner === R.inner ? R.bodyI : (R.bodyI = { cast: R.cast, inner: R.inner, root: R.root }), yaw: R.s ? R.s.r : 0, y: R.s ? R.s.y : 0, x: R.s ? R.s.x : 0, z: R.s ? R.s.z : 0 })),   // who can be seen on foot (the sellers' side bags)
+    dots: () => { const out = []; if (!api.inside()) for (const R of RS.values()) if (R.s && !R.s.in && R.d < 200) out.push([R.s.x, R.s.z, isFr(R.n) ? 1 : 0]); return out; },   // the real players round you, for the little map
     spot: id => { const R = RS.get(id); return R && R.s ? { x: R.s.x, y: R.s.y, z: R.s.z } : null; },
     get myId() { return S.me ? S.me.id : -1; },
     get signedIn() { return !!S.me; },

@@ -35,7 +35,7 @@ test('worth counts what was really paid for; the news goes to everybody once; th
 
 test('an old account: its old houses count, quietly, and only as far as its old earnings go', async () => {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-rich-')), 't.db'); let db = openDb(f); const a = add(db, 'Old', 100000);
-  db.log(a, 5, 30000000, 0, 30000000, 'play'); db.raw.exec('DROP TABLE rich; DROP TABLE before10; PRAGMA user_version=9'); db.close();
+  db.log(a, 5, 30000000, 0, 30000000, 'play'); db.raw.exec('INSERT OR IGNORE INTO gift(uid, n) SELECT id, 0 FROM users'); db.raw.exec('DROP TABLE rich; DROP TABLE before10; PRAGMA user_version=9'); db.close();
   db = openDb(f); const W = createWorld({ db }), A = await enter(W, db, a); assert.equal(A.last('rme').w, 1000000);
   await A.say({ t: 'rich', a: 'own', p: 800000000 * 2 }); assert.equal(A.last('rme').w, 1601000000); assert.equal(A.last('rme').k, 3); assert.equal(A.last('rme').up, undefined); assert.equal(A.last('rnew'), undefined, 'not news');
   await A.say({ t: 'rich', a: 'own', p: 9e13 }); assert.equal(A.last('rme').w, 3451000000, 'capped by the old earnings'); W.stop(); db.close();

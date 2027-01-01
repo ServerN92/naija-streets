@@ -145,5 +145,6 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   }
   const rank = (uid, k) => { const d = get(uid); return d.certs[k] ? level(d.work[k] || 0) : -1; };
   function demote(uid, k, to) { const d = get(uid), n = SCH.steps[Math.max(0, Math.min(SCH.steps.length - 1, to))]; if ((d.work[k] || 0) > n) { d.work[k] = n; put(uid, d); } const C = ctx.online && ctx.online.get(uid); if (C && C.user) { wear(C, d); me(C, d); } }
-  return { rank, demote, mul, tick, principal: () => P.uid, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, put, certs: uid => Object.keys(get(uid).certs) };
+  return { rank, demote, mul, tick, principal: () => P.uid, hello: C => { const d = get(C.user.id); wear(C, d); me(C, d); }, handle, get, put, certs: uid => Object.keys(get(uid).certs),
+    papers: uid => { const d = get(uid); return Object.keys(d.certs).filter(has).map(id => ({ id, n: COURSES[id].n, e: COURSES[id].e, s: d.cs[id] || '', t: d.certs[id] })); } };
 }

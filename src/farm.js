@@ -94,7 +94,7 @@ export function createFarm(api) {
     'turf', 'turf_low', 'turf_bare', 'turf_wet', 'grain'];
   // the living plants and soil, the baskets and tools, the farmer's moves (src/farmcrops.js, farmkit.js, farmbody.js)
   const crops = api.crops(THREE, { low: api.low, lite: api.lite, url: api.url }), kit = api.kit(THREE, scene, api.lite), body = api.bodyMoves(THREE), UNIT = api.UNIT;
-  function growModels() { M.bed = crops.soilField(); for (const c of Object.keys(CROPS)) [.24, .6, 1].forEach((g, i) => { M[c + '_' + (i + 1)] = crops.field(c, g); }); }
+  async function growModels() { M.bed = crops.soilField(); for (const c of Object.keys(CROPS)) for (const [i, g] of [.24, .6, 1].entries()) { if (api.breathe) await api.breathe(); M[c + '_' + (i + 1)] = crops.field(c, g); } }   // (phones: a crop per picture)
   async function load() {
     if (loading) return; loading = true;
     try {
@@ -105,7 +105,7 @@ export function createFarm(api) {
       jobs.push(api.registerTruck().catch(e => console.warn('truck', e)));
       jobs.push(api.registerLorry().catch(e => console.warn('lorry', e)));
       let left = jobs.length; jobs.forEach(j => j.then(() => { left--; })); loadLeft = () => left;
-      await Promise.all(jobs); growModels();
+      await Promise.all(jobs); await growModels();
       for (const n of ['store', 'store_roof', 'nest', 'coop', 'palm']) for (const g of [M[n] && M[n].geo, M[n] && M[n].geo1]) { const a = g && g.attributes.color; if (!a) continue; const b = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { const R0 = a.getX(i), G0 = a.getY(i), B0 = a.getZ(i), k = 1 + 1.9 * Math.max(0, 1 - (R0 + G0 + B0) / .75), f = .035 * (k - 1); b.set([R0 * k + f * 1.7, G0 * k + f * 1.05, B0 * k + f * .6], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(b, 3)); }   // old sun-bleached planks, not black ones
  ready = true; build(); buildNpcs();
     } catch (e) { console.warn('farm', e); }
@@ -129,7 +129,7 @@ export function createFarm(api) {
     let fs = Math.round(c.height * (sub ? .46 : .6)); g.font = `900 ${fs}px Impact, 'Arial Black', sans-serif`; while (g.measureText(text).width > c.width * .92 && fs > 10) { fs -= 4; g.font = `900 ${fs}px Impact, 'Arial Black', sans-serif`; }
     g.fillText(text, c.width / 2, c.height * (sub ? .4 : .5));
     if (sub) { g.font = `700 ${Math.round(c.height * .2)}px Arial, sans-serif`; g.fillStyle = '#8a2a1a'; g.fillText(sub, c.width / 2, c.height * .8); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t._once = 1;
     const mat = new THREE.MeshBasicMaterial({ map: t, side: both ? THREE.DoubleSide : THREE.FrontSide, toneMapped: false });
     const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); o.position.set(x, y, z); o.rotation.y = rot; o.layers.set(1); scene.add(o); return o;
   }
@@ -921,7 +921,7 @@ export function createFarm(api) {
       { name: '📖 How farming works', sub: 'Plant, water, harvest. Feed the cow and hens. Sell at the market.', btn: 'READ', act: howMenu }]); return; }
     api.openMenu('FARM OFFICE', 'Officer: "How the farm dey go?"', () => [
       { name: '📖 How farming works', sub: 'Every job, step by step', btn: 'READ', act: howMenu },
-      { name: '👨🏾‍🌾 Hire Musa the farmhand', sub: handOn() ? `Working till ${new Date(S.hand).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}` : 'Waters, harvests, milks, collects eggs, feeds the animals (one game day)', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn(), act: () => hireHand() },
+      { face: [api.faceUrl('musa')], name: 'Musa the farmhand', stars: 4.7, sub: handOn() ? `Working till ${new Date(S.hand).toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' })}` : 'Waters, harvests, milks, collects eggs and feeds the animals', tag: `${naira(HAND_PAY)} a day`, btns: [{ t: handOn() ? 'Working now' : 'Hire', off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
       { name: '🐔 Buy a hen', sub: S.hens.length >= MAX_HENS ? 'The coop is full' : `${S.hens.length} hens now`, btn: naira(HEN_PRICE), off: S.hens.length >= MAX_HENS, act: () => buyHen() },
       { name: '🐄 Buy a cow', sub: S.cows.length >= MAX_COWS ? 'The pen is full' : `${S.cows.length} now`, btn: naira(COW_PRICE), off: S.cows.length >= MAX_COWS, act: () => buyCow() },
       { name: `🚚 Call ${DRIVER}'s pickup`, sub: S.trip ? `On a trip (${S.trip.phase})` : `Takes ${TRUCK_CAP} items from your store to market, keeps 15%`, btn: 'CALL', off: !!S.trip || !stored(), act: () => { api.closeMenu(); callTruck(); } },
@@ -950,7 +950,7 @@ export function createFarm(api) {
         { name: `🐄 Buy a cow (${S.cows.length}/${MAX_COWS})`, sub: 'More milk. She walks into your pen', btn: naira(COW_PRICE), off: S.cows.length >= MAX_COWS || api.cash() < COW_PRICE, act: () => buyCow() },
         { name: `🐔 Buy a hen (${S.hens.length}/${MAX_HENS})`, sub: 'More eggs', btn: naira(HEN_PRICE), off: S.hens.length >= MAX_HENS || api.cash() < HEN_PRICE, act: () => buyHen() },
         ...(STORE_UP.find(([c]) => c > S.cap) ? [(([c, pr]) => ({ name: `🏚️ Bigger store (${c})`, sub: `Holds ${c} instead of ${S.cap}`, btn: naira(pr), off: api.cash() < pr, act: () => bigger() }))(STORE_UP.find(([c]) => c > S.cap))] : []),
-        { name: '👨🏾‍🌾 Hire Musa the farmhand', sub: handOn() ? 'Working now' : 'Waters, harvests, picks and feeds for one game day', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
+        { img: api.faceUrl('musa'), name: 'Musa the farmhand', sub: handOn() ? 'Working now' : 'Waters, harvests, picks and feeds for one game day', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
       { h: 'Sell', rows: [
         { name: `🚚 ${DRIVER}'s pickup`, sub: S.trip ? `On the way (${S.trip.phase})` : 'Takes your goods to market, keeps 15%', btn: S.trip ? 'BUSY' : 'CALL', off: !!S.trip || !stored(), act: callTruck },
         { name: '🧺 You carry', sub: S.carry ? list(S.carry) : 'Pick up at your store', btn: S.carry ? 'SHOW BUYER' : 'SHOW STORE', act: () => S.carry ? api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer' }) : api.gps(W(SIN.u, SIN.v).x, W(SIN.u, SIN.v).z, { name: 'Your farm store' }) }] },

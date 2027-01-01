@@ -15,11 +15,11 @@ export const MEGA = {
 };
 // by: the work whose boss may buy it
 export const FIRMS = {
-  water: { n: 'Eko Springs Water', e: '💧', price: 1 * B, by: 'water' },
+  water: { n: 'Eko Springs Water', e: '💧', price: 1 * B, by: 'resto' },
   cleaning: { n: 'Sparkle Lagos Cleaning', e: '🧹', price: 1.5 * B, by: 'cleaning' },
   okada: { n: 'Naija Bikes Factory', e: '🏍️', price: 2.5 * B, by: 'okada' },
   fashion: { n: 'Ankara Royal Mills', e: '👗', price: 5 * B, by: 'fashion' },
-  dispatch: { n: 'Oya Cargo and Logistics', e: '📦', price: 8 * B, by: 'dispatch' },
+  dispatch: { n: 'Oya Cargo and Logistics', e: '📦', price: 8 * B, by: 'okada' },
   farmer: { n: 'Green Oko Foods', e: '🌽', price: 12 * B, by: 'farmer' },
   interior: { n: 'Iroko Furniture Works', e: '🛋️', price: 18 * B, by: 'interior' },
   park: { n: 'Danfo Nation Transport', e: '🚐', price: 25 * B, by: 'park' },

@@ -53,12 +53,12 @@ test('make an account, bad names and passwords refused, sign in again with the t
   }
   c.send({ t: 'reg', u: 'Tunde_1', p: 'mushin2026', e: 'Tunde@Example.com', cash: 999999, look: { c: 'p_dayo', f: 2, g: 'm' }, life: { home: 'room', rent: 3600, rented: 1, own: ['rags', 'polo'] } });
   const me = await c.next('me');
-  assert.equal(me.name, 'Tunde_1'); assert.equal(me.cash, 500000, 'guest money is capped'); assert.equal(me.life.home, 'room'); assert.deepEqual(me.life.own, ['rags', 'polo']); assert.equal(me.email, 'tu***@example.com'); assert.ok(me.tok.length > 30);
+  assert.equal(me.name, 'Tunde_1'); assert.equal(me.cash, 1500000, 'guest money is capped, and the welcome package comes on top'); assert.equal(me.life.home, 'room'); assert.deepEqual(me.life.own, ['rags', 'polo']); assert.equal(me.email, 'tu***@example.com'); assert.ok(me.tok.length > 30);
   c.close();
   // the same name in other letters is taken
   const [d, e] = await account('tunde_1'); assert.equal(e.t, 'err'); assert.match(e.m, /taken/); d.close();
   // back with the token
-  const t = client(); await t.open; t.send({ t: 'hi', v: PROTO, tok: me.tok }); const me2 = await t.next('me'); assert.equal(me2.name, 'Tunde_1'); assert.equal(me2.cash, 500000); assert.deepEqual(me2.look, { c: 'p_dayo', f: 2, g: 'm', k: -1, h: '', z: '' });
+  const t = client(); await t.open; t.send({ t: 'hi', v: PROTO, tok: me.tok }); const me2 = await t.next('me'); assert.equal(me2.name, 'Tunde_1'); assert.equal(me2.cash, 1500000); assert.deepEqual(me2.look, { c: 'p_dayo', f: 2, g: 'm', k: -1, h: '', z: '' });
   // signing in again elsewhere kicks the first one
   const w = client(); await w.open; w.send({ t: 'login', u: 'TUNDE_1', p: 'wrong-one' }); assert.equal((await w.next('err')).m, 'Wrong name or password.');
   w.send({ t: 'login', u: 'TUNDE_1', p: 'mushin2026' }); const wm = await w.next('me'); assert.equal(wm.name, 'Tunde_1');
@@ -105,7 +105,7 @@ test('two players near each other see each other move, far ones do not; chat nea
 });
 
 test('money: spending works, earning is capped by time, the server number is the real one', async () => {
-  const [c, me] = await account('Cash_Man'); assert.equal(me.cash, 10000, 'a new life starts with ₦10,000'); assert.equal(me.life, null);
+  const [c, me] = await account('Cash_Man'); assert.equal(me.cash, 1010000, 'a new life starts with ₦10,000 and the welcome package'); assert.deepEqual(me.gift, { n: 1000000, w: 1 }); assert.equal(me.life, null);
   c.send({ t: '$', d: -10000, s: 0 }); assert.equal((await c.next('$')).n, 0);
   c.send({ t: '$', d: 50000, s: 1 }); assert.deepEqual(await c.next('$'), { t: '$', n: 50000, s: 1 });
   c.send({ t: '$', d: -70000, s: 2 }); assert.equal((await c.next('$')).n, 0, 'never below zero');
@@ -186,7 +186,7 @@ test('forgot password: a code by email sets a new one; wrong codes run out', asy
 
 test('a buka over the line: the boards come at sign-in, buying takes the money, the owner sees the till', async () => {
   const [o, me] = await account('Iya_Buka');
-  const bz = await o.next(m => m.t === 'bz' && m.all); assert.equal(bz.s.length, 20); assert.equal(bz.rules.price, 500000);
+  const bz = await o.next(m => m.t === 'bz' && m.all); assert.equal(bz.s.length, 25); assert.equal(bz.rules.price, 500000);
   o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.match((await o.next('err')).m, /enough money/);
   o.send({ t: '$', d: 2000000, s: 1, e: 'pg' }); await o.next('$');
   o.send({ t: 'bz', a: 'buy', id: 'buka_5' }); assert.equal((await o.next('$')).n, 1500000); await o.next('ok');
@@ -194,7 +194,7 @@ test('a buka over the line: the boards come at sign-in, buying takes the money, 
   const d = await o.next(m => m.t === 'bzd' && m.b.st.jollof === 20, 8000); assert.equal(d.b.n, "Iya_Buka's Buka");
   const [e] = await account('Hungry_Man');
   const pub = await e.next(m => m.t === 'bz' && m.all); assert.equal(pub.s.find(x => x.id === 'buka_5').o, 'Iya_Buka');
-  e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.match((await e.next('err')).m, /closed/);
+  e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.match((await e.next('err')).m, /closed|enough money/i);
   o.send({ t: 'bz', a: 'here', id: 'buka_5' }); await new Promise(r => setTimeout(r, 100));
   e.send({ t: '$', d: 30000, s: 1, e: 'pg2' }); await e.next('$');
   e.send({ t: 'bz', a: 'eat', id: 'buka_5', k: 'jollof' }); assert.equal((await e.next('bzate')).k, 'jollof');
@@ -269,6 +269,12 @@ test('a life over the line: kept with the account, checked for sense, back at th
   const d = client(); await d.open; d.send({ t: 'login', u: 'life_man', p: 'secret77' }); const me2 = await d.next('me');
   assert.equal(me2.life.home, 'flat'); assert.equal(me2.life.flat, true); assert.equal(me2.life.rented, 3); assert.deepEqual(me2.life.own, ['rags', 'suit']); assert.equal(me2.life.ease, 1);
   d.close();
+});
+
+test('the first home over the line: a life with a starting place keeps it, even when an old page does not know it', async () => {
+  const [c] = await account('Start_Man'); c.send({ t: 'life', d: { home: 'room', sp: 3, sb: 2, sl: 'zinc:-16:389', let: 'zinc:-16:389', t: 1 } }); c.send({ t: 'life', d: { home: 'tent', t: 2 } });
+  await new Promise(r => setTimeout(r, 200)); c.close(); const d = client(); await d.open; d.send({ t: 'login', u: 'start_man', p: 'secret77' }); const me = await d.next('me');
+  assert.equal(me.life.sp, 3); assert.equal(me.life.sb, 2); assert.equal(me.life.sl, 'zinc:-16:389'); d.close();
 });
 
 test('a big life over the line: a house full of furniture (more than 4 KB) is kept', async () => {

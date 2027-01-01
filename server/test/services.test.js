@@ -11,7 +11,7 @@ function setup(db = openDb(':memory:')) {
     give: (C, n) => { C.cash += n; }, spend: (C, n) => { if (C.cash < n) return false; C.cash -= n; return true; }, credit: (uid, n) => { const C = online.get(uid); if (C) C.cash += n; else back.push([uid, n]); },
     user: n => { const u = db.user(n); return u ? { id: u.id, name: u.name } : null; }, house: (C, h) => (h && h.k ? { k: h.k, x: 0, z: 0, l: 'House', e: '' } : null), grant: (a, b) => book.add(a + ':' + b), ungrant: (a, b) => book.delete(a + ':' + b) };
   const back = []; const sv = createServices({ db, now: () => t, ctx }), last = (C, k) => [...sent].reverse().find(([n, o]) => n === C.user.name && o.t === k)?.[1];
-  return { certs, sv, mk, last, online, book, back, db, adv: ms => { t += ms; } };
+  return { ctx, certs, sv, mk, last, online, book, back, db, adv: ms => { t += ms; } };
 }
 const doJob = (T, C, k, h) => { T.sv.handle(C, { a: 'take', k, h, em: 'Chief Obi' }); C.p.in = `${h}@Chief Obi`; for (let i = 0; i < SV_JOBS[k].n; i++) { T.adv(SV.spotMs); T.sv.handle(C, { a: 'sp' }); } };
 test('a cleaning job pays once every spot is clean, only inside that house, not too fast', () => {
@@ -29,7 +29,7 @@ test('rich houses open with experience, and each day has an end', () => {
 });
 test('a player hires a player to clean: held, cleaned spot by spot, paid', () => {
   const T = setup(), e = T.mk('Emeka', 1000000), w = T.mk('Wura'), h = { k: 'flat' }; T.sv.handle(w, { a: 'on', k: 'clean', p: 500 }); assert.match(T.last(w, 'err').m, /price/); T.sv.handle(w, { a: 'on', k: 'clean', p: 400000 });
-  T.sv.handle(e, { a: 'me' }); assert.deepEqual(T.last(e, 'svme').list, [{ n: 'Wura', k: 'clean', p: 400000, w: 0, g: 0 }]);
+  T.sv.handle(e, { a: 'me' }); assert.deepEqual(T.last(e, 'svme').list, [{ n: 'Wura', k: 'clean', p: 400000, w: 0, g: 0, c: '' }]);
   T.sv.handle(e, { a: 'hire', u: 'Wura', k: 'clean', p: 400000, h }); assert.match(T.last(e, 'err').m, /Enter the house/); e.p.in = 'flat@Emeka'; T.sv.handle(e, { a: 'hire', u: 'Wura', k: 'clean', p: 10, h }); assert.match(T.last(e, 'err').m, /price/);
   T.sv.handle(e, { a: 'hire', u: 'Wura', k: 'clean', p: 400000, h }); const id = T.last(w, 'svask').id; assert.equal(e.cash, 1000000); T.sv.handle(w, { a: 'yes', id }); assert.equal(e.cash, 600000); assert.equal(T.book.size, 1);
   T.sv.handle(e, { a: 'spots', l: [[1, 2, 0], [3, 4, 2], ['x', 1, 0]] }); assert.equal(T.last(w, 'svspots').l.length, 2); T.adv(2000); T.sv.handle(w, { a: 'did', i: 0 }); assert.equal(T.last(e, 'svdid'), undefined, 'not in the room');
@@ -50,9 +50,15 @@ test('the times your floors were cleaned are kept, anything else is dropped', ()
 });
 test('graduates earn more, and an old cheap price is lifted to the lowest one allowed', () => {
   const T = setup(), a = T.mk('Ngozi'), b = T.mk('Uche'); T.certs[a.user.id] = 2; T.sv.handle(a, { a: 'me' }); assert.equal(T.last(a, 'svme').jobs[0].pay, 100000); doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(a.cash, 100000); assert.equal(T.last(a, 'svpaid').pay, 100000);
-  T.db.raw.prepare('INSERT INTO svc(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(a.user.id, JSON.stringify({ on: 1, k: 'clean', p: 1000 })); a.svc = null; T.sv.handle(b, { a: 'me' }); assert.deepEqual(T.last(b, 'svme').list, [{ n: 'Ngozi', k: 'clean', p: SV.min, w: 0, g: 1 }]);
+  T.db.raw.prepare('INSERT INTO svc(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(a.user.id, JSON.stringify({ on: 1, k: 'clean', p: 1000 })); a.svc = null; T.sv.handle(b, { a: 'me' }); assert.deepEqual(T.last(b, 'svme').list, [{ n: 'Ngozi', k: 'clean', p: SV.min, w: 0, g: 1, c: '' }]);
 });
 test('the ranks of the cleaners follow the finished jobs, and a sacked cleaner goes one step down', () => {
   const T = setup(), a = T.mk('Ngozi'), h = 'let:zinc:10:-20'; assert.equal(T.sv.rank(a.user.id), 0); for (let i = 0; i < 6; i++) doJob(T, a, 'room', h); assert.equal(T.sv.rank(a.user.id), 2);
   T.sv.demote(a.user.id, 1); assert.equal(T.sv.rank(a.user.id), 1); assert.equal(T.last(a, 'svme').n, 2);
+});
+test('a food seller sets a price, works one shift at the joint of the player who hires, and is paid when it was a good shift', () => {
+  const T = setup(), a = T.mk('Ada', 1e6), b = T.mk('Bola'); b.p.look = { c: 'p_kemi' }; T.sv.handle(b, { a: 'on', k: 'sell', p: 300000 }); T.sv.handle(a, { a: 'me' }); assert.deepEqual([T.last(a, 'svme').list[0].c, T.last(a, 'svme').list[0].p], ['p_kemi', 300000], 'with the picture and the price');
+  T.sv.handle(a, { a: 'hire', u: 'Bola', k: 'sell', p: 300000, b: 'mama_1' }); assert.match(T.last(a, 'err').m, /your own food joint/); T.ctx.joint = (uid, id) => uid === a.user.id && id === 'mama_1' ? { id, n: "Ada's Kitchen" } : null; T.sv.handle(a, { a: 'hire', u: 'Bola', k: 'sell', p: 300000, b: 'mama_1' }); const q = T.last(b, 'svask'); assert.match(q.l, /Ada's Kitchen/); assert.equal(T.sv.job(b.user.id), null);
+  T.sv.handle(b, { a: 'yes', id: q.id }); assert.equal(a.cash, 700000); assert.equal(T.last(b, 'svgo').b, 'mama_1'); assert.deepEqual(T.sv.job(b.user.id), { b: 'mama_1', e: a.user.id }); T.sv.handle(b, { a: 'fin' }); assert.equal(T.sv.job(b.user.id).b, 'mama_1', 'only the shift finishes it');
+  T.sv.jobOn(b.user.id); T.sv.handle(a, { a: 'stop' }); assert.match(T.last(a, 'err').m, /serving/); T.sv.jobDone(b.user.id, 'mama_1', false); assert.equal(b.cash, 0); T.sv.jobDone(b.user.id, 'buka_1', true); assert.equal(b.cash, 0); T.sv.jobDone(b.user.id, 'mama_1', true); assert.equal(b.cash, 300000); assert.equal(T.sv.job(b.user.id), null); T.sv.jobDone(b.user.id, 'mama_1', true); assert.equal(b.cash, 300000);
 });
