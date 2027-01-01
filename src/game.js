@@ -16134,17 +16134,17 @@ function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); re
   const a=hero.act[key]=hero.mixer.clipAction(c); a.setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!(hero.ov&&hero.ov.name===key)&&!heroDo(key,{lock:false,force:true,to:1e6})) return 0; hero.ov.inW=.25; camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; return c.duration; }
 /* THE MONEY DANCE (src/joy.js). Whatever brings money in, he is happy about it: the pocket is watched, so every kind of money counts. He waits until he
    stands free (out of the car, no card on the screen, no police, no fight), turns to you and dances; a step stops it. */
-const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:{}}, joyOn=()=>{ const o=hero&&hero.ov, m=o&&/^joy_(\d)$/.exec(o.name); return m?+m[1]:0; };
-function joyMake(k,info){ if(JOY.for!==hero.cObj){ JOY.clip={}; JOY.for=hero.cObj; } return JOY.clip[k]=JOY.clip[k]||roomWise(()=>JOYX.joyClip(info,k)); }
-function joyStart(k){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(k,C.info), key='joy_'+k, a=hero.act[key]=hero.mixer.clipAction(c);
+const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:null}, joyOn=()=>{ const o=hero&&hero.ov, on=o&&o.name==='joy'; return on?1:0; };
+function joyMake(info){ if(JOY.for!==hero.cObj){ JOY.clip=null; JOY.for=hero.cObj; } return JOY.clip=JOY.clip||roomWise(()=>JOYX.joyClip(info)); }
+function joyStart(){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(C.info), key='joy', a=hero.act[key]=hero.mixer.clipAction(c);
   a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.3; hero.ov.outW=.35; JOY.last=T0; return c.duration; }
 function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
   const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
-  if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw-Math.PI,1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }
+  if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw+Math.PI*JOYX.joyTurn(hero.ov.t),1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }   // first his back to you, then round to you
   if(!JOY.n) return; if(T0-JOY.t>180){ JOY.n=0; return; }   // too long ago
   if(!hero||hero.ov||SPQ.on||CB.act||!sprFree()||!cardFree()||mode==='drive'||(NEWS&&NEWS.busy())||starCount()||FIGHT.near||BEG.on||CARRY.p||(CRAFT&&CRAFT.busy())||(mode==='interior'&&/mosque|church/.test(ROOM.name))){ JOY.calm=0; return; }
-  if((JOY.calm+=dt)<.35) return; const k=JOYX.joySize(JOY.n); if(k===1&&T0-JOY.last<15){ JOY.n=0; return; } if(JOY.for!==hero.cObj||!JOY.clip[k]){ let I=null; try{ I=homeClips().info; }catch(e){} if(I){ joyMake(k,I); return; } }   // working the dance out takes a moment: do that one frame before it starts, so the start is smooth
-  JOY.n=0; JOY.calm=0; joyStart(k); }
+  if((JOY.calm+=dt)<.35) return; if(JOY.n<5e4&&T0-JOY.last<15){ JOY.n=0; return; } if(JOY.for!==hero.cObj||!JOY.clip){ let I=null; try{ I=homeClips().info; }catch(e){} if(I){ joyMake(I); return; } }   // working the dance out takes a moment: do that one frame before it starts, so the start is smooth
+  JOY.n=0; JOY.calm=0; joyStart(); }
 function sprTick(){ if(!sprOn()) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')||!BAGX.spraying()){ heroEnd(); return; } hero.still=0; hero.fid=null; }
 /* THE PEOPLE AROUND SOMEBODY SPRAYING MONEY. Only real players spray; the street people never do: they come, stand round and look, wave and hail, or
    jump with both hands up. Two or more players spraying in one place: everybody turns to the one who has sprayed the most there (each player's sprays add
@@ -16352,7 +16352,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   const fit=n=>C.clips&&C.clips[n]?C.clips[n]:(PEOPLE.clips[n]?fitClip(PEOPLE.clips[n],names,hips.position):null), pc=n=>C2.poseClip(D,'on_'+n,C2.POSES[n]);
   const sit=async()=>{ const M=V2.movesDone||await v2Moves(), c=M&&M.g.animations.find(a=>a.name==='v2_sit'); return c?C2.retargetClip(c,M.S,D,{norm:true,travel:true}):pc('sit'); };
   let c=null;
-  if(/^joy\d$/.test(k)) c=JOYX.joyClip(D,+k.slice(3)); else if(k==='sit') c=await sit();
+  if(k==='joy') c=JOYX.joyClip(D); else if(k==='sit') c=await sit();
   else if(k==='eat'){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=pc('eat'); c=(await sit()).clone(); c.tracks=c.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); c.duration=eat.duration; }
   else if(k==='cook'||k==='sweep'||k==='bath') c=pc(k);
   else if(k==='bed'){ c=fit('f_lie')||fit('lie'); }
@@ -16374,7 +16374,7 @@ function onlineWalk(){
     if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:H.rsEat?'ea':'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(H.code) return at(H.code()); else if(k&&(!H.fade||H.faded)) return {...at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k),...(H.kind==='dance'?{q:0}:{})}; }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     { const e=dsEmote(); if(e>=0) return {...at('d'+(e+1)),q:hero.ov.dq||0,x:player.x,y:player.y,z:player.z,r:player.yaw}; }
-    { const e=joyOn(); if(e) return {...at('y'+e),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
+    { if(joyOn()) return {...at('y1'),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     { const e=sprOn(); if(e) return {...at('m'+e),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y,q:0}; }
   const sp=player.speed; let a='i';
