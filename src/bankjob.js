@@ -145,6 +145,6 @@ export function createBankJob(A) {
   const J = { S, cbn, mine, prog, step, way, near, dist, km, boss, take };
 
   // the card for players who came before the bankers: once, with what it pays
-  const offer = () => ({ title: '🏦 New career: Banker', text: `Work in one of 20 banks in Lagos. Start at ${day(POSTS[0][2])}, or be the first in a bank and you are its Branch Manager (${day(POSTS[14][2])}), then the Central Bank, up to Governor: ₦5 billion a day.`, small: 'You need 4 shifts a day at your desk. Miss work and your pay is cut. Do you want to change your work?' });
+  const offer = () => ({ pic: '🏦', title: 'New job in Lagos: Banker', big: day(POSTS[0][2]).replace(/ a day$/, ''), note: 'a day to start', text: 'Twenty banks are looking for workers. Be the first in a bank and you are its Branch Manager. From there you can climb to the Central Bank.', small: 'You work 4 shifts a day at your desk. Miss work and your pay is cut.' });
   return { S, J, take, view: T => bankView(A, J, T), prog, boss, step, title, label, place, left, mine, near, way, offer, get me() { return S.me; }, set me(m) { S.me = m; } };
 }
