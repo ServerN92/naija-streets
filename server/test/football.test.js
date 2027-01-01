@@ -112,3 +112,4 @@ test('another work in the middle of a match ends the football work; a dropped li
   const G = T.match((g, n) => { T.bot([a, b])(g, n); if (n === 500) { T.F.handle(a, { a: 'quit' }); assert.equal(T.F.recOf(a.user.id).on, 0); } });
   assert.ok(G.some(g => g.H.some(h => h.uid === b.user.id)), 'the place was kept'); assert.ok(!a.cash); assert.equal(T.F.recOf(a.user.id).on, 0); assert.ok(b.cash > 0);
 });
+test('the whole training pitch counts: it is longer than 80 m from the gate', () => assert.ok(FOOTBALL.near >= 130));

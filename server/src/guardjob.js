@@ -29,7 +29,7 @@ export function createGuardJob({ db, now = () => Date.now(), log = () => {}, ctx
   const S = { get: raw.prepare('SELECT data FROM guardjob WHERE uid=?'), put: raw.prepare('INSERT INTO guardjob(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data') };
   const recOf = uid => { const r = S.get.get(uid); let d = null; try { d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { on: 0, sh: 0, c: -1, day: '', n: 0, start: 0, x: 0, z: 0, earned: 0, cut: 0, kt: 0, sv: 0, sday: '', sn: 0, st: 0, ...(d || {}) }; };
   const save = (uid, d) => S.put.run(uid, JSON.stringify(d)), err = (C, m) => ctx.send(C, { t: 'grderr', m }), ok = (C, m) => ctx.send(C, { t: 'grdok', m });
-  const me = C => { const d = recOf(C.user.id), T = dayKey(now()); ctx.send(C, { t: 'grdme', m: { on: d.on, p: guardPost(d.sh), sh: d.sh, c: d.c, n: d.day === T ? d.n : 0, cut: d.cut, sv: d.sv, earned: d.earned } }); };
+  const me = C => { const d = recOf(C.user.id), T = dayKey(now()); ctx.send(C, { t: 'grdme', m: { on: d.on, p: guardPost(d.sh), sh: d.sh, c: d.c, n: d.day === T ? d.n : 0, cut: d.cut, sv: d.sv, earned: d.earned, run: d.on && d.start ? Math.max(0, GUARD.mins * MIN - (now() - d.start)) : 0 } }); };
   const out = C => { const P = C.p; return P && P.has && !P.in ? P : null; };   // where the player stands, outside
   const raise = (uid, p0, d) => { const p1 = guardPost(d.sh); if (p1 > p0 && ctx.badge) ctx.badge(uid); return p1; };
   function handle(C, m) {
@@ -38,7 +38,7 @@ export function createGuardJob({ db, now = () => Date.now(), log = () => {}, ctx
       case 'info': return me(C);
       case 'join': {   // the first time, or a new place
         const c = m.c; if (!Number.isInteger(c) || !PLACES[c]) return; if (d.on && d.c === c) return me(C);
-        if (d.start && t - d.start < GUARD.mins * MIN) return err(C, 'Finish your shift first, then move.');
+        if (d.start && !m.f && t - d.start < GUARD.mins * MIN) return err(C, 'Finish your shift first, then move.');
         const was = d.on; Object.assign(d, { on: 1, c, start: 0 }); save(uid, d); log('guard join', C.user.name, c);
         ok(C, `${was ? 'You are deployed to' : d.sh ? 'Welcome back! You are deployed to' : 'You are a security officer now! You are deployed to'}: ${PLACES[c][1]}.`); if (!was && ctx.badge) ctx.badge(uid); return me(C); }
       case 'start': {

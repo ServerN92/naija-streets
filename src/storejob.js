@@ -60,11 +60,11 @@ export function createStoreJob(A) {
   // ---------------------------------------------------------------- a shift
   function begin(m) {   // the server said yes
     const k = m.k, n = COUNT[k], G = ids(), L = k === 'sell' ? (m.w || some(G, n)).map(id => ({ id })) : k === 'clean' ? [{ floor: 1 }, ...some(G, n - 1).map(id => ({ id }))] : DESK.includes(k) ? some(G, n).map(id => ({ id, id2: pick(G) })) : some(G, n).map(id => ({ id }));
-    Object.assign(W, { on: true, k, n: m.n, i: 0, of: L.length, ok: 0, L, st: 0, sold: 0, carry: '', sent: false, sentT: 0, q: null, dl: -1, guest: null, asked: new Set(), out: 0, wait: 0 });
+    Object.assign(W, { on: true, k, n: m.n, i: 0, of: L.length, ok: 0, L, st: 0, sold: 0, carry: '', sent: false, sentT: 0, re: 0, up: 9, q: null, dl: -1, guest: null, asked: new Set(), out: 0, wait: 0 });
     A.toast(`Shift ${m.n} of ${PER_DAY}: ${WORKS[k]}.`, 4); A.changed(); }
   function stop(say) { if (!W.on) return; W.on = false; W.carry = ''; if (W.guest) W.guest.away = 1; W.guest = null; if (say) A.toast(say, 4); A.changed(); }
   function next(good = true) { if (good) { W.ok++; if (W.k === 'sell') W.sold |= 1 << W.i; } W.i++; W.q = null; W.dl = -1; W.st = 0; W.carry = ''; W.wait = 1.2; if (W.i >= W.of) finish(); }
-  const report = () => A.send({ a: 'end', ok: W.ok, of: W.of, ...(W.k === 'sell' ? { s: W.sold } : {}) });
+  const report = () => W.up < 3 ? 0 : A.send({ a: 'end', ok: W.ok, of: W.of, ...(W.k === 'sell' ? { s: W.sold } : {}) });
   function finish() { if (W.sent) return; W.sent = true; W.carry = ''; report(); }
   const job = () => W.on && !W.sent ? W.L[W.i] : null, deskWork = () => W.on && !W.sent && DESK.includes(W.k) && atWork();
 
@@ -78,7 +78,11 @@ export function createStoreJob(A) {
     const here = W.guest && W.guest.here;
     if (W.k === 'sell') return here ? { to: 'guest', txt: W.st ? 'CLOSE THE SALE' : 'TALK TO THE CUSTOMER', label: 'Talk to the customer', act: () => keep(W.st ? closeNew : sellNew) } : null;
     return { to: 'back', txt: 'STAND BEHIND THE DESK', label: here ? 'Talk to the customer' : 'A customer is coming…', act: () => here ? keep(W.k === 'greet' ? greetNew : W.k === 'till' ? tillNew : solveNew) : A.toast('Stay behind the desk. A customer is coming.', 2) }; }
-  const board = () => { const me = atWork(); return W.on && me ? { label: 'Staff board · you are on shift', act: () => {} } : !me ? { label: 'Staff board · ask for work here', act: A.app } : { label: left() > 0 ? `Start work · shift ${PER_DAY - left() + 1} of ${PER_DAY}` : 'Your work is done for today', act: () => left() > 0 ? A.send({ a: 'start' }) : A.toast('You have worked your four shifts today. Come back tomorrow.', 3) }; };
+  // no phone inside the store: the board itself takes you on
+  function ask() {
+    if (!A.signed()) return A.signIn(); if (!S.me) return A.toast('The line is slow. Try again.', 2.4); const i = near(), b = S.me.sh > 0, row = (name, sub, btn, act) => ({ name, sub, price: 0, btn, act: () => { A.closeMenu(); act(); } });
+    A.openMenu('STAFF BOARD', b ? `Welcome back to ${NAMES[i]}. You are still ${title()}.` : `${NAMES[i]} needs workers. You start as a Cleaner and climb to Store Manager.`, [row(b ? 'Come back to work' : 'Work here', `${N(POSTS[post()][2])} a day · ${PER_DAY} shifts · free work clothes`, 'Apply', () => { S.go = i; A.join(i); }), row('Not now', 'You can come back any time', 'Close', () => {})], true); }
+  const board = () => { const me = atWork(); return W.on && me ? { label: 'Staff board · you are on shift', act: () => {} } : !me ? { label: 'Staff board · ask for work here', act: ask } : { label: left() > 0 ? `Start work · shift ${PER_DAY - left() + 1} of ${PER_DAY}` : 'Your work is done for today', act: () => left() > 0 ? A.signed() ? A.send({ a: 'start' }) : A.toast('The line is bad. Wait small and try again.', 3) : A.toast('You have worked your four shifts today. Come back tomorrow.', 3) }; };
   // the cleaner has finished a dirty place (n are left)
   function spot(n) { if (!W.on || W.sent || W.k !== 'clean' || W.i) return; W.dl = n; if (n) return A.toast(`${n} dirty place${n > 1 ? 's' : ''} left`, 1.3); A.toast('The floor shines! Now wipe 3 pieces.', 2.6); next(); }
   const dirt = () => { const q = job(); return q && q.floor && atWork() ? W.dl >= 0 ? W.dl : 6 : 0; };
@@ -105,8 +109,9 @@ export function createStoreJob(A) {
     return [`${it(id).name} · tag ${W.i + 1} of ${W.of}`, `The tag says ${N(p)}. Your price list says ${N(list)}.`, [{ name: 'The tag is right', sub: 'Leave it', price: 0, btn: 'Choose', act: end(!bad) }, { name: 'Change the tag', sub: 'The prices are not the same', price: 0, btn: 'Choose', act: end(bad) }]]; }
 
   function tick(dt) {
-    if (!W.on) return; if (!atWork()) { if ((W.out += dt) > 2) { A.send({ a: 'stop' }); stop('You left the store. This shift is not paid.'); } return; } W.out = 0;
-    if (W.sent && (W.sentT += dt) > 90) return stop('The line is bad. Your shift was not saved.');
+    W.up = A.signed() ? Math.min(9, (W.up || 0) + dt) : 0; if (!W.on) return; if (!atWork()) { if ((W.out += dt) > 2) { A.send({ a: 'stop' }); stop('You left the store. This shift is not paid.'); } return; } W.out = 0;
+    if (W.sent && W.sentT > 4 && W.up >= 3 && (W.re += dt) > 5) { W.re = 0; report(); }   // the line dropped: ask for the pay again
+    if (W.sent && (W.sentT += dt) > 240) return stop('The line is bad. Your shift was not saved.');
     if (job() && !W.guest && (W.k === 'sell' || DESK.includes(W.k)) && (W.wait -= dt) <= 0) W.guest = A.guest(W.k === 'sell' ? 'hall' : 'desk'); }
 
   // the card at the top of the screen
@@ -114,7 +119,7 @@ export function createStoreJob(A) {
     const m = S.me; if (!A.cur()) return null; if (!m || !m.on) return { id: 'store_a', ic: 'cash', tag: 'Store Job', t: 'Apply here: read the STAFF BOARD', calm: true };
     const G = prog(), b = { id: 'store', ic: 'cash', tag: G.next ? `Next: ${G.next}` : POSTS[TOP][0], ...(G.of ? { n: G.n, of: G.of, m: `${G.n} of ${G.of}` } : {}) };
     if (!atWork()) return { ...b, id: 'store_x', t: `You work at ${NAMES[m.s]}`, quiet: true }; if (!W.on) return left() > 0 ? { ...b, t: `Go to the staff board · shift ${m.n + 1} of ${PER_DAY}` } : { ...b, id: 'store_d', t: 'Today is done. Come back tomorrow', quiet: true };
-    const q = job(), c = { ...b, id: `store_w${W.i}${W.st}`, n: W.i, of: W.of, m: `${W.i} of ${W.of}`, tag: `Shift ${W.n} of ${PER_DAY} · ${title()}` }; if (!q) return { ...c, t: 'Well done. Your pay is coming' }; const n = q.id ? low(q.id) : '';
+    const q = job(), c = { ...b, id: `store_w${W.i}${W.st}`, n: W.i, of: W.of, m: `${W.i} of ${W.of}`, tag: `Shift ${W.n} of ${PER_DAY} · ${title()}` }; if (!q) return { ...c, t: W.sentT > 6 ? 'The line is slow. Wait here for your pay' : 'Well done. Your pay is coming' }; const n = q.id ? low(q.id) : '';
     return { ...c, t: W.k === 'clean' ? q.floor ? `Clean the floor · ${A.dirtLeft()} left` : `Wipe the ${n}` : W.k === 'stock' ? W.st ? `Push the ${n} to its place` : 'Take the next box by the door' : W.k === 'check' ? `Check the price tag: ${n}` : W.k === 'sell' ? W.st ? `Go with the customer to the ${n}` : W.guest && W.guest.here ? 'Ask the customer what they want' : 'A customer is coming in' : W.k === 'solve' ? 'Stand behind the desk and settle the problem' : W.k === 'till' ? 'Stand behind the desk and take the money' : 'Stand behind the desk and help the customer' }; }
 
   function on(m) {

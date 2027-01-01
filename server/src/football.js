@@ -26,7 +26,7 @@ export const FOOTBALL = {
   // to move up: all of it, counted from the day you came into the team. rating: the mean of the last ten matches;
   // goals: goals and assists together, or `great` instead, the rating of somebody who plays very well without scoring
   up: [{ matches: 12, wins: 6, train: 16, skill: 45, rating: 7, goals: 8, great: 7.3 }, { matches: 30, wins: 14, train: 32, skill: 70, rating: 7.2, goals: 20, great: 7.5 }],
-  start: 30, perDay: 4, drills: 2, trainMs: 60e3, trainOpen: 20 * MIN, near: 80, gain: 1.5, low: .5,
+  start: 30, perDay: 4, drills: 2, trainMs: 60e3, trainOpen: 20 * MIN, near: 150, gain: 1.5, low: .5,
   rest: 3, slip: .5, most: 10,       // after three days without training both skills slip by half a point a day, ten points at most
   size: 7, first: 5 * MIN, every: 10 * MIN, stay: .6, busy: .3, live: 60,   // paid: on the pitch for 60% of the match, and moving for 30% of that
 };
@@ -132,7 +132,8 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
       case 'stop': if (d.start) { d.start = 0; save(uid, d); } return;
       case 'end': {
         if (!d.on || !d.start) return err(C, 'You have no training running.'); const w = t - d.start, k = d.drill, n = k === 'speed' ? 'ts' : 'ta', v = k === 'speed' ? 'sp' : 'ac', b = k === 'speed' ? 'bs' : 'ba';
-        if (w < FOOTBALL.trainMs) return ctx.send(C, { t: 'fblwait', ms: FOOTBALL.trainMs - w }); d.start = 0; if (w > FOOTBALL.trainOpen) { save(uid, d); return err(C, 'That training is too old. Start again.'); }
+        if (w < FOOTBALL.trainMs) return ctx.send(C, { t: 'fblwait', ms: FOOTBALL.trainMs - w }); if (C.p && !C.p.has && w < FOOTBALL.trainOpen) return ctx.send(C, { t: 'fblwait', ms: 2000 });   // just back on the line: wait for the first step
+        d.start = 0; if (w > FOOTBALL.trainOpen) { save(uid, d); return err(C, 'That training is too old. Start again.'); }
         const P = C.p; if (!P || P.in || Math.hypot(P.x - d.x, P.z - d.z) > FOOTBALL.near) { save(uid, d); return err(C, 'You left the training pitch. That one does not count.'); } if (d[n] >= FOOTBALL.drills) { save(uid, d); return; }
         const of = Number.isInteger(m.of) && m.of > 0 && m.of <= 50 ? m.of : 1, good = Number.isInteger(m.ok) ? Math.max(0, Math.min(of, m.ok)) : 0, cap = FOOTBALL.teams[d.tm].cap, was = d[v];
         d[v] = r2(Math.max(was, Math.min(cap, was + trainGain(was, good / of)))); d[b] = Math.max(d[b], d[v]); d[n]++; d.td = d.day; d.sd = ''; d.cur.tr++; d.all.tr++; const up = mayMoveUp(d); if (up) moveUp(d); save(uid, d);
@@ -141,6 +142,6 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
         Object.assign(d, { on: 0, start: 0 }); save(uid, d); log('football quit', C.user.name); if (ctx.badge) ctx.badge(uid); return me(C); }
     }
   }
-  function hello(C) { me(C); const q = seat.get(C.user.id), h = q && q.G.H.find(x => x.uid === C.user.id); if (h && !h.left) ctx.send(C, sheet(q.G, h)); }   // back after a lost line: the page answers with 'back'
+  function hello(C) { me(C); const q = seat.get(C.user.id), h = q && q.G.H.find(x => x.uid === C.user.id); if (h && !h.left) ctx.send(C, { ...sheet(q.G, h), re: 1 }); }   // back after a lost line: the page answers with 'back'
   return { handle, hello, press, tick, bye, recOf, live, post: uid => { const d = recOf(uid); return d.on ? d.tm : -1; } };
 }

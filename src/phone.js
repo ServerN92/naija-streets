@@ -1130,7 +1130,8 @@ export function createPhone(api) {
     if (kind === 'hustle') { if (R.open && R.app === 'hustle') openApp('hustle'); return; }
     if (kind === 'school' || kind === 'prin') { if (kind === 'prin') R.badge.prin = d | 0; const on = shown('prin') ? 1 : 0; if (on !== (R.prOn || 0)) { R.prOn = on; badges.prin = []; buildHome(); } setBadges(); if (R.open && R.app === 'school') openApp('school', R.scK); if (R.open && R.app === 'prin') openApp('prin'); return; }
     if (kind === 'mega') { if (R.open && R.app === 'mega') openApp('mega', R.mgK); return; }
-    if (kind === 'hoteljob' || kind === 'bouncerjob' || kind === 'storejob' || kind === 'footballjob') { if (R.open && R.app === kind) openApp(kind, R.pj && R.pj[kind] && R.pj[kind].p); return; }
+    if (kind === 'hoteljob' || kind === 'bouncerjob' || kind === 'storejob' || kind === 'footballjob') { if (kind === 'footballjob' && document.activeElement && document.activeElement.tagName === 'INPUT' && scr.contains(document.activeElement)) return;   // (you are writing the name for your shirt)
+      if (R.open && R.app === kind) openApp(kind, R.pj && R.pj[kind] && R.pj[kind].p); return; }
     if (kind === 'teachjob') { if (R.open && R.app === 'teachjob') openApp('teachjob', R.tjP); return; }
     if (kind === 'guardjob' || kind === 'officejob' || kind === 'hospitaljob') { if (R.open && R.app === kind) openApp(kind, R.pj && R.pj[kind] && R.pj[kind].p); return; }
     if (kind === 'bankjob') { if (R.open && R.app === 'bankjob') openApp('bankjob', R.bjP); return; }
