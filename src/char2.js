@@ -122,7 +122,7 @@ export function footOffset(root, D, clip) {
 // one of the outfits on: its clothes and shoes show, the skin under them is not drawn. The women (tools/character/women)
 // have one body mesh that keeps a cut of itself per outfit (bodyFits); hair~<outfits> is hidden under those outfits (a gele).
 // (outfit i is one character in a part's name, 0-9 then a-z: the men have eleven)
-export const outfitChar = i => (i >= 0 && i < 36 ? i.toString(36) : '-');
+export const outfitChar = i => (i >= 0 && i < 36 ? i.toString(36) : i >= 36 && i < 62 ? String.fromCharCode(29 + i) : '-');
 // the outfits whose clothes are in this file (some files leave out what that person never wears)
 const outfitsIn = root => { let s = ''; root.traverse(o => { const m = /^o([0-9a-z])~/.exec(o.name); if (m && !s.includes(m[1])) s += m[1]; }); return s; };
 export const hasOutfit = (root, i) => { const s = outfitsIn(root); return !s || s.includes(outfitChar(baseFit(root, i))) || !!lateFit(root, i); };
@@ -162,6 +162,10 @@ export async function addOutfit(root, i) {
 const UNI = {
   staff: { cloth: 0x7a1f34, parts: { pshirt: 0x7a1f34, pcollar: 0x5c1426, collar: 0x5c1426, placket: 0x5c1426, btn: 0xc9a24a, ptrousers: 0x1d1c20, pskirt: 0x1d1c20, pbelt: 0x111013, buckle: 0xc9a24a, belt: 0x111013 }, hide: /~(beret|flash|star|tagp)/, tag: 'pshirt', at: [.43, .085] },
   desk: { cloth: 0x7a1f34, parts: { jacket: 0x7a1f34, blazer: 0x7a1f34, lapels: 0x66182b, flapL: 0x66182b, flapR: 0x66182b, tie: 0xc9a24a, btn: 0xc9a24a, button: 0xc9a24a, trousers: 0x1d1c20, pencil: 0x1d1c20, blouse: 0xf6efe2 }, tag: /jacket|blazer/, at: [.395, .085], atM: [.385, .152] } };
+const NG = 0x2f8580, ND = 0x24686a, DW = 0xeef1ef;   // the hospital: green for the nurses, a white coat for the doctors
+UNI.nurse = { cloth: NG, parts: { pshirt: NG, pcollar: ND, collar: ND, placket: ND, btn: DW, ptrousers: ND, pskirt: ND, pbelt: ND, buckle: ND, belt: ND }, hide: /~(beret|flash|star|tagp)/, tag: 'pshirt', at: [.43, .085], say: ['NURSE', 'HOSPITAL'] };
+UNI.doctor = { cloth: DW, parts: { jacket: DW, blazer: DW, lapels: 0xdfe5e3, flapL: 0xdfe5e3, flapR: 0xdfe5e3, tie: 0x1d4f91, btn: 0xb9c2c0, button: 0xb9c2c0, trousers: 0x26414f, pencil: 0x26414f, blouse: 0xcfe2e4 }, tag: /jacket|blazer/, at: [.395, .085], atM: [.385, .152], say: ['DOCTOR', 'HOSPITAL'] };
+const SAY = new Map(), tagSay = (root, L) => { let m = SAY.get(L[0]); if (!m) { m = tagMat().clone(); const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#0f6b4f'; x.fillRect(0, 0, 256, 14); x.fillStyle = '#16302a'; x.textAlign = 'center'; x.font = 'bold 44px sans-serif'; x.fillText(L[0], 128, 56); x.font = 'bold 22px sans-serif'; x.fillText(L[1], 128, 84); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; m.map = m.emissiveMap = t; SAY.set(L[0], m); if (WEAR.look) WEAR.look([m]); } root.traverse(o => { if (o.name === 'unitag') o.material = m; }); };
 const uniOf = (root, i) => { const o = root.userData.outfits && root.userData.outfits[+i]; return o && o.as ? o : null; };
 export const baseFit = (root, i) => { const o = uniOf(root, i); return o ? root.userData.outfits.findIndex(q => o.as.includes(q.id)) : +i; };
 const PLAIN = new WeakMap(), TINT = new Map(), partOf = o => { const m = /_o[0-9a-z]~([A-Za-z]\w*?)_\d+$/.exec((o.material && o.material.name) || ''); return m ? m[1] : ''; };
@@ -184,7 +188,7 @@ function uniformOff(root) { const gone = []; root.traverse(o => { if (o.name ===
 function uniformOn(root, i) { const U = UNI[uniOf(root, i).uni], s = outfitChar(baseFit(root, i)); let cloth = null; if (!U) return;
   root.traverse(o => { if (U.hide && o.name.startsWith('o' + s + '~') && U.hide.test(o.name)) o.visible = false; if (U.hide && o.name.startsWith('hair~') && !o.userData.hairOff) o.visible = true;   // (no beret: the hair shows)
     if (!o.isMesh || !(o.material && (o.material.name || '').includes('_o' + s + '~'))) return; const p = partOf(o), c = U.parts[p]; if (c !== undefined) { PLAIN.set(o, o.material); o.material = tinted(o.material.toneOf || o.material, c); } if (!cloth && o.isSkinnedMesh && (U.tag.test ? U.tag.test(p) : U.tag === p)) cloth = o; });
-  if (cloth) try { tagOn(root, cloth, ...(U.atM && partOf(cloth) === 'jacket' ? U.atM : U.at)); } catch (e) { console.warn('name tag', e); } }
+  if (cloth) try { tagOn(root, cloth, ...(U.atM && partOf(cloth) === 'jacket' ? U.atM : U.at)); if (U.say) tagSay(root, U.say); } catch (e) { console.warn('name tag', e); } }
 export function setOutfit(root, i) {
   uniformOff(root); if (uniOf(root, i)) { const b = baseFit(root, i); if (b >= 0 && outfitsIn(root).includes(outfitChar(b))) { const r = setOutfit(root, b); root.userData.wantFit = +i; root.userData.outfitChar = outfitChar(+i); root.userData.outfitAs = UNI[uniOf(root, i).uni].hide ? '-' : outfitChar(b); uniformOn(root, i); return r; } i = 0; } root.userData.outfitAs = null;
   const have = outfitsIn(root); let go = null; root.userData.wantFit = +i;

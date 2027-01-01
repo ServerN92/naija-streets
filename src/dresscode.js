@@ -9,6 +9,7 @@ const O = {
   // women
   office: [95], boubou: [80], lace: [80], kanuri: [80], gown: [65], iro_buba: [65], jumpsuit: [50], twopiece: [45, 'l'], jeans: [25, 'c'], joggers: [20, 'c'], fitness: [10, 'c'], corset: [15, 'l'], bodycon: [15, 'l'], offsh: [15, 'l'], club: [10, 'l'], shorts: [10, 'c'], night: [0, 'c'],
   // everybody
+  nurse: [65], doctor: [90],
   hotel: [50], hoteldesk: [80], rags: [0, 'r'], towel: [0, 'c'], police: [95], efcc: [95],
 };
 // the Royal Collection: the ones cut for business; every other piece is for parties and palaces
