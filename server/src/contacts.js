@@ -40,8 +40,8 @@ export function contactTables(raw) {
     CREATE TABLE IF NOT EXISTS unews(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, yes INTEGER NOT NULL, t INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS notice(id INTEGER PRIMARY KEY, t INTEGER NOT NULL, m TEXT NOT NULL, who TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL DEFAULT 0, off INTEGER NOT NULL DEFAULT 0);
     CREATE TABLE IF NOT EXISTS notice_seen(nid INTEGER NOT NULL REFERENCES notice(id) ON DELETE CASCADE, uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(nid, uid)) WITHOUT ROWID;
-    CREATE TABLE IF NOT EXISTS gift(id INTEGER PRIMARY KEY, uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, t INTEGER NOT NULL, n INTEGER NOT NULL, m TEXT NOT NULL, seen INTEGER);
-    CREATE INDEX IF NOT EXISTS gift_uid ON gift(uid, id);`);
+    CREATE TABLE IF NOT EXISTS ogift(id INTEGER PRIMARY KEY, uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, t INTEGER NOT NULL, n INTEGER NOT NULL, m TEXT NOT NULL, seen INTEGER);
+    CREATE INDEX IF NOT EXISTS ogift_uid ON ogift(uid, id);`);
 }
 export function createContacts({ db, ctx, now = () => Date.now() }) {
   const raw = db.raw, q = s => raw.prepare(s); contactTables(raw);
@@ -55,7 +55,7 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
     wait: q(`SELECT id, m FROM notice n WHERE who='all' AND off=0 AND t > ? AND t >= ? AND NOT EXISTS (SELECT 1 FROM notice_seen s WHERE s.nid=n.id AND s.uid=?) ORDER BY id DESC LIMIT ${CT.show}`),
     saw: q('INSERT OR IGNORE INTO notice_seen(nid,uid) VALUES(?,?)'), count: q('UPDATE notice SET seen=seen+1 WHERE id=?'),
     old: q('DELETE FROM notice_seen WHERE nid IN (SELECT id FROM notice WHERE t < ?)'), list: q('SELECT * FROM notice ORDER BY id DESC LIMIT 50'),
-    giftAdd: q('INSERT INTO gift(uid,t,n,m) VALUES(?,?,?,?)'), giftNew: q('SELECT id, n, m FROM gift WHERE uid=? AND seen IS NULL ORDER BY id LIMIT 5'), giftSaw: q('UPDATE gift SET seen=? WHERE id=? AND uid=? AND seen IS NULL'), gifts: q('SELECT t, n, m, seen FROM gift WHERE uid=? ORDER BY id DESC LIMIT 5'),
+    giftAdd: q('INSERT INTO ogift(uid,t,n,m) VALUES(?,?,?,?)'), giftNew: q('SELECT id, n, m FROM ogift WHERE uid=? AND seen IS NULL ORDER BY id LIMIT 5'), giftSaw: q('UPDATE ogift SET seen=? WHERE id=? AND uid=? AND seen IS NULL'), gifts: q('SELECT t, n, m, seen FROM ogift WHERE uid=? ORDER BY id DESC LIMIT 5'),
     want: q("SELECT COUNT(*) n FROM unews w JOIN users u ON u.id=w.uid WHERE w.yes=1 AND COALESCE(u.email,'') != ''"),
     all: q('SELECT COUNT(*) n FROM users'), lands: q("SELECT ct, COUNT(*) n FROM udev WHERE cur=1 AND ct != '' GROUP BY ct ORDER BY n DESC, ct LIMIT 60"),
   };

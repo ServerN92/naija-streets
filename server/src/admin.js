@@ -2,13 +2,17 @@
 // Locked with ADMIN_TOKEN (a Fly secret). Without it the page does not exist. Every action is written to admin_log.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import { Limits } from './auth.js';
 import { rankName, LAW } from './law.js';
 import { createControl } from './control.js';
 import { createLinks } from './links.js';
 import { CT, cleanMsg } from './contacts.js';
 
-const PAGE = fs.readFileSync(new URL('./admin.html', import.meta.url));
+// the page, squeezed once at start; the browser keeps it and only asks whether it is still the same one
+const PAGE = fs.readFileSync(new URL('./admin.html', import.meta.url)), PAGE_BR = zlib.brotliCompressSync(PAGE), ETAG = '"' + crypto.createHash('sha256').update(PAGE).digest('hex').slice(0, 20) + '"';
+const MAP = (() => { try { return { img: fs.readFileSync(new URL('./adminmap.webp', import.meta.url)), d: JSON.parse(fs.readFileSync(new URL('./adminmap.json', import.meta.url), 'utf8')) }; } catch (e) { return null; } })();   // the city from above (made by tools/admin_map.mjs)
+const MAPV = MAP ? crypto.createHash('sha256').update(MAP.img).digest('hex').slice(0, 10) : '';
 
 const tries = new Limits(10, 10 / 900);   // 10 wrong keys per 15 minutes from one address
 
@@ -38,7 +42,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   const now = () => Date.now();
   const status = (u, t) => u.banned ? 'blocked' : u.ban_until > t ? 'timed' : world.isOnline(u.id) ? 'online' : 'offline';
   const dev = u => (u.d_os ? world.contacts.show({ os: u.d_os, code: u.d_code, scr: u.d_scr, ver: u.d_ver, br: u.d_br, ct: u.d_ct, t: u.d_t }) : null);
-  const row = (u, t) => ({ id: u.id, name: u.name, email: u.email, created: u.created, seen: u.seen, cash: u.cash, ...(u.worth != null ? { worth: u.worth } : {}), frozen: !!u.frozen,
+  const row = (u, t) => ({ id: u.id, name: u.name, email: u.email, created: u.created, seen: u.seen, cash: u.cash, ...(u.worth != null ? { worth: u.worth } : {}), frozen: !!u.frozen, ...(u.lt ? { ld: u.ld, lt: u.lt } : {}),
     status: status(u, t), banUntil: u.ban_until > t ? u.ban_until : 0, banWhy: u.ban_why || '', ...('d_os' in u ? { dev: dev(u), news: u.news } : {}) });
   const lasts = h => h === 1 ? '1 hour' : h >= 48 ? Math.round(h / 24) + ' days' : h + ' hours';
   const record = (a, u, detail) => { db.adminLog(now(), a, u && u.id, u && u.name, detail); log('admin', a, u && u.name, detail || ''); };
@@ -49,7 +53,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   function profile(u, t) {
     const parkSt = world.park.state, chair = parkSt && parkSt.chair === u.id;
     return { ...row(u, t), law: world.law.info(u.id), chair, biz: world.biz.all().filter(b => b.owner === u.id), bank: S.bank.get(u.id) || null,
-      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id), gifts: world.contacts.gifts(u.id), giftText: world.contacts.giftText('') } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
+      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.watch ? { sums: world.watch.sums(u.id) } : {}), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id), gifts: world.contacts.gifts(u.id), giftText: world.contacts.giftText('') } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
   }
 
   // the owner's actions on one player
@@ -62,6 +66,15 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
       record('cash', u, `${mode} ₦${n.toLocaleString('en-NG')} → ₦${Number(next).toLocaleString('en-NG')}`);
       if (say) world.contacts.gift(u.id, n, say);
       return { cash: next };
+    },
+    // money the police took goes back to the player, once for each case, with a message
+    refund(u, b) {
+      const e = world.watch.one(+b.ev | 0); if (!e || e.uid !== u.id || !['jail', 'arrest', 'settle'].includes(e.k)) throw 'No such case.'; if (e.back) throw 'This money was given back already.';
+      if (!(e.n > 0)) throw 'No money was taken in this case.';
+      const say = world.contacts.giftText(b.m || 'We looked at your police case and gave your money back. Sorry for the trouble.');
+      if (!world.watch.gaveBack(e.id)) throw 'This money was given back already.';
+      const next = world.setCash(u.id, { delta: e.n, why: 'admin refund' }); record('refund', u, `₦${e.n.toLocaleString('en-NG')} → ₦${Number(next).toLocaleString('en-NG')}`);
+      world.contacts.gift(u.id, e.n, say); return { cash: next };
     },
     block(u, b) {
       const hours = Math.max(0, Math.min(24 * 3650, +b.hours || 0)), why = String(b.why || '').slice(0, 120).trim();
@@ -139,6 +152,13 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
     }
     if (p === 'phones') return json(res, 200, phones ? phones.report(url.searchParams.get('days')) : { sum: [], dev: [], place: [], br: [], build: [], last: [] });
     if (p === 'money') return json(res, 200, ctl.money(url.searchParams.get('days')));
+    const g = k => url.searchParams.get(k);
+    if (p === 'story') return json(res, 200, world.watch.story(+g('id') | 0, g('kind'), g('before')));
+    if (p === 'moves') return json(res, 200, world.watch.moves({ dir: g('dir'), min: g('min'), why: g('q'), before: g('before') }));
+    if (p === 'police') return json(res, 200, world.watch.police(g('days'), g('before')));
+    if (p === 'careers') return json(res, 200, world.careers.list());
+    if (p === 'live') return json(res, 200, world.watch.live(g('since')));
+    if (p === 'map') return json(res, 200, MAP ? { ...MAP.d, v: MAPV } : {});
     if (p === 'server') return json(res, 200, ctl.server());
     if (p === 'links') return json(res, 200, { rows: links.list(), log: S.passLogs.all() });
     if (p === 'reports') return json(res, 200, { rows: world.dm ? world.dm.reports() : [] });
@@ -153,10 +173,12 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   }
 
   function handle(req, res, url, ip) {
+    if (url.pathname === '/admin/map.webp' && MAP) { res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Robots-Tag': 'noindex', 'Content-Length': MAP.img.length }); res.end(MAP.img); return true; }
     if (url.pathname === '/admin' || url.pathname === '/admin/') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY',
-        'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src data:" });
-      res.end(PAGE); return true;
+      const br = /\bbr\b/.test(req.headers['accept-encoding'] || ''), same = req.headers['if-none-match'] === ETAG;
+      res.writeHead(same ? 304 : 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-cache', ETag: ETAG, Vary: 'Accept-Encoding', ...(br && !same ? { 'Content-Encoding': 'br' } : {}), 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY',
+        'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:" });
+      res.end(same ? undefined : br ? PAGE_BR : PAGE); return true;
     }
     if (url.pathname.startsWith('/admin/api/')) { api(req, res, url, ip).catch(e => { log('admin error', e); json(res, 500, { e: 'Error.' }); }); return true; }
     return false;
