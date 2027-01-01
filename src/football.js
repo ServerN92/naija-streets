@@ -740,6 +740,9 @@ export function createFootball(api) {
 
   // ---------------------------------------------------------------- on screen: the score, the clock, power, buttons
   const $ = id => document.getElementById(id);
+  // a match is played with the keys: the mouse stays free, so LEAVE, DONE and PLAY AGAIN can be clicked, and a click on the grass does not lock it again
+  const freeMouse = () => { if (document.pointerLockElement) try { document.exitPointerLock(); } catch (e) {} };
+  addEventListener('pointerdown', e => { if (FB.M && e.pointerType === 'mouse' && e.target && e.target.tagName === 'CANVAS' && !e.target.closest('#fbUI,.iph,#menu')) e.stopPropagation(); }, true);
   function ui(on) { let r = $('fbUI');
     if (!r) { r = document.createElement('div'); r.id = 'fbUI'; r.innerHTML = `<div class="fbsb"><span class="t a"><i id="fbCa"></i><b id="fbNa">YOU</b></span><b id="fbSc">0 - 0</b><span class="t b"><b id="fbNb">AWAY</b><i id="fbCb"></i></span><em id="fbClk">3:00</em></div>
       <div id="fbNm" class="fbnm"></div><canvas id="fbRad" class="fbrad" width="300" height="190"></canvas><div id="fbPt" class="fbpt" hidden><i></i></div><div id="fbStam" class="fbstam"><i></i></div><div id="fbPow" class="fbpow" hidden><i></i></div><div id="fbSay" class="fbsay" hidden></div><div id="fbBig" class="fbbig" hidden></div><div id="fbSub" class="fbsub" hidden></div>
@@ -749,7 +752,7 @@ export function createFootball(api) {
       document.body.appendChild(r);
       for (const b of r.querySelectorAll('#fbBtns button')) { const k = b.dataset.k; const set = v => { if (k === 'cam') { if (v) toggleCam(); return; } key({ shoot: ' ', pass: 'e', sprint: 'shift', tackle: 'q' }[k], v); b.classList.toggle('on', v); };
         b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); set(true); try { b.setPointerCapture(e.pointerId); } catch (_) {} }); for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, e => { e.stopPropagation(); set(false); }); } }
-    r.hidden = !on; document.body.classList.toggle('fbon', on); $('fbBtns').hidden = !api.touch(); $('fbKeys').hidden = api.touch(); if (!on) { $('fbEnd').hidden = true; $('fbRep').hidden = true; $('fbBig').hidden = true; $('fbSub').hidden = true; }
+    if (on) freeMouse(); r.hidden = !on; document.body.classList.toggle('fbon', on); $('fbBtns').hidden = !api.touch(); $('fbKeys').hidden = api.touch(); if (!on) { $('fbEnd').hidden = true; $('fbRep').hidden = true; $('fbBig').hidden = true; $('fbSub').hidden = true; }
     for (const k in IN) IN[k] = typeof IN[k] === 'number' ? 0 : false;
     if (on) { const M = FB.M; $('fbNa').textContent = 'YOU'; $('fbNb').textContent = abbr(M.opp[0]); $('fbCa').style.background = M.kit[0]; $('fbCb').style.background = M.opp[1]; scoreUI(); } }
   const abbr = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase();

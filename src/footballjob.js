@@ -26,7 +26,7 @@ export function createFootballJob(A) {
     return [row(`⚽ ${title()}: next match`, queued() ? `You are in. Kick-off in ${mins(left('q'))}` : S.me.n >= PER_DAY ? 'You have played four matches today' : `Kick-off in ${mins(left('kick'))} · ${N(TEAMS[tm()][1])} if you win`, queued() ? 'OK' : 'SIGN UP', () => { if (!queued()) signUp(); })]; }
 
   // the match starts: as soon as you are outside. If you come late an NPC has played in your place until then
-  async function goIn() { const m = S.go; if (!m || NM.live) return; if (!A.free()) { if (Date.now() - S.late > 12e3) { S.late = Date.now(); A.toast(A.indoors() ? '⚽ Kick-off! Go outside, the team bus is waiting for you.' : '⚽ Kick-off! The team bus is waiting for you.', 4); } return; }
+  async function goIn() { const m = S.go; if (!m || NM.live) return; if (!A.free()) { if (Date.now() - S.late > 12e3) { S.late = Date.now(); A.toast(A.indoors() ? '⚽ Kick-off! Go outside, the team bus is waiting for you.' : '⚽ Kick-off! Close what is open on your screen, the team bus is waiting for you.', 4); } return; }
     S.go = null; W.on = true; back(); const ok = await NM.start(m, A.pitch()); if (!ok) { W.on = NM.live; if (S.go === null && !NM.live) A.toast('The stadium did not open. Try the next kick-off.', 4); } A.changed(); }
   function back() { if (Date.now() - S.backT < 6000) return; S.backT = Date.now(); A.send({ a: 'back' }); }
   function tick(dt) { W.on = NM.live; if ((S.try -= dt) > 0) return; S.try = .5; if (S.go) goIn(); if (queued() && !NM.live) { const l = left('q'); if (l > 0 && l < 40e3 && S.warned !== S.me.kick) { S.warned = S.me.kick; A.beep(); A.toast(`⚽ Kick-off in ${Math.ceil(l / 1000)} seconds. ${A.indoors() ? 'Go outside!' : 'The team bus will pick you up where you are.'}`, 4.5); } }
