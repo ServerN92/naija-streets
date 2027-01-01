@@ -1,6 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>Naija Streets · Control Room</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#111419;--side:#0B0D11;--panel:#1A1E25;--raise:#242A33;--line:#2D343F;--text:#F7EFDF;--soft:#B9B4A8;--danfo:#F2B705;--ink:#14120A;--green:#3FD49A;--red:#FF8D73;--redfill:#B8432C;--fb:'Barlow',system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -69,8 +68,31 @@ dialog{background:var(--raise);color:var(--text);border:1px solid var(--line);bo
 textarea{font:inherit;color:inherit;background:#0D1014;border:1px solid var(--line);border-radius:9px;padding:11px 13px;width:100%;min-height:104px;resize:vertical;display:block}
 .fl{display:block;font-weight:600;margin:0 0 6px}.fl+*{margin-bottom:16px}.count{color:var(--soft);font-size:14px;margin:-10px 0 16px;text-align:right;max-width:none}
 /* the owner's message, and how it looks in the game */
-.msg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}.scr{border-radius:16px;border:6px solid #000;background:linear-gradient(#7fa9c4 0 38%,#b9a383 38% 55%,#4a4d52 55%);height:268px;display:grid;justify-items:center;align-items:start;padding:12px;overflow:hidden}
-.gm{background:rgba(12,14,18,.96);border-radius:12px;border-top:3px solid var(--danfo);padding:13px 16px;width:100%;max-width:300px}.gm b{color:var(--danfo)}.gm p{margin:4px 0 10px;font-size:15px;line-height:1.35;overflow-wrap:anywhere;max-height:142px;overflow:hidden}.gm span{display:block;background:var(--danfo);color:var(--ink);text-align:center;font-weight:700;border-radius:8px;padding:6px}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}.scr{border-radius:16px;border:6px solid #000;background:linear-gradient(#7fa9c4 0 38%,#b9a383 38% 55%,#4a4d52 55%);min-height:268px;display:grid;justify-items:center;align-items:start;padding:12px;overflow:hidden}
+.gm{position:relative;width:100%;max-width:316px;padding:0 14px 54px;color:#3b2a20}.gm .bk,.gm .fr{position:absolute;left:0;right:0;bottom:0;height:108px;border-radius:0 0 9px 9px}.gm .bk{background:#a8402c}.gm .fr{background:#c9533a;clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%);display:flex;justify-content:center;align-items:flex-end;padding-bottom:10px}.gm .pp{position:relative;background:#fffaf0;border-radius:7px 7px 0 0;padding:13px 16px 50px;min-height:124px}.gm b{font-size:15.5px}.gm strong{font-size:22px;color:#1a7a4f;margin-right:6px}.gm .st{float:right;margin:0 0 6px 10px;width:38px;height:42px;display:grid;place-items:center;font:800 13px/1 inherit;font-style:normal;font-weight:800;background:#f2b705;color:#14120a;border:5px solid #fff;outline:2px dotted #d9c8a8}.do .to{max-width:none}.to{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin:14px 0 0}.to .b{margin-left:auto}#mone{margin-top:14px}#mone input{width:100%}.gm p{margin:6px 0 0;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.gm p.by{color:#8f3423;font-weight:600;font-size:13px}.gm span{background:#fffaf0;color:#8f3423;font-weight:700;font-size:13.5px;border-radius:99px;padding:6px 20px}
+/* menu in groups */
+.side{overflow-y:auto}.side .gp{font-size:14px;color:#8d897e;padding:14px 22px 4px}.side a{padding:9px 22px;font-size:16px}.brand{padding-bottom:12px}
+/* the live map */
+.lv{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;margin-top:18px;align-items:start}.wide{max-width:none}
+.map{position:relative;height:min(68vh,680px);min-height:380px;border-radius:12px;overflow:hidden;background:#1e3845;touch-action:none;cursor:grab;user-select:none}.map.drag{cursor:grabbing}
+.mi{position:absolute;left:0;top:0;transform-origin:0 0}.mi img{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none}
+.mi span.ar{position:absolute;transform:translate(-50%,-50%) scale(calc(1/var(--z)));font-weight:700;font-size:14px;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000;white-space:nowrap;pointer-events:none}
+.pt{position:absolute;width:0;height:0;border:0;padding:0;background:none;transform:scale(calc(1/var(--z)));transition:left 3s linear,top 3s linear;z-index:2}
+.pt i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--green);border:2px solid #0B0D11;box-shadow:0 0 0 1px #fff8}.pt::before{content:'';position:absolute;inset:-18px}.pt.w i{background:var(--red)}.pt.c i{background:#6ea8ff}.pt.sel{z-index:4}.pt.sel i{box-shadow:0 0 0 4px var(--danfo)}
+.pt b{position:absolute;left:13px;top:-12px;font-size:14px;font-weight:600;line-height:1.1;background:#0B0D11e6;padding:5px 8px;border-radius:7px;white-space:nowrap;display:none}.pt:hover b,.pt:focus-visible b,.pt.sel b,.near .pt b{display:block}.pt:hover{z-index:3}
+.mz{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:6}.mz button{width:44px;height:44px;padding:0;font-size:22px;line-height:1}.mz button:last-child{width:auto;padding:0 12px;font-size:15px}.mz{justify-items:end}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--soft);font-size:15px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--green)}
+.pick{position:absolute;left:12px;right:12px;bottom:12px;max-width:380px;background:#0B0D11f2;border-radius:12px;padding:14px 16px;z-index:5}.pick h3{margin:0 0 2px}.pick p{margin:0 0 10px;color:var(--soft);font-size:15px}
+.scroll{max-height:300px;overflow-y:auto}.lv h2{margin:0 0 10px}.lv h2+*{margin-bottom:22px}.lv .list>*{padding:10px 14px;font-size:15px}
+/* careers */
+.cr{border-top:1px solid var(--line);padding:18px 0 22px;margin-top:8px}.cr .head{gap:4px 16px}.cr h2{margin:0}.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 26px;margin-top:12px}.cr h3{margin:0 0 6px;font-size:16px;color:var(--soft);font-weight:600}.cr ol{margin:0;padding-left:20px}.cr ol.no{list-style:none;padding:0;margin-top:4px}.cr li{margin-bottom:6px;overflow-wrap:anywhere}.cr li a{font-weight:600}.cr small{display:block;font-size:14px;color:var(--soft)}.cr p{margin:0}.cr .sm{font-size:14px;margin-top:4px}@media(max-width:820px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* what happened, line by line */
+.day{font-weight:600;color:var(--soft);margin:20px 0 8px}.ln{display:grid!important;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px!important;align-items:start!important}.ln .dot{margin-top:8px}.ln .am{text-align:right;white-space:nowrap}.ln small{display:block;color:var(--soft);font-size:14px;font-weight:400}.ln .b{padding:6px 12px;margin-top:6px}.dot.no{background:#59616d}
+.wait i{display:block;height:20px;border-radius:8px;background:var(--panel);margin-top:14px;animation:wt 1.1s infinite alternate}.wait i:nth-child(2){height:96px}.wait i:nth-child(3){height:220px}@keyframes wt{to{opacity:.45}}
+.figs.t3{grid-template-columns:repeat(3,1fr)}.figs small{display:block;color:var(--soft);font-size:14px}
+.figs.pf b{font-size:22px}
+@media(max-width:820px){.lv{display:block}.lv>div+div{margin-top:22px}.map{height:56vh;min-height:320px;margin-inline:-14px;border-radius:0}.figs.t3{grid-template-columns:1fr 1fr}.figs.t3>*{padding:14px 16px}.figs.t3>*:nth-child(3){grid-column:1/-1;border-left:0}.figs.t3 b{font-size:24px}.figs b{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.pt{transition:none}.wait i{animation:none}}
 @media(max-width:820px){.msg{display:block}.msg .do+div{margin-top:18px}.pl{grid-template-columns:minmax(0,1fr) auto}.tools select{flex:1}.tools .b{margin:0;width:100%}}
 </style></head><body><div id="root"></div><div class="toast" id="toast" role="status"></div><dialog id="ask"></dialog>
 <script>
@@ -82,13 +104,17 @@ const date = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', 
 const when = t => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const MB = b => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB', span = s => s < 3600 ? Math.floor(s / 60) + ' min' : s < 172800 ? Math.floor(s / 3600) + ' hours' : Math.floor(s / 86400) + ' days';
 const I = { home: '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>', players: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/>', passwords: '<circle cx="8" cy="15" r="5"/><path d="M12 11l9-9M17 6l3 3"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', messages: '<path d="M3 5h18v12H9l-5 4v-4H3z"/>', reports: '<path d="M5 22V3h13l-3 5 3 5H5"/>', health: '<path d="M2 12h5l3-8 4 16 3-8h5"/>', history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>' };
+Object.assign(I, { careers: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H3c0 3 1.5 4.5 4 5M17 6h4c0 3-1.5 4.5-4 5M12 14v4M8 21h8"/>', live: '<path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/>', police: '<path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>' });
 const ic = k => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
-const NAV = [['home', 'Home'], ['players', 'Players'], ['messages', 'Messages'], ['passwords', 'Passwords'], ['money', 'Money'], ['reports', 'Reports'], ['health', 'Game health'], ['history', 'History']], BAR = [...NAV.slice(0, 4), ['more', 'More']];
-const TABS = [['about', 'About'], ['money', 'Money'], ['password', 'Password'], ['jobs', 'Jobs and roles'], ['block', 'Block'], ['history', 'History']];
-const JOB = { okada: 'Okada rider', dispatch: 'Dispatch rider', water: 'Pure water hawker', farmer: 'Farmer', agbero: 'Park boy (agbero)', police: 'Police officer' };
-const DID = { cash: 'Money', block: 'Blocked', seen: 'Report read', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player', notice: 'Message sent', unnotice: 'Message stopped', list: 'Player list downloaded' };
-const KIND = { play: 'Work and shopping in the game', start: 'New accounts', 'admin give': 'Given by you', 'admin take': 'Seized by you', 'admin set': 'Set by you' };
-let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, osf = '', ctf = '', mtab = 'game', draft = { m: '', who: 'all' }, MADE = {}, turn = 0, at = '';
+const MENU = [['', [['home', 'Home'], ['live', 'Live map']]], ['Players', [['players', 'All players'], ['police', 'Police cases'], ['careers', 'Careers'], ['reports', 'Reports'], ['passwords', 'Passwords']]], ['Money', [['moves', 'Every change'], ['money', 'Totals and checks']]], ['The game', [['messages', 'Messages'], ['health', 'Game health'], ['history', 'What you did']]]];
+const BAR = [['home', 'Home'], ['live', 'Live'], ['players', 'Players'], ['police', 'Police'], ['more', 'More']]; I.moves = I.money;
+const TABS = [['about', 'About'], ['story', 'What happened'], ['money', 'Money'], ['password', 'Password'], ['jobs', 'Jobs and roles'], ['block', 'Block'], ['history', 'What you did']];
+const JOB = { okada: 'Rider: okada and dispatch', dispatch: 'Dispatch rider', water: 'Pure water hawker', resto: 'Restaurant owner', farmer: 'Farmer', banker: 'Banker', cbn: 'Central Bank', teacher: 'Teacher', hotel: 'Hotel work', hospital: 'Doctor and nurse', store: 'Furniture store', guard: 'Security officer', bouncer: 'Club bouncer', agbero: 'Park boy (agbero)', police: 'Police officer', cleaning: 'House cleaner', boss: 'Business owner', seller: 'Cannabis seller', fashion: 'Fashion designer', catering: 'Chef and hotel work', interior: 'Interior designer', computer: 'Computer work', business: 'Business administration', law: 'Lawyer', medicine: 'Doctor' };
+const DID = { cash: 'Money', block: 'Blocked', seen: 'Report read', unblock: 'Unblocked', kick: 'Signed out', freeze: 'Bank frozen', unfreeze: 'Bank unfrozen', police: 'Police', dance: 'Dance move', chair: 'Park chairman', biz: 'Business', link: 'Password link made', unlink: 'Password link cancelled', newpass: 'New password saved by the player', notice: 'Message sent', unnotice: 'Message stopped', list: 'Player list downloaded', refund: 'Police money given back', say: 'Message to one player' };
+const KIND = { play: 'In the game, reason not recorded', start: 'New account', gift: 'Welcome gift', 'admin refund': 'Police money given back by you', 'admin give': 'Given by you', 'admin take': 'Seized by you', 'admin set': 'Set by you' };
+let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, osf = '', ctf = '', mtab = 'game', draft = { m: '', who: 'all', to: null, n: '' }, MADE = {}, turn = 0, at = '', MAP = null, kind = 'all', SL = null, dir = '', least = 0, mq = '', cdays = 7, LV = null;
+let KEEP = {};   // pages seen before: shown at once, then made fresh
+try { const h = sessionStorage.getItem('nsHome'); if (h) KEEP['#home'] = h; } catch (e) { /* private window */ }
 const seenAt = {};   // how far down each page was, so going back lands in the same place
 try { KEY = sessionStorage.getItem('nsAdminKey'); } catch (e) { /* private window */ }
 
@@ -120,14 +146,41 @@ function state(s) {   // the server in words: [good, bad or wait, name, what we 
     [late ? (young ? 'wait' : 'bad') : '', late ? (young ? 'The first backup is on its way' : 'Players’ accounts were not backed up today') : 'Players’ accounts are backed up', b ? 'Last backup ' + ago(b.t) : 'No backup yet']];
 }
 
+// ---- what happened, in words
+const low = w => w.replace(/^[^·]+/, x => x === x.toUpperCase() ? cap(x.toLowerCase()) : x);   // (shop signs are written in capitals)
+const PRE = [['ticket ', 'Danfo ticket at the park'], ['street ticket ', 'Danfo ticket on the street'], ['park union', 'Joined the park union'], ['till ', 'Money from their business'], ['buy ', 'Bought a business'], ['shift ', 'Shift at a business'], ['boss ', 'Boss pay: ', 1], ['work ', 'Work: ', 1], ['cleaning ', 'Work: House cleaner'], ['bank salary', 'Bank salary'], ['CBN salary', 'Central Bank salary'], ['teacher salary', 'Teacher salary'], ['teacher of the week', 'Teacher of the Week bonus'], ['hotel wage', 'Hotel work'], ['hotel share', 'Hotel manager’s part of a room'], ['bouncer wage', 'Club bouncer'], ['daily gift', 'Daily bonus'], ['daily task', 'Daily task'], ['daily bonus', 'Daily bonus, all three tasks']];
+const why = l => { const w = l.w, k = l.k || ''; if (w) { const j = /^Work: (.*)/.exec(w); return j ? 'Work: ' + (JOB[j[1]] || cap(j[1])) : low(w); } const o = /^oga:(.*)/.exec(k); const p = PRE.find(q => k.startsWith(q[0])); return o ? 'Oga’s part from ' + o[1] : KIND[k] || (p && p[1] + (p[2] ? (JOB[k.slice(p[0].length)] || cap(k.slice(p[0].length))) : '')) || cap(k) || 'Not known'; };
+const CRIME = { 'ko player': 'Knocked down a player', 'ko police': 'Knocked down a police officer', 'hit police': 'Hit a police officer', 'bad cop': 'As an officer, beat somebody who did nothing' };
+const starsOf = n => n === 1 ? '1 star' : n + ' stars', mins = m => m < 1 ? 'less than a minute' : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min';
+const EV = {   // kind: [colour, what, more]
+  in: e => ['', 'Came in to play', ''], out: e => ['no', 'Left the game', 'Played ' + mins(e.s)], jail: e => ['bad', 'Arrested by the street police', [e.m, e.s ? starsOf(e.s) : ''].filter(Boolean).join(', ')],
+  arrest: e => ['bad', 'Arrested by officer ' + e.m, 'The officer is a player' + (e.s ? ', ' + starsOf(e.s) : '')], settle: e => ['bad', 'Paid officer ' + e.m + ' to go free', 'The officer is a player'], settleget: e => ['wait', 'Took money from ' + e.m, 'As an officer, to let them go'],
+  cuff: e => ['', 'Arrested ' + e.m, 'As an officer'], star: e => ['wait', 'Wanted by the police', starsOf(e.s)], crime: e => ['wait', CRIME[e.m] || cap(e.m), ''], free: e => ['', 'Came out of the cell', ''], down: e => ['wait', 'Knocked down by ' + e.m, ''], died: e => ['wait', 'Died', e.m || ''] };
+const near = (x, z) => { if (x == null || !MAP || !MAP.places) return ''; let b = null, d = 200, a = '', q = 1e9; for (const p of MAP.places) { const r = Math.hypot(p[1] - x, p[2] - z); if (r < d) { d = r; b = p[0]; } } for (const p of MAP.areas) { const r = Math.hypot(p[1] - x, p[2] - z); if (r < q) { q = r; a = p[0]; } } return b ? 'near ' + (b === b.toUpperCase() ? b.toLowerCase().replace(/(^|[\s-])\p{L}/gu, q => q.toUpperCase()) : b) + ', ' + a : 'in ' + a; };
+const clock = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), dayOf = t => { const d = new Date(t).toDateString(); return d === new Date().toDateString() ? 'Today' : d === new Date(Date.now() - 864e5).toDateString() ? 'Yesterday' : new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+const pm = d => '<b class="' + (d >= 0 ? 'up">+' : 'down">−') + N(Math.abs(d)) + '</b>', link = (id, n) => '<a href="#player/' + id + '/story">' + esc(n) + '</a>';
+const back = (e, id, n) => !e.n || !['jail', 'arrest', 'settle'].includes(e.k) ? '' : e.back ? '<small class="up">Given back, ' + when(e.back) + '</small>' : act('refund', 'Give it back', { id, ev: e.id, n: e.n, name: n });
+function line(x, who, id) {   // one line: an event (e), a money change (l), or something the owner did (o)
+  let c, h, m, am = ''; const P = near(x.x, x.z);
+  if (x.l) { c = x.d >= 0 ? '' : 'no'; h = why(x); m = 'Pocket: ' + N(x.bal - x.d) + ' → ' + N(x.bal) + (x.held ? '. <span class="down">' + N(x.held) + ' refused</span>' : ''); am = pm(x.d); }
+  else if (x.o) { c = 'wait'; h = 'You: ' + (DID[x.a] || x.a).toLowerCase(); m = esc(x.detail || ''); }
+  else { const r = (EV[x.k] || (e => ['', cap(e.k), e.m]))(x); [c, h, m] = r; m = esc(m); if (x.n && x.k !== 'out') am = ['cuff', 'settleget'].includes(x.k) ? pm(x.n) : pm(-x.n); if (x.k === 'out') m += '. Pocket: ' + N(x.n); if (x.bal != null) m += '. Pocket: ' + N(x.bal + x.n) + ' → ' + N(x.bal); }
+  return '<div class="ln"><i class="dot ' + c + '"></i><span><b>' + esc(h) + '</b>' + (who ? ' · ' + who : '') + '<small>' + [m, P && !x.l ? esc(cap(P)) : ''].filter(Boolean).join('. ') + '</small></span><span class="am">' + am + '<small>' + clock(x.t) + '</small>' + (x.l || x.o ? '' : back(x, id || x.uid, x.name || (U && U.name) || '')) + '</span></div>';
+}
+function days(L, who) { let d = '', h = ''; for (const x of L) { const k = dayOf(x.t); if (k !== d) { h += (d ? '</div>' : '') + '<p class="day">' + k + '</p><div class="list">'; d = k; } h += line(x, who && x.name ? link(x.uid, x.name) : '', who ? x.uid : U && U.id); } return h + (d ? '</div>' : ''); }
+// with everything together an arrest and its fine are one line, not two
+const once = (L, k) => k !== 'all' ? L : L.filter(x => { if (x.l && /^admin (give|take|refund|set)/.test(x.k || '') && L.some(y => y.o && Math.abs(y.t - x.t) < 5e3)) return false; const e = x.l && /^Police fine/.test(x.w || '') && L.find(y => y.k === 'jail' && y.n === -(x.d - x.held) && Math.abs(y.t - x.t) < 3e4); if (e) e.bal = x.bal; return !e; });
+const older = n => n ? '<button class="b" data-older="' + n + '" style="margin-top:14px">Show older</button>' : '';
+const mapd = async () => MAP || (MAP = await api('map').catch(() => ({})));
+
 const which = q => 'q=' + encodeURIComponent(q) + '&sort=' + sort + '&group=' + grp + '&os=' + osf + '&ct=' + encodeURIComponent(ctf);
 const grey = s => '<span class="soft">' + s + '</span>';
 
 // ---- the pages: each one asks the server, then returns its html
 const V = {
   async home() {
-    const s = ST = await api('stats'), S = state(s.server), bad = S.filter(x => x[0] === 'bad'), days = [], m = Math.max(1, ...s.byDay.map(d => d.n)), own = s.biz.filter(b => b.owner).length;
-    for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5), f = s.byDay.find(x => x.d === d.toISOString().slice(0, 10)); days.push([d, f ? f.n : 0]); }
+    const [s, lv] = await Promise.all([api('stats'), api('live'), mapd()]), S = state(s.server), bad = S.filter(x => x[0] === 'bad'), D30 = [], m = Math.max(1, ...s.byDay.map(d => d.n)), own = s.biz.filter(b => b.owner).length;
+    for (let i = 29; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5), f = s.byDay.find(x => x.d === d.toISOString().slice(0, 10)); D30.push([d, f ? f.n : 0]); } ST = s; bar(s);
     const row = (dot, h, p, to, go) => '<a href="#' + to + '"><i class="dot ' + dot + '"></i><span class="g"><b>' + h + '</b><br><span class="soft">' + p + '</span></span><span class="go">' + go + '</span></a>', sm = (n, one, many) => n === 1 ? '1 ' + one : n + ' ' + many;
     return '<h1>Home</h1><h2 style="margin-top:20px">Needs you</h2><div class="list">'
       + (s.held ? row('bad', sm(s.held, 'player', 'players') + ' claimed money the game did not pay', 'This can mean cheating', 'money', 'Check') : row('', 'Nobody claimed money they did not earn today', 'The game checks this all the time', 'money', 'See'))
@@ -135,7 +188,8 @@ const V = {
       + (s.links ? row('wait', sm(s.links, 'password link', 'password links') + ' not used yet', 'Waiting for the player', 'passwords', 'See') : '')
       + (bad.length ? bad.map(x => row('bad', x[1], x[2], 'health', 'Check')).join('') : row('', 'Game server is fine', S[S.length - 1][2], 'health', 'See')) + '</div>'
       + '<div class="figs">' + [[s.online, 'Online now', 'online'], [s.newToday, 'New today', 'new1'], [s.active7, 'Played this week', 'active7'], [s.total, 'All players', 'all']].map(x => '<a class="figs-a" href="#players" data-g="' + x[2] + '"><b>' + NN(x[0]) + '</b><span>' + x[1] + '</span></a>').join('') + '</div>'
-      + '<h2>New players, last 30 days</h2><div class="chart">' + days.map(([d, n]) => { const t = n + ' on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); return '<i style="height:' + Math.max(2, n / m * 95) + '%" data-t="' + t + '"></i>'; }).join('') + '</div><div class="axis"><span>' + days[0][0].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</span><span>Today</span></div>'
+      + '<div class="head" style="margin-top:34px"><h2 style="margin:0">Just happened</h2><a href="#live">See it live on the map</a></div><div style="height:10px"></div>' + list(lv.ev.slice(0, 6).map(e => line(e, link(e.uid, e.name))), 'Nothing yet.')
+      + '<h2>New players, last 30 days</h2><div class="chart">' + D30.map(([d, n]) => { const t = n + ' on ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); return '<i style="height:' + Math.max(2, n / m * 95) + '%" data-t="' + t + '"></i>'; }).join('') + '</div><div class="axis"><span>' + D30[0][0].toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '</span><span>Today</span></div>'
       + '<h2>Lagos now</h2>' + kv([['Park chairman', s.chair && s.chair.id ? '<a href="#player/' + s.chair.id + '">' + esc(s.chair.name) + '</a>' : 'Kasali (game character)'], ['Businesses with an owner', own + ' of ' + s.biz.length], ['Money in all pockets', N(s.cash)], ['Blocked players', NN(s.blocked)]]);
   },
   async players(q = '') {
@@ -145,18 +199,49 @@ const V = {
       + '<div class="chips">' + r.groups.map(g => '<button data-g="' + g.k + '" class="' + (g.k === grp ? 'on' : '') + '"' + (g.k === grp ? ' aria-pressed="true"' : '') + '>' + g.name + '<b>' + NN(g.n) + '</b></button>').join('') + '</div>'
       + (q ? '<p>' + NN(r.n) + ' found for “' + esc(q) + '”. <a href="#players">Show everybody</a></p>' : '')
       + '<div class="tools">' + pick('osf', osf, [['', 'Any device'], ['android', 'Android'], ['ios', 'iPhone and iPad'], ['pc', 'Computer']], 'Device') + pick('ctf', ctf, [['', 'Any country'], ...[...r.lands.map(l => l.ct), ...(ctf && !r.lands.some(l => l.ct === ctf) ? [ctf] : [])].map(c => [esc(c), esc(c)])], 'Country') + '<button class="b" data-down="' + esc(q) + '"' + (r.n ? '' : ' disabled') + '>Download this list</button></div>'
-      + '<div class="list"><div class="pl h"><span>Player and email</span><span>Status</span><span>Device</span><span>Country</span><span class="r hide">Worth</span><span></span></div>'
-      + (r.rows.map(p => '<a class="pl" href="#player/' + p.id + '"><span style="overflow-wrap:anywhere"><b>' + esc(p.name) + '</b> <span class="soft">#' + p.id + '</span><small>' + esc(p.email || 'No email') + '</small></span><span>' + stt(p) + (p.status === 'online' ? '' : '<small>' + cap(ago(p.seen)) + '</small>') + '</span><span>' + (p.dev ? esc(p.dev.name) : grey('Not known yet')) + '</span><span>' + (p.dev && p.dev.ct ? esc(p.dev.ct) : grey('Not known')) + '</span><span class="r hide">' + N(p.worth) + '</span><span class="go">Open</span></a>').join('') || '<div class="soft">No player here.</div>') + '</div>'
+      + '<div class="list"><div class="pl h"><span>Player and email</span><span>Status</span><span>Device</span><span>Country</span><span class="r">In pocket</span><span></span></div>'
+      + (r.rows.map(p => '<a class="pl" href="#player/' + p.id + '"><span style="overflow-wrap:anywhere"><b>' + esc(p.name) + '</b> <span class="soft">#' + p.id + '</span><small>' + esc(p.email || 'No email') + '</small></span><span>' + stt(p) + (p.status === 'online' ? '' : '<small>' + cap(ago(p.seen)) + '</small>') + '</span><span>' + (p.dev ? esc(p.dev.name) : grey('Not known yet')) + '</span><span>' + (p.dev && p.dev.ct ? esc(p.dev.ct) : grey('Not known')) + '</span><span class="r">' + N(p.cash) + (p.lt ? '<small>' + (p.ld >= 0 ? '+' : '−') + NN(Math.abs(p.ld)) + ', ' + ago(p.lt) + '</small>' : '') + '</span><span class="go">Open</span></a>').join('') || '<div class="soft">No player here.</div>') + '</div>'
       + (last > 1 ? '<div class="pages"><button class="b" data-page="-1"' + (page ? '' : ' disabled') + '>Back</button><span>Page ' + (page + 1) + ' of ' + last + '</span><button class="b" data-page="1"' + (page + 1 < last ? '' : ' disabled') + '>Next</button></div>' : '');
+  },
+  async live() {
+    const [r] = await Promise.all([api('live'), mapd()]); LV = { ...r, sel: LV && LV.sel || 0, v: LV && LV.v }; setTimeout(liveOn);
+    return '<h1>Live map</h1><p class="soft" style="margin:0">Everybody who is playing now. It moves by itself. Tap a dot to see who it is.</p><div class="lv"><div><div class="map" id="map"><div class="mi" id="mi"></div><div class="mz"><button class="b" data-z="1" aria-label="Closer">+</button><button class="b" data-z="-1" aria-label="Further">−</button><button class="b" data-z="0">Whole city</button></div><div class="pick" id="pick" hidden></div></div><div class="key"><span><i></i>Player</span><span><i style="background:var(--red)"></i>Wanted by the police</span><span><i style="background:#6ea8ff"></i>Police officer on duty</span></div></div>'
+      + '<div><h2>Playing now <span class="soft" id="ln"></span></h2><div class="list scroll" id="lp"></div><h2>Just happened</h2><div class="list scroll" id="le" style="max-height:420px"></div></div></div>';
+  },
+  async police() {
+    const [r] = await Promise.all([api('police?days=' + cdays), mapd()]); SL = { rows: r.rows, next: r.next, who: 1 };
+    return '<div class="head"><h1>Police cases</h1>' + pick('cdays', cdays, [[1, 'Last 24 hours'], [7, 'Last 7 days'], [30, 'Last 30 days']], 'Time') + '</div><p class="soft">Every arrest and what it cost the player. If the police took too much, press “Give it back”. The player gets the money and a message.</p>'
+      + '<div class="figs t3"><div><b>' + NN(r.n) + '</b><span>Arrests</span></div><div><b>' + NN(r.who) + '</b><span>Players arrested</span></div><div><b>' + N(r.took) + '</b><span>Money taken</span></div></div>'
+      + (r.first && Date.now() - r.first < r.days * 864e5 ? '<p class="soft" style="margin-top:12px">Cases are recorded since ' + when(r.first) + '. Older ones were not written down.</p>' : '')
+      + '<h2>Lost the most</h2>' + list(r.most.map(x => '<a href="#player/' + x.id + '/story"><span class="g"><b>' + esc(x.name) + '</b><br><span class="soft">' + (x.n === 1 ? 'Arrested once' : 'Arrested ' + x.n + ' times') + ', last ' + ago(x.t) + '</span></span><b class="down">' + N(x.took) + '</b><span class="go">Open</span></a>'), 'Nobody was arrested.')
+      + '<h2>All cases</h2><div id="sl">' + (days(r.rows, 1) || list([], 'No cases.')) + '</div><div id="so">' + older(r.next) + '</div>';
+  },
+  async careers() {
+    const r = await api('careers'), day = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Day not recorded';
+    const who = (L, none, f) => L.length ? '<ol>' + L.map(x => '<li><a href="#player/' + x.id + '">' + esc(x.name) + '</a><small>' + f(x) + '</small></li>').join('') + '</ol>' : '<p class="soft">' + none + '</p>';
+    const block = (t, h) => '<div><h3>' + t + '</h3>' + h + '</div>', firsts = (L, n0, none) => { const a = L.filter(x => x.t), b = L.filter(x => !x.t); return (a.length || !b.length ? who(a, none, x => day(x.t)) : '') + (n0 ? '<p class="soft sm">' + (a.length ? 'Before days were written down: ' : 'Before days were written down. Oldest accounts first:') + (b.length ? '</p>' + who(b, '', () => '').replace('<ol>', '<ol class="no">').replace(/<small><\/small>/g, '') : (n0 === 1 ? '1 more person' : NN(n0) + ' more people') + '</p>') + (b.length && n0 > b.length ? '<p class="soft sm">And ' + (n0 - b.length) + ' more</p>' : '') : ''); };
+    const open = r.rows.filter(x => x.people), shut = r.rows.filter(x => !x.people);
+    return '<h1>Careers</h1><p class="soft">Who started each work first, who reached the top first, and who is next. Press a name to open the player, for example to give them a reward.</p>'
+      + open.map(x => '<section class="cr"><div class="head"><h2>' + esc(JOB[x.c] || cap(x.c)) + '</h2><span class="soft">Top: ' + esc(x.title) + '. ' + (x.people === 1 ? '1 person' : NN(x.people) + ' people') + ' in this work</span></div><div class="c4">'
+        + block('First to start', firsts(x.start, x.start0, 'Nobody yet.')) + block('First to the top', firsts(x.top, x.top0, 'Nobody has reached it yet. The place is open.'))
+        + block('At the top now', who(x.now, 'The seat is empty.', y => esc(y.x || (y.t ? 'Since ' + day(y.t) : ''))) + (x.nowN > 3 ? '<p class="soft sm">And ' + (x.nowN - 3) + ' more</p>' : '')) + block('Next in line', who(x.next, 'Nobody close yet.', y => (y.ok ? '<span class="up">' : '<span>') + esc(y.x) + '</span>')) + '</div></section>').join('')
+      + (shut.length ? '<h2>Nobody has started these</h2><p>' + shut.map(x => esc(JOB[x.c] || cap(x.c))).join(', ') + '.</p>' : '');
+  },
+  async moves() {
+    const r = await api('moves?' + mvq()); SL = { rows: r.rows, next: r.next, who: 1 };
+    return '<h1>Every money change</h1><p class="soft">Who, why, how much, and the pocket before and after. Newest first.</p><div class="tools"><input id="mq" value="' + esc(mq) + '" placeholder="Player or reason" aria-label="Player or reason" style="flex:1 1 200px">' + pick('mdir', dir, [['', 'All changes'], ['out', 'Money that went out'], ['in', 'Money that came in'], ['police', 'Taken by the police'], ['owner', 'Done by you']], 'Kind') + pick('mmin', least, [[0, 'Any amount'], [1e5, '₦100,000 or more'], [1e6, '₦1 million or more'], [1e7, '₦10 million or more'], [1e8, '₦100 million or more']], 'Amount') + '</div>'
+      + '<div id="sl">' + (days(r.rows.map(x => ({ ...x, l: 1 })), 1) || list([], 'No change like this.')) + '</div><div id="so">' + older(r.next) + '</div>';
   },
   async messages() {
     const r = await api('notices'), tabs = '<nav class="tabs" aria-label="Messages">' + [['game', 'Inside the game'], ['email', 'By email']].map(t => '<a href="#messages" data-mt="' + t[0] + '" class="' + (t[0] === mtab ? 'on' : '') + '"' + (t[0] === mtab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav>', pl = n => NN(n) + (n === 1 ? ' player' : ' players');
     if (mtab === 'email') return '<h1>Messages</h1>' + tabs + '<div class="do"><h3>Email is not switched on yet</h3><p style="margin:0">It needs your own account with an email sending service (Resend). When you have it, the box to write and send emails comes here.</p></div>'
       + '<div class="do"><h3>' + pl(r.want) + ' said yes to game news</h3><p>Only they will get your emails. The others did not say yes, so they are left out.</p><a class="b" style="display:inline-block" href="#players" data-g="news">See them</a></div>';
-    return '<h1>Messages</h1>' + tabs + '<div class="msg"><div class="do"><label class="fl" for="mw">Who gets it?</label>' + pick('mw', draft.who, [['all', 'Everybody (' + NN(r.all) + ')'], ['online', 'Online now (' + NN(r.online) + ')']], 'Who gets it')
+    return '<h1>Messages</h1>' + tabs + '<div class="msg"><div class="do"><label class="fl" for="mw">Who gets it?</label>' + pick('mw', draft.who, [['all', 'Everybody (' + NN(r.all) + ')'], ['online', 'Online now (' + NN(r.online) + ')'], ['one', 'One player, with or without money']], 'Who gets it')
+      + '<div id="mone" hidden>' + (draft.to ? '<p class="to"><b>' + esc(draft.to.name) + '</b> <span class="soft">In pocket: ' + N(draft.to.cash) + '</span><button class="b" data-unpick>Change</button></p>' : '<label class="fl" for="mf">Which player?</label><div class="find" style="max-width:none">' + ic('find') + '<input id="mf" placeholder="Name, email or number" autocomplete="off"><div class="hits" id="mfh" hidden></div></div>')
+      + '<label class="fl" for="mn" style="margin-top:14px">Money to send with it (you can leave it empty)</label><input id="mn" type="number" min="0" step="100" inputmode="numeric" placeholder="Amount in naira" value="' + esc(draft.n) + '"></div>'
       + '<label class="fl" for="mt">Your message</label><textarea id="mt" maxlength="' + r.max + '" placeholder="For example: New pets are here! Visit the pet shop in Mushin.">' + esc(draft.m) + '</textarea><p class="count"><span id="mc"></span> of ' + r.max + ' letters</p><button class="b y" data-send>Send message</button><p id="mh" style="margin:14px 0 0"></p></div>'
-      + '<div><span class="fl">How players see it</span><div class="scr"><div class="gm"><b>News from Naija Streets</b><p id="mp"></p><span>OK</span></div></div></div></div>'
-      + '<h2>Sent before</h2>' + list(r.rows.map(x => '<div><span class="g" style="overflow-wrap:anywhere">' + esc(x.m) + '<br><span class="soft">' + (x.who === 'all' ? 'Everybody' : 'Online then') + ', ' + when(x.t) + (x.off ? ', stopped' : '') + '</span></span><span class="soft r">Read by ' + NN(x.seen) + ' of ' + NN(x.sent) + '</span>' + (x.live ? '<button class="b" data-stop="' + x.id + '">Stop</button>' : '') + '</div>'), 'Nothing yet.');
+      + '<div><span class="fl">How players see it</span><div class="scr"><div class="gm"><i class="bk"></i><div class="pp"><i class="st">NS</i><b id="mtt"></b><p id="mnn" hidden></p><p id="mp"></p><p class="by">Naija Streets</p></div><div class="fr"><span id="mok">OK</span></div></div></div></div></div>'
+      + '<h2>Sent before</h2>' + list([...r.rows, ...r.ones].sort((a, b) => b.t - a.t).slice(0, 50).map(x => x.uid ? '<div><span class="g" style="overflow-wrap:anywhere">' + esc(x.m) + '<br><span class="soft">To <a href="#player/' + x.uid + '">' + esc(x.name) + '</a>, ' + when(x.t) + '</span></span>' + (x.n ? '<b class="up">+' + N(x.n) + '</b>' : '') + '<span class="soft r">' + (x.seen ? 'Read' : 'Not read yet') + '</span></div>' : '<div><span class="g" style="overflow-wrap:anywhere">' + esc(x.m) + '<br><span class="soft">' + (x.who === 'all' ? 'Everybody' : 'Online then') + ', ' + when(x.t) + (x.off ? ', stopped' : '') + '</span></span><span class="soft r">Read by ' + NN(x.seen) + ' of ' + NN(x.sent) + '</span>' + (x.live ? '<button class="b" data-stop="' + x.id + '">Stop</button>' : '') + '</div>'), 'Nothing yet.');
   },
   async passwords() {
     const r = await api('links');
@@ -165,11 +250,11 @@ const V = {
   },
   async money() {
     const r = await api('money?days=' + mdays), who = (x, end) => '<a href="#player/' + x.id + '/money"><span class="g"><b>' + esc(x.name) + '</b></span>' + end + '</a>';
-    return '<div class="head"><h1>Money</h1>' + pick('mdays', mdays, [[1, 'Last 24 hours'], [7, 'Last 7 days']], 'Time') + '</div>' + (r.cut ? '<p class="soft">Very busy: only the newest moves are counted, since ' + when(r.since) + '.</p>' : '')
+    return '<div class="head"><h1>Totals and checks</h1>' + pick('mdays', mdays, [[1, 'Last 24 hours'], [7, 'Last 7 days']], 'Time') + '</div>' + (r.cut ? '<p class="soft">Very busy: only the newest moves are counted, since ' + when(r.since) + '.</p>' : '')
       + '<h2>Check these players</h2><p class="soft">Their phones claimed more money than the game can pay. The game did not pay it. A small amount can be a bad network; a big one is a strong sign of cheating.</p>'
       + list(r.held.map(x => who(x, '<span class="down r">' + N(x.d) + ' refused<br><span class="soft">' + (x.n === 1 ? 'once' : x.n + ' times') + ', ' + ago(x.t) + '</span></span><span class="go">Open</span>').replace('<span class="g">', '<i class="dot bad"></i><span class="g">')), 'Nobody. All good.')
       + '<div class="two"><div><h2>Gained the most</h2>' + list(r.gain.map(x => who(x, '<span class="up">+' + N(x.d) + '</span>')), 'Nobody yet.') + '</div><div><h2>Richest players</h2>' + list(r.rich.map(x => who(x, '<span>' + N(x.d) + '</span>')), 'Not counted yet.') + '</div></div>'
-      + '<h2>Where money comes from and goes</h2>' + table([['Kind'], ['Came in', 1], ['Went out', 1], ['Times', 1]], r.kinds.map(x => ['<b>' + esc(KIND[x.k] || cap(x.k)) + '</b>', '<span class="up">' + N(x.i) + '</span>', '<span class="down">' + N(x.o) + '</span>', NN(x.n)]), 'Nothing moved.');
+      + '<h2>Where money comes from and goes</h2>' + table([['Kind'], ['Came in', 1], ['Went out', 1], ['Times', 1]], r.kinds.map(x => ['<b>' + esc(x.k[0] === '·' ? why({ w: x.k.slice(1) }) : KIND[x.k] || cap(x.k)) + '</b>', '<span class="up">' + N(x.i) + '</span>', '<span class="down">' + N(x.o) + '</span>', NN(x.n)]), 'Nothing moved.');
   },
   async health() {
     const [s, r] = await Promise.all([api('server'), api('phones?days=' + pdays)]), f = v => v == null ? '?' : Math.round(v * 10) / 10, of100 = (b, n) => n + b ? Math.round(b / (n + b) * 100) + ' in 100' : 'none';
@@ -190,17 +275,19 @@ const V = {
       + (r.done ? '' : '<div class="line"><a class="b d" href="#player/' + r.dst + '/block">Block this player</a>' + act('seen', 'Done, nothing more to do', { id: r.dst }) + '</div>') + '</div>';
     return '<h1>Reports</h1><p class="soft">Players sent you these. You see only the messages that were reported.</p>' + (wait.map(card).join('') || '<div class="list"><div class="soft">Nothing to read now.</div></div>') + (old.length ? '<details><summary>Read before (' + old.length + ')</summary>' + old.map(card).join('') + '</details>' : '');
   },
-  async history() { return '<h1>History</h1><p class="soft">Everything done from this page, newest first.</p>' + hist((await api('log')).rows); },
-  async more() { return '<h1>More</h1><div class="list" style="margin-top:18px"><a href="#money">' + ic('money') + '<b class="g">Money</b></a><a href="#health">' + ic('health') + '<b class="g">Game health</b></a><a href="#reports">' + ic('reports') + '<b class="g">Reports</b></a><a href="#history">' + ic('history') + '<b class="g">History</b></a><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
+  async history() { return '<h1>What you did</h1><p class="soft">Everything done from this page, newest first.</p>' + hist((await api('log')).rows); },
+  async more() { return '<h1>More</h1>' + MENU.slice(1).map(([g, L]) => '<h2>' + g + '</h2><div class="list">' + L.map(([k, n]) => '<a href="#' + k + '">' + ic(k) + '<b class="g">' + n + '</b></a>').join('') + '</div>').join('') + '<div class="list" style="margin-top:24px"><button data-lock>' + ic('lock') + '<b class="g">Lock this page</b></button></div>'; },
   async player(id, tab) {
     if (!U || U.id !== +id || U.old) U = await api('user?id=' + (+id || 0));
-    if (!ST) ST = await api('stats');
+    const k = tab === 'story' ? kind : tab === 'money' ? 'money' : '';
+    const [st, sl] = await Promise.all([ST || (tab === 'jobs' ? api('stats') : null), k ? api('story?id=' + U.id + '&kind=' + k) : null, mapd()]); ST = st; if (sl) SL = { ...sl, kind: k, rows: once(sl.rows, k) };
     return player(U, B[tab] ? tab : 'about');
   },
 };
 
 // ---- one player
 const facts = u => { const o = u.owns, home = o.home != null; return { joined: ['Joined', date(u.created)], email: ['Email', esc(u.email || 'None saved')], home: home && ['Lives in', esc(o.home)], job: home && ['Work', esc(JOB[o.job] || cap(o.job) || 'None')], cars: home && ['Cars', o.cars || 'None'], pets: home && o.pets.length > 0 && ['Pets', esc(o.pets.join(', '))], houses: home && ['Houses bought', (o.houses || 'None') + (o.estates ? ' and ' + o.estates + ' whole estate' + (o.estates > 1 ? 's' : '') : '')], pocket: ['In pocket', N(u.cash)], bank: ['Bank account', u.bank ? esc(u.bank.bank.toUpperCase()) + ' ' + esc(u.bank.acct) : 'None'] }; };
+const gifts = u => (u.gifts || []).length ? '<details style="margin-top:14px"><summary>Gifts and messages you sent</summary>' + table([['When'], ['Amount', 1], ['Message'], ['Seen']], u.gifts.map(g => [when(g.t), g.n ? N(g.n) : 'Message only', esc(g.m), g.seen ? 'Yes, ' + when(g.seen) : 'Not yet']), '') + '</details>' : '';
 const contact = u => { const L = u.devs || [], d = L[0], no = grey('Not known yet'), OS = { ios: 'iOS ', android: 'Android ' };
   const sys = d => OS[d.os] ? (OS[d.os] + d.ver).trim() : '', plain = d => d.code && d.os === 'android' && d.name !== d.code ? '<span class="sm">code ' + esc(d.code) + '</span>' : '';
   return kv([['Email', esc(u.email || 'None saved')], ['Wants game news', u.news === 1 ? 'Yes' : u.news === 0 ? 'No' : 'Not asked yet'], ['Device', d ? esc(d.name) + plain(d) : no], ['System', d ? esc(sys(d)) || 'Computer' : no], ['Browser', d ? esc(d.br) || no : no], ['Country', d && d.ct ? esc(d.ct) + '<span class="sm">from the clock setting</span>' : no]])
@@ -213,9 +300,10 @@ const B = {
       + '<h2 style="margin-top:0">Contact and device</h2>' + contact(u) + '<h2>In the game</h2>' + kv([f.pocket, ['Worth in all', o.worth == null ? 'Not counted yet' : N(o.worth)], f.bank, ['Owes the bank', o.loan ? N(o.loan) : 'Nothing'], f.home, f.job, f.houses, f.cars, f.pets, o.home != null && ['Clothes', NN(o.clothes)], o.home != null && ['Street cred', NN(o.cred)],
         ['Police', u.law.cop ? esc(u.law.rank) + ', ' + u.law.arrests + ' arrests' + (u.law.ban ? ', suspended' : '') : 'Not in the force'], ['Motor park', u.chair ? 'Chairman' : 'No seat'], ['Businesses', u.biz.length ? u.biz.map(b => esc(b.name || b.id)).join(', ') : 'None'], f.joined, ['Last seen', cap(u.status === 'online' ? 'now' : ago(u.seen))]]);
   },
-  money: u => '<div class="do"><h3>In pocket: ' + N(u.cash) + '</h3><p>Type an amount, then choose.</p><div class="line"><input id="amt" type="number" min="0" step="100" inputmode="numeric" placeholder="Amount in naira" aria-label="Amount in naira">' + act('cash', 'Give', { mode: 'give' }, 'y') + act('cash', 'Seize', { mode: 'take' }, 'd') + act('cash', 'Set pocket to this', { mode: 'set' }) + '</div></div>'
+  story: u => '<div class="chips">' + [['all', 'Everything'], ['money', 'Money'], ['police', 'Police'], ['visits', 'When they played'], ['hurt', 'Fights and deaths']].map(c => '<button data-kind="' + c[0] + '" class="' + (c[0] === kind ? 'on' : '') + '"' + (c[0] === kind ? ' aria-pressed="true"' : '') + '>' + c[1] + '</button>').join('') + '</div><div id="sl">' + (days(SL.rows) || list([], 'Nothing recorded yet.')) + '</div><div id="so">' + older(SL.next) + '</div>',
+  money: u => '<div class="do"><h3>In pocket: ' + N(u.cash) + '</h3><p>Type an amount, then choose.</p><div class="line"><input id="amt" type="number" min="0" step="100" inputmode="numeric" placeholder="Amount in naira" aria-label="Amount in naira"></div><label class="fl" for="gt" style="margin-top:14px">Message with your gift</label><textarea id="gt" maxlength="200" style="min-height:76px">' + esc(u.giftText || '') + '</textarea><p style="margin:6px 0 14px">When you press Give, they see this message with the amount. If they are not playing, it waits for them.</p><div class="line">' + act('cash', 'Give', { mode: 'give' }, 'y') + act('cash', 'Seize', { mode: 'take' }, 'd') + act('cash', 'Set pocket to this', { mode: 'set' }) + '</div>' + gifts(u) + '</div>'
     + '<div class="do"><h3>' + (u.frozen ? 'Bank account is frozen' : 'Bank account') + '</h3><p>' + (u.frozen ? 'No bank moves until you unfreeze it.' : 'Freezing stops all bank moves until you unfreeze it.') + '</p>' + act('freeze', u.frozen ? 'Unfreeze bank' : 'Freeze bank', { on: u.frozen ? 0 : 1 }) + '</div>'
-    + '<h2>Last money moves</h2>' + table([['When'], ['Why'], ['Change', 1], ['Pocket after', 1]], u.ledger.map(l => [when(l.t), esc(KIND[l.k] || cap(l.k)), '<span class="' + (l.d >= 0 ? 'up">+' : 'down">') + NN(l.d) + '</span>', N(l.bal)]), 'Nothing yet.'),
+    + '<h2>Every change of their money</h2><div id="sl">' + (days(SL.rows) || list([], 'Nothing yet.')) + '</div><div id="so">' + older(SL.next) + '</div>',
   password(u) {
     const f = facts(u), m = MADE[u.id] && u.link ? MADE[u.id] : null;
     return '<ol class="steps"><li><h3>Make sure it is really ' + esc(u.name) + '</h3><p class="soft">Ask about two or more of these before you help. A thief may know one, so do not tell them the answers.</p>' + kv([f.joined, f.email, f.home, f.job, f.houses, f.cars, f.pets, f.pocket, f.bank]) + '</li>'
@@ -237,13 +325,14 @@ const B = {
     : '<div class="do"><h3>Sign out</h3><p>' + (u.status === 'online' ? 'Ends the game on their phone now. They can sign in again.' : 'They are not playing now.') + '</p><button class="b" data-act="kick"' + (u.status === 'online' ? '' : ' disabled') + '>Sign out</button></div><div class="do"><h3>Block</h3><p>They cannot play until the time is over.</p><div class="line">' + pick('bh', 24, [[1, '1 hour'], [24, '24 hours'], [168, '7 days'], [720, '30 days'], [0, 'For good']], 'How long') + '<input id="bw" maxlength="120" placeholder="Reason the player will see" aria-label="Reason the player will see" style="flex:1 1 220px">' + act('block', 'Block', {}, 'd') + '</div></div>'),
   history: u => hist(u.logs, 0),
 };
-const player = (u, tab) => '<a class="back" href="#players" data-back>‹ All players</a><div class="who"><div><h1 style="overflow-wrap:anywhere">' + esc(u.name) + '</h1><span class="soft">Player #' + u.id + '</span> · ' + stt(u) + (u.frozen ? ' · <span class="st blocked">Bank frozen</span>' : '') + '</div><div class="line"><a class="b y" href="#player/' + u.id + '/password">Reset password</a><a class="b" href="#player/' + u.id + '/money">Give money</a></div></div>'
+const player = (u, tab) => '<a class="back" href="#players" data-back>‹ All players</a><div class="who"><div><h1 style="overflow-wrap:anywhere">' + esc(u.name) + '</h1><span class="soft">Player #' + u.id + '</span> · ' + stt(u) + (u.frozen ? ' · <span class="st blocked">Bank frozen</span>' : '') + '</div><div class="line"><a class="b y" href="#player/' + u.id + '/password">Reset password</a><a class="b" href="#player/' + u.id + '/money">Give money</a><button class="b" data-msg>Send message</button></div></div>' + (u.sums ? '<div class="figs pf"><div><b>' + N(u.cash) + '</b><span>In pocket</span></div><div><b>' + NN(u.sums.arrests) + '</b><span>Arrests, 30 days</span></div><div><b>' + N(u.sums.took) + '</b><span>Taken by police, 30 days</span></div><div><b>' + mins(u.sums.mins) + '</b><span>Played, 30 days</span></div></div>' : '')
   + '<nav class="tabs" aria-label="Player">' + TABS.map(t => '<a href="#player/' + u.id + '/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>').join('') + '</nav>' + B[tab](u);
 
 // ---- what the owner does
 const words = {
-  cash: d => { const n = Math.round(+$('#amt').value); if ($('#amt').value === '' || !(n >= 0) || (!n && d.mode !== 'set')) throw 'Type an amount first.'; const g = d.mode === 'give', s = d.mode === 'set', after = s ? n : g ? U.cash + n : Math.max(0, U.cash - n); return { b: { mode: d.mode, n }, q: [(s ? 'Set the pocket of ' + esc(U.name) + ' to ' + N(n) : (g ? 'Give ' : 'Seize ') + N(n) + (g ? ' to ' : ' from ') + esc(U.name)) + '?', 'In pocket now: ' + N(U.cash) + '. After: ' + N(after) + '.', g ? 'Give money' : s ? 'Set it' : 'Seize money', g ? 'y' : 'd'] }; },
+  cash: d => { const n = Math.round(+$('#amt').value); if ($('#amt').value === '' || !(n >= 0) || (!n && d.mode !== 'set')) throw 'Type an amount first.'; const g = d.mode === 'give', s = d.mode === 'set', after = s ? n : g ? U.cash + n : Math.max(0, U.cash - n); const m = g ? $('#gt').value.replace(/\s+/g, ' ').trim() || U.giftText || '' : ''; return { b: { mode: d.mode, n, ...(g ? { m } : {}) }, q: [(s ? 'Set the pocket of ' + esc(U.name) + ' to ' + N(n) : (g ? 'Give ' : 'Seize ') + N(n) + (g ? ' to ' : ' from ') + esc(U.name)) + '?', 'In pocket now: ' + N(U.cash) + '. After: ' + N(after) + '.' + (m ? '<br><br>They will read: “' + esc(m) + '”' : ''), g ? 'Give money' : s ? 'Set it' : 'Seize money', g ? 'y' : 'd'] }; },
   freeze: d => ({ b: { on: d.on === '1' } }),
+  refund: d => ({ b: { ev: +d.ev }, q: ['Give ' + N(d.n) + ' back to ' + esc(d.name) + '?', 'They will read: “We looked at your police case and gave your money back. Sorry for the trouble.”', 'Give it back', 'y'] }),
   police: d => { if (d.k === 'rank') { const rank = $('#rank').value; if (!rank) throw 'Choose a rank first.'; return { b: { rank } }; } if (d.k === 'fire') return { b: { cop: false }, q: ['Remove ' + esc(U.name) + ' from the police?', 'You can hire them again later.', 'Remove', 'd'] }; return { b: { suspendHours: d.k === 'lift' ? 0 : +$('#susp').value } }; },
   chair: d => ({ b: { on: d.on === '1' }, q: d.on === '1' ? ['Make ' + esc(U.name) + ' the park chairman?', ST.chair && ST.chair.id ? esc(ST.chair.name) + ' loses the seat.' : 'The seat is free now.', 'Make chairman', 'y'] : ['Remove ' + esc(U.name) + ' from the seat?', 'The park goes back to the game’s own chairman.', 'Remove', 'd'] }),
   dance: d => ({ b: { on: d.on === '1', m: d.m } }),
@@ -271,31 +360,87 @@ function doIt(el) {
 const route = () => { const [v, a, b] = (location.hash.slice(1) || 'home').split('/'); return Object.hasOwn(V, v) ? [v, a, b] : ['home']; };
 function frame() {
   const item = ([k, n]) => '<a href="#' + k + '" data-v="' + k + '">' + ic(k) + n + (k === 'money' ? '<em hidden></em>' : '') + '</a>';
-  $('#root').innerHTML = '<div class="app"><aside class="side"><div class="brand"><b>NAIJA</b> STREETS<small>Control Room</small></div>' + NAV.map(item).join('') + '<a class="end" href="#home" data-lock>' + ic('lock') + 'Lock</a></aside><div><div class="top"><div class="find">' + ic('find') + '<input id="q" placeholder="Find a player" autocomplete="off" aria-label="Find a player"><div class="hits" id="hits" hidden></div></div><div class="live"><i></i><b id="on">0</b><span> online now</span></div></div><main></main></div></div><nav class="bottom" aria-label="Menu">' + BAR.map(([k, n]) => '<a href="#' + k + '" data-v="' + k + '">' + ic(k) + n + '</a>').join('') + '</nav>';
-  find('#q', '#hits', '');
+  $('#root').innerHTML = '<div class="app"><aside class="side"><div class="brand"><b>NAIJA</b> STREETS<small>Control Room</small></div>' + MENU.map(([g, L]) => (g ? '<div class="gp">' + g + '</div>' : '') + L.map(item).join('')).join('') + '<a class="end" href="#home" data-lock>' + ic('lock') + 'Lock</a></aside><div><div class="top"><div class="find">' + ic('find') + '<input id="q" placeholder="Find a player" autocomplete="off" aria-label="Find a player"><div class="hits" id="hits" hidden></div></div><a class="live" href="#live" style="color:inherit;text-decoration:none"><i></i><b id="on">…</b><span> online now</span></a></div><main></main></div></div><nav class="bottom" aria-label="Menu">' + BAR.map(([k, n]) => '<a href="#' + k + '" data-v="' + k + '">' + ic(k) + n + '</a>').join('') + '</nav>';
+  find('#q', '#hits', '/story');
 }
-function badge() { if (!KEY || !$('#on')) return; api('stats').then(s => { ST = s; $('#on').textContent = NN(s.online); const e = $('.side em'); e.hidden = !s.held; e.textContent = s.held; }).catch(() => {}); }
+function bar(s) { if (!$('#on')) return; $('#on').textContent = NN(s.online); const e = $('.side em'); e.hidden = !s.held; e.textContent = s.held; }
+function badge() { if (!KEY || !$('#on')) return; api('stats').then(s => { ST = s; bar(s); }).catch(() => {}); }
+const LATER = '<div class="wait" aria-label="Loading"><i style="width:38%"></i><i></i><i></i></div>';
 async function draw(keep) {
   if (!KEY) return login();
-  if (!$('main')) { frame(); badge(); }
-  const n = ++turn, [v, a, b] = route(), key = location.hash, cur = v === 'player' ? 'players' : v;
-  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (cur === 'health' || cur === 'history' || cur === 'reports' || cur === 'money')); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+  const n = ++turn, [v, a, b] = route(); if (!$('main')) { frame(); if (v !== 'home') badge(); }
+  const key = location.hash || '#home', cur = v === 'player' ? 'players' : v;
+  document.querySelectorAll('[data-v]').forEach(x => { const on = x.dataset.v === cur || (x.dataset.v === 'more' && (['health', 'history', 'reports', 'money', 'moves', 'messages', 'passwords', 'careers'].includes(cur))); x.classList.toggle('on', on); on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
   const open = keep ? [...document.querySelectorAll('main details')].map(d => d.open) : [];
+  const wd = v === 'live', put = h => { $('main').className = wd ? 'wide' : ''; $('main').innerHTML = h; };
+  if (!keep && at !== key) { at = ''; const k = v !== 'player' && v !== 'live' && KEEP[key]; if (k) { put(k); scrollTo(0, v === 'players' ? seenAt[key] || 0 : 0); } else if (!(v === 'player' && U && $('main .tabs'))) put(LATER); }
   let h; try { h = await V[v](v === 'players' ? decodeURIComponent(b || '') : a, b); } catch (e) { if (!KEY) return; h = '<h1>Could not open this page</h1><p class="soft">' + esc(e.message) + '</p><button class="b y" data-again>Try again</button>'; }
   if (n !== turn || !KEY) return;   // another page was opened meanwhile
-  $('main').innerHTML = h; at = key; document.querySelectorAll('main details').forEach((d, i) => d.open = !!open[i]);
+  if (['home', 'players', 'police', 'reports', 'money', 'health', 'history', 'careers'].includes(v)) { KEEP[key] = h; if (v === 'home') try { sessionStorage.setItem('nsHome', h); } catch (e) { /* private window */ } }
+  put(h); at = key; document.querySelectorAll('main details').forEach((d, i) => d.open = !!open[i]);
   if ($('#pq')) find('#pq', '#phits', '/password');
   const on = $('.tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   sample();
   if (!keep) scrollTo(0, v === 'players' ? seenAt[key] || 0 : 0);
 }
+// ---- older lines, filters
+const mvq = b => 'dir=' + dir + '&min=' + least + '&q=' + encodeURIComponent(mq) + (b ? '&before=' + b : '');
+async function more(b) {
+  const v = route()[0], S0 = SL; $('#so').innerHTML = '<p class="soft">Loading…</p>'; let r;
+  try { r = await api(v === 'moves' ? 'moves?' + mvq(b) : v === 'police' ? 'police?days=' + cdays + '&before=' + b : 'story?id=' + U.id + '&kind=' + SL.kind + '&before=' + b); } catch (e) { toast(e.message, 1); if ($('#so')) $('#so').innerHTML = older(b); return; }
+  if (SL !== S0 || !$('#sl')) return; SL.rows = SL.rows.concat(v === 'moves' ? r.rows.map(x => ({ ...x, l: 1 })) : v === 'player' ? once(r.rows, SL.kind) : r.rows); if (v === 'moves') SL.rows.forEach(x => x.l = 1); SL.next = r.next; $('#sl').innerHTML = days(SL.rows, SL.who); $('#so').innerHTML = older(r.next);
+}
+let mt; async function movesAgain() { const k = mvq(); let r; try { r = await api('moves?' + k); } catch (e) { return; } if (k !== mvq() || route()[0] !== 'moves' || !$('#sl')) return; SL = { rows: r.rows.map(x => ({ ...x, l: 1 })), next: r.next, who: 1 }; $('#sl').innerHTML = days(SL.rows, 1) || list([], 'No change like this.'); $('#so').innerHTML = older(r.next); }
+
+// ---- the live map: the picture of the city, and a dot for everybody who plays
+function liveOn() {
+  const M = $('#map'), L = $('#mi'); if (!M || !MAP || !MAP.b) { if (M) M.innerHTML = '<p style="padding:20px">The map picture is missing on the server.</p>'; liveList(); return; }
+  const [x0, z0, x1, z1] = MAP.b, W = M.clientWidth, H = M.clientHeight, fit = Math.min(W / MAP.w, H / MAP.h), cover = Math.max(W / MAP.w, H / MAP.h);
+  L.style.width = MAP.w + 'px'; L.style.height = MAP.h + 'px'; L.innerHTML = '<img alt="Map of the city" src="/admin/map.webp?v=' + MAP.v + '">' + MAP.areas.map(a => '<span class="ar" style="left:' + (a[1] - x0) / (x1 - x0) * 100 + '%;top:' + (a[2] - z0) / (z1 - z0) * 100 + '%">' + esc(a[0]) + '</span>').join('');
+  let v = LV.v; const set = () => { v.s = Math.max(fit, Math.min(fit * 24, v.s)); const w = MAP.w * v.s, h = MAP.h * v.s; v.x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, v.x)); v.y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, v.y)); L.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.s + ')'; L.style.setProperty('--z', v.s); M.classList.toggle('near', v.s > fit * 5); };
+  const zoom = (k, px = W / 2, py = H / 2) => { const s0 = v.s; v.s = Math.max(fit, Math.min(fit * 24, v.s * k)); v.x = px - (px - v.x) * v.s / s0; v.y = py - (py - v.y) * v.s / s0; set(); };
+  const all = () => { v = LV.v = { s: fit, x: 0, y: 0 }; set(); }; v ? set() : all();
+  LV.go = (x, z) => { v.s = Math.max(v.s, fit * 6); v.x = W / 2 - (x - x0) / (x1 - x0) * MAP.w * v.s; v.y = H * .4 - (z - z0) / (z1 - z0) * MAP.h * v.s; set(); };
+  LV.zoom = d => d ? zoom(d > 0 ? 1.7 : 1 / 1.7) : all();
+  const P = new Map(); let gap = 0, moved = 0, hit = null; const at = e => { const r = M.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  M.onwheel = e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0016), ...at(e)); };
+  M.onpointerdown = e => { if (e.target.closest('.mz,.pick')) return; hit = e.target.closest('.pt'); P.set(e.pointerId, at(e)); moved = 0; gap = 0; M.setPointerCapture(e.pointerId); M.classList.add('drag'); };
+  M.onpointermove = e => { const o = P.get(e.pointerId); if (!o) return; const p = at(e); P.set(e.pointerId, p); if (P.size === 1) { v.x += p[0] - o[0]; v.y += p[1] - o[1]; moved += Math.abs(p[0] - o[0]) + Math.abs(p[1] - o[1]); set(); } else { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(d / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = d; moved = 99; } };
+  M.onpointerup = M.onpointercancel = e => { if (!P.delete(e.pointerId)) return; gap = 0; if (!P.size) M.classList.remove('drag'); if (moved < 8 && e.type === 'pointerup') { LV.sel = hit ? +hit.dataset.id : 0; dots(); } };
+  LV.xy = (x, z) => [(x - x0) / (x1 - x0) * 100, (z - z0) / (z1 - z0) * 100]; dots(); liveList();
+}
+const where = p => p[2] == null && !p[4] && !p[5] ? 'Just came in' : (/^Cell/.test(p[5]) ? 'In the police cell' : p[4] ? 'At home' : p[5] ? 'Inside a building' : p[6] ? 'Driving' : 'On foot') + (near(p[2], p[3]) ? ' ' + near(p[2], p[3]) : '');
+function dots() {
+  const L = $('#mi'); if (!L || !LV.xy) return; const have = new Map([...L.querySelectorAll('.pt')].map(e => [+e.dataset.id, e]));
+  for (const p of LV.p) { if (p[2] == null) continue; let e = have.get(p[0]); have.delete(p[0]); if (!e) { e = document.createElement('button'); e.dataset.id = p[0]; e.innerHTML = '<i></i><b></b>'; e.lastChild.textContent = p[1]; e.setAttribute('aria-label', p[1]); L.append(e); } const [x, y] = LV.xy(p[2], p[3]); e.style.left = x + '%'; e.style.top = y + '%'; e.className = 'pt' + (p[7] ? ' w' : p[8] ? ' c' : '') + (p[0] === LV.sel ? ' sel' : ''); }
+  for (const e of have.values()) e.remove();
+  const s = LV.p.find(p => p[0] === LV.sel), k = $('#pick'); k.hidden = !s; if (s) k.innerHTML = '<h3>' + esc(s[1]) + '</h3><p>' + esc(where(s)) + '<br>In pocket: ' + N(s[9]) + (s[7] ? '. Wanted, ' + starsOf(s[7]) : '') + (s[8] ? '. Officer on duty' : '') + '. Playing for ' + mins(s[10]) + '</p><a class="b y" style="display:inline-block" href="#player/' + s[0] + '/story">Open player</a>';
+}
+function liveList() {
+  if (!$('#lp')) return; $('#ln').textContent = NN(LV.p.length); $('#on').textContent = NN(LV.p.length);
+  $('#lp').innerHTML = LV.p.slice().sort((a, b) => b[7] - a[7] || a[1].localeCompare(b[1])).map(p => '<button data-who="' + p[0] + '"><i class="dot ' + (p[7] ? 'bad' : '') + '"></i><span class="g"><b>' + esc(p[1]) + '</b><br><span class="soft">' + esc(where(p)) + '</span></span><span>' + N(p[9]) + '</span></button>').join('') || '<div class="soft">Nobody is playing now.</div>';
+  $('#le').innerHTML = LV.ev.map(e => line(e, link(e.uid, e.name))).join('') || '<div class="soft">Nothing yet.</div>';
+}
+let busy = 0; async function liveTick() {
+  if (!KEY || document.hidden || busy || route()[0] !== 'live' || !$('#mi') || !LV) return; busy = 1;
+  try { const top = LV.ev.length ? LV.ev[0].id : 0, r = await api('live?since=' + top); if (LV && $('#mi')) { LV.p = r.p; LV.ev = r.ev.concat(LV.ev).slice(0, 40); dots(); liveList(); } } catch (e) { /* the next one */ } busy = 0;
+}
+setInterval(liveTick, 3000);
+
+const amount = () => { const n = Math.round(+draft.n); return n > 0 ? n : 0; };
 function sample() {   // the message as it is typed
-  const t = $('#mt'); if (!t) return; draft.m = t.value; draft.who = $('#mw').value; $('#mc').textContent = t.value.length; $('#mp').textContent = t.value.replace(/\s+/g, ' ').trim() || 'Your message';
-  $('#mh').textContent = draft.who === 'all' ? 'Players who are not online see it the next time they play, for up to 7 days.' : 'Only those who are playing at this moment see it.';
+  const t = $('#mt'); if (!t) return; draft.m = t.value; draft.who = $('#mw').value; if ($('#mn')) draft.n = $('#mn').value; const solo = draft.who === 'one', n = solo ? amount() : 0;
+  $('#mone').hidden = !solo; $('#mc').textContent = t.value.length; $('#mp').textContent = t.value.replace(/\s+/g, ' ').trim() || (n ? 'Your message (left empty, they get the usual thank you)' : 'Your message');
+  $('#mtt').textContent = 'Dear ' + (solo && draft.to ? draft.to.name : 'player') + ','; $('#mnn').hidden = !n; $('#mnn').innerHTML = '<strong>' + N(n) + '</strong>is in your pocket'; $('#mok').textContent = solo ? 'Thank you' : 'OK';
+  $('[data-send]').textContent = n ? 'Send ' + N(n) + ' and the message' : 'Send message';
+  $('#mh').textContent = solo ? 'If they are not playing, it waits for them until they come back.' : draft.who === 'all' ? 'Players who are not online see it the next time they play, for up to 7 days.' : 'Only those who are playing at this moment see it.';
+  if ($('#mf') && !$('#mf').oninput) find('#mf', '#mfh', '');
 }
 async function sendMsg() {
-  const m = draft.m.replace(/\s+/g, ' ').trim(); if (!m) return toast('Write a message first.', 1);
-  ask(draft.who === 'all' ? 'Send this to everybody?' : 'Send this to those online now?', esc(m), 'Send message', 'y', async () => { try { await api('notice', { m, who: draft.who }); draft.m = ''; toast('Message sent.'); } catch (e) { toast(e.message, 1); } if (KEY) draw(1); });
+  const m = draft.m.replace(/\s+/g, ' ').trim(), solo = draft.who === 'one', to = draft.to, n = solo ? amount() : 0; if (solo && !to) return toast('Choose the player first.', 1); if (solo && draft.n !== '' && !n) return toast('The amount is not right. Type a number, or leave it empty.', 1); if (!m && !n) return toast('Write a message first.', 1);
+  const go = async f => { try { await f(); draft.m = draft.n = ''; draft.to = null; toast('Message sent.'); } catch (e) { toast(e.message, 1); } if (KEY) draw(1); };
+  if (solo) return ask(n ? 'Send ' + N(n) + ' to ' + esc(to.name) + '?' : 'Send this to ' + esc(to.name) + '?', (n ? 'In pocket now: ' + N(to.cash) + '. After: ' + N(to.cash + n) + '.<br><br>' : '') + 'They will read: ' + (m ? '“' + esc(m) + '”' : 'the usual thank you.'), n ? 'Send the money' : 'Send message', 'y', () => go(() => api('act', n ? { id: to.id, a: 'cash', mode: 'give', n, m } : { id: to.id, a: 'say', m })));
+  ask(draft.who === 'all' ? 'Send this to everybody?' : 'Send this to those online now?', esc(m), 'Send message', 'y', () => go(() => api('notice', { m, who: draft.who })));
 }
 // the list as a file that opens in Excel (a name that starts with = + - @ must not become a sum)
 async function download(q) {
@@ -310,23 +455,30 @@ function find(i, h, tail) {
   q.oninput = () => { clearTimeout(t); const s = q.value.trim(), k = ++n; if (!s) { x.hidden = true; return; } t = setTimeout(async () => {
     let r; try { r = await api('users?sort=seen&q=' + encodeURIComponent(s)); } catch (e) { return; } if (k !== n || !KEY) return;
     const low = s.toLowerCase().replace('#', ''), L = r.rows.sort((a, b) => (b.name.toLowerCase() === low || String(b.id) === low) - (a.name.toLowerCase() === low || String(a.id) === low)).slice(0, 6);
-    x.hidden = false; x.innerHTML = L.map(p => '<button data-to="player/' + p.id + tail + '"><b>' + esc(p.name) + '</b><span class="soft">#' + p.id + '</span><span style="margin-left:auto">' + stt(p) + '</span></button>').join('') + (r.n > L.length ? '<button data-to="players/q/' + esc(encodeURIComponent(s)) + '"><span class="soft">See all ' + NN(r.n) + '</span></button>' : '') || '<p>No player with that name, email or number.</p>'; }, 180); };
+    x.hidden = false; x.innerHTML = L.map(p => '<button ' + (i === '#mf' ? 'data-pick="' + p.id + '" data-cash="' + p.cash + '" data-name="' + esc(p.name) + '"' : 'data-to="player/' + p.id + tail + '"') + '><b>' + esc(p.name) + '</b><span class="soft">#' + p.id + '</span><span style="margin-left:auto">' + stt(p) + '</span></button>').join('') + (r.n > L.length && i !== '#mf' ? '<button data-to="players/q/' + esc(encodeURIComponent(s)) + '"><span class="soft">See all ' + NN(r.n) + '</span></button>' : '') || '<p>No player with that name, email or number.</p>'; }, 180); };
   q.onkeydown = e => { if (e.key === 'Enter') { const b = x.querySelector('button'); if (b && !x.hidden) b.click(); } if (e.key === 'Escape') x.hidden = true; };
 }
 function login(msg) {
   turn++; $('#root').innerHTML = '<div class="login"><form><div class="brand"><b>NAIJA</b> STREETS<small>Control Room</small></div><input id="key" type="password" autocomplete="current-password" placeholder="Owner’s key" aria-label="Owner’s key"><button class="b y">Open</button><p class="err" role="alert">' + esc(msg || '') + '</p></form></div>';
-  $('.login form').onsubmit = async e => { e.preventDefault(); KEY = $('#key').value.trim(); if (!KEY) return; try { ST = await api('stats'); try { sessionStorage.setItem('nsAdminKey', KEY); } catch (x) { /* private window */ } draw(); } catch (x) { if ($('.err')) { KEY = null; $('.err').textContent = x.message; } } };
+  $('.login form').onsubmit = async e => { e.preventDefault(); KEY = $('#key').value.trim(); if (!KEY) return; try { ST = await api('stats'); try { sessionStorage.setItem('nsAdminKey', KEY); } catch (x) { /* private window */ } draw();  } catch (x) { if ($('.err')) { KEY = null; $('.err').textContent = x.message; } } };
 }
-function lock(msg) { KEY = null; ST = U = null; MADE = {}; try { sessionStorage.removeItem('nsAdminKey'); } catch (e) { /* private window */ } if ($('#ask').open) $('#ask').close(); login(msg); }
+function lock(msg) { KEY = null; ST = U = LV = SL = null; MADE = {}; KEEP = {}; try { sessionStorage.removeItem('nsAdminKey'); sessionStorage.removeItem('nsHome'); } catch (e) { /* private window */ } if ($('#ask').open) $('#ask').close(); login(msg); }
 
 document.addEventListener('click', e => {
   const c = s => e.target.closest(s); let b;
   if (c('[data-lock]')) { e.preventDefault(); return lock(); }
   if ((b = c('[data-act]'))) return doIt(b);
+  if ((b = c('[data-older]'))) return void more(b.dataset.older);
+  if ((b = c('[data-kind]'))) { kind = b.dataset.kind; return void draw(1); }
+  if ((b = c('[data-z]')) && LV && LV.zoom) return LV.zoom(+b.dataset.z);
+  if ((b = c('[data-who]')) && LV) { LV.sel = +b.dataset.who; const p = LV.p.find(x => x[0] === LV.sel); if (p && p[2] != null && LV.go) LV.go(p[2], p[3]); return dots(); }
   if ((b = c('[data-mt]'))) { e.preventDefault(); mtab = b.dataset.mt; return void draw(1); }
   if ((b = c('[data-down]'))) return void download(b.dataset.down);
   if (c('[data-send]')) return void sendMsg();
   if ((b = c('[data-stop]'))) { const id = +b.dataset.stop; return ask('Stop this message?', 'Players who have not read it yet will not see it.', 'Stop it', 'd', async () => { try { await api('notice', { stop: id }); toast('Message stopped.'); } catch (x) { toast(x.message, 1); } if (KEY) draw(1); }); }
+  if ((b = c('[data-pick]'))) { draft.to = { id: +b.dataset.pick, name: b.dataset.name, cash: +b.dataset.cash }; return void draw(1); }
+  if (c('[data-unpick]')) { draft.to = null; return void draw(1); }
+  if (c('[data-msg]') && U) { Object.assign(draft, { who: 'one', to: { id: U.id, name: U.name, cash: U.cash } }); mtab = 'game'; location.hash = 'messages'; return; }
   if ((b = c('[data-to]'))) { document.querySelectorAll('.hits').forEach(x => x.hidden = true); $('#q').value = ''; U = null; grp = 'all'; osf = ctf = ''; page = 0; location.hash = b.dataset.to; return; }
   if (!c('.find')) document.querySelectorAll('.hits').forEach(x => x.hidden = true);
   if ((b = c('[data-g]'))) { grp = b.dataset.g; page = 0; delete seenAt[location.hash]; if (b.tagName === 'BUTTON') draw(1); else osf = ctf = ''; return; }
@@ -334,11 +486,14 @@ document.addEventListener('click', e => {
   if (c('[data-again]')) return draw();
   if (c('[data-copy]')) { const i = $('#lk'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast('Link copied.'), () => toast(document.execCommand('copy') ? 'Link copied.' : 'Press and hold the link to copy it.')); }
 });
-document.addEventListener('change', e => { const v = e.target.value; if (e.target.id === 'psort') { sort = v; page = 0; draw(1); } if (e.target.id === 'osf') { osf = v; page = 0; draw(1); } if (e.target.id === 'ctf') { ctf = v; page = 0; draw(1); } if (e.target.id === 'mw') sample(); if (e.target.id === 'mdays') { mdays = v; draw(1); } if (e.target.id === 'pdays') { pdays = v; draw(1); } });
-document.addEventListener('input', e => { if (e.target.id === 'mt') sample(); });
+document.addEventListener('change', e => { const v = e.target.value; if (e.target.id === 'psort') { sort = v; page = 0; draw(1); } if (e.target.id === 'osf') { osf = v; page = 0; draw(1); } if (e.target.id === 'ctf') { ctf = v; page = 0; draw(1); } if (e.target.id === 'mw') sample(); if (e.target.id === 'cdays') { cdays = v; draw(1); } if (e.target.id === 'mdir') { dir = v; movesAgain(); } if (e.target.id === 'mmin') { least = v; movesAgain(); } if (e.target.id === 'mdays') { mdays = v; draw(1); } if (e.target.id === 'pdays') { pdays = v; draw(1); } });
+document.addEventListener('input', e => { if (e.target.id === 'mq') { mq = e.target.value.trim(); clearTimeout(mt); mt = setTimeout(movesAgain, 250); } if (e.target.id === 'mt' || e.target.id === 'mn') sample(); });
 addEventListener('scroll', () => { if (at === location.hash) seenAt[at] = scrollY; }, { passive: true });
 addEventListener('hashchange', () => { const [v, a] = route(); if (v !== 'player' || !U || U.id !== +a) U = null; if (KEY) draw(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'amt') e.preventDefault(); });
-setInterval(() => { if (!KEY || document.hidden) return; const v = route()[0]; if (v === 'home' || v === 'health') draw(1); badge(); }, 30000);
+setInterval(() => { if (!KEY || document.hidden) return; const v = route()[0]; if (v === 'home' || v === 'health' || v === 'police') draw(1); if (v !== 'home') badge(); }, 30000);
+addEventListener('resize', () => { if (route()[0] === 'live' && LV && $('#mi')) liveOn(); });
 draw();
+// the letters come after the page, so a slow network never holds it back
+setTimeout(() => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;500;600;700&display=swap'; document.head.append(l); }, 300);
 </script></body></html>

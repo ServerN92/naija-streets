@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { contactTables } from './contacts.js';
+import { watchTables } from './watch.js';
 
 const DAY = 864e5, QUIET = 30, MOVES = 20000;   // quiet: not seen for 30 days · the newest money moves that are counted
 export const GROUPS = {   // id: [name, condition, what goes in the ?s]
@@ -28,7 +29,7 @@ const KINDS = { android: ['android'], ios: ['ios'], pc: ['windows', 'mac', 'linu
 const LIST = 20000;   // the most players in one downloaded list
 
 export function createControl({ db, world, dbFile = '', backupDir = '', now = () => Date.now() }) {
-  const raw = db.raw, made = new Map(); contactTables(raw);
+  const raw = db.raw, made = new Map(); contactTables(raw); watchTables(raw);
   const q = s => { let p = made.get(s); if (!p) made.set(s, p = raw.prepare(s)); return p; };
   const onlineIds = () => JSON.stringify(world.onlineIds || []);
 
@@ -45,11 +46,12 @@ export function createControl({ db, world, dbFile = '', backupDir = '', now = ()
     const K = own(KINDS, os), land = String(ct || '').slice(0, 60); if (K) args.push(...K); if (land) args.push(land);
     return { args, from: `FROM users u LEFT JOIN rich r ON r.uid = u.id LEFT JOIN udev d ON d.uid = u.id AND d.cur = 1 LEFT JOIN unews w ON w.uid = u.id WHERE ${G[1]} AND ${w}${K ? ` AND d.os IN (${K.map(() => '?').join()})` : ''}${land ? ' AND d.ct = ?' : ''}` };
   }
+  const last = (x, as) => `(SELECT ${x} FROM ledger l WHERE l.uid = u.id ORDER BY l.t DESC, l.id DESC LIMIT 1) ${as}`, LASTM = last('l.d - l.held', 'ld') + ', ' + last('l.t', 'lt');   // the last change of their money
   const DEV = 'd.os d_os, d.code d_code, d.scr d_scr, d.ver d_ver, d.br d_br, d.ct d_ct, d.t d_t, w.yes news';
   function players({ text, group, sort, os, ct, page = 0, per = 50 }) {
     const { from, args } = pick({ text, group, os, ct });
     return { n: q(`SELECT COUNT(*) n ${from}`).get(...args).n, page, per,
-      rows: q(`SELECT u.*, MAX(COALESCE(r.worth, 0), u.cash) worth, ${DEV} ${from} ORDER BY ${own(SORT, sort) || SORT.id} LIMIT ? OFFSET ?`).all(...args, per, page * per) };
+      rows: q(`SELECT u.*, MAX(COALESCE(r.worth, 0), u.cash) worth, ${LASTM}, ${DEV} ${from} ORDER BY ${own(SORT, sort) || SORT.id} LIMIT ? OFFSET ?`).all(...args, per, page * per) };
   }
   function everyone(o) { const { from, args } = pick(o); return q(`SELECT u.id, u.name, u.email, u.created, u.seen, ${DEV} ${from} ORDER BY ${own(SORT, o.sort) && o.sort !== 'worth' ? SORT[o.sort] : SORT.id} LIMIT ${LIST}`).all(...args); }
   function groups() {   // how many are in each group, in one pass
@@ -72,15 +74,17 @@ export function createControl({ db, world, dbFile = '', backupDir = '', now = ()
     const first = q('SELECT t FROM ledger WHERE id > ? ORDER BY id LIMIT 1').get(id);
     const w = 'l.id > ? AND l.t >= ?', J = 'JOIN users u ON u.id = l.uid';
     return { days, since: id && first && first.t > since ? first.t : since, cut: !!(id && first && first.t > since),   // cut: too many moves, only the newest are counted
-      kinds: q(`SELECT COALESCE(l.k, '?') k, COUNT(*) n, SUM(MAX(${REAL}, 0)) i, SUM(MAX(-${REAL}, 0)) o FROM ledger l WHERE ${w} GROUP BY 1 ORDER BY i + o DESC LIMIT 30`).all(id, since),
+      kinds: q(`SELECT CASE WHEN l.k = 'play' AND l.w IS NOT NULL THEN '·' || substr(l.w, 1, instr(l.w || ' · ', ' · ') - 1) ELSE COALESCE(l.k, '?') END k, COUNT(*) n, SUM(MAX(${REAL}, 0)) i, SUM(MAX(-${REAL}, 0)) o FROM ledger l WHERE ${w} GROUP BY 1 ORDER BY i + o DESC LIMIT 30`).all(id, since),
       gain: q(`SELECT u.id, u.name, u.cash, SUM(${REAL}) d, COUNT(*) n FROM ledger l ${J} WHERE ${w} GROUP BY u.id HAVING d > 0 ORDER BY d DESC LIMIT 15`).all(id, since),
       held: q(`SELECT u.id, u.name, u.cash, SUM(l.held) d, SUM(l.held > 0) n, MAX(l.t) t FROM ledger l ${J} WHERE ${w} AND l.held > 0 GROUP BY u.id ORDER BY d DESC LIMIT 15`).all(id, since),
       rich: q('SELECT u.id, u.name, MAX(r.worth, u.cash) d FROM users u JOIN rich r ON r.uid = u.id ORDER BY d DESC LIMIT 15').all() };
   }
 
-  function heldCount() {   // how many players claimed too much since yesterday (the number on the menu)
+  let heldN = 0, heldT = -1e9;
+  function heldCount() {   // how many players claimed too much since yesterday (the number on the menu); counted again every 20 s
+    if (now() - heldT < 20e3) return heldN; heldT = now();
     const id = Math.max(0, q('SELECT COALESCE(MAX(id), 0) m FROM ledger').get().m - MOVES);
-    return q('SELECT COUNT(DISTINCT uid) n FROM ledger WHERE id > ? AND t >= ? AND held > 0').get(id, now() - DAY).n;
+    return heldN = q('SELECT COUNT(DISTINCT uid) n FROM ledger WHERE id > ? AND t >= ? AND held > 0').get(id, now() - DAY).n;
   }
 
   const size = f => { try { return fs.statSync(f).size; } catch (e) { return 0; } };

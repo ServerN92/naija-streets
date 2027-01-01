@@ -129,7 +129,7 @@ export function createOnline(api) {
     S.me = { id: m.id, name: m.name, email: m.email || '' }; S.st = 'in'; S.busy = false; S.kicked = false; if (m.n) S.n = m.n; cnt(m);
     save({ tok: m.tok, name: m.name });
     S.srv = Math.max(0, Math.trunc(+m.cash) || 0);   // (not | 0: past ₦2.1bn that gives a wrong number)
-    for (const p of S.cpend) send({ t: '$', d: p.d, s: p.s, e: S.ep, ...(p.j ? { j: p.j } : {}) });   // money made while the line was down
+    for (const p of S.cpend) send({ t: '$', d: p.d, s: p.s, e: S.ep, ...(p.j ? { j: p.j } : {}), ...(p.w ? { w: p.w } : {}) });   // money made while the line was down
     showCash();
     if (m.look && !api.started() && (!api.profile() || (fresh && S.tab === 'in'))) api.adopt(m.look, m.name);   // signed in on a new phone, or on one where somebody else played: the person of this account
     if (!api.profile() && $('#profName')) $('#profName').value = m.name;   // (an account that never had a person: they pick one now)
@@ -147,12 +147,14 @@ export function createOnline(api) {
   function restoreGuest() { let g = null; try { g = localStorage.getItem(GUEST_CASH); localStorage.removeItem(GUEST_CASH); } catch (e) { /* ignore */ } S.cpend = []; if (g !== null && isFinite(+g)) api.setCash(+g); }
 
   // ---- money: the server's number, plus what is on its way to it
-  function cash(d, j) {
+  function cash(d, j, w) {
     if (!S.me && !(saved && saved.tok)) return;   // a guest: the phone keeps the money as before
     d = Math.round(d); if (!d) return;
-    const s = ++S.cseq, o = { s, d }; if (j && d > 0) o.j = j; S.cpend.push(o); if (S.cpend.length > 200) S.cpend.shift();   // j: money from your hustle's work (your oga takes a part)
-    if (S.me) send({ t: '$', d, s, e: S.ep, ...(o.j ? { j: o.j } : {}) });
+    const s = ++S.cseq, o = { s, d }; if (j && d > 0) o.j = j; if (w) o.w = String(w).slice(0, 60); S.cpend.push(o); if (S.cpend.length > 200) S.cpend.shift();   // j: money from your hustle's work (your oga takes a part)
+    if (S.me) send({ t: '$', d, s, e: S.ep, ...(o.j ? { j: o.j } : {}), ...(o.w ? { w: o.w } : {}) });
   }
+  // something happened to you that only the phone knows (the street police, the cell, a death): one line in your account's record
+  const tell = (a, o) => { if (S.me) send({ t: 'ev', a, ...o }); };
   function money(m) { S.srv = m.n; S.cpend = S.cpend.filter(p => p.s > m.s); showCash(); }
   function showCash() { let n = S.srv; for (const p of S.cpend) n = Math.max(0, n + p.d); if (n !== api.getCash()) api.setCash(n); }
 
@@ -703,7 +705,7 @@ export function createOnline(api) {
   ui();
 
   return {
-    frame, cash, openPanel, openChat, send, bubble, faceSprite, FACE, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
+    frame, cash, tell, openPanel, openChat, send, bubble, faceSprite, FACE, jobOf: id => { const R = RS.get(id); return R ? R.jb || '' : ''; },
     loud: ch => { CH.ch = ch; openChat(); }, closeChat: () => { if (CH.open) closeChat(); }, hush: () => { if (CH.open) closeChat(); CH.lines = []; drawChat(); for (const R of RS.values()) if (R.bub) R.bubT = 0; }, lookNow: lookTick, openFriends,
     // a friend's motor right by you, stopped or slow (to ride with them), and where it is now while you ride
     friendCar: (x, z) => { let best = null, bd = 1e9; for (const R of RS.values()) { const s = R.s; if (!s || !isFr(R.n) || !s.v || s.rd || s.in || s.v === 'skate' || Math.abs(s.s) > 3 || ridersOf(R.id).length >= seatsFor(s.v).length) continue;
