@@ -76,7 +76,7 @@ export function createBusiness(api) {
   const naira = api.naira;
   const B = {};   // id -> {id, kind, x, z, ry, pub, mine, sign, cv, tex, spots, staffSp}
   let RK = {}, ready = false; const PUB = {}, MINE = {};   // what the server said, also about a place that is not built yet
-  const MKT = { l: [], mine: [], lvl: 1 };   // the produce market: the cheapest sales, your own sales, your price level
+  const MKT = { l: [], mine: [], lvl: 1, off: new Set(), back: 0 };   // the produce market: the cheapest sales, your own sales, your price level
   try { MKT.lvl = Math.max(0, Math.min(2, +(localStorage.getItem('naija-mkprice') ?? 1))); } catch (e) { /* ignore */ }
   const EM = { tomato: '🍅', cassava: '🥔', yam: '🍠' };
   const W = (s, lx, lz) => { const c = Math.cos(s.ry), sn = Math.sin(s.ry); return { x: s.x + lx * c + lz * sn, z: s.z - lx * sn + lz * c }; };
@@ -180,14 +180,14 @@ export function createBusiness(api) {
     else if (m.t === 'bzdone') done(m);
     else if (m.t === 'bzate') { const kd = kindOf(m.id || 'buka'), D = RK[kd] && RK[kd].items[m.k]; if (D && api.ate && api.ate(kd, m.k, D.n)) return; api.heal(40); if (api.eat) api.eat(1); api.toast(`You chop ${D ? D.n.toLowerCase() : 'food'}. Body don set! +40 health`, 3); }
     else if (m.t === 'mk') { MKT.l = m.l || []; again(); }
-    else if (m.t === 'mkmine') MKT.mine = m.l || [];
-    else if (m.t === 'mkback') { const got = []; for (const [k, n] of m.items || []) { api.farmPut(k, n); got.push(`${n} ${k}`); } if (got.length) api.toast(`Back in your farm store from the market: ${got.join(', ')}.`, 3.5); }
+    else if (m.t === 'mkmine') { const was = MKT.mine; MKT.mine = m.l || []; if (was.some(o => !MKT.off.has(o.id) && !MKT.mine.some(l => l.id === o.id && l.q >= o.q))) setTimeout(() => { if (Date.now() - MKT.back > 1500 && api.ev) api.ev('farm_sell'); }, 700); }   // a buka owner bought from you: that is a sale of a farmer too
+    else if (m.t === 'mkback') { MKT.back = Date.now(); const got = []; for (const [k, n] of m.items || []) { api.farmPut(k, n); got.push(`${n} ${k}`); } if (got.length) api.toast(`Back in your farm store from the market: ${got.join(', ')}.`, 3.5); }
     else if (m.t === 'mkerr') { if (m.n > 0 && m.crop) api.farmPut(m.crop, m.n); api.toast(m.m, 3); }
     else if (m.t === 'bzsent') api.toast(`Sent ${naira(m.n)} to ${m.to}${m.fee ? ` (fee ${naira(m.fee)})` : ''}.`, 3.5);
     else if (m.t === 'bzcut') { const D = RK.barber && RK.barber.items[m.k]; api.heal(10); api.toast(`Fresh ${D ? D.n.toLowerCase() : 'cut'}! You look clean. +10 health`, 3); if (api.hairCut) api.hairCut(m.k); }
     else if ((m.t === 'err' || m.t === 'ok') && m.w === 'bz') { api.toast(m.m, 3); setTimeout(again, 50); }
   }
-  function signedOut() { if (WORK) stopWork(); for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
+  function signedOut() { if (WORK) stopWork(); MKT.mine = []; for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
 
   // ---- at the counter (or the salon door)
   function at() {
@@ -358,7 +358,7 @@ export function createBusiness(api) {
       rows.push({ name: `${EM[c]} ${P[c].n} · ${have} in your store`, sub: n ? `Sell ${n} to buka owners at ${naira(p)} each` : 'Harvest some first', btn: n ? `SELL ${n}` : 'SELL', off: !n || MKT.mine.length >= 5,
         act() { if (!api.farmTake(c, n)) return; if (!api.send({ t: 'mk', a: 'list', crop: c, n, p })) { api.farmPut(c, n); api.toast('Not connected right now. Try again small time.', 2.5); } } });
     }
-    for (const l of MKT.mine) rows.push({ name: `On the market: ${l.q} ${P[l.c] ? P[l.c].n.toLowerCase() : l.c}`, sub: `${naira(l.p)} each · waiting for a buka owner`, btn: 'TAKE DOWN', act() { api.send({ t: 'mk', a: 'cancel', lid: l.id }); } });
+    for (const l of MKT.mine) rows.push({ name: `On the market: ${l.q} ${P[l.c] ? P[l.c].n.toLowerCase() : l.c}`, sub: `${naira(l.p)} each · waiting for a buka owner`, btn: 'TAKE DOWN', act() { MKT.off.add(l.id); if (!api.send({ t: 'mk', a: 'cancel', lid: l.id })) { MKT.off.delete(l.id); api.toast('Not connected right now. Try again small time.', 2.5); } } });
     d.sections.push({ h: 'Online market (buka owners buy)', rows });
   }
 
