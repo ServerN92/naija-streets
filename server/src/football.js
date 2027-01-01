@@ -106,7 +106,7 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
       } catch (x) { live.delete(G); for (const h of G.H) seat.delete(h.uid); log('football match broke', x && x.stack || x); toAll(G, { t: 'fbloff' }); }   // (it does not count for anybody)
     }
   }
-  function bye(uid) { queue.delete(uid); const q = seat.get(uid); if (q) SIM.away(q.G.S, q.i); }   // the line dropped: an NPC plays on, the place is kept
+  function bye(uid) { const q = seat.get(uid); if (q) SIM.away(q.G.S, q.i); }   // the line dropped: an NPC plays on, the place is kept
   // what the player presses, many times a second: kept apart from handle() so it has its own limit in world.js
   function press(C, m) { const q = seat.get(C.user.id); if (q) SIM.input(q.G.S, q.i, m); }
 

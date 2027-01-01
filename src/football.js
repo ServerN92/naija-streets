@@ -271,7 +271,7 @@ export function createFootball(api) {
     else { g.fillStyle = M.kit[0]; g.fillRect(40, 60, 18, 200); g.fillStyle = M.opp[1]; g.fillRect(W - 58, 60, 18, 200);
       g.font = '900 92px Impact, Arial Black, sans-serif'; g.fillStyle = '#ffffff'; g.textAlign = 'left'; g.fillText('YOU', 90, 160); g.textAlign = 'right'; g.fillText(abbr(M.opp[0]), W - 90, 160); g.textAlign = 'center';
       big(`${M.score[0]} - ${M.score[1]}`, 160, 130, '#ffd54a');
-      const c = Math.ceil(M.clock); big(mode === 'ft' ? 'FULL TIME' : `${(c / 60) | 0}:${String(c % 60).padStart(2, '0')}`, 340, 80, mode === 'ft' ? '#ff6b6b' : '#7dffb0'); }
+      const c = Math.ceil(M.clock); big(mode === 'ft' ? 'FULL TIME' : M.min || `${(c / 60) | 0}:${String(c % 60).padStart(2, '0')}`, 340, 80, mode === 'ft' ? '#ff6b6b' : '#7dffb0'); }
     Z.tx.needsUpdate = true; }
   // a goal net: back, top and the two sides, a grid of points that the ball pushes and that springs back
   function makeNet(S, K, s, map) {

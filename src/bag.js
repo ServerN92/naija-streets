@@ -44,7 +44,7 @@ export function createBag(api) {
 /* on phones its place is in index.html, with the other buttons */
 
 @media (max-width:760px){body:not(.touchui) #bagBtn{right:calc(136px + var(--sr,0px));top:calc(66px + var(--st,0px))}}
-body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
+body.fbon #onlN,body.fbon #bagBtn,body.ph-cam #bagBtn{display:none!important}
 #bagUI{position:fixed;z-index:60;right:calc(14px + var(--sr,0px));top:calc(66px + var(--st,0px));width:min(430px,calc(100vw - 28px));max-height:calc(100vh - 80px - var(--st,0px));max-height:calc(100dvh - 80px - var(--st,0px));overflow:auto;box-sizing:border-box;padding:12px;border-radius:18px;background:rgba(16,15,14,.95);border:1.5px solid rgba(242,183,5,.75);color:#fff;font:500 14px/1.25 "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.55);pointer-events:auto;touch-action:pan-y}
 #bagUI[hidden]{display:none}#bagUI button{font:inherit;color:inherit;cursor:pointer}
 #bagUI .bt{display:flex;align-items:center;gap:8px;margin-bottom:8px}#bagUI .bt b{flex:1;font-size:19px;color:#F2B705;letter-spacing:.02em}#bagUI .bt span{color:#b9b4aa;font-size:13px}
