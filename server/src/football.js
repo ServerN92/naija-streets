@@ -137,7 +137,8 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
         const of = Number.isInteger(m.of) && m.of > 0 && m.of <= 50 ? m.of : 1, good = Number.isInteger(m.ok) ? Math.max(0, Math.min(of, m.ok)) : 0, cap = FOOTBALL.teams[d.tm].cap, was = d[v];
         d[v] = r2(Math.max(was, Math.min(cap, was + trainGain(was, good / of)))); d[b] = Math.max(d[b], d[v]); d[n]++; d.td = d.day; d.sd = ''; d.cur.tr++; d.all.tr++; const up = mayMoveUp(d); if (up) moveUp(d); save(uid, d);
         ctx.send(C, { t: 'fbldone', k, v: r1(d[v]), plus: r2(d[v] - was), top: d[v] >= cap ? 1 : 0, up: up ? FOOTBALL.teams[d.tm].name : '' }); log('football training', C.user.name, k, d[v]); if (up && ctx.badge) ctx.badge(uid); return me(C); }
-      case 'quit': if (!d.on) return; queue.delete(uid); if (seat.has(uid)) return err(C, 'Finish your match first.'); Object.assign(d, { on: 0, start: 0 }); save(uid, d); log('football quit', C.user.name); if (ctx.badge) ctx.badge(uid); return me(C);
+      case 'quit': { if (!d.on) return; queue.delete(uid); const q = seat.get(uid), h = q && q.G.H.find(x => x.uid === uid); if (h && !h.left) { h.left = h.gone = true; SIM.away(q.G.S, q.i); }   // (changing work in the middle of a match is leaving it: no pay for that one)
+        Object.assign(d, { on: 0, start: 0 }); save(uid, d); log('football quit', C.user.name); if (ctx.badge) ctx.badge(uid); return me(C); }
     }
   }
   function hello(C) { me(C); const q = seat.get(C.user.id), h = q && q.G.H.find(x => x.uid === C.user.id); if (h && !h.left) ctx.send(C, sheet(q.G, h)); }   // back after a lost line: the page answers with 'back'

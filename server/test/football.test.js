@@ -106,3 +106,9 @@ test('the shirt: a name made by the player, letters only, no bad words, free to 
 test('the phone page shows the pay and the teams of the server', async () => {
   const J = await import('../../src/footballjob.js'); assert.deepEqual(J.TEAMS, FOOTBALL.teams.map(x => [x.name, x.win, x.draw, x.loss])); assert.equal(J.PER_DAY, FOOTBALL.perDay); assert.equal(J.DRILLS, FOOTBALL.drills);
 });
+test('another work in the middle of a match ends the football work; a dropped line before kick-off keeps the place', () => {
+  const T = setup(), a = T.mk('Ada'), b = T.mk('Bayo'); for (const C of [a, b]) { T.F.handle(C, { a: 'join' }); T.F.handle(C, { a: 'in' }); }
+  T.online.delete(b.user.id); T.F.bye(b.user.id); T.online.set(b.user.id, b); T.F.hello(b);
+  const G = T.match((g, n) => { T.bot([a, b])(g, n); if (n === 500) { T.F.handle(a, { a: 'quit' }); assert.equal(T.F.recOf(a.user.id).on, 0); } });
+  assert.ok(G.some(g => g.H.some(h => h.uid === b.user.id)), 'the place was kept'); assert.ok(!a.cash); assert.equal(T.F.recOf(a.user.id).on, 0); assert.ok(b.cash > 0);
+});
