@@ -81,3 +81,19 @@ test('a wanted player settles an officer: the money goes, the stars go; a refuse
   T.law.handle(w, { a: 'stars', n: 1 }); T.law.handle(w, { a: 'settle', i: k.p.id, n: 30000 }); T.adv(LAW.settle.wait + 1);
   T.law.handle(k, { a: 'settleok', i: w.p.id }); assert.match(T.last('Officer_B', 'err').m, /gone/);
 });
+
+test('an officer whose line drops comes back on duty for a few minutes, never when off duty, wanted or suspended', () => {
+  const T = setup(), k = T.mk('Officer_D', 0); T.law.hello(k); T.law.handle(k, { a: 'join' }); T.law.handle(k, { a: 'duty', on: true }); T.law.tick();
+  T.adv(60e3); T.law.hello(k); assert.equal(T.law.onDuty(k), true); assert.equal(T.last('Officer_D', 'lawme').m.duty, true); assert.equal(T.badges.get(k.user.id), 'p');
+  T.adv(LAW.back + 1); T.law.hello(k); assert.equal(T.law.onDuty(k), false);   // too long away
+  T.law.handle(k, { a: 'duty', on: true }); T.law.tick(); T.law.handle(k, { a: 'duty', on: false }); T.law.tick(); T.law.hello(k); assert.equal(T.law.onDuty(k), false);
+  T.law.handle(k, { a: 'duty', on: true }); T.law.tick(); T.law.admin(k.user.id, { banHours: 1 }); T.law.hello(k); assert.equal(T.law.onDuty(k), false);
+});
+
+test('the officer near a wanted player who puts up their hands is told, and can arrest at once', () => {
+  const T = setup(), w = T.mk('Wanted_W', 0, 0, 0), k = T.mk('Officer_E', 0, 0, 1.5), far = T.mk('Officer_F', 0, 400, 0);
+  for (const C of [w, k, far]) T.law.hello(C); for (const C of [k, far]) { T.law.handle(C, { a: 'join' }); T.law.handle(C, { a: 'duty', on: true }); }
+  T.law.handle(w, { a: 'stars', n: 2 }); T.law.handle(w, { a: 'surrender' });
+  assert.equal(T.last('Officer_E', 'lawcuff').up, 1); assert.equal(T.last('Officer_E', 'lawcuff').i, w.p.id); assert.equal(T.last('Officer_F', 'lawcuff'), undefined);
+  T.law.handle(k, { a: 'arrest', i: w.p.id }); assert.ok(T.last('Officer_E', 'arrestok')); assert.equal(T.law.stars(w), 0);
+});

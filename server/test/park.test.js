@@ -148,3 +148,11 @@ test('street tickets with Chairman Kasali in the seat: the boy keeps half, the o
   T.park.handle(ada, { a: 'street', plate: 'APP-777QQ' }); const st = T.last('Ada', 'pkst'); assert.equal(st.chair, SITE.npc); assert.equal(st.got, 1000);
   T.adv(2 * 3600e3); T.tick(1); assert.match(T.last('Ada', 'note').m, /Chairman Kasali/);
 });
+
+test('a second tap on your own danfo says nothing and pays nothing; another danfo too soon gets an answer, not silence', () => {
+  const T = setup(), ada = T.mk('Ada', 200000); T.park.handle(ada, { a: 'join' }); T.park._test.startLoad(); T.park._test.startLoad();
+  const [a, b] = T.park.loads(); assert.ok(a && b); T.atBay(ada, a.bay); T.park.handle(ada, { a: 'ticket', id: a.id }); const c = ada.cash;
+  T.park.handle(ada, { a: 'ticket', id: a.id }); assert.equal(T.last('Ada', 'err'), undefined); assert.equal(ada.cash, c);
+  T.atBay(ada, b.bay); T.park.handle(ada, { a: 'ticket', id: b.id }); assert.match(T.last('Ada', 'err').m, /Small small/); assert.equal(ada.cash, c);
+  T.adv(4000); T.park.handle(ada, { a: 'ticket', id: b.id }); assert.equal(ada.cash, c + 1500);
+});

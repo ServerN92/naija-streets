@@ -11,7 +11,7 @@
 const DESK_R = 2.4, ARREST_R = 2.6, SURRENDER_R = 7;
 
 export function createPolice(api) {
-  const naira = api.naira;
+  const naira = api.naira, send = o => { const ok = api.send(o); if (!ok) api.toast('No network now. Try again small time.', 2.4); return ok; };
   const ST = { me: null, wanted: [], cuff: null, sent: -1, sentT: 0, desk: null, deskSp: null };
 
   // ---- the front desk: an officer by the station door
@@ -42,17 +42,19 @@ export function createPolice(api) {
     return best;
   }
   const stars = n => '★'.repeat(Math.max(0, Math.min(5, n)));
+  const canCuff = a => !!a && (a.a === 'k' || !!(ST.cuff && ST.cuff.i === a.id && performance.now() - ST.cuff.t < 12e3));   // down, or hands up
   function prompt() {
+    const c = arrestable(); if (canCuff(c)) return `Arrest ${c.n} ${stars(c.w)}`;   // (before the desk: somebody can give up right beside it)
     if (atDesk()) return !api.signedIn() ? 'Police desk · sign in online to join the police' : ST.me && ST.me.cop ? `Police front desk · ${ST.me.rank} ${api.myName()} · ${duty() ? 'on duty' : 'off duty'}` : 'Police front desk · join the police';
-    const a = arrestable(); if (a) return a.a === 'k' ? `Arrest ${a.n} ${stars(a.w)}` : `${a.n} ${stars(a.w)} is wanted · knock am down, then arrest`;
+    if (c) return `${c.n} ${stars(c.w)} is wanted · knock am down, then arrest`;
     const o = officer(); if (o) return `Police: ${o.n} · surrender or settle`;
     return null;
   }
   // the desk menu, from the front desk or from the counter inside the station
   function menu() { if (!api.signedIn()) { api.openSignIn(); return true; } MENU = true; api.send({ t: 'law', a: 'info' }); refresh(true); return true; }
   function action() {
-    if (atDesk()) return menu();
-    const a = arrestable(); if (a) { api.send({ t: 'law', a: 'arrest', i: a.id }); return true; }
+    const a = arrestable(); if (atDesk() && !canCuff(a)) return menu();
+    if (a) { send({ t: 'law', a: 'arrest', i: a.id }); return true; }
     const o = officer(); if (o) { OFF = o; MENU = 'cop'; refresh(true); return true; }
     return false;
   }
@@ -63,27 +65,27 @@ export function createPolice(api) {
   function refresh(force) {
     if (!force && !(MENU && api.menuOpen())) return;
     if (MENU === 'cop' && OFF) {   // a wanted player in front of an officer: give up, or settle him
-      const n = Math.max(1, myStars()), opts = [...new Set([Math.max(2000, n * 2000), Math.max(4000, n * 4000), Math.max(7000, n * 7000)].map(v => Math.min(50000, v)))];
+      const n = Math.max(1, myStars()), opts = [...new Set([n * 20000, n * 40000, n * 70000].map(v => Math.min(500000, v)))];
       return api.openMenu(`OFFICER ${OFF.n.toUpperCase()}`, `You are wanted ${stars(myStars())}. Surrender, or try to settle am (he fit refuse, and X-Squad dey around)`, () => [
-        { name: 'Surrender', sub: 'Hands up: he can cuff you at once', btn: 'HANDS UP', act() { api.send({ t: 'law', a: 'surrender' }); api.closeMenu(); } },
-        ...opts.map(v => ({ name: `Settle am with ${naira(v)}`, sub: '"Oga, make we settle this thing"', btn: naira(v), off: api.cash() < v, act() { api.send({ t: 'law', a: 'settle', i: OFF.id, n: v }); api.closeMenu(); } })),
+        { name: 'Surrender', sub: 'Hands up: he can cuff you at once', btn: 'HANDS UP', act() { send({ t: 'law', a: 'surrender' }); api.closeMenu(); } },
+        ...opts.map(v => ({ name: `Settle am with ${naira(v)}`, sub: '"Oga, make we settle this thing"', btn: naira(v), off: api.cash() < v, act() { send({ t: 'law', a: 'settle', i: OFF.id, n: v }); api.closeMenu(); } })),
         { name: 'Run!', sub: 'Maybe he no go catch you', btn: 'RUN', act() { api.closeMenu(); } }]);
     }
     if (MENU === 'ask' && ASK) {   // an officer: somebody wants to settle you
-      const A = ASK, answer = yes => { if (ASK === A) api.send({ t: 'law', a: yes ? 'settleok' : 'settleno', i: A.i }); else api.toast('That offer is gone.', 2); ASK = null; api.closeMenu(); };
+      const A = ASK, answer = yes => { if (ASK === A) send({ t: 'law', a: yes ? 'settleok' : 'settleno', i: A.i }); else api.toast('That offer is gone.', 2); ASK = null; api.closeMenu(); };
       return api.openMenu('SETTLE?', `${A.n} ${stars(A.s)} wants to settle you with ${naira(A.amt)}. Take it and he walks free. X-Squad catches some officers.`, () => [
         { name: `Collect the ${naira(A.amt)}`, sub: 'His stars are gone', btn: 'COLLECT', act() { answer(true); } },
-        { name: 'Refuse', sub: '"I no dey collect bribe. You dey under arrest."', btn: 'REFUSE', act() { answer(false); } }]);
+        { name: 'Refuse', sub: '"I no dey collect bribe. You dey under arrest."', btn: 'REFUSE', act() { answer(false); } }], true);   // (a question: a click on the street does not put it away or take the mouse)
     }
-    const M = ST.me; api.openMenu('NIGERIA POLICE · MUSHIN', !M ? 'Connecting…' : M.cop ? `${M.rank} ${api.myName()} · ${M.arrests} arrests · today ${naira(M.today)} · all time ${naira(M.earned)}${M.ban ? ` · suspended ${Math.ceil(M.ban / 36e5)} h more` : ''}` : 'Catch the wanted players of Lagos', rows);
+    const M = ST.me; api.openMenu('NIGERIA POLICE · MUSHIN', !M ? 'Connecting…' : M.cop ? `${M.rank} ${api.myName()} · ${M.arrests} arrests · today ${naira(M.today)} · all time ${naira(M.earned)}${M.ban ? ` · suspended ${Math.ceil(M.ban / 36e5)} h more` : ''}` : 'Catch the wanted players of Lagos', Object.assign(rows, { v: 'law ' + VIEW }));
   }
   function rows() {
     const M = ST.me; if (!M) return [{ name: 'Connecting…', btn: '…', off: true, act() {} }];
-    if (VIEW === 'quit') return [{ name: '‹ Back', sub: '', btn: 'BACK', act() { VIEW = 'main'; refresh(); } }, { name: 'Yes, leave the police', sub: 'Your arrests stay on the book if you come back', btn: 'LEAVE', act() { VIEW = 'main'; api.send({ t: 'law', a: 'quit' }); } }];
-    if (!M.cop) return [{ name: 'Join the police', sub: M.stars ? 'You are wanted. Lose your stars first.' : 'Wear the uniform, see every wanted player, knock them down and arrest them. The force pays for every arrest.', btn: 'JOIN', off: M.stars > 0, act() { api.send({ t: 'law', a: 'join' }); } }];
+    if (VIEW === 'quit') return [{ name: '‹ Back', sub: '', btn: 'BACK', act() { VIEW = 'main'; refresh(); } }, { name: 'Yes, leave the police', sub: 'Your arrests stay on the book if you come back', btn: 'LEAVE', act() { VIEW = 'main'; send({ t: 'law', a: 'quit' }); } }];
+    if (!M.cop) return [{ name: 'Join the police', sub: M.stars ? 'You are wanted. Lose your stars first.' : 'Wear the uniform, see every wanted player, knock them down and arrest them. The force pays for every arrest.', btn: 'JOIN', off: M.stars > 0, act() { send({ t: 'law', a: 'join' }); } }];
     return [
-      M.duty ? { name: 'Go off duty', sub: 'Take off the uniform', btn: 'OFF DUTY', act() { api.send({ t: 'law', a: 'duty', on: false }); } }
-        : { name: 'Go on duty', sub: M.ban ? `Suspended for ${Math.ceil(M.ban / 36e5)} more hours` : M.stars ? 'You are wanted. You cannot go on duty.' : 'The uniform goes on, and the wanted list comes up', btn: 'ON DUTY', off: !!M.ban || M.stars > 0, act() { api.send({ t: 'law', a: 'duty', on: true }); } },
+      M.duty ? { name: 'Go off duty', sub: 'Take off the uniform', btn: 'OFF DUTY', act() { send({ t: 'law', a: 'duty', on: false }); } }
+        : { name: 'Go on duty', sub: M.ban ? `Suspended for ${Math.ceil(M.ban / 36e5)} more hours` : M.stars ? 'You are wanted. You cannot go on duty.' : 'The uniform goes on, and the wanted list comes up', btn: 'ON DUTY', off: !!M.ban || M.stars > 0, act() { send({ t: 'law', a: 'duty', on: true }); } },
       { name: `${M.rank} · ${M.arrests} arrests`, sub: 'Corporal at 3, Sergeant at 10, Inspector at 25, ASP at 60, CSP at 120', btn: '★', off: true, act() {} },
       { name: 'How to arrest', sub: 'Knock a wanted player down, then stand by them and press E. If they surrender, you can cuff them at once. Do not beat people who are not wanted.', btn: '?', off: true, act() {} },
       { name: 'Leave the police', sub: '', btn: 'LEAVE', act() { VIEW = 'quit'; refresh(); } }];
@@ -105,9 +107,9 @@ export function createPolice(api) {
 
   // ---- messages from the server
   function on(m) {
-    if (m.t === 'lawme') { const was = duty(); ST.me = m.m; if (was !== duty() && !duty()) ST.wanted = []; if (api.menuOpen() && MENU) refresh(); }
+    if (m.t === 'lawme') { const was = duty(); if (ST.me && m.m && m.m.arrests > ST.me.arrests) ST.cuff = null; ST.me = m.m; if (was !== duty() && !duty()) ST.wanted = []; if (api.menuOpen() && MENU) refresh(); }
     else if (m.t === 'wanted') ST.wanted = m.l || [];
-    else if (m.t === 'lawcuff') { ST.cuff = { i: m.i, n: m.n, t: performance.now() }; api.toast(`${m.n} is down! Arrest am now: stand by am and press E.`, 3); }
+    else if (m.t === 'lawcuff') { ST.cuff = { i: m.i, n: m.n, t: performance.now() }; api.toast(m.up ? `${m.n} put up their hands! Go and arrest them now.` : `${m.n} is down! Arrest am now: stand by am and press E.`, 3); }
     else if (m.t === 'lawhands') { api.handsUp(); api.toast('You put your hands up. The officer can cuff you now.', 2.6); }
     else if (m.t === 'arrested') { api.toast(`${m.by} arrested you. You are going to the cell.`, 3.4); api.arrested(); }
     else if (m.t === 'settleask') { ASK = { ...m, t0: performance.now() }; if (!api.menuOpen() || MENU === 'ask') { MENU = 'ask'; refresh(true); } else api.toast(`${m.n} wants to settle you with ${naira(m.amt)}. Close your menu to answer.`, 3); }

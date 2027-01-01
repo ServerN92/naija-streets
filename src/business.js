@@ -67,7 +67,7 @@ const CSS = `#bzW{position:fixed;z-index:57;left:50%;bottom:calc(12px + var(--sb
 #bzW .tp{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#c9c2b2}#bzW .tp span{flex:1}#bzW .tp button{border:0;border-radius:99px;background:rgba(255,255,255,.12);color:#f6f1e6;font:700 13px var(--fb,sans-serif);min-height:36px;padding:0 14px;cursor:pointer}
 #bzW p{margin:5px 0 8px;font-size:19px;font-weight:700;line-height:1.25}#bzW p b{color:#f3c64a}#bzW .tm{height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:10px}#bzW .tm i{display:block;height:100%;background:#8fce9a;transform-origin:left;animation:bzT linear both}@keyframes bzT{to{transform:scaleX(0)}}
 #bzW .ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}#bzW .ds button{min-height:46px;border:0;border-radius:13px;background:#efe6d2;color:#1b1d22;font:700 14.5px/1.15 var(--fb,sans-serif);padding:5px 9px;cursor:pointer}#bzW .ds button.ok{background:#4f9a63;color:#fff}#bzW .ds button.no{background:#b5473b;color:#fff}
-body.bzwork .tbtns,body.bzwork #joy,body.bzwork .prompt,body.bzwork .goal{visibility:hidden}
+body.bzwork .tbtns,body.bzwork #joy,body.bzwork .prompt,body.bzwork .goal,body.bzwork .gd-ghost{visibility:hidden}
 @media (max-height:420px){#bzW{padding:8px 12px 9px;width:min(700px,calc(100vw - 24px))}#bzW p{font-size:16.5px;margin:2px 0 5px}#bzW .tm{margin-bottom:7px}#bzW .ds button{min-height:42px}#bzW .ds{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}`;
 
 export function createBusiness(api) {
@@ -187,7 +187,7 @@ export function createBusiness(api) {
     else if (m.t === 'bzcut') { const D = RK.barber && RK.barber.items[m.k]; api.heal(10); api.toast(`Fresh ${D ? D.n.toLowerCase() : 'cut'}! You look clean. +10 health`, 3); if (api.hairCut) api.hairCut(m.k); }
     else if ((m.t === 'err' || m.t === 'ok') && m.w === 'bz') { api.toast(m.m, 3); setTimeout(again, 50); }
   }
-  function signedOut() { if (WORK) stopWork(); MKT.mine = []; for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
+  function signedOut() { if (WORK) lost(); MKT.mine = []; for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
 
   // ---- at the counter (or the salon door)
   function at() {
@@ -219,9 +219,12 @@ export function createBusiness(api) {
   // ---- a shift behind the counter: the server says what each customer wants
   function order(m) {
     const b = B[m.id], R = b && RK[b.kind]; if (!R) return;
-    if (!WORK) { if (api.menuOpen() && api.closeMenu) api.closeMenu(); const w = W(b, KINDS[b.kind].staff.x * (b.side || 1), KINDS[b.kind].staff.z); WORK = { b, el: document.createElement('section'), n: 0 }; WORK.el.id = 'bzW'; WORK.el.setAttribute('role', 'dialog'); WORK.el.setAttribute('aria-label', 'Your shift'); document.body.append(WORK.el); document.body.classList.add('bzwork'); people(b); api.work(true, w.x, w.z, b.ry); }
+    if (!WORK) { if (api.menuOpen() && api.closeMenu) api.closeMenu(); const w = W(b, KINDS[b.kind].staff.x * (b.side || 1), KINDS[b.kind].staff.z); WORK = { b, el: document.createElement('section'), n: 0 }; WORK.el.id = 'bzW'; WORK.el.setAttribute('role', 'dialog'); WORK.el.setAttribute('aria-label', 'Your shift'); document.body.append(WORK.el); document.body.classList.add('bzwork'); freeMouse(); people(b); api.work(true, w.x, w.z, b.ry); }
     const X = WORK; clearTimeout(X.late); X.next = m; const wait = X.n ? 480 : 0; X.n++; clearTimeout(X.show); X.show = setTimeout(() => showOrder(m, R), wait); X.wait = 0; X.t0 = performance.now();
   }
+  // the dishes are buttons: the mouse must be free in a shift, also after a click on the street (hold and pull still looks round)
+  const freeMouse = () => { if (WORK && document.pointerLockElement) document.exitPointerLock(); };
+  document.addEventListener('pointerlockchange', freeMouse);
   function showOrder(m, R) {
     const X = WORK; if (!X) return; const E = X.el, mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }; X.sent = false; E.textContent = '';
     const tp = mk('div', 'tp'), off = mk('button', '', 'Go home'); off.type = 'button'; off.addEventListener('click', () => leave()); tp.append(mk('span', '', `Customer ${m.i} of ${m.of} · ${m.ok} served · ${naira(m.got)}`), off);
@@ -244,7 +247,7 @@ export function createBusiness(api) {
   document.addEventListener('keydown', e => { if (!WORK || !WORK.keys || e.repeat) return; const q = WORK.keys[+e.key - 1]; if (q) { e.preventDefault(); e.stopPropagation(); q[1].click(); } }, true);
 
   const send = (a, o = {}) => { if (!CUR) return false; const ok = api.send({ t: 'bz', a, id: CUR.id, ...o }); if (!ok) api.toast('The line is lost. Wait small and press again.', 2.6); return ok; };
-  function refresh() { if (!CUR) return; const t = title(); api.openMenu(t[0], t[1], rows); }
+  function refresh() { if (!CUR) return; const t = title(); rows.v = CUR.id + ' ' + VIEW; api.openMenu(t[0], t[1], rows); }
   function again() { if (!CUR || !api.menuIs(rows)) return; const t = title(); api.menuSame(t[0], t[1]); }   // news while this menu is open: no jump to the top
   const R0 = b => RK[b.kind];
   function title() {
@@ -302,7 +305,7 @@ export function createBusiness(api) {
     if (VIEW === 'sell') return [back(), { name: `Yes, sell my ${KD.word}`, sub: 'Somebody else can buy it after', btn: 'SELL NOW', act() { VIEW = 'main'; send('sell'); } }];
     const hs = M.cook > 0 ? Math.ceil(M.cook / 36e5) : 0, common = [{ face: [api.face(FACE[b.kind])], stars: b.kind === 'barber' ? 4.8 : 4.6, name: KD.worker, sub: hs ? `Working for you, ${hs} h more. Add hours:` : b.kind === 'barber' ? 'He cuts for you while you are away' : 'She sells for you while you are away', tag: `from ${naira(R.helper[6])}`, btns: [6, 24].map(h => ({ t: `${h} h · ${naira(R.helper[h])}`, alt: h === 24, off: cash < R.helper[h], act() { send('hire', { h }); } })) }];
     const tail = [
-      { name: 'New name on the board', sub: M.n, btn: 'RENAME', act() { askText(`Your ${KD.word}’s name`, M.n, 22, n => { if (n) send('name', { n }); }); } },
+      { name: 'New name on the board', sub: M.n, btn: 'RENAME', act() { askText(`Your ${KD.word}’s name`, M.n, 22, n => { if (n) { CUR = b; send('name', { n }); refresh(); } }); } },
       { name: `Sell the ${KD.word} back`, sub: 'Half of what you paid, and the till', btn: 'SELL', act() { VIEW = 'sell'; refresh(); } }];
     if (VIEW === 'staff') { const PL = api.players ? api.players() : [], BO = api.boss && api.boss();
       return [back(), ...R.staff.map(w => { const on = M.cook > 0 && M.who && M.who !== w.n, mine = M.cook > 0 && M.who === w.n; return { face: [api.face(FACE[w.id])], stars: { basira: 4.7, chinedu: 4.1, chioma: 5 }[w.id], name: w.n, sub: on ? `Free when ${M.who} finishes` : mine ? `Sells for you now, ${Math.ceil(M.cook / 36e5)} h more. Add hours:` : w.s, tag: `from ${naira(Math.round(R.helper[6] * w.c))}`, btns: [6, 24].map(h => { const c = Math.round(R.helper[h] * w.c); return { t: `${h} h · ${naira(c)}`, alt: h === 24, off: on || cash < c, act() { send('hire', { h, w: w.id }); } }; }) }; }),

@@ -12,7 +12,7 @@
 export const LAW = {
   koStars: 1, copKoStars: 2, copHitStars: 1, badCopStars: 2, max: 5, decay: 150e3,
   reward: { srv: 50000, local: 15000 }, rewardCap: 250000, dayCap: 800000, pairCool: 30 * 60e3,
-  arrestR: 3.2, cuffWin: 12e3, surrender: 12e3, dutyMaxStars: 1, ban: 24 * 3600e3,
+  arrestR: 3.2, cuffWin: 12e3, surrender: 12e3, dutyMaxStars: 1, back: 3 * 60e3, ban: 24 * 3600e3,
   settle: { min: 20000, max: 500000, wait: 25e3, near: 7, caught: .1, ban: 12 * 3600e3 },   // a wanted player settles an officer: X-Squad catches 1 in 10
   ranks: [[0, 'Constable'], [3, 'Corporal'], [10, 'Sergeant'], [25, 'Inspector'], [60, 'ASP'], [120, 'CSP']],
 };
@@ -23,6 +23,7 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
   const st = C => C.law || (C.law = { duty: false, local: 0, srv: 0, last: 0, cuffT: 0, hands: 0, ws: 0, hitT: 0 });
   const recOf = uid => { const r = db.lawGet(uid); let d = null; try { d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { cop: 0, arrests: 0, earned: 0, day: { k: '', earned: 0 }, ban: 0, pairs: {}, ...(d || {}) }; };
   const save = (uid, d) => db.lawPut(uid, JSON.stringify(d));
+  const dutyKeep = new Map();   // account -> until when an officer whose line dropped comes back on duty
   const keep = new Map();   // account -> the server's stars, so signing out and in again does not clear them
   const remember = C => { const s = st(C); if (C.user) { if (s.srv > 0) keep.set(C.user.id, { srv: s.srv, last: s.last }); else keep.delete(C.user.id); } };
   function srvNow(C, t = now()) {   // the server's own stars, after the quiet time has worn some off
@@ -70,7 +71,8 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
     switch (m.a) {
       case 'info': return me(C);
       case 'stars': { const n = Number.isInteger(m.n) ? Math.max(0, Math.min(LAW.max, m.n)) : 0; s.local = n; refresh(C); if (ctx.wanted) ctx.wanted(C, stars(C, t)); if (s.duty && stars(C, t) > LAW.dutyMaxStars) { s.duty = false; ctx.badge(uid); ok(C, 'Wanted officers cannot be on duty. You are off duty.'); me(C); } return; }
-      case 'surrender': if (stars(C, t) >= 1) { s.hands = t + LAW.surrender; ctx.send(C, { t: 'lawhands' }); } return;
+      case 'surrender': if (stars(C, t) >= 1) { s.hands = t + LAW.surrender; ctx.send(C, { t: 'lawhands' });
+        for (const K of ctx.online.values()) if (K !== C && onDuty(K) && K.p && K.p.has && C.p && C.p.has && Math.hypot(K.p.x - C.p.x, K.p.z - C.p.z) <= 25) ctx.send(K, { t: 'lawcuff', i: C.p.id, n: C.user.name, up: 1 }); } return;
       case 'join': {
         if (d.cop) return err(C, 'You are in the force already.');
         if (stars(C, t) > 0) return err(C, 'The police do not take people who are wanted. Lose your stars first.');
@@ -159,8 +161,9 @@ export function createLaw({ db, now = () => Date.now(), log = () => {}, ctx }) {
     const s = JSON.stringify(l); if (!force && s === lastW) return; lastW = s;
     for (const C of ctx.online.values()) if (onDuty(C) && C.ws.open) ctx.send(C, { t: 'wanted', l: l.filter(x => x[0] !== C.p.id) });
   }
-  function tick() { for (const C of ctx.online.values()) if (C.user && C.p) refresh(C); pushWanted(); }
-  function hello(C) { C.law = null; C.lawRec = recOf(C.user.id); const s = st(C), w = keep.get(C.user.id); if (w) { s.srv = w.srv; s.last = w.last; } refresh(C); me(C); }
+  function tick() { const t = now(); for (const C of ctx.online.values()) if (C.user && C.p) { refresh(C); if (onDuty(C)) dutyKeep.set(C.user.id, t + LAW.back); else dutyKeep.delete(C.user.id); } for (const [u, e] of dutyKeep) if (e < t) dutyKeep.delete(u); pushWanted(); }
+  function hello(C) { C.law = null; C.lawRec = recOf(C.user.id); const s = st(C), w = keep.get(C.user.id); if (w) { s.srv = w.srv; s.last = w.last; }
+    const d = C.lawRec, t = now(); if ((dutyKeep.get(C.user.id) || 0) > t && d.cop && d.ban <= t && stars(C, t) < 1) { s.duty = true; ctx.badge(C.user.id); pushWanted(true); } refresh(C); me(C); }
   // the owner's hand: cop on/off, arrests (sets the rank), a suspension in hours (0 lifts it)
   function admin(uid, patch) {
     const C = ctx.online.get(uid), d = C && C.lawRec ? C.lawRec : recOf(uid), t = now();

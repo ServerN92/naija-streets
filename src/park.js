@@ -170,7 +170,7 @@ export function createPark(api) {
     else if (m.t === 'pkt') (api.ev && api.ev('ticket')), api.toast(`Driver: "${['Take your ticket, abeg make I go.', 'Oya take. Na ' + m.route + ' I dey go.', 'Agbero, no vex, take am.'][m.id % 3]}" +${naira(m.got)} for you · ${naira(m.ret)} to ${m.chair}.`, 3);
     else if (m.t === 'pkst') { if (api.street) api.street(m); if (api.ev) api.ev('ticket'); api.toast(`Conductor: "${['Oya take your ticket.', 'Agbero, take am, abeg make we go.', 'Na ₦2,000 be this. Oya.'][m.n % 3]}" +${naira(m.got)} for you${m.held ? ` · ${naira(m.held)} for ${m.chair} at the end of the day` : ''} · ${m.n}/${m.max} today.`, 3.4); }
     else if (m.t === 'pkf') { ST.fight = m.f; if (m.end) { ST.end = m.end; ST.fight = null; api.crewEnd(m.end.win); } }
-    else if ((m.t === 'err' || m.t === 'ok') && m.w === 'pk') { ST.said = m.m; api.toast(m.m, 3.2); if (api.menuOpen() && MENU) setTimeout(refresh, 60); }
+    else if ((m.t === 'err' || m.t === 'ok') && m.w === 'pk') { ST.said = m.m; if (m.t === 'err' && api.streetNo) api.streetNo(m.m); api.toast(m.m, 3.2); if (api.menuOpen() && MENU) setTimeout(refresh, 60); }
   }
   function signedOut() { ST.me = null; }
   const member = () => !!(ST.me && ST.me.on), chair = () => !!(ST.me && ST.me.chair);
@@ -190,7 +190,7 @@ export function createPark(api) {
   }
   const atDesk = () => { if (!ST.ready || api.mode() !== 'walk') return false; const p = api.player(), d = L(OFFICE.desk.x, OFFICE.desk.z); return Math.hypot(p.x - d.x, p.z - d.z) < DESK_R; };
   function prompt() {
-    if (atDesk()) return !api.signedIn() ? 'Park Union office · sign in online to join the union' : member() ? `Park Union office · ${chair() ? 'you are the chairman' : RANKS[ST.me.rank]}` : `Join the park union · ${naira(ST.rules ? ST.rules.join : 5000)}`;
+    if (atDesk()) return !api.signedIn() ? 'Park Union office · sign in online to join the union' : member() ? `Park Union office · ${chair() ? 'you are the chairman' : RANKS[ST.me.rank]}` : `Join the park union · ${naira(ST.rules ? ST.rules.join : 50000)}`;
     const Lo = loadNear(); if (!Lo) return null;
     if (!api.signedIn() || !member()) return `${Lo.route} danfo loading · join the union at the office to collect tickets`;
     const share = ST.rules ? ST.rules.share[ST.me.rank] : .5;
@@ -201,18 +201,18 @@ export function createPark(api) {
     const Lo = loadNear(); if (!Lo) return false;
     if (!api.signedIn()) { api.openSignIn(); return true; }
     if (!member()) { api.toast('Only union agberos collect tickets. Join at the office in the yard.', 3); return true; }
-    api.send({ t: 'pk', a: 'ticket', id: Lo.id }); return true;
+    send('ticket', { id: Lo.id }); return true;
   }
 
   // ---- the office menu
   let MENU = false, VIEW = 'main';
-  const send = (a, o = {}) => api.send({ t: 'pk', a, ...o });
+  const send = (a, o = {}) => { const ok = api.send({ t: 'pk', a, ...o }); if (!ok && a !== 'ko' && a !== 'down') api.toast('No network now. Try again small time.', 2.4); return ok; };
   const mins = ms => Math.max(1, Math.ceil(ms / 60e3));
   function refresh(force) {
     if (!force && !(MENU && api.menuOpen())) return;   // (closed meanwhile: leave it closed)
     const P = ST.p, nx = P ? Math.max(0, (P.nextLocal || 0) - performance.now()) : 0;
     const note = !P ? 'Connecting…' : `Chairman ${P.npc ? P.ch.replace(/^Chairman /, '') : P.ch} · ticket ${naira(P.price)} · ${P.members} in the union · next meeting ${api.clockAt(P.nextAt)} (${mins(nx)} min)${P.decl ? ` · ${P.decl.n} declared with ${P.decl.b} boys` : ''}${ST.fight ? ' · THE FIGHT IS ON' : ''}`;
-    api.openMenu('MUSHIN PARK UNION', note, rows);
+    rows.v = 'pk ' + VIEW; api.openMenu('MUSHIN PARK UNION', note, rows);
   }
   const back = () => ({ name: '‹ Back', sub: '', btn: 'BACK', act() { VIEW = 'main'; refresh(); } });
   function rows() {
@@ -223,7 +223,7 @@ export function createPark(api) {
     if (!M.on) return [{ name: 'Join the union as an agbero', sub: `Wear the vest. Run to every danfo that loads and collect the ticket: you keep ${Math.round(R.share[0] * 100)}%, more as your respect grows`, btn: naira(R.join), off: cash < R.join, act() { send('join'); } }, top, last].filter(Boolean);
     if (VIEW === 'declare') return [back(), ...[4, 6, 8, 10, 12].map(n => ({ name: `Declare with ${n} boys`, sub: `They fight for you at the meeting (${api.clockAt(P.nextAt)}). ${P.npc ? `${P.ch} has ${R.npcBoys} boys.` : `${P.ch} has ${P.crew} boys paid now.`}`, btn: naira(n * R.boyFight), off: cash < n * R.boyFight, act() { VIEW = 'main'; send('declare', { n }); } }))];
     if (VIEW === 'boys') return [back(), ...[4, 6, 8, 10, 12].map(n => ({ name: `Pay ${n} boys for 24 hours`, sub: M.crew ? `Now: ${M.crew} boys, paid ${Math.ceil(M.crewLeft / 36e5)} h more (paying again starts a new day)` : 'No boys on your crew now: anybody who declares will take the park', btn: naira(n * R.boyDay), off: cash < n * R.boyDay, act() { VIEW = 'main'; send('boys', { n }); } }))];
-    if (VIEW === 'sack') return [back(), ...(M.list || []).filter(x => !x[4]).slice(0, 10).map(([uid, n, rp, tk]) => ({ name: `${n} · respect ${rp}`, sub: `${tk} tickets today · sacked agberos cannot collect for a day`, btn: 'SACK', off: (M.sacks | 0) >= 5, act() { send('sack', { uid }); } })), ...(!(M.list || []).length ? [{ name: 'No agberos yet', sub: '', btn: '…', off: true, act() {} }] : [])];
+    if (VIEW === 'sack') return [back(), ...(M.list || []).filter(x => !x[4]).slice(0, 10).map(([uid, n, rp, tk]) => ({ name: `${n} · respect ${rp}`, sub: `${tk} tickets today · sacked agberos cannot collect for a day`, btn: 'SACK', off: (M.sacks | 0) >= 5, act() { send('sack', { uid }); } })), ...(!(M.list || []).some(x => !x[4]) ? [{ name: 'No agberos yet', sub: '', btn: '…', off: true, act() {} }] : [])];
     if (VIEW === 'resign') return [back(), { name: 'Yes, step down', sub: `${R.npc} comes back to the chair`, btn: 'STEP DOWN', act() { VIEW = 'main'; send('resign'); } }];
     if (VIEW === 'leave') return [back(), { name: 'Yes, leave the union', sub: 'Your respect stays on the book if you come back (and pay again)', btn: 'LEAVE', act() { VIEW = 'main'; send('leave'); } }];
     const out = [];

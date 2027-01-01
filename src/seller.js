@@ -11,7 +11,7 @@ const THANKS = ['"Correct person. I go call you again."', '"Clean work. Nobody s
 export function createSeller(api) {
   const { THREE, scene } = api, V3 = THREE.Vector3, cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), F = api.farm.guest;
   const S = { d: null, t: 0, here: null }, age = () => performance.now() - S.t, is = () => api.job() === 'seller', mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, bg = n => `${n} bag${n === 1 ? '' : 's'}`;
-  const job = () => { const j = S.d && S.d.job; return j && j.ms - age() > 0 ? j : null; }, send = o => api.send({ t: 'dl', ...o });
+  const job = () => { const j = S.d && S.d.job; return j && j.ms - age() > 0 ? j : null; }, send = o => { const ok = api.send({ t: 'dl', ...o }); if (!ok && o.a !== 'me') api.toast('No network now. Try again small time.', 2.6); return ok; };
   // the client of an order: always the same person for the same order
   const woman = who => who % 5 < 2, nameOf = who => { const L = woman(who) ? WHO_F : WHO_M; return L[(who >> 3) % L.length]; }, person = who => { const ids = api.people(woman(who)); return ids.length ? { id: ids[who % ids.length], n: nameOf(who) } : null; };
 

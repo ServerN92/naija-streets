@@ -128,8 +128,9 @@ export function createPark({ db, now = () => Date.now(), rand = Math.random, log
     if (!x || !x.on) return err(C, 'Join the park union first. The office is in the yard.');
     if (x.ban > t) return err(C, 'The chairman don sack you from this park. Come back tomorrow.');
     if (!L || L.until <= t) return err(C, 'That danfo don go.');
+    if (L.by === C.user.name) return;   // (your own second tap)
     if (L.by) return err(C, `${L.by} don collect that one already. Be fast!`);
-    if (x.lastTk && t - x.lastTk < 4e3) return;
+    if (x.lastTk && t - x.lastTk < 4e3) return err(C, 'Small small! Put that money in your pocket first, then collect this one.');
     const [bx, bz] = S.bays[L.bay];
     if (!C.p || !C.p.has || C.p.v || Math.hypot(C.p.x - bx, C.p.z - bz) > PARK.reach) return err(C, 'Go and stand by the danfo first.');
     x.lastTk = t; L.by = C.user.name;
@@ -153,7 +154,7 @@ export function createPark({ db, now = () => Date.now(), rand = Math.random, log
     if (!C.p || !C.p.has || C.p.v) return err(C, 'Come down first. You collect on your feet.');
     if (inPark(C, 10)) return err(C, 'Inside the park, collect from the danfos loading in the bays.');
     if (!/^[A-Z]{3}-\d{3}[A-Z]{2}$/.test(plate)) return;
-    if (x.lastSt && t - x.lastSt < PARK.streetGap) return;
+    if (x.lastSt && t - x.lastSt < PARK.streetGap) return err(C, 'Small small! Put that money in your pocket first, then stop another one.');
     const d = gameDay(t); if (!x.st || x.st.d !== d) x.st = { d, n: 0, got: 0, held: 0, plates: [] };
     if (x.st.n >= PARK.streetMax) return err(C, `You don collect ${PARK.streetMax} tickets today. Rest small, a new day go come.`);
     if (x.st.plates.includes(plate)) return err(C, 'This danfo don pay today already.');
