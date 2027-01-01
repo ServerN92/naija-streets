@@ -18,7 +18,9 @@ export function watchTables(raw) {
 export function createWatch({ db, online, stars = () => 0, duty = () => false, now = () => Date.now() }) {
   const raw = db.raw; watchTables(raw);
   const made = new Map(), q = s => { let p = made.get(s); if (!p) made.set(s, p = raw.prepare(s)); return p; };
-  const spot = C => { const P = C && C.p; return P && P.has ? [Math.round(P.x), Math.round(P.z)] : [null, null]; };
+  // where in the city: inside a building the numbers are the room's own, so the door they went in by counts (or the place in the room's name)
+  const spot = C => { const P = C && C.p; if (!P || !P.has) return [null, null]; if (!P.in) return [Math.round(P.x), Math.round(P.z)];
+    if (P.ox != null) return [Math.round(P.ox), Math.round(P.oz)]; const m = /:(-?\d{1,5}):(-?\d{1,5})/.exec(P.in); return m ? [+m[1], +m[2]] : [null, null]; };
   // n: naira · s: stars or minutes
   function add(uid, k, m = '', n = 0, s = 0, C = online.get(uid)) {
     const [x, z] = spot(C); return Number(q('INSERT INTO ev(uid,t,k,m,n,s,x,z) VALUES(?,?,?,?,?,?,?,?)').run(uid, now(), k, m || null, Math.round(n) || 0, s | 0, x, z).lastInsertRowid);
@@ -103,7 +105,7 @@ export function createWatch({ db, online, stars = () => 0, duty = () => false, n
     const P = [];
     for (const C of online.values()) {
       if (!C.user || !C.p) continue; const p = C.p;
-      P.push([C.user.id, C.user.name, p.has ? Math.round(p.x) : null, p.has ? Math.round(p.z) : null, p.h ? 1 : 0, p.in ? cleanWhy(String(p.in), 24) : '', p.v || '', stars(C), duty(C) ? 1 : 0, C.cash, Math.round((now() - mine(C).t0) / 6e4)]);
+      P.push([C.user.id, C.user.name, ...spot(C), p.hm ? 1 : 0, p.in ? cleanWhy(String(p.in), 24) : '', p.v || '', stars(C), duty(C) ? 1 : 0, C.cash, Math.round((now() - mine(C).t0) / 6e4)]);
     }
     const id = Number.isSafeInteger(+since) && +since > 0 ? +since : 0, L = 'SELECT e.id, e.uid, u.name, e.t, e.k, e.m, e.n, e.s, e.x, e.z FROM ev e JOIN users u ON u.id=e.uid WHERE e.id>? ORDER BY e.id DESC LIMIT 30';
     return { now: now(), p: P, ev: q(L).all(id) };

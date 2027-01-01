@@ -64,3 +64,9 @@ test('pages of the story never lose or repeat a line; old lines go after 90 days
   db.raw.prepare("INSERT INTO ev(uid,t,k) VALUES(?,?,'in')").run(A.uid, Date.now() - (WT.keep + 1) * 864e5); W.prune(); assert.equal(db.raw.prepare('SELECT COUNT(*) n FROM ev').get().n, 1);
   assert.equal(cleanWhy('<img src=x onerror=1>‮ ok'), 'img srcx onerror1 ok'); world.stop();
 });
+
+test('inside a building the map shows the door, not the numbers of the room', async () => {
+  const { world, enter, ask } = await city(), A = await enter('Halima', '1.1.1.9'), at = async () => (await ask('live')).d.p[0].slice(2, 6), go = (x, z, inn) => A.ws.say({ t: 'p', x, y: 0, z, r: 0, s: 0, a: 'i', ...(inn ? { in: inn } : {}) });
+  go(2, -1, 'let:zinc:-31:-582Halima'); assert.deepEqual((await at()).slice(0, 2), [-31, -582]); go(140, 77); assert.deepEqual((await at()).slice(0, 2), [140, 77]);
+  go(3, 4, 'mall'); const q = await at(); assert.deepEqual(q.slice(0, 2), [140, 77]); assert.ok(q[3]); world.stop();
+});
