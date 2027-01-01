@@ -103,6 +103,7 @@ export function createOnline(api) {
       case 'note': api.toast(m.m, 4); break;
       case 'nw': api.nw && api.nw(m); break;
       case 'vs': case 'vsin': case 'vsout': case 'vsknock': case 'vsno': case 'vsparty': case 'vslook': api.visit && api.visit(m); break;
+      case 'hmme': case 'hmfam': case 'hmask': case 'hmyes': case 'hmout': case 'hmone': case 'hmnear': case 'hmtake': api.homes && api.homes(m); break;
       case 'oga': api.toast(`Your oga ${m.n} collect ₦${(+m.c || 0).toLocaleString('en-NG')} settlement from your work. Rise, and you go be oga too.`, 3.6); if (api.ogaNews) api.ogaNews(m, false); break;
       case 'ogaget': api.toast(`👑 ${m.n} bring you ₦${(+m.c || 0).toLocaleString('en-NG')} settlement.`, 3.2); if (api.ogaNews) api.ogaNews(m, true); break;
       case 'tok': if (saved) save({ ...saved, tok: m.tok }); break;
@@ -368,6 +369,7 @@ export function createOnline(api) {
       // the name stays over every real player you can see from here, also when this phone draws no more bodies; in a building your friends and the nearest ones
       const tagOn = here && R.d < TAG_FAR && (fr || !inside || (nn < 12 && R.d < 24)); if (tagOn && !fr) nn++;
       R.here = show && inside;
+      if (!show && tagOn && !inside && !s.v && !s.rd && R.d < 75 && api.farBody) api.farBody(s, R.c, R.n);   // more people here than this phone draws in full: a simple figure stands under the name
       if (!show) { if (R.root) R.root.visible = false; if (R.car) R.car.g.visible = false; R.tag.visible = tagOn; if (tagOn) { put(R.tag); const k = clamp(R.d / 11, .34, 5); R.tag.position.set(s.x, s.y + (s.v || s.rd ? 2.3 : 2.05), s.z); R.tag.scale.set(R.tag.userData.w * k, R.tag.userData.h * k, 1); } if (R.glow) R.glow.visible = false; if (R.bub) R.bub.visible = false; return; }
       for (const o of [R.tag, R.glow, R.bub]) put(o);
       let topY = s.y + 2.05, up = 0;
@@ -631,7 +633,9 @@ export function createOnline(api) {
     if (FRS.f.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = `Your friends (${FRS.f.length})`; ls.append(h); }
     for (const f of FRS.f) {
       const R = f.i ? RS.get(f.i) : null, where = !f.on ? 'offline' : R && R.s ? (R.s.in ? 'in the same building with you' : R.s.rd ? 'riding' : R.s.v ? 'driving' : `${Math.round(R.d)} m away`) : /^resto@/.test(f.h || '') ? 'in their restaurant: you can visit' : f.h ? 'at home: you fit visit' : 'online';
-      ls.append(frRow(f.n, where, !!f.on, [['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
+      const fam = api.family && api.family.st(), q = fam && fam.on && fam.own.find(o => o.n === f.n), B = [];
+      if (fam && fam.at && fam.at.n === f.n) B.push(['YOUR FAMILY', 'fam', () => api.family.way()]); else if (q) B.push([q.st ? 'FAMILY' : 'ASKED', 'fam', () => { if (confirm(q.st ? `Remove ${f.n} from your family? They can no longer enter your house.` : `Cancel your family invitation to ${f.n}?`)) api.family.rm(f.n); }]); else if (fam && fam.can) B.push(['ADD AS FAMILY', 'yes', () => api.family.add(f.n)]);
+      ls.append(frRow(f.n, where, !!f.on, [...B, ['REMOVE', '', () => { if (confirm(`Remove ${f.n} from your friends?`)) send({ t: 'fr', a: 'rm', u: f.n }); }]]));
     }
     const rk = api.roomKey ? api.roomKey() : '', near = [...RS.values()].filter(R => R.s && !isFr(R.n) && !has(FRS.out, R.n) && !has(FRS.in, R.n) && (rk ? R.s.in === rk : !R.s.in && R.d < 40)).sort((a, b) => a.d - b.d).slice(0, 30);
     if (near.length) { const h = document.createElement('p'); h.className = 'frhd'; h.textContent = rk ? `New people in here (${near.length})` : `New people near you (${near.length})`; rq.append(h); }
@@ -700,6 +704,7 @@ export function createOnline(api) {
     roomSeg: on => { const q = document.querySelector('#chatSeg button[data-ch=r]'); if (q) q.hidden = !on; if (!on) { if (CH.ch === 'r') { CH.ch = 'n'; chatSeg(); } if (CH.lines.some(l => l.ch === 'r')) { CH.lines = CH.lines.filter(l => l.ch !== 'r'); drawChat(); } } },
     friendState: n => (isFr(n) ? 1 : has(FRS.out, n) ? 2 : 0), isMuted: n => CH.mute.has(n.toLowerCase()), mute: n => muteAsk(n), nameCol,
     mySeat: (host, type) => { const i = S.me ? seatOf(host, S.me.id, type) : 1; return i < 0 ? 1 : i; },
+    frUI: () => frUI(),
     friendHomes: key => (S.me ? FRS.f.filter(f => f.on && f.h && f.h === `${key}@${f.n}`).map(f => f.n) : []),   // the friends who are home in that house now
     friends: () => (S.me ? FRS.f.map(f => ({ n: f.n, on: !!f.on, home: !!f.h && !/^resto@/.test(f.h) })) : []),
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room

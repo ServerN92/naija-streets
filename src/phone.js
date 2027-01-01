@@ -600,11 +600,23 @@ export function createPhone(api) {
     b.append(btn('hm-go' + (poor ? ' off' : ''), [poor ? `You need ${N(it.total)}` : `Order · ${N(it.total)}`], () => {
       if (poor) { phToast('Not enough money'); return; } const r = api.homeOrder(id, R.homeHouse); phToast(r && r.ok ? 'Order placed! 📦' : (r && r.msg) || 'Order failed'); if (r && r.ok) setTimeout(() => { if (R.open && R.app === 'home') openApp('home'); }, 700); }));
   }
+  // My family: the friends who live in your house with you (or the family you live with)
+  function famUI(b) {
+    const F = api.family, s = F && F.st(); if (!s || !s.on) return; const again = () => setTimeout(() => { if (R.open && R.app === 'rent') openApp('rent'); }, 500);
+    const L = h('div', 'iph-list'), row = (t, sub, acts) => { const r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, t), h('small', null, sub)); r.append(tx); for (const [l, f, off] of acts) { const q = btn('fm-btn' + (off ? ' off' : ''), [l], () => { f(); again(); }); r.append(q); } L.append(r); };
+    b.append(h('div', 'iph-h', 'My family'), L);
+    for (const n of s.ask) row(n, 'wants you to live in their house', [['Yes', () => F.yes(n)], ['No', () => F.no(n), 1]]);
+    if (s.at) { row(`You live with ${s.at.n}`, `${s.at.l}${s.at.e ? ' · ' + s.at.e : ''} · no rent for you`, [['Show me', () => { F.way(); phToast('Your map don show the way ✅'); }], ['Move out', () => { if (confirm(`Move out of ${s.at.n}'s house?`)) F.leave(); }, 1]]); return; }
+    for (const q of s.own) row(q.n, q.st ? `${q.on ? 'online' : 'offline'} · lives with you` : 'you asked them, no answer yet', [[q.st ? 'Remove' : 'Cancel', () => { if (!q.st || confirm(`Remove ${q.n} from your family? They can no longer enter your house.`)) F.rm(q.n); }, 1]]);
+    if (s.can && s.own.length < s.max) for (const f of s.friends) row(f.n, f.on ? 'your friend · online' : 'your friend · offline', [['Add', () => { F.add(f.n); phToast('Invitation sent ✅'); }]]);
+    if (!L.children.length) L.remove();
+    b.append(h('div', 'iph-note', !s.can ? 'Rent or buy a house first. Then you can add friends as family, and they live there with you.' : s.own.length || s.friends.length ? `Family enter your house any time, sleep, cook and bath there, and pay no rent. You are the landlord: you can remove them. Up to ${s.max} people.` : 'Add friends first (the friends button on the screen). Then you can make them family, and they live in your house with you.'));
+  }
   function rentApp() {   // Rent: your room's days left, the landlord's notice, pay from anywhere
     const d = api.rent && api.rent(); const b = frameApp('Rent', { light: true }); R.view.querySelector('h1').style.color = '#9a6a08';
-    if (!d) { b.append(h('div', 'iph-note', 'You no dey rent now. When you rent a room, your rent go show here.')); return; }
+    if (!d) { b.append(h('div', 'iph-note', 'You no dey rent now. When you rent a room, your rent go show here.')); famUI(b); return; }
     const card = h('div', 'hm-ban'); card.style.background = d.ntc ? 'linear-gradient(135deg,#ffd9d2,#f5a89a)' : 'linear-gradient(135deg,#fff1c7,#f5d27a)'; card.style.color = '#3b2a05';
-    const letsUI = () => { if (!d.lets || !d.lets.length) return; const L2 = h('div', 'iph-list'); b.append(h('div', 'iph-h', 'Houses to let near you'), L2);
+    const letsUI = () => { famUI(b); if (!d.lets || !d.lets.length) return; const L2 = h('div', 'iph-list'); b.append(h('div', 'iph-h', 'Houses to let near you'), L2);
       for (const r of d.lets) { const row = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, `${r.name} · ${api.naira(r.p)} a day`), h('small', null, r.sub)); row.append(tx, btn('fm-btn', [r.mine ? 'Yours' : 'Show me'], () => { r.go(); phToast('Your map don show the way ✅'); })); L2.append(row); }
       b.append(h('div', 'iph-note', 'Go there and talk to the agent by the TO LET board. You fit look inside free before you pay.')); };
     if (d.none) { b.append(h('div', 'iph-note', 'You no dey rent now. Pick a house below, or buy one for good if your money strong.')); letsUI(); return; }
@@ -1087,6 +1099,7 @@ export function createPhone(api) {
     if (kind === 'cash') { const t = { d: d.d, t: Date.now(), w: d.why || api.where() }; S.tx.unshift(t); if (S.tx.length > 40) S.tx.length = 40; save(); cashQ += d.d; cashW = t.w; clearTimeout(cashT);
       cashT = setTimeout(() => { if (Math.abs(cashQ) >= 100) bkAlert(null, `${cashQ > 0 ? 'Credit' : 'Debit'} Alert! Acct: ••${BK.me ? BK.me.acct.slice(-4) : '4521'}\nAmt: ${api.naira(Math.abs(cashQ))}\nDesc: ${cashW}\nBal: ${api.naira(api.cash())}`); cashQ = 0; }, 2500); if (R.app === 'wallet' && (BK.view === 'home' || !BK.me)) openApp('wallet'); refreshHome(); return; }
     if (kind === 'bank') { bankMsg(d); return; }
+    if (kind === 'family') { if (R.open && R.app === 'rent') openApp('rent'); return; }
     if (kind === 'partyup') { if (R.open && R.app === 'gist' && R.gistTab === 'party' && !(document.activeElement && document.activeElement.classList.contains('iph-in'))) openApp('gist'); return; }
     if (kind === 'party') { R.badge.gist = (R.badge.gist || 0) + 1; setBadges(); return; }
     if (kind === 'loveup') { if (R.open && R.app === 'love') openApp('love'); return; }
