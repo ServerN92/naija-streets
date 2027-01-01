@@ -77,3 +77,9 @@ test('the principal: two certificates, answers the letters, is paid, and nobody 
   T.adv(SCH.prin.days * 864e5); T.sc.tick(); assert.equal(T.sc.principal(), 0); T.sc.handle(p, { a: 'seat' }); assert.match(T.last(p, 'err').m, /one day/); T.adv(864e5); T.sc.handle(p, { a: 'seat' }); assert.equal(T.sc.principal(), p.user.id);
   T.online.delete(p.user.id); T.adv(SCH.prin.away + 6e5); T.sc.tick(); assert.equal(T.sc.principal(), 0, 'away too long');
 });
+test('a question asked twice is the same question, nothing counts twice, and a cut line says so', () => {
+  const T = setup(), a = T.mk('Ada', 1000000), h = (C, m) => T.sc.handle(C, m); T.enrol(a, 'fashion'); h(a, { a: 'class' }); T.adv(SCH.workMs); h(a, { a: 'quiz' }); const q = T.last(a, 'schq'); h(a, { a: 'quiz' }); assert.deepEqual(T.last(a, 'schq'), q);
+  const good = m => m.o.indexOf(COURSES.fashion.q.find(x => x[0] === m.q)[1]); h(a, { a: 'ans', i: 1, o: good(q) }); const q2 = T.last(a, 'schq'); assert.equal(q2.i, 2); h(a, { a: 'ans', i: 1, o: 0 }); assert.deepEqual(T.last(a, 'schq'), q2); h(a, { a: 'ans', i: 2, o: good(q2) }); h(a, { a: 'ans', i: 3, o: good(T.last(a, 'schq')) });
+  assert.equal(T.last(a, 'schend').right, 3); assert.equal(T.last(a, 'schme').m.n, 1); h(a, { a: 'ans', i: 3, o: 0 }); assert.ok(!/line went/.test(T.last(a, 'err')?.m || '')); assert.equal(T.last(a, 'schme').m.n, 1);
+  T.adv(864e5); h(a, { a: 'class' }); T.adv(SCH.workMs); const b = { user: a.user, cash: 0 }; h(b, { a: 'quiz' }); assert.match(T.last(b, 'err').m, /line went away/); h(b, { a: 'ans', i: 1, o: 0 }); assert.match(T.last(b, 'err').m, /line went away/);
+});

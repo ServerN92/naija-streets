@@ -84,7 +84,7 @@ export function createOnline(api) {
       case 'lawme': case 'wanted': case 'lawcuff': case 'lawhands': case 'arrested': case 'arrestok': case 'settleask': case 'settled': api.law && api.law(m); break;
       case 'htlme': case 'htlshift': case 'htlpaid': case 'htlwait': case 'htlshare': case 'bncme': case 'bncshift': case 'bncpaid': api.htl && api.htl(m); break;
       case 'fblme': case 'fblgo': case 'fbls': case 'fblev': case 'fblend': case 'fbltrain': case 'fblwait': case 'fbldone': case 'fbloff': api.fbl && api.fbl(m); break;
-      case 'tchme': case 'tchgo': case 'tchr': case 'tchpaid': case 'tchvote': case 'tchstar': api.tch && api.tch(m); break;
+      case 'tchme': case 'tchgo': case 'tchr': case 'tchsync': case 'tchpaid': case 'tchvote': case 'tchstar': api.tch && api.tch(m); break;
       case 'grdme': case 'grdshift': case 'grdpaid': case 'grdsaved': case 'grdcut': case 'grdok': case 'grderr': api.grd && api.grd(m); break;
       case 'bkrme': case 'bkrshift': case 'bkrpaid': case 'bkrcert': case 'bkrboss': case 'bkrfind': case 'bkrinv': case 'bkrbonus': api.bkr && api.bkr(m); break;
       case 'cbnme': case 'cbnshift': case 'cbnpaid': case 'cbnblk': api.cbn && api.cbn(m); break;
@@ -732,6 +732,7 @@ export function createOnline(api) {
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
     targets: () => { const out = []; if (!S.me) return out; for (const R of RS.values()) { const s = R.s; if (!s || s.v || s.a === 'k' || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z }); } return out; },
+    relink: () => { const w = S.ws; if (w && S.me) { w.onclose(); try { w.close(); } catch (e) { /* gone */ } } },   // the line looks open but nobody answers (a phone that changed from wifi to data): a new line at once
     hit: (id, k) => send({ t: 'hit', i: id, k }),
     // everybody near you: where they are, what they are doing ('k': lying down), their stars and badge
     nearby: () => { const out = []; for (const R of RS.values()) { const s = R.s; if (!s || !R.root || !R.root.visible) continue; out.push({ id: R.id, n: R.n, x: s.x, y: s.y, z: s.z, r: s.r, a: s.a, q: s.q | 0, v: s.v, w: R.w | 0, b: R.b || '', jb: R.jb || '', pt: R.pt || '', ed: R.ed || '', g: R.g || 'm' }); } return out; },
