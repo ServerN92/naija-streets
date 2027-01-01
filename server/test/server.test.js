@@ -524,6 +524,18 @@ test('rooms: in a full club strangers stop at the number, a friend is still seen
   for (const c of L) c.close();
 });
 
+test('hotel: twelve real workers all see each other, nobody can chat there, and a face reaches everybody inside', async () => {
+  const N = 12, H = 'Mushin Grand Hotel_ab12@50,60', L = (await Promise.all(Array.from({ length: N + 1 }, (_, i) => account('Ht_' + i)))).map(x => x[0]);
+  for (let i = 0; i <= N; i++) L[i].send({ t: 'p', x: i * .5, y: 0, z: 1, r: 0, a: 'i', s: 0, v: '', q: 0, in: i < N ? H : 'Gbedu_zz@1,1', pb: 30 });
+  await new Promise(r => setTimeout(r, 700));
+  const seen = c => { const s = new Set(); for (const m of c.got) if (m.t === 'w') for (const j of m.j || []) s.add(j.n); return s.size; }; for (let i = 0; i < N; i++) assert.equal(seen(L[i]), N - 1, 'player ' + i);
+  for (const c of L) c.got.length = 0; L[1].send({ t: 'say', m: 'how una dey', ch: 'n' }); L[2].send({ t: 'say', m: 'hello Lagos', ch: 'a' }); L[3].send({ t: 'gc', a: 'new', n: 'Hotel gist' }); L[4].send({ t: 'face', k: 2 }); L[5].send({ t: 'face', k: 9 }); L[N].send({ t: 'face', k: 1 }); await new Promise(r => setTimeout(r, 400));
+  assert.ok(L.every(c => !c.got.some(m => m.t === 'say' || m.t === 'gclog'))); assert.ok(L[1].got.some(m => m.t === 'err' && /No chat/.test(m.m))); assert.ok(L[3].got.some(m => m.t === 'err' && m.w === 'gc'));
+  L.forEach((c, i) => assert.deepEqual(c.got.filter(m => m.t === 'face').map(m => m.k), i < N && i !== 4 ? [2] : [], 'face at ' + i));
+  for (let i = 0; i < 20; i++) L[6].send({ t: 'face', k: 0 }); await new Promise(r => setTimeout(r, 300)); assert.ok(L[7].got.filter(m => m.t === 'face' && m.k === 0).length <= 6, 'not too many');
+  for (const c of L) c.close();
+});
+
 test('private chat over the line: near list, hi, yes, words, and quiet hears nobody', async () => {
   const [a] = await account('dm_ada', 'secret77', { dob: '1995-05-05' }), [b] = await account('dm_bola', 'secret77', { dob: '1996-05-05' });
   a.send({ t: 'p', x: 7000, y: 0, z: 7000, r: 0, a: 'i', s: 0 }); b.send({ t: 'p', x: 7010, y: 0, z: 7000, r: 0, a: 'i', s: 0 }); await a.next('w');

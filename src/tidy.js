@@ -76,13 +76,13 @@ export function createTidy(A) {
   const wire = () => { const P = S.R.spots || (S.R.spots = []); for (const s of S.L) if (!s.off && !P.includes(s.sp)) P.push(s.sp); };
 
   // you came into a house: put the dirt on the floor
-  function enter(R, key, mode, n, list) {
+  function enter(R, key, mode, n, list, ok) {
     leave(); S.key = key; S.R = R; S.mode = mode; S.did = 0; S.G = grid(R); const st = S.G.at(A.player.x, A.player.z); S.G.flood(st); const reach = S.G.order || [], area = reach.length * S.G.C * S.G.C; S.max = maxOf(area);
     if (list) { list.forEach((q, i) => { if (q) add(q[0], q[1], q[2], i); }); wire(); return; }
     if (mode === 'mine') { const t = hc()[key]; if (!t) { n = Math.round(S.max * .55); setLeft(key, n, S.max); } else n = cl(Math.floor((sec() - t) / stepS(S.max) + .02), 0, S.max); }
     let tries = 0, gap = Math.max(1, Math.sqrt(area / Math.max(1, n)) * .62), fl = 0; const near = (R.spots || []).filter(s => s.label && !s.tidy);
     while (S.L.length < n && tries++ < 900 && reach.length) { const p = S.G.pt(reach[Math.floor(Math.random() * reach.length)]), x = p.x + (Math.random() - .5) * .15, z = p.z + (Math.random() - .5) * .15; if (tries % 150 === 0) gap *= .75;
-      if (!R.free(x, z, .32) || S.L.some(d => Math.hypot(d.x - x, d.z - z) < gap) || (tries < 600 && near.some(d => Math.hypot(d.x - x, d.z - z) < .95))) continue; add(Math.round(x * 100) / 100, Math.round(z * 100) / 100, fl++ % 5 === 4 ? 1 : [0, 2, 0, 1, 2][fl % 5], S.L.length); }
+      if (!R.free(x, z, .32) || ok && !ok(x, z) || S.L.some(d => Math.hypot(d.x - x, d.z - z) < gap) || (tries < 600 && near.some(d => Math.hypot(d.x - x, d.z - z) < .95))) continue; add(Math.round(x * 100) / 100, Math.round(z * 100) / 100, fl++ % 5 === 4 ? 1 : [0, 2, 0, 1, 2][fl % 5], S.L.length); }
     wire(); S.left0 = S.L.length;
     if (mode === 'mine' && S.L.length) A.say(S.L.length >= S.max * .7 ? `Your house dirty well well! ${S.L.length} places to clean. Walk to one and press the button.` : `${S.L.length} dirty place${S.L.length > 1 ? 's' : ''} for this floor. House is ${pctOf(key)}% clean.`, 3.6);
   }
@@ -143,7 +143,7 @@ export function createTidy(A) {
   function pre() { B.restore(); }
   function tick(dt) {
     const w = A.where(); if (!w) { if (S.key) leave(); S.wait = 0; return; }
-    if (w.key !== S.key || w.R !== S.R || w.mode !== S.mode) { if (A.busy()) return; if ((S.wait += dt) < .35) return; S.wait = 0; enter(w.R, w.key, w.mode, w.n, w.list); return; }
+    if (w.key !== S.key || w.R !== S.R || w.mode !== S.mode) { if (A.busy()) return; if ((S.wait += dt) < .35) return; S.wait = 0; enter(w.R, w.key, w.mode, w.n, w.list, w.ok); return; }
     if ((S.fresh -= dt) < 0) { S.fresh = .5; wire(); pins(); }
     for (const n of [...S.N]) npcTick(n, dt); bitsTick(dt); const y = 0.62 + Math.sin(performance.now() / 260) * .05; for (const s of S.L) if (s.pin) s.pin.position.y = y;
   }

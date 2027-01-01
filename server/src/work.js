@@ -137,5 +137,8 @@ export function createWork({ db, now = () => Date.now(), log = () => {}, ctx }) 
       log('work sack', p, C.user.name, '->', x.n, m.why); list(C, p); return ctx.ok(C, 'wk', `You sacked ${x.n}. They are out for a day.`);
     }
   }
-  return { hello: me, handle, did, tick, sacked, fixLife, seatOf, recOf, seat: p => ({ ...SEAT[p] }) };
+  // for the owner's page: who sits there, and the best workers of this week behind them
+  function board(p) { const w = weekOf(now()), s = SEAT[p], x0 = staff(p).filter(x => x.uid !== s.uid).map(x => ({ uid: x.uid, n: x.n, rank: rank(p, x.uid), pts: Math.floor(pts(x.d, w)), days: x.d.days, ok: fit(p, x, w) }));
+    return { seat: s.uid ? { uid: s.uid, n: s.n, since: s.since } : null, need: PLACES[p].need, min: WORK.min, next: x0.sort((a, b) => b.ok - a.ok || b.pts - a.pts || b.rank - a.rank || b.days - a.days).slice(0, 3) }; }
+  return { hello: me, board, handle, did, tick, sacked, fixLife, seatOf, recOf, seat: p => ({ ...SEAT[p] }) };
 }
