@@ -22,9 +22,8 @@
 
   // ---- loading ----
   const TIPS = [   // each tip is about the hustle in its picture, in the words of the game's own hustle list
-    ['okada', 'Okada / keke rider', 'People by the road wave you down. Stop by them and carry them where they are going.'],
-    ['dispatch', 'Dispatch rider', 'Open Deliveries on your phone, take a job and carry the package across Lagos.'],
-    ['water', 'Pure water hawker', 'A bag costs ₦1,500 at a kiosk. On the street each sachet sells for ₦500.'],
+    ['okada', 'Rider: okada and dispatch', 'Carry people who wave you down, or take packages from Deliveries on your phone.'],
+    ['resto', 'Restaurant owner', 'Serve food for a wage, buy your own small place, grow it and hire workers.'],
     ['farmer', 'Farmer', 'Your farm by the lagoon is free. Plant, water, harvest, then sell.'],
     ['police', 'Police officer', 'Join the force at Mushin police station, go on duty and arrest wanted people.'],
   ];

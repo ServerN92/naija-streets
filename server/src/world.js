@@ -12,7 +12,7 @@ import { createBanker } from './banker.js';
 import { createLove, LOVE } from './love.js';
 import { createYahoo } from './yahoo.js';
 import { createSchool, SCH } from './school.js';
-import { createWork } from './work.js';
+import { createWork, JOINED } from './work.js';
 import { createMega } from './mega.js';
 import { createJets } from './jets.js';
 import { createServices } from './services.js';
@@ -108,7 +108,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   const findUser = name => { const u = db.user(String(name || '')); return u && !u.banned ? { id: u.id, name: u.name } : null; };
   const note = (uid, m) => { const C = online.get(uid); if (C && C.user) send(C, { t: 'note', m }); };
-  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n) => daily.paid(C, n), bagAdd: (C, k) => bag.add(C, k), bagFull: C => bag.full(C), job: uid => services.job(uid), jobOn: uid => services.jobOn(uid), jobDone: (uid, b, good) => services.jobDone(uid, b, good) } });
+  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n, ok) => { work.did(C, 'resto', n, ok / 2); politics.tax(C, n, 'resto'); daily.paid(C, n); }, bagAdd: (C, k) => bag.add(C, k), bagFull: C => bag.full(C), job: uid => services.job(uid), jobOn: uid => services.jobOn(uid), jobDone: (uid, b, good) => services.jobDone(uid, b, good) } });
   // the park union: a badge on your name (agbero, chairman) that the people near you see
   // (on duty, the police uniform: 'p'; else the union's vest: 'a', or the chairman's: 'c')
   const badgeOf = uid => { const C = online.get(uid); return C && law.onDuty(C) ? 'p' : park.badge(uid); };
@@ -146,7 +146,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the huge businesses: for people who have been the boss
   const mega = createMega({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, spend, credit, note, badge: jbSet, user: uid => db.userById(uid),
     broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); },
-    may: (uid, by) => by === 'cbn' ? cbn.wasGov(uid) : by === 'park' ? park.badge(uid) === 'c' : work.recOf(uid, by).held > 0 } });
+    may: (uid, by) => by === 'cbn' ? cbn.wasGov(uid) : by === 'park' ? park.badge(uid) === 'c' : work.recOf(uid, by).held > 0 || Object.entries(JOINED).some(([old, [j]]) => j === by && work.recOf(uid, old).held > 0) } });
   const yahoo = createYahoo({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, byName: n => { for (const D of online.values()) if (D.user && D.user.name.toLowerCase() === String(n || '').toLowerCase()) return D; return null; } } });
   const politics = createPolitics({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
   // how rich each player is, the money titles, the rich list
@@ -160,7 +160,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the secret farm in the bush
   const gold = createGold({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, life: uid => db.lifeGet(uid) } });
   // selling food in your own restaurant
-  const resto = createResto({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, life: uid => db.lifeGet(uid), paid: C => C.rich ? C.rich.base + C.rich.paid : 0, did: (C, n) => { bank.loanCut(C, n); politics.tax(C, n, 'restaurant'); }, user: n => db.user(n), mayBeIn: (r, uid) => visits.mayBeIn(r, uid) } });
+  const resto = createResto({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, life: uid => db.lifeGet(uid), paid: C => C.rich ? C.rich.base + C.rich.paid : 0, did: (C, n) => { bank.loanCut(C, n); politics.tax(C, n, 'resto'); work.did(C, 'resto', n); }, user: n => db.user(n), mayBeIn: (r, uid) => visits.mayBeIn(r, uid) } });
   // the bag of every player, and the cash in it
   const by = (C, D) => D !== C && !!(D.user && D.p && C.p && C.p.has && D.p.has) && (C.p.in || '') === (D.p.in || '') && (!C.p.in || !!(D.seen && D.seen.has(C.p.id)));   // in the same place, and in a building in the same room
   const bag = createBag({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, tier: C => { rich.look(C); return C.rich ? tierOf(C.rich.worth) : 0; },
@@ -393,7 +393,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     if (m.d < 0) { rich.paid(C, Math.min(C.cash, -m.d)); C.cash = Math.max(0, C.cash + m.d); }
     else if (m.j === 'tok') {   // furniture sold second-hand on Tokunbo Market: its own allowance (one big piece is more than the street allowance), no oga, no tax
       let b = tokBk.get(C.user.id); if (!b) tokBk.set(C.user.id, b = new Bucket(TOK_CAP, TOK_CAP / 86400)); const g = b.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g);
-    } else { const g = C.earn.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g); if (typeof m.j === 'string' && g > 0) { ogaCut(C, g, m.j.slice(0, 16)); bank.loanCut(C, g); politics.tax(C, g, m.j.slice(0, 16)); work.did(C, m.j.slice(0, 16), g); daily.paid(C, g); } }
+    } else { const g = C.earn.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g); if (typeof m.j === 'string' && g > 0) { const [j, k] = Object.hasOwn(JOINED, m.j) ? JOINED[m.j] : [m.j.slice(0, 16), 1]; ogaCut(C, g, j); bank.loanCut(C, g); politics.tax(C, g, j); work.did(C, j, g, k); daily.paid(C, g); } }
     C.dsum += m.d; C.dirty = true; C.cseq = seq;
     send(C, { t: '$', n: C.cash, s: seq });
   }

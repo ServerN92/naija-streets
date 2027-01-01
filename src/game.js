@@ -3145,14 +3145,16 @@ const freshLife=()=>({fx:{},bon:'',eon:'',sh:{},son:'',ns:0,nf:0,non:'',gw:{},gu
 const posClean=p=>p&&typeof p==='object'&&Number.isFinite(+p.x)&&Number.isFinite(+p.z)?{x:clamp(+p.x,-9e3,9e3),z:clamp(+p.z,-9e3,9e3),r:clamp(+p.r||0,-7,7),t:+p.t||0,st:clamp(p.st|0,0,5),car:clamp(p.car|0,0,60),hp:clamp(Math.round(+p.hp||100),1,100),in:inClean(p.in)}:null;
 // the house you were inside (and whose, when you were visiting), and where you stood in it
 function inClean(q){ return q&&typeof q==='object'&&typeof q.k==='string'&&/^(flat|face|resto|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k)&&Number.isFinite(+q.x)&&Number.isFinite(+q.z)?{k:q.k,n:typeof q.n==='string'&&/^[\w .'-]{1,32}$/.test(q.n)?q.n:'',x:clamp(+q.x,-99,99),z:clamp(+q.z,-99,99),r:clamp(+q.r||0,-7,7)}:null; }
-const jpClean=j=>{ const o={}; if(j&&typeof j==='object'&&!Array.isArray(j)) for(const [k,v] of Object.entries(j).slice(0,12)) if(/^[a-z_]{2,16}$/.test(k)&&Number.isFinite(+v)) o[k]=clamp(+v,0,1e6); return o; };
+const jpClean=j=>{ const o={}; if(j&&typeof j==='object'&&!Array.isArray(j)) for(const [k,v] of Object.entries(j).slice(0,12)) if(/^[a-z_]{2,16}$/.test(k)&&Number.isFinite(+v)) o[k]=clamp(+v,0,1e6); for(const [a,b] of [['dispatch','okada'],['water','resto']]) if(a in o){ o[b]=Math.min(1e6,(o[b]||0)+o[a]); delete o[a]; } return o; };
+// two works are gone from the list: a dispatch rider is a rider now (same tasks, same place in them), a pure water hawker starts as restaurant owner
+const JOB_OLD={dispatch:'okada',water:'resto'}; let JOB_MOVED='';
 function yhClean(y){ if(!y||typeof y!=='object') return null; const n=(v,lo,hi)=>Math.max(lo,Math.min(hi,+v||0)); return {st:['learn','free','dropped','caught'].includes(y.st)?y.st:'',days:(Array.isArray(y.days)?y.days:[]).map(v=>v|0).filter(v=>v>0).slice(0,8),t0:n(y.t0,0,2e13),grad:n(y.grad,0,2e13),last:n(y.last,0,2e13),n:n(y.n,0,9999)|0,dirty:n(y.dirty,0,1e12),jail:n(y.jail,0,2e13),caught:n(y.caught,0,2e13),heat:n(y.heat,0,100),legit:n(y.legit,0,1e12),desk:y.desk?1:0,hd:n(y.hd,0,1e8)|0}; }
 const carsClean=L=>Array.isArray(L)?L.filter(c=>Array.isArray(c)&&/^[a-z0-9_]{2,16}$/.test(c[0])).slice(-40).map(c=>[c[0],/^#[0-9a-f]{6}$/i.test(c[1])?c[1]:'#ffffff',String(c[2]||'').replace(/[<>&\\]/g,'').slice(0,60)]):undefined;   // your cars: [type, colour, name]
 // the swimming pool you built at each estate house: house -> style (src/lux.js)
 function poolClean(o){ const r={}; if(o&&typeof o==='object'&&!Array.isArray(o)) for(const [k,v] of Object.entries(o)) if(EST.byId[k]&&Number.isInteger(v)&&v>=0&&v<POOL_KINDS.length) r[k]=v; return r; }
 // when each floor of your houses was last clean (seconds; src/tidy.js)
 function hcClean(o){ const r={}; if(o&&typeof o==='object'&&!Array.isArray(o)) for(const [k,v] of Object.entries(o).slice(0,160)) if(/^(flat|face|est:[A-Z]\d{2}(:f[1-3])?|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5})$/.test(k)&&Number.isInteger(v)&&v>0) r[k]=v; return r; }
-function lifeClean(d){ if(!d||typeof d!=='object') return null; const own=Array.isArray(d.own)?d.own.filter(k=>typeof k==='string'&&/^[a-z_]{2,12}$/.test(k)):[]; if(!own.includes('rags')) own.unshift('rags');
+function lifeClean(d){ if(!d||typeof d!=='object') return null; if(Object.hasOwn(JOB_OLD,d.job)){ JOB_MOVED=d.job; d={...d,job:JOB_OLD[d.job],...(d.job==='water'?{tk:0,tkn:0}:{})}; } const own=Array.isArray(d.own)?d.own.filter(k=>typeof k==='string'&&/^[a-z_]{2,12}$/.test(k)):[]; if(!own.includes('rags')) own.unshift('rags');
   const est=Array.isArray(d.est)?[...new Set(d.est.filter(k=>typeof k==='string'&&!!EST.byId[k]))]:[], estAll=Array.isArray(d.estAll)?[...new Set(d.estAll.filter(k=>EST.list.some(E=>E.id===k)))]:[];   // estate houses (ids like A07) and whole estates you own
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
   const {deco,store,boxes,paint,tok,tokb,words,bath,resto}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; for(const k of MEN_OLD) if(hair[k]){ if(!hair.p_chidi) hair.p_chidi=hair[k]; delete hair[k]; } const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
@@ -8676,7 +8678,7 @@ function updateJob(dt){ if(!JOB.state) return; if(JOB.ring&&JOB.ring.visible){ J
   if(JOB.state==='pick'){ const k=JOB.pick; if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ JOB.state='drop'; JOB.t=0; jobRing(JOB.drop.x,JOB.drop.z,0x3fc27a,'DROP OFF'); jobRoute();
       toast(`You collected ${JOB.what}. Take am reach ${JOB.drop.name} in ${fmtClock(JOB.limit)}!`,3); } }
   else if(JOB.state==='drop'){ JOB.t+=dt; const k=JOB.drop;
-    if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ const late=JOB.t>JOB.limit, pay=Math.round((late?JOB.pay*.3:JOB.pay)*jobMul('dispatch')/50)*50; addCash(pay,LIFE.job==='dispatch'?'dispatch':''); JOBEV('delivery');
+    if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ const late=JOB.t>JOB.limit, pay=Math.round((late?JOB.pay*.3:JOB.pay)*jobMul('okada')/50)*50; addCash(pay,LIFE.job==='okada'?'dispatch':''); JOBEV('delivery');
       endJob(late?`Late! The customer vex. Na only ${naira(pay)} dem pay you.`:`Delivered! ${JOB.who} paid you ${naira(pay)}. "Correct person!"`,3.4); return; } }
   }
 const fmtClock=s=>{ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -14192,7 +14194,7 @@ function leaveJail(){ JAIL.left=0; const ef=JAIL.efcc; JAIL.efcc=false; jailSave
 
 /* ================= your hustle: the job you picked =================
    After man or woman, who you are and your skin, you pick a hustle. Every job is open to everybody, but everybody starts
-   from nothing: the street jobs pay from the first day (okada, dispatch, pure water, the farm), the others need money or
+   from nothing: the street jobs pay from the first day (the rider, the farm), the others need money or
    friends first (the park union, the police, a business). Each has three tasks, shown on the screen and in My Job on
    your phone; the very first time you play you start where your job is. Men sleep in a tent under the bridge; women
    start in a rented room (the first week paid), then rent every 7 days of play (see the landlord's notice above). */
@@ -14204,17 +14206,29 @@ const offDuty=()=>POLICE&&POLICE.duty&&POLICE.duty()?null:policeDesk();
 // the nearest shop you can buy
 const bizFree=()=>{ try{ const b=nearestOf(Object.values(BIZ.sites()).filter(b=>!b.mine&&!(b.pub&&b.pub.o)),player.x,player.z); return b?{x:b.x,z:b.z,name:'A shop you can buy'}:null; }catch(e){ return null; } };
 const ownBiz=()=>{ try{ return !!(BIZ&&BIZ.sites&&Object.values(BIZ.sites()).some(b=>b.mine)); }catch(e){ return false; } };
+// the restaurant owner: the food places on the map (src/business.js), yours, the free ones, and the big restaurant at Eko Food Plaza
+const foodAll=()=>{ try{ return ON&&ON.signedIn?Object.values(BIZ.sites()).filter(b=>/^(mama|canteen|buka)$/.test(b.kind)&&b.pub):[]; }catch(e){ return []; } };
+const foodMine=()=>foodAll().filter(b=>b.mine), foodFree=big=>foodAll().filter(b=>!b.pub.o&&(!big||b.kind==='buka')), foodGo=(b,w)=>b?{x:b.x,z:b.z,name:w||{mama:'Mama Put',canteen:'Canteen',buka:'Buka'}[b.kind]}:null;
+const foodBig=()=>!!LIFE.resto||foodMine().some(b=>b.kind==='buka'), foodFull=()=>foodAll().length>0&&!foodFree(true).length;
+const FOOD_FULL='Play online to see the food places. If every one has an owner, ask for work in Services on your phone.';
+function foodWork(){ return foodGo(nearestOf(foodFree(),player.x,player.z)); }
+function foodBuy(big){ const L=foodFree(big), c=b=>({mama:1,canteen:3,buka:5}[b.kind]), m=Math.min(...L.map(c)); return foodGo(nearestOf(L.filter(b=>c(b)===m),player.x,player.z)); }
+function foodSpot(){ const L=foodMine(); return foodGo(L.find(b=>b.kind==='buka')||L[0],'Your food place'); }
+// what the server says about a shift: points, the first tasks, the raise of your rank, and how many shifts are left today
+function shiftDone(m){ if(m.ok>0){ JOBEV('food_plate',m.ok); JOBEV(m.own===1?'food_own':'food_shift'); }
+  HUS.shl=m.own===2?HUS.shl:{d:new Date().toDateString(),n:m.left|0}; const up=m.own===0?Math.round(m.got*(jobMul('resto')-1)/50)*50:0; if(up>0){ addCash(up); cashHUD(); toast(`+${naira(up)} extra for a ${jobTitle('resto').toLowerCase()}.`,3); } }
+const noShift=()=>!!HUS.shl&&HUS.shl.n<=0&&HUS.shl.d===new Date().toDateString();
 const JOBS=[
-  {id:'okada',n:'Okada / keke rider',e:'🏍️',now:1,d:'Carry passengers on your okada or keke. People by the road wave you down; stop by them.',
+  {id:'okada',n:'Rider: okada and dispatch',e:'🏍️',now:1,d:'Carry passengers on your okada or keke, and take packages across Lagos from Deliveries on your phone. Do the one you like: both pay you and both make you rise.',
     start:()=>myCar.lost?null:({x:myCar.x+1.4,z:myCar.z+.6,ry:myCar.h}),
     steps:[{get t(){ return myCar.lost?'Get an okada or keke':myCar.type==='keke'?'Drive your keke':'Ride your okada'; },ok:()=>mode==='drive'&&drive.v===myCar,go:()=>starterSpot()},
-      {t:'Carry 3 passengers',ev:'fare',n:3},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
-  {id:'dispatch',n:'Dispatch rider',e:'📦',now:1,d:'Take jobs in Deliveries on your phone and carry packages across Lagos.',
-    steps:[{t:'Take a job: Deliveries on your phone',ok:()=>!!JOB.state},{t:'Finish 3 deliveries',ev:'delivery',n:3},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
-  {id:'water',n:'Pure water hawker',e:'💧',now:1,d:'Buy a bag of pure water at a kiosk (₦1,500) and sell the sachets to people on the street (₦500 each).',
-    start:()=>{ const h=homeXZ(), k=KIOSK_NEAR(h.x,h.z); if(!k) return null; const f=kioskFront(k); return {x:f.x,z:f.z,ry:Math.atan2(k.x-f.x,k.z-f.z)}; },
-    steps:[{t:'Buy a bag of pure water (₦1,500)',ev:'water_bag',n:1,go:()=>{ const k=KIOSK_NEAR(player.x,player.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }},
-      {t:'Sell 20 sachets (₦500 each)',ev:'sachet',n:20},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
+      {t:'Carry 3 passengers (a delivery counts as 2)',ev:'ride',n:3},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
+  {id:'resto',n:'Restaurant owner',e:'🍲',now:0,d:'Start by serving food for a wage. Save, buy your own small food place, cook and sell, get a bigger one, then hire people to work for you.',
+    steps:[{t:'Serve customers: one shift at a food place',ev:'food_shift',n:1,go:foodWork,how:FOOD_FULL},
+      {t:'Buy your own small food place (₦100,000)',save:100000,ok:()=>foodMine().length>0,go:()=>CASH.n>=100000?foodBuy():foodWork(),how:FOOD_FULL},
+      {t:'Cook food and serve at your own place',ev:'food_own',n:1,go:foodSpot},
+      {t:'Get a bigger place: a buka (₦500,000)',save:500000,ok:()=>foodBig()||foodFull(),go:()=>CASH.n>=500000?foodBuy(true):foodSpot()},
+      {t:'Hire somebody to work for you',ok:()=>foodMine().some(b=>b.mine.cook>0),go:foodSpot}]},
   {id:'farmer',n:'Farmer',e:'🌽',now:1,d:'Collect your free farm at the Farm Settlement by the lagoon: plant, water, harvest, then sell.',
     start:()=>FARM&&FARM.pos?{...FARM.pos(),ry:0}:null,
     steps:[{t:'Collect your free farm from the farm officer',ok:()=>!!(FARM&&FARM.claimed()),go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Farm Settlement'}:null},
@@ -14246,11 +14260,11 @@ function policeDesk(){ const f=mode==='drive'&&drive.v?drive.v:player, L=[{x:STA
    boys bring you settlement every game day, and people see the crown over your name. The police use the force's own ranks
    (arrests). The top-ranked player of a hustle near you is the oga of the area (MY HUSTLE shows who). */
 const JOB_PTS=[0,15,60,160,400];
-const JOB_RANK={banker:[...BKX.POSTS.map(q=>q[0]),...BKX.CBN_POSTS.map(q=>'CBN '+q[0])],okada:['New okada boy','Okada rider','Senior rider','Okada oga','Okada fleet oga'],dispatch:['Errand boy','Dispatch rider','Express rider','Dispatch oga','Logistics boss'],
-  water:['Pure water seller','Hawker','Water distributor','Water oga','Pure water factory'],farmer:['Small farmer','Farmer','Big farmer','Farm oga','Agric boss'],
+const JOB_RANK={banker:[...BKX.POSTS.map(q=>q[0]),...BKX.CBN_POSTS.map(q=>'CBN '+q[0])],okada:['New rider','Rider','Senior rider','Rider oga','Fleet oga'],
+  resto:['Kitchen helper','Cook','Head chef','Restaurant oga','Food chain boss'],farmer:['Small farmer','Farmer','Big farmer','Farm oga','Agric boss'],
   agbero:['Agbero','Ticket collector','Loader boss','Union secretary','Union elder'],police:['Constable','Corporal','Sergeant','Inspector','DPO'],boss:['Petty trader','Business owner','Big oga','Chairman','Odogwu'],seller:['New face','Street plug','The connect','Big connect','The ghost']};
-const JOB_HOW={banker:'shifts at your desk',okada:'passengers you drop',dispatch:'deliveries',water:'sachets sold',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs',seller:'bags delivered'};
-const JOB_EVP={fare:['okada',1],delivery:['dispatch',2],sachet:['water',.2],farm_harvest:['farmer',1],farm_sell:['farmer',2],ticket:['agbero',1],gold_sale:['seller',1]};
+const JOB_HOW={banker:'shifts at your desk',okada:'passengers and deliveries',resto:'customers you serve, and time your place runs',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs',seller:'bags delivered'};
+const JOB_EVP={fare:['okada',1],delivery:['okada',2],food_plate:['resto',.5],farm_harvest:['farmer',1],farm_sell:['farmer',2],ticket:['agbero',1],gold_sale:['seller',1]};
 const JOB_PAY=[1,1.05,1.1,1.2,1.3], OGA_PAY=[0,0,0,30000,80000];
 const jobPts=id=>(LIFE.jp&&LIFE.jp[id])||0;
 function jobRank(id=LIFE.job){ if(id==='police'){ const r=policeRank(); return r>=0?r:0; } const p=jobPts(id); let r=0; while(r<JOB_PTS.length-1&&p>=JOB_PTS[r+1]) r++; return r; }
@@ -14270,7 +14284,7 @@ function ogaHere(){ if(!LIFE.job||LIFE.job==='banker') return null; const mine=j
   return best||{n:'',r:mine,me:true}; }
 const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(j==='banker') return BKJ.J?BKJ.J.label(rr):''; if(rr===6) return MEGAB?MEGAB.label(j.slice(2)):''; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
 // ---- the workplaces (server/src/work.js): the staff, the one boss each, how the seat goes round, who may sack who
-const BOSS_T={okada:'Okada Chairman',dispatch:'Head of Dispatch',water:'Water Factory MD',farmer:'Farm Director',cleaning:'Cleaning Company MD',police:'Commissioner',fashion:'Fashion House CEO',catering:'Hotel General Manager',interior:'Design Studio CEO',computer:'Chief Tech Officer',business:'Managing Director',law:'Head of Chambers',medicine:'Chief Medical Director'};
+const BOSS_T={okada:'Riders Chairman',resto:'Food Chain CEO',farmer:'Farm Director',cleaning:'Cleaning Company MD',police:'Commissioner',fashion:'Fashion House CEO',catering:'Hotel General Manager',interior:'Design Studio CEO',computer:'Chief Tech Officer',business:'Managing Director',law:'Head of Chambers',medicine:'Chief Medical Director'};
 const WKR={me:null,ls:{},asked:{}}, SACK_WHY={late:'Always late',lazy:'Not working',rude:'Rude to customers',money:'Money is missing'}, POL_R=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'];
 const wkSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'wk',...o}); };
 const wkRanks=P=>P.id==='police'?POL_R:P.r||JOB_RANK[P.id]||[];
@@ -14309,9 +14323,8 @@ const stepOf=()=>{ const J=myJob(); if(!J) return null; return LIFE.tk<J.steps.l
 // ---- every day has work. Once your first tasks are done, your hustle sets today's target (the line at the top, the arrow
 // pointing where the work is; harder as you rise). Done: a bonus, and the line shows the next big thing in your life. A new
 // day, a new target. Your oga texts you in the morning, and again if you never start by noon.
-const DAY_WORK={banker:()=>({t:'Today: work your 4 shifts at the bank',ok:()=>bkrIn()&&BKJ.J.left()<=0,go:()=>BKJ.J.place()}),okada:r=>({t:`Today: carry ${4+2*r} passengers`,ev:'fare',n:4+2*r}),
-  dispatch:r=>({t:`Today: finish ${2+r} deliveries`,ev:'delivery',n:2+r}),
-  water:r=>({t:`Today: sell ${15+5*r} sachets of pure water`,ev:'sachet',n:15+5*r}),
+const DAY_WORK={banker:()=>({t:'Today: work your 4 shifts at the bank',ok:()=>bkrIn()&&BKJ.J.left()<=0,go:()=>BKJ.J.place()}),okada:r=>({t:`Today: carry ${4+2*r} passengers (a delivery counts as 2)`,ev:'ride',n:4+2*r}),
+  resto:()=>foodMine().length?{t:'Today: run your food place for 15 minutes',ok:()=>HUS.fd>=900,go:foodSpot}:{t:'Today: serve customers, one shift',ev:'food_shift',n:1,go:foodWork},
   farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null}),
   agbero:r=>({t:`Today: collect ${4+r} tickets from danfos`,ev:'ticket',n:4+r,go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null}),
   police:()=>({t:'Today: patrol on duty for 10 minutes',ok:()=>HUS.dd>=600,go:()=>POLICE&&POLICE.duty&&POLICE.duty()?null:policeDesk()}),
@@ -14320,7 +14333,7 @@ function bizSpot(){ try{ const b=Object.values(BIZ.sites()).find(b=>b.mine); ret
 // the week: Monday to Friday you must work; Saturday and Sunday are yours
 const WEEKDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], weekDay=(d=gameDay())=>WEEKDAYS[((d%7)+7)%7], weekend=(d=gameDay())=>(d%7)>=5;
 function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null;   // (a bank day is a real day, kept by the server; the game's own week does not count)
-  if(LIFE.dy!==d){ const was=LIFE.dy; if(was&&!weekend(was)&&LIFE.dd!==was) absent(J,was); LIFE.dy=d; LIFE.tkn=0; LIFE.dd=0; HUS.dd=HUS.bd=0; HUS.nag=0; lifeSave(); }
+  if(LIFE.dy!==d){ const was=LIFE.dy; if(was&&!weekend(was)&&LIFE.dd!==was) absent(J,was); LIFE.dy=d; LIFE.tkn=0; LIFE.dd=0; HUS.dd=HUS.bd=HUS.fd=0; HUS.nag=0; lifeSave(); }
   if(LIFE.dd===d||weekend(d)) return null; return {...DAY_WORK[J.id](jobRank(J.id)),day:true}; }
 // you played a work day and never did the work: a query from your oga, pay cut the next day, and the second time in a row
 // you drop a rank (an oga loses the crown). Days you never opened the game don't count.
@@ -14447,7 +14460,7 @@ function lifeGoal(){ const h=homeNow(), r=RENT_OPTS[0][1];
   const J=myJob(), rk=J?jobRank(J.id):0, nx=J&&J.id!=='police'&&rk<JOB_PTS.length-1?JOB_PTS[rk+1]:null, wk=weekend()?`${weekDay()} 😎 no work`:'Work done for today ✅';
   if(nx!=null) return {t:`${wk} · next rank ${jobTitle(J.id,rk+1)} at ${nx} points (${Math.floor(jobPts(J.id))} now)`,go:null};
   return {t:`${wk} · you don make am. Chill, find love 💕, buy a motor`,go:null}; }
-function JOBEV(k,n=1){ const P=JOB_EVP[k]; if(P) jobPoint(P[0],P[1]*(n|0||1)); const S=stepOf(); if(!S||S.ev!==k) return; LIFE.tkn=Math.min(1e5,(LIFE.tkn|0)+(n|0||1)); hustleCheck(); }
+function JOBEV(k,n=1){ const P=JOB_EVP[k]; if(P) jobPoint(P[0],P[1]*(n|0||1)); const S=stepOf(); if(S&&S.ev==='ride'&&(k==='fare'||k==='delivery')){ if(k==='delivery') n=2*(n|0||1); k='ride'; } if(!S||S.ev!==k) return; LIFE.tkn=Math.min(1e5,(LIFE.tkn|0)+(n|0||1)); hustleCheck(); }
 function hustleCheck(){ const J=myJob(), S=stepOf(); if(!J||!S) return; const done=S.ok?S.ok():(LIFE.tkn|0)>=S.n; if(!done) return;
   if(S.day){ const b=DAY_BONUS(jobRank(J.id)); LIFE.dd=gameDay(); LIFE.tkn=0; LIFE.miss=0; addCash(b); cashHUD(); credAdd('daywork',60,true); lifeSave(true);
     bigMsg('WORK DONE ✅','rankup',`Bonus ${naira(b)}`); toast(`✅ Today's work done! Bonus ${naira(b)}. ${lifeGoal().t}`,6);
@@ -14459,14 +14472,12 @@ function hustleCheck(){ const J=myJob(), S=stepOf(); if(!J||!S) return; const do
 // show the way to where a task happens
 // where a task happens (the step's own place, or the usual place for that kind of work) and how to do it
 function stepPlace(S){ if(!S) return null; const g=S.go&&S.go(); if(g) return g; const f=mode==='drive'&&drive.v?drive.v:player;
-  if(S.ev==='fare'){ if(mode!=='drive') return starterSpot(); const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),f.x,f.z); return st&&{x:st.x,z:st.z,name:'Bus stop · people wait here'}; }
-  if(S.ev==='sachet'){ if(LIFE.hk>0) return null; const k=KIOSK_NEAR(f.x,f.z); return k&&{...kioskFront(k),name:'Kiosk · pure water'}; }
+  if(S.ev==='fare'||S.ev==='ride'){ if(mode!=='drive') return starterSpot(); const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),f.x,f.z); return st&&{x:st.x,z:st.z,name:'Bus stop · people wait here'}; }
   if(S.ev==='farm_harvest'||S.ev==='farm_sell') return FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null;
   if(S.ev==='ticket') return SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null;
   if(/okada|keke/i.test(S.t)&&!S.save) return starterSpot();
   return null; }
-const STEP_HOW={fare:'Ride along the road. People by the road wave you down: stop by them, they climb on, drop them where they say.',delivery:'Open Deliveries on your phone, take a job, pick the package and carry it to the address. Walk, okada or bus: any way you like.',
-  sachet:'Walk up to people on the street and press E to sell a sachet (₦500). When the bag finishes, buy another at a kiosk (₦1,500).',water_bag:'Walk to the kiosk and press E: a bag of 20 sachets is ₦300.',
+const STEP_HOW={ride:'Ride along the road and stop by people who wave, or take a package in Deliveries on your phone.',food_shift:'Go to a food place nobody owns and choose Work a shift. Give each customer the food they ask for.',food_own:'At your own place: cook a pot, then choose Work a shift yourself.',fare:'Ride along the road. People by the road wave you down: stop by them, they climb on, drop them where they say.',delivery:'Open Deliveries on your phone, take a job, pick the package and carry it to the address. Walk, okada or bus: any way you like.',
   farm_harvest:'At your farm: press E on a bed to plant seeds, water it, come back when it is ready and harvest.',gold_buy:'Farmers leave bags in hidden places in the bush. My Job on your phone shows who is selling. Go there and look in the hiding hole.',gold_sale:'Take an order in My Job on your phone, go to the client before the time finishes and hand over the bags.',
   farm_sell:'Sell at the market buyer by the farm gate, or wait for a pickup. The gate also buys.',
   ticket:'Stand at a bus stop or the park loading bays and stop the danfos: press E to collect the ticket money.'};
@@ -14476,11 +14487,11 @@ function hustleGo(S){ if(bikeStop()) return; if(mode==='interior'&&letFree(ROOM.
    {id, ic, tag, t, m: how far or how long, n/of: the bar, btn/act: what a tap does, pt: the button the hand shows}.
    {E} is the yellow button, [E] the key. ph: the phone asks (it is open, so say what comes after it). */
 const GP=(k,sel,say)=>({k,sel,say}), farTo=g=>{ const f=mode==='drive'&&drive.v?drive.v:player; return Math.hypot(g.x-f.x,g.z-f.z); }, farTxt=d=>d>=1000?(d/1000).toFixed(1)+' km':Math.max(5,Math.round(d/5)*5)+' m';
-const EKEY=()=>touchUI?'Tap {E}':'Press [E]', EPT=k=>GP(k,'#prompt',touchUI?'Tap here':'Press E'), GUNIT={fare:'passengers',delivery:'deliveries',sachet:'sachets',ticket:'tickets',gold_sale:'bags'};
+const EKEY=()=>touchUI?'Tap {E}':'Press [E]', EPT=k=>GP(k,'#prompt',touchUI?'Tap here':'Press E'), GUNIT={ride:'trips',food_shift:'shifts',fare:'passengers',delivery:'deliveries',sachet:'sachets',ticket:'tickets',gold_sale:'bags'};
 const wayWord=()=>mapView.dest?isWork(mapView.dest.place)?'Follow the green arrows':'Follow the red arrows':'Go';
 // (the button under the card only counts when it is the right one: Mama Put may stand beside your okada)
 const promptIs=re=>{ const t=$('#prompt').hidden?'':$('#promptTxt').textContent; return t&&re&&re.test(t)?t:''; };
-const GOAL_RE={ride:/okada/i,kiosk:/kiosk/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
+const GOAL_RE={ride:/okada/i,resto:/\beat\b|food|buka|mama|canteen/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
 function goalPlace(g,to,k='go',ph=false){ if(!g) return null; const d=farTo(g), pr=ph?'':promptIs(GOAL_RE[k]), set=mapView.dest&&Math.hypot(mapView.dest.x-g.x,mapView.dest.z-g.z)<25;
   if(d<8&&pr) return {t:`${EKEY()}: ${pr}`,pt:EPT(k)};
   if(d<8&&ph) return {t:k==='ride'?'Ride your okada':`Go ${to}`,m:farTxt(d)};
@@ -14499,8 +14510,6 @@ function goalDelivery(ph){ const open=()=>{ if(!PHONE.open) openPhone(); if(PHON
   if(mode==='drive'&&!drive.ride) return {t:`Stop and come down, then open your phone`};
   if(PHONE.open){ const a=PH&&PH.app(); return a==='work'?{t:'Choose one job',pt:GP('take','#phBody .ph-row','Choose a job')}:{t:'Tap OPEN DELIVERIES',pt:a==='hustle'?GP('mjgo','.mj-go .gb','Tap here'):a?null:GP('dlv','.iph-home .nw .gb','Tap here')}; }
   return {t:'Open your phone for a job',btn:'OPEN',act:open,pt:GP('phone','#phoneBtn',touchUI?'Tap your phone':'Click, or press P')}; }
-function goalSachet(ph){ if(!(LIFE.hk>0)){ const k=KIOSK_NEAR(player.x,player.z); return k?goalPlace({...kioskFront(k),name:'Kiosk · pure water'},'to the kiosk and buy water','kiosk',ph):null; }
-  if(mode==='drive') return {t:'Come down and sell to people'}; const pr=$('#prompt').hidden?'':$('#promptTxt').textContent; return /sell|water/i.test(pr)?{t:`${EKEY()} to sell`,pt:EPT('sell')}:{t:'Walk up to anybody on the street',m:`${LIFE.hk} left`}; }
 function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode==='enter') return null; const J=myJob(), inn=mode==='interior', f=mode==='drive'&&drive.v?drive.v:player;
   if(!J) return inn?null:{id:'pick',ic:'flag',tag:'Start here',t:'Choose your work',btn:'CHOOSE',act:()=>{ closePhone(); hustleOpen(false); },pt:GP('pick','#task .go','Tap here'),stay:30};
   if(inn&&HUS.out) return {id:'outdoor',ic:'door',tag:'You are in your first home',t:'Go out through the door',quiet:true,calm:true};
@@ -14517,12 +14526,12 @@ function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode===
   const S=stepOf(); if(!S){ const h=homeNow(), r=RENT_OPTS[0][1], G=lifeGoal(), g=!inn&&G.go&&G.go(), low=spLow(), need=low?r:h==='room'?FLAT_PRICE:0, wt=weekend()&&J.id!=='banker'?`${weekDay()}: no work`:'Work is done for today';
     if(!need) return {id:'free',ic:'flag',tag:wt,t:'Enjoy your money. More work tomorrow',quiet:true};
     return {id:'life_'+h,ic:'home',tag:wt,t:CASH.n>=need?low?`Rent a room, ${naira(r)} a day`:`Buy your own flat, ${naira(need)}`:`Save for ${low?'a room':'your own flat'}`,n:Math.min(CASH.n,need),of:need,m:CASH.n>=need?'':`${nairaShort(CASH.n)} of ${nairaShort(need)}`,quiet:true,calm:true,...(g?{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name,x:g.x,z:g.z})}:{})}; }
-  const n=S.save?Math.min(CASH.n,S.save):S.n?Math.min(LIFE.tkn|0,S.n):0, of=S.save||S.n||0, B={id:`w_${J.id}_${S.day?'day':LIFE.tk}`,ic:PIN.iconFor(S.ev==='delivery'||J.id==='dispatch'?'package':S.ev==='sachet'||J.id==='water'?'water':J.id==='okada'?'okada':J.id==='farmer'?'farm':J.id==='police'?'officer':S.t),n,of,
-    tag:S.save?`Save ${nairaShort(S.save)}`:S.n>1?`${n} of ${S.n} ${GUNIT[S.ev]||''}`:S.day?`${J.n} · today`:`${J.n} · first tasks`,...(S.save?{m0:nairaShort(CASH.n)}:{})};
+  const n=S.save?Math.min(CASH.n,S.save):S.n?Math.min(LIFE.tkn|0,S.n):0, of=S.save||S.n||0, B={id:`w_${J.id}_${S.day?'day':LIFE.tk}`,ic:PIN.iconFor(S.ev==='delivery'?'package':J.id==='resto'?'food':J.id==='okada'?'okada':J.id==='farmer'?'farm':J.id==='police'?'officer':S.t),n,of,
+    tag:S.save&&!(S.go&&CASH.n>=S.save)?`Save ${nairaShort(S.save)}`:S.n>1?`${n} of ${S.n} ${GUNIT[S.ev]||''}`:S.day?`${J.n} · today`:`${J.n} · first tasks`,...(S.save?{m0:nairaShort(CASH.n)}:{})};
   if(inn&&!ph) return {...B,t:'Your work is outside',quiet:true,calm:true};
-  const by=J.id==='water'?'sachet':S.ev||(S.save?{okada:'fare',water:'sachet'}[J.id]||'delivery':J.id==='dispatch'?'delivery':J.id==='okada'?'fare':J.id==='water'?'sachet':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
-  let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):by==='sachet'?goalSachet(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
-  if(!L){ const g=stepPlace(S), nm={farmer:'to your farm',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
+  const by=J.id==='resto'?S.save&&noShift()&&CASH.n<S.save?'delivery':'':S.ev==='ride'?'fare':S.ev||(S.save?{okada:'fare'}[J.id]||'delivery':J.id==='okada'?'fare':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
+  let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
+  if(!L){ const g=stepPlace(S), nm={farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
   const o={...B,...L}; if(!o.m&&B.m0) o.m=B.m0; if(ph&&!o.btn) o.btn='SHOW ME'; return o; }
 // a tap on the card, or the big button in My Job: do it, or show it
 function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act(); else { const S=stepOf(), h=S&&stepPlace(S); if(h&&mode!=='interior'&&!mapView.dest) mapView.setDest(h.x,h.z,{name:h.name||S.t,x:h.x,z:h.z,work:true}); }
@@ -14531,17 +14540,17 @@ function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act()
 function dayTexts(){ if(LIFE.job==='banker') return; const J=myJob(), S=stepOf(), d=gameDay(), h=ENV.hour; if(J&&PH&&weekend()&&HUS.morn!==d&&h>=6&&h<12&&LIFE.tk>=J.steps.length){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`${weekDay()}: no work today. Rest, chop well, go see your babe. Monday we go again.`}); }
   if(!J||!S||!S.day||!PH) return;
   if(HUS.morn!==d&&h>=6&&h<12){ HUS.morn=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:`Good morning, ${weekDay()}! ${S.t}. Bonus ${naira(DAY_BONUS(jobRank(J.id)))} when you finish. Skip it and your oga go query you.`,nb:1}); }
-  if(!HUS.nag&&h>=12&&h<20&&!(LIFE.tkn>0)&&!(S.ok&&(HUS.dd>0||HUS.bd>0))){ HUS.nag=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:mpick(['Where you dey? Work dey wait o. No money for sleeping.','Afternoon don reach and you never start? Oya move!','Lagos no dey wait for anybody. Go hustle!']),nb:1}); } }
-function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.duty+=dt; if(ownBiz()){ HUS.biz+=dt; HUS.bp=(HUS.bp||0)+dt; if(HUS.bp>=60){ HUS.bp=0; jobPoint('boss',1); } }
+  if(!HUS.nag&&h>=12&&h<20&&!(LIFE.tkn>0)&&!(S.ok&&(HUS.dd>0||HUS.bd>0||HUS.fd>0))){ HUS.nag=d; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:J.e,x:mpick(['Where you dey? Work dey wait o. No money for sleeping.','Afternoon don reach and you never start? Oya move!','Lagos no dey wait for anybody. Go hustle!']),nb:1}); } }
+function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.duty+=dt; if(JOB_MOVED&&PH&&!HUS.open){ const w=JOB_MOVED; JOB_MOVED=''; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:w==='water'?'🍲':'🏍️',x:w==='water'?'Pure water is no longer a work. You are a restaurant owner now, and you keep your points: serve food, save, buy your own place. You can still sell the sachets you have.':'Dispatch and okada are one work now. You are a rider: carry people or packages, both count. Your points are joined.'}); } if(ownBiz()){ HUS.biz+=dt; HUS.bp=(HUS.bp||0)+dt; if(HUS.bp>=60){ HUS.bp=0; jobPoint('boss',1); } }
+  if(LIFE.job==='resto'&&(HUS.ft=(HUS.ft||0)+dt)>=1){ const s=HUS.ft; HUS.ft=0; if(LIFE.resto||foodMine().some(b=>b.pub.open)){ HUS.fd=(HUS.fd||0)+s; HUS.fp=(HUS.fp||0)+s; if(HUS.fp>=60){ HUS.fp=0; jobPoint('resto',1); } } }
   if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.dd=(HUS.dd||0)+dt; if(ownBiz()) HUS.bd=(HUS.bd||0)+dt;
   if((HUS.t-=dt)>0) return; HUS.t=.5; hustleCheck(); ogaTick(); dayTexts(); }
 // ---- choosing: the cards, then the story
 // what each hustle pays, what you need and how hard it is (the numbers are the game's own: fares, sachets, the park's ticket, the police reward)
 const HUS_INFO={
   banker:{pay:'₦400,000 a day, up to ₦5 billion a day',need:'Nothing. Your desk is free · play online',hard:2,tag:'NEW · 23 POSTS TO CLIMB'},
-  okada:{pay:'₦3,000 to ₦30,000 a passenger',need:'Nothing. Your okada dey ready',hard:1},
-  dispatch:{pay:'From ₦30,000 a package. Far trips pay more',need:'Nothing. Just your phone',hard:1},
-  water:{pay:'₦8,500 profit on every bag',need:'₦1,500 for the first bag',hard:1},
+  okada:{pay:'₦3,000 to ₦30,000 a passenger, from ₦30,000 a package',need:'Nothing. Your okada dey ready',hard:1},
+  resto:{pay:'A wage first. Then every plate is yours',need:'Nothing to start. ₦100,000 to buy your first place · play online',hard:2,tag:'NEW · START SMALL'},
   farmer:{pay:'₦15,000 to ₦47,000 a harvest',need:'Nothing. The farm is free',hard:2},
   agbero:{pay:'Half of every danfo ticket',need:'₦50,000 union dues · play online',hard:2,tag:'PAY UNION FIRST'},
   police:{pay:'Up to ₦250,000 for one arrest',need:'No stars on you · play online',hard:3,tag:'PLAY ONLINE'},
@@ -14592,19 +14601,20 @@ function startFresh(J){ if(LIFE.sp!=null){ LIFE_SYNC.intro=1; return; }   // (a 
     fadeSwap(()=>{ player.x=p.x; player.z=p.z; player.y=groundY(p.x,p.z); player.yaw=p.ry||0; camState.yaw=player.yaw; rig.root.position.set(player.x,player.y,player.z); }); }
   LIFE_SYNC.intro=1; }
 // My Job on your phone: what to do now with one big button, how the work goes in three pictures, your tasks, your rank
-const JOB_STEPS={banker:[['phone','Pick a bank in Bank Job'],['door','Sit at your own desk'],['cash','Get paid for every shift']],okada:[['key','Ride your okada'],['person','Stop beside people who wave'],['cash','Drop them and get paid']],dispatch:[['phone','Take a job in Deliveries'],['box','Pick up the package'],['cash','Drop it and get paid']],
-  water:[['bag','Buy a bag at a kiosk'],['person','Walk up to people'],['cash','Sell each one for ₦500']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
+const JOB_STEPS={banker:[['phone','Pick a bank in Bank Job'],['door','Sit at your own desk'],['cash','Get paid for every shift']],okada:[['key','Ride your okada'],['person','Carry people who wave, or packages'],['cash','Drop them and get paid']],
+  resto:[['person','Serve food for a wage'],['door','Buy your own small place'],['cash','Grow it and hire workers']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
   agbero:[['bus','Join the park union'],['walk','Stop the danfos'],['cash','Collect the ticket money']],police:[['shield','Join at a police desk'],['walk','Patrol the streets'],['cash','Arrest wanted people']],
   boss:[['cash','Save your money'],['door','Buy a buka or a shop'],['person','Customers pay you']],seller:[['bag','Buy the side bag'],['leaf','Take from a farmer'],['cash','Deliver to clients']]};
 // the side hustle beside your work: a shift behind the counter of a food joint (your own, or one nobody owns)
 function sideRows(){ try{ if(!(ON&&ON.signedIn)) return []; const L=Object.values(BIZ.sites()).filter(b=>/^(buka|mama|canteen)$/.test(b.kind)&&b.pub), mine=L.find(b=>b.mine), free=nearestOf(L.filter(b=>!b.pub.o),player.x,player.z), b=mine||free; if(!b) return [];
-  return [{name:mine?`Side hustle: ${mine.pub.n}`:'Side hustle: sell food at a joint',sub:mine?'Work a shift at your own place, collect your till':'Serve 10 customers for a wage and tips, or buy the place. 4 shifts a day',btn:'GO',act:()=>{ closePhone(); const n=mine?mine.pub.n:{buka:'Buka',mama:'Mama Put',canteen:'Canteen'}[b.kind]; mapView.setDest(b.x,b.z,{name:n,x:b.x,z:b.z}); toast(`Follow the red line to ${n}.`,2.6); }}]; }catch(e){ return []; } }
-function hustleApp(){ const J=myJob(), pick={name:J?'Change your work':'Choose your work',sub:J?'Your tasks start again':'Okada, delivery, pure water, farm and more',btn:J?'CHANGE':'CHOOSE',act:()=>{ closePhone(); hustleOpen(false); }};
+  return [{h:LIFE.job==='resto'?'Your food work':'Side hustle',rows:[{name:mine?mine.pub.n:'Serve food at a joint',sub:mine?'Work a shift at your own place, collect your till':'Serve 10 customers for a wage and tips, or buy the place. 4 shifts a day',btn:'GO',act:()=>{ closePhone(); const n=mine?mine.pub.n:{buka:'Buka',mama:'Mama Put',canteen:'Canteen'}[b.kind]; mapView.setDest(b.x,b.z,{name:n,x:b.x,z:b.z}); toast(`Follow the red line to ${n}.`,2.6); }}]}]; }catch(e){ return []; } }
+function hustleApp(){ const J=myJob(), pick={name:J?'Change your work':'Choose your work',sub:J?'Your tasks start again':'Rider, restaurant, farm, bank and more',btn:J?'CHANGE':'CHOOSE',act:()=>{ closePhone(); hustleOpen(false); }};
   if(!J) return {pick};
   const now=LIFE.tk, day=now>=J.steps.length, D=day?dayStep():null, r=jobRank(J.id), pol=J.id==='police', nx=!pol&&r<JOB_PTS.length-1?JOB_PTS[r+1]:null, og=ogaHere(), pts=Math.floor(jobPts(J.id));
   const tasks=day?[]:J.steps.map((S,i)=>({t:S.t,done:i<now,now:i===now,sub:i===now&&(S.n>1||S.save)?S.save?`${naira(Math.min(CASH.n,S.save))} of ${naira(S.save)}`:`${Math.min(LIFE.tkn|0,S.n)} of ${S.n}`:''}));
   const today=[...(J.id==='seller'&&GOLDS?GOLDS.rows():[]),...sideRows()], B=BOSS_T[J.id]&&WKR.me?WKR.me.places.find(q=>q.id===J.id)||{}:null;
   const rows=[...(og?[{name:og.me?r>=3?'You are the oga of this area':'No oga here yet':`Oga of this area: ${og.n}`,sub:og.me?r>=3?'Players of your work near you pay you settlement':'Rise and take the place':r>=3?'A bigger oga than you':`Takes ${r>=2?5:10}% of your pay near you`}]:[]),...(B?[{name:`Boss: ${B.b||'the seat is empty'}`,sub:'See the staff and the ranks',btn:'SEE',act:()=>setTimeout(()=>PH&&PH.openTo('ranks',J.id),70)}]:[])];
+  if(J.id==='resto'&&foodMine().length) rows.unshift({name:LIFE.resto?'Your big restaurant':'The next big step: your own restaurant',sub:LIFE.resto?'Eko Food Plaza · cook, open, hire a cook and a waiter':`Eko Food Plaza · ${naira(RESTOX.RESTO_PRICE)} · you have ${nairaShort(CASH.n)}`,btn:'GO',act:()=>{ closePhone(); mapView.setDest(RESTO_AT.door.x,RESTO_AT.door.z,{name:'Eko Food Plaza',x:RESTO_AT.door.x,z:RESTO_AT.door.z}); }});
   return {job:J.n,e:J.e,d:J.d,img:HUS_IMG(J.id,'_s'),how:JOB_STEPS[J.id].map(([k,t])=>({svg:PIN.iconSvg(k),t})),tasks,day,done:day&&!D,today,bonus:D&&J.id!=='banker'?naira(DAY_BONUS(r)):'',
     rank:J.id==='banker'?bkrRank():{n:jobTitle(J.id),pay:Math.round((JOB_PAY[r]-1)*100),next:nx!=null?jobTitle(J.id,r+1):'',pts,of:nx||0,from:nx!=null?JOB_PTS[r]:0,by:JOB_HOW[J.id],pol,set:OGA_PAY[r]?naira(OGA_PAY[r]):''},rows,pick}; }
 // coming back: where you are and what to do now
@@ -14623,7 +14633,6 @@ const nearestOf=(L,x,z)=>{ let b=null,bd=1e18; for(const q of L){ if(!q) continu
 function foodSpots(){ const L=[]; try{ if(BIZ&&BIZ.sites) for(const b of Object.values(BIZ.sites())) if(b&&b.kind==='buka') L.push({x:b.x,z:b.z,t:'Buka · chop here'}); }catch(e){} if(CANT) L.push({...CANT.at(0,3.2),t:'Mama Chichi canteen'});
   if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your house · cook'}); } return L; }
 function toiletSpots(){ const L=[]; for(const C of CAMPS) if(C.door) L.push({x:C.door.x,z:C.door.z,t:'Public toilet · ₦250'}); if(homeNow()!=='tent'){ const h=homeSpot(); L.push({x:h.x,z:h.z,t:'Your toilet'}); } return L; }
-const HAWK_OK=new Set(['walk','idle','spot','react']);
 function wayTarget(){ const T=wayTarget0(); if(!T||mode==='interior') return T; const f=mode==='drive'&&drive.v?drive.v:player, E0=estOf(f.x,f.z), E1=estOf(T.x,T.z);
   if(E0&&E0!==E1){ const W=estWay(E0,f.x,f.z); for(const w of W) if(Math.hypot(w[0]-f.x,w[1]-f.z)>7) return {x:w[0],z:w[1],y:3,t:'Estate gate · the way out'}; }   // one gate: lead there first
   if(E1&&E1!==E0){ const g=estWay(E1,T.x,T.z).pop(); if(Math.hypot(g[0]-f.x,g[1]-f.z)>9) return {x:g[0],z:g[1],y:3,t:E1.name+' · the gate'}; }
@@ -14639,11 +14648,8 @@ function wayTarget0(){ if(!started||busy||mode==='interior'||mode==='enter'||JAI
   if(mapView.dest){ const d=mapView.dest; return {x:d.x,z:d.z,y:3.2,t:(d.place&&d.place.name)||'Where you are going'}; }
   const S=stepOf(); if(!S){ if(!myJob()) return null; const G=lifeGoal(), g=G.go&&G.go(); return g?{x:g.x,z:g.z,y:3,t:g.name||G.t}:null; }
   const g=S.go&&S.go(); if(g) return {x:g.x,z:g.z,y:3,t:g.name||S.t};
-  if(S.ev==='fare'){ if(mode==='drive'&&drive.v){ for(const p of peds) if(p.fareHail===drive.v&&p.state==='react') return {x:p.x,z:p.z,y:2.6,t:'Passenger waving · stop by am'}; }
+  if(S.ev==='fare'||S.ev==='ride'){ if(mode==='drive'&&drive.v){ for(const p of peds) if(p.fareHail===drive.v&&p.state==='react') return {x:p.x,z:p.z,y:2.6,t:'Passenger waving · stop by am'}; }
     const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),x,z); if(st) return {x:st.x,z:st.z,y:3,t:'Bus stop · people wait here'}; }
-  if(S.ev==='sachet'&&LIFE.hk>0&&mode==='walk'){ let b=null, bd=35; for(const p of peds){ if(!HAWK_OK.has(p.state)||p.cop||p.carried||p.crook||HAWK.sold.has(p)) continue; const d=Math.hypot(p.x-x,p.z-z); if(d<bd){ bd=d; b=p; } }
-    if(b) return {x:b.x,z:b.z,y:2.5,t:'Sell pure water to this person',ped:b}; }
-  if(S.ev==='sachet'&&!(LIFE.hk>0)){ const k=KIOSK_NEAR(x,z); if(k){ const fr=kioskFront(k); return {x:fr.x,z:fr.z,y:3,t:'Kiosk · buy another bag'}; } }
   if(S.ev==='ticket'){ const L=SPOTS.filter(sp=>sp.type==='stop').map(sp=>({x:sp.x,z:sp.z,y:3,t:'Bus stop · stop the danfos for the ticket'})); if(SITES.park) L.push({x:SITES.park.cx,z:SITES.park.cz,y:4,t:'Mushin Motor Park · the loading bays'}); const q=nearestOf(L,x,z); if(q) return q; }   // agberos collect at the park and at every bus stop
   return null; }
 function wayMake(){ const g=PIN.pin('flag',0xF2B705,.85), ring=PIN.glow(0xF2B705,2.8); ring.position.y=.07;
@@ -15082,18 +15088,18 @@ function flexShow(src){ let e=$('#flexCard'); if(!e){ e=document.createElement('
     e.querySelector('.fshare').addEventListener('click',async()=>{ const u=e.querySelector('img').src; try{ const b=await (await fetch(u)).blob(), f=new File([b],'naija-streets-flex.jpg',{type:'image/jpeg'}); if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:'My Lagos',text:'Come hustle with me on naijastreet.app'}); else { const a=document.createElement('a'); a.href=u; a.download='naija-streets-flex.jpg'; a.click(); } }catch(err){} }); }
   e.querySelector('img').src=src; e.hidden=false; if(PH&&S_photos_add) S_photos_add(src); }
 const S_photos_add=src=>{ if(PH) PH.event('photo',{src}); };
-// ---- the pure water hawker: buy a bag (20 sachets) at any kiosk, sell to people on the street
+// ---- pure water (a small thing beside your work, no longer a work of its own): buy a bag (20 sachets) at any kiosk, sell to people on the street
 const HAWK={sold:new WeakSet(),t:0};
 const kioskAt=()=>{ if(mode!=='walk') return null; const k=KIOSK_NEAR(player.x,player.z); if(!k) return null; const lx=(player.x-k.x)*k.c+(player.z-k.z)*k.s, lz=-(player.x-k.x)*k.s+(player.z-k.z)*k.c;
   return Math.abs(lx)<k.hw+1.6&&Math.abs(lz)<k.hd+1.6?k:null; };
 function kioskBuy(){ if(LIFE.hk>=20){ toast('Your bag still full. Sell the ones wey you get first.',2.6); return; } if(CASH.n<1500){ toast('Kiosk: "A bag na ₦300. Go find money."',2.8); return; }
-  addCash(-1500); cashHUD(); LIFE.hk=Math.min(40,LIFE.hk+20); lifeSave(true); JOBEV('water_bag');
+  addCash(-1500); cashHUD(); LIFE.hk=Math.min(40,LIFE.hk+20); lifeSave(true);
   toast(`You buy one bag of pure water (20 sachets). Sell them to people for ₦500 each: walk up to them and press ${touchUI?'E':'E'}.`,4.5); }
 const HAWK_BAD=new Set(['off','down','dead','getup','takedown','arrest','fight','hurt','flee']);
 function hawkNear(){ if(mode!=='walk'||!(LIFE.hk>0)) return null; let best=null, bd=2.4; for(const p of peds){ if(HAWK_BAD.has(p.state)||p.cop||p.carried||p.robber||p.crook||HAWK.sold.has(p)) continue; const d=Math.hypot(p.x-player.x,p.z-player.z); if(d<bd){ bd=d; best=p; } } return best; }
 function hawkSell(){ const p=hawkNear(); if(!p) return false; HAWK.sold.add(p);
   if(smellyNo()){ toast(mpick(['"Comot! You dey smell. I no go buy anything from you."','"Ewo! Go baff first, then come sell."']),2.6); return true; }
-  if(MR()<.62){ LIFE.hk--; const pr=Math.round(500*jobMul('water')/5)*5; addCash(pr,LIFE.job==='water'?'water':''); cashHUD(); JOBEV('sachet'); if(LIFE.hk%5===0) lifeSave(); toast(mpick(['"Give me one pure water."','"Abeg, one sachet. E cold?"','"Pure water! Oya give me."','"Two minutes, make I find change… here."'])+` +${naira(pr)}`+(LIFE.hk?` · ${LIFE.hk} left`:' · your bag don finish!'),2.4); }
+  if(MR()<.62){ LIFE.hk--; const pr=500; addCash(pr,''); cashHUD(); if(LIFE.hk%5===0) lifeSave(); toast(mpick(['"Give me one pure water."','"Abeg, one sachet. E cold?"','"Pure water! Oya give me."','"Two minutes, make I find change… here."'])+` +${naira(pr)}`+(LIFE.hk?` · ${LIFE.hk} left`:' · your bag don finish!'),2.4); }
   else toast(mpick(['"I no need am, thank you."','"I don drink water now now."','"No change for my hand."','"Comot for road abeg."']),2.2);
   return true; }
 /* ================= main loop ================= */
@@ -15978,9 +15984,9 @@ try{ ON=createOnline({ THREE, scene, camera,
   smokes:(R,s,dt)=>shOther(R,s,dt), visit:m=>visitMsg(m), rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
+  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
   talk:TALKX, at:()=>player, nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, live:m=>{ if(LIVEX) LIVEX.on(m); }, dm:m=>{ if(m.t==='dmout'&&LIVEX) LIVEX.out(); if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
-  biz:m=>{ if(BIZ) BIZ.on(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
+  biz:m=>{ if(BIZ) BIZ.on(m); if(m.t==='bzdone') shiftDone(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });
 // the bukas players own (src/business.js): the model from Blender (tools/blender_buka.py) with the farm's photo detail
