@@ -21,6 +21,15 @@ test('each player falls in the right groups, and the counts agree with the lists
   assert.equal(c.players({ group: '__proto__', sort: 'constructor' }).n, 4);
 });
 test('counts are zero, not empty, when nobody has signed up', () => { for (const g of setup().c.groups()) assert.equal(g.n, 0); });
+test('men and women: counted from the character they chose, and the filter gives the same people', () => {
+  const { db, on, mk, c } = setup(); const a = mk('Ada', 0.5, 0), b = mk('Bola', 3, 2), d = mk('Dayo', 100, 40), e = mk('Efe', 90, 60), g = mk('Gozi', 1, 1); mk('Hauwa', 50, 1);
+  for (const [id, look] of [[a, '{"c":"p_ada","g":"f"}'], [b, '{"c":"p_dayo","g":"m"}'], [d, '{"c":"p_dayo","g":"m"}'], [e, 'not json'], [g, '{"c":"p_dayo","g":"x"}']]) db.setLook(id, look); on.push(a);
+  assert.deepEqual(c.sexes(), { all: { m: 2, f: 1, none: 3 }, online: { m: 0, f: 1, none: 0 }, week: { m: 1, f: 1, none: 2 }, new7: { m: 1, f: 1, none: 1 } });
+  assert.deepEqual(names(c.players({ sx: 'm' })), ['Bola', 'Dayo']); assert.deepEqual(names(c.players({ sx: 'f' })), ['Ada']); assert.deepEqual(names(c.players({ sx: 'none' })), ['Efe', 'Gozi', 'Hauwa']);
+  assert.deepEqual(names(c.players({ sx: 'm', group: 'active7', text: 'bo' })), ['Bola']); assert.equal(c.players({ sx: 'constructor' }).n, 6);
+  assert.deepEqual(c.everyone({ sx: 'f' }).map(u => [u.name, u.sx]), [['Ada', 'f']]); assert.deepEqual([a, b, e].map(c.sexOf), ['f', 'm', '']);
+  assert.deepEqual(setup().c.sexes().all, { m: 0, f: 0, none: 0 });
+});
 test('search: part of a name (with _), an email, a number; signs mean nothing special', () => {
   const { mk, c } = setup(); const a = mk('Tunde_1', 1, 1, 5, 'tunde@mail.test'); mk('Tundex1', 1, 1); mk('Bola', 1, 1);
   const f = text => names(c.players({ text }));
