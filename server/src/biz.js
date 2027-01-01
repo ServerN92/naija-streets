@@ -450,7 +450,7 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     const b = B.get(x.id), d = dayOf(C.user.id), mineIt = x.own; let bonus = 0;   // (as it was when the shift began: money that went in a till is never paid a second time)
     if (x.ok >= SHIFT.good && !d.paid && !x.hire) { d.paid = 1; bonus = K(b).R.bonus; }
     if (!mineIt && x.got + bonus > 0) ctx.give(C, x.got + bonus, 'shift ' + b.id); else if (bonus) ctx.give(C, bonus, 'shift ' + b.id);
-    if (x.ok > 0 && !x.hire && ctx.worked) ctx.worked(C, x.got + bonus);
+    if (x.ok > 0 && !x.hire && ctx.worked) ctx.worked(C, x.got + bonus, x.ok);
     flush(); ctx.send(C, { t: 'bzdone', id: b.id, ok: x.ok, of: SHIFT.n, got: x.got, bonus, own: x.hire ? 2 : mineIt ? 1 : 0, why, need: JOB_GOOD, left: Math.max(0, SHIFT.day - d.n) });
     if (x.hire && ctx.jobDone) ctx.jobDone(C.user.id, b.id, x.ok >= JOB_GOOD);
   }

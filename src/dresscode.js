@@ -1,4 +1,4 @@
-/* ================= THE DRESS CODE OF THE BANKS AND THE CENTRAL BANK =================
+/* ================= THE DRESS CODE OF THE BANKS, THE CENTRAL BANK AND THE SCHOOLS =================
    Every outfit has a smartness of 0 to 100. The higher the post, the smarter you must look. Loud and party clothes are fine
    clothes, but not for a bank. Security stops you at the door, says why, and lets you change on the spot into something you own
    or buy work clothes there (no street cred needed for work clothes). Nothing here is downloaded. */
@@ -23,13 +23,15 @@ const whyOf = (id, royal) => (royal ? (ROYAL[id] ? '' : 'p') : (O[id] || [30, 'p
 // the post in a bank (0 to 14) or the position in the Central Bank (0 to 7)
 export const needBank = p => (p == null ? NEED.visit : p >= 14 ? NEED.top : p >= 6 ? NEED.senior : NEED.junior);
 export const needCbn = r => (r == null ? NEED.cbnVisit : r >= 4 ? NEED.top : NEED.senior);
-export function guardSays(id, royal, need, f) {
+// a teacher, by the class (0 Nursery to 13 University): new clothes are needed on the way up
+export const needTeach = c => (c >= 10 ? NEED.top : c >= 4 ? NEED.senior : NEED.junior);
+export function guardSays(id, royal, need, f, place = 'bank') {
   const who = f ? 'Madam' : 'Oga', w = whyOf(id, royal);
   if (w === 'r') return `${who}, torn clothes no fit enter here. Go and change.`;
-  if (w === 'l') return `${who}, that ${f ? 'dress' : 'shirt'} too loud for bank! Go and change into something calm.`;
-  if (w === 'p') return `${who}, this one na party cloth. It fine well well, but not for bank. Go and change.`;
-  if (w === 'c') return `${who}, this na bank, not street. Go and dress well.`;
-  return need >= NEED.top ? `${who}, somebody in your position must look sharp pass this. Go and change.` : `${who}, you try, but your post need better cloth. Go and change.`;
+  if (w === 'l') return `${who}, that ${f ? 'dress' : 'shirt'} too loud for ${place}! Go and change into something calm.`;
+  if (w === 'p') return `${who}, this one na party cloth. It fine well well, but not for ${place}. Go and change.`;
+  if (w === 'c') return `${who}, this na ${place}, not street. Go and dress well.`;
+  return need >= NEED.top ? `${who}, somebody in your position must look sharp pass this. Go and change.` : `${who}, you try, but your ${place === 'school' ? 'class' : 'post'} need better cloth. Go and change.`;
 }
 // {name, note, rows}: what the phone shows about the dress code (outs: this person's outfits, own: id -> bool)
 export function codeRows(outs, own, need) {

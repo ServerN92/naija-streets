@@ -13,7 +13,7 @@ import { createTeacher } from './teacher.js';
 import { createLove, LOVE } from './love.js';
 import { createYahoo } from './yahoo.js';
 import { createSchool, SCH } from './school.js';
-import { createWork } from './work.js';
+import { createWork, JOINED } from './work.js';
 import { createMega } from './mega.js';
 import { createJets } from './jets.js';
 import { createServices } from './services.js';
@@ -28,6 +28,7 @@ import { createPolitics, POL } from './politics.js';
 import { createRich, tierOf } from './rich.js';
 import { createFriends } from './friends.js';
 import { createVisits, roomBase } from './visit.js';
+import { createHomes } from './homes.js';
 import { createChatRooms } from './chatroom.js';
 import { createDm } from './dm.js';
 import { createContacts } from './contacts.js';
@@ -109,7 +110,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   }
   const findUser = name => { const u = db.user(String(name || '')); return u && !u.banned ? { id: u.id, name: u.name } : null; };
   const note = (uid, m) => { const C = online.get(uid); if (C && C.user) send(C, { t: 'note', m }); };
-  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n) => daily.paid(C, n), bagAdd: (C, k) => bag.add(C, k), bagFull: C => bag.full(C), job: uid => services.job(uid), jobOn: uid => services.jobOn(uid), jobDone: (uid, b, good) => services.jobDone(uid, b, good) } });
+  const biz = createBiz({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, findUser, worked: (C, n, ok) => { work.did(C, 'resto', n, ok / 2); politics.tax(C, n, 'resto'); daily.paid(C, n); }, bagAdd: (C, k) => bag.add(C, k), bagFull: C => bag.full(C), job: uid => services.job(uid), jobOn: uid => services.jobOn(uid), jobDone: (uid, b, good) => services.jobDone(uid, b, good) } });
   // the park union: a badge on your name (agbero, chairman) that the people near you see
   // (on duty, the police uniform: 'p'; else the union's vest: 'a', or the chairman's: 'c')
   const badgeOf = uid => { const C = online.get(uid); return C && law.onDuty(C) ? 'p' : park.badge(uid); };
@@ -151,7 +152,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the huge businesses: for people who have been the boss
   const mega = createMega({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, spend, credit, note, badge: jbSet, user: uid => db.userById(uid),
     broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); },
-    may: (uid, by) => by === 'cbn' ? cbn.wasGov(uid) : by === 'park' ? park.badge(uid) === 'c' : work.recOf(uid, by).held > 0 } });
+    may: (uid, by) => by === 'cbn' ? cbn.wasGov(uid) : by === 'park' ? park.badge(uid) === 'c' : work.recOf(uid, by).held > 0 || Object.entries(JOINED).some(([old, [j]]) => j === by && work.recOf(uid, old).held > 0) } });
   const yahoo = createYahoo({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, byName: n => { for (const D of online.values()) if (D.user && D.user.name.toLowerCase() === String(n || '').toLowerCase()) return D; return null; } } });
   const politics = createPolitics({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
   // how rich each player is, the money titles, the rich list
@@ -160,12 +161,14 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   const jets = createJets({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, clean: cleanChat,
     tier: C => { rich.look(C); return C.rich ? tierOf(C.rich.worth) : 0; }, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });
   const friends = createFriends({ db, now, log, ctx: { online, refuses: (uid, who) => dm.refuses(uid, who), send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m),
-    unfriend: (a, b) => { visits.unfriend(a, b); for (const uid of [a, b]) { const C = online.get(uid); if (C && C.p && C.p.rd) { const D = byPid(C.p.rd); if (D && D.user && (D.user.id === a || D.user.id === b)) { C.p.rd = 0; C.p.ver++; } } } } } });
-  const visits = createVisits({ now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), are: (a, b) => friends.are(a, b), user: n => db.user(n), life: uid => db.lifeGet(uid), clean: cleanChat } });
+    unfriend: (a, b) => { visits.unfriend(a, b); homes.unfriend(a, b); for (const uid of [a, b]) { const C = online.get(uid); if (C && C.p && C.p.rd) { const D = byPid(C.p.rd); if (D && D.user && (D.user.id === a || D.user.id === b)) { C.p.rd = 0; C.p.ver++; } } } } } });
+  const visits = createVisits({ now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), are: (a, b) => friends.are(a, b), user: n => db.user(n), life: uid => db.lifeGet(uid), clean: cleanChat, family: (h, g, k) => homes.kin(h, g, k) } });
+  // who lives in which house, families, and how the houses look outside
+  const homes = createHomes({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), are: (a, b) => friends.are(a, b), user: n => db.user(n), life: uid => db.lifeGet(uid), nameOf: uid => (db.userById(uid) || {}).name } });
   // the secret farm in the bush
   const gold = createGold({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, life: uid => db.lifeGet(uid) } });
   // selling food in your own restaurant
-  const resto = createResto({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, life: uid => db.lifeGet(uid), paid: C => C.rich ? C.rich.base + C.rich.paid : 0, did: (C, n) => { bank.loanCut(C, n); politics.tax(C, n, 'restaurant'); }, user: n => db.user(n), mayBeIn: (r, uid) => visits.mayBeIn(r, uid) } });
+  const resto = createResto({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, life: uid => db.lifeGet(uid), paid: C => C.rich ? C.rich.base + C.rich.paid : 0, did: (C, n) => { bank.loanCut(C, n); politics.tax(C, n, 'resto'); work.did(C, 'resto', n); }, user: n => db.user(n), mayBeIn: (r, uid) => visits.mayBeIn(r, uid) } });
   // the bag of every player, and the cash in it
   const by = (C, D) => D !== C && !!(D.user && D.p && C.p && C.p.has && D.p.has) && (C.p.in || '') === (D.p.in || '') && (!C.p.in || !!(D.seen && D.seen.has(C.p.id)));   // in the same place, and in a building in the same room
   const bag = createBag({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), spend, give, tier: C => { rich.look(C); return C.rich ? tierOf(C.rich.worth) : 0; },
@@ -231,7 +234,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     starts.seat(C, life || {}); starts.arrived(C);
     if (life) { C.p.rk = rankOf(life.cr); C.p.jb = jbOf(u.id, life); C.p.sm = life.dirt >= 1 ? 1 : 0; }
     send(C, { t: 'me', tok, id: C.p.id, uid: u.id, name: u.name, cash: C.cash, email: maskEmail(u.email), look, life, gift: db.giftOf(u.id) || undefined, ...counts() });
-    contacts.hello(C); chatrooms.hello(C); dm.hello(C); groups.hello(C); meet.hello(C); biz.hello(C); friends.hello(C); visits.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); banker.hello(C); teacher.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); resto.hello(C); deal.hello(C); bag.hello(C); dance.hello(C); craft.hello(C); daily.hello(C);
+    contacts.hello(C); chatrooms.hello(C); dm.hello(C); groups.hello(C); meet.hello(C); biz.hello(C); friends.hello(C); visits.hello(C); homes.hello(C); park.hello(C); pvp.hello(C); law.hello(C); bank.hello(C); banker.hello(C); teacher.hello(C); cbn.hello(C); love.hello(C); yahoo.hello(C); politics.hello(C); rich.hello(C); school.hello(C); services.hello(C); work.hello(C); mega.hello(C); jets.hello(C); gold.hello(C); resto.hello(C); deal.hello(C); bag.hello(C); dance.hello(C); craft.hello(C); daily.hello(C);
     log('in', u.name, online.size);
   }
   function leaveWorld(C) {
@@ -239,7 +242,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     biz.bye(C); teacher.bye(C); flushCash(C); rich.look(C); rich.save(C);
     const uid = C.user.id, nm = C.user.name, hm = (C.p && C.p.hm) || ''; let gone = false;
     if (online.get(uid) === C) { chatrooms.bye(C); online.delete(uid); gone = true; dm.bye(uid); daily.bye(C); craft.bye(uid); }
-    C.user = null; if (gone) { friends.bye(uid); visits.bye(uid, nm, hm); } C.p = null; C.seen = null;
+    C.user = null; if (gone) { friends.bye(uid); visits.bye(uid, nm, hm); homes.bye(uid); } C.p = null; C.seen = null;
   }
 
   const MAIL_USED = 'That email has an account already. Sign in with it.';
@@ -398,7 +401,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     if (m.d < 0) { rich.paid(C, Math.min(C.cash, -m.d)); C.cash = Math.max(0, C.cash + m.d); }
     else if (m.j === 'tok') {   // furniture sold second-hand on Tokunbo Market: its own allowance (one big piece is more than the street allowance), no oga, no tax
       let b = tokBk.get(C.user.id); if (!b) tokBk.set(C.user.id, b = new Bucket(TOK_CAP, TOK_CAP / 86400)); const g = b.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g);
-    } else { const g = C.earn.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g); if (typeof m.j === 'string' && g > 0) { ogaCut(C, g, m.j.slice(0, 16)); bank.loanCut(C, g); politics.tax(C, g, m.j.slice(0, 16)); work.did(C, m.j.slice(0, 16), g); daily.paid(C, g); } }
+    } else { const g = C.earn.takeUpTo(m.d, now()); C.held += m.d - g; C.cash += g; if (g < m.d) log('held', C.user.name, m.d - g); if (typeof m.j === 'string' && g > 0) { const [j, k] = Object.hasOwn(JOINED, m.j) ? JOINED[m.j] : [m.j.slice(0, 16), 1]; ogaCut(C, g, j); bank.loanCut(C, g); politics.tax(C, g, j); work.did(C, j, g, k); daily.paid(C, g); } }
     C.dsum += m.d; C.dirty = true; C.cseq = seq;
     send(C, { t: '$', n: C.cash, s: seq });
   }
@@ -406,7 +409,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     C.lifeLim = C.lifeLim || new Bucket(6, .5); if (!C.lifeLim.take()) return;
     const was = db.lifeGet(C.user.id), d = work.fixLife(C.user.id, credCap(lifeOk(m.d, now()), was, now())); if (d && !d.cars && was && Array.isArray(was.cars)) d.cars = was.cars; if (d && !d.sp && was && was.sp) Object.assign(d, { sp: was.sp, sb: was.sb, sl: was.sl }); if (d)   // (nor the first home) // (an old page that does not know the cars must not wipe them)
       db.lifePut(C.user.id, d);
-    if (d) starts.seat(C, d);
+    if (d) { starts.seat(C, d); homes.sync(C.user.id, d); }
     if (d && C.p) { const r = rankOf(d.cr), jb = jbOf(C.user.id, d), sm = d.dirt >= 1 ? 1 : 0; if (C.p.rk !== r || (C.p.jb || '') !== jb || (C.p.sm | 0) !== sm) { C.p.rk = r; C.p.jb = jb; C.p.sm = sm; C.p.lv++; C.p.ver++; } }   // sm: they smell (everybody near sees the flies)
   }
   function setLook(C, m) {
@@ -456,6 +459,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function bkr(C, m) { C.bkrLim = C.bkrLim || new Bucket(8, 1); if (!C.bkrLim.take()) return; if (typeof m.a === 'string') banker.handle(C, m); }
   function fr(C, m) { C.frLim = C.frLim || new Bucket(10, 1); if (!C.frLim.take()) return err(C, 'fr', 'Slow down small.'); if (typeof m.a === 'string') friends.handle(C, m); }
   function vs(C, m) { C.vsLim = C.vsLim || new Bucket(12, 1); if (!C.vsLim.take()) return; if (typeof m.a === 'string') visits.handle(C, m); }
+  function hm(C, m) { C.hmLim = C.hmLim || new Bucket(14, 1); if (!C.hmLim.take()) return; if (typeof m.a === 'string') homes.handle(C, m); }
   function bk(C, m) { C.bkLim = C.bkLim || new Bucket(10, 2); if (!C.bkLim.take()) return; if (typeof m.a === 'string') bank.handle(C, m); }
   function mg(C, m) { C.mgLim = C.mgLim || new Bucket(8, 1); if (!C.mgLim.take()) return; if (typeof m.a === 'string') mega.handle(C, m); }
   function jt(C, m) { C.jtLim = C.jtLim || new Bucket(8, 1); if (!C.jtLim.take()) return; if (typeof m.a === 'string') jets.handle(C, m); }
@@ -474,7 +478,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function dl(C, m) { C.dlLim = C.dlLim || new Bucket(10, 2); if (!C.dlLim.take()) return; if (typeof m.a === 'string') deal.handle(C, m); }
   function sch(C, m) { C.schLim = C.schLim || new Bucket(8, 1); if (!C.schLim.take()) return; if (typeof m.a === 'string') school.handle(C, m); }
   function rch(C, m) { C.rchLim = C.rchLim || new Bucket(8, 1); if (!C.rchLim.take()) return; rich.handle(C, m); }
-  const IN = { bkr, tch, nw, gc, lo: meet.handle, dm: dmsg, gr: grp, gw, rs, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs, gift: C => db.giftTold(C.user.id) };
+  const IN = { bkr, tch, nw, gc, lo: meet.handle, dm: dmsg, gr: grp, gw, rs, dl, bg, dn, rich: rch, sch, sv, cr, dy, wk, mg, jt, p: move, say, $: cash, life: setLife, look: setLook, email: setEmail, pw: changePass, del: deleteAccount, out: logout, bz, mk, pk, hit, law: lawMsg, bk, cbn: cb, rom, yh, pol, bnd, fr, vs, hm, gift: C => db.giftTold(C.user.id) };
   const SLOW = new Set(['hi', 'reg', 'login', 'forgot', 'reset', 'pw', 'del']);   // these wait on password hashing: one at a time
   function join(ws, ip) {
     const C = { ws, ip, user: null, p: null, seen: null, msgs: new Bucket(60, 30), bad: 0, t0: now(), busy: false };
@@ -543,7 +547,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     for (const C of conns) if (!C.user && t - C.t0 > 10 * 60e3) C.ws.close(1000, 'idle');
   }
   function pings() { for (const C of conns) { if (!C.ws.alive) { C.ws.close(1001, 'no answer'); continue; } C.ws.ping(); } }
-  function prune() { for (const k in L) L[k].prune(); db.pruneSessions(now() - SESSION_DAYS * 864e5); friends.prune(); dm.prune(); groups.prune(); }
+  function prune() { for (const k in L) L[k].prune(); db.pruneSessions(now() - SESSION_DAYS * 864e5); friends.prune(); homes.prune(); dm.prune(); groups.prune(); }
 
   let timers = [];
   return {

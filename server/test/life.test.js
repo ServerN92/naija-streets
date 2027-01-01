@@ -122,3 +122,8 @@ test('pet clothes: only what exists and what you own, one thing for each place',
   assert.deepEqual(d.petw, ['ankara', 'crown', 'chain', 'royal']); assert.deepEqual(d.pets.map(q => q[0]), ['goat', 'chicken', 'parrot', 'monkey']); assert.deepEqual(d.pets.map(q => q[9]), ['ankara1,crown2', 'chain1', '', 'crown0']);
   assert.deepEqual(lifeOk({}).petw, []); assert.deepEqual(lifeOk({ petw: 'crown', pets: [p('goat', 'crown0')] }).pets[0][9], ''); assert.deepEqual(lifeOk(JSON.parse(JSON.stringify(d))).pets, d.pets);
 });
+
+test('furniture in a house you rent: kept under its TO LET name, nothing else gets through', () => {
+  const k = 'let:self:-120:455', L = lifeOk({ deco: { [k]: [['bed_queen', 0, 1, 2, 0]], 'let:<b>:1:2': [['bed_queen', 0, 1, 2, 0]], 'let:self:1': [['bed_queen', 0, 1, 2, 0]] }, store: { [k]: ['tv_55'] }, boxes: [['tv_55', k, 5, 'door']] });
+  assert.deepEqual(L.deco, { [k]: [['bed_queen', 0, 1, 2, 0]] }); assert.deepEqual(L.store, { [k]: ['tv_55'] }); assert.equal(L.boxes.length, 1);
+});

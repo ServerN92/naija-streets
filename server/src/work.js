@@ -9,6 +9,8 @@
 // a new worker, never the same person twice in a week. A sacked worker is out for a day and comes back one rank lower;
 // every other hustle stays open to them. (The motor park has its own chairman: park.js. The Central Bank: cbn.js.)
 import { COURSES } from './courses.js';
+// works that were joined or changed name: [the work now, how many times one payment counts]. An old page still says the old name.
+export const JOINED = { dispatch: ['okada', 2], water: ['resto', .2] };
 export const WORK = {
   dayCap: 60, min: 20, minDays: 2, terms: 2, away: 3 * 864e5, staffDays: 14, listMax: 30,
   sackDay: 2, sackAgain: 7 * 864e5, out: 864e5, newDays: 3, gap: 1500, backRate: 60 / 3600e3,
@@ -16,9 +18,8 @@ export const WORK = {
 };
 // from: the smallest payment that counts, w: points for one, need: the rank a boss must have (0 the lowest)
 export const PLACES = {
-  okada: { n: 'Okada riders', e: '🏍️', title: 'Okada Chairman', pay: 1000000, from: 300, w: 1, need: 2 },
-  dispatch: { n: 'Oya Work dispatch', e: '📦', title: 'Head of Dispatch', pay: 1000000, from: 500, w: 2, need: 2 },
-  water: { n: 'Pure water hawkers', e: '💧', title: 'Water Factory MD', pay: 800000, from: 300, w: .2, need: 2 },
+  okada: { n: 'Riders', e: '🏍️', title: 'Riders Chairman', pay: 1000000, from: 300, w: 1, need: 2 },
+  resto: { n: 'Restaurants', e: '🍲', title: 'Food Chain CEO', pay: 1000000, from: 300, w: 1, need: 2 },
   farmer: { n: 'Farm Settlement', e: '🌽', title: 'Farm Director', pay: 1000000, from: 300, w: 2, need: 2 },
   cleaning: { n: 'Cleaners', e: '🧹', title: 'Cleaning Company MD', pay: 1000000, w: 5, need: 2, r: ['New cleaner', 'Cleaner', 'Senior cleaner', 'Supervisor', 'Head of cleaning'] },
   police: { n: 'Mushin Police Station', e: '👮🏾', title: 'Commissioner', pay: 2500000, w: 5, need: 2 },
@@ -75,12 +76,12 @@ export function createWork({ db, now = () => Date.now(), log = () => {}, ctx }) 
       week(p); if (SEAT[p].uid && !ctx.online.has(SEAT[p].uid) && t - Math.max(recOf(SEAT[p].uid, p).last, SEAT[p].since) > WORK.away) give(p, 0, '', 0); }
   }
   // work the server saw: a payment for a hustle (n naira), an arrest, a day of graduate work
-  function did(C, p, n = 0) {
+  function did(C, p, n = 0, k = 1) {   // k: how many pieces of work are in it (a shift of ten customers)
     if (!has(p) || !C.user) return; const P = PLACES[p]; if (P.from && !(n >= P.from)) return;
     const uid = C.user.id, t = now(), D = dayKey(t), w = weekOf(t), d = recOf(uid, p); if (d.sk && d.sk.until > t) return;
     C.wkT = C.wkT || {}; if (P.from && t - (C.wkT[p] || 0) < WORK.gap) return; C.wkT[p] = t;
     if (d.wk !== w) { d.lw = d.wk; d.lp = d.wp; d.wk = w; d.wp = 0; } if (d.day !== D) { d.day = D; d.dp = 0; d.days++; }
-    const add = Math.min(P.w, WORK.dayCap - d.dp), was = Math.floor(d.wp); if (add > 0) { d.dp = Math.round((d.dp + add) * 10) / 10; d.wp = Math.round((d.wp + add) * 10) / 10; }
+    const add = Math.min(P.w * k, WORK.dayCap - d.dp), was = Math.floor(d.wp); if (add > 0) { d.dp = Math.round((d.dp + add) * 10) / 10; d.wp = Math.round((d.wp + add) * 10) / 10; }
     d.last = t; save(uid, p, d);
     if (!SEAT[p].uid && fit(p, { uid, d }, w)) return give(p, uid, C.user.name, 1);   // nobody on the seat: the first who earns it sits down
     if (Math.floor(d.wp) !== was || d.days === 1) me(C);

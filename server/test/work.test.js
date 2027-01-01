@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
-import { createWork, WORK, PLACES, weekOf, weekEnd } from '../src/work.js';
+import { createWork, JOINED, WORK, PLACES, weekOf, weekEnd } from '../src/work.js';
 const DAY = 864e5;
 function setup() {
   const db = openDb(':memory:'); let t = Date.UTC(2026, 11, 28, 9); const sent = [], online = new Map(), ranks = {}, demoted = [];   // a Monday
@@ -23,8 +23,8 @@ test('work counts once per payment, up to the day\'s limit; small change and unk
 });
 test('an empty seat goes to the first who earns it; the rank is needed; the pay is once a day and only for a boss who works', () => {
   const T = setup(), a = T.mk('Ada', 1), b = T.mk('Bayo', 2); T.trips(a, 30); T.trips(b, 25); T.adv(DAY); T.trips(a, 30); assert.equal(T.wk.seat('okada').uid, 0, 'Ada has no rank for it');
-  T.trips(b, 1); assert.equal(T.wk.seat('okada').n, 'Bayo'); assert.equal(T.last('*', 'wknew').title, 'Okada Chairman'); assert.equal(T.last('Bayo', 'wkme').m.boss, 'okada');
-  T.wk.handle(a, { a: 'pay', p: 'okada' }); assert.match(T.last('Ada', 'err').m, /Only the Okada Chairman/);
+  T.trips(b, 1); assert.equal(T.wk.seat('okada').n, 'Bayo'); assert.equal(T.last('*', 'wknew').title, 'Riders Chairman'); assert.equal(T.last('Bayo', 'wkme').m.boss, 'okada');
+  T.wk.handle(a, { a: 'pay', p: 'okada' }); assert.match(T.last('Ada', 'err').m, /Only the Riders Chairman/);
   T.wk.handle(b, { a: 'pay', p: 'okada' }); assert.equal(b.cash, PLACES.okada.pay); T.wk.handle(b, { a: 'pay', p: 'okada' }); assert.equal(b.cash, PLACES.okada.pay); assert.match(T.last('Bayo', 'err').m, /tomorrow/);
   T.adv(DAY); T.wk.handle(b, { a: 'pay', p: 'okada' }); assert.match(T.last('Bayo', 'err').m, /must work/); T.trips(b, 1); T.wk.handle(b, { a: 'pay', p: 'okada' }); assert.equal(b.cash, 2 * PLACES.okada.pay);
   assert.equal(T.mkWork().seat('okada').n, 'Bayo', 'the seat is still there after a restart');
@@ -37,8 +37,8 @@ test('the seat goes round: best of last week, at most two weeks in a row, and a 
   wk(0, 0); assert.equal(T.wk.seat('okada').uid, 0); assert.ok(T.wk.recOf(a.user.id, 'okada').held >= 2);
 });
 test('a boss who stays away loses the seat, and nobody holds two', () => {
-  const T = setup(), a = T.mk('Ada'); T.trips(a, 25); T.trips(a, 25, 'water', 500); T.trips(a, 25, 'dispatch'); T.adv(DAY); T.trips(a, 1); assert.equal(T.wk.seatOf(a.user.id), 'okada');
-  T.trips(a, 10, 'dispatch'); assert.equal(T.wk.seat('dispatch').uid, 0); T.online.delete(a.user.id); T.adv(2 * DAY); T.wk.tick(); assert.equal(T.wk.seat('okada').n, 'Ada'); T.adv(1.1 * DAY); T.wk.tick(); assert.equal(T.wk.seat('okada').uid, 0);
+  const T = setup(), a = T.mk('Ada'); T.trips(a, 25); T.trips(a, 25, 'resto', 500); T.trips(a, 25, 'farmer'); T.adv(DAY); T.trips(a, 1); assert.equal(T.wk.seatOf(a.user.id), 'okada');
+  T.trips(a, 10, 'farmer'); assert.equal(T.wk.seat('farmer').uid, 0); T.online.delete(a.user.id); T.adv(2 * DAY); T.wk.tick(); assert.equal(T.wk.seat('okada').n, 'Ada'); T.adv(1.1 * DAY); T.wk.tick(); assert.equal(T.wk.seat('okada').uid, 0);
 });
 test('sacking: a reason, below your rank, not new, two a day, one rank lower, out for a day, the points stay down', () => {
   const T = setup(), a = T.mk('Ada', 3), L = ['Bayo', 'Chi', 'Dan', 'Efe'].map(n => T.mk(n, 2)), [b, c, d, e] = L, n = T.mk('Newman', 1); T.ranks[e.user.id] = 3;
@@ -48,8 +48,12 @@ test('sacking: a reason, below your rank, not new, two a day, one rank lower, ou
   sack(a, 'Efe'); assert.match(T.last('Ada', 'err').m, /below/); sack(a, 'Newman'); assert.match(T.last('Ada', 'err').m, /new/); sack(a, 'Nobody'); assert.match(T.last('Ada', 'err').m, /not work here/);
   T.wk.handle(a, { a: 'list', p: 'okada' }); assert.deepEqual(T.last('Ada', 'wkls').staff.filter(x => x.can).map(x => x.n).sort(), ['Bayo', 'Chi', 'Dan']); assert.equal(T.last('Ada', 'wkls').left, 2);
   sack(a, 'Bayo'); assert.deepEqual(T.demoted, [[b.user.id, 1]]); const o = T.last('Bayo', 'wkout'); assert.equal(o.by, 'Ada'); assert.equal(o.why, 'Always late'); assert.ok(T.last('Bayo', 'wkme').m.out.okada);
-  const F = T.wk.fixLife(b.user.id, { job: 'okada', tk: 2, tkn: 1, jp: { okada: 900, water: 50 } }); assert.deepEqual([F.job, F.jp.okada, F.jp.water], ['', 15, 50]);
-  assert.equal(T.wk.fixLife(b.user.id, { job: 'water', jp: {} }).job, 'water', 'other work stays open'); const p0 = T.wk.recOf(b.user.id, 'okada').days; T.trips(b, 3); assert.equal(T.wk.recOf(b.user.id, 'okada').dp <= 5 && T.wk.recOf(b.user.id, 'okada').days === p0, true);
+  const F = T.wk.fixLife(b.user.id, { job: 'okada', tk: 2, tkn: 1, jp: { okada: 900, resto: 50 } }); assert.deepEqual([F.job, F.jp.okada, F.jp.resto], ['', 15, 50]);
+  assert.equal(T.wk.fixLife(b.user.id, { job: 'resto', jp: {} }).job, 'resto', 'other work stays open'); const p0 = T.wk.recOf(b.user.id, 'okada').days; T.trips(b, 3); assert.equal(T.wk.recOf(b.user.id, 'okada').dp <= 5 && T.wk.recOf(b.user.id, 'okada').days === p0, true);
   sack(a, 'Bayo'); assert.match(T.last('Ada', 'err').m, /this week already/); sack(a, 'Chi'); sack(a, 'Dan'); assert.match(T.last('Ada', 'err').m, /2 people a day/);
   T.adv(DAY + 2 * 36e5); assert.equal(T.wk.sacked(b.user.id, 'okada'), 0); assert.equal(T.wk.fixLife(b.user.id, { job: 'okada', jp: { okada: 900 } }).job, 'okada'); const g = T.wk.fixLife(b.user.id, { job: 'okada', jp: { okada: 900 } }).jp.okada; assert.ok(g > 15 && g < 200, String(g));
+});
+test('a shift of ten customers counts for more than one payment, and the old names of joined works still lead somewhere', () => {
+  const T = setup(), a = T.mk('Ada'); T.wk.did(a, 'resto', 5000, 5); assert.equal(T.wk.recOf(a.user.id, 'resto').dp, 5); T.adv(5000); T.wk.did(a, 'resto', 5000, 500); assert.equal(T.wk.recOf(a.user.id, 'resto').dp, WORK.dayCap, 'never over the day');
+  for (const [old, [j, k]] of Object.entries(JOINED)) { assert.ok(!PLACES[old], old + ' is gone'); assert.ok(PLACES[j]); assert.ok(k > 0); }
 });

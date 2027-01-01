@@ -83,7 +83,16 @@ export function skMove(S, dt, inp) {
   S.t += dt; S.popT += dt;
   const toBoard = (wx, wz) => { const dx = wx - inp.x, dz = wz - inp.z, c = Math.cos(inp.h), s = Math.sin(inp.h); return [dx * c - dz * s, dx * s + dz * c]; };
   const toWorld = (bx, bz) => { const c = Math.cos(inp.h), s = Math.sin(inp.h); return [inp.x + bx * c + bz * s, inp.z - bx * s + bz * c]; };
-  if (!S.air) {
+  if (!S.air && inp.back && S.crouch <= 0) {   // rolling back: the foot comes down behind and pushes the road forward
+    let p = S.push; S.pump = false; S.brake = Math.max(0, S.brake - dt * 5); S.sp = 0; if (!p) p = S.push = { st: 'swing', t: 0, dur: .24, rev: true };
+    if (!p.rev && p.st !== 'home') p = S.push = { st: 'home', t: 0, dur: .14 };
+    p.t += dt;
+    if (p.st === 'swing' && p.t >= p.dur) { const pl = PLANT(k), [wx, wz] = toWorld(-.26 * k, pl[2]); Object.assign(p, { st: 'contact', t: 0, wx, wz }); ev.plant = true; }
+    else if (p.st === 'contact') { const [bx] = toBoard(p.wx, p.wz); if (bx > .3 * k || p.t > .5) S.push = { st: 'swing', t: 0, dur: .26, rev: true }; }
+    else if (p.st === 'home' && p.t >= p.dur) S.push = null;
+    if (inp.pop && S.land <= 0) S.crouch = inp.crouchT || .2; if (S.land > 0) S.land -= dt;
+  } else if (!S.air) {
+    if (S.push && S.push.rev && S.push.st !== 'home') S.push = { st: 'home', t: 0, dur: .2 };
     const Pu = S.push, want = inp.push && !inp.brake;
     // push up to top speed (until a push hardly adds any more), then rest on the board and roll; push again once the
     // speed has dropped to `rest` of the top it reached
@@ -166,11 +175,11 @@ export function skPose(B, S, dt, env) {
   let ankB, RfB, depth = 0, legBack = 0;
   const p = S.push, yawOf = R => Math.atan2(R[0][2], R[2][2]);
   if (p && p.st === 'contact') {   // planted: the foot stays on its spot of the road, the heel lifts as it trails behind
-    const [bx0, bz0] = toBoard(p.wx, p.wz), bx = clamp(bx0, -.4 * k, .34 * k), bz = clamp(bz0, .1 * k, .36 * k), prog = clamp((.30 * k - bx) / (.64 * k), 0, 1); RfB = mm(Ry(Math.PI / 2), Rx(.45 * smooth(.5, 1, prog)));
+    const [bx0, bz0] = toBoard(p.wx, p.wz), bx = clamp(bx0, -.4 * k, .34 * k), bz = clamp(bz0, .1 * k, .36 * k), prog = p.rev ? 0 : clamp((.30 * k - bx) / (.64 * k), 0, 1); RfB = mm(Ry(Math.PI / 2), Rx(.45 * smooth(.5, 1, prog)));
     ankB = sub([bx, 0, bz], mv(RfB, ball)); depth = smooth(0, .7, prog); legBack = clamp((.05 * k - bx) / (.35 * k), -1, 1);
   } else if (p) {   // in the air: from where it was to the next spot on the road (or back onto the tail)
     const u = smoother(0, 1, p.t / p.dur), from = p.from || (p.from = st.lastB || { a: ankTail, R: RfTail });
-    if (p.st === 'swing') { const Rpl = Ry(Math.PI / 2), a1 = sub(PLANT(k), mv(Rpl, ball)); ankB = add(lerpv(from.a, a1, u), [0, .11 * k * Math.sin(Math.PI * u), 0]); RfB = Ry(lerp(yawOf(from.R), Math.PI / 2, u)); depth = 1 - smooth(0, .5, u); legBack = lerp(1, -.6, u); }
+    if (p.st === 'swing') { const Rpl = Ry(Math.PI / 2), a1 = sub(p.rev ? [-.26 * k, 0, .27 * k] : PLANT(k), mv(Rpl, ball)); ankB = add(lerpv(from.a, a1, u), [0, .11 * k * Math.sin(Math.PI * u), 0]); RfB = Ry(lerp(yawOf(from.R), Math.PI / 2, u)); depth = 1 - smooth(0, .5, u); legBack = lerp(1, -.6, u); }
     else { ankB = add(lerpv(from.a, ankTail, u), [0, .1 * k * Math.sin(Math.PI * u), 0]); RfB = mm(Rb, mm(Rz(slopeAt(xb) * u), Ry(lerp(yawOf(from.R), .08, u)))); }
   } else if (braking && !S.air) {   // the back foot comes off and drags its heel on the road beside the tail
     const Rd = mm(Ry(.9), Rx(-.35)), a = add([-.12 * L, 0, .2 * k], mv(Rd, [0, B.ankH * .9, 0]));
@@ -269,4 +278,83 @@ function applyTargets(B, T) {
     _qa.copy(b.parent ? B.W.get(b.parent) : (b.base || _I)).invert().multiply(W); b.node.quaternion.copy(_qa);
     if (b.n === 'Hips' && b.lp) b.node.position.copy(b.lp);
   }
+}
+
+// ================================================================ the fall
+// Off the board at speed the body is a real falling body: thirteen joints with their own weight and speed, joined by bones that
+// keep their length. It is thrown the way you were going, the hands go out to meet the road, it lands, tumbles or slides until the
+// road has stopped it, rolls onto its back and lies still; then the game plays the getting up. No two falls are the same.
+// pts: the joints as they are now, on the map (skFallPoints reads them); o: {vx, vz, up, spin, k (body size), ground(x,z) -> y,
+//   wall(p, r) -> true when it pushed p {x,y,z} out of a wall, hit() called when the body lands (0..1)}
+const FP = ['LeftUpLeg', 'RightUpLeg', 'LeftArm', 'RightArm', 'Head', 'LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand', 'LeftLeg', 'RightLeg', 'LeftFoot', 'RightFoot'];
+const FR = [.105, .105, .095, .095, .1, .045, .045, .035, .035, .06, .06, .075, .075], FM = [3, 3, 3, 3, 1.4, .7, .7, .4, .4, 1.4, 1.4, .7, .7];   // how thick each joint is, how heavy
+export function skFallPoints(B) { return FP.map(n => { const v = B.D.nodes.get(n).getWorldPosition(new THREE.Vector3()); return [v.x, v.y, v.z]; }); }
+export function skFall(B, pts, o) {
+  const k = B.k, P = pts.map(p => p.slice()), d = (i, j) => len(sub(P[i], P[j]));
+  // the true lengths, from the body at rest (the pose on the board can be a little off them)
+  const R = FP.map(n => { const v = B.D.wp.get(n); return [v.x, v.y, v.z]; }), rl = (i, j) => len(sub(R[i], R[j]));
+  const L = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2], [2, 4], [3, 4], [2, 5], [3, 6], [5, 7], [6, 8], [0, 9], [1, 10], [9, 11], [10, 12]].map(([i, j]) => [i, j, rl(i, j), 1]);
+  L.push([4, 0, rl(4, 0), .12], [4, 1, rl(4, 1), .12]);   // the neck gives a little
+  const leg = B.leg, arm = rl(2, 5) + rl(5, 7), MIN = [[0, 11, .42 * leg], [1, 12, .42 * leg], [2, 7, .42 * arm], [3, 8, .42 * arm], [2, 9, .3 * k], [3, 10, .3 * k], [9, 10, .15 * k], [11, 12, .14 * k], [4, 9, .3 * k], [4, 10, .3 * k], [7, 8, .1 * k], [5, 0, .13 * k], [6, 1, .13 * k]];
+  const sp = Math.hypot(o.vx, o.vz), fx = sp > .1 ? o.vx / sp : 1, fz = sp > .1 ? o.vz / sp : 0, gy = o.ground(P[0][0], P[0][2]);
+  // the board stops under the feet, the rest of you goes on: the higher, the faster, so you go over it
+  const V = P.map((p, i) => { const y = p[1] - gy, u = Math.min(1, y / (1.1 * k)); const f = (.74 + .26 * u) * sp + .7 * u * Math.min(1, sp / 4) + .4 * u; return [fx * f - fz * o.spin * (i % 2 ? 1 : -1) * .5, o.up * (.6 + .4 * u), fz * f + fx * o.spin * (i % 2 ? 1 : -1) * .5]; });
+  const F = { B, P, V, t: 0, still: 0, done: false, landed: false, face: 1, on: FP.map(() => false) };
+  const mid = (i, j) => mul(add(P[i], P[j]), .5), front = () => norm(cross(sub(mid(0, 2), mid(1, 3)), sub(mid(2, 3), mid(0, 1))));
+  F.front = front;
+  const Q = P.map(p => p.slice()), H = 1 / 120; let left = 0;
+  const pull = (i, j, want, w, lo) => { const e = sub(P[j], P[i]), l = len(e) || 1e-6; if (lo && l >= want) return; const c = (l - want) / l * w / (1 / FM[i] + 1 / FM[j]); for (let a = 0; a < 3; a++) { P[i][a] += e[a] * c / FM[i]; P[j][a] -= e[a] * c / FM[j]; } };
+  const push = (i, v, s) => { for (let a = 0; a < 3; a++) P[i][a] += v[a] * s; };
+  const flat0 = () => Math.max(P[0][1], P[1][1], P[2][1], P[3][1]) - o.ground(P[0][0], P[0][2]) < .36 * k;
+  const step = () => { F.t += H;
+    const f = front(), c = mid(2, 3), low = Math.min(P[2][1], P[3][1]) - gy, vm = Math.hypot(V[0][0] + V[3][0], V[0][2] + V[3][2]) / 2;
+    // what the body does by itself: hands out before you while you fall, the chin in; later the front turns up and the limbs go slack
+    if (F.t < .7 && low > .2) for (const [h, s] of [[7, -1], [8, 1]]) { const T = [c[0] + fx * .42 * k - fz * .22 * s, Math.max(gy + .05, c[1] - .42 * k), c[2] + fz * .42 * k + fx * .22 * s], w = sub(T, P[h]); for (let a = 0; a < 3; a++) V[h][a] += clamp(w[a] * 60, -28, 28) * H; }
+    if (P[4][1] - gy < .32 && F.t < 1.4) V[4][1] += 9 * H;
+    const flat = flat0(); if (flat && !F.landed) { F.landed = true; if (o.hit) o.hit(.3); }
+    if (F.landed && f[1] > .3 && flat) for (const v of V) for (let a = 0; a < 3; a++) v[a] *= 1 - 7 * H;   // on your back: that is where it ends
+    if (flat) F.lie = true; if (F.lie && F.t > .75 && Math.min(P[0][1] + P[1][1], P[2][1] + P[3][1]) - 2 * gy < .75 * k && f[1] < .55 && F.t < 3.4) {   // over onto your back (the shorter way round)
+      // which way: away from a wall you lie against, else the shoulder that is already higher; if the arm under you holds it, harder, then the other way
+      const ax = norm(sub(c, mid(0, 1)));
+      if (!F.side || F.rt > 1) { F.side = F.side ? -F.side : F.wn ? (dot(cross(ax, [0, 1, 0]), F.wn) > 0 ? 1 : -1) : (P[2][1] + P[0][1] > P[3][1] + P[1][1] ? -1 : 1) * dot(cross(ax, [0, 1, 0]), sub(P[2], P[3])) > 0 ? 1 : -1; F.rt = 0; }
+      F.rt += H; const s = F.side, om = 4.6 * smooth(0, .3, F.rt) * (1 - smooth(.15, 1, f[1])), hm = mid(0, 1);
+      for (let i = 0; i < 13; i++) { const o0 = i < 2 || i > 8 ? hm : c, r = sub(P[i], o0), t = mul(cross(ax, sub(r, mul(ax, dot(r, ax)))), s), l = len(t); if (l < 1e-4) continue; const n = mul(t, 1 / l), g = om * Math.min(l, .3 * k) - dot(V[i], n); if (g > 0) for (let a = 0; a < 3; a++) V[i][a] += n[a] * g * (i < 4 ? .7 : .35); } }
+    for (let i = 0; i < 13; i++) { V[i][1] -= G * H; for (let a = 0; a < 3; a++) { Q[i][a] = P[i][a]; P[i][a] += V[i][a] * H; } }
+    for (let it = 0; it < 7; it++) {
+      for (const [i, j, l, w] of L) pull(i, j, l, w);
+      for (const [i, j, l] of MIN) pull(i, j, l, .5, true);
+      const n = front();
+      for (const [a, b, e, s] of [[0, 9, 11, 1], [1, 10, 12, 1], [2, 5, 7, -1], [3, 6, 8, -1]]) {   // knees bend forward, elbows back
+        const m = mul(add(P[a], P[e]), .5), g = dot(sub(P[b], m), n) * s, lim = s > 0 ? .02 : -.03; if (g < lim) { const c1 = (lim - g) * .4 * s; push(b, n, c1); push(a, n, -c1 * .35); push(e, n, -c1 * .5); } }
+      for (const [h, b] of [[0, 9], [1, 10]]) { const g = dot(sub(P[b], P[h]), n), lim = -.3 * B.l1; if (g < lim) push(b, n, (lim - g) * .5); }   // the thigh cannot go far back
+      for (let i = 0; i < 13; i++) { const y = o.ground(P[i][0], P[i][2]) + FR[i] * k; F.on[i] = P[i][1] < y + .004; if (P[i][1] < y) P[i][1] = y; } }
+    for (let i = 0; i < 13; i++) { const old = V[i][1]; for (let a = 0; a < 3; a++) V[i][a] = clamp((P[i][a] - Q[i][a]) / H, -22, 22);
+      if (F.on[i]) { if (i < 5 && !F.landed && old < -.8) { F.landed = true; if (o.hit) o.hit(clamp(-old / 5 + sp / 20, .2, 1)); }
+        const vt = Math.hypot(V[i][0], V[i][2]), mu = (i < 4 ? 17 : 8) * H, q = vt > mu ? 1 - mu / vt : 0; V[i][0] *= q; V[i][2] *= q; if (V[i][1] > 0) V[i][1] *= .5; } }
+    if (F.t > 1.2) for (const v of V) { v[0] *= .985; v[1] *= .99; v[2] *= .985; }
+    if (F.lie) {   // down: nothing throws it up again, and it only gets slower
+      const c0 = [0, 0, 0]; for (const v of V) { c0[0] += v[0] / 13; c0[2] += v[2] / 13; } const l0 = Math.hypot(c0[0], c0[2]); F.top = Math.min(F.top == null ? l0 : F.top, Math.max(l0, .25)); const q = l0 > F.top ? F.top / l0 - 1 : 0;
+      for (const v of V) { v[0] += c0[0] * q; v[2] += c0[2] * q; v[1] = Math.min(v[1], 1.25); const r = [v[0] - c0[0], v[1], v[2] - c0[2]], l = len(r), m = l > 2.6 ? 2.6 / l : 1; v[0] = c0[0] * (1 + q) + (v[0] - c0[0] * (1 + q)) * m; v[2] = c0[2] * (1 + q) + (v[2] - c0[2] * (1 + q)) * m; } }
+    let e = 0; for (const v of V) e += dot(v, v); F.still = e / 13 < .12 ? F.still + H : 0; if (F.landed && F.still > .2 && front()[1] > .55 && flat0() || F.t > 4) F.done = true; };
+  F.step = dt => { left = Math.min(left + dt, .1); while (left >= H) { left -= H; step(); }
+    if (o.wall) for (const i of [0, 1, 2, 3, 4]) { const q = { x: P[i][0], y: P[i][1], z: P[i][2] }; if (o.wall(q, (FR[i] + .03) * k)) { const nx = q.x - P[i][0], nz = q.z - P[i][2], l = Math.hypot(nx, nz); P[i][0] = q.x; P[i][2] = q.z; if (l > 1e-4) F.wn = [nx / l, 0, nz / l]; if (l > 1e-4) for (let j = 0; j < 13; j++) { const vn = (V[j][0] * nx + V[j][2] * nz) / l; if (vn < 0 && (j === i || j < 5)) { V[j][0] -= nx / l * vn * 1.15; V[j][2] -= nz / l * vn * 1.15; } } if (!F.bonk && sp > 3) { F.bonk = true; if (o.hit) o.hit(.6); } } } };
+  return F;
+}
+// the bones where the joints are: returns where the body's root goes on the map ([x,y,z]); yaw: the way the root is turned
+export function skFallPose(F, yaw) {
+  const B = F.B, k = B.k, c = Math.cos(yaw), s = Math.sin(yaw), o = [F.P[0][0], 0, F.P[0][2]], loc = p => { const x = p[0] - o[0], z = p[2] - o[2]; return [x * c - z * s, p[1], x * s + z * c]; }, P = F.P.map(loc);
+  const mid = (i, j) => mul(add(P[i], P[j]), .5), hm = mid(0, 1), sm = mid(2, 3), u = norm(sub(sm, hm));
+  const fr = (a, b) => { let x = sub(P[a], P[b]); x = norm(sub(x, mul(u, dot(x, u)))); const z = cross(x, u); return [[x[0], u[0], z[0]], [x[1], u[1], z[1]], [x[2], u[2], z[2]]]; };
+  const Rp = fr(0, 1), Rc = fr(2, 3), fw = R => mv(R, [0, 0, 1]), pf = fw(Rp), cf = fw(Rc), T = B.tgt || (B.tgt = {}); for (const n in T) T[n] = null;
+  T.Hips = { R: Rp }; T.Spine = { d: u, h: norm(lerpv(pf, cf, .35)) }; T.Spine1 = { d: u, h: norm(lerpv(pf, cf, .7)) }; T.Spine2 = { d: u, h: cf };
+  const nk = norm(add(sub(P[4], sm), mul(cf, -.02))); T.Neck = { d: nk, h: cf }; T.Head = { d: norm(lerpv(nk, u, .3)), h: cf };
+  for (const [sd, h, kn, an, fd] of [['Left', 0, 9, 11, B.footDirL], ['Right', 1, 10, 12, B.footDirR]]) {
+    const a = norm(sub(P[an], P[h])); let p = sub(P[kn], mul(add(P[h], P[an]), .5)); p = sub(p, mul(a, dot(p, a))); let q = sub(pf, mul(a, dot(pf, a))); q = norm(add(mul(norm(len(q) > .05 ? q : p), .06), p));
+    const sh = norm(sub(P[an], P[kn])); T[sd + 'UpLeg'] = { d: norm(sub(P[kn], P[h])), h: q }; T[sd + 'Leg'] = { d: sh, h: q };
+    let ff = norm(sub(q, mul(sh, dot(q, sh)))); ff = norm(add(ff, mul(sh, .55))); const room = (P[an][1] - .03 * k) / (.17 * k), low = -clamp(room, 0, 1); if (ff[1] < low) ff = norm([ff[0], low, ff[2]]);   // the toes stay above the road
+    const up = norm(sub(mul(sh, -1), mul(ff, -dot(sh, ff)))), x = cross(up, ff), Rf = [[x[0], up[0], ff[0]], [x[1], up[1], ff[1]], [x[2], up[2], ff[2]]]; T[sd + 'Foot'] = { d: mv(Rf, fd), h: up }; }
+  const hint = norm(mv(Rc, [0, .6, 1]));
+  for (const [sd, a, e, h] of [['Left', 2, 5, 7], ['Right', 3, 6, 8]]) { const d1 = norm(sub(P[e], P[a])), d2 = norm(sub(P[h], P[e])); T[sd + 'Arm'] = { d: d1, h: hint }; T[sd + 'ForeArm'] = { d: d2, h: hint }; let hd = norm(add(d2, mul(cf, .1))); if (P[h][1] < .12 * k && hd[1] < 0) hd = norm([hd[0], -.05, hd[2]]); T[sd + 'Hand'] = { d: hd, h: hint }; }
+  applyTargets(B, T);
+  const r = sub(sub(hm, mv(Rp, B.mid)), B.hips); return [o[0] + r[0] * c + r[2] * s, r[1], o[2] - r[0] * s + r[2] * c];
 }
