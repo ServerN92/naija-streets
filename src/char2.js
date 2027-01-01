@@ -167,6 +167,11 @@ const UNI = {
 UNI.store = { ...UNI.staff, cloth: 0x1f4d3a, parts: { ...UNI.staff.parts, pshirt: 0x1f4d3a, pcollar: 0x15362a, collar: 0x15362a, placket: 0x15362a }, word: 'NAIJA HOME' };   // the furniture store: forest green
 UNI.storesuit = { ...UNI.desk, cloth: 0x1f4d3a, parts: { ...UNI.desk.parts, jacket: 0x1f4d3a, blazer: 0x1f4d3a, lapels: 0x183e2f, flapL: 0x183e2f, flapR: 0x183e2f, pencil: 0x1f4d3a, tie: 0xb5623a }, word: 'NAIJA HOME' };
 const uniOf = (root, i) => { const o = root.userData.outfits && root.userData.outfits[+i]; return o && o.as ? o : null; };
+// the security officer: sand shirt, dark brown trousers, black belt (not the police's colours), and a plate with SECURITY
+UNI.guard = { cloth: 0xa88f5e, parts: { pshirt: 0xa88f5e, pcollar: 0x4a3a22, collar: 0x4a3a22, placket: 0x8f7849, btn: 0x2a2118, ptrousers: 0x33281b, pskirt: 0x33281b, pbelt: 0x111013, buckle: 0xb9bcc0, belt: 0x111013 }, hide: /~(beret|flash|star|tagp)/, tag: 'pshirt', at: [.43, .085], word: ['SECURITY', 'OFFICER'] };
+const TAGW = new Map();
+function wordTag(w) { const k = w.join(' '); if (TAGW.has(k)) return TAGW.get(k); const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#15171a'; x.fillRect(0, 0, 256, 96); x.strokeStyle = '#e8c24a'; x.lineWidth = 6; x.strokeRect(5, 5, 246, 86); x.fillStyle = '#f4efe2'; x.textAlign = 'center'; x.font = 'bold 42px sans-serif'; x.fillText(w[0], 128, 50, 232); x.font = 'bold 24px sans-serif'; x.fillText(w[1], 128, 78, 232);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = tagMat().clone(); m.name = 'uniform_tag_' + w[0]; m.map = m.emissiveMap = t; if (WEAR.look) WEAR.look([m]); TAGW.set(k, m); return m; }
 export const baseFit = (root, i) => { const o = uniOf(root, i); return o ? root.userData.outfits.findIndex(q => o.as.includes(q.id)) : +i; };
 const PLAIN = new WeakMap(), TINT = new Map(), partOf = o => { const m = /_o[0-9a-z]~([A-Za-z]\w*?)_\d+$/.exec((o.material && o.material.name) || ''); return m ? m[1] : ''; };
 function tinted(m, c) { const k = m.uuid + c; let q = TINT.get(k); if (q) return q; q = m.clone(); q.name = m.name; q.onBeforeCompile = m.onBeforeCompile; q.customProgramCacheKey = m.customProgramCacheKey; if (q.emissive && m.emissive.equals(m.color)) q.emissive.set(c); q.color.set(c); if (/trousers|skirt|pbelt|~belt|buckle/.test(q.name)) { q.polygonOffset = true; q.polygonOffsetFactor = -3; q.polygonOffsetUnits = /buckle/.test(q.name) ? -1800 : /belt/.test(q.name) ? -1200 : -600; }   // (the shirt tucked in does not peep out over the waist)
@@ -188,7 +193,8 @@ function uniformOff(root) { const gone = []; root.traverse(o => { if (o.name ===
 function uniformOn(root, i) { const U = UNI[uniOf(root, i).uni], s = outfitChar(baseFit(root, i)); let cloth = null; if (!U) return;
   root.traverse(o => { if (U.hide && o.name.startsWith('o' + s + '~') && U.hide.test(o.name)) o.visible = false; if (U.hide && o.name.startsWith('hair~') && !o.userData.hairOff) o.visible = true;   // (no beret: the hair shows)
     if (!o.isMesh || !(o.material && (o.material.name || '').includes('_o' + s + '~'))) return; const p = partOf(o), c = U.parts[p]; if (c !== undefined) { PLAIN.set(o, o.material); o.material = tinted(o.material.toneOf || o.material, c); } if (!cloth && o.isSkinnedMesh && (U.tag.test ? U.tag.test(p) : U.tag === p)) cloth = o; });
-  if (cloth) try { tagOn(root, cloth, U.word, ...(U.atM && partOf(cloth) === 'jacket' ? U.atM : U.at)); } catch (e) { console.warn('name tag', e); } }
+  if (cloth) try { tagOn(root, cloth, U.word, ...(U.atM && partOf(cloth) === 'jacket' ? U.atM : U.at)); } catch (e) { console.warn('name tag', e); }
+  if (U.word) root.traverse(o => { if (o.name === 'unitag') o.material = wordTag(U.word); }); }
 export function setOutfit(root, i) {
   uniformOff(root); if (uniOf(root, i)) { const b = baseFit(root, i); if (b >= 0 && outfitsIn(root).includes(outfitChar(b))) { const r = setOutfit(root, b); root.userData.wantFit = +i; root.userData.outfitChar = outfitChar(+i); root.userData.outfitAs = UNI[uniOf(root, i).uni].hide ? '-' : outfitChar(b); uniformOn(root, i); return r; } i = 0; } root.userData.outfitAs = null;
   const have = outfitsIn(root); let go = null; root.userData.wantFit = +i;

@@ -184,6 +184,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_amaka": [
@@ -371,6 +383,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_basira": [
@@ -558,6 +582,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_bisi": [
@@ -745,6 +781,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_chidi": [
@@ -887,6 +935,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_chioma": [
@@ -1074,6 +1134,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_funmi": [
@@ -1261,6 +1333,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_halima": [
@@ -1635,6 +1719,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_kola": [
@@ -1777,6 +1873,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_nkechi": [
@@ -1964,6 +2072,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_simi": [
@@ -2203,6 +2323,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_emeka": [
@@ -2255,6 +2387,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_dayo": [
@@ -2307,6 +2451,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_musa": [
@@ -2359,6 +2515,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_femi": [
@@ -2411,6 +2579,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_segun": [
@@ -2463,6 +2643,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_sule": [
@@ -2515,6 +2707,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_okon": [
@@ -2567,6 +2771,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_tundeg": [
@@ -2619,6 +2835,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ],
 "p_temi": [
@@ -2671,6 +2899,18 @@
 "office"
 ],
 "uni": "storesuit"
+},
+{
+"id": "guard",
+"name": "Security uniform",
+"sw": [
+"#a88f5e",
+"#33281b"
+],
+"as": [
+"police"
+],
+"uni": "guard"
 }
 ]
 }

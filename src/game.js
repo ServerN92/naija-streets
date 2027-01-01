@@ -32,6 +32,7 @@ import { createFans } from './fans.js?v=4c571b3660';
 import { createGrad, drawCap } from './grad.js?v=4c571b3660';
 import { createTidy } from './tidy.js?v=4c571b3660'; import { createPets, petClean } from './pets.js?v=4c571b3660'; import { createPetBody } from './petbody.js?v=4c571b3660'; import * as PETWR from './petwear.js?v=4c571b3660'; import { createServicesApp } from './services.js?v=4c571b3660'; import { createCraftApp } from './craft.js?v=4c571b3660';
 import * as BKX from './bankjob.js?v=4c571b3660'; import * as HJX from './hoteljob.js?v=4c571b3660'; import * as SJX from './storejob.js?v=4c571b3660'; import * as FCSX from './faces.js?v=4c571b3660'; import * as BNX from './bouncer.js?v=4c571b3660'; import * as BKY from './bankyard.js?v=4c571b3660'; import * as DCODE from './dresscode.js?v=4c571b3660'; import * as LIFTB from './liftui.js?v=4c571b3660'; import * as RESTOX from './resto.js?v=4c571b3660'; import { createRestoSale } from './restosale.js?v=4c571b3660'; import { createChatRoom } from './chatroom.js?v=4c571b3660'; import { createPeople } from './people.js?v=4c571b3660'; import { createTalk } from './talk.js?v=4c571b3660'; import { createLiveMap } from './livemap.js?v=4c571b3660'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=4c571b3660';
+import * as GDX from './guardjob.js?v=4c571b3660';
 import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=4c571b3660';
 import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=4c571b3660';
 import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=4c571b3660';
@@ -5347,6 +5348,7 @@ function knock(p,v,fx,fz,sp){ if(v===drive.v) jamHit(p,sp); const sg=v.speed<0?-
   if(v===drive.v){ drive.speed*=.8; bump(sp*.6); toast(mpick(['Ah! Sorry o!','Ewo! Watch the road!','LASTMA go hear this one o!'])); } }
 // someone dies: they lie where they fell in a spreading pool; people scream and run; if you did it the police come
 function killPed(p,ux,uz,push,how){ if(p.state==='dead') return; if(isChild(p)) return childRun(p); if(p.brawl&&!p.brawl.out){ p.brawl.out=true; if(CREW.mine&&p.brawl.side!==CREW.mine&&UNION) UNION.koed(); } if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
+  guardKill(p,how);   // a security officer who kills an innocent person
   Object.assign(p,{state:'dead',deadT:0,timer:0,downT:0,fall:0,atk:null,hp:0,vx:ux*push,vz:uz*push,speed:0,phone:false,yaw:Math.atan2(-ux,-uz),carried:false}); p.seq=(p.seq||0)+1;
   bleed(p.x,1.1,p.z,ux,uz,16,2.6); p.pool=bloodPool(p.x+ux*push*.25,p.z+uz*push*.25,1.7,5);
   for(const q of peds){ if(q===p||!(q.state==='walk'||q.state==='idle'||q.state==='spot'||q.state==='react')) continue; const d=Math.hypot(q.x-p.x,q.z-p.z); if(d>28) continue;
@@ -8571,6 +8573,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   setDest:pl=>{ mapView.setDest(pl.x,pl.z,pl); if(!PHONE.open) toast(`Your map don show the way to ${pl.name}.`,2.6); },
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
   cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), teachjob:T=>TCH.J.view(T), teachAsk:()=>tchSend({a:'info'}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), hoteljob:T=>HTL.J.view(T), hoteljobAsk:()=>htlSend({a:'info'}), storejob:T=>STOJ.J.view(T), storejobAsk:()=>stoSend({a:'info'}), bouncerjob:T=>BNC.J.view(T), bouncerjobAsk:()=>bncSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  guardjob:T=>GRD.J.view(T), guardjobAsk:()=>grdSend({a:'info'}),
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); }, chats:()=>PPL?PPL.chats():[], chat:(v,n)=>{ closePhone(); if(PPL) PPL.show(v,n); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
@@ -10438,7 +10441,7 @@ const HELPS=[]; function helpTick(){ for(let i=HELPS.length-1;i>=0;i--){ const p
 const vicTake=V=>{ V.state='crook'; V.crook={k:'vic',st:'grabbed',t:0}; V.gang='vic'; V.speed=0; V.act=null; V.robber=false; V.seq=(V.seq||0)+1; if(!GANG.list.includes(V)) GANG.list.push(V); };
 const she=V=>!!CAST[V.cast]?.f;
 // the one you saved comes to you, thanks you and pays
-function vicThank(V,amt,src){ if(!V||!isAlive(V)||!V.crook) return false; V.crook.st='thank'; V.crook.t=0; V.crook.amt=amt; V.crook.src=src; helpSign(V,false); THANKDUE.push({V,K:V.crook,amt,t:0}); return true; }
+function vicThank(V,amt,src){ if(!V||!isAlive(V)||!V.crook) return false; V.crook.st='thank'; V.crook.t=0; V.crook.amt=amt; V.crook.src=src; helpSign(V,false); THANKDUE.push({V,K:V.crook,amt,t:0}); guardSaved(src); return true; }
 // the person you saved may be knocked down by a car on the way to you: then the money comes by transfer
 const THANKDUE=[]; function thankTick(dt){ for(let i=THANKDUE.length-1;i>=0;i--){ const D=THANKDUE[i]; D.t+=dt; if(D.K.paid||D.V.state==='dead'){ THANKDUE.splice(i,1); continue; } if(D.t<18) continue; THANKDUE.splice(i,1); D.K.paid=true; addCash(D.amt); toast(`"God bless you for saving me!" They sent you ${naira(D.amt)} by transfer.`,3.4); } }
 // the men hold her by both arms and drag her to the bus; she fights every step
@@ -10498,7 +10501,7 @@ function updateKid(dt){ kitWarm(dt); thankTick(dt); if(!KID.den) return; const D
       { const f=CAST[KID.hostage.cast]?.f; toast(`The kidnappers got away. They are holding ${f?'her':'him'} in their den in Under Bridge (on your map). ${f?'Her':'His'} family will pay to get ${f?'her':'him'} back.`,4); } }
     if(ev.t>150){ kidEnd(); } return; }
   if(ev.st==='bail'){ const men=ev.men.filter(q=>upright(q)&&q.crook&&q.crook.st!=='leave'&&q.crook.st!=='flee'); const V=ev.vq;
-    if(!men.length||ev.t>50){ if(V&&isAlive(V)){ const r=Math.round(mrr(200000,450000)/500)*500; if(V.crook&&Math.hypot(V.x-player.x,V.z-player.z)<60&&mode!=='interior') vicThank(V,r,'kid'); else { addCash(r); toast(`The family calls you: "God bless you!" They send you ${naira(r)}.`,3.6); } ROB.rep++; robSave(); } else toast('The kidnappers ran off.',2);
+    if(!men.length||ev.t>50){ if(V&&isAlive(V)){ const r=Math.round(mrr(200000,450000)/500)*500; if(V.crook&&Math.hypot(V.x-player.x,V.z-player.z)<60&&mode!=='interior') vicThank(V,r,'kid'); else { guardSaved('kid'); addCash(r); toast(`The family calls you: "God bless you!" They send you ${naira(r)}.`,3.6); } ROB.rep++; robSave(); } else toast('The kidnappers ran off.',2);
       v.taxi=false; v.kidV=false; kidSign(v,false); if(v.ai&&!v.wreck&&!v.fire){ v.ai.goal=null; v.ai.wait=0; } if(ev.riders) kidDown(ev,'leave'); KID.ev=null; for(const q of ev.men) if(q.crook&&upright(q)) q.crook.st='leave'; } } }
 
 /* ================= crime in the streets, all over Lagos =================
@@ -10621,7 +10624,7 @@ function gangTick(q,dt){ const K=q.crook; K.t+=dt; q.aimOn=false; q.recoil=(q.re
       if(K.t>25){ K.st='leave'; K.t=0; q.act=null; } break; }
     case 'str': break;   // the street crimes move these (updateStr)
     case 'free': case 'grabbed': { if(K.st==='grabbed'){ q.speed=0; break; } const G=KID.den&&q===KID.hq?(denLocal(q.x,q.z).z<5.5?denAt(0,6):denAt(0,18)):{x:q.x+(q.x-player.x),z:q.z+(q.z-player.z)}; copMove(q,G.x-q.x,G.z-q.z,4,dt); turn(Math.atan2(G.x-q.x,G.z-q.z),6);
-      if(q===KID.hq&&K.t>2&&KID.den&&Math.hypot(q.x-KID.den.x,q.z-KID.den.z)>18){ const r=Math.round(mrr(300000,600000)/500)*500; addCash(r); { const f=CAST[q.cast]?.f; toast(`${f?'She':'He'} is free! The family sends you ${naira(r)}: "We no go forget you!"`,3.6); } KID.hostage=null; KID.hq=null; K.st='leave'; K.t=0; }
+      if(q===KID.hq&&K.t>2&&KID.den&&Math.hypot(q.x-KID.den.x,q.z-KID.den.z)>18){ guardSaved('kid'); const r=Math.round(mrr(300000,600000)/500)*500; addCash(r); { const f=CAST[q.cast]?.f; toast(`${f?'She':'He'} is free! The family sends you ${naira(r)}: "We no go forget you!"`,3.6); } KID.hostage=null; KID.hq=null; K.st='leave'; K.t=0; }
       else if(K.t>25) gangOut(q); break; }
     case 'raid': { const B=K.bike, bv=B&&B.v; if(bv){ const ex=bv.x-q.x, ez=bv.z-q.z, e=Math.hypot(ex,ez); if(e>14) copMove(q,ex,ez,2.4,dt); else if(MR()<dt*.4){ K.wx=bv.x+mrr(-10,10); K.wz=bv.z+mrr(-10,10); } if(K.wx!=null&&e<=14){ const wx=K.wx-q.x, wz=K.wz-q.z; copMove(q,wx,wz,Math.hypot(wx,wz)>1?1.6:0,dt); } }
       if((K.airT-=dt)<=0){ K.airT=mrr(2.5,5.5); gangAir(q); } q.aimOn=false; turn(d<25?face:q.yaw,4);
@@ -10871,6 +10874,7 @@ function bcEnd(){ for(const T of BC.tr){ for(const q of T.men) if(q.crook&&uprig
   if(BC.vic) BC.vic.bc=false; BC.tr=[]; BC.vic=null; BC.vq=null; BC.st='off'; BC.t=ENV.night?mrr(420,700):mrr(600,950); }
 const BC_PAY=3000000;   // the state's reward for a convoy wiped out (online, the server pays it: see 'bnd' in server/src/world.js)
 function bcFamily(){ if(ON&&ON.signedIn) ON.send({t:'bnd'}); else addCash(BC_PAY); credAdd('hero',60,false); const f=CAST[BC.cast]?.f;
+  guardSaved('kid');
   bigMsg('HERO OF LAGOS 🏆','rankup',`${naira(BC_PAY)} reward`);
   toast(`You stopped the bandits! ${f?'She':'He'} is safe. The government pays you ${naira(BC_PAY)}. But plenty money don land for your account… EFCC go hear.`,5.5);
   efcAfter();
@@ -10979,7 +10983,7 @@ function updateBCHostage(dt){ if(!BC.hostage||!CAMP) return; const d=Math.hypot(
   else if(d>170&&BC.hq){ if(BC.hq.crook&&BC.hq.crook.st==='held') gangOut(BC.hq); BC.hq=null; }
   const q=BC.hq; if(!q) return; if(!isAlive(q)){ if(q.state==='dead'){ toast('The hostage is dead.',2.4); BC.hostage=null; } BC.hq=null; return; }
   if(q.crook&&q.crook.st==='held'&&mode==='walk'&&Math.hypot(player.x-q.x,player.z-q.z)<1.8){ const guards=CAMPP.men.filter(m=>upright(m)&&Math.hypot(m.x-q.x,m.z-q.z)<25).length;
-    if(!guards||T0-(UB3.cutT||-99)>1.5){ UB3.cutT=T0; q.crook.st='bcfree'; q.crook.t=0; const r=Math.round(mrr(900000,1600000)/1000)*1000; addCash(r); const f=CAST[q.cast]?.f;
+    if(!guards||T0-(UB3.cutT||-99)>1.5){ UB3.cutT=T0; q.crook.st='bcfree'; q.crook.t=0; guardSaved('kid'); const r=Math.round(mrr(900000,1600000)/1000)*1000; addCash(r); const f=CAST[q.cast]?.f;
       toast(`You cut the rope! ${f?'She':'He'} runs for home. The family sends you ${naira(r)}.`,3.6); BC.hostage=null; BC.hq=null;
       if(guards) for(const g of CAMPP.men) if(g.crook&&(g.crook.st==='guard'||g.crook.st==='idle')){ if(g.wid){ g.crook.st='hunt'; g.crook.t=0; } else { g.state='fight'; g.atk=null; g.atkT=mrr(.3,.9); } } } } }
 
@@ -11238,6 +11242,7 @@ function robChoose(R){ openMenu("THE MAN'S MONEY",`The agberos ran. ${naira(R.ca
   {name:'Give it back to him',sub:'He go find you for house with something small (₦50,000), and the area go respect you',btn:'GIVE BACK',act(){ closeMenu(); robGive(R,true); }},
   {name:'Keep the money',sub:`${naira(R.cash)} for your pocket, now`,btn:'KEEP '+naira(R.cash),act(){ closeMenu(); robGive(R,false); }}]); }
 function robGive(R,back){ if(R.ph!=='won') return; R.ph='done'; R.t=0; const v=R.v;
+  if(back) guardSaved('rob');   // (a guard who keeps the man's money saved nobody)
   if(back){ ROB.owed.push({n:50000,t:Date.now()}); ROB.owed=ROB.owed.slice(-5); ROB.rep++; robSave();
     toast(mpick(['Baba: "God bless you my pikin! Where you dey stay? I go bring something for you."','Baba: "Ah! You be good person. I no go forget you. I go find you for your house."']),3.4);
     if(v) v.tact='talk'; if(PH) PH.event('hero',{place:placeNameAt(R.x,R.z)}); }
@@ -14492,7 +14497,8 @@ const noShift=()=>!!HUS.shl&&HUS.shl.n<=0&&HUS.shl.d===new Date().toDateString()
    src/hoteljob.js and src/bouncer.js have the posts, the work and the apps; the servers' files of the same names keep shifts and pay.
    Here: the staff and the guests who walk through the lobby, what the places in the hotel say to a worker, and the gate at night. */
 const STOJ={J:null,F:null}, stoSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'sto',...o}); };   // the furniture store: src/storejob.js
-const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='store'?STOJ.J:id==='hotel'?HTL.J:id==='bouncer'?BNC.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); };
+const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='store'?STOJ.J:id==='hotel'?HTL.J:id==='bouncer'?BNC.J:id==='guard'?GRD.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); };
+const GRD={J:null,at:[],door:null,kT:-99,qT:-99}, grdSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'grd',...o}); };   // the security officer (see below)
 const jobPos=()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player, hotelCur=()=>{ const h=HOTELS[H.cur]; return mode==='interior'&&h&&ROOM&&typeof ROOM.label==='string'&&ROOM.label.startsWith(h.name)?h:null; };
 // one work at a time: taking this one leaves the bank, the hotel or the club you worked for
 function jobOnly(id){ if(id!=='store'&&STOJ.J.me&&STOJ.J.me.on) stoSend({a:'quit'}); if(id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(id!=='hotel'&&HTL.J.me&&HTL.J.me.on) htlSend({a:'quit'}); if(id!=='bouncer'&&BNC.J.me&&BNC.J.me.on) bncSend({a:'quit'}); if(id!=='teacher'&&tchIn()) tchSend({a:'quit'}); }
@@ -14508,6 +14514,7 @@ HTL.J=HJX.createHotelJob({...jobAct('hoteljob','Your hotel','#7a2636','🏨'),se
 // starts, and your own clothes come back when you walk out of the hotel. Kept over a reload, so nobody stays in uniform by accident.
 try{ WKIT.on=JSON.parse(localStorage.getItem('naija-workwear')||'null'); }catch(e){}
 function hotelKit(){ const J=HTL.J, me=J&&J.me, id=WARD.cur; if(!hero||!hero.cObj||WARD.busy) return; const C=isV2(id)?V2.casts[id]:null, outs=C&&C.meta&&C.meta.outfits; if(!outs) return;
+  if(GRD.J.W.on||WKIT.on&&WKIT.on.k==='guard') return;   // (guardKit looks after that uniform)
   if(me&&me.on){ const add=['hotel',...(me.p>=4?['hoteldesk']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('hoteldesk')&&me.p>=4?'👔 Your front desk suit is in your wardrobe.':'👔 Your hotel uniform is in your wardrobe. You wear it at work.',4.5); } }
   const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
   const gate=!!(BNC.J&&BNC.J.W.on), inn=!!(J&&J.W.on&&mode==='interior');   // (the club lends its bouncers a black suit for the night: it is not theirs, so it is not in the wardrobe)
@@ -14571,7 +14578,7 @@ const hotelFront=act=>()=>{ if(!hotelDeskWork()) return act(); const b=ROOM.hote
 // a room was really paid for: the managers of this hotel hear of it
 const hotelBooked=(h,price)=>{ const i=HJX.NAMES.indexOf(HOTELS[h].name); if(i>=0&&price>0) setTimeout(()=>htlSend({a:'book',h:i}),2500); };
 function jobMsg(m){ const J=m.t.startsWith('bnc')||m.w==='bnc'?BNC.J:HTL.J, was=J.me; J.on(m); if(m.t==='htlpaid') JOBEV('hotel_shift'); if(m.t==='bncpaid') JOBEV('gate_night'); if(was===null&&J.me&&J.me.on&&LIFE.job&&LIFE.job!==(J===HTL.J?'hotel':'bouncer')) (J===HTL.J?htlSend:bncSend)({a:'quit'}); }
-function jobTick(dt){ storeTick(dt); HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); }
+function jobTick(dt){ storeTick(dt); HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); guardTick(dt); }
 /* ---- the furniture store: the work, the customers and the staff are in src/storejob.js */
 STOJ.J=SJX.createStoreJob({...jobAct('storejob','Your store','#1f4d3a','🛋️'),send:stoSend,openMenu,closeMenu,fade:f=>fadeSwap(f),stores:()=>[{name:'NAIJA HOME',door:GRA_DOOR.naijahome}],
   cur:()=>mode==='interior'&&ROOM&&ROOM.name==='int_naija_home'?'NAIJA HOME':null,way:p=>{ if(mode==='interior'&&ROOM&&ROOM.name==='int_naija_home'){ closePhone(); return toast('You are in your store. Go to the staff board by the door.',3); } jobWay(p); },
@@ -14598,6 +14605,42 @@ function gateTick(dt){ if(BNC.on&&(BNC.t-=dt)<0){ BNC.t=9+Math.random()*10; if(B
     const dx=w.x-p.x, dz=w.z-p.z, d=Math.hypot(dx,dz); if(d<.12){ g.way.shift(); continue; } const q=Math.min(d,1.35*dt); p.x+=dx/d*q; p.z+=dz/d*q; p.y=groundY(p.x,p.z); r.rotation.y=lerpA(r.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*7)); gateAnim(g,1,dt); } }
 function gateAnim(g,v,dt,ar=0){ const b=g.b; b.v+=(v-b.v)*Math.min(1,dt*8); b.aw.setEffectiveWeight(b.v); const k=b.ar?(b.k=(b.k||0)+(ar-(b.k||0))*Math.min(1,dt*6)):0; if(b.ar) b.ar.setEffectiveWeight(k); b.ai.setEffectiveWeight(Math.max(0,1-b.v-k)); b.mixer.update(dt); }
 for(const c of VENUES.clubs){ const q=gateOf(c.i); if(q) DOORS.push({x:q.x,z:q.z,get r(){ return BNC.J.S.me&&BNC.J.S.me.on&&BNC.J.S.me.c===c.i?1.7:0; },label:()=>BNC.J.gate(c.i),act:()=>BNC.J.act(c.i)}); }
+/* ---- the security officer: src/guardjob.js has the ranks, the work and the app; server/src/guardjob.js keeps the shifts and the pay.
+   Here: where the seven posts are, the people who make trouble, the uniform, the gun, and what the game tells the job (a person saved,
+   an innocent person killed). Nothing new is built: the schools, the CBN, the car stand, the checkpoints and the airport are the game's own. */
+const guardAnchor=k=>{ const V=CAMPUS.vip&&CAMPUS.vip.s.gate; return k==='school'?V?{x:V.mx,z:V.mz,ry:V.ry||0}:null:k==='road'?{x:1165.6,z:-540.3,ry:0}:k==='cbn'?CBN_AT?{...setPt(CBN_AT,20,-84),ry:CBN_AT.ry+Math.PI}:null:k==='shop'?gp('naijahome',0,4):k==='cars'?VENUES.carstand?{x:VENUES.carstand.door.x,z:VENUES.carstand.door.z,ry:VENUES.carstand.r.ry}:null:k==='check'?CPB.list[0]||null:k==='air'?AIRPORT?{x:AIRPORT.TX,z:AIRPORT.TZ+48,ry:0}:null:null; };
+// a free place to stand near it: not in a wall, not on the road, not in front of another door (looked at again when more of the place has loaded)
+function guardSpot(c){ const P=GDX.PLACES[c], a=P&&guardAnchor(P[0]), old=GRD.at[c]; if(!a) return null; if(old&&(GRD.J.W.on||!resolveCircle({x:old.x,z:old.z},.4))) return old;
+  for(let r=3.6;r<14;r+=.8) for(let i=0;i<16;i++){ const w=a.ry+(i%2?-1:1)*Math.ceil(i/2)*Math.PI/8, x=a.x+Math.sin(w)*r, z=a.z+Math.cos(w)*r; if(!onLand(x,z,.6)||resolveCircle({x,z},.5)||roadAt(x,z,.4)||DOORS.some(d=>d!==GRD.door&&Math.hypot(d.x-x,d.z-z)<3.6)) continue; return GRD.at[c]={x,z,ry:w}; }
+  return GRD.at[c]={x:a.x,z:a.z,ry:a.ry}; }
+const guardPost=()=>GRD.J.me&&GRD.J.me.on?guardSpot(GRD.J.me.c):null, guardNearest=()=>{ const f=jobPos(); let b=0, bd=1e18; GDX.PLACES.forEach((P,c)=>{ const a=guardAnchor(P[0]), d=a?Math.hypot(a.x-f.x,a.z-f.z):1e18; if(d<bd){ bd=d; b=c; } }); return b; };
+// somebody near you is being taken or robbed: a guard may leave the post to help
+const guardDanger=()=>{ const f=jobPos(), n=q=>!!q&&Math.hypot(q.x-f.x,q.z-f.z)<150; return n(ROB.ev)||n(KID.ev&&(KID.ev.vic||KID.ev.v))||n(STR.ev&&STR.ev.V)||BC.st!=='off'&&(n(BC.vic)||BC.tr.some(T=>n(T.v))); };
+GRD.J=GDX.createGuardJob({...jobAct('guardjob','Guard company','#3c4a2a','🛡️'),send:grdSend,spot:guardSpot,near:guardNearest,onFoot:()=>mode==='walk',key:()=>EKEY(),danger:guardDanger,join:c=>{ jobTake('guard'); grdSend({a:'join',c}); },quit:()=>grdSend({a:'quit'}),
+  paid:()=>{ cashHUD(); if(PH) PH.event('hustle'); },   // (no street cred for a shift: only for a person saved)
+  saved:()=>{ credAdd('rescue',80,false,'you saved somebody'); cashHUD(); if(PH) PH.event('hustle'); },
+  cut:n=>{ if(PH) PH.event('sms',{id:'guardjob',n:'Guard company',c:'#3c4a2a',e:'🛡️',x:`You killed an innocent person. Your pay is 30% lower for your next ${n} shifts. Your gun is for bandits and robbers only.`}); },
+  duty(on){ if(!on) return; if(!ARMS.own.ak){ ARMS.own.ak=2; ARMS.mag=WEAPONS.ak.mag; saveArms(); weapHUD(true); setTimeout(()=>toast('🛡️ The company gives you a gun. Only for bandits and robbers! Kill an innocent person and the police arrest you.',5.5),4800); } else if(ARMS.own.ak===2&&ARMS.mag<WEAPONS.ak.mag&&!ARMS.ammo){ ARMS.mag=WEAPONS.ak.mag; saveArms(); weapHUD(true); } },   // (2: the company's gun, it goes back when you leave the work)
+  trouble(c,one){ for(const s of one?[1]:[-1,1]) guardPerson(c,s,one); }, calm(){ for(const g of BNC.list) if(g.guard) g.end=1; }});
+// the people who make trouble at the post (they walk like those at the gate of the club: gateTick)
+function guardPerson(c,s,one){ const q=guardSpot(c), P=gbPool(GB_M); if(!q||!P.length) return; const id=P[(Math.random()*P.length)|0], C=PEOPLE.casts[id], wk=C.clips.walk||C.clips.walk2, ic=C.clips.idle_1||C.clips[C.idle0], sx=Math.sin(q.ry), cx=Math.cos(q.ry), at=(u,v)=>({x:q.x+u*cx+v*sx,z:q.z-u*sx+v*cx}); if(!wk||!ic) return;
+  const a=at(s*3.4,8), b=cbnPerson(scene,id,{...a,y:groundY(a.x,a.z),yaw:q.ry+Math.PI},ic,[],HFIT.m); if(!b) return; b.ai=b.mixer.clipAction(ic); b.aw=b.mixer.clipAction(wk); b.aw.play(); b.v=1; const ar=one?null:C.clips.argue||C.clips.talk; if(ar){ b.ar=b.mixer.clipAction(ar); b.ar.play(); b.ar.setEffectiveWeight(0); }
+  BNC.list.push({b,bad:true,guard:1,s,way:[one?at(0,1.9):at(s*.55,2.6)],home:at(s*5,11),face:one?q.ry+Math.PI:Math.atan2(-s*cx,s*sx),wait:0}); }
+DOORS.push(GRD.door={get x(){ const q=guardPost(); return q?q.x:1e7; },get z(){ const q=guardPost(); return q?q.z:1e7; },get r(){ const J=GRD.J; return J.me&&J.me.on&&!J.W.sent?J.W.bad?4.5:J.W.on?1.6:3.2:0; },label:()=>GRD.J.say(),act:()=>GRD.J.act()});
+// the uniform: it goes into your wardrobe with the work, you wear it on a shift, and your own clothes come back after it
+function guardKit(){ const J=GRD.J, me=J.me, id=WARD.cur; if(!hero||!hero.cObj||WARD.busy) return; const C=isV2(id)?V2.casts[id]:null, outs=C&&C.meta&&C.meta.outfits; if(!outs) return;
+  if(me&&me.on&&!LIFE.own.includes('guard')&&outs.some(o=>o.id==='guard')){ LIFE.own.push('guard'); lifeSave(true); toast('👔 Your security uniform is in your wardrobe. You can wear it any time.',4.5); }
+  const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} }, mine=WKIT.on&&WKIT.on.k==='guard';
+  if(J.W.on){ const i=fitsOf(C,['guard','suit','office'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!mine||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),k:'guard'}; wearFit(i,true); keep(); } }   // (somebody with no room for the uniform wears a suit)
+  else if(mine&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&/^(guard|suit|office)$/.test(o.id)) wearFit(w.i,true); } }
+function guardTick(dt){ const J=GRD.J, me=J.me; J.tick(dt); guardKit(); if(J.W.on&&hero&&!PHONE.open) hero.still=0;   // (no phone in the hand on duty)
+  if(me&&me.on&&LIFE.job&&LIFE.job!=='guard'&&T0-GRD.qT>5){ GRD.qT=T0; grdSend({a:'quit'}); }   // one work at a time
+  if(me&&!me.on&&ARMS.own.ak===2){ delete ARMS.own.ak; ARMS.mag=0; if(ARMS.cur==='ak') ARMS.cur='fists'; ARMS.aim=false; ARMS.trig=false; saveArms(); lastMode=null; weapHUD(true); toast('You gave the gun back to the company.',3); } }
+function guardMsg(m){ GRD.J.on(m); if(m.t==='grdpaid') JOBEV('guard_shift'); }
+function guardSaved(k){ if(GRD.J) GRD.J.saved(k==='car'?'rob':k); }
+// innocent: not a robber, a kidnapper, a bandit, a cult boy, a man in a street fight or an area boy who attacks you. A police officer counts as innocent.
+function guardKill(p,how){ const J=GRD.J; if(!J||!J.me||!J.me.on||!/^(gun|fight|blast|fire)$/.test(how)||T0-GRD.kT<12) return; if(p.crook&&p.crook.k!=='vic'||p.brawl||p.toll||badMan(p)||p.cast==='areaboy'&&!/^(walk|idle|spot|react|shop|cop)$/.test(p.state)) return; if(J.killed()){ GRD.kT=T0; setTimeout(()=>guardArrest(0),1500); } }
+function guardArrest(n){ if(JAIL.left>0||COPS.bust) return; if(busy||FIGHT.dead||mode==='enter'){ if(n<20) setTimeout(()=>guardArrest(n+1),1000); return; } busted(); }
 // the card in My Job: your post, the pay and how far the next one is
 function postRank(P,id){ if(P.rank) return P.rank(); const g=P.prog(), m=P.me, L=id==='hotel'?HJX.POSTS:BNX.POSTS, i=m?m.p:0, u=id==='hotel'?'shifts':'nights'; return {n:`${P.title()} · ${naira(id==='hotel'?P.dayPay(i):L[i][2])} a ${id==='hotel'?'day':'night'}`,pay:0,next:g.next,pts:m?m.sh:0,of:g.to,from:g.from,by:u,u,pol:false,set:''}; }
 const JOBS=[
@@ -15009,6 +15052,14 @@ const JOB_STEPS={teacher:[['door','Dress well, go to any school'],['person','Tea
   resto:[['person','Serve food for a wage'],['door','Buy your own small place'],['cash','Grow it and hire workers']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
   agbero:[['bus','Join the park union'],['walk','Stop the danfos'],['cash','Collect the ticket money']],police:[['shield','Join at a police desk'],['walk','Patrol the streets'],['cash','Arrest wanted people']],
   boss:[['cash','Save your money'],['door','Buy a buka or a shop'],['person','Customers pay you']],seller:[['bag','Buy the side bag'],['leaf','Take from a farmer'],['cash','Deliver to clients']]};
+// the security officer among the works (the work itself: guardjob.js)
+JOBS.splice(JOBS.findIndex(j=>j.id==='bouncer')+1,0,{id:'guard',n:'Security officer',e:'🛡️',now:0,d:'Guard a school, the Central Bank gate, the airport, a car stand and more. You get a uniform and a gun. Climb 8 ranks, and save people from kidnappers and robbers.',
+  start:()=>{ const q=GRD.J.place(); return q?{x:q.x,z:q.z,ry:0}:null; },
+  steps:[{t:'Join the guard company: Guard Job on your phone (play online)',ok:()=>!!(GRD.J.me&&GRD.J.me.on),go:()=>GRD.J.place()},{t:'Work your first shift at your post',ok:()=>!!(GRD.J.me&&GRD.J.me.sh>0),go:()=>GRD.J.place()},{t:'Work a full day: 4 shifts',ok:()=>!!(GRD.J.me&&GRD.J.me.sh>=4),go:()=>GRD.J.place()}]});
+JOB_RANK.guard=GDX.POSTS.map(q=>q[0]); JOB_HOW.guard='shifts at your post and people you save';
+DAY_WORK.guard=()=>({t:'Today: work your 4 shifts at your post',ok:()=>GRD.J.done(),go:()=>GRD.J.place()});
+HUS_INFO.guard={pay:'₦360,000 a day, up to ₦6,500,000 a day',need:'Nothing. Uniform and gun are free · play online',hard:2,tag:'NEW · 8 RANKS TO CLIMB'};
+JOB_STEPS.guard=[['phone','Pick a place in Guard Job'],['shield','Guard it for 6 minutes'],['cash','Get paid and move up']];
 // the side hustle beside your work: a shift behind the counter of a food joint (your own, or one nobody owns)
 function sideRows(){ try{ if(!(ON&&ON.signedIn)) return []; const L=Object.values(BIZ.sites()).filter(b=>/^(buka|mama|canteen)$/.test(b.kind)&&b.pub), mine=L.find(b=>b.mine), free=nearestOf(L.filter(b=>!b.pub.o),player.x,player.z), b=mine||free; if(!b) return [];
   return [{h:LIFE.job==='resto'?'Your food work':'Side hustle',rows:[{name:mine?mine.pub.n:'Serve food at a joint',sub:mine?'Work a shift at your own place, collect your till':'Serve 10 customers for a wage and tips, or buy the place. 4 shifts a day',btn:'GO',act:()=>{ closePhone(); const n=mine?mine.pub.n:{buka:'Buka',mama:'Mama Put',canteen:'Canteen'}[b.kind]; mapView.setDest(b.x,b.z,{name:n,x:b.x,z:b.z}); toast(`Follow the red line to ${n}.`,2.6); }}]}]; }catch(e){ return []; } }
@@ -16464,6 +16515,7 @@ try{ ON=createOnline({ THREE, scene, camera,
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), htl:m=>jobMsg(m), tch:m=>tchOn(m), sto:m=>stoMsg(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
+  grd:m=>guardMsg(m),
   talk:TALKX, at:()=>player, nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, live:m=>{ if(LIVEX) LIVEX.on(m); }, dm:m=>{ if(m.t==='dmout'&&LIVEX) LIVEX.out(); if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
   biz:m=>{ if(BIZ) BIZ.on(m); if(m.t==='bzdone') shiftDone(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),

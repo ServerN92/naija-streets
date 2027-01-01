@@ -11,6 +11,7 @@ const O = {
   // everybody
   store: [50], storesuit: [80],
   hotel: [50], hoteldesk: [80], rags: [0, 'r'], towel: [0, 'c'], police: [95], efcc: [95],
+  guard: [65],
 };
 // the Royal Collection: the ones cut for business; every other piece is for parties and palaces
 const ROYAL = { msavile: 100, mboss: 100, msenator: 95, magbada: 95, garden: 100 };
