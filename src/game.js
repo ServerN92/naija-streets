@@ -7348,11 +7348,14 @@ function fightPed(p,dt){ const dx=player.x-p.x, dz=player.z-p.z, d=Math.hypot(dx
   if(p.speed>0&&(mvx||mvz)){ const l=Math.hypot(mvx,mvz)||1, c={x:p.x+mvx/l*p.speed*dt,z:p.z+mvz/l*p.speed*dt}; resolveCircle(c,.32); if(onLand(c.x,c.z)){ p.x=c.x; p.z=c.z; } } }
 function calmPed(p){ p.atk=null; p.giveUp=0; if(p.spot){ p.state='spot'; p.act=null; nextAct(p); } else { replanPed(p); p.startT=1.6; } }
 // you are tougher than the people on the street, but a gang of area boys can still beat you to death
+// half a minute after you wake up at the hospital nothing hurts you, unless you start a fight yourself
+const woke=()=>T0-(FIGHT.wokeT??-99)<30&&!(FIGHT.lastAtk>FIGHT.wokeT)&&!((ARMS.lastShot||-99)>FIGHT.wokeT);
 function hitPlayer(dmg,from,how){ if(FIGHT.ko||FIGHT.dead||busy||mode==='interior'||(hero&&hero.ov&&hero.ov.name==='takedown_a')) return;
+  if(woke()) return;
   if(T0<FIGHT.inv&&how!=='car'){ FIGHT.counter=T0+1.2; whoosh(); return; }   // dodged: your next blow lands harder
   dmg=vestTake(dmg,how); FIGHT.hp-=dmg/1.5; FIGHT.calmT=0; camState.shake=Math.min(1.2,camState.shake+.45); thud();
   { const ux=from?player.x-from.x:0, uz=from?player.z-from.z:0, l=Math.hypot(ux,uz)||1; bleed(player.x,how==='shot'?1.25:1.5,player.z,ux/l,uz/l,how==='car'?10:how==='shot'?6:3,1.4); hurtFrom(from,dmg); if(how==='shot') wound(player,mpick(['chest','belly','armL','armR','legL','legR']),ux/l,uz/l,.044,{run:1.6,grow:5}); else if(how!=='car'||MR()<.8) wound(player,how==='car'?mpick(['head','armL','chest']):MR()<.6?'jaw':'head',ux/l,uz/l,.02,{run:1.4,grow:4}); } if(CARRY.p) carryDrop(true);
-  if(FIGHT.hp<=0){ if(how==='baton'){ FIGHT.hp=1; busted(); return; } playerDie(how||'beaten'); return; }
+  if(FIGHT.hp<=0){ if(how==='baton'){ FIGHT.hp=1; busted(); return; } FIGHT.byCop=!!(from&&from.cop); playerDie(how||'beaten'); return; }
   if(how==='shot'&&(MR()<.7||aimingNow())) return;   // a bullet: a jolt, not always a stagger
   const o=hero&&hero.ov; if(!o||!o.lock||(o.atk&&!o.heavy)) heroDo(MR()<.6?'hit_head':'hit_body',{force:true,ts:1.8}); FIGHT.chain=0; FIGHT.buf=null; }
 // dead: you fall, the screen goes dark, and you wake up at LUTH with your stars gone
@@ -7362,12 +7365,12 @@ function playerDie(how){ if(FIGHT.dead) return; if(UNION&&UNION.fightHere()) UNI
   else if(!THR.pre&&!heroThrow(-Math.sin(player.yaw),-Math.cos(player.yaw),0,true)) heroDo('uppercut',{force:true,ts:1.2,onEnd:()=>heroDo('lie',{force:true,pause:true})});   // beaten, shot: you go over backwards
   for(const p of FIGHT.attackers) calmPed(p); const ban=deathBanner(how,THR.v);
   if(THR.pre) THR.msg=ban; else { bloodPool(player.x,player.z,1.4,4); bigMsg(...ban); }   // thrown: the blood and the words when you land
-  toast(how==='train'?'The train jam you. You don die!':how==='car'?'You were hit by a car. You don die!':how==='crash'?'You crashed. You don die!':how==='shot'?'Police bullets got you. You don die!':how==='blast'?'The blast got you. You don die!':how==='fire'?'The fire got you. You don die!':'The area boys beat you finish. You don die!',3.2);
-  setTimeout(()=>{ fadeSwap(()=>{ if(mode==='drive') exitCar(); if(hero&&hero.ov){ hero.ov.a.stop(); hero.ov=null; } releaseCop(); clearCops(); CASE.on=false; if(RAID.v) leaveRaid(true); FIGHT.heat=0; FIGHT.ko=false; FIGHT.dead=false; FIGHT.hp=100; FIGHT.calmT=99; WOUND.me.list=[];
+  toast(how==='train'?'The train jam you. You don die!':how==='car'?'You were hit by a car. You don die!':how==='crash'?'You crashed. You don die!':how==='shot'?(FIGHT.byCop?'Police bullets got you. You don die!':'Bullets got you. You don die!'):how==='blast'?'The blast got you. You don die!':how==='fire'?'The fire got you. You don die!':'The area boys beat you finish. You don die!',3.2);
+  setTimeout(()=>{ fadeSwap(()=>{ if(mode==='drive') exitCar(); if(hero&&hero.ov){ hero.ov.a.stop(); hero.ov=null; } releaseCop(); clearCops(); CASE.on=false; if(RAID.v) leaveRaid(true); FIGHT.heat=0; FIGHT.ko=false; FIGHT.dead=false; FIGHT.hp=100; FIGHT.calmT=99; WOUND.me.list=[]; const soon=T0-(FIGHT.wokeT??-999)<180; FIGHT.wokeT=T0;
     const hd=HSP.sites[0], wk=hd?{x:hd.x+Math.sin(hd.ry)*1.6,z:hd.z+Math.cos(hd.ry)*1.6,ry:hd.ry}:LUTH;   // you come out of the hospital door itself
     Object.assign(player,{x:wk.x,z:wk.z,yaw:wk.ry,speed:0}); player.y=0; camState.yaw=wk.ry; camState.pitch=.26;
-    const bill=Math.min(CASH.n,Math.round(Math.min(5e7,Math.max(15000,CASH.n*.1))/50)*50); addCash(-bill,undefined,'Hospital bill'); ARMS.aim=false; ARMS.trig=false;
-    toast(`You woke up at LUTH, Idi-Araba. The doctors don patch you up (bill ${naira(bill)}). Take am easy o!`,5); }); },THR.pre?4400:3600); }
+    const bill=soon?0:Math.min(CASH.n,Math.round(Math.min(5e7,Math.max(15000,CASH.n*.1))/50)*50); if(bill) addCash(-bill,undefined,'Hospital bill'); ARMS.aim=false; ARMS.trig=false;
+    toast(`You woke up at LUTH, Idi-Araba. The doctors don patch you up (${soon?'no bill this time':'bill '+naira(bill)}). Take am easy o!`,5); }); },THR.pre?4400:3600); }
 // ---- the police
 const badMan=p=>!!p.robber||(!!p.crook&&(p.gang==='kid'||p.gang==='str'))||T0-(p.badT??-99)<40;   // robbers and kidnappers: the police thank you
 function crime(p,k=1){ const civ=p.cast!=='areaboy'&&!p.cop; addHeat((civ?.15:.05)*k);
@@ -7554,13 +7557,13 @@ function updateRaid(dt){ if(RAID.cool>0) RAID.cool-=dt; const v=RAID.v; if(!v) r
     const found=mode!=='interior'&&!FIGHT.dead&&(dS<26||dC<18||(dC<48&&RAID.los));   // still at the scene, or they can see you
     for(const q of cops) if(q.asking&&q.asking.state==='react'&&Math.hypot(q.x-q.asking.x,q.z-q.asking.z)<2) q.asking.timer=Math.max(q.asking.timer,.6);   // the witness keeps talking
     if(found&&starCount()>0){ caseFound(v,cops); return; }
-    if(found&&mode==='walk'&&!busy&&dS<24&&(T0-FIGHT.lastAtk<60||FIGHT.near||CARRY.p)){ CASE.on=false; arrest(); return; }   // you were in the fight
+    if(found&&mode==='walk'&&!busy&&dS<24&&(T0-FIGHT.lastAtk<60||CARRY.p)){ CASE.on=false; arrest(); return; }   // you were in the fight (somebody who was only attacked is free)
     if(RAID.t>15){ for(const q of cops) q.asking=null; RAID.phase='load'; RAID.t=0; RAID.sus=pickSuspects(); if(starCount()>0) caseClosed();
       if(RAID.sus.length&&dS<70){ sayT=5; toast('Police: "Nobody move! Everybody wey dey fight, enter motor!"',3); } }
     return; }
   if(RAID.phase==='board'){ const g=(RAID.cops||[]).filter(q=>q.state==='copguard'&&q.van===v&&q.cop); if(!g.length||RAID.t>14){ for(const q of g) offPed(q); RAID.cops=[]; endRaid(); } return; }
   if(RAID.phase==='load'){ const dp=Math.hypot(player.x-v.x,player.z-v.z);
-    if(mode==='walk'&&!busy&&!FIGHT.dead&&dp<24&&(starCount()>0||T0-FIGHT.lastAtk<60||FIGHT.near||CARRY.p)){ arrest(); return; }   // you were in it too
+    if(mode==='walk'&&!busy&&!FIGHT.dead&&dp<24&&(starCount()>0||T0-FIGHT.lastAtk<60||CARRY.p)){ arrest(); return; }   // you were in it too
     let left=0; const fx=Math.cos(v.h), fz=-Math.sin(v.h), dx=v.x-fx*(v.c.def.L/2+.9), dz=v.z-fz*(v.c.def.L/2+.9);
     for(const p of RAID.sus){ if(p.state!=='arrest') continue; left++; const ex=dx-p.x, ez=dz-p.z, d=Math.hypot(ex,ez);
       if(d<.8){ JAIL.add(p.cast); offPed(p); continue; } p.speed+=(1.25-p.speed)*Math.min(1,dt*3); const st=Math.min(d,p.speed*dt); p.x+=ex/d*st; p.z+=ez/d*st; p.yaw=lerpA(p.yaw,Math.atan2(ex,ez),Math.min(1,dt*6)); }
