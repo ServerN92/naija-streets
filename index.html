@@ -21,13 +21,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="182f91e51e">
+<meta name="ns-build" content="f806b4d0ca">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=182f91e51e">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=f806b4d0ca">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -667,9 +667,9 @@ body.touchui .toast{max-width:min(560px,calc(100vw - 24px));font-size:13.5px;pad
 .oerr{margin:0;color:#ff9b8a;font-weight:700;font-size:14px}.ook{margin:0;color:#7ee2a0;font-weight:700;font-size:14px}
 .ome{margin:0;font-size:17px}.ome b{color:var(--danfo)}
 .onote{margin:6px 0 0;color:var(--muted);font-size:13px}
-.frrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.frrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.frrow b{flex:1 0 92px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow i{font-style:normal;font-size:12px;color:var(--muted)}.frrow i.on{color:#7ee2a0}.frrow button{flex:none;min-height:38px;border-radius:9px;border:none;padding:0 12px;font-weight:700;background:rgba(255,255,255,.1);color:var(--cream)}
-.frrow button.yes{background:var(--danfo);color:var(--ink)}.frhd{margin:10px 0 2px;font-size:13px;color:var(--danfo);font-weight:700}
+.frrow button.fam{background:#1f9d57;color:#fff}.frrow button.yes{background:var(--danfo);color:var(--ink)}.frhd{margin:10px 0 2px;font-size:13px;color:var(--danfo);font-weight:700}
 #frBtn{position:relative}#frBtn em{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font:700 11px/18px sans-serif;font-style:normal;text-align:center}
 .okick{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.4);font-size:14px;display:flex;flex-direction:column;gap:8px}
 .okick button{align-self:flex-start;min-height:42px;border-radius:10px;border:none;background:var(--danfo);color:var(--ink);font-weight:700;padding:0 14px}
@@ -732,6 +732,7 @@ body.touchui .loc{font-size:12px;opacity:.88;line-height:1.1}
 @media (max-width:480px){body.touchui .me.open{margin-top:20px;z-index:2}body.touchui .me.open .meb{width:178px}body.touchui .stars{font-size:14px;letter-spacing:1px}body.touchui .hunt{font-size:10px;padding:4px 6px}body.touchui .vitals2{gap:5px}}
 /* ---- phones: every item has its own place. Top left: you. Top right: map, phone, bag, more. Top middle: messages only. Bottom right: thumb buttons. ---- */
 #moreBtn{display:none}
+.fschip{position:fixed;z-index:12;top:calc(100px + var(--st));right:calc(14px + var(--sr));display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 9px;border:0;border-radius:18px;background:rgba(14,17,22,.78);color:#fff;font:700 14px/1 var(--fb);touch-action:manipulation}.fschip::before{content:'';position:absolute;inset:-6px}.fschip[hidden],body.more .fschip,body.mapon .fschip,body.fbon .fschip{display:none}.fschip svg{width:18px;height:18px;fill:none;stroke:var(--danfo);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .bartip{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(8,10,14,.72);color:#fff;text-align:center;touch-action:pan-y}.bartip[hidden]{display:none}
 .bartip div{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:420px;touch-action:pan-y}.bartip svg{width:54px;height:54px;fill:none;stroke:var(--danfo);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:barUp 1.3s ease-in-out infinite}@keyframes barUp{0%{transform:translateY(16px);opacity:.2}60%,100%{transform:translateY(-8px);opacity:1}}
 .bartip b{font-size:22px}.bartip span{font-size:15px;color:#e9e1d0}.bartip p{display:flex;gap:10px;margin:10px 0 0}.bartip button{font:700 15px var(--fb);min-height:44px;padding:0 18px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff}#barHome{background:var(--danfo);color:var(--ink)}
@@ -777,6 +778,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
 </head>
 <body>
 <div id="view"></div>
+<button type="button" class="fschip" id="fsChip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
 <div class="bartip" id="barTip" hidden role="dialog" aria-label="Hide the browser bar"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><b>Swipe up to hide the bar</b><span>One swipe up anywhere, and the game gets the whole screen.</span><p><button type="button" id="barHome">Full screen for good</button><button type="button" id="barNo">Play like this</button></p></div></div>
 <div id="fade"></div>
 <div id="big" class="big" hidden></div>
@@ -1130,7 +1132,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=182f91e51e"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=f806b4d0ca"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1160,7 +1162,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=182f91e51e"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=f806b4d0ca"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}

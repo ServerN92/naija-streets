@@ -55,7 +55,7 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
     wait: q(`SELECT id, m FROM notice n WHERE who='all' AND off=0 AND t > ? AND t >= ? AND NOT EXISTS (SELECT 1 FROM notice_seen s WHERE s.nid=n.id AND s.uid=?) ORDER BY id DESC LIMIT ${CT.show}`),
     saw: q('INSERT OR IGNORE INTO notice_seen(nid,uid) VALUES(?,?)'), count: q('UPDATE notice SET seen=seen+1 WHERE id=?'),
     old: q('DELETE FROM notice_seen WHERE nid IN (SELECT id FROM notice WHERE t < ?)'), list: q('SELECT * FROM notice ORDER BY id DESC LIMIT 50'),
-    giftAdd: q('INSERT INTO ogift(uid,t,n,m) VALUES(?,?,?,?)'), giftNew: q('SELECT id, n, m FROM ogift WHERE uid=? AND seen IS NULL ORDER BY id LIMIT 5'), giftSaw: q('UPDATE ogift SET seen=? WHERE id=? AND uid=? AND seen IS NULL'), gifts: q('SELECT t, n, m, seen FROM ogift WHERE uid=? ORDER BY id DESC LIMIT 5'),
+    giftAdd: q('INSERT INTO ogift(uid,t,n,m) VALUES(?,?,?,?)'), giftNew: q('SELECT id, n, m FROM ogift WHERE uid=? AND seen IS NULL ORDER BY id LIMIT 5'), giftSaw: q('UPDATE ogift SET seen=? WHERE id=? AND uid=? AND seen IS NULL'), gifts: q('SELECT t, n, m, seen FROM ogift WHERE uid=? ORDER BY id DESC LIMIT 5'), ones: q('SELECT g.t, g.n, g.m, g.seen, g.uid, u.name FROM ogift g JOIN users u ON u.id=g.uid ORDER BY g.id DESC LIMIT 30'),
     want: q("SELECT COUNT(*) n FROM unews w JOIN users u ON u.id=w.uid WHERE w.yes=1 AND COALESCE(u.email,'') != ''"),
     all: q('SELECT COUNT(*) n FROM users'), lands: q("SELECT ct, COUNT(*) n FROM udev WHERE cur=1 AND ct != '' GROUP BY ct ORDER BY n DESC, ct LIMIT 60"),
   };
@@ -90,5 +90,5 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
   function gift(uid, n, m) { const id = Number(Q.giftAdd.run(uid, now(), n, m).lastInsertRowid), C = ctx.online.get(uid); if (C) ctx.send(C, { t: 'nw', g: [{ id, n, m }] }); return id; }
   function stop(id) { if (!Number.isSafeInteger(id) || !Q.off.run(id).changes) return false; for (const C of ctx.online.values()) ctx.send(C, { t: 'nw', x: id }); return true; }
   const show = d => ({ name: phoneName(d.os, d.code, d.scr, d.ver), os: d.os, ver: d.ver || '', br: d.br || '', ct: d.ct || '', code: d.code, t: d.t });
-  return { hello, handle, post, stop, gift, giftText, gifts: uid => Q.gifts.all(uid), show, devs: uid => Q.devs.all(uid).map(show), news: uid => newsOf(uid), list: () => Q.list.all().map(n => ({ ...n, live: !n.off && n.who === 'all' && n.t > now() - CT.days * DAY })), want: () => Q.want.get().n, lands: () => Q.lands.all() };
+  return { ones: () => Q.ones.all(), hello, handle, post, stop, gift, giftText, gifts: uid => Q.gifts.all(uid), show, devs: uid => Q.devs.all(uid).map(show), news: uid => newsOf(uid), list: () => Q.list.all().map(n => ({ ...n, live: !n.off && n.who === 'all' && n.t > now() - CT.days * DAY })), want: () => Q.want.get().n, lands: () => Q.lands.all() };
 }

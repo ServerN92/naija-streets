@@ -67,6 +67,11 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
       if (say) world.contacts.gift(u.id, n, say);
       return { cash: next };
     },
+    // a message to one player, without money (with money it is 'cash')
+    say(u, b) {
+      if (!cleanMsg(b.m)) throw 'Write a message first.'; const say = world.contacts.giftText(b.m);
+      world.contacts.gift(u.id, 0, say); record('say', u, say); return {};
+    },
     // money the police took goes back to the player, once for each case, with a message
     refund(u, b) {
       const e = world.watch.one(+b.ev | 0); if (!e || e.uid !== u.id || !['jail', 'arrest', 'settle'].includes(e.k)) throw 'No such case.'; if (e.back) throw 'This money was given back already.';
@@ -137,7 +142,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
       record('list', null, L.length === 1 ? '1 player' : L.length + ' players');
       return json(res, 200, { rows: L.map(u => ({ id: u.id, name: u.name, email: u.email || '', news: u.news ? 1 : 0, dev: dev(u), created: u.created, seen: u.seen })) });
     }
-    if (p === 'notices') { const c = world.contacts; return json(res, 200, { rows: c.list(), online: world.online, all: S.total.get().n, want: c.want(), max: CT.msg, days: CT.days }); }
+    if (p === 'notices') { const c = world.contacts; return json(res, 200, { rows: c.list(), ones: c.ones(), online: world.online, all: S.total.get().n, want: c.want(), max: CT.msg, days: CT.days }); }
     if (p === 'notice' && req.method === 'POST') {
       const b = await readBody(req);
       try {

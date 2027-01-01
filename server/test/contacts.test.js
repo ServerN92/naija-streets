@@ -82,6 +82,7 @@ test('money from the owner comes with a message: at once when they play, or when
   const s = setup(), a = s.mk('Ada'), b = s.mk('Bola'), A = s.join(a); A.got.length = 0;
   assert.equal(s.c.giftText('  '), GIFT); assert.equal(s.c.giftText('Well\n done!'), 'Well done!'); assert.throws(() => s.c.giftText('x'.repeat(CT.msg + 1)));
   const g = s.c.gift(a, 50000, GIFT); assert.deepEqual(A.got, [{ t: 'nw', g: [{ id: g, n: 50000, m: GIFT }] }]);
+  { const z = s.c.gift(a, 0, 'Hello, only you'); assert.deepEqual(A.got.pop(), { t: 'nw', g: [{ id: z, n: 0, m: 'Hello, only you' }] }); assert.equal(s.c.ones()[0].m, 'Hello, only you'); }
   s.c.gift(b, 700, 'For you'); s.clock.t += 40 * DAY; let B = s.join(b); assert.equal(B.got[0].g.length, 1); assert.equal(B.got[0].g[0].n, 700);
   s.c.handle(A, { a: 'got', id: B.got[0].g[0].id }); assert.equal(s.c.gifts(b)[0].seen, null, 'nobody else can press OK for them');
   s.c.handle(B, { a: 'got', id: B.got[0].g[0].id }); assert.equal(s.c.gifts(b)[0].seen, s.clock.t); B = s.join(b); assert.equal(B.got[0].g.length, 0);

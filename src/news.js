@@ -39,7 +39,7 @@ export function createNews(A) {
   }
   function next() {
     const g = G[0], n = Q[0], due = ask && Date.now() - inAt > A.wait; if (cur || !(g || n || due) || !A.signed() || !A.free()) return;
-    if (g) return card(g, 'Naija Streets has credited you!', g.m, '', [['OK, thank you', 1, () => { G = G.filter(x => x.id !== g.id); A.send({ t: 'nw', a: 'got', id: g.id }); }]], g.n);
+    if (g) return card(g, g.n ? 'Naija Streets has credited you!' : 'A message for you from Naija Streets', g.m, '', [['OK, thank you', 1, () => { G = G.filter(x => x.id !== g.id); A.send({ t: 'nw', a: 'got', id: g.id }); }]], g.n);
     if (n && n.offer) { const o = n.offer(); return card(n, o.title, o.text, o.small, o.btns.map(([t, y, f]) => [t, y, () => { Q = Q.filter(x => x.id !== n.id); f(); }])); }
     if (n) return card(n, 'News from Naija Streets', n.m, '', [['OK', 1, () => { Q = Q.filter(x => x.id !== n.id); A.send({ t: 'nw', a: 'ok', id: n.id }); }]]);
     const say = on => { ask = false; A.send({ t: 'nw', a: 'news', on }); if (on) A.toast('Thank you. You can stop it under your email in Settings.', 3.5); };
@@ -50,7 +50,7 @@ export function createNews(A) {
   function on(m) {
     if (m.x) { Q = Q.filter(x => x.id !== m.x); if (cur && cur.id === m.x) { cur = null; C.hidden = true; } return; }   // the owner took it back
     if (m.n) for (const n of m.n) if (!Q.some(x => x.id === n.id)) Q.push(n);
-    if (m.g) for (const g of m.g) if (g.n > 0 && !G.some(x => x.id === g.id)) G.push(g);   // money from the owner
+    if (m.g) for (const g of m.g) if (!G.some(x => x.id === g.id)) G.push(g);   // money or a message from the owner, to this player alone
     if (m.news !== undefined) { news = m.news; mI.checked = news === 1; M.hidden = no = !!m.no; look(); if (news != null) ask = false; }
     if (m.fresh && shown) { A.send({ t: 'nw', a: 'news', on: tI.checked }); tI.checked = false; }   // a new account: what they chose on the card
     else if (m.ask) ask = true;
