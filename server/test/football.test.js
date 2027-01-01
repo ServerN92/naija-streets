@@ -63,7 +63,7 @@ test('match days and training days take turns, and change places every day', () 
   assert.equal(nextKick(MATCH) - MATCH, 5 * 60e3); assert.equal(nextKick(MATCH + 5 * 60e3) - MATCH, 15 * 60e3); for (let k = nextKick(MATCH), n = 0; n < 40; n++, k = nextKick(k)) assert.ok((k % H2) + 5 * 60e3 <= H2, 'every match ends in its own day');
 });
 test('the pay of every team', () => {
-  assert.deepEqual([0, 1, 2].map(i => matchPay(i, 2, 1)), [500000, 800000, 1200000]); assert.equal(matchPay(0, 0, 1), 100000); for (const i of [0, 1, 2]) assert.ok(matchPay(i, 1, 1) < matchPay(i, 1, 0) && matchPay(i, 1, 1) > matchPay(i, 0, 1));
+  assert.deepEqual([0, 1, 2].map(i => matchPay(i, 2, 1)), [500000, 800000, 1200000]); assert.deepEqual([0, 1, 2].map(i => matchPay(i, 1, 1)), [225000, 360000, 900000]); assert.deepEqual([0, 1, 2].map(i => matchPay(i, 0, 1)), [100000, 100000, 900000]);
 });
 test('join, sign up, play, and be paid by the score of the server only', () => {
   const T = setup(), a = T.mk('Ada', 'f'); T.F.handle(a, { a: 'in' }); assert.match(T.last('Ada', 'err').m, /Join a team/); a.sex = ''; T.F.handle(a, { a: 'join' }); assert.match(T.last('Ada', 'err').m, /Pick your person/); a.sex = 'f'; T.F.handle(a, { a: 'join' }); assert.match(T.last('Ada', 'ok').m, /Mushin Stars Ladies/); assert.equal(T.last('Ada', 'fblme').m.shirt, 'ADA');
@@ -99,7 +99,10 @@ test('the whole way up with the buttons, four matches and four trainings a day: 
   const T = setup(), a = T.mk('Ada'); T.F.handle(a, { a: 'join' }); const when = []; let day = 0, n = 0; for (; day < 70 && T.F.recOf(a.user.id).tm < 2; day++) { const tm = T.F.recOf(a.user.id).tm, d0 = D0 + day * 864e5, tr = nextTrain(d0); T.set(tr); for (const k of ['speed', 'speed', 'accuracy', 'accuracy']) T.train(a, k, .8); T.set(tr + H2); for (let i = 0; i < 4; i++) { T.F.handle(a, { a: 'in', role: 'fwd' }); T.match(T.bot([a])); n++; } if (T.F.recOf(a.user.id).tm > tm) when.push(day + 1); }
   const d = T.F.recOf(a.user.id); t.diagnostic(`team 2 after ${when[0]} days, team 3 after ${when[1]} days, ${n} matches (${d.all.w} won, ${d.all.d} drawn, ${d.all.l} lost), ${d.all.g} goals, skills ${d.sp} and ${d.ac}, earned ${d.earned.toLocaleString('en')}`); assert.ok(when[0] >= 5, 'not in a few days: ' + when); assert.ok(!when[1] || when[1] >= when[0] + 8);
 });
-test('the shirt: a name made by the player, letters only, no bad words, one print a day', () => {
+test('the shirt: a name made by the player, letters only, no bad words, free to change', () => {
   for (const [a, b] of [['Chidi', 'CHIDI'], [" o'neil ", "O'NEIL"], ['Ada  B.', 'ADA B.'], ['Jay-Jay', 'JAY-JAY'], ['Chidi10', ''], ['x', ''], ['Abcdefghijklm', ''], ['f.u c k', ''], ['shit', ''], ['<b>', ''], ['', ''], [null, '']]) assert.equal(shirtName(a), b, String(a));
-  const T = setup(), a = T.mk('ada_22'); T.F.handle(a, { a: 'shirt', n: 'ADA' }); assert.match(T.last('ada_22', 'err').m, /Join/); T.F.handle(a, { a: 'join' }); assert.match(T.last('ada_22', 'ok').m, /write your name/); T.F.handle(a, { a: 'shirt', n: 'Ada 9' }); assert.match(T.last('ada_22', 'err').m, /no numbers/); T.F.handle(a, { a: 'shirt', n: 'Ada' }); assert.equal(T.F.recOf(a.user.id).shirt, 'ADA'); T.F.handle(a, { a: 'shirt', n: 'Queen' }); assert.match(T.last('ada_22', 'err').m, /one shirt a day/); T.adv(864e5); T.F.handle(a, { a: 'shirt', n: 'Queen' }); assert.equal(T.F.recOf(a.user.id).shirt, 'QUEEN');
+  const T = setup(), a = T.mk('ada_22'); T.F.handle(a, { a: 'shirt', n: 'ADA' }); assert.match(T.last('ada_22', 'err').m, /Join/); T.F.handle(a, { a: 'join' }); assert.match(T.last('ada_22', 'ok').m, /write your name/); T.F.handle(a, { a: 'shirt', n: 'Ada 9' }); assert.match(T.last('ada_22', 'err').m, /no numbers/); T.F.handle(a, { a: 'shirt', n: 'Ada' }); assert.equal(T.F.recOf(a.user.id).shirt, 'ADA'); T.F.handle(a, { a: 'shirt', n: 'Queen' }); assert.equal(T.F.recOf(a.user.id).shirt, 'QUEEN');
+});
+test('the phone page shows the pay and the teams of the server', async () => {
+  const J = await import('../../src/footballjob.js'); assert.deepEqual(J.TEAMS, FOOTBALL.teams.map(x => [x.name, x.win, x.draw, x.loss])); assert.equal(J.PER_DAY, FOOTBALL.perDay); assert.equal(J.DRILLS, FOOTBALL.drills);
 });

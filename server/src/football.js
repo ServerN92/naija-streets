@@ -17,12 +17,12 @@ import { cleanChat } from './auth.js';
 import * as SIM from './footballsim.js';
 const K = 1e3, M = 1e6, DAY = DAY_MINUTES * 60e3, MIN = 60e3, DAYS = 864e5;
 export const FOOTBALL = {
-  // pay for each player. Given by the user: both of team 1, the win of team 2, the win of team 3. NOT given, a guess until the
-  // user says so: every draw (half a win) and the loss of teams 2 and 3 (a fifth of a win, as in team 1)
+  // pay for each player, as the user gave it: a draw is 45% of the win; a lost match in team 2 pays what it pays in team 1; team 3
+  // has 1.2 million only for a win and 900,000 for every match it does not win
   teams: [
-    { name: 'Mushin Stars', win: 500 * K, draw: 250 * K, loss: 100 * K, level: 40, cap: 50, foes: ['Ojuelegba United', 'Idi-Araba Rangers', 'Ilupeju Lions', 'Shomolu Boys'] },
-    { name: 'Surulere Rangers', win: 800 * K, draw: 400 * K, loss: 160 * K, level: 60, cap: 75, foes: ['Yaba Warriors', 'Festac City', 'Agege Thunder', 'Apapa Dockers'] },
-    { name: 'Eko United', win: 1.2 * M, draw: 600 * K, loss: 240 * K, level: 80, cap: 100, foes: ['Oyo Thunder', 'Delta Royals', 'Arewa Stars', 'Coal City Boys'] }],
+    { name: 'Mushin Stars', win: 500 * K, draw: 225 * K, loss: 100 * K, level: 40, cap: 50, foes: ['Ojuelegba United', 'Idi-Araba Rangers', 'Ilupeju Lions', 'Shomolu Boys'] },
+    { name: 'Surulere Rangers', win: 800 * K, draw: 360 * K, loss: 100 * K, level: 60, cap: 75, foes: ['Yaba Warriors', 'Festac City', 'Agege Thunder', 'Apapa Dockers'] },
+    { name: 'Eko United', win: 1.2 * M, draw: 900 * K, loss: 900 * K, level: 80, cap: 100, foes: ['Oyo Thunder', 'Delta Royals', 'Arewa Stars', 'Coal City Boys'] }],
   // to move up: all of it, counted from the day you came into the team. rating: the mean of the last ten matches;
   // goals: goals and assists together, or `great` instead, the rating of somebody who plays very well without scoring
   up: [{ matches: 12, wins: 6, train: 16, skill: 45, rating: 7, goals: 8, great: 7.3 }, { matches: 30, wins: 14, train: 32, skill: 70, rating: 7.2, goals: 20, great: 7.5 }],
@@ -54,7 +54,7 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
   const dayNo = k => Math.round(Date.parse(k + 'T00:00:00Z') / DAYS);
   function recOf(uid) {
     const r = Q.get.get(uid); let d = null; try { d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; }
-    d = { on: 0, side: '', tm: 0, sp: FOOTBALL.start, ac: FOOTBALL.start, bs: 0, ba: 0, td: '', sd: '', day: '', n: 0, ts: 0, ta: 0, start: 0, drill: '', x: 0, z: 0, all: fresh(), cur: fresh(), rt: [], shirt: '', shD: '', earned: 0, ...(d || {}) };
+    d = { on: 0, side: '', tm: 0, sp: FOOTBALL.start, ac: FOOTBALL.start, bs: 0, ba: 0, td: '', sd: '', day: '', n: 0, ts: 0, ta: 0, start: 0, drill: '', x: 0, z: 0, all: fresh(), cur: fresh(), rt: [], shirt: '', earned: 0, ...(d || {}) };
     const T = dayKey(now()); if (d.day !== T) { d.day = T; d.n = d.ts = d.ta = 0; }
     if (d.td) { const from = Math.max(dayNo(d.td) + FOOTBALL.rest, d.sd ? dayNo(d.sd) : 0), late = dayNo(T) - from; if (late > 0) { d.sd = T; const f = (v, b) => r2(Math.max(Math.min(v, FOOTBALL.start), b - FOOTBALL.most, v - late * FOOTBALL.slip)); d.sp = f(d.sp, d.bs); d.ac = f(d.ac, d.ba); } }   // keep training, or it goes
     return d;
@@ -64,11 +64,12 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
   const sideOf = C => { const g = ctx.sex ? ctx.sex(C) : ''; return g === 'f' || g === 'm' ? g : ''; };
   function me(C) {
     const uid = C.user.id, d = recOf(uid), t = now(), q = queue.get(uid);
+    if (C.p && (C.p.sn || '') !== d.shirt) { C.p.sn = d.shirt; C.p.lv++; C.p.ver++; }   // the name on the back of the kit, for everybody who sees the player
     ctx.send(C, { t: 'fblme', m: { on: d.on, side: d.side, tm: d.tm, sp: r1(d.sp), ac: r1(d.ac), n: d.n, ts: d.ts, ta: d.ta, cur: d.cur, all: d.all, rt: r1(mean(d.rt)), up: needs(d), shirt: d.shirt, earned: d.earned, kind: dayKind(t), kick: nextKick(t) - t, train: nextTrain(t) - t, q: q ? q.at - t : 0, live: seat.has(uid) ? 1 : 0 } });
   }
   const online = uid => ctx.online.get(uid), toAll = (G, o) => { for (const h of G.H) { const C = online(h.uid); if (C && C.user && !h.gone && !(C.ws && C.ws.backlog > 65536)) ctx.send(C, o); } };
   // who plays where. Only the shirt name goes out, not the player's name: no names over the heads on the pitch
-  const sheet = (G, h) => ({ t: 'fblgo', i: h.i, size: G.S.size, half: SIM.T.half, tm: G.tm, side: G.side, teams: G.S.teams.map(x => x.name), P: G.S.P.map(p => { const k = G.H.find(q => q.i === p.i); return k ? { t: p.t, role: p.role, shirt: k.shirt, id: k.pid } : { t: p.t, role: p.role }; }), s: SIM.snap(G.S) });
+  const sheet = (G, h) => ({ t: 'fblgo', i: h.i, size: G.S.size, half: SIM.T.half, tm: G.tm, side: G.side, teams: G.S.teams.map(x => x.name), P: G.S.P.map(p => { const k = G.H.find(q => q.i === p.i); return k ? { t: p.t, role: p.role, shirt: k.shirt, id: k.pid, c: k.look.c || '', k: Number.isInteger(k.look.k) ? k.look.k : -1, h: k.look.h || '', z: k.look.z || '' } : { t: p.t, role: p.role }; }), s: SIM.snap(G.S) });
 
   // ---- the matches
   function kickoff(side, tm, L) {   // L: the real players, in the order they signed up. Six beside each other first, then the other side; more: another match
@@ -76,7 +77,7 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
     while (L.length) {
       if (live.size >= FOOTBALL.live) { for (const h of L) { const C = online(h.uid); if (C) err(C, 'All the pitches are full. Sign up for the next kick-off; this one did not count.'); } return; }
       const part = L.splice(0, per * 2), w = side === 'f' ? ' Ladies' : '', s = seed(), G = { side, tm, t0: now(), H: [], S: SIM.createMatch({ seed: s, size: FOOTBALL.size, teams: [{ name: T.name + w, level: T.level }, { name: T.foes[Math.abs(s) % T.foes.length] + w, level: T.level }] }) };
-      part.forEach((h, k) => { const C = online(h.uid), d = recOf(h.uid), i = SIM.join(G.S, k < per ? 0 : 1, { id: h.uid, name: C.user.name, speed: d.sp, accuracy: d.ac, role: h.role }); G.H.push({ uid: h.uid, i, name: C.user.name, pid: C.p ? C.p.id : 0, shirt: d.shirt || shirtName(C.user.name) || 'NAIJA', gone: false }); seat.set(h.uid, { G, i }); });
+      part.forEach((h, k) => { const C = online(h.uid), d = recOf(h.uid), i = SIM.join(G.S, k < per ? 0 : 1, { id: h.uid, name: C.user.name, speed: d.sp, accuracy: d.ac, role: h.role }); G.H.push({ uid: h.uid, i, name: C.user.name, pid: C.p ? C.p.id : 0, look: (C.p && C.p.look) || {}, shirt: d.shirt || shirtName(C.user.name) || 'NAIJA', gone: false }); seat.set(h.uid, { G, i }); });
       live.add(G); for (const h of G.H) ctx.send(online(h.uid), sheet(G, h)); log('football kick-off', side, tm, G.H.length);
     }
   }
@@ -117,8 +118,7 @@ export function createFootball({ db, now = () => Date.now(), log = () => {}, ctx
         if (d.on) return me(C); const s = sideOf(C); if (!s) return err(C, 'Pick your person first, so we know your side.'); Object.assign(d, { on: 1, side: s, start: 0 }); if (!d.shirt) d.shirt = shirtName(C.user.name); save(uid, d); log('football join', C.user.name, s, d.tm);
         ok(C, `${d.all.m ? 'Welcome back to' : 'You are in'} ${FOOTBALL.teams[d.tm].name}${s === 'f' ? ' Ladies' : ''}! ${d.shirt ? 'Your shirt is in your wardrobe.' : 'Now write your name on your shirt.'}`); if (ctx.badge) ctx.badge(uid); return me(C); }
       case 'shirt': {
-        if (!d.on) return err(C, 'Join a team first.'); const s = shirtName(m.n); if (!s) return err(C, 'A shirt takes 2 to 12 letters, no numbers, and no bad words.'); if (s === d.shirt) return me(C);
-        if (d.shD === d.day) return err(C, 'The tailor prints one shirt a day for you. Come back tomorrow.'); d.shirt = s; d.shD = d.day; save(uid, d); ok(C, `${s} is on the back of your shirt. Check your wardrobe.`); return me(C); }
+        if (!d.on) return err(C, 'Join a team first.'); const s = shirtName(m.n); if (!s) return err(C, 'A shirt takes 2 to 12 letters, no numbers, and no bad words.'); if (s === d.shirt) return me(C); d.shirt = s; save(uid, d); ok(C, `${s} is on the back of your shirt. Check your wardrobe.`); return me(C); }
       case 'in': {
         if (!d.on) return err(C, 'Join a team first: Football on your phone.'); if (seat.has(uid)) return err(C, 'You are in a match now.'); if (d.n >= FOOTBALL.perDay) return err(C, 'You have played four matches today. Rest your legs and come back tomorrow.');
         if (dayKind(t) !== 'match') return err(C, `Today is for training. The next match day starts in ${Math.ceil((nextKick(t) - t) / MIN)} minutes.`);
