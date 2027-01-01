@@ -82,6 +82,11 @@ test('bankers only; the Governor is always paid five billion a day; old staff ke
   set({ rank: 7, shifts: 200 }); a.cbn = null; T.adv(6 * 864e5); c = a.cash; T.day(a, 4); assert.equal(a.cash - c, 5e9);
   assert.deepEqual([0, 5, 12, 22, 35, 50, 70, 100].map(convert), CBN.ranks.map(r => r[1])); assert.equal(convert(60), 100);
 });
+test('no letter without the school certificate in the file; staff without it get 30% less', () => {
+  const T = setup(), a = T.mk('Ada'); let p = false; T.ctx.paper = () => p; T.ctx.held = () => p ? 0 : .3; T.cbn.hello(a); assert.equal(T.meOf('Ada').paper, 0);
+  T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); assert.match(T.last('Ada', 'err').m, /certificate/); p = true; T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); T.adv(CBN.boardWait + 1000); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 1);
+  T.day(a, 1); assert.equal(a.cash, 30e6 / 4); p = false; T.day(a, 1); assert.equal(a.cash, 30e6 / 4 * 1.7); assert.equal(T.last('Ada', 'cbnpaid').hold, .3);
+});
 test('a letter the Governor leaves for two days goes to the Board', () => {
   const T = setup(), g = T.mk('Gov'), a = T.mk('Ada'); T.db.raw.prepare('INSERT INTO cbn(uid,data) VALUES(?,?)').run(g.user.id, JSON.stringify({ v: 2, on: 1, rank: 7, shifts: 200, day: '', earned: 0, start: 0, joined: 1 }));
   T.cbn.hello(g); T.cbn.hello(a); T.cbn.handle(a, { a: 'apply', letter: T.LETTER }); T.adv(47 * 36e5); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 0); T.adv(2 * 36e5); T.cbn.tick(); assert.equal(T.meOf('Ada').on, 1);

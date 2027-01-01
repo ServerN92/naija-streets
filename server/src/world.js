@@ -124,11 +124,12 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   // the banker's career: twenty branches, fifteen posts, then the Central Bank
   const bankEdu = uid => { const L = school.certs(uid); return L.includes('business') || L.includes('law') ? SCH.cbn : 1; };
   const banker = createBanker({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, edu: bankEdu, badge: uid => jbSet(uid), worked: C => daily.paid(C),
+    certs: uid => school.papers(uid), rank: uid => cbn.staff(uid), filed: C => cbn.hello(C),
     cbn: uid => cbn.staff(uid) >= 0, at: (C, b, f) => !!C.p && C.p.in === (f ? `int_bank_up@${b},${f}` : `int_bank@${b},0`), credit: (uid, n, why, note) => credit(uid, n, why, note), refuses: (uid, who) => dm.refuses(uid, who), friend: (a, b) => friends.are(a, b) } });
   // the Central Bank: applications, the Governor, shifts and ranks
   const cbn = createCbn({ db, now, log, ctx: { online, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), give, clean: cleanChat,
     stars: uid => { const C = online.get(uid); return C && C.user ? law.stars(C) : 0; }, edu: bankEdu,
-    ready: uid => banker.ready(uid), hired: uid => { banker.hired(uid); jbSet(uid); }, at: (C, b) => !!C.p && (C.p.in === (b < 0 ? 'int_cbn_gov@0,0' : `int_cbn_office@${b},0`) || /^CBN /.test(C.p.in || '')) } });   // (block b, or the Governor's office; 'CBN …' is what a page from before the blocks calls the one office it had)
+    paper: uid => banker.paper(uid), held: uid => banker.held(uid), ready: uid => banker.ready(uid), hired: uid => { banker.hired(uid); jbSet(uid); }, at: (C, b) => !!C.p && (C.p.in === (b < 0 ? 'int_cbn_gov@0,0' : `int_cbn_office@${b},0`) || /^CBN /.test(C.p.in || '')) } });   // (block b, or the Governor's office; 'CBN …' is what a page from before the blocks calls the one office it had)
   const love = createLove({ db, now, log, ctx: { online, refuses: (uid, who) => dm.refuses(uid, who), send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m) } });
   // school: courses, certificates, a day of professional work
   const school = createSchool({ db, now, log, ctx: { online, sacked: (uid, k) => work.sacked(uid, k), worked: (C, k) => { work.did(C, k); daily.paid(C); }, send: (C, o) => send(C, o), err: (C, w, m) => err(C, w, m), ok: (C, w, m) => ok(C, w, m), spend, give, credit, broadcast: o => { const s = JSON.stringify(o); for (const D of online.values()) if (D.ws.open) D.ws.send(s); } } });

@@ -68,7 +68,8 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
   const err = (C, m) => ctx.err(C, 'cbn', m), ok = (C, m) => ctx.ok(C, 'cbn', m);
   const title = r => CBN.ranks[r][0], full = (d, T) => d.day === T && d.n >= CBN.perDay;
   const cutNow = (d, T) => d.rank === GOV ? 0 : d.day === T ? d.cut || 0 : cutFor(missed(d.day > (d.from || '') ? d.day : d.from || '', T));   // (from: they joined, or the new rules began)
-  const payOf = (d, uid, T) => Math.round(CBN.ranks[d.rank][2] / CBN.perDay * (d.rank === GOV ? 1 : (ctx.edu ? ctx.edu(uid) : 1) * (1 - cutNow(d, T))));
+  const holdOf = (d, uid) => d.rank === GOV || !ctx.held ? 0 : ctx.held(uid);   // no school certificate in the file: part of the pay waits (banker.js)
+  const payOf = (d, uid, T) => Math.round(CBN.ranks[d.rank][2] / CBN.perDay * (d.rank === GOV ? 1 : (ctx.edu ? ctx.edu(uid) : 1) * (1 - cutNow(d, T)) * (1 - holdOf(d, uid))));
   const clean = s => {   // the chat cleaner works on short lines: a letter goes through it in pieces
     if (typeof s !== 'string') return ''; const out = []; let cur = '';
     for (const w of s.replace(/\s+/g, ' ').trim().slice(0, 4000).split(' ')) { if ((cur + ' ' + w).length > 110 && cur) { out.push(ctx.clean(cur)); cur = w; } else cur = cur ? cur + ' ' + w : w; }
@@ -112,7 +113,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
     const uid = C.user.id, d = C.cbn || (C.cbn = recOf(uid)), t = now(), g = governor(); seat(uid, d);
     const T5 = new Array(CBN.blocks).fill(0); for (const k of new Set(held(crew()).map(q => q.k))) T5[blockOf(k)]++;
     const apps = S.mine.all(uid).map(a => ({ id: a.id, k: a.kind, t: a.t, st: a.st, msg: a.msg || '', by: a.by || '', rt: a.rt || 0, r: a.rank }));
-    const o = { on: d.on, rank: d.rank, title: title(d.rank), shifts: d.shifts, earned: d.earned, today: full(d, dayKey(t)), n: d.day === dayKey(t) ? d.n : 0, per: CBN.perDay, cut: cutNow(d, dayKey(t)), pay: payOf(d, uid, dayKey(t)), may: d.shifts > 0 || !ctx.ready || ctx.ready(uid) ? 1 : 0, working: d.start && t - d.start < CBN.shiftOpen ? d.start : 0,
+    const o = { on: d.on, rank: d.rank, title: title(d.rank), shifts: d.shifts, earned: d.earned, today: full(d, dayKey(t)), n: d.day === dayKey(t) ? d.n : 0, per: CBN.perDay, cut: cutNow(d, dayKey(t)), hold: d.on ? holdOf(d, uid) : 0, paper: !ctx.paper || ctx.paper(uid) ? 1 : 0, pay: payOf(d, uid, dayKey(t)), may: d.shifts > 0 || !ctx.ready || ctx.ready(uid) ? 1 : 0, working: d.start && t - d.start < CBN.shiftOpen ? d.start : 0,
       gov: g ? g.name : '', isGov: !!(g && g.uid === uid), k: d.on && d.rank !== GOV ? d.k : 0, b: d.on && d.rank !== GOV ? blockOf(d.k) : -1, took: T5, crew: d.on && d.rank !== GOV ? inBlock(blockOf(d.k)) : [], ranks: CBN.ranks.map(([n, s, p, a]) => [n, s, Math.round(p / CBN.perDay), a ? 1 : 0]), apps, staff: staffList(!!(g && g.uid === uid)), shiftMs: CBN.shiftMs, letter: CBN.letter };
     if (o.isGov) o.queue = S.waiting.all(CBN.listMax).map(a => ({ id: a.id, n: a.name, k: a.kind, t: a.t, letter: a.letter || '', r: a.rank }));
     ctx.send(C, { t: 'cbnme', m: o });
@@ -159,6 +160,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
         const L = clean(m.letter); if (L.length < CBN.letter[0]) return err(C, `Write a real letter: at least ${CBN.letter[0]} characters.`);
         if (L.length > CBN.letter[1]) return err(C, `Keep the letter under ${CBN.letter[1]} characters.`);
         if (!(d.shifts > 0) && ctx.ready && !ctx.ready(uid)) return err(C, 'The CBN takes bankers only. Climb to Branch Manager in a normal bank first: My Job on your phone.');
+        if (ctx.paper && !ctx.paper(uid)) return err(C, 'The CBN needs your school certificate. Upload it in Bank Job on your phone first.');
         if (ctx.stars && ctx.stars(uid) > 0) return err(C, 'The CBN does not take applications from people the police are looking for.');
         if (d.sackT && t - d.sackT < CBN.retry) return err(C, `The Governor sacked you. You can apply again in ${Math.ceil((CBN.retry - (t - d.sackT)) / 36e5)} hours.`);
         const last = S.mine.all(uid).find(a => a.kind === 'job');
@@ -182,7 +184,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
         if (w > CBN.shiftOpen) { save(uid, d); return err(C, 'That shift is too old. Start a new one.'); }
         if (ctx.at && !ctx.at(C, d.rank === GOV ? -1 : blockOf(d.k))) { save(uid, d); return err(C, 'You were not at your desk. That shift is not paid.'); }
         const T = dayKey(t); if (full(d, T)) { save(uid, d); return; } if (d.day !== T) { d.cut = cutNow(d, T); d.day = T; d.n = 0; }
-        const pay = payOf(d, uid, T); d.n++; d.shifts++; d.earned += pay;
+        const hold = holdOf(d, uid), pay = payOf(d, uid, T); d.n++; d.shifts++; d.earned += pay;
         let up = '', nr = d.rank + 1;
         if (nr <= GOV && d.shifts >= CBN.ranks[nr][1]) {
           if (!CBN.ranks[nr][3]) { d.rank = nr; up = title(nr); }
@@ -192,7 +194,7 @@ export function createCbn({ db, now = () => Date.now(), log = () => {}, ctx }) {
           }
         }
         save(uid, d); ctx.give(C, pay, 'CBN salary');
-        ctx.send(C, { t: 'cbnpaid', pay, n: d.n, cut: d.rank === GOV ? 0 : d.cut, shifts: d.shifts, title: title(d.rank), up });
+        ctx.send(C, { t: 'cbnpaid', pay, n: d.n, cut: d.rank === GOV ? 0 : d.cut, hold, shifts: d.shifts, title: title(d.rank), up });
         log('cbn shift', C.user.name, d.shifts, pay); return me(C);
       }
       case 'decide': {  // the Governor answers a letter or a promotion

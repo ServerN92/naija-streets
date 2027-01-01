@@ -9,6 +9,9 @@
 // Monday to Friday are work days. Every work day you miss takes 10% off your pay on the day you come back, half at most;
 // one day only, so the next day you come is paid in full again. Saturday and Sunday are free (you may still work).
 // Leaving keeps your post: come back later and go on from there.
+// From CERT.at shifts on (Customer Service Officer) a banker needs a school certificate, any one of them. Without it 30% of every
+// pay is held back, here and at the Central Bank, until they finish school and upload the certificate in the Bank Job app.
+// Uploading it gives the full pay back and, once, the next post at once. The Central Bank reads no letter without it.
 const DAY = 864e5, M = 1e6, K = 1e3;
 export const BANKER = {
   // name, shifts to reach it, pay for a full day
@@ -35,6 +38,7 @@ export function missed(last, today) {
   for (let i = 0; t < end && i < 40; t += DAY, i++) { const w = new Date(t).getUTCDay(); if (w && w < 6) n++; } return n; }
 export const cutFor = n => Math.min(BANKER.cutMax, Math.round(n * BANKER.cut * 100) / 100);
 export const desksOf = b => BANKER.main.includes(b) ? BANKER.big : BANKER.desks, floorOf = d => d <= BANKER.hall ? 0 : 1 + Math.floor((d - BANKER.hall - 1) / BANKER.up);
+export const CERT = { at: 26, cut: .3 };
 const TOP = BANKER.posts.length - 1;
 // the post: the manager's office is a seat, not a number of shifts; everybody else climbs up to Assistant Manager
 export const postOf = d => { if (d.h) return TOP; let p = 0; BANKER.posts.forEach(([, k], i) => { if (d.sh >= k && i < TOP) p = i; }); return p; };
@@ -43,7 +47,7 @@ export function createBanker({ db, now = () => Date.now(), log = () => {}, ctx }
   const raw = db.raw; raw.exec('CREATE TABLE IF NOT EXISTS banker(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, data TEXT NOT NULL);');
   const S = { get: raw.prepare('SELECT data FROM banker WHERE uid=?'), put: raw.prepare('INSERT INTO banker(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data'),
     all: raw.prepare("SELECT b.uid, b.data, u.name FROM banker b JOIN users u ON u.id=b.uid WHERE json_extract(b.data,'$.on')=1 AND u.banned=0") };
-  const recOf = uid => { const r = S.get.get(uid); let d = null; try { d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { on: 0, sh: 0, b: -1, d: 0, day: '', n: 0, cut: 0, last: '', start: 0, earned: 0, t: 0, h: 0, ...(d || {}) }; };
+  const recOf = uid => { const r = S.get.get(uid); let d = null; try { d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { on: 0, sh: 0, b: -1, d: 0, day: '', n: 0, cut: 0, last: '', start: 0, earned: 0, t: 0, h: 0, ct: '', ...(d || {}) }; };
   let SL = null, SLt = 0;   // everybody with a desk, read once and kept until something changes (ten seconds at most: names, bans)
   const save = (uid, d) => { SL = null; S.put.run(uid, JSON.stringify(d)); };
   const err = (C, m) => ctx.err(C, 'bkr', m), ok = (C, m) => ctx.ok(C, 'bkr', m), N = n => '₦' + Math.round(n).toLocaleString('en-NG');
@@ -68,11 +72,14 @@ export function createBanker({ db, now = () => Date.now(), log = () => {}, ctx }
   const open = uid => asks(uid).filter(q => !q.no && recOf(q.by).h && recOf(q.by).b === q.b);
   const works = uid => !!recOf(uid).on || !!(ctx.cbn && ctx.cbn(uid));
   const edu = uid => ctx.edu ? ctx.edu(uid) : 1;
+  // the certificate: what they uploaded, what they could upload, and whether the pay is held back for it
+  const papers = uid => ctx.certs ? ctx.certs(uid) : [], paper = uid => !ctx.certs || !!recOf(uid).ct;
+  const held = (uid, d) => { if (!ctx.certs || d.ct) return 0; const r = ctx.rank ? ctx.rank(uid) : -1; return r >= 0 ? (r < 7 ? CERT.cut : 0) : d.on && d.sh >= CERT.at ? CERT.cut : 0; };   // (7: the Governor's pay is never cut)
   const cutNow = (d, today) => d.day === today ? d.cut : cutFor(missed(d.last, today));
 
   function me(C) {
     const uid = C.user.id; { const o = recOf(uid); if (o.on) seat(o.b); } const d = recOf(uid), L = staff(), T = dayKey(now()), crew = d.on ? crewOf(L, d.b) : [], ch = chiefOf(crew);
-    ctx.send(C, { t: 'bkrme', m: { on: d.on, p: postOf(d), h: d.on && d.h ? 1 : 0, sh: d.sh, b: d.b, d: d.d, n: d.day === T ? d.n : 0, cut: cutNow(d, T), came: d.bd === T ? d.bn : 0, earned: d.earned, edu: edu(uid), out: d.sh >= BANKER.out ? 1 : 0,
+    ctx.send(C, { t: 'bkrme', m: { on: d.on, p: postOf(d), h: d.on && d.h ? 1 : 0, sh: d.sh, b: d.b, d: d.d, n: d.day === T ? d.n : 0, cut: cutNow(d, T), came: d.bd === T ? d.bn : 0, earned: d.earned, edu: edu(uid), ct: d.ct, hold: held(uid, d), papers: papers(uid), out: d.sh >= BANKER.out ? 1 : 0,
       free: BRANCHES.map((_, b) => desksOf(b) - new Set(crewOf(L, b).map(q => q.d.d)).size), chief: ch ? ch.name : '', mgr: BRANCHES.map((_, b) => (chiefOf(crewOf(L, b)) || { name: '' }).name), inv: d.on ? [] : open(uid).map(q => ({ n: q.n, b: q.b })),
       crew: crew.sort((a, b) => b.d.h - a.d.h || b.d.sh - a.d.sh).slice(0, 100).map(q => ({ n: q.name, p: postOf(q.d), d: q.d.d, on: ctx.online.has(q.uid) ? 1 : 0 })) } });
   }
@@ -111,9 +118,16 @@ export function createBanker({ db, now = () => Date.now(), log = () => {}, ctx }
         if (w > BANKER.shiftOpen) { save(uid, d); return err(C, 'That shift is too old. Start a new one.'); }
         if (ctx.at && !ctx.at(C, d.b, d.h ? 0 : floorOf(d.d))) { save(uid, d); return err(C, 'You were not at your desk. That shift is not paid.'); }
         const first = d.day !== T; if (first) { d.cut = cutFor(missed(d.last, T)); d.day = T; d.n = 0; } if (d.n >= BANKER.perDay) { save(uid, d); return; }
-        const p0 = postOf(d), pay = Math.round(BANKER.posts[p0][2] / BANKER.perDay * edu(uid) * (1 - d.cut)); d.n++; d.sh++; d.last = T; d.t = t; d.earned += pay; save(uid, d);
-        const p1 = postOf(d); ctx.give(C, pay, 'bank salary'); ctx.send(C, { t: 'bkrpaid', pay, n: d.n, cut: d.cut, p: p1, up: p1 > p0 ? BANKER.posts[p1][0] : '', out: d.sh === BANKER.out ? 1 : 0 });
+        let hold = 0; const p0 = postOf(d), pay = Math.round(BANKER.posts[p0][2] / BANKER.perDay * edu(uid) * (1 - d.cut) * (1 - (hold = held(uid, d)))); d.n++; d.sh++; d.last = T; d.t = t; d.earned += pay; save(uid, d);
+        const p1 = postOf(d); ctx.give(C, pay, 'bank salary'); ctx.send(C, { t: 'bkrpaid', pay, n: d.n, cut: d.cut, hold, p: p1, up: p1 > p0 ? BANKER.posts[p1][0] : '', out: d.sh === BANKER.out ? 1 : 0 });
         log('banker shift', C.user.name, d.sh, pay); if (first && !d.h) bonus(d.b, uid, C.user.name); if (ctx.worked) ctx.worked(C); if (p1 > p0) { if (ctx.badge) ctx.badge(uid); mates(d.b, uid); } return me(C); }
+      case 'cert': {   // the certificate, from school to the bank's file
+        const q = papers(uid).find(x => x.id === m.k); if (!q) return err(C, 'You do not have that certificate. Finish school first.');
+        const top = ctx.rank ? ctx.rank(uid) : -1; if (!d.on && top < 0) return err(C, 'Join a bank first, then upload your certificate.');
+        if (d.ct) return err(C, 'Your certificate is in the bank\'s file already.');
+        const p0 = postOf(d); d.ct = q.id; if (d.on && !d.h && p0 < TOP - 1) d.sh = Math.max(d.sh, BANKER.posts[p0 + 1][1]); save(uid, d); const p1 = postOf(d);
+        log('banker certificate', C.user.name, q.id); ctx.send(C, { t: 'bkrcert', k: q.id, up: p1 > p0 ? BANKER.posts[p1][0] : '' });
+        if (p1 > p0) { if (ctx.badge) ctx.badge(uid); mates(d.b, uid); } if (ctx.filed) ctx.filed(C); return me(C); }
       case 'quit': {
         if (!d.on) return; const b = d.b; Object.assign(d, { on: 0, start: 0, h: 0 }); save(uid, d); seat(b); log('banker quit', C.user.name); if (ctx.badge) ctx.badge(uid); me(C); mates(b, uid); return; }
       // the manager looks for workers: players in the game now who have no desk in any bank
@@ -130,5 +144,5 @@ export function createBanker({ db, now = () => Date.now(), log = () => {}, ctx }
   }
   // the Central Bank took them: the desk in the branch is free again
   function hired(uid) { const d = recOf(uid); if (!d.on) return; const b = d.b; Object.assign(d, { on: 0, start: 0, h: 0 }); save(uid, d); seat(b); const C = ctx.online.get(uid); if (C && C.user) me(C); mates(b, uid); }
-  return { handle, hello: me, hired, recOf, ready: uid => recOf(uid).sh >= BANKER.out, post: uid => { const d = recOf(uid); return d.on ? postOf(d) : -1; } };
+  return { handle, hello: me, hired, recOf, paper, held: uid => held(uid, recOf(uid)), ready: uid => recOf(uid).sh >= BANKER.out, post: uid => { const d = recOf(uid); return d.on ? postOf(d) : -1; } };
 }

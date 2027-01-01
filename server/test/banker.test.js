@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
-import { createBanker, BANKER, BRANCHES, missed, desksOf, floorOf } from '../src/banker.js';
+import { createBanker, CERT, BANKER, BRANCHES, missed, desksOf, floorOf } from '../src/banker.js';
 import { CBN } from '../src/cbn.js';
 
 function setup() {
@@ -59,9 +59,22 @@ test('only the manager invites; the player says yes or no; nobody is asked twice
   T.bk.handle(y, { a: 'no', b: 7 }); assert.deepEqual(T.me('Yemi').inv, []); T.bk.handle(a, { a: 'invite', n: 'Yemi' }); assert.match(T.last('Ada', 'err').m, /already today/); T.adv(864e5 + 1000); T.bk.handle(a, { a: 'invite', n: 'Yemi' }); assert.equal(T.me('Yemi').inv.length, 1); T.bk.handle(y, { a: 'join', b: 7 }); assert.equal(T.me('Yemi').p, 0); assert.equal(T.me('Yemi').chief, 'Ada');
 });
 
+test('from 26 shifts the pay is cut 30% until a school certificate is uploaded; uploading gives one post up, once', () => {
+  const T = setup(), a = T.mk('Ada'), P = {}; T.boss(0); T.ctx.certs = uid => P[uid] || []; const id = a.user.id, set = sh => T.db.raw.prepare('UPDATE banker SET data=? WHERE uid=?').run(JSON.stringify({ ...T.bk.recOf(id), sh }), id);
+  T.bk.handle(a, { a: 'cert', k: 'law' }); assert.match(T.last('Ada', 'err').m, /Finish school/); T.bk.handle(a, { a: 'join', b: 0 }); set(25); T.bk.handle(a, { a: 'info' }); assert.equal(T.me('Ada').hold, 0);
+  T.day(a, 1); assert.equal(a.cash, 1.4e6 / 4, 'full up to 26'); assert.equal(T.me('Ada').hold, CERT.cut); let c = a.cash; T.day(a, 1); assert.equal(a.cash - c, 1.8e6 / 4 * .7); assert.equal(T.last('Ada', 'bkrpaid').hold, .3); assert.equal(T.bk.paper(id), false);
+  T.bk.handle(a, { a: 'cert', k: 'fashion' }); assert.match(T.last('Ada', 'err').m, /do not have/); assert.equal(T.bk.recOf(id).ct, '');
+  P[id] = [{ id: 'fashion', n: 'Fashion Design' }]; T.bk.handle(a, { a: 'info' }); assert.equal(T.me('Ada').hold, .3, 'having it is not enough'); T.bk.handle(a, { a: 'cert', k: 'fashion' });
+  assert.equal(T.last('Ada', 'bkrcert').up, 'Account Officer'); assert.deepEqual([T.me('Ada').hold, T.me('Ada').ct, T.me('Ada').p, T.me('Ada').sh], [0, 'fashion', 7, 32]); c = a.cash; T.day(a, 1); assert.equal(a.cash - c, 2.3e6 / 4);
+  T.bk.handle(a, { a: 'cert', k: 'fashion' }); assert.match(T.last('Ada', 'err').m, /already/); assert.equal(T.me('Ada').p, 7); T.bk.handle(a, { a: 'quit' }); T.bk.handle(a, { a: 'join', b: 0 }); assert.equal(T.me('Ada').ct, 'fashion');
+});
+test('the certificate at the Central Bank: staff are cut too, the Governor never', () => {
+  const T = setup(), a = T.mk('Ada'); let r = 0; const filed = []; T.ctx.certs = () => [{ id: 'law' }]; T.ctx.rank = () => r; T.ctx.cbn = () => r >= 0; T.ctx.filed = C => filed.push(C.user.name);
+  assert.equal(T.bk.held(a.user.id), .3); r = 7; assert.equal(T.bk.held(a.user.id), 0); r = 3; T.bk.handle(a, { a: 'cert', k: 'law' }); assert.equal(T.bk.held(a.user.id), 0); assert.equal(T.last('Ada', 'bkrcert').up, ''); assert.deepEqual(filed, ['Ada']);
+});
 test('the page shows the same posts, pay and branches as the server', async () => {
   const P = await import('../../src/bankjob.js'); const { CBN } = await import('../src/cbn.js');
   assert.deepEqual(P.POSTS, BANKER.posts); assert.deepEqual(P.BRANCHES.map(b => b.name), BRANCHES); assert.ok(P.BRANCHES.every(b => b.brand));
   assert.deepEqual(P.CBN_POSTS, CBN.ranks.map(r => r.slice(0, 3))); assert.deepEqual([P.OUT, P.PER_DAY, P.HALL, P.UP, P.BONUS], [BANKER.out, BANKER.perDay, BANKER.hall, BANKER.up, BANKER.bonus]);
-  for (let b = 0; b < 20; b++) assert.equal(P.desksOf(b), desksOf(b)); for (let d = 1; d <= 100; d++) assert.equal(P.floorOf(d), floorOf(d));
+  assert.deepEqual(P.CERT, CERT); for (let b = 0; b < 20; b++) assert.equal(P.desksOf(b), desksOf(b)); for (let d = 1; d <= 100; d++) assert.equal(P.floorOf(d), floorOf(d));
 });
