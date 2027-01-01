@@ -39,7 +39,7 @@ export const SITES = {
 const kindOf = id => id.split('_')[0];
 const FOODS = ['buka', 'mama', 'canteen'];
 const STEPS = [.7, .85, 1, 1.2, 1.5, 2];   // price choices, as shares of the usual price
-const SERVE_R = 1.9, HERE_R = 14, FOLK = ['mama', 'baba', 'areaboy', 'hawker', 'lady_black', 'schoolboy', 'girl'];
+const SERVE_R = 1.9, HERE_R = 14, FOLK = ['mama', 'baba', 'areaboy', 'hawker', 'lady_black', 'girl'];
 // each kind: its model (from Blender), its spots in the model's axes (x right, y up, z toward the road), its walls
 const KINDS = {
   buka: { glb: 'bk_buka', word: 'buka', Word: 'Buka', worker: 'Iya Basira', workerCast: 'mama',
