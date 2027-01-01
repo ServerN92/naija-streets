@@ -34,7 +34,7 @@ import { createDm } from './dm.js';
 import { createContacts } from './contacts.js';
 import { createGroups } from './groups.js';
 import { createMeet } from './meet.js';
-import { createRooms, pubOf } from './rooms.js';
+import { createRooms, pubOf, ydOf } from './rooms.js';
 import { createStarts } from './starts.js';
 import { lifeOk, MEN_WEAR, jewelsWorn, NAIL, shoeWorn, lookWorn, credCap, rankOf, jobBadge, jobRankOf, JOB_PTS } from './life.js';
 import { hashPass, checkPass, newToken, tokenHash, codeHash, newCode, checkName, checkPassText, checkEmail, cleanChat, Bucket, Limits } from './auth.js';
@@ -350,13 +350,13 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
     const q = Number.isInteger(m.q) ? m.q & 0xffff : 0;
     // inside a building: the room and its branch (positions are then the room's own); riding in a friend's motor: their number
     const inn = typeof m.in === 'string' && /^[A-Za-z0-9_@,.:' -]{1,48}$/.test(m.in) ? m.in : '';
-    const pb = inn ? pubOf(m.pb) : 0;   // a public place, made for this many people
+    const yd = inn ? 0 : ydOf(m.yd), pb = inn ? pubOf(m.pb) : 0;   // a public place, made for this many people
     let rd = 0; if (Number.isInteger(m.rd) && m.rd > 0 && m.rd !== P.id) { const D = byPid(m.rd); if (D && friends.are(C.user.id, D.user.id)) rd = m.rd; }
     // at home in their own house: their friends hear it, so they can come in (told at most once a second)
     const hm = m.hm === 1 ? roomBase(inn) : ''; if (hm !== (P.hm || '') && now() - (P.hmT || 0) > 1000) { P.hm = hm; P.hmT = now(); friends.home(C); visits.moved(C); }
     const x = r2(m.x), y = r2(m.y), z = r2(m.z), r = r3(m.r), sp = Math.round(m.s * 10) / 10;
-    if (P.has && !P.h && P.x === x && P.y === y && P.z === z && P.r === r && P.s === sp && P.a === a && P.v === v && P.vc === vc && P.q === q && (P.in || '') === inn && (P.rd | 0) === rd && (P.pb | 0) === pb) return;   // nothing new: nothing to send on
-    P.x = x; P.y = y; P.z = z; P.r = r; P.s = sp; P.a = a; P.v = v; P.vc = vc; P.q = q; if (!inn) { P.ox = x; P.oz = z; } const wasIn = P.in || ''; P.in = inn; P.pb = pb; if (wasIn !== inn) chatrooms.moved(C); P.rd = rd; P.h = 0; P.has = true; P.ver++;
+    if (P.has && !P.h && P.x === x && P.y === y && P.z === z && P.r === r && P.s === sp && P.a === a && P.v === v && P.vc === vc && P.q === q && (P.in || '') === inn && (P.rd | 0) === rd && (P.pb | 0) === pb && (P.yd | 0) === yd) return;   // nothing new: nothing to send on
+    P.x = x; P.y = y; P.z = z; P.r = r; P.s = sp; P.a = a; P.v = v; P.vc = vc; P.q = q; if (!inn) { P.ox = x; P.oz = z; } const wasIn = P.in || ''; P.in = inn; P.pb = pb; P.yd = yd; if (wasIn !== inn) chatrooms.moved(C); P.rd = rd; P.h = 0; P.has = true; P.ver++;
   }
   function say(C, m) {
     const P = C.p, all = m.ch === 'a';
@@ -515,7 +515,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         const ci = Math.floor(V.x / CELL), cj = Math.floor(V.z / CELL);
         for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) {
           const a = grid.get(key(i, j)); if (!a) continue;
-          for (const Q of a) { if (Q === V) continue; const d = Math.hypot(Q.x - V.x, Q.z - V.z); if (d <= SEE || (d <= KEEP && C.seen.has(Q.id))) near.push([d, Q]); }
+          for (const Q of a) { if (Q === V || V.yd && Q.yd === V.yd && Q.gn !== V.gn) continue; const d = Math.hypot(Q.x - V.x, Q.z - V.z); if (d <= SEE || (d <= KEEP && C.seen.has(Q.id))) near.push([d, Q]); }
         }
         if (near.length > MAX_SEEN) { const w = x => x[0] - (C.seen.has(x[1].id) ? 12 : 0); near.sort((a, b) => w(a) - w(b)); near.length = MAX_SEEN; }
       }
