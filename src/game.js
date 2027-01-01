@@ -6988,7 +6988,7 @@ function heroOverlay(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) r
   if(o.pause){ const w=Math.min(1,o.t/.35); o.a.setEffectiveWeight(w); return w; }
   for(const h of o.hits) if(!h.done&&o.t>=h.at*o.dur){ h.done=true; h.fn(); }
   if(hero.ov!==o) return 1;   // a hit can start another move (a knock-down, a death)
-  const w=Math.min(1,o.t/o.inW)*(o.root?1:clamp((o.dur-o.t)/Math.min(.18,o.dur*.3),0,1)); o.a.setEffectiveWeight(w);   // a travelling move ends at full strength, then you stand where it left you
+  const w=Math.min(1,o.t/o.inW)*(o.root?1:clamp((o.dur-o.t)/Math.min(o.outW||.18,o.dur*.3),0,1)); o.a.setEffectiveWeight(w);   // a travelling move ends at full strength, then you stand where it left you
   if(o.t>=o.dur){ heroEnd(); return 0; } return w; }
 // pick who the player is hitting: the nearest person in front, within reach (a little help with aiming)
 function pickFoe(reach,cone=1.2){ let best=null, bs=1e9; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw);
@@ -16135,14 +16135,16 @@ function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); re
 /* THE MONEY DANCE (src/joy.js). Whatever brings money in, he is happy about it: the pocket is watched, so every kind of money counts. He waits until he
    stands free (out of the car, no card on the screen, no police, no fight), turns to you and dances; a step stops it. */
 const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:{}}, joyOn=()=>{ const o=hero&&hero.ov, m=o&&/^joy_(\d)$/.exec(o.name); return m?+m[1]:0; };
-function joyStart(k){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; if(JOY.for!==hero.cObj){ JOY.clip={}; JOY.for=hero.cObj; } const c=JOY.clip[k]=JOY.clip[k]||roomWise(()=>JOYX.joyClip(C.info,k)), key='joy_'+k, a=hero.act[key]=hero.mixer.clipAction(c);
-  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.14; JOY.last=T0; return c.duration; }
+function joyMake(k,info){ if(JOY.for!==hero.cObj){ JOY.clip={}; JOY.for=hero.cObj; } return JOY.clip[k]=JOY.clip[k]||roomWise(()=>JOYX.joyClip(info,k)); }
+function joyStart(k){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(k,C.info), key='joy_'+k, a=hero.act[key]=hero.mixer.clipAction(c);
+  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.3; hero.ov.outW=.35; JOY.last=T0; return c.duration; }
 function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
   const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
   if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw-Math.PI,1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }
   if(!JOY.n) return; if(T0-JOY.t>180){ JOY.n=0; return; }   // too long ago
   if(!hero||hero.ov||SPQ.on||CB.act||!sprFree()||!cardFree()||mode==='drive'||(NEWS&&NEWS.busy())||starCount()||FIGHT.near||BEG.on||CARRY.p||(CRAFT&&CRAFT.busy())||(mode==='interior'&&/mosque|church/.test(ROOM.name))){ JOY.calm=0; return; }
-  if((JOY.calm+=dt)<.35) return; const k=JOYX.joySize(JOY.n); if(k===1&&T0-JOY.last<15){ JOY.n=0; return; } JOY.n=0; JOY.calm=0; joyStart(k); }
+  if((JOY.calm+=dt)<.35) return; const k=JOYX.joySize(JOY.n); if(k===1&&T0-JOY.last<15){ JOY.n=0; return; } if(JOY.for!==hero.cObj||!JOY.clip[k]){ let I=null; try{ I=homeClips().info; }catch(e){} if(I){ joyMake(k,I); return; } }   // working the dance out takes a moment: do that one frame before it starts, so the start is smooth
+  JOY.n=0; JOY.calm=0; joyStart(k); }
 function sprTick(){ if(!sprOn()) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')||!BAGX.spraying()){ heroEnd(); return; } hero.still=0; hero.fid=null; }
 /* THE PEOPLE AROUND SOMEBODY SPRAYING MONEY. Only real players spray; the street people never do: they come, stand round and look, wave and hail, or
    jump with both hands up. Two or more players spraying in one place: everybody turns to the one who has sprayed the most there (each player's sprays add
