@@ -6,7 +6,7 @@
 // Everything here is kept in memory only. When the owner's line goes (a refresh, a bad network) the house waits for them:
 // three minutes to come back, then two more to be inside again; after that it is over.
 export const VS = { invMin: 45, invMax: 20, partyMin: 60, partyMax: 24, awayMs: 3 * 60e3, backMs: 3 * 60e3, holdMs: 2 * 60e3, knockCd: 15e3, partyCd: 60e3, listMax: 30 };
-const KEY = /^(flat|face|resto|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/;
+const KEY = /^(flat|face|resto|yacht|est:[A-Z]\d{2}|let:[a-z0-9]{2,10}:-?\d{1,5}:-?\d{1,5})$/;
 export const roomBase = r => String(r || '').replace(/:f\d(?=@|$)/, '');   // every floor of a house is the same house
 
 export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
@@ -19,6 +19,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (![h.x, h.z].every(v => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) < 20000)) return null;
     const L = ctx.life(C.user.id) || {}, has = (a, v) => Array.isArray(a) && a.includes(v), id = h.k.slice(4);
     if (h.k.startsWith('est:') && !has(L.est, id) && !has(L.estAll, id[0])) return null;
+    if (h.k === 'yacht' && !(ctx.yacht && ctx.yacht(C.user.id))) return null;
     if ((h.k === 'flat' && !L.flat) || (h.k === 'resto' && !L.resto)) return null;
     return { k: h.k, x: Math.round(h.x), z: Math.round(h.z), l: txt(h.l, 60) || 'Their house', e: txt(h.e, 40) };
   }
@@ -41,7 +42,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     const o = H.get(host); if (o && o.pt && o.pt.till > now() && o.pt.h.k === k) return !o.pt.out.has(gid);
     if (o && o.inv.has(gid) && o.inv.get(gid).work) return invited(host, gid) === k;   // hired to work there (src/services.js)
     if (ctx.family && ctx.family(host, gid, k)) return true;   // they live there together (homes.js)
-    if (!ctx.are(host, gid)) return false; return !k.startsWith('est:') || invited(host, gid) === k;
+    if (!ctx.are(host, gid)) return false; return !k.startsWith('est:') && k !== 'yacht' || invited(host, gid) === k;
   }
   // two strangers see each other only inside a house where a party is on
   function partyRoom(room) { const b = roomBase(room); if (!b) return null; for (const o of H.values()) if (o.pt && o.pt.till > now() && o.pt.room === b) return o.pt; return null; }
@@ -52,6 +53,11 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     const nm = b.slice(i + 1); let host = ids.get(nm); if (host === undefined) { const u = ctx.user(nm); if (ids.size > 5000) ids.clear(); ids.set(nm, host = u ? u.id : 0); }
     if (!host) return false; return host === uid || mayLook(host, uid, k) ? k.split(':')[0] : false;
   }
+  // a yacht takes only so many people, the owner counted: nobody else comes on board while she is full
+  const full = (host, gid) => { const r = `yacht@${host.name}`; let n = 0; for (const D of ctx.online.values()) if (D.p && D.user.id !== gid && roomBase(D.p.in) === r && mayBeIn(r, D.user.id)) n++; return n >= (ctx.yachtMax || 7); };
+  // the owner closes the whole thing: no party, no invitations, and everybody who is not family goes out
+  function closeHouse(uid, k) { const o = H.get(uid), C = online(uid), nm = C ? C.user.name : o && o.nm, r = `${k}@${nm}`; if (!nm) return false; if (o) { if (o.pt && o.pt.h.k === k) { o.pt = null; pushAll(); } for (const [g, q] of [...o.inv]) if (q.h.k === k) { o.inv.delete(g); push(online(g)); } }
+    for (const D of ctx.online.values()) if (D.p && D.user.id !== uid && roomBase(D.p.in) === r) { ctx.send(D, { t: 'vsout', n: nm, now: 1 }); push(D); } if (C) push(C); return true; }
   function endParty(uid, why) { const o = H.get(uid); if (!o || !o.pt) return; const pt = o.pt, C = online(uid); o.pt = null;
     for (const D of ctx.online.values()) if (D.p && D.user.id !== uid && roomBase(D.p.in) === pt.room && !ctx.are(uid, D.user.id)) ctx.send(D, { t: 'note', m: `The party for ${C ? C.user.name : 'the'} house don end. Thank you for coming!` });
     if (C && why) ctx.send(C, { t: 'note', m: why }); pushAll(); }
@@ -83,6 +89,7 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
     if (m.a === 'kick') { const o = H.get(uid); if (!u || !D || !o || u.id === uid || roomBase(D.p.in) !== roomBase(C.p.hm) || !C.p.hm) return; if (o.pt) o.pt.out.add(u.id); o.inv.delete(u.id); ctx.send(D, { t: 'vsout', n: C.user.name, now: 1 }); push(C); push(D); return; }
     if (m.a === 'look') {   // the owner's furniture and paint, for a visitor who may be there
       if (!u || typeof m.k !== 'string' || !KEY.test(m.k) || !there(u.id, H.get(u.id), m.k) && !(ctx.family && ctx.family(u.id, uid, m.k)) || !mayLook(u.id, uid, m.k)) return ctx.send(C, { t: 'vslook', n: name, k: String(m.k || '').slice(0, 40), no: 1 });
+      if (m.k === 'yacht') return ctx.send(C, full(u, uid) && !(C.p && roomBase(C.p.in) === `yacht@${u.name}`) ? { t: 'vslook', n: u.name, k: 'yacht', no: 1, full: 1 } : { t: 'vslook', n: u.name, k: 'yacht', yd: ctx.yacht && ctx.yacht(u.id) });
       const id = m.k === 'flat' || m.k === 'resto' ? m.k : m.k.startsWith('est:') ? m.k.slice(4) : m.k.startsWith('let:') ? m.k : '', L = ctx.life(u.id) || {};
       ctx.send(C, { t: 'vslook', n: u.name, k: m.k, deco: (id && L.deco && L.deco[id]) || [], paint: (id && L.paint && L.paint[id]) || {}, words: (id && L.words && L.words[id]) || [], bath: (id && L.bath && L.bath[id]) || null,
         pets: (L.pets || []).filter(p => p[4] || p[5] === m.k).map(p => { const n = ctx.clean(p[1]); return [p[0], typeof n === 'string' && n ? n : 'Pet', 0, p[3], p[4], p[5], p[6], p[7], p[8], p[9] || '']; }) });   // the pets you see there
@@ -103,5 +110,5 @@ export function createVisits({ now = () => Date.now(), log = () => {}, ctx }) {
   function drop(uid) { const o = H.get(uid); if (!o) return; const had = o.pt; H.delete(uid); for (const g of o.inv.keys()) push(online(g)); if (had) pushAll(); }
   function moved(C) { const o = H.get(C.user.id); if (!o) return; if (o.pt) pushAll(); else for (const g of o.inv.keys()) push(online(g)); }   // the owner came home or went out: their guests hear it
   function unfriend(a, b) { for (const [x, y] of [[a, b], [b, a]]) { const o = H.get(x); if (o && o.inv.delete(y)) { push(online(x)); push(online(y)); } } }
-  return { houseOk, grant, ungrant, handle, hello, bye, tick, moved, unfriend, partyRoom, mayBeIn, roomBase };
+  return { aboard: uid => there(uid, H.get(uid), 'yacht'), closeHouse, houseOk, grant, ungrant, handle, hello, bye, tick, moved, unfriend, partyRoom, mayBeIn, roomBase };
 }

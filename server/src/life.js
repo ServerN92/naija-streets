@@ -177,7 +177,7 @@ function relOk(r, now) {
 function relNoOk(o) { const out = {}; if (o && typeof o === 'object' && !Array.isArray(o)) for (const [k, v] of Object.entries(o).slice(0, 12)) if (/^[a-z]{2,12}$/.test(k) && Number.isFinite(+v)) out[k] = (+v) | 0; return out; }
 // the house you were inside when you left, and whose (the game checks again that you may go in)
 function inOk(q) {
-  if (!q || typeof q !== 'object' || typeof q.k !== 'string' || !/^(flat|face|resto|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null;
+  if (!q || typeof q !== 'object' || typeof q.k !== 'string' || !/^(flat|face|resto|yacht(:f1)?|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k) || !Number.isFinite(q.x) || !Number.isFinite(q.z)) return null;
   const c = (v, m) => Math.round(Math.min(m, Math.max(-m, +v || 0)) * 100) / 100;
   return { k: q.k, n: typeof q.n === 'string' && /^[\w .'-]{1,32}$/.test(q.n) ? q.n : '', x: c(q.x, 99), z: c(q.z, 99), r: c(q.r, 7) };
 }

@@ -4,6 +4,7 @@
 import { Bucket } from './auth.js';
 
 export const WT = { keep: 90, drop: 120e3, page: 50, fine: 15e3, same: 25e3, star: 60e3, moves: 60000 };
+const LAGOS = 36e5, dayStart = t => Math.floor((t + LAGOS) / 864e5) * 864e5 - LAGOS;   // midnight in Lagos (one hour before London's clock, all year)
 const DAY = 864e5, POLICE = ['jail', 'arrest', 'settle'];
 const MORE = { police: [...POLICE, 'star', 'crime', 'free', 'cuff', 'settleget'], visits: ['in', 'out'], hurt: ['down', 'died'] };
 // words that come from a phone: short, one line, no signs that mean something in a page
@@ -81,6 +82,28 @@ export function createWatch({ db, online, stars = () => 0, duty = () => false, n
     const v = q("SELECT COUNT(*) n, COALESCE(SUM(s),0) m FROM ev WHERE uid=? AND t>=? AND k='out'").get(uid, t);
     return { arrests: r.n, took: r.took, last: r.last, visits: v.n, mins: v.m };
   }
+  // time played, from the visits ('out' holds the minutes) and the visit going on now. A day is a day in Lagos; a visit over midnight counts in both
+  const since0 = () => q("SELECT MIN(t) t FROM ev WHERE k IN ('in', 'out')").get().t || 0;
+  function played(uid) {
+    const t = now(), from = dayStart(t) - 29 * DAY, ms = Array(30).fill(0), C = online.get(uid);
+    const V = q("SELECT t - s * 60000 a, t b FROM ev WHERE uid=? AND k='out' AND t>=?").all(uid, from); if (C && C.user) V.push({ a: mine(C).t0, b: t });
+    for (const v of V) for (let i = Math.max(0, Math.floor((v.a - from) / DAY)); i < 30 && from + i * DAY < v.b; i++) ms[i] += Math.max(0, Math.min(v.b, from + (i + 1) * DAY) - Math.max(v.a, from + i * DAY));
+    const sum = n => Math.round(ms.slice(-n).reduce((a, x) => a + x, 0) / 6e4);
+    return { day: sum(1), week: sum(7), month: sum(30), days: ms.map(x => Math.round(x / 6e4)), from, first: since0() };
+  }
+  // who played the most today, in 7 days and in 30 days; counted again every 20 s
+  let top = null, topT = -1e9;
+  function active() {
+    const t = now(); if (top && t - topT < 20e3) return top; topT = t; const d0 = dayStart(t), out = { first: since0() };
+    for (const [k, n] of [['day', 1], ['week', 7], ['month', 30]]) {
+      const from = d0 - (n - 1) * DAY, M = new Map();
+      for (const r of q("SELECT e.uid id, u.name, SUM(e.t - MAX(e.t - e.s * 60000, ?)) ms, COUNT(*) v FROM ev e JOIN users u ON u.id=e.uid WHERE e.k='out' AND e.t>=? GROUP BY e.uid").all(from, from)) M.set(r.id, { ...r });
+      for (const C of online.values()) if (C.user) { const r = M.get(C.user.id) || { id: C.user.id, name: C.user.name, ms: 0, v: 0 }; r.ms += t - Math.max(from, mine(C).t0); r.v++; M.set(r.id, r); }
+      const L = [...M.values()].map(r => ({ id: r.id, name: r.name, m: Math.round(r.ms / 6e4), v: r.v })).filter(r => r.m > 0).sort((a, b) => b.m - a.m || a.id - b.id);
+      out[k] = { n: L.length, all: L.reduce((a, r) => a + r.m, 0), rows: L.slice(0, 10) };
+    }
+    return top = out;
+  }
   // every money change in the city, newest first
   function moves({ dir, min, why, before }) {
     const top = q('SELECT COALESCE(MAX(id),0) m FROM ledger').get().m, id = Number.isSafeInteger(+before) && +before > 0 ? +before : top + 1, low = Math.max(0, id - WT.moves), m = Math.max(0, Math.min(1e15, Math.floor(+min) || 0)), s = String(why || '').trim().toLowerCase().slice(0, 40);
@@ -113,5 +136,5 @@ export function createWatch({ db, online, stars = () => 0, duty = () => false, n
   const one = id => q('SELECT * FROM ev WHERE id=?').get(id) || null;
   const gaveBack = id => q('UPDATE ev SET back=? WHERE id=? AND back IS NULL').run(now(), id).changes > 0;
   const prune = () => { for (const [u, g] of gone) if (now() - g.t > WT.drop) gone.delete(u); q('DELETE FROM ev WHERE id IN (SELECT id FROM ev WHERE t < ? ORDER BY t LIMIT 2000)').run(now() - WT.keep * DAY); };
-  return { add, hello, bye, paid, flush, handle, arrested, wanted, story, sums, moves, police, live, one, gaveBack, prune };
+  return { add, hello, bye, paid, flush, handle, arrested, wanted, story, sums, played, active, moves, police, live, one, gaveBack, prune };
 }

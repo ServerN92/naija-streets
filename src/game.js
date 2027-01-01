@@ -13,73 +13,76 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=5d2132e1e2';
-import * as SHOPA from './shopart.js?v=5d2132e1e2';
-import * as C2 from './char2.js?v=5d2132e1e2';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=5d2132e1e2';
-import { createPhone } from './phone.js?v=5d2132e1e2';
-import { createGuide } from './guide.js?v=5d2132e1e2'; import * as PIN from './pins.js?v=5d2132e1e2'; import { createWayLine, createTurnChip } from './wayline.js?v=5d2132e1e2'; import { taxiLight } from './taxilight.js?v=5d2132e1e2';
+import * as CLOCK from './clock.js?v=b243b88db5';
+import * as SHOPA from './shopart.js?v=b243b88db5';
+import * as C2 from './char2.js?v=b243b88db5';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=b243b88db5';
+import { createPhone } from './phone.js?v=b243b88db5';
+import { createGuide } from './guide.js?v=b243b88db5'; import * as PIN from './pins.js?v=b243b88db5'; import { createWayLine, createTurnChip } from './wayline.js?v=b243b88db5'; import { taxiLight } from './taxilight.js?v=b243b88db5';
 import { createSound } from './sound.js?v=7f7b98f263';
-import { createFootball } from './football.js?v=5d2132e1e2';
-import { createHair } from './hair.js?v=5d2132e1e2';
-import { createFaces } from './face.js?v=5d2132e1e2';
-import { createHome } from './home.js?v=5d2132e1e2';
-import * as INTERIOR from './interior.js?v=5d2132e1e2';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=5d2132e1e2'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=5d2132e1e2'; import * as FMC from './faceme.js?v=5d2132e1e2'; import { createOutside } from './outside.js?v=5d2132e1e2';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=5d2132e1e2';
-import { STAND, createDealer } from './dealer.js?v=5d2132e1e2';
-import { createMega } from './mega.js?v=5d2132e1e2';
-import { createFans } from './fans.js?v=5d2132e1e2';
-import { createGrad, drawCap } from './grad.js?v=5d2132e1e2';
-import { createTidy } from './tidy.js?v=5d2132e1e2'; import { createPets, petClean } from './pets.js?v=5d2132e1e2'; import { createPetBody } from './petbody.js?v=5d2132e1e2'; import * as PETWR from './petwear.js?v=5d2132e1e2'; import { createServicesApp } from './services.js?v=5d2132e1e2'; import { createCraftApp } from './craft.js?v=5d2132e1e2';
-import * as BKX from './bankjob.js?v=5d2132e1e2'; import * as HJX from './hoteljob.js?v=5d2132e1e2'; import * as FCSX from './faces.js?v=5d2132e1e2'; import * as BNX from './bouncer.js?v=5d2132e1e2'; import * as NNX from './nanny.js?v=5d2132e1e2'; import * as BKY from './bankyard.js?v=5d2132e1e2'; import * as DCODE from './dresscode.js?v=5d2132e1e2'; import * as LIFTB from './liftui.js?v=5d2132e1e2'; import * as RESTOX from './resto.js?v=5d2132e1e2'; import { createRestoSale } from './restosale.js?v=5d2132e1e2'; import { createChatRoom } from './chatroom.js?v=5d2132e1e2'; import { createPeople } from './people.js?v=5d2132e1e2'; import { createTalk } from './talk.js?v=5d2132e1e2'; import { createLiveMap } from './livemap.js?v=5d2132e1e2'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=5d2132e1e2';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=5d2132e1e2';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=5d2132e1e2';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=5d2132e1e2';
-import * as SHOEB from './shoes.js?v=5d2132e1e2'; import * as NAILS from './nails.js?v=5d2132e1e2'; import * as LOOKB from './looks.js?v=5d2132e1e2'; import { createDress } from './dress.js?v=5d2132e1e2';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=5d2132e1e2';
-import { createTailor } from './tailor.js?v=5d2132e1e2';
-import * as BATHX from './bath.js?v=5d2132e1e2';
+import { createFootball } from './football.js?v=b243b88db5';
+import { createHair } from './hair.js?v=b243b88db5';
+import { createFaces } from './face.js?v=b243b88db5';
+import { createHome } from './home.js?v=b243b88db5';
+import * as INTERIOR from './interior.js?v=b243b88db5';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=b243b88db5'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=b243b88db5'; import * as FMC from './faceme.js?v=b243b88db5'; import { createOutside } from './outside.js?v=b243b88db5';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=b243b88db5';
+import { STAND, createDealer } from './dealer.js?v=b243b88db5';
+import { createMega } from './mega.js?v=b243b88db5';
+import { createFans } from './fans.js?v=b243b88db5';
+import { createGrad, drawCap } from './grad.js?v=b243b88db5';
+import { createTidy } from './tidy.js?v=b243b88db5'; import { createPets, petClean } from './pets.js?v=b243b88db5'; import { createPetBody } from './petbody.js?v=b243b88db5'; import * as PETWR from './petwear.js?v=b243b88db5'; import { createServicesApp } from './services.js?v=b243b88db5'; import { createCraftApp } from './craft.js?v=b243b88db5';
+import * as BKX from './bankjob.js?v=b243b88db5'; import * as HJX from './hoteljob.js?v=b243b88db5'; import * as FCSX from './faces.js?v=b243b88db5'; import * as BNX from './bouncer.js?v=b243b88db5'; import * as NNX from './nanny.js?v=b243b88db5'; import * as BKY from './bankyard.js?v=b243b88db5'; import * as DCODE from './dresscode.js?v=b243b88db5'; import * as LIFTB from './liftui.js?v=b243b88db5'; import * as RESTOX from './resto.js?v=b243b88db5'; import { createRestoSale } from './restosale.js?v=b243b88db5'; import { createChatRoom } from './chatroom.js?v=b243b88db5'; import { createPeople } from './people.js?v=b243b88db5'; import { createTalk } from './talk.js?v=b243b88db5'; import { createLiveMap } from './livemap.js?v=b243b88db5'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=b243b88db5';
+import * as JOYX from './joy.js?v=b243b88db5';
+import { mendDance, raise } from './dancefix.js?v=b243b88db5';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=b243b88db5';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=b243b88db5';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=b243b88db5';
+import * as SHOEB from './shoes.js?v=b243b88db5'; import * as NAILS from './nails.js?v=b243b88db5'; import * as LOOKB from './looks.js?v=b243b88db5'; import { createDress } from './dress.js?v=b243b88db5';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=b243b88db5';
+import { createTailor } from './tailor.js?v=b243b88db5';
+import * as BATHX from './bath.js?v=b243b88db5';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=5d2132e1e2';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=5d2132e1e2';
-import { createWorkRooms } from './work.js?v=5d2132e1e2';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=5d2132e1e2';
-import * as TCHX from './teach.js?v=5d2132e1e2';
-import { createHomeRooms } from './homes.js?v=5d2132e1e2';
-import { createLounge, LOUNGE } from './lounge.js?v=5d2132e1e2';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=5d2132e1e2';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=5d2132e1e2';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=5d2132e1e2';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=5d2132e1e2';
-import { createDance } from './dance.js?v=5d2132e1e2';
-import { createSecret } from './secret.js?v=5d2132e1e2';
-import { createSeller } from './seller.js?v=5d2132e1e2';
-import { createBag } from './bag.js?v=5d2132e1e2';
-import { createSkate } from './skatesport.js?v=5d2132e1e2';
-import { createFarm } from './farm.js?v=5d2132e1e2';
-import { createCrops } from './farmcrops.js?v=5d2132e1e2'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=5d2132e1e2'; import { createFarmBody } from './farmbody.js?v=5d2132e1e2';
-import { createAnimals } from './animals.js?v=5d2132e1e2';
-import { createNature } from './nature.js?v=5d2132e1e2';
-import { createBusiness } from './business.js?v=5d2132e1e2';
-import { createOnline } from './online.js?v=5d2132e1e2';
-import { createPolice } from './police.js?v=5d2132e1e2';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=5d2132e1e2';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=5d2132e1e2';
-import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=5d2132e1e2';
-import { createHomeLife } from './homelife.js?v=5d2132e1e2';
-import { createShisha } from './shisha.js?v=5d2132e1e2';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=5d2132e1e2';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=b243b88db5';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=b243b88db5';
+import { createWorkRooms } from './work.js?v=b243b88db5';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=b243b88db5';
+import * as TCHX from './teach.js?v=b243b88db5';
+import { createHomeRooms } from './homes.js?v=b243b88db5';
+import { createLounge, LOUNGE } from './lounge.js?v=b243b88db5';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=b243b88db5';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=b243b88db5';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=b243b88db5';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=b243b88db5';
+import { createDance } from './dance.js?v=b243b88db5';
+import { createSecret } from './secret.js?v=b243b88db5';
+import { createSeller } from './seller.js?v=b243b88db5';
+import { createBag } from './bag.js?v=b243b88db5';
+import { createSkate } from './skatesport.js?v=b243b88db5';
+import { createFarm } from './farm.js?v=b243b88db5';
+import { createCrops } from './farmcrops.js?v=b243b88db5'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=b243b88db5'; import { createFarmBody } from './farmbody.js?v=b243b88db5';
+import { createAnimals } from './animals.js?v=b243b88db5';
+import { createNature } from './nature.js?v=b243b88db5';
+import { createBusiness } from './business.js?v=b243b88db5';
+import { createOnline } from './online.js?v=b243b88db5';
+import { createPolice } from './police.js?v=b243b88db5';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b243b88db5';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b243b88db5';
+import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=b243b88db5';
+import { createHomeLife } from './homelife.js?v=b243b88db5';
+import { createShisha } from './shisha.js?v=b243b88db5';
+import { YS, YM, YPRICE, YPAINT, YBACK, YPEOPLE, YWAY, HULLS as YHULLS, LETTERS as YLETTERS, ROOMS as YROOMS, JETTY as YJETTY, yachtAt, yFree, yTall, yachtBoxes, createYachts, createYachtRooms } from './yacht.js?v=b243b88db5';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=b243b88db5';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=5d2132e1e2';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=5d2132e1e2';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=5d2132e1e2';   // the twenty places a new player can start from
-const BUILD='5d2132e1e2';
-import { createWetBridge } from './wet.js?v=5d2132e1e2';
-import { createSpeedFx } from './speedfx.js?v=5d2132e1e2';
-import { createJets } from './jets.js?v=5d2132e1e2';
+import * as SUITEX from './suiteshop.js?v=b243b88db5';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=b243b88db5';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=b243b88db5';   // the twenty places a new player can start from
+const BUILD='b243b88db5';
+import { createWetBridge } from './wet.js?v=b243b88db5';
+import { createSpeedFx } from './speedfx.js?v=b243b88db5';
+import { createJets } from './jets.js?v=b243b88db5';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -130,7 +133,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=5d2132e1e2',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=b243b88db5',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -3196,7 +3199,7 @@ const freshLife=()=>({fh:0,fx:{},bon:'',eon:'',sh:{},son:'',ns:0,nf:0,non:'',gw:
 // where you were when you left (you carry on there if you come back soon), your points in each hustle (your rank in the job)
 const posClean=p=>p&&typeof p==='object'&&Number.isFinite(+p.x)&&Number.isFinite(+p.z)?{x:clamp(+p.x,-9e3,9e3),z:clamp(+p.z,-9e3,9e3),r:clamp(+p.r||0,-7,7),t:+p.t||0,st:clamp(p.st|0,0,5),car:clamp(p.car|0,0,60),hp:clamp(Math.round(+p.hp||100),1,100),in:inClean(p.in)}:null;
 // the house you were inside (and whose, when you were visiting), and where you stood in it
-function inClean(q){ return q&&typeof q==='object'&&typeof q.k==='string'&&/^(flat|face|resto|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k)&&Number.isFinite(+q.x)&&Number.isFinite(+q.z)?{k:q.k,n:typeof q.n==='string'&&/^[\w .'-]{1,32}$/.test(q.n)?q.n:'',x:clamp(+q.x,-99,99),z:clamp(+q.z,-99,99),r:clamp(+q.r||0,-7,7)}:null; }
+function inClean(q){ return q&&typeof q==='object'&&typeof q.k==='string'&&/^(flat|face|resto|yacht(:f1)?|let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}|est:[A-Z]\d{2}(:f[0-3])?)$/.test(q.k)&&Number.isFinite(+q.x)&&Number.isFinite(+q.z)?{k:q.k,n:typeof q.n==='string'&&/^[\w .'-]{1,32}$/.test(q.n)?q.n:'',x:clamp(+q.x,-99,99),z:clamp(+q.z,-99,99),r:clamp(+q.r||0,-7,7)}:null; }
 const jpClean=j=>{ const o={}; if(j&&typeof j==='object'&&!Array.isArray(j)) for(const [k,v] of Object.entries(j).slice(0,12)) if(/^[a-z_]{2,16}$/.test(k)&&Number.isFinite(+v)) o[k]=clamp(+v,0,1e6); for(const [a,b] of [['dispatch','okada'],['water','resto']]) if(a in o){ o[b]=Math.min(1e6,(o[b]||0)+o[a]); delete o[a]; } return o; };
 // two works are gone from the list: a dispatch rider is a rider now (same tasks, same place in them), a pure water hawker starts as restaurant owner
 const JOB_OLD={dispatch:'okada',water:'resto'}; let JOB_MOVED='';
@@ -4033,7 +4036,7 @@ try{
   scene.remove(rig.root); rig={root}; scene.add(root); WALK_V=1.7; RUN_V=4.9; { let l2=null; try{ l2=localStorage.getItem('naija-look2'); }catch(e){} if(isF()||(PROFILE&&l2!=='me')) root.visible=false; cObj.visible=false; }   // (the first built-in man is never drawn, however slow the network: only your own person)   // you appear once your own person (Tunde, Amaka, Ada) is on
 }catch(e){ console.warn('Character files could not load, using the built-in model.',e); }
 function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','walk2','run','text','phone']) if(a[k]){ a[k].setEffectiveWeight(0); hero.w[k]=0; } hero.fid=null; hero.still=0;
-  if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
+  if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } if(hero.out){ hero.out.a.stop(); hero.out=null; } FIGHT.cx=FIGHT.cz=0; }
 function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   // stand still for a while and you take out your phone (moves arrive with the people files)
   if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)||(NNY.J&&NNY.J.busy())))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
@@ -4595,7 +4598,7 @@ function placeList(){ const me=mapView.getPlayer(), G={}, fronts=new Map();
   return PLACE_GROUPS.filter(g=>G[g[0]]).map(([k,i,t])=>({k,i:k==='home'?placeType(G[k][0].p)[0]:i,t:k==='home'?'My houses':t,rows:G[k]})); }
 const mapView=new MapView({list:placeList,icons:{placeType,iconSvg,iconImg},root:$('#bigmap'),canvas:$('#bmCanvas'),image:null,bounds:MMB,places:PLACES,streets:STREETS,routeTo,fmtDist,
   detail:(g,x0,z0,x1,z1)=>drawWorldMap(g,x0,z0,x1,z1),
-  getPlayer:()=>{ if(mode==='walk'&&player.x>MMB.x1-30&&seaFar(player.x,player.z)) return {x:MMB.x1-30,z:player.z,dir:Math.PI-player.yaw}; if(mode==='interior'){ if(SHP.aboard()) return {x:Math.min(SHP.w.x,MMB.x1-30),z:SHP.w.z,dir:Math.PI-SHP.w.h}; const o=ROOM.out(); return {x:o.x,z:o.z,dir:0}; } const v=mode==='drive'?drive.v:null; return v?{x:v.x,z:v.z,dir:Math.PI/2-v.h}:{x:player.x,z:player.z,dir:Math.PI-player.yaw}; },
+  getPlayer:()=>{ if(mode==='walk'&&player.x>MMB.x1-30&&seaFar(player.x,player.z)) return {x:MMB.x1-30,z:player.z,dir:Math.PI-player.yaw}; if(mode==='interior'){ if(SHP.aboard()||ytOn()&&!ROOM.tour) return {x:Math.min(seaW().x,MMB.x1-30),z:seaW().z,dir:Math.PI-seaW().h}; const o=ROOM.out(); return {x:o.x,z:o.z,dir:0}; } const v=mode==='drive'?drive.v:null; return v?{x:v.x,z:v.z,dir:Math.PI/2-v.h}:{x:player.x,z:player.z,dir:Math.PI-player.yaw}; },
   canLive:p=>/^(est:|let:|flat$)/.test(p.hk||'')&&!p.live, liveWarn:()=>{ const w=rentedNow(); return w?`Tap again: you go leave the ${w.n}`:''; },
   onLive:p=>{ moveHome(p.hk); toast(`${p.name.replace(/^Your/,'Your own')} na your home now. You go wake up there.`,3.5); },
   onRoute:d=>{ if(d&&toastT<=0&&!isWork(d.place)) toast('GPS set: follow the red arrows'); },
@@ -4659,7 +4662,7 @@ const _t=new THREE.Vector3(), _d=new THREE.Vector3(), _c=new THREE.Vector3();
 let DEVCAM=null;   // test helper only (window.__ns.look): a fixed camera
 const FILM={ts:1,fn:null,w:0,h:0,nosave:false,step:0,post:null};   // test helper only (window.__ns.film, with ?perf=1): filming the trailers - a scripted camera, slow motion, a fixed 9:16 picture
 let HOMEX=null;   // Naija Home: furniture and arranging your house (src/home.js), made after the estates
-function updateCamera(dt){ if(SHP.ride&&!DEVCAM&&!FILM.fn) return shipRideCam(); if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ console.warn('film cam',e); FILM.fn=null; } return; } if(DRS.on&&!DEVCAM) return; if(OUTX&&OUTX.cam()) return; if(RWY.on&&!DEVCAM&&RWY.cam(dt)) return; if(mode==='foot'&&FOOT&&!DEVCAM&&FOOT.cam(dt)) return; if(HOMEX&&!DEVCAM&&HOMEX.cam(dt)) return; if(DEVCAM){ camera.position.copy(DEVCAM.p); camera.lookAt(DEVCAM.t); return; } let dist;
+function updateCamera(dt){ if(YT.des&&!DEVCAM) return ytDesignCam(dt); if(SHP.ride&&!DEVCAM&&!FILM.fn) return shipRideCam(); if(FILM.fn){ try{ FILM.fn(dt,camera); }catch(e){ console.warn('film cam',e); FILM.fn=null; } return; } if(DRS.on&&!DEVCAM) return; if(OUTX&&OUTX.cam()) return; if(RWY.on&&!DEVCAM&&RWY.cam(dt)) return; if(mode==='foot'&&FOOT&&!DEVCAM&&FOOT.cam(dt)) return; if(HOMEX&&!DEVCAM&&HOMEX.cam(dt)) return; if(DEVCAM){ camera.position.copy(DEVCAM.p); camera.lookAt(DEVCAM.t); return; } let dist;
   if(mode==='drive'){ const v=drive.v, sk=v.type==='skate'; _t.set(v.x,v.y+(sk?1.3+(v.lift||0)*.5:1.5),v.z); dist=sk?4.4+Math.abs(drive.speed)*.085:7.8+Math.abs(drive.speed)*.04;   // on the board the camera stays close, like on foot
     if(T0-camState.last>1.0){ const want=Math.atan2(Math.cos(v.h),-Math.sin(v.h)), k=Math.abs(drive.speed)>1?2.6:.6; camState.yaw=lerpA(camState.yaw,want,1-Math.exp(-k*dt)); camState.pitch+=(.2-camState.pitch)*(1-Math.exp(-2*dt)); } }
   else { camFollow(dt); _t.set(player.x+FIGHT.cx,player.y+(WARD.open?1.02:HL.act?HL.act.camH:CB.act&&CB.act.camH?CB.act.camH:1.55-.42*CR.w-.5*CR.pw),player.z+FIGHT.cz); dist=WARD.open?2.3:DNC&&DNC.busy()?dsFrame(_t):mode==='interior'?ROOM.camDist:gunOut()&&ARMS.aim?2.1:4.3; const pc=mode==='interior'&&PETS.cam(); if(pc){ _t.set(pc[0],pc[1],pc[2]); dist=pc[3]/camState.zoom; if(!PETS.S.bath.seen){ PETS.S.bath.seen=1; camState.yaw=pc[4]; camState.pitch=.3; camState.last=T0; } } }
@@ -5563,7 +5566,7 @@ function updatePeds(dt){ NPCF++; CROWD.list.length=0; if(NPCF%30===0){ NWALK=0; 
 function updateWorld(dt){ WU.time.value=(WU.time.value+dt*.6)%1000; if(WU._n){ WU._n.offset.x+=dt*.004; WU._n.offset.y+=dt*.0025; }
   { const on=Math.floor(T0*4)%2===0; polRed.color.setRGB(on?3:.2,on?.15:.02,on?.1:.02); polBlue.color.setRGB(on?.1:.15,on?.2:.35,on?.3:3); }
   { const f=mode==='drive'?drive.v:player; fillLight.position.set(f.x-Math.sin(camState.yaw)*1.2,(f.y||0)+3.2,f.z-Math.cos(camState.yaw)*1.2); }
-  const fo=mode==='drive'?drive.v:atSea()?SHP.w:player; sun.position.set(fo.x+lightDir.x*260,lightDir.y*260,fo.z+lightDir.z*260); sun.target.position.set(fo.x,0,fo.z);
+  const fo=mode==='drive'?drive.v:atSea()?seaW():player; sun.position.set(fo.x+lightDir.x*260,lightDir.y*260,fo.z+lightDir.z*260); sun.target.position.set(fo.x,0,fo.z);
   // keep the shadow map steady: move the light in whole shadow-texel steps
   { const tex=(sun.shadow.camera.right-sun.shadow.camera.left)/Q.sh, L=_shL.copy(lightDir).normalize(), R=_shR.set(0,1,0).cross(L); if(R.lengthSq()<1e-6) R.set(1,0,0); R.normalize(); const U=_shU.copy(L).cross(R);   // (in the light's own view: whole texels across and up, so shadow edges don't crawl as you move)
     const c=_shC.set(fo.x,0,fo.z), a=Math.round(c.dot(R)/tex)*tex, b=Math.round(c.dot(U)/tex)*tex, d=c.dot(L);
@@ -6978,7 +6981,8 @@ function synthMoves(){ const C=PEOPLE.clips, at=(tr,t)=>Array.from(tr.createInte
 // ---- the player's moves (played over walking/standing); from/to play only part of a move
 function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!a) return false; const cur=hero.ov;
   if(cur&&cur.lock&&!o.force) return false;
-  if(cur&&cur.a!==a) cur.a.fadeOut(o.atk&&cur.atk?.08:.15);
+  if(hero.out&&(o.atk||hero.out.a===a||(cur&&cur.soft&&cur.a!==a))) heroOutDrop(hero.out.a===a);
+  if(cur&&cur.a!==a){ if(cur.soft&&!o.atk) heroOutSet(cur.a); else cur.a.fadeOut(o.atk&&cur.atk?.08:.15); }   // from one dance to another: the old one goes exactly as fast as the new one comes
   const cd=a.getClip().duration, f0=o.from||0, f1=o.to||1, ts=o.ts||1;
   a.reset(); if(ONCE.has(name)){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } a.timeScale=ts; a.time=f0*cd; a.setEffectiveWeight(0); a.play();
   hero.ov={name,a,t:0,dur:(f1-f0)*cd/ts,hits:(o.hits||[]).map(([at,fn])=>({at,fn,done:false})),lock:o.lock!==false,pause:!!o.pause,lunge:o.lunge||null,root:!!o.root,onEnd:o.onEnd||null,
@@ -6986,13 +6990,18 @@ function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!
   return true; }
 function heroEnd(){ const o=hero.ov; if(!o) return; hero.ov=null;
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); player.x=p.x; player.z=p.z; FIGHT.cx=FIGHT.cz=0; }   // the move travelled: keep where it ended
-  if(o.root) o.a.stop(); else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }
-function heroOverlay(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) return o.mix(o,dt);
+  if(o.root) o.a.stop(); else if(o.soft){ heroOutDrop(hero.out&&hero.out.a===o.a); heroOutSet(o.a); } else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }   // (soft: standing comes back only as fast as the dance goes, so the body never snaps)
+// a dance on its way out (hero.out): its weight and that of what comes in always make one together
+function heroOutSet(a){ const r=hero.rest&&hero.rest.get(hero.hips), turn=r?hero.hips.quaternion.angleTo(r[1]):0; hero.out={a,w:a.getEffectiveWeight(),t:0,T:.28+.13*turn}; a.paused=true; }   // (held still while it goes, and slower when his back is turned: he comes round one way, he is not thrown round)
+const heroSoftIn=()=>{ hero.ov.inW=Math.max(.3,hero.out?hero.out.T:0); hero.ov.soft=true; };
+function heroOutDrop(same){ const q=hero.out; hero.out=null; if(q&&!same) q.a.fadeOut(.12); }
+function heroOverlay(dt){ const w=heroMove(dt), q=hero.out; if(!q) return w; const o=hero.ov; q.t+=dt; const k=o?1-Math.min(1,o.t/o.inW):clamp(1-q.t/q.T,0,1), v=q.w*(o?k:k*k*(3-2*k)); q.a.setEffectiveWeight(v); if(v<=0){ q.a.stop(); hero.out=null; } return Math.min(1,w+v); }
+function heroMove(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) return o.mix(o,dt);
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); FIGHT.cx=p.x-player.x; FIGHT.cz=p.z-player.z; }
   if(o.pause){ const w=Math.min(1,o.t/.35); o.a.setEffectiveWeight(w); return w; }
   for(const h of o.hits) if(!h.done&&o.t>=h.at*o.dur){ h.done=true; h.fn(); }
   if(hero.ov!==o) return 1;   // a hit can start another move (a knock-down, a death)
-  const w=Math.min(1,o.t/o.inW)*(o.root?1:clamp((o.dur-o.t)/Math.min(.18,o.dur*.3),0,1)); o.a.setEffectiveWeight(w);   // a travelling move ends at full strength, then you stand where it left you
+  const w=Math.min(1,o.t/o.inW)*(o.root?1:clamp((o.dur-o.t)/Math.min(o.outW||.18,o.dur*.3),0,1)); o.a.setEffectiveWeight(w);   // a travelling move ends at full strength, then you stand where it left you
   if(o.t>=o.dur){ heroEnd(); return 0; } return w; }
 // pick who the player is hitting: the nearest person in front, within reach (a little help with aiming)
 function pickFoe(reach,cone=1.2){ let best=null, bs=1e9; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw);
@@ -7676,7 +7685,7 @@ function homeClips0(){ if(HL.clipsFor===hero.cObj&&HL.clips) return HL.clips; co
   if(C.sitIn){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=C2.poseClip(D,'home_eat',C2.POSES.eat), k=C.sitLoop.clone();   // eating: seated as in the Mixamo sit, arms from the eating move
     k.tracks=k.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); k.duration=eat.duration; k.name='home_eat_seat'; C.eatSeat=k; }
   C.tv=mv('v2_tv')||(C.sitIn?C.sitLoop:C.sofa); C.sleep=mv('v2_sleep')||fit('f_lie')||fit('lie')||C.sit;
-  C.dance=['v2_dance1','v2_dance2','v2_dance3'].map(mv).filter(Boolean); if(!C.dance.length) C.dance=['dance_1','dance_salsa','dance_macarena'].map(fit).filter(Boolean);
+  C.dance=['v2_dance1','v2_dance2','v2_dance3'].map(mv).filter(Boolean); if(!C.dance.length) C.dance=DANCE3.map(n=>raise(fit(n),hero.cObj,hero.look&&hero.look.off&&hero.look.off[n])).filter(Boolean);
   // seated and alive: lean back with the arms on the backrest, lean forward with the elbows on the knees, look at the phone, rest the hands
   if(C.sitIn){ const UPB=/(Spine\d?|Neck|Head|Shoulder|Arm|ForeArm|Hand)\.quaternion$/; C.sitVar=Object.keys(SIT_VAR).map(n=>{ const p=C2.poseClip(D,'home_v_'+n,SIT_VAR[n]), k=C.sitLoop.clone(), d=Math.max(p.duration,1); k.tracks=k.tracks.filter(t=>!UPB.test(bname(t.name))).map(t=>{ const q=t.clone(); if(q.times[q.times.length-1]>d) q.trim(0,d); return q; }).concat(p.tracks.filter(t=>UPB.test(bname(t.name)))); k.duration=d; k.name='home_sit_'+n;
     const hp=p.tracks.find(t=>/Hips\.quaternion$/.test(t.name)), hs=C.sitLoop.tracks.find(t=>/Hips\.quaternion$/.test(t.name)), sp=k.tracks.find(t=>/Spine\.quaternion$/.test(t.name));   // the back is measured from upright, not from the tilted hips
@@ -8191,7 +8200,7 @@ function updateHomeAct0(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.le
     if(A.bathT>=washT(A)&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='done'){ A.leaving=true; A.lt=0; homeFinish(A); }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='sleep'){ A.sleepT+=dt; if(A.sleepT>=4&&!A.told){ A.told=1; FIGHT.hp=100; const bad=TIDY.mode()==='mine'&&TIDY.pct(TIDY.key())<30; careSleep(bad?.3:0); toast(bad?'Dust and mosquito no let you sleep well. Clean your house!':'You sleep well. Body don rest!',3.5); } }
-  if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), own=C.dance.filter((c,i)=>DNC.has(i)), next=own[HL.danceI++%Math.max(1,own.length)]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); na.reset().play(); A.action.crossFadeTo(na,.5,false); A.action=na; A.clip=next; } A.danceT=0; } }
+  if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), own=C.dance.filter((c,i)=>DNC.has(i)), next=own[HL.danceI++%Math.max(1,own.length)]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); if(A.prev) A.prev.stop(); na.reset().play(); A.prev=A.action; A.xf=0; A.xs=.5; A.action=na; A.clip=next; } A.danceT=0; } }
   if(A.leaving&&!A.fade&&A.lt>=.3&&A.doneSoon){ const d=A.doneSoon; A.doneSoon=null; d(); } }
 // a plate somebody serves you at a table where you sit (src/restosale.js): you eat it, it fills you, and you stay seated
 function restoEat(k,at,T){ const A=HL.act, D=DISHES[k]; if(!A||A.leaving||!D) return; const C=homeClips(), go=(clip)=>{ if(!C.sitIn||!clip) return; if(A.seq==='in'){ A.loopClip=clip; return; } const was=A.seq; seqTo(A,clip,'loop'); if(!was) A.seq=null; };
@@ -11315,9 +11324,9 @@ function hotelPrefetch(dt){ if(!MYROOM.loading&&MANIFEST['assets/models/room.glb
    desk, beds, lamps, signs), so the game puts people, lights, words and the E spots there. */
 const INTS={}, INT_ENV={t:null};
 // the Central Bank, the police station and the EFCC are built by src/work.js, not downloaded
-const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|church|mosque|dance|lounge|lux|school|school_vip|resto|bank|bank_up|queen_in|class|staff)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
+const isWorkRoom=n=>/^int_(cbn_\w+|police|efcc|gbedu|church|mosque|dance|lounge|lux|school|school_vip|resto|bank|bank_up|queen_in|yacht_\d|class|staff)$/.test(n), WORKR={kit:null}, workKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); return WORKR.kit||(WORKR.kit=createWorkRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()})); };
 const loungeKit=()=>WORKR.lounge||(WORKR.lounge=createLounge(letKit().parts));   // the hotels' lounge bar (lounge.js)
-async function workLoad(name){ if(name==='int_resto') return buildSimsRoom(name,RESTOX.restoShell(THREE,mergeGeometries)); if(name==='int_lux'){ const {scene:g,extra}=luxKit().build(), R=buildSimsRoom(name,{scene:g}); R.scene.add(extra); R.day=true; if(isTouch){ let t=0; R.tick=dt=>{ if((t-=dt)>0) return; t=.4; const L=R.lights; for(const l of L) l.d2=(l.position.x-player.x)**2+(l.position.z-player.z)**2; const near=new Set([...L].sort((a,b)=>a.d2-b.d2).slice(0,4)); for(const l of L) l.visible=near.has(l); }; }   /* a phone lights only the four lamps nearest you */ if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; } const wk=workKit(), R=buildSimsRoom(name,await (name==='int_gbedu'?(WORKR.club||(WORKR.club=createClubRoom(letKit().parts,HOTR.kit.bits))).build():name==='int_dance'?(WORKR.dance||(WORKR.dance=createDanceHall(letKit().parts,HOTR.kit.bits))).build():name==='int_class'||name==='int_staff'?(WORKR.cls||(WORKR.cls=createClassRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()}))).build(name):name==='int_lounge'?loungeKit().build():name==='int_queen_in'?(WORKR.queen||(WORKR.queen=createSalon(letKit().parts,HOTR.kit.bits))).build():name==='int_church'||name==='int_mosque'?(WORKR.wship||(WORKR.wship=createWorshipRooms(letKit().parts,HOTR.kit.bits)))[name.slice(4)]():wk.build(name))); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
+async function workLoad(name){ if(name==='int_resto') return buildSimsRoom(name,RESTOX.restoShell(THREE,mergeGeometries)); if(name==='int_lux'){ const {scene:g,extra}=luxKit().build(), R=buildSimsRoom(name,{scene:g}); R.scene.add(extra); R.day=true; if(isTouch){ let t=0; R.tick=dt=>{ if((t-=dt)>0) return; t=.4; const L=R.lights; for(const l of L) l.d2=(l.position.x-player.x)**2+(l.position.z-player.z)**2; const near=new Set([...L].sort((a,b)=>a.d2-b.d2).slice(0,4)); for(const l of L) l.visible=near.has(l); }; }   /* a phone lights only the four lamps nearest you */ if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; } const wk=workKit(), R=buildSimsRoom(name,await (name==='int_gbedu'?(WORKR.club||(WORKR.club=createClubRoom(letKit().parts,HOTR.kit.bits))).build():name==='int_dance'?(WORKR.dance||(WORKR.dance=createDanceHall(letKit().parts,HOTR.kit.bits))).build():name==='int_class'||name==='int_staff'?(WORKR.cls||(WORKR.cls=createClassRooms(letKit().parts,{...HOTR.kit.bits,night:()=>hotNight()}))).build(name):name==='int_lounge'?loungeKit().build():name==='int_queen_in'?(WORKR.queen||(WORKR.queen=createSalon(letKit().parts,HOTR.kit.bits))).build():/^int_yacht_\d$/.test(name)?ytKit().build(+name.slice(-1)):name==='int_church'||name==='int_mosque'?(WORKR.wship||(WORKR.wship=createWorshipRooms(letKit().parts,HOTR.kit.bits)))[name.slice(4)]():wk.build(name))); R.day=true; if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{}); return R; }
 function intLoad(name){ const I=INTS[name]||(INTS[name]={}); if(I.p) return I.p; if(name==='int_faceme') return I.p=homeKit().face().then(g=>{ const R=buildSimsRoom(name,g); R.scene.traverse(o=>{ if(o.userData.noCast) o.castShadow=false; }); return I.room=R; }).catch(e=>{ console.warn('face room',e); I.p=null; throw e; }); if(isWorkRoom(name)) return I.p=workLoad(name).then(R=>I.room=R).catch(e=>{ console.warn('work room',name,e); I.p=null; throw e; }); const u=murl(name); DL.exp[u]=MANIFEST[`assets/models/${name}.glb`]||600000;
   I.p=fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(g=>{ let sims=/^int_(cabin|billion|jet_)/.test(name); g.scene.traverse(o=>{ if(/^(WALL_|ROOM$)/.test(o.name)) sims=true; }); const room=sims?buildSimsRoom(name,g):buildRoom(name,g); return (renderer.compileAsync?renderer.compileAsync(room.scene,camera).catch(()=>{}):Promise.resolve()).then(()=>{ I.room=room; return room; }); }); I.p.catch(e=>{ console.warn(name,e); I.p=null; }); return I.p; }
 async function intGet(name,msg){ const I=INTS[name]; if(I&&I.room) return I.room; if(msg) toast(msg,4); busy=true; let R=null; try{ R=await intLoad(name); }catch(e){} busy=false; if(!R) toast('E no open now. Try again small time.'); return R; }
@@ -11647,7 +11656,7 @@ function setupClub(R){ R.isClub=true; fillRoom(R); if(CLUB.cur&&/owambe/i.test(C
   const hues=R.lights.map((L,i)=>i/R.lights.length); let T=0;
   R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); R.lights.forEach((L,i)=>{ hues[i]=(hues[i]+dt*.05)%1; L.color.setHSL(hues[i],.85,.55); L.intensity=L.userData.base*(.5+beat*.9); }); }; }
 function clubDance(){ if(!hero) return; let C={}; try{ C=homeClips(); }catch(e){} if(!C.dance||!C.dance.length){ toast('Shake body!'); return; } const L=C.dance.map((c,i)=>i).filter(i=>DNC.has(i)), n=L[CLUB.danceI++%L.length], clip=C.dance[n], key='club_dance_'+n;
-  hero.act[key]=hero.act[key]||hero.mixer.clipAction(clip); heroDo(key,{lock:true,to:Math.min(1,14/clip.duration)}); toast(mpick(['You don enter the dance floor. Gbe body e!','Everybody dey look you. You sabi dance!']),2.5); }
+  hero.act[key]=hero.act[key]||hero.mixer.clipAction(clip); if(heroDo(key,{lock:true,to:Math.min(1,14/clip.duration)})) { heroSoftIn(); hero.ov.outW=.35; } toast(mpick(['You don enter the dance floor. Gbe body e!','Everybody dey look you. You sabi dance!']),2.5); }
 
 /* ---- CLUB GBEDU (src/club.js): Odogwu and above. The bouncers look at your rank, your clothes and the police list, then the gate
    fee. Inside: the DJ plays the song you pay for, dance, spray naira, a VIP table with bottles and sparklers. Owambe Lounge stays open to all. */
@@ -11655,9 +11664,10 @@ const GB={need:6,fee:2000000,table:20000000,paid:false,vip:false,tries:0,men:[],
 const GB_F=['p_bisi','p_kemi','p_funmi','p_basira','p_chioma'], GB_M=['p_chidi','p_musa','p_segun','p_sule'], GB_FW=['gown','dinner','jumpsuit','twopiece','iro_buba'], GB_MW=['senator','ankara','nativeset','polo','agbada'];
 const gbIds=L=>L.filter(k=>PEOPLE.casts[k]&&PEOPLE.casts[k].v2), gbPool=L=>{ const A=gbIds(L); if(A.length>3) return A; const f=L===GB_F; for(const k in PEOPLE.casts) if(/^p_/.test(k)&&PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===f&&!A.includes(k)) A.push(k); return A; },   // the people of the town differ from day to day: fill up with others
   gbWait=(R,W,M)=>{ R.waited=(R.waited||0)+1; return !W.length||!M.length||(W.length<3||M.length<3)&&R.waited<8; }, gbVip=()=>GB.vip||myRank()>=7, gbName=()=>PROFILE&&PROFILE.name?PROFILE.name:'the big boss';
+const DANCE3=['dance_1','dance_salsa','dance_macarena'];
 function castDance(id,i){ const C=PEOPLE.casts[id]; if(!C) return null; const D=C._dance||(C._dance={}), n='v2_dance'+(i%3+1); if(D[n]) return D[n];
   try{ const M=V2.movesDone, src=M&&M.g.animations.find(a=>a.name===n); if(src) return D[n]=C2.retargetClip(src,M.S,C2.skeletonInfo(C.tpl),{norm:true}); }catch(e){ console.warn('dance',id,e); }
-  return C.clips.dance_1||C.clips.dance_salsa||C.clips[C.idle0]; }
+  const m=[DANCE3[i%3],...DANCE3].find(q=>C.clips[q]); return m?D[n]=raise(C.clips[m],C.tpl,C.off&&C.off[m]):C.clips[C.idle0]; }
 // outside: two men in suits, a red carpet between gold posts
 function gbDoorside(c){ const r=c.r, ry=r.ry, g=new THREE.Group(), d=c.door, gold=new THREE.MeshStandardMaterial({color:0xc79a3c,metalness:.8,roughness:.3}), red=new THREE.MeshStandardMaterial({color:0x7a1426,roughness:.95});
   { const cs=Math.cos(ry), sn=Math.sin(ry), at=(o,u,v,y)=>{ const x=d.x+u*cs+v*sn, z=d.z-u*sn+v*cs; o.position.set(x,groundY(x,z)+y,z); o.rotation.y=ry; o.receiveShadow=true; o.layers.set(1); g.add(o); return o; };
@@ -15808,7 +15818,7 @@ const TIDY=createTidy({ THREE, body:createFarmBody, player, life:()=>LIFE, save:
   hold:()=>SERV.hold(), spot:(m,s,n)=>m==='hotel'?HTL.J.spot(n):m==='nanny'?NNY.J.spot(n):m==='class'?ownClean(s,n):SERV.spot(m,s,n),
   done:(k,did)=>{ FIGHT.hp=Math.min(100,FIGHT.hp+15); if(did>=3) credAdd('fresh',20,false); const rent=/^(face|let:)/.test(k)&&!letMine(k.slice(4)); if(did>=3&&rent) addCash(5000,undefined,'Cleaned the house'); toast(rent&&did>=3?'This place dey shine! The landlord happy, he dash you ₦5,000.':'Everywhere dey shine! Fresh air, clear mind.',4); },
   // where you are: your own house, a house you clean for the game's employer, or for another player
-  where:()=>{ if(mode!=='interior'||!ROOM||!hero||!ROOM.scene||!ROOM.free||HOMEX&&HOMEX.active()||homeKey()==='resto') return null; const hw=hotelDirt()||classDirt(); if(hw) return hw; const v=ROOM.visit;
+  where:()=>{ if(mode!=='interior'||!ROOM||!hero||!ROOM.scene||!ROOM.free||HOMEX&&HOMEX.active()||homeKey()==='resto'||ROOM.yt) return null; const hw=hotelDirt()||classDirt(); if(hw) return hw; const v=ROOM.visit;
     if(!v) return homeHere()?{key:tidyKey(),R:ROOM,mode:'mine'}:null; const j=SERV.jobAt(tidyKey()); if(j&&j.em===v) return {key:tidyKey(),R:ROOM,mode:'job',n:j.left};
     const D=SERV.S.deal, q=SERV.S.spots; return D&&q&&D.u===v&&roomKey()===q.r?{key:tidyKey(),R:ROOM,mode:'deal',list:q.l}:null; },
   person:(R,who,at)=>{ const ids=townCasts().filter(k=>PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===!!who.f&&PEOPLE.casts[k].clips.walk), id=ids.find(k=>(PEOPLE.casts[k].who||k)==='p_'+who.img)||ids[who.n.length%Math.max(1,ids.length)]; if(!id) return null; const C=PEOPLE.casts[id], f=cbnPerson(R.scene,id,{x:0,z:0,yaw:0},C.clips.idle_1||C.clips[C.idle0],null,['tee_jeans','jeans','polo']); if(!f) return null;
@@ -16113,7 +16123,7 @@ PLACES.push({name:'Lagos Beach',sub:'Swim, umbrellas, suya and the pier',kind:'p
 if(SPEAKERS) SPEAKERS.push({x:BCH.x+12,z:BCH.z+109});
 worldGroup(BCH.x+40,BCH.z+10,G=>{ let t=0, n=0; v2Moves().catch(()=>{}); G.tick=dt=>{ if(BCHX.done||(t-=dt)>0||!(V2.movesDone||n++>8)) return; t=1; const W=gbPool(GB_F), Mn=gbPool(GB_M); if(W.length<3||Mn.length<3) return; BCHX.done=true;
   BFOLK.slice(0,Q.npc<14?12:99).forEach((p,i)=>{ const id=p.f?W[i%W.length]:Mn[i%Mn.length], C=PEOPLE.casts[id], q=beachAt(p.X,p.Z); cbnPerson(scene,id,{x:q.x,y:q.y+.03,z:q.z,yaw:p.yaw},p.k===1?castDance(id,i):p.k===2?C.clips.talk||C.clips.f_talk||C.clips[C.idle0]:C.clips[C.idle0],G.list,p.f?DS_F:DS_M); }); }; });
-function beachUpdate(dt){ const P=atSea()?SHP.w:player, d=mode==='interior'&&!atSea()?1e9:Math.hypot(Math.max(0,BCH.x-P.x,P.x-BCH.x-BCH.head.x1),Math.max(0,Math.abs(P.z-BCH.z)-BCH.half)); shipUpdate(dt,d); if(!BCHX.B){ if(d<420&&started){ const n=texWaterNormals(); n.wrapS=n.wrapT=THREE.RepeatWrapping; BCHX.B=createBeach({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso),noise:n}); scene.add(BCHX.B.root); } return; }
+function beachUpdate(dt){ const P=atSea()?seaW():player, d=mode==='interior'&&!atSea()?1e9:Math.hypot(Math.max(0,BCH.x-P.x,P.x-BCH.x-BCH.head.x1),Math.max(0,Math.abs(P.z-BCH.z)-BCH.half)); shipUpdate(dt,d); yachtUpdate(dt,d); if(!BCHX.B){ if(d<420&&started){ const n=texWaterNormals(); n.wrapS=n.wrapT=THREE.RepeatWrapping; BCHX.B=createBeach({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso),noise:n}); scene.add(BCHX.B.root); } return; }
   const on=d<Math.min(900,Q.draw*1.7); BCHX.B.root.visible=on; if(on) BCHX.B.tick(dt,ENV.lamp); }
 /* ---- LAGOS QUEEN (src/ship.js): the public cruise ship. She keeps time by the clock, so everybody sees her in the same place: at the pier,
    out, a long stop at sea, home. Her sun deck is a room that stands out in the real world and moves with her (atSea); the Grand Salon is a
@@ -16141,11 +16151,11 @@ function shipRideTick(dt){ const Q2=SHP.ride, D=7.5, B=SHP.boat; Q2.t+=dt; const
 function shipRideEnd(){ SHP.ride=null; if(SHP.boat) SHP.boat.visible=false; }
 function shipRideCam(){ const B=SHP.boat.position, h=player.yaw, fx=Math.sin(h), fz=Math.cos(h), k=Math.min(1,SHP.ride.t/7.5), b=9.5-2*k, sd=-3.4+k*1.2; camera.position.set(B.x-fx*b+fz*sd,B.y+3.5,B.z-fz*b-fx*sd); camera.lookAt(B.x+fx*16,B.y+(SHP.ride.to==='ship'?4.2:2.4),B.z+fz*16); if(Math.abs(camera.fov-58)>.1){ camera.fov=58; camera.updateProjectionMatrix(); } }
 // the camera and the sun work in the real world; you walk in the ship's own frame
-function shipCam(){ SHP.lc.copy(camera.position); if(DEVCAM) return; const d=SHP.S.deck; d.updateWorldMatrix(true,false); camera.position.applyMatrix4(d.matrixWorld); camera.quaternion.premultiply(d.getWorldQuaternion(_shq)); }
+function shipCam(){ SHP.lc.copy(camera.position); if(DEVCAM) return; const d=seaDeck(); d.updateWorldMatrix(true,false); camera.position.applyMatrix4(d.matrixWorld); camera.quaternion.premultiply(d.getWorldQuaternion(_shq)); }
 function shipUpdate(dt,d){ const q=shipAt(SHP.now()), w=SHP.w, was=w.phase; w.phase=q.phase; w.left=q.left; w.v=q.v; w.h=q.h; const on=SHP.aboard();
   if(!SHP.S){ w.x=BCH.x+q.X; w.z=BCH.z+q.Z; if(d<420&&started&&BCHX.B){ const A={THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso),foam:{ripple:texWaterNormals()}}; SHP.S=createShip(A); scene.add(SHP.S.root); SHP.st=createStand(A); SHP.st.root.position.set(BCH.x,0,BCH.z); scene.add(SHP.st.root); } else if(started&&!busy&&mode==='walk'&&seaFar(player.x,player.z)) Object.assign(player,{x:SHP_PIER.x,z:SHP_PIER.z,y:BCH.pier.y,yaw:SHP_PIER.ry,speed:0}); return; }   // came back into the game out at sea: you stand on the pier
-  const r=SHP.S.root, away=q.phase==='dock'?.35:1, far=Math.hypot(w.x-(atSea()?w.x:player.x),w.z-(atSea()?w.z:player.z)); r.position.set(BCH.x+q.X,BCH.wy+Math.sin(T0*.55)*.07*away,BCH.z+q.Z); r.rotation.set(Math.sin(T0*.41)*.0035*away,q.h,Math.sin(T0*.33+1)*.006*away,'YXZ'); w.x=r.position.x; w.z=r.position.z; w.y=r.position.y;
-  const see=mode!=='interior'||atSea(); r.visible=see&&far<1500; SHP.st.root.visible=see&&d<500; if(SHP.R) SHP.R.g.visible=atSea(); const lamp=clamp(ENV.lamp/1.4,0,1); if(r.visible) SHP.S.tick(dt,lamp,q.v); if(SHP.st.root.visible) SHP.st.tick(lamp,q.phase==='dock');
+  const r=SHP.S.root, away=q.phase==='dock'?.35:1, far=Math.hypot(w.x-(atSea()?seaW().x:player.x),w.z-(atSea()?seaW().z:player.z)); r.position.set(BCH.x+q.X,BCH.wy+Math.sin(T0*.55)*.07*away,BCH.z+q.Z); r.rotation.set(Math.sin(T0*.41)*.0035*away,q.h,Math.sin(T0*.33+1)*.006*away,'YXZ'); w.x=r.position.x; w.z=r.position.z; w.y=r.position.y;
+  const see=mode!=='interior'||atSea(); r.visible=see&&far<1500; SHP.st.root.visible=see&&d<500; if(SHP.R) SHP.R.g.visible=atSea()&&ROOM===SHP.R; const lamp=clamp(ENV.lamp/1.4,0,1); if(r.visible) SHP.S.tick(dt,lamp,q.v); if(SHP.st.root.visible) SHP.st.tick(lamp,q.phase==='dock');
   const me=mode==='walk'&&seaFar(player.x,player.z)&&!SHP.ride, near=mode!=='interior'&&Math.hypot(player.x-BCH.x-250,player.z-BCH.z)<140;
   if(was!==q.phase){ SHP.warn=false; if(on||near||me) shipHorn(on?.8:1); if(on&&started) toast({out:'Lagos Queen don move! Lagos dey go small small behind you.',sea:'We don reach the good spot. Swim, dance, chill. She goes home in '+shipMin(q.left)+'.',back:'Captain: "We dey go home now. Enjoy the last dance!"',dock:'We don land for the beach. Go down, or stay for the next trip.'}[q.phase],4); }
   if(!SHP.warn&&q.left<30&&(q.phase==='dock'||q.phase==='sea')){ SHP.warn=true; if(me) toast('The ship dey leave in 30 seconds! Climb back on.',4); else if(on||near) toast(q.phase==='dock'?'Last call! Lagos Queen leaves in 30 seconds.':'Captain: "30 seconds, then we go home."',3.4); if(on||near||me) shipHorn(.6); }
@@ -16185,6 +16195,81 @@ function setupSalon(R){ R.isClub=true; R.music=['highlife','afrobeat']; R.label=
   R.spot(M.exit,'Go up to the sun deck',()=>goRoom(queenRoom(),'house','Fresh air!'),1.4); R.spot(M.bar,'Order from the barman',()=>openMenu('GRAND SALON','Dinner and drinks at sea',()=>[...foodRows('cold',queenEat),...foodRows('street',queenEat)]),1.2); R.spot(M.dance,'Dance',clubDance,2.2); R.spot(M.band,'Ask the band for a song',()=>gbSong({who:'Singer',title:'THE BAND',note:'Tip the band and they play it now',list:['highlife','afrobeat','afrobeats'],price:20000}),1.1);
   for(let i=1;i<=16;i++) seat('seat_'+i,-.75,.51,.8); for(let i=1;i<=4;i++) seat('stool_'+i,-.5,.43,.6,.33); seat('sofa_1',.75,.48,.7); seat('sofa_2',.75,.48,.7); for(const i of [1,2]) if(M['bed_'+i]) R.spot(M['bed_'+i],'Lie down in the cabin',()=>bedGo(R,M['bed_'+i],{x:1,z:0}),1);
   let fT=0, day=null; const kit=WORKR.queen; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } if(sea&&kit.view){ const n=ENV.lamp>0; if(n!==day){ day=n; sea.emissiveMap=kit.view(n); sea.needsUpdate=true; } } }; }
+/* ---- PRIVATE YACHTS (src/yacht.js, rules in server/src/yachts.js): only billionaires buy one. She lies at the private jetty beside the pier.
+   On board she is the owner's house (the key is 'yacht'): guests come by invitation or to an open party, seven people at most. The captain takes
+   her out to sea and home again; when the owner closes the party or leaves, everybody goes back to land. */
+const YT={K:null,V:[],list:[],mine:null,cur:null,R:null,des:null,wait:null,w:{x:0,z:0,y:0,h:0,v:0,ph:'dock',left:0},now:()=>performance.now()/1000,jet:null,ph:''}, YT_PIER={x:BCH.x+YJETTY.gate.X,z:BCH.z+YJETTY.gate.Z+1.6,ry:Math.PI}, YT_DEMO={n:'Your Name',h:1,c:0,i:0};
+PLACES.push({name:'Private Yachts',sub:'The golden gate on the pier: yachts for billionaires and their guests',kind:'place',x:YT_PIER.x,z:YT_PIER.z}); for(const b of yachtBoxes()) addOB(BCH.x+b[0],BCH.z+b[1],b[2],b[3],0,b[4],0);
+const ytRich=()=>richAt(netWorth())>=3, ytSend=o=>!!ON&&ON.send({t:'yt',...o}), ytOn=()=>mode==='interior'&&!!ROOM&&!!ROOM.yt, ytEntry=u=>YT.list.find(q=>q.u===u), ytWord=q=>!q||!q.m?'at the jetty':q.m===2?'coming home':'out at sea';
+// the boat you are on, for the camera, the sun and the sky: the cruise ship or a yacht
+const seaW=()=>ROOM&&ROOM.yt?YT.w:SHP.w, seaDeck=()=>ROOM&&ROOM.yt?ROOM.scene:SHP.S.deck;
+DOORS.push({x:BCH.x+YJETTY.gate.X,z:BCH.z+YJETTY.gate.Z,r:2.6,label:()=>{ const h=hostsOf('yacht').filter(h=>h.how!=='knock')[0]; return h?h.how==='party'?`${h.n}'s yacht party · private yachts`:`${h.n} invites you on board · private yachts`:YT.mine?`Your yacht · ${YT.mine.n}`:'Private yachts · billionaires only'; },act:()=>ytGate()});
+function ytGate(){ const H=hostsOf('yacht'), rows=[], me=YT.mine, rich=ytRich(), q=me&&ytEntry(ON.myName);
+  if(starCount()>0){ toast('Guard: "Police dey find you. This gate no go open today."',3.2); return; } if(CARRY.p){ toast('Put the person down first.',2.2); return; }
+  if(me) rows.push({name:`Go on board ${me.n}`,sub:`Your yacht, ${ytWord(q)}`,btn:'GO',act:()=>{ closeMenu(); ytBoard('',me); }});
+  for(const h of H) rows.push({name:h.how==='knock'?`Ask ${h.n}`:`${h.n}'s yacht`,sub:h.how==='party'?`Party: ${h.ti}. Everybody can come, ${YPEOPLE} people at most`:h.how==='knock'?'Your friend is on board now':'You are invited',btn:h.how==='knock'?'ASK':'GO',act:()=>{ closeMenu(); visitGo('yacht',(n,d)=>ytBoard(n,d.yd),h.n); }});
+  if(me) rows.push({name:'New name or new colours',sub:`Costs ${naira(YPAINT)}`,btn:'DESIGN',act:()=>{ closeMenu(); ytDesign(); }},{name:'Sell her',sub:`You get ${nairaShort(YPRICE*YBACK)} back`,btn:'SELL',act:()=>openMenu('SELL '+me.n.toUpperCase()+'?','She goes, with everything inside',[{name:'Yes, sell her',sub:`You get ${nairaShort(YPRICE*YBACK)}`,btn:'SELL',act:()=>{ closeMenu(); ytSend({a:'sell'}); }},{name:'No, keep her',sub:'',btn:'BACK',act:closeMenu}])});
+  else if(rich) rows.push({name:'Design yours and buy',sub:nairaShort(YPRICE),btn:'DESIGN',act:()=>{ closeMenu(); ytDesign(); }});
+  if(rich||me) YROOMS.forEach(([n,d],i)=>rows.push({name:`Look inside · ${n}`,sub:d,btn:'LOOK',act:()=>{ closeMenu(); ytRooms({tour:1,u:'',d:{...YT_DEMO,i}}); }}));
+  if(!rows.length){ toast(mpick(['Guard: "Billionaires only, my friend. Check your account and come back."','Guard: "This one no be Lagos Queen o. Na private yacht. Find billionaire friend make e invite you."']),4); return; }
+  openMenu('PRIVATE YACHTS',rich||me?'"Welcome, boss."':'"Your name dey my list. Welcome."',rows); }
+// ---- going on board and off again
+async function ytBoard(u,d){ if(busy||!YT.K||!d) return; busy=true; try{ if(!V2.movesDone) await queenReady(); }finally{ busy=false; } const q=ytEntry(u||ON.myName); YT.cur={u,d:q?q.d:d}; ytPlace(0); const R=ytDeck(); R.visit=u||undefined; fillRoom(R); SWIM.on=false; SWIM.p=0; VISIT.gone=0; goRoom(R,'spawn',q&&q.m?`The small boat brings you. Welcome on board ${YT.cur.d.n}!`:`Welcome on board ${YT.cur.d.n}${u?'':', boss'}! Champagne dey cold.`); }
+const ytLeave=()=>{ const away=YT.w.ph!=='dock'; leaveRoom(YT_PIER); toast(away?'The small boat takes you back to the pier.':'You step down to the jetty.',2.6); };
+async function yachtBack(u,d,fl){ const x0=player.x; for(let i=0;i<60&&!YT.K&&player.x===x0;i++) await new Promise(r=>setTimeout(r,300)); d=u?d&&d.yd:YT.mine; if(!YT.K||!d||mode!=='walk') return; if(!fl) return ytBoard(u,d); YT.cur={u,d}; await ytRooms(YT.cur); }
+function ytDeck(){ if(YT.R) return YT.R; const g=new THREE.Group(), free=yFree;
+  const R=YT.R={name:'int_yacht_deck',yt:1,sea:true,scene:YT.cur.V.deck,g,marks:{spawn:YM.spawn,exit:YM.exit,back:YM.back},free,sims:false,baked:false,own:[],camDist:3.3,exit:{x:1e9,z:1e9},cols:[],spots:[],folk:[],lights:[],signs:{},walls:[],isClub:true,music:['amapiano','afrobeats','highlife'],filled:false,bounds:{x0:-3,x1:3,z0:YS.z0,z1:YS.z1},cam:{x0:-7.5,x1:7.5,z0:YS.z0-4.5,z1:YS.z1+4.5,y0:.4,y1:5},
+    get label(){ return `${YT.cur?YT.cur.d.n:'Yacht'} · ${({dock:'at the jetty',out:'sailing out',sea:'at sea',back:'going home'})[YT.w.ph]}`; }, out:()=>YT_PIER,
+    camHit(t,d,dist){ for(let q=.2;q<dist;q+=.08){ const x=t.x+d.x*q, y=t.y+d.y*q, z=t.z+d.z*q; if(y<2.45&&yTall(x,z)||y>2.02&&y<2.5&&Math.abs(x)<2.6&&z>-7.2&&z<3.9) return Math.max(.3,q-.1); } return dist; },
+    move(nx,nz){ if(free(nx,nz)){ player.x=nx; player.z=nz; } else if(free(nx,player.z)) player.x=nx; else if(free(player.x,nz)) player.z=nz; player.y=0; },
+    nearFree(x,z){ if(free(x,z,.3)) return {x,z}; for(let r=.15;r<4;r+=.15) for(let q=0;q<16;q++){ const px=x+Math.sin(q/16*6.283)*r, pz=z+Math.cos(q/16*6.283)*r; if(free(px,pz,.27)) return {x:px,z:pz}; } return {x,z}; },
+    spot(m,label,act,r=1.2){ const q={x:m.x,z:m.z,r,label,act}; R.spots.push(q); return q; },
+    fill:R=>{ const Mn=gbPool(GB_M); if(Mn.length<2||!V2.movesDone){ R.filled=false; return; } const c=PEOPLE.casts[Mn[2%Mn.length]]; cbnPerson(R.g,Mn[2%Mn.length],YM.butler,c.clips.idle_1||c.clips[c.idle0],R.folk,['suit','senator']); },
+    update(dt){ for(const f of R.folk) f.mixer.update(dt); if(!R.filled&&(R.fT=(R.fT||0)-dt)<0){ R.fT=1; fillRoom(R); } } };
+  const sit=(m,y,up=0)=>{ if(HL.act||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y,up,yaw:m.yaw,at:{x:player.x,z:player.z}}); }, chair=(m,y,d,r,t,up)=>R.spots.push({x:m.x+Math.sin(m.yaw)*d,z:m.z+Math.cos(m.yaw)*d,r,label:t,act:()=>sit(m,y,up)});
+  R.spot(YM.exit,()=>YT.w.ph==='dock'?'Leave the yacht':'Small boat back to the pier',ytLeave,1.05); R.spot(YM.door,'Go in to the golden saloon',()=>ytRooms(YT.cur),.9); R.spot({x:-1.15,z:-4.6},'Champagne from the butler',()=>ytDrink('THE BUTLER'),1); R.spot(YM.helm,()=>YT.cur&&!YT.cur.u?'Talk to the captain':'Ask the captain',ytCaptain,1.3); R.spot({x:-2.6,z:3.2},()=>YT.cur&&!YT.cur.u?'Talk to the captain':'Ask the captain',ytCaptain,1.3);
+  R.spot(YM.bow,'Open your arms at the front',()=>toast(mpick(['"I be king of Lagos!" Breeze dey blow your face.','You open your arms. The whole sea na your compound.','Snap this one! Fine picture.']),3),1); for(const m of YM.seats) chair(m,.44,.72,.62,'Sit down'); for(const m of YM.tubs) chair(m,.3,-1,.8,'Sit in the hot tub',-.24); return R; }
+const YDRINK=[['Champagne','Very cold. From France.','#e8c96a'],['Pink champagne','For the ones who know','#e59aa0'],['Zobo in a crystal glass','With gold dust on top','#8a1230'],['Palm wine','Tapped this morning','#e9e4d4'],['Chapman','No alcohol, plenty ice','#c23b2a']];
+function ytDrink(who){ openMenu(who,'Free for everybody on board',YDRINK.map(([n,s,c])=>({name:n,sub:s,css:`background:${c}`,btn:'DRINK',act:()=>{ closeMenu(); toast(mpick([`"${n} for the boss!" You drink am slowly. Life sweet.`,'You raise your glass. "To money and long life!"','You drink and look at the sea. Lagos far small.']),3.2); }}))); }
+// ---- the captain: out to sea, home, the party
+const ytSafe=(slot,m)=>{ for(let D=0;D<240;D+=4){ let ok=true; for(let t=0;t<=YWAY&&ok;t+=1.5){ const a=yachtAt(slot,m,t), b=shipAt(SHP.now()+D+t); if(Math.hypot(a.X-b.X,a.Z-b.Z)<64) ok=false; } if(ok) return D; } return 0; };   // she waits while Lagos Queen passes
+function ytGo(m){ const s=YT.cur?YT.cur.slot:0, D=ytSafe(s,m); closeMenu(); YT.wait={m,at:YT.now()+D}; if(D) toast(`Captain: "Lagos Queen is passing. We move in ${D} seconds, boss."`,4); }
+function ytCaptain(){ const C=YT.cur, w=YT.w, rows=[]; if(!C) return; if(C.u){ toast(`Captain: "${w.ph==='dock'?'We dey the jetty. The boss go tell me when to move.':w.ph==='sea'?'We dey the good spot. Enjoy!':w.ph==='out'?'We dey go out. Hold something.':'We dey go home now.'}"`,3.2); return; }
+  if(w.ph==='dock') rows.push({name:'Take us out to sea',sub:'A quiet spot. Stay as long as you like',btn:'GO',act:()=>ytGo(1)}); if(w.ph==='sea') rows.push({name:'Take us home',sub:'Back to the private jetty',btn:'HOME',act:()=>ytGo(2)});
+  if(VSN.my==='yacht') rows.push({name:'Close the party',sub:'The small boat takes everybody back to land',btn:'CLOSE',act:()=>{ closeMenu(); ytSend({a:'close'}); }}); else { rows.push({name:'Open the yacht for everybody',sub:`A party: anybody can come, ${YPEOPLE} people at most`,btn:'OPEN',act:()=>{ closeMenu(); partyApi.open(`Party on ${C.d.n}`); }}); if(VSN.sent.length||ON.inRoom().length) rows.push({name:'Send the guests home',sub:'You want to be alone now',btn:'SEND',act:()=>{ closeMenu(); ytSend({a:'close'}); }}); }
+  const F=(ON.friends?ON.friends():[]).filter(f=>f.on&&!VSN.sent.includes(f.n)).slice(0,8); for(const f of F) rows.push({name:`Invite ${f.n}`,sub:'Your friend, online now',btn:'INVITE',act:()=>{ closeMenu(); visitInvite(f.n,'yacht'); }});
+  openMenu('THE CAPTAIN','"Yes, boss?"',rows); }
+// ---- the golden rooms
+const ytKit=()=>{ if(!HOTR.kit) HOTR.kit=createHotelRooms(letKit().parts); const q=WORKR.queen||(WORKR.queen=createSalon(letKit().parts,HOTR.kit.bits)); return WORKR.yacht||(WORKR.yacht=createYachtRooms(letKit().parts,HOTR.kit.bits,q.view)); };
+async function ytRooms(c){ if(busy||!c) return; const R=await intGet('int_yacht_'+c.d.i,c.tour?'The guard opens the door for you…':'The golden doors open…'); if(!R) return; ytSetup(R); R.tour=!!c.tour; R.visit=c.u||undefined; R.label=c.tour?`Private yacht · ${YROOMS[c.d.i][0]}`:c.d.n+' · golden saloon'; if(!c.tour) YT.cur=c; fillRoom(R); goRoom(R,'spawn',c.tour?`${YROOMS[c.d.i][0]}. This can be yours, boss.`:'Champagne, the meeting table, and your room at the front.'); }
+function ytSetup(R){ if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene, K=WORKR.yacht; R.yt=2; R.isClub=true; R.music=['highlife','afrobeats','amapiano']; R.camDist=2.7; Object.assign(R.cam,{y1:2.6}); R.out=()=>YT_PIER; S.background=new THREE.Color(0x0b0d12); S.environmentIntensity=.55;
+  for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=1.15; o.color.set('#ffeed8'); } else if(o.isDirectionalLight){ o.intensity=.35; o.castShadow=false; } }
+  R.fill=R=>{ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(W.length<2||Mn.length<2||!V2.movesDone){ R.filled=false; return; } const id=W[1%W.length], c=PEOPLE.casts[id], m=M.barman; cbnPerson(S,id,{x:m.x,z:m.z,y:0,yaw:m.yaw},c.clips.f_idle||c.clips[c.idle0],R.folk,['dinner','gown']); };
+  const sit=(m,y,up=0)=>{ if(HL.act||seatTaken(m)) return; doAct({kind:'sit',x:m.x,z:m.z,y,up,yaw:m.yaw,at:{x:player.x,z:player.z}}); }, seat=(k,d,y,r,t,up)=>{ const m=M[k]; if(m) R.spots.push({x:m.x+Math.sin(m.yaw)*d,z:m.z+Math.cos(m.yaw)*d,r,label:t,act:()=>sit(m,y,up)}); };
+  R.spot(M.exit,()=>R.tour?'Go out':'Go out on deck',()=>{ if(R.tour) return leaveRoom(YT_PIER); const D=ytDeck(); D.visit=R.visit; fillRoom(D); goRoom(D,'back','Fresh air!'); },1.1); R.spot(M.bar,'Champagne at the bar',()=>ytDrink('CHAMPAGNE BAR'),1.2);
+  for(let i=1;i<=6;i++) seat('sofa_'+i,.72,.45,.6,'Sit down'); for(let i=1;i<=7;i++) seat('seat_'+i,-.6,.49,.7,i===7?"Sit in the owner's chair":'Sit at the table'); R.spot(M.bed_1,'Lie down in the master bed',()=>bedGo(R,M.bed_1,{x:1,z:0}),1); if(M.bath) seat('bath',0,.36,1.35,'Sit in the golden bath',-.2);
+  let day=null, fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } const n=ENV.lamp>0; if(n!==day){ day=n; K.seaM.emissiveMap=K.view(n); K.seaM.needsUpdate=true; } }; }
+// ---- where every yacht is, each frame
+function ytPlace(dt){ const C=YT.cur, L=[null,null,null], now=YT.now(), D=YT.des; for(const q of YT.list) if(q.s>=0) L[q.s]=q; let my=C&&ytEntry(C.u||(ON&&ON.myName)); if(C&&ytOn()&&!ROOM.tour&&my&&my.s<0) L[0]=my; if(!D&&!L[1]&&!YT.list.length) L[1]={u:'',d:YT_DEMO,m:0,t0:0}; if(D) L[D.slot]={u:'',d:D.d,m:0,t0:0};
+  for(let i=0;i<3;i++){ const q=L[i]; let V=YT.V[i]; if(!q){ if(V) V.root.visible=false; continue; } if(!V){ V=YT.V[i]=YT.K.make(); scene.add(V.root); } V.set(q.d); const a=yachtAt(i,q.m,now-q.t0), r=V.root, k=a.ph==='dock'?.5:1; r.position.set(BCH.x+a.X,BCH.wy+Math.sin(T0*.7+i*2)*.05*k,BCH.z+a.Z); r.rotation.set(Math.sin(T0*.5+i)*.006*k-a.v*.018,a.h,Math.sin(T0*.43+i*1.7)*.011*k,'YXZ'); r.visible=mode!=='interior'||atSea(); if(dt) V.tick(dt,a.v);
+    if(C&&q===my){ C.V=V; C.slot=i; C.d=q.d; Object.assign(YT.w,{x:r.position.x,z:r.position.z,y:r.position.y,h:a.h,v:a.v,ph:a.ph,left:a.left}); } }
+  if(C&&!C.V){ C.V=YT.V[0]||YT.V[1]||YT.V[2]; C.slot=Math.max(0,YT.V.indexOf(C.V)); } if(C&&YT.R&&YT.R.scene!==C.V.deck){ const o=YT.R.scene; YT.R.scene=C.V.deck; if(rig.root.parent===o) C.V.deck.add(rig.root); } if(YT.R&&C){ C.V.deck.add(YT.R.g); YT.R.g.visible=atSea()&&ROOM===YT.R; } }
+function yachtUpdate(dt,d){ if(!YT.K){ if(SHP.S&&d<420){ YT.K=createYachts({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso),ripple:texWaterNormals()}); YT.jet=YT.K.jetty(); YT.jet.position.set(BCH.x,0,BCH.z); scene.add(YT.jet); } return; }
+  const near=d<600||ytOn(); if(!near){ for(const V of YT.V) if(V) V.root.visible=false; YT.jet.visible=false; return; } YT.jet.visible=mode!=='interior'||atSea(); ytPlace(dt); YT.K.tick(dt,clamp(ENV.lamp/1.4,0,1));
+  if(!ytOn()){ if(mode==='walk'&&!busy){ YT.cur=null; YT.ph=''; YT.wait=null; } return; } if(ROOM.tour) return;
+  if(YT.wait&&YT.now()>=YT.wait.at){ const m=YT.wait.m; YT.wait=null; ytSend({a:m===1?'go':'home'}); } const ph=YT.w.ph; if(YT.ph&&ph!==YT.ph){ toast({out:`${YT.cur.d.n} don move! Lagos dey go small small behind you.`,sea:'We don reach the quiet spot. Champagne time!',back:'Captain: "We dey go home now."',dock:'We don land for the jetty.'}[ph],3.6); if(ph==='out'||ph==='back') shipHorn(.35); } YT.ph=ph; }
+// ---- the design room: you stand on the jetty and she changes before your eyes
+function ytDesign(){ if(!ON||!ON.signedIn){ toast('Sign in first, so the yacht stays yours.',4); if(ON&&ON.openPanel) ON.openPanel(); return; } if(!YT.K||YT.des) return; const q=ytEntry(ON.myName), was=YT.mine, used=new Set(YT.list.filter(q=>q.s>=0).map(q=>q.s)), slot=q&&q.s>=0?q.s:[0,1,2].find(i=>!used.has(i))??1; if(q&&q.m){ toast('She is out at sea. Wait until she is home.',3); return; }
+  const D=YT.des={slot,d:was?{...was}:{...YT_DEMO,n:[...(ON.myName||'')].slice(0,16).join('')},a:2,wait:0}; for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} document.body.classList.add('cst-on');
+  const e=document.createElement('div'); D.e=e; e.id='ytd'; e.innerHTML=`<style>#ytd{position:fixed;inset:0;z-index:60;touch-action:none;font:600 14px/1.35 Outfit,system-ui,sans-serif;color:#f6f1e6}#ytd .p{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:min(330px,46vw);max-height:92vh;overflow:auto;box-sizing:border-box;padding:16px;border-radius:18px;background:rgba(15,16,20,.93);touch-action:pan-y}#ytd h2{margin:0 0 2px;font:700 21px Georgia,serif;color:#dcb866}#ytd p{margin:0 0 10px;color:#c9c3b6;font-weight:500}#ytd b{display:block;margin:10px 0 6px;font-weight:700}#ytd input{width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #6d5c36;border-radius:11px;background:#0c0d10;color:#fff;font:600 16px Outfit,system-ui,sans-serif}#ytd .s{display:flex;flex-wrap:wrap;gap:8px}#ytd .s button{width:44px;height:44px;border-radius:50%;border:2px solid #4a4a4e}#ytd .r button{width:100%;min-height:44px;padding:7px 12px;border-radius:11px;border:2px solid #3a3a3e;background:#1b1c21;color:#f6f1e6;text-align:left;font:600 14px Outfit,system-ui,sans-serif}#ytd .r small{display:block;color:#b9b3a5;font-weight:500}#ytd button[aria-pressed=true]{border-color:#dcb866}#ytd .f{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:-16px;padding:8px 0 14px;background:#101115}#ytd .f button{flex:1;min-height:46px;border:0;border-radius:12px;font:800 15px Outfit,system-ui,sans-serif;color:#fff;background:#3b3d43}#ytd .f .g{flex:2;background:#b98a35;color:#15120a}#ytd .m{min-height:19px;margin:8px 0 0;color:#ffb39c}@media (orientation:portrait){#ytd .p{left:10px;right:10px;top:auto;bottom:10px;transform:none;width:auto;max-height:56vh}}</style><div class="p"><h2></h2><p></p><b>Her name</b><input maxlength="16" autocomplete="off" spellcheck="false" aria-label="The name of your yacht"><b>Her body</b><div class="s" data-k="h"></div><b>The letters</b><div class="s" data-k="c"></div><b>The rooms inside</b><div class="s r" data-k="i"></div><div class="m" role="status"></div><div class="f"><button type="button" class="x">Back</button><button type="button" class="g"></button></div></div>`;
+  const $q=s=>e.querySelector(s), fee=was?YPAINT:YPRICE, go=$q('.g'), msg=$q('.m'); $q('h2').textContent=was?was.n:'Your private yacht'; $q('p').textContent=was?`New name or colours: ${naira(YPAINT)}`:`${nairaShort(YPRICE)} · ${YPEOPLE} people · champagne deck, hot tub, golden rooms`; const I=$q('input'); I.value=D.d.n; I.oninput=()=>{ D.d={...D.d,n:I.value.trim()||'Your Name'}; D.sure=0; lab(); };
+  const lab=()=>{ go.textContent=D.wait?'Wait…':D.sure?'Sure? Press again':was?`Pay ${nairaShort(YPAINT)}`:`Buy · ${nairaShort(YPRICE)}`; }; D.fail=t=>{ D.wait=0; D.sure=0; msg.textContent=t; lab(); };
+  for(const [k,L] of [['h',YHULLS],['c',YLETTERS],['i',YROOMS]]){ const box=$q(`[data-k=${k}]`); L.forEach(([n,c],i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed',D.d[k]===i); if(k==='i'){ b.textContent=n; const s=document.createElement('small'); s.textContent=c; b.append(s); } else { b.style.background=c; b.title=n; b.setAttribute('aria-label',n); } b.onclick=()=>{ D.d={...D.d,[k]:i}; D.sure=0; lab(); for(const o of box.children) o.setAttribute('aria-pressed',o===b); }; box.append(b); }); }
+  $q('.x').onclick=ytDesignEnd; go.onclick=()=>{ if(D.wait) return; if(!I.value.trim()) return D.fail('Write a name for your yacht.'); if(!was&&CASH.n<fee) return D.fail(`You need ${nairaShort(YPRICE)} in cash.`); if(!D.sure){ D.sure=1; msg.textContent=''; return lab(); } D.wait=1; lab(); ytSend({a:was?'paint':'buy',n:YPRICE,d:{...D.d,n:I.value.trim()}}); setTimeout(()=>{ if(YT.des===D&&D.wait) D.fail('No answer. Check your network and try again.'); },9000); };
+  let dr=null; e.addEventListener('pointerdown',v=>{ v.stopPropagation(); if(v.target===e) dr={x:v.clientX,a:D.a}; }); e.addEventListener('pointermove',v=>{ if(dr){ D.a=dr.a-(v.clientX-dr.x)*.008; D.hold=1; } }); for(const n of ['pointerup','pointercancel']) e.addEventListener(n,()=>{ dr=null; }); for(const n of ['keydown','keyup','click','wheel','mousedown','touchstart','touchmove']) e.addEventListener(n,v=>{ v.stopPropagation(); if(n==='keydown'&&v.key==='Escape') ytDesignEnd(); },{passive:true}); D.key=v=>{ if(!e.contains(v.target)){ v.stopPropagation(); if(v.type==='keydown'&&v.key==='Escape') ytDesignEnd(); } }; for(const n of ['keydown','keyup']) window.addEventListener(n,D.key,true); lab(); document.body.append(e); }
+function ytDesignEnd(){ const D=YT.des; if(!D) return; YT.des=null; for(const n of ['keydown','keyup']) window.removeEventListener(n,D.key,true); D.e.remove(); document.body.classList.remove('cst-on'); camera.clearViewOffset(); camera.updateProjectionMatrix(); camState.last=T0; }
+function ytDesignCam(dt){ const D=YT.des, tall=innerHeight>innerWidth, pw=tall?0:Math.min(346,innerWidth*.46+16), ph=tall?innerHeight*.5:0; D.t=(D.t||0)+dt; if(!D.hold) D.a=Math.PI-1.05+Math.sin(D.t*.16)*.75; D.a=clamp(D.a,Math.PI-1.45,Math.PI+1.45); const x=BCH.x+YJETTY.X[D.slot], z=BCH.z+YJETTY.Z, r=tall?31:24; camera.position.set(x+Math.sin(D.a)*r,BCH.wy+6.4,z+Math.cos(D.a)*r); camera.lookAt(x,BCH.wy+1.7,z); camera.fov=50; camera.setViewOffset(innerWidth,innerHeight,pw/2,ph/2,innerWidth,innerHeight); camera.updateProjectionMatrix(); }
+function ytMsg(m){ if(m.t==='err'){ if(YT.des) YT.des.fail(m.m); else toast(m.m,3.6); } else if(m.t==='ok'){ ytDesignEnd(); toast(m.m,3.8); } else if(m.t==='ytme') YT.mine=m.d||null; else if(m.t==='ytall'){ const n=YT.now(); YT.list=(m.l||[]).filter(q=>q.d&&YHULLS[q.d.h]&&YLETTERS[q.d.c]&&YROOMS[q.d.i]).map(q=>({...q,t0:n-q.el/1000})); } else if(m.t==='ytnew'&&ON&&m.n!==ON.myName) toast(`🛥 ${m.n} has bought a private yacht: "${m.y}".`,4.5); }
 /* ---- DANCE STREET (src/dancestreet.js: the place, src/dance.js: the game): the stage outside, the hall beside it, and the dance moves
    a player owns. The street people stand round the stage; three of them take on anybody who wants a battle. */
 const DSX={B:null,list:[],riv:[],crowd:[],t:0,want:3,bpm:104,show:null,R:null,done:false}, DS_M=['jersey','hoodie','tee_jeans','polo'], DS_F=['jumpsuit','twopiece'];
@@ -16195,7 +16280,7 @@ PLACES.push({name:'Dance Street',sub:'Dance on the stage, battle, win new moves'
   D(14.2,11,2,'Buy a cold drink',()=>openMenu('COLD DRINKS','"E cold die!"',()=>foodRows('cold',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Body don cool. Oya, dance!`,2.4); })));
   D(-15.6,13.6,2,'Buy suya',()=>openMenu('SUYA & CHOPS','Hot from the fire',()=>foodRows('street',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Pepper dey!`,2.4); }))); }
 if(SPEAKERS) SPEAKERS.push(dsAt(9.6,-9.6));   // the towers by the stage play like the speakers on the corners
-const dsClip=(f,clip)=>{ if(!f||!clip) return; f.mixer.stopAllAction(); const a=f.mixer.clipAction(clip); a.reset().play(); a.time=Math.random()*clip.duration; f.nm='dance'; }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
+const dsClip=(f,clip)=>{ if(!f||!clip) return; const a=f.mixer.clipAction(clip); f.nm='dance'; if(a.isRunning()&&a.getEffectiveWeight()>.9) return; for(const b of f.mixer._actions) if(b!==a&&b.isRunning()) b.fadeOut(.35); a.reset(); a.time=Math.random()*clip.duration; a.setEffectiveWeight(1); a.fadeIn(.35).play(); }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
 function dsPeople(parent,at,list,crowd,rivals,dj){ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(W.length<3||Mn.length<3) return false; const put=(id,m,clip,f)=>cbnPerson(parent,id,at(m),clip,list,f?DS_F:DS_M), O={crowd:[],riv:[],dj:null};
   crowd.forEach((m,i)=>{ const f=i%2===1, id=f?W[(i>>1)%W.length]:Mn[(i>>1)%Mn.length], C=PEOPLE.casts[id], p=put(id,m,m.dance!==undefined?castDance(id,m.dance):i%3?C.clips[C.idle0]:C.clips.hail||C.clips[C.idle0],f); if(p){ p.idle=m.dance!==undefined?castDance(id,m.dance):C.clips[C.idle0]; p.go=castDance(id,i); p.guest=!!m.guest; O.crowd.push(p); } });
   rivals.forEach((m,i)=>{ const f=i===1, id=f?W[1]:Mn[(i+1)%Mn.length], p=put(id,m,castDance(id,i),f); if(p) p.go=castDance(id,i+1); O.riv.push(p); }); O.dj=put(Mn[2],dj,castDance(Mn[2],2),false); return O; }
@@ -16212,6 +16297,19 @@ const sprClip=(D,k)=>C2.retargetClip(SPR.g.g.animations.find(a=>a.name==='spray_
 const sprFree=()=>hero&&(mode==='walk'||mode==='interior')&&!HL.act&&!SWIM.on&&!CLIMB.on&&!FIGHT.ko&&dsEmote()<0&&!(DNC&&DNC.busy())&&player.speed<.4;
 function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); return 0; } let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; if(SPR.for!==hero.cObj){ SPR.clip={}; SPR.for=hero.cObj; } const c=SPR.clip[k]=SPR.clip[k]||sprClip(C.info,k), key='spray_'+k;
   const a=hero.act[key]=hero.mixer.clipAction(c); a.setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!(hero.ov&&hero.ov.name===key)&&!heroDo(key,{lock:false,force:true,to:1e6})) return 0; hero.ov.inW=.25; camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; return c.duration; }
+/* THE MONEY DANCE (src/joy.js). Whatever brings money in, he is happy about it: the pocket is watched, so every kind of money counts. He waits until he
+   stands free (out of the car, no card on the screen, no police, no fight), turns to you and dances; a step stops it. */
+const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:null}, joyOn=()=>{ const o=hero&&hero.ov, on=o&&o.name==='joy'; return on?1:0; };
+function joyMake(info){ if(JOY.for!==hero.cObj){ JOY.clip=null; JOY.for=hero.cObj; } return JOY.clip=JOY.clip||roomWise(()=>JOYX.joyClip(info)); }
+function joyStart(){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(C.info), key='joy', a=hero.act[key]=hero.mixer.clipAction(c);
+  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; heroSoftIn(); hero.ov.outW=.35; JOY.last=T0; return c.duration; }
+function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
+  const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
+  if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw+Math.PI*JOYX.joyTurn(hero.ov.t),1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }   // first his back to you, then round to you
+  if(!JOY.n) return; if(T0-JOY.t>180){ JOY.n=0; return; }   // too long ago
+  if(!hero||hero.ov||SPQ.on||CB.act||!sprFree()||!cardFree()||mode==='drive'||(NEWS&&NEWS.busy())||starCount()||FIGHT.near||BEG.on||CARRY.p||(CRAFT&&CRAFT.busy())||(mode==='interior'&&/mosque|church/.test(ROOM.name))){ JOY.calm=0; return; }
+  if((JOY.calm+=dt)<.35) return; if(JOY.n<5e4&&T0-JOY.last<15){ JOY.n=0; return; } if(JOY.for!==hero.cObj||!JOY.clip){ let I=null; try{ I=homeClips().info; }catch(e){} if(I){ joyMake(I); return; } }   // working the dance out takes a moment: do that one frame before it starts, so the start is smooth
+  JOY.n=0; JOY.calm=0; joyStart(); }
 function sprTick(){ if(!sprOn()) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')||!BAGX.spraying()){ heroEnd(); return; } hero.still=0; hero.fid=null; }
 /* THE PEOPLE AROUND SOMEBODY SPRAYING MONEY. Only real players spray; the street people never do: they come, stand round and look, wave and hail, or
    jump with both hands up. Two or more players spraying in one place: everybody turns to the one who has sprayed the most there (each player's sprays add
@@ -16270,19 +16368,19 @@ function hypeTick(dt){ if(!HYPE.who.size){ if(HYPE.top||HYPE.room){ HYPE.top=nul
     if(T){ if(T.noise&&(T.ps.length>2||mode==='interior')){ T.noise=false; if(SND&&SND.has('cheer')) SND.play('cheer',{b:'voice',gain:T.last>=1e6?.6:.35}); }
       if(HYPE.had&&HYPE.had!==T.id&&me&&T0-HYPE.said>2){ if(T===me&&HYPE.who.has(HYPE.had)){ HYPE.said=T0; toast(`You don pass ${HYPE.who.get(HYPE.had).name}! Everybody dey hail you now.`,3.4); } else if(HYPE.had==='me'){ HYPE.said=T0; toast(`${T.name} don spray pass you! Everybody don face am.`,3.4); } } HYPE.had=T.id; } else HYPE.had=null; }
   if(mode==='interior'){ HYPE.room=2; hypeRoom(HYPE.top&&HYPE.top.on?HYPE.top:null,dt); } }
-function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTick(); hypeTick(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
+function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTick(); joyTick(dt); hypeTick(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
   DS_LIT+=((DNC&&DNC.loud()&&d<30?1.9:0)-DS_LIT)*Math.min(1,dt*2.5); const on=d<Math.min(700,Q.draw*1.5); DSX.B.root.visible=on; if(on) DSX.B.tick(dt,ENV.lamp,d,DSX.bpm); }
 // the emotes made from real dancers' videos: the first three share moves8.glb, each other one has its own file, fetched when somebody picks it (or a friend near you dances it)
 const V8={job:{},done:{},for:null,clip:{}}, V8N=['dance_street','dance_shuffle','dance_groove','dance_sharp','dance_cowprint','dance_blue','dance_kungfu','dance_redcap','dance_spin','dance_squad','dance_bridge','dance_sway','dance_street2','dance_variations'], v8File=k=>k<3?'moves8':V8N[k];
 function v8Moves(k=0){ const f=v8File(k); return V8.done[f]?Promise.resolve(V8.done[f]):V8.job[f]||(V8.job[f]=fetchBuf(purl(f)).then(b=>GLL.parseAsync(b,'')).then(g=>(V8.done[f]={g,S:C2.skeletonInfo(g.scene)})).catch(e=>{ console.warn(f,e); V8.job[f]=null; return null; })); }
-const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}); };
+const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return mendDance(C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}),V8N[k]); };
 // when an emote began, in twentieths of a second of the server's clock (1-65535): sent with the move, so friends who do the same emote, and everybody who watches, see one beat
 const dsClock=()=>(DNC?DNC.clock():performance.now())/50, dsNow=()=>(Math.floor(dsClock())&0xffff)||1;
 function dsBeat(a,q,first){ const d=a.getClip().duration, w=((((dsClock()%65536)-q+65536)%65536)*.05)%d; let e=(w-a.time)%d; if(e>d/2) e-=d; else if(e<-d/2) e+=d; if(Math.abs(e)>.9||first){ a.time=w; e=0; } a.timeScale=Math.abs(e)<.03?1:1+Math.max(-.22,Math.min(.22,e*1.2)); }   // a little off the beat: the dance runs a touch faster or slower till it is back on it (it used to jump, which looked like lag on a slow phone)
-function dsTick(){ const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
+function dsTick(){ if(hero&&hero.out&&(HL.act||CB.act||SPQ.on||(mode!=='walk'&&mode!=='interior'))) heroOutDrop(); const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
 const dsEmote=()=>{ const o=hero&&hero.ov, m=o&&/^emote_(\d+)$/.exec(o.name); return m?+m[1]:-1; };
 async function dsPlay(i,round,q,who){ if(mode==='interior'&&ROOM.name==='int_mosque'){ toast('Not here. The mosque is a place of prayer.',2); return false; } if(!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko||(!round&&(BAGX&&BAGX.busy&&BAGX.busy()))) return false; if(!V2.movesDone) await Promise.race([v2Moves().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]); let C={}; try{ C=homeClips(); }catch(e){} let clip=C.dance&&C.dance[i]; if(i>=3){ if(!V8N[i-3]||!C.info||!await v8Moves(i-3)||!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko) return false; if(V8.for!==hero.cObj){ V8.clip={}; V8.for=hero.cObj; } clip=V8.clip[i]=V8.clip[i]||v8Clip(homeClips().info,i-3); } if(!clip) return false; const key='emote_'+i, face=()=>{ if(round) return; if(who){ const p=ON.nearby().find(p=>p.id===who.id); if(p&&p.r!==undefined) player.yaw=p.r; } if(q===undefined||who){ camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; } }; if(hero.ov&&hero.ov.name===key){ if(!round&&(q||!hero.ov.dq)){ hero.ov.dq=q||dsNow(); face(); } return true; }
-  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; if(!round){ hero.ov.dq=q||dsNow(); hero.ov.inW=.3; dsBeat(hero.ov.a,hero.ov.dq,1); face(); } return true; }
+  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; heroSoftIn(); if(!round){ hero.ov.dq=q||dsNow(); dsBeat(hero.ov.a,hero.ov.dq,1); face(); } return true; }
 async function enterDanceHall(){ if(busy) return; const wait=v2Moves().catch(()=>{}), R=await intGet('int_dance','The Dance Hall is opening…'); if(!R) return; busy=true; try{ await Promise.race([wait,new Promise(r=>setTimeout(r,6000))]); }finally{ busy=false; } setupDance(R); R.label='Dance Hall'; goRoom(R,'spawn','The floor is yours. Who wants a battle?'); }
 function setupDance(R){ R.isClub=true; R.music=['afrobeats','amapiano','street']; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene; R.camDist=3.4; R.out=()=>DS_DOOR; S.background=new THREE.Color(0x0b0810); S.environmentIntensity=.42;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=2.1; o.color.set('#f1e2ff'); } else if(o.isDirectionalLight){ o.intensity=.35; o.castShadow=false; } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#17111f'); }
@@ -16348,27 +16446,28 @@ function crowdTick(dt){ if((CRWD.t-=dt)>0||mode!=='interior'||!ON||!ON.signedIn)
   else { let n=keep-on; for(const f of G) if(n>0&&f.away&&!seen(f)){ f.away=false; f.root.visible=true; n--; } } }
 const guestOf=(f,k)=>{ if(f) f.mk=k; if(f&&isGuest(k)) f.guest=true; return f; };
 function seatTaken(m){ if(!ON||!ON.signedIn||!ON.someoneAt(m.x,m.z,.45)) return false; toast('Somebody dey sit there already.',2); return true; }
-function roomKey(){ try{ if(ROOM.name==='int_church') return 'Church@0,0'; if(ROOM.name==='int_queen') return 'Lagos Queen@0,0'; if(ROOM.name==='int_queen_in') return 'Grand Salon@0,0'; if(ROOM.name==='int_mosque') return 'Mosque@0,0'; if(isBk(ROOM)&&BKJ.at) return `${ROOM.name}@${BKJ.at.i},${BKJ.f}`; if(ROOM.name==='int_cbn_office') return `int_cbn_office@${CBK.b},0`; if(ROOM.name==='int_staff'&&TCH.at) return `School staff room@${Math.round(TCH.at.x)},${Math.round(TCH.at.z)}`; if(ROOM.name==='int_class') return 'int_class@'+(ON&&ON.myName||'me');   /* your own class: nobody else is in it */ if(ROOM.name==='int_cbn_gov') return 'int_cbn_gov@0,0';   /* one hall for all of Lagos */ if(/^int_jet_/.test(ROOM.name||'')) return ROOM.name+'@'+(ON&&ON.myName||'me'); const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
+function roomKey(){ try{ if(ROOM.name==='int_church') return 'Church@0,0'; if(ROOM.name==='int_queen') return 'Lagos Queen@0,0'; if(ROOM.name==='int_queen_in') return 'Grand Salon@0,0'; if(ROOM.name==='int_mosque') return 'Mosque@0,0'; if(isBk(ROOM)&&BKJ.at) return `${ROOM.name}@${BKJ.at.i},${BKJ.f}`; if(ROOM.name==='int_cbn_office') return `int_cbn_office@${CBK.b},0`; if(ROOM.name==='int_staff'&&TCH.at) return `School staff room@${Math.round(TCH.at.x)},${Math.round(TCH.at.z)}`; if(ROOM.name==='int_class') return 'int_class@'+(ON&&ON.myName||'me');   /* your own class: nobody else is in it */ if(ROOM.name==='int_cbn_gov') return 'int_cbn_gov@0,0';   /* one hall for all of Lagos */ if(/^int_jet_/.test(ROOM.name||'')) return ROOM.name+'@'+(ON&&ON.myName||'me'); if(ROOM.tour) return 'Yacht tour@'+(ON&&ON.myName||'me'); const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
   const o=ROOM.out&&ROOM.out(), n=String(ROOM.name||''), l=String(ROOM.label||n||'room'); let h=7; for(const c of n+'|'+l) h=(h*31+c.charCodeAt(0))>>>0;
   return l.replace(/[^A-Za-z0-9_ .:'-]/g,'').replace(/ +/g,' ').slice(0,26)+'_'+h.toString(36).slice(-4)+'@'+(o?Math.round(o.x)+','+Math.round(o.z):'0,0'); }catch(e){ return 'room@0,0'; } }
 // ---- visiting: when a friend is home in their own house, their door opens for you; when they go out, you go out too
 const VISIT={gone:0,t:0,seen:new Set()};
 // which house you stand in: 'let:<id>', 'flat', 'face' or 'est:<plot>' (and its floor)
-function homeKey(fl){ if(ROOM.let) return 'let:'+ROOM.let; if(ROOM===INT) return 'flat'; if(ROOM.name==='int_faceme') return 'face'; const w=HOMEX&&HOMEX.where&&HOMEX.where(); return w&&w.kind==='est'?'est:'+w.house+(fl?':f'+w.fl:''):w&&w.kind==='shop'?'resto':''; }
-const lookK=k=>k==='flat'||k==='resto'||k.startsWith('est:')||k.startsWith('let:');   // houses with the owner's own furniture in them
+function homeKey(fl){ if(ROOM.yt) return ROOM.tour?'':'yacht'+(fl&&ROOM.yt===2?':f1':''); if(ROOM.let) return 'let:'+ROOM.let; if(ROOM===INT) return 'flat'; if(ROOM.name==='int_faceme') return 'face'; const w=HOMEX&&HOMEX.where&&HOMEX.where(); return w&&w.kind==='est'?'est:'+w.house+(fl?':f'+w.fl:''):w&&w.kind==='shop'?'resto':''; }
+const lookK=k=>k==='flat'||k==='yacht'||k==='resto'||k.startsWith('est:')||k.startsWith('let:');   // houses with the owner's own furniture in them
 // invitations and parties (server/src/visit.js): what the server told us, and who you can go in to now
 const VSN={inv:[],pt:[],sent:[],my:'',looks:[],t:0};
 function hostsOf(k){ if(!ON||!ON.signedIn) return []; const out=[], add=(n,how,ti)=>{ if(!out.some(h=>h.n===n)) out.push({n,how,ti}); }; if(FAM.at&&FAM.at.k===k) add(FAM.at.n,'fam');
-  for(const p of VSN.pt) if(p.k===k&&p.hm&&p.n!==ON.myName) add(p.n,'party',p.ti); for(const v of VSN.inv) if(v.k===k&&v.hm) add(v.n,'inv'); for(const n of ON.friendHomes(k)) add(n,k.startsWith('est:')?'knock':'friend'); return out; }
+  for(const p of VSN.pt) if(p.k===k&&p.hm&&p.n!==ON.myName) add(p.n,'party',p.ti); for(const v of VSN.inv) if(v.k===k&&v.hm) add(v.n,'inv'); for(const n of ON.friendHomes(k)) add(n,k.startsWith('est:')||k==='yacht'?'knock':'friend'); return out; }
 const visitOf=k=>{ const h=hostsOf(k)[0]; return h?h.n:null; };
 const visitLabel=k=>{ const L=hostsOf(k), h=L[0], J=SERV.S.deal, mine=J&&J.k==='clean'&&J.h&&J.h.k===k; if(mine) return L.some(q=>q.n===J.u)?`Go in and clean for ${J.u} 🧹`:`Clean for ${J.u} · wait, they must be home first`; if(!h) return ''; return h.how==='fam'?`Go in · your family house with ${h.n} 🏡`:h.how==='party'?`Join ${h.n}'s party · go inside 🎉`:h.how==='knock'?`Knock on ${h.n}'s door 🚪`:L.length>1?`Visit a friend here (${L.length} are home) 🤝`:`Visit ${h.n} · go inside 🤝`; };
 // go in to them: first the server gives the owner's furniture (or says you may not), then the door opens
-function visitGo(k,open,only){ const L=hostsOf(k).filter(h=>!only||h.n===only), go=async h=>{ if(h.how==='knock'){ ON.send({t:'vs',a:'knock',u:h.n,e:'their front door'}); return; } let d=null; if(lookK(k)){ d=await visitLook(h.n,k); if(!d||d.no){ toast(k==='resto'?`${h.n} has just left. Try again later.`:`${h.n} no open the door. Try again small time.`,3); return; } d={n:h.n,deco:d.deco||[],paint:d.paint||{},words:d.words||[],bath:BATHX.bathOk(d.bath),fam:h.how==='fam',key:JSON.stringify([d.deco,d.paint,d.words,d.bath])}; } VISIT.how=h.how; open(h.n,d); };
+function visitGo(k,open,only){ const L=hostsOf(k).filter(h=>!only||h.n===only), go=async h=>{ if(h.how==='knock'){ ON.send({t:'vs',a:'knock',u:h.n,e:k==='yacht'?'the yacht':'their front door'}); return; } let d=null; if(lookK(k)){ d=await visitLook(h.n,k); if(!d||d.no){ toast(d&&d.full?`The yacht is full: ${YPEOPLE} people are on board. Try again later.`:k==='yacht'?`${h.n} is not on board now. Try again later.`:k==='resto'?`${h.n} has just left. Try again later.`:`${h.n} no open the door. Try again small time.`,3); return; } d={yd:d.yd,n:h.n,deco:d.deco||[],paint:d.paint||{},words:d.words||[],bath:BATHX.bathOk(d.bath),fam:h.how==='fam',key:JSON.stringify([d.deco,d.paint,d.words,d.bath])}; } VISIT.how=h.how; open(h.n,d); };
   if(L.length===1) return void go(L[0]); if(L.length) openMenu('WHO YOU COME SEE?','More than one person dey house',L.map(h=>({name:h.n,sub:h.how==='party'?`Party: ${h.ti}`:h.how==='fam'?'Your family house':'Your friend, at home now',btn:h.how==='knock'?'Knock':'Go in',act:()=>{ closeMenu(); go(h); }}))); }
 function visitLook(n,k){ return new Promise(r=>{ if(!ON||!ON.send({t:'vs',a:'look',u:n,k})) return r(null); const q={n,k,r}; VSN.looks.push(q); setTimeout(()=>{ const i=VSN.looks.indexOf(q); if(i>=0){ VSN.looks.splice(i,1); r(null); } },5000); }); }
 // every house of yours, with its address
 function myHouses(){ const out=[], own=LIFE.est.concat(LIFE.estHome&&!LIFE.est.includes(LIFE.estHome)?[LIFE.estHome]:[]); for(const id of own){ const p=EST.byId[id]; if(p&&estOwns(id)) out.push({k:'est:'+id,l:`${p.name}, house ${id}`,e:p.E.name,x:p.gate.x,z:p.gate.z}); }
   for(const L of LETS.list) if(letHere(L)||letMine(L.id)){ const S=SEST.find(S=>S.lets.includes(L)); out.push({k:'let:'+L.id,l:`${L.T.n}, ${L.area}`,e:S?S.name:'',x:L.door.x,z:L.door.z}); }
+  if(YT.mine) out.push({k:'yacht',l:`Yacht ${YT.mine.n}, private jetty, Lagos Beach`,e:'',x:YT_PIER.x,z:YT_PIER.z});
   if(LIFE.flat) out.push({k:'flat',l:'Bought flat, Mushin',e:'',x:APT.door.x,z:APT.door.z}); if(ROOMLET&&faceOn()) out.push({k:'face',l:'Face-me-I-face-you room, Mushin',e:'',x:ROOMLET.door.x,z:ROOMLET.door.z}); if(LIFE.resto) out.push({k:'resto',l:'Restaurant at Eko Food Plaza',e:'',x:RESTO_AT.door.x,z:RESTO_AT.door.z}); return out; }
 const hereHouse=()=>homeHere()?myHouses().find(h=>h.k===homeKey())||(ROOM.name||'').startsWith('int_est_')&&(p=>p?{k:'est:'+p.id,l:`${p.name}, house ${p.id}`,e:p.E.name,x:p.gate.x,z:p.gate.z}:null)(HOMEX.where()&&HOMEX.where().p)||null:null;
 const guestAt=G=>(f=>f&&gateIn(G,f)?f:null)(famHome())||VSN.pt.find(v=>gateIn(G,v))||VSN.inv.find(v=>gateIn(G,v))||workAt(G);
@@ -16392,8 +16491,8 @@ function visitMsg(m){ const place=q=>`${q.l}${q.e?' · '+q.e:''}`;
 // what the phone's Parties page shows and does
 const partyApi={ st:()=>({on:!!(ON&&ON.signedIn),pt:VSN.pt,inv:VSN.inv,sent:VSN.sent,my:VSN.my,me:ON?ON.myName:'',here:hereHouse(),houses:myHouses(),friends:ON&&ON.friends?ON.friends():[],guests:ON&&ON.inRoom&&homeHere()?ON.inRoom():[]}), way:p=>mapView.setDest(p.x,p.z,{name:`${p.n} · ${p.l}`,x:p.x,z:p.z}),
   open:ti=>{ const h=hereHouse(); if(h) ON.send({t:'vs',a:'party',h,ti}); }, end:()=>ON.send({t:'vs',a:'end'}), kick:n=>ON.send({t:'vs',a:'kick',u:n}), invite:n=>visitInvite(n), uninvite:n=>ON.send({t:'vs',a:'un',u:n}) };
-const homeHere=()=>mode==='interior'&&!ROOM.visit&&(ROOM.let?letIn(LETS.by[ROOM.let]||{}):ROOM===INT?!!LIFE.flat:ROOM.name==='int_faceme'?faceOn():homeKey()==='resto'?!!LIFE.resto:/^est:/.test(homeKey())&&estOwns(homeKey().slice(4)));
-function visitOut(){ if(ROOM.let) leaveRoom(LETS.by[ROOM.let].out); else if(ROOM===INT) exitApt(); else if(HOMEX&&HOMEX.where()&&/^(est|shop)$/.test(HOMEX.where().kind)){ if(HL.act) homeLeave(); HOMEX.leave(); } else leaveRoom(ROOMLET.out); }
+const homeHere=()=>mode==='interior'&&!ROOM.visit&&(ROOM.yt?!ROOM.tour&&!!YT.mine:ROOM.let?letIn(LETS.by[ROOM.let]||{}):ROOM===INT?!!LIFE.flat:ROOM.name==='int_faceme'?faceOn():homeKey()==='resto'?!!LIFE.resto:/^est:/.test(homeKey())&&estOwns(homeKey().slice(4)));
+function visitOut(){ if(ROOM.yt) ytLeave(); else if(ROOM.let) leaveRoom(LETS.by[ROOM.let].out); else if(ROOM===INT) exitApt(); else if(HOMEX&&HOMEX.where()&&/^(est|shop)$/.test(HOMEX.where().kind)){ if(HL.act) homeLeave(); HOMEX.leave(); } else leaveRoom(ROOMLET.out); }
 // refresh while you are in a building: your own house or a friend's opens again where you stood; any other place puts you at its door
 const OUTP={x:0,z:0,r:0,t:0}, BACKIN={on:false};
 function insideNow(){ try{ if(!homeHere()&&!ROOM.visit||TIDY_EMP.has(ROOM.visit)) return null; const A=HL.act, p=A&&A.at&&isFinite(A.at.x)&&isFinite(A.at.z)?A.at:player;   /* lying or sitting: beside the bed or the chair */
@@ -16402,9 +16501,9 @@ async function backInside(q){ const x0=player.x, z0=player.z, k=q.k.replace(/:f\
   let host=null; BACKIN.on=q;   /* refreshed again before the door opens: still remembered */
   try{ if(q.n){ toast(`Going back inside ${q.n}'s ${k==='resto'?'restaurant':'house'}…`,4); let h=null; for(let i=0;i<50&&still();i++){ h=hostsOf(k).find(h=>h.n===q.n&&h.how!=='knock'); if(h) break; await wait(500); }
       if(!still()) return; if(!h){ toast(k==='resto'?`${q.n} has left the restaurant. You are outside.`:`${q.n} no dey house again. You dey outside.`,4); return; } VISIT.how=h.how;
-      if(lookK(k)){ let d=null; for(let i=0;i<3&&!(d&&!d.no);i++){ d=await visitLook(q.n,k); if(!d||d.no) await wait(1200); } if(!d||d.no){ toast(`${q.n} no open the door. Try again small time.`,3); return; } host={n:q.n,deco:d.deco||[],paint:d.paint||{},words:d.words||[],bath:BATHX.bathOk(d.bath),fam:h.how==='fam',key:JSON.stringify([d.deco,d.paint])}; } }
+      if(lookK(k)){ let d=null; for(let i=0;i<3&&!(d&&!d.no);i++){ d=await visitLook(q.n,k); if(!d||d.no) await wait(1200); } if(!d||d.no){ toast(`${q.n} no open the door. Try again small time.`,3); return; } host={yd:d.yd,n:q.n,deco:d.deco||[],paint:d.paint||{},words:d.words||[],bath:BATHX.bathOk(d.bath),fam:h.how==='fam',key:JSON.stringify([d.deco,d.paint])}; } }
     for(let i=0;i<40&&still()&&(busy||((k==='resto'||k.startsWith('est:'))&&!HOMEX));i++) await wait(250); if(!still()||busy) return;
-    if(k==='flat'){ if(q.n||LIFE.flat) await enterApt(q.n,host); } else if(k==='resto'){ if(HOMEX&&(q.n?host:LIFE.resto)) await HOMEX.enterResto(host); } else if(k==='face') await enterFaceRoom(q.n); else if(k.startsWith('let:')){ const L=LETS.by[k.slice(4)]; if(L&&(q.n||letIn(L))) await enterLet(L,false,q.n,false,host); }
+    if(k==='flat'){ if(q.n||LIFE.flat) await enterApt(q.n,host); } else if(k==='resto'){ if(HOMEX&&(q.n?host:LIFE.resto)) await HOMEX.enterResto(host); } else if(k==='yacht') await yachtBack(q.n,host,fl); else if(k==='face') await enterFaceRoom(q.n); else if(k.startsWith('let:')){ const L=LETS.by[k.slice(4)]; if(L&&(q.n||letIn(L))) await enterLet(L,false,q.n,false,host); }
     else { const p=EST.byId[k.slice(4)]; if(p&&HOMEX&&(q.n||estOwns(p.id))) await HOMEX.enterEst(p,fl,{x:q.x,z:q.z,yaw:q.r},host); }
     for(let i=0;i<40&&mode!=='interior';i++) await wait(100);
     if(mode==='interior'&&homeKey(1)===q.k&&!HL.act){ const nf=ROOM.nearFree||(ROOM===INT&&INT.home&&INT.home.nearFree), f=nf?nf(q.x,q.z):q; if(f){ player.x=f.x; player.z=f.z; player.yaw=q.r; } } }
@@ -16412,14 +16511,14 @@ async function backInside(q){ const x0=player.x, z0=player.z, k=q.k.replace(/:f\
 function visitTick(dt){ if(mode==='walk'&&started){ OUTP.x=Math.round(player.x*10)/10; OUTP.z=Math.round(player.z*10)/10; OUTP.r=Math.round((player.yaw||0)*100)/100; OUTP.t=T0||1; } if((VISIT.t-=dt)>0) return; VISIT.t=.5; if(mode!=='interior'||!ON||busy){ VISIT.gone=0; if(mode!=='interior') VISIT.seen.clear(); return; }
   if(ROOM.visit){ const k=homeKey(); if(TIDY.mode()==='job'||SERV.jobAt(k)&&SERV.jobAt(k).em===ROOM.visit||TIDY_EMP.has(ROOM.visit)&&!hostsOf(k).some(h=>h.n===ROOM.visit)) return; if((VSN.t+=.5)>=6&&lookK(k)){ VSN.t=0; ON.send({t:'vs',a:'look',u:ROOM.visit,k}); }   // the owner may move a chair while you are there
     if(hostsOf(k).some(h=>h.n===ROOM.visit&&h.how!=='knock')){ VISIT.gone=0; VISIT.off=false; } else if((VISIT.off=VISIT.off||ON.friends().some(f=>f.n===ROOM.visit&&!f.on)),(VISIT.gone+=.5)>=(VISIT.off?100:8)){ VISIT.off=false;   /* their line went or they refresh: you wait for them inside */
-      VISIT.gone=0; toast(VISIT.how==='party'?`The party for ${ROOM.visit}'s house don finish. You go outside.`:k==='resto'?`${ROOM.visit} has left the restaurant. You go outside too.`:`${ROOM.visit} don comot from the house. You follow go outside.`,3); visitOut(); } return; }
-  if(!homeHere()) return; const now=new Set(ON.inRoom()); for(const n of now) if(!VISIT.seen.has(n)) toast(homeKey()==='resto'?`${n} has come into your restaurant 🤝`:`${n} don enter your house 🤝`,3); VISIT.seen=now; }
+      VISIT.gone=0; toast(k==='yacht'?`${ROOM.visit} has closed the yacht. The small boat takes you home.`:VISIT.how==='party'?`The party for ${ROOM.visit}'s house don finish. You go outside.`:k==='resto'?`${ROOM.visit} has left the restaurant. You go outside too.`:`${ROOM.visit} don comot from the house. You follow go outside.`,3); visitOut(); } return; }
+  if(!homeHere()) return; const now=new Set(ON.inRoom()); for(const n of now) if(!VISIT.seen.has(n)) toast(homeKey()==='yacht'?`${n} has come on board 🥂`:homeKey()==='resto'?`${n} has come into your restaurant 🤝`:`${n} don enter your house 🤝`,3); VISIT.seen=now; }
 // the moves of daily life for other players' bodies, made the first time somebody does one: sit, eat, cook, wash, sleep, dance, swim
 async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new Set(); C.tpl.traverse(o=>{ if(o.isBone) names.add(o.name); }); const hips=D.nodes.get('Hips');
   const fit=n=>C.clips&&C.clips[n]?C.clips[n]:(PEOPLE.clips[n]?fitClip(PEOPLE.clips[n],names,hips.position):null), pc=n=>C2.poseClip(D,'on_'+n,C2.POSES[n]);
   const sit=async()=>{ const M=V2.movesDone||await v2Moves(), c=M&&M.g.animations.find(a=>a.name==='v2_sit'); return c?C2.retargetClip(c,M.S,D,{norm:true,travel:true}):pc('sit'); };
   let c=null;
-  if(k==='sit') c=await sit();
+  if(k==='joy') c=JOYX.joyClip(D); else if(k==='sit') c=await sit();
   else if(k==='eat'){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=pc('eat'); c=(await sit()).clone(); c.tracks=c.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); c.duration=eat.duration; }
   else if(k==='cook'||k==='sweep'||k==='bath') c=pc(k);
   else if(k==='bed'){ c=fit('f_lie')||fit('lie'); }
@@ -16427,7 +16526,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   else if(k==='crawl'||k==='tread'){ c=C2.poseClip(D,'on_'+k,swimKeys()[k]); }
   else if(/^dance([3-9]|1\d)$/.test(k)&&V8N[k.slice(5)-3]){ const q=k.slice(5)-3; if(await v8Moves(q)) c=v8Clip(D,q); }
   else if(/^spray[123]$/.test(k)){ if(await sprLoad()) c=sprClip(D,+k[5]); }
-  else if(/^dance/.test(k)) c=fit(['dance_1','dance_salsa','dance_macarena'][+k.slice(5)]);
+  else if(/^dance/.test(k)){ const n=DANCE3[+k.slice(5)]; c=raise(fit(n),C.tpl,C.off&&C.off[n]); }
   if(!c) return; X.off[name]=0; X.clips[name]=c; }
 function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
   if(mode==='drive'&&drive.v){ const v=drive.v; return {x:v.x,y:v.y,z:v.z,r:v.h,a:'d',s:drive.ride?v.speed:drive.speed,v:v.type,vc:typeof v.color==='string'?v.color:'',q:ONME.q,...(v.fr?{rd:v.fr}:{})}; }
@@ -16441,6 +16540,7 @@ function onlineWalk(){
     if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:H.rsEat?'ea':'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(H.code) return at(H.code()); else if(k&&(!H.fade||H.faded)) return {...at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k),...(H.kind==='dance'?{q:0}:{})}; }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     { const e=dsEmote(); if(e>=0) return {...at('d'+(e+1)),q:hero.ov.dq||0,x:player.x,y:player.y,z:player.z,r:player.yaw}; }
+    { if(joyOn()) return {...at('y1'),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     { const e=sprOn(); if(e) return {...at('m'+e),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y,q:0}; }
   const sp=player.speed; let a='i';
@@ -16503,8 +16603,9 @@ try{ PPL=createPeople({ look:chatSkin, bank:()=>BKJ.J.boss(), toBank:n=>bkrSend(
   jobWord:jb=>{ const big=jobLabel(jb||''), J=jobOf(String(jb||'').split(':')[0]); return big||(J?J.n||J.name||'':''); }, job:i=>{ const jb=ON?ON.jobOf(i):'', big=jobLabel(jb), J=jobOf(jb.split(':')[0]); return big||(J?J.n||J.name||'':''); }, opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); }, count:n=>{ if(PH) PH.event('dm',{n}); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('people',e); }
 // game news by email, the owner's messages, and the device you play on (src/news.js; the server keeps them: server/src/contacts.js)
+const cardFree=()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; };   // nothing else is going on: a card may open, he may dance
 var NEWS=null; try{ NEWS=createNews({ send:o=>!!ON&&ON.send(o), toast, name:()=>ON&&ON.myName||'', daily:()=>CRAFT?CRAFT.get('gift'):false, signed:()=>!!(ON&&ON.signedIn), device:()=>liveBeat.kind(), wait:90e3,
-  free:()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; },
+  free:()=>cardFree(),
   seen:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } }); }catch(e){ console.warn('news',e); }
 // the four faces inside a hotel (src/faces.js), made once the online part is there
 var FCX=null; setTimeout(()=>{ try{ if(ON&&ON.FACE) FCX=FCSX.createFaces({faces:ON.FACE,sprite:k=>ON.faceSprite(k),send:o=>ON.send(o),toast,here:()=>started&&ON.signedIn&&inHotel(),hush:()=>ON.closeChat(),free:()=>!document.body.classList.contains('phoneon')&&!document.querySelector('[role=dialog]:not([hidden])'),where:()=>mode==='interior'&&ROOM.scene?{hold:ROOM.scene,x:player.x,y:player.y||0,z:player.z,cx:camera.position.x,cz:camera.position.z}:null}); }catch(e){ console.warn('faces',e); } },0);
@@ -16525,9 +16626,9 @@ try{ ON=createOnline({ THREE, scene, camera,
   smokes:(R,s,dt)=>shOther(R,s,dt), visit:m=>visitMsg(m), homes:m=>hmMsg(m), family:famApi, rankInfo:(i,g)=>{ const q=RANKS[clamp(i,0,9)]; return [(g==='f'&&q[4])||q[0],q[2]]; }, getLife:()=>LIFE, lifeIn:(L,uid)=>lifeIn(L,uid), lifeOut:()=>lifeOut(), jobLabel, stink:()=>makeStink(3,4),
   rich:m=>richOn(m), property:()=>propWorth(), richTitle:k=>RICH[clamp(k,0,5)], drawCap, getCash:()=>CASH.n, setCash:n=>{ CASH.n=Math.max(0,Math.round(n)); try{ localStorage.setItem('naija-cash',String(CASH.n)); }catch(e){} cashHUD(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
-  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), htl:m=>jobMsg(m), tch:m=>tchOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
+  gift:giftCard, pvp:m=>pvpMsg(m), law:m=>{ if(POLICE) POLICE.on(m); }, cbn:m=>cbnOn(m), rom:m=>romOn(m), goLive:()=>goLive(), yahoo:m=>yhOnMsg(m), sch:m=>schOn(m), bkr:m=>bkrOn(m), htl:m=>jobMsg(m), tch:m=>tchOn(m), wk:m=>wkOn(m), mega:m=>{ if(MEGAB) MEGAB.on(m); }, jets:m=>{ if(JETS) JETS.on(m); }, yt:m=>ytMsg(m), sv:m=>SERV.onMsg(m), craft:m=>{ if(CRAFT) CRAFT.onMsg(m); }, gw:m=>{ if(SECRET) SECRET.on(m); }, dl:m=>{ if(GOLDS) GOLDS.on(m); }, rs:m=>{ if(RSALE) RSALE.msg(m); if(m.t==='rspay'&&!m.host) JOBEV('food_plate',1); }, gc:m=>{ if(GCX) GCX.on(m); }, bg:m=>{ if(BAGX) BAGX.on(m); }, dn:m=>{ if(DNC) DNC.on(m); }, bgOut:()=>{ if(BAGX) BAGX.reset(); if(DNC) DNC.reset(); if(NEWS) NEWS.bye(); }, pol:m=>polOn(m),
   talk:TALKX, at:()=>player, nw:m=>{ if(NEWS) NEWS.on(m); }, nwIn:()=>{ if(NEWS) NEWS.hello(); }, nwMail:()=>{ if(NEWS) NEWS.mail(); }, live:m=>{ if(LIVEX) LIVEX.on(m); }, dm:m=>{ if(m.t==='dmout'&&LIVEX) LIVEX.out(); if(PPL) PPL.on(m); }, people:v=>{ if(PPL) v?PPL.show(v):PPL.toggle(); }, person:n=>{ if(PPL) PPL.person(n); }, quiet:()=>!!PPL&&PPL.quiet,
-  biz:m=>{ if(BIZ) BIZ.on(m); if(m.t==='bzdone') shiftDone(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); }, park:m=>{ if(UNION) UNION.on(m); },
+  biz:m=>{ if(BIZ) BIZ.on(m); if(m.t==='bzdone') shiftDone(m); }, bank:m=>{ if(PH) PH.event('bank',m); }, bizOut:()=>{ if(BIZ) BIZ.signedOut(); if(UNION) UNION.signedOut(); if(POLICE) POLICE.signedOut(); if(MEGAB) MEGAB.out(); if(JETS) JETS.out(); YT.mine=null; YT.list=[]; }, park:m=>{ if(UNION) UNION.on(m); },
   wear:R=>dutyWear(R.wst||(R.wst={}),R.inner,R.b||'',R.c,R.f),
   toast });
 // the bukas players own (src/business.js): the model from Blender (tools/blender_buka.py) with the farm's photo detail

@@ -42,7 +42,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   const now = () => Date.now();
   const status = (u, t) => u.banned ? 'blocked' : u.ban_until > t ? 'timed' : world.isOnline(u.id) ? 'online' : 'offline';
   const dev = u => (u.d_os ? world.contacts.show({ os: u.d_os, code: u.d_code, scr: u.d_scr, ver: u.d_ver, br: u.d_br, ct: u.d_ct, t: u.d_t }) : null);
-  const row = (u, t) => ({ id: u.id, name: u.name, email: u.email, created: u.created, seen: u.seen, cash: u.cash, ...(u.worth != null ? { worth: u.worth } : {}), frozen: !!u.frozen, ...(u.lt ? { ld: u.ld, lt: u.lt } : {}),
+  const row = (u, t) => ({ id: u.id, name: u.name, email: u.email, created: u.created, seen: u.seen, cash: u.cash, ...(u.worth != null ? { worth: u.worth } : {}), frozen: !!u.frozen, sx: 'sx' in u ? u.sx || '' : ctl.sexOf(u.id), ...(u.lt ? { ld: u.ld, lt: u.lt } : {}),
     status: status(u, t), banUntil: u.ban_until > t ? u.ban_until : 0, banWhy: u.ban_why || '', ...('d_os' in u ? { dev: dev(u), news: u.news } : {}) });
   const lasts = h => h === 1 ? '1 hour' : h >= 48 ? Math.round(h / 24) + ' days' : h + ' hours';
   const record = (a, u, detail) => { db.adminLog(now(), a, u && u.id, u && u.name, detail); log('admin', a, u && u.name, detail || ''); };
@@ -53,7 +53,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   function profile(u, t) {
     const parkSt = world.park.state, chair = parkSt && parkSt.chair === u.id;
     return { ...row(u, t), law: world.law.info(u.id), chair, biz: world.biz.all().filter(b => b.owner === u.id), bank: S.bank.get(u.id) || null,
-      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.watch ? { sums: world.watch.sums(u.id) } : {}), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id), gifts: world.contacts.gifts(u.id), giftText: world.contacts.giftText('') } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
+      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.watch ? { sums: world.watch.sums(u.id), played: world.watch.played(u.id) } : {}), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id), gifts: world.contacts.gifts(u.id), giftText: world.contacts.giftText('') } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
   }
 
   // the owner's actions on one player
@@ -129,18 +129,18 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
         newToday: S.since.get(t - 864e5).n, new7: S.since.get(t - 7 * 864e5).n,
         active1: S.active.get(t - 864e5).n, active7: S.active.get(t - 7 * 864e5).n, active30: S.active.get(t - 30 * 864e5).n,
         byDay: S.byDay.all(t - 30 * 864e5), chair: parkSt ? { id: parkSt.chair, name: parkSt.cname } : null,
-        ranks: LAW.ranks.map(r => r[1]), biz: world.biz.all(), links: links.list().length, reports: world.dm ? world.dm.waiting() : 0, held: ctl.heldCount(), server: ctl.server(),
+        ranks: LAW.ranks.map(r => r[1]), biz: world.biz.all(), links: links.list().length, reports: world.dm ? world.dm.waiting() : 0, held: ctl.heldCount(), sexes: ctl.sexes(), ...(world.watch ? { active: world.watch.active() } : {}), server: ctl.server(),
       });
     }
     if (p === 'users') {
-      const g = k => url.searchParams.get(k), r = ctl.players({ text: g('q'), group: g('group'), sort: g('sort'), os: g('os'), ct: g('ct'), page: Math.min(1e5, Math.max(0, Math.floor(+g('page')) || 0)) });
+      const g = k => url.searchParams.get(k), r = ctl.players({ text: g('q'), group: g('group'), sort: g('sort'), os: g('os'), ct: g('ct'), sx: g('sx'), page: Math.min(1e5, Math.max(0, Math.floor(+g('page')) || 0)) });
       return json(res, 200, { ...r, rows: r.rows.map(u => row(u, t)), groups: ctl.groups(), lands: world.contacts ? world.contacts.lands() : [] });
     }
     // the list as a file: names, emails and devices leave the page here, so it is written in the history
     if (p === 'list') {
-      const g = k => url.searchParams.get(k), L = ctl.everyone({ text: g('q'), group: g('group'), sort: g('sort'), os: g('os'), ct: g('ct') });
+      const g = k => url.searchParams.get(k), L = ctl.everyone({ text: g('q'), group: g('group'), sort: g('sort'), os: g('os'), ct: g('ct'), sx: g('sx') });
       record('list', null, L.length === 1 ? '1 player' : L.length + ' players');
-      return json(res, 200, { rows: L.map(u => ({ id: u.id, name: u.name, email: u.email || '', news: u.news ? 1 : 0, dev: dev(u), created: u.created, seen: u.seen })) });
+      return json(res, 200, { rows: L.map(u => ({ id: u.id, name: u.name, email: u.email || '', news: u.news ? 1 : 0, sx: u.sx || '', dev: dev(u), created: u.created, seen: u.seen })) });
     }
     if (p === 'notices') { const c = world.contacts; return json(res, 200, { rows: c.list(), ones: c.ones(), online: world.online, all: S.total.get().n, want: c.want(), max: CT.msg, days: CT.days }); }
     if (p === 'notice' && req.method === 'POST') {
@@ -161,6 +161,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
     if (p === 'story') return json(res, 200, world.watch.story(+g('id') | 0, g('kind'), g('before')));
     if (p === 'moves') return json(res, 200, world.watch.moves({ dir: g('dir'), min: g('min'), why: g('q'), before: g('before') }));
     if (p === 'police') return json(res, 200, world.watch.police(g('days'), g('before')));
+    if (p === 'active') { const r = world.watch.active(), f = o => ({ ...o, rows: o.rows.map(x => ({ ...x, sx: ctl.sexOf(x.id), on: world.isOnline(x.id) ? 1 : 0 })) }); return json(res, 200, { first: r.first, day: f(r.day), week: f(r.week), month: f(r.month) }); }
     if (p === 'careers') return json(res, 200, world.careers.list());
     if (p === 'live') return json(res, 200, world.watch.live(g('since')));
     if (p === 'map') return json(res, 200, MAP ? { ...MAP.d, v: MAPV } : {});
