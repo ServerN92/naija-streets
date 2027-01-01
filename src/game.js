@@ -13,73 +13,73 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=2316623ce1';
-import * as SHOPA from './shopart.js?v=2316623ce1';
-import * as C2 from './char2.js?v=2316623ce1';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=2316623ce1';
-import { createPhone } from './phone.js?v=2316623ce1';
-import { createGuide } from './guide.js?v=2316623ce1'; import * as PIN from './pins.js?v=2316623ce1'; import { createWayLine, createTurnChip } from './wayline.js?v=2316623ce1'; import { taxiLight } from './taxilight.js?v=2316623ce1';
+import * as CLOCK from './clock.js?v=fdf1b71062';
+import * as SHOPA from './shopart.js?v=fdf1b71062';
+import * as C2 from './char2.js?v=fdf1b71062';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=fdf1b71062';
+import { createPhone } from './phone.js?v=fdf1b71062';
+import { createGuide } from './guide.js?v=fdf1b71062'; import * as PIN from './pins.js?v=fdf1b71062'; import { createWayLine, createTurnChip } from './wayline.js?v=fdf1b71062'; import { taxiLight } from './taxilight.js?v=fdf1b71062';
 import { createSound } from './sound.js?v=7f7b98f263';
-import { createFootball } from './football.js?v=2316623ce1';
-import { createHair } from './hair.js?v=2316623ce1';
-import { createFaces } from './face.js?v=2316623ce1';
-import { createHome } from './home.js?v=2316623ce1';
-import * as INTERIOR from './interior.js?v=2316623ce1';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=2316623ce1'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=2316623ce1'; import * as FMC from './faceme.js?v=2316623ce1'; import { createOutside } from './outside.js?v=2316623ce1';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=2316623ce1';
-import { STAND, createDealer } from './dealer.js?v=2316623ce1';
-import { createMega } from './mega.js?v=2316623ce1';
-import { createFans } from './fans.js?v=2316623ce1';
-import { createGrad, drawCap } from './grad.js?v=2316623ce1';
-import { createTidy } from './tidy.js?v=2316623ce1'; import { createPets, petClean } from './pets.js?v=2316623ce1'; import { createPetBody } from './petbody.js?v=2316623ce1'; import * as PETWR from './petwear.js?v=2316623ce1'; import { createServicesApp } from './services.js?v=2316623ce1'; import { createCraftApp } from './craft.js?v=2316623ce1';
-import * as BKX from './bankjob.js?v=2316623ce1'; import * as HJX from './hoteljob.js?v=2316623ce1'; import * as FCSX from './faces.js?v=2316623ce1'; import * as BNX from './bouncer.js?v=2316623ce1'; import * as BKY from './bankyard.js?v=2316623ce1'; import * as DCODE from './dresscode.js?v=2316623ce1'; import * as LIFTB from './liftui.js?v=2316623ce1'; import * as RESTOX from './resto.js?v=2316623ce1'; import { createRestoSale } from './restosale.js?v=2316623ce1'; import { createChatRoom } from './chatroom.js?v=2316623ce1'; import { createPeople } from './people.js?v=2316623ce1'; import { createTalk } from './talk.js?v=2316623ce1'; import { createLiveMap } from './livemap.js?v=2316623ce1'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=2316623ce1';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=2316623ce1';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=2316623ce1';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=2316623ce1';
-import * as SHOEB from './shoes.js?v=2316623ce1'; import * as NAILS from './nails.js?v=2316623ce1'; import * as LOOKB from './looks.js?v=2316623ce1'; import { createDress } from './dress.js?v=2316623ce1';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=2316623ce1';
-import { createTailor } from './tailor.js?v=2316623ce1';
-import * as BATHX from './bath.js?v=2316623ce1';
+import { createFootball } from './football.js?v=fdf1b71062';
+import { createHair } from './hair.js?v=fdf1b71062';
+import { createFaces } from './face.js?v=fdf1b71062';
+import { createHome } from './home.js?v=fdf1b71062';
+import * as INTERIOR from './interior.js?v=fdf1b71062';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=fdf1b71062'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=fdf1b71062'; import * as FMC from './faceme.js?v=fdf1b71062'; import { createOutside } from './outside.js?v=fdf1b71062';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=fdf1b71062';
+import { STAND, createDealer } from './dealer.js?v=fdf1b71062';
+import { createMega } from './mega.js?v=fdf1b71062';
+import { createFans } from './fans.js?v=fdf1b71062';
+import { createGrad, drawCap } from './grad.js?v=fdf1b71062';
+import { createTidy } from './tidy.js?v=fdf1b71062'; import { createPets, petClean } from './pets.js?v=fdf1b71062'; import { createPetBody } from './petbody.js?v=fdf1b71062'; import * as PETWR from './petwear.js?v=fdf1b71062'; import { createServicesApp } from './services.js?v=fdf1b71062'; import { createCraftApp } from './craft.js?v=fdf1b71062';
+import * as BKX from './bankjob.js?v=fdf1b71062'; import * as HJX from './hoteljob.js?v=fdf1b71062'; import * as FCSX from './faces.js?v=fdf1b71062'; import * as BNX from './bouncer.js?v=fdf1b71062'; import * as NNX from './nanny.js?v=fdf1b71062'; import * as BKY from './bankyard.js?v=fdf1b71062'; import * as DCODE from './dresscode.js?v=fdf1b71062'; import * as LIFTB from './liftui.js?v=fdf1b71062'; import * as RESTOX from './resto.js?v=fdf1b71062'; import { createRestoSale } from './restosale.js?v=fdf1b71062'; import { createChatRoom } from './chatroom.js?v=fdf1b71062'; import { createPeople } from './people.js?v=fdf1b71062'; import { createTalk } from './talk.js?v=fdf1b71062'; import { createLiveMap } from './livemap.js?v=fdf1b71062'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=fdf1b71062';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=fdf1b71062';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=fdf1b71062';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=fdf1b71062';
+import * as SHOEB from './shoes.js?v=fdf1b71062'; import * as NAILS from './nails.js?v=fdf1b71062'; import * as LOOKB from './looks.js?v=fdf1b71062'; import { createDress } from './dress.js?v=fdf1b71062';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=fdf1b71062';
+import { createTailor } from './tailor.js?v=fdf1b71062';
+import * as BATHX from './bath.js?v=fdf1b71062';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=2316623ce1';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=2316623ce1';
-import { createWorkRooms } from './work.js?v=2316623ce1';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=2316623ce1';
-import * as TCHX from './teach.js?v=2316623ce1';
-import { createHomeRooms } from './homes.js?v=2316623ce1';
-import { createLounge, LOUNGE } from './lounge.js?v=2316623ce1';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=2316623ce1';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=2316623ce1';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=2316623ce1';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=2316623ce1';
-import { createDance } from './dance.js?v=2316623ce1';
-import { createSecret } from './secret.js?v=2316623ce1';
-import { createSeller } from './seller.js?v=2316623ce1';
-import { createBag } from './bag.js?v=2316623ce1';
-import { createSkate } from './skatesport.js?v=2316623ce1';
-import { createFarm } from './farm.js?v=2316623ce1';
-import { createCrops } from './farmcrops.js?v=2316623ce1'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=2316623ce1'; import { createFarmBody } from './farmbody.js?v=2316623ce1';
-import { createAnimals } from './animals.js?v=2316623ce1';
-import { createNature } from './nature.js?v=2316623ce1';
-import { createBusiness } from './business.js?v=2316623ce1';
-import { createOnline } from './online.js?v=2316623ce1';
-import { createPolice } from './police.js?v=2316623ce1';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=2316623ce1';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=2316623ce1';
-import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=2316623ce1';
-import { createHomeLife } from './homelife.js?v=2316623ce1';
-import { createShisha } from './shisha.js?v=2316623ce1';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=2316623ce1';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=fdf1b71062';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=fdf1b71062';
+import { createWorkRooms } from './work.js?v=fdf1b71062';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=fdf1b71062';
+import * as TCHX from './teach.js?v=fdf1b71062';
+import { createHomeRooms } from './homes.js?v=fdf1b71062';
+import { createLounge, LOUNGE } from './lounge.js?v=fdf1b71062';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=fdf1b71062';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=fdf1b71062';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=fdf1b71062';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=fdf1b71062';
+import { createDance } from './dance.js?v=fdf1b71062';
+import { createSecret } from './secret.js?v=fdf1b71062';
+import { createSeller } from './seller.js?v=fdf1b71062';
+import { createBag } from './bag.js?v=fdf1b71062';
+import { createSkate } from './skatesport.js?v=fdf1b71062';
+import { createFarm } from './farm.js?v=fdf1b71062';
+import { createCrops } from './farmcrops.js?v=fdf1b71062'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=fdf1b71062'; import { createFarmBody } from './farmbody.js?v=fdf1b71062';
+import { createAnimals } from './animals.js?v=fdf1b71062';
+import { createNature } from './nature.js?v=fdf1b71062';
+import { createBusiness } from './business.js?v=fdf1b71062';
+import { createOnline } from './online.js?v=fdf1b71062';
+import { createPolice } from './police.js?v=fdf1b71062';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=fdf1b71062';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=fdf1b71062';
+import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=fdf1b71062';
+import { createHomeLife } from './homelife.js?v=fdf1b71062';
+import { createShisha } from './shisha.js?v=fdf1b71062';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=fdf1b71062';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=2316623ce1';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=2316623ce1';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=2316623ce1';   // the twenty places a new player can start from
-const BUILD='2316623ce1';
-import { createWetBridge } from './wet.js?v=2316623ce1';
-import { createSpeedFx } from './speedfx.js?v=2316623ce1';
-import { createJets } from './jets.js?v=2316623ce1';
+import * as SUITEX from './suiteshop.js?v=fdf1b71062';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=fdf1b71062';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=fdf1b71062';   // the twenty places a new player can start from
+const BUILD='fdf1b71062';
+import { createWetBridge } from './wet.js?v=fdf1b71062';
+import { createSpeedFx } from './speedfx.js?v=fdf1b71062';
+import { createJets } from './jets.js?v=fdf1b71062';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -130,7 +130,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=2316623ce1',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=fdf1b71062',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4035,7 +4035,7 @@ function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','
   if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
 function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   // stand still for a while and you take out your phone (moves arrive with the people files)
-  if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
+  if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)||(NNY.J&&NNY.J.busy())))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
   // (the new people's walks slow right down instead of mixing with standing)
   else { hero.still=0; hero.fid=null; const wb=hero.look&&hero.look.wv?Math.min(WALK_V,.6):WALK_V; if(speed<=WALK_V){ const k=Math.min(1,speed/wb); ti=1-k; tw=k; } else if(CARRY.p) tw=1; else { const k=clamp((speed-WALK_V)/(RUN_V-WALK_V),0,1); tw=1-k; tr=k; } }
   const s=1-Math.exp(-10*dt), w=hero.w; w.idle+=(ti-w.idle)*s; w.walk+=(tw-w.walk)*s; w.run+=(tr-w.run)*s;
@@ -8571,7 +8571,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
   setDest:pl=>{ mapView.setDest(pl.x,pl.z,pl); if(!PHONE.open) toast(`Your map don show the way to ${pl.name}.`,2.6); },
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
-  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), teachjob:T=>TCH.J.view(T), teachAsk:()=>tchSend({a:'info'}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), hoteljob:T=>HTL.J.view(T), hoteljobAsk:()=>htlSend({a:'info'}), bouncerjob:T=>BNC.J.view(T), bouncerjobAsk:()=>bncSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), teachjob:T=>TCH.J.view(T), teachAsk:()=>tchSend({a:'info'}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), hoteljob:T=>HTL.J.view(T), hoteljobAsk:()=>htlSend({a:'info'}), bouncerjob:T=>BNC.J.view(T), bouncerjobAsk:()=>bncSend({a:'info'}), nannyjob:T=>NNY.J.view(T), nannyjobAsk:()=>nnySend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); }, chats:()=>PPL?PPL.chats():[], chat:(v,n)=>{ closePhone(); if(PPL) PPL.show(v,n); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
@@ -13046,7 +13046,7 @@ const CBN_STAY='You work at the Central Bank. Leave that work first, then you ca
 // what a teacher must wear: no rags in the school. The guard at the gate stops you; you change there, or buy work clothes and pay for them
 const tchNeed=()=>DCODE.needTeach(TCH.J&&TCH.J.S.me?TCH.J.S.me.c:0), tchDress=()=>{ const d=dressNow(), need=tchNeed(); return d?{...d,need,ok:d.n>=need,stars:DCODE.starsOf(need),rows:DCODE.codeRows(V2.casts[WARD.cur].meta.outfits,owns,need)}:null; }, tchSmart=(place,go,more)=>dressOk(tchNeed(),place,go,'school',more);
 const tchOpen=p=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('teachjob',p); }, tchSms=x=>{ if(PH) PH.event('sms',{id:'teachjob',n:'The school',c:'#2f6f4f',e:'📚',x}); };
-TCH.J=TCHX.createTeach({naira,send:tchSend,kids:()=>TCH.K,pos:()=>player,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},desk:()=>ROOM.marks.desk||player,poseOf:k=>POSE_OF[k],board:L=>tchBoard(L),point:on=>{ if(on===TCH.ptr) return; TCH.ptr=on; TCH.line=arrowsOff(TCH.line); const d=ROOM.marks&&ROOM.marks.desk; if(on&&d&&ROOM.name==='int_class') TCH.line=arrowLine(ROOM.scene,[[player.x,player.z],[player.x<-1?player.x:-1,Math.min(player.z,d.z)],[d.x,d.z]]); },
+TCH.J=TCHX.createTeach({naira,send:tchSend,kids:()=>NNY.J&&NNY.J.busy()?null:TCH.K,pos:()=>player,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},desk:()=>ROOM.marks.desk||player,poseOf:k=>POSE_OF[k],board:L=>tchBoard(L),point:on=>{ if(on===TCH.ptr) return; TCH.ptr=on; TCH.line=arrowsOff(TCH.line); const d=ROOM.marks&&ROOM.marks.desk; if(on&&d&&ROOM.name==='int_class') TCH.line=arrowLine(ROOM.scene,[[player.x,player.z],[player.x<-1?player.x:-1,Math.min(player.z,d.z)],[d.x,d.z]]); },
   beep:k=>k===2?phoneBeep(880,.08,.14):k===3?phoneBeep(1180,.05,.1):k?phoneBeep(1320,.1,.16):phoneBeep(300,.14,.14),toast,css:()=>BKX.bkCss(),dress:()=>tchDress(),signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   join:()=>{ const J=jobOf('teacher'); if(cbnStaff()) return toast(CBN_STAY,4); if(J) jobTake('teacher'); TCH.go=1; tchSend({a:'join'}); },
   go:()=>{ closePhone(); if(mode==='interior'&&isCls(ROOM)) return toast(ROOM.name==='int_class'?'You are in your class. Stand in front of the board.':'Go through the door of your class.',3); const p=tchPlace(); if(p){ mapView.setDest(p.x,p.z,{...p,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); } },
@@ -13054,6 +13054,7 @@ TCH.J=TCHX.createTeach({naira,send:tchSend,kids:()=>TCH.K,pos:()=>player,seat:i=
   up:V=>{ const up=V.pass&&V.to>V.c; bigMsg(up?'PROMOTED 🎉':V.pass?'THEY SAID YES':'NOT THIS TIME',V.pass?'ok':'',`${V.yes} yes, ${20-V.yes} no`); if(V.pass) credAdd('promo',100,true); tchSms(up?`Congratulations! ${V.yes} of 20 pupils said yes. You now teach ${TCHX.CLASSES[V.to][0]}: ${naira(TCHX.CLASSES[V.to][1])} a day.${DCODE.needTeach(V.to)>DCODE.needTeach(V.c)?' This class needs better clothes. Look in Teacher, Work clothes.':''}`:V.pass?`${V.yes} of 20 pupils said yes. The next class is not open yet, so you get a new class here.`:`Only ${V.yes} of 20 pupils said yes. Teach the class for another season and take good care of them.`); }});
 function tchOn(m){ const was=TCH.J.S.me; TCH.J.on(m);
   if(m.t==='tchme'){ if(PH){ PH.event('teachjob'); PH.event('hustle'); } if(ROOM&&ROOM.name==='int_staff'&&mode==='interior') staffSigns(ROOM); if(TCH.in&&!m.m.on&&!busy){ TCH.in=false; TCH.J.leave(); leaveRoom(TCH.at); } return; }
+  if(m.t==='tchnote'){ toast(m.m,4.5); tchSms(m.m); return; }
   if(m.t==='tchstar'){ bigMsg('TEACHER OF THE WEEK ⭐','ok',`${naira(m.x)} bonus`); tchSms(`You are the Teacher of the Week! Your name is on the school board. Bonus: ${naira(m.x)}.`); return; }
   if(m.t==='ok'||m.t==='err'){ toast(m.m,3.8); if(m.t==='ok') bkrSend({a:'info'});   /* (no more bank: its cards about the salary go away) */ if(m.t==='ok'&&TCH.go){ closePhone(); const p=tchPlace(); if(p&&mode!=='interior') mapView.setDest(p.x,p.z,{...p,work:true}); } TCH.go=0; if(PH) PH.event('teachjob'); } }
 function tchRank(){ const J=TCH.J, m=J.S.me, c=m?m.c:0, nx=TCHX.CLASSES[c+1]; return {n:`${J.title()} · ${naira(TCHX.CLASSES[c][1])} a day`,pay:0,next:nx?nx[0]:'',pts:m?m.l:0,of:nx?TCHX.SEASON:0,from:0,by:'lessons, then the class votes',u:'lessons',pol:false,set:''}; }
@@ -13066,22 +13067,22 @@ function tchBoard(L){ const R=INTS.int_class&&INTS.int_class.room; if(!R) return
   L.forEach((x,i)=>{ let f=i?46:60; const fam='"Segoe Print","Chalkboard SE","Comic Sans MS",cursive'; g.font=`${f}px ${fam}`; const w=g.measureText(x).width; if(w>960){ f=Math.max(22,f*960/w); g.font=`${f}px ${fam}`; } g.fillStyle=i?'rgba(247,226,150,.94)':'rgba(248,248,240,.95)'; g.fillText(x,512,L.length>1?i?196:92:138); }); t.needsUpdate=true; }
 const tchName=d=>d.kind==='vip'?VIP_NAME:d.name;
 function staffSigns(R){ const m=TCH.J.S.me, s=m&&m.star; setSign(R.signs.sign_star,s?`TEACHER OF THE WEEK\n${s.n.replace(/_/g,' ').toUpperCase()}`:'TEACHER OF THE WEEK\nWHO WILL IT BE?','#2f5b45','#f4e3a6'); setSign(R.signs.sign_class,m?TCHX.CLASSES[m.c][0].toUpperCase():'CLASS','#2a5d78','#ffffff'); setSign(R.signs.sign_staff,'STAFF ROOM','#2f5b45','#ffffff'); }
-async function enterStaff(d,from){ if(busy) return; if(!from&&!tchSmart(d.name,()=>enterStaff(d),[{name:'The school office only',sub:'For courses and certificates. You cannot teach like this',btn:'GO',price:0,act:()=>{ closeMenu(); enterSchool(d,true); }}])) return; const R=await intGet('int_staff','Opening the staff room…'); if(!R) return; TCH.at=d; SCHL.at=d; R.label=d.name+' staff room'; R.out=()=>d; setupStaff(R); staffSigns(R); tchSend({a:'info'}); intLoad('int_class').catch(()=>{}); goRoom(R,from?backOf(R.marks.class):'spawn',from?'':`Good day, teacher. Your ${TCHX.CLASSES[TCH.J.S.me.c][0]} class is behind the blue door.`); }
+async function enterStaff(d,from){ if(busy) return; const nny=NNY.J.isOn(); if(!from&&!nny&&!tchSmart(d.name,()=>enterStaff(d),[{name:'The school office only',sub:'For courses and certificates. You cannot teach like this',btn:'GO',price:0,act:()=>{ closeMenu(); enterSchool(d,true); }}])) return; const R=await intGet('int_staff','Opening the staff room…'); if(!R) return; TCH.at=d; SCHL.at=d; R.label=d.name+' staff room'; R.out=()=>d; setupStaff(R); staffSigns(R); tchSend({a:'info'}); intLoad('int_class').catch(()=>{}); goRoom(R,from?backOf(R.marks.class):'spawn',from?'':nny?'Good day! Take your broom at the blue door. The children are waiting.':`Good day, teacher. Your ${TCHX.CLASSES[TCH.J.S.me.c][0]} class is behind the blue door.`); }
 function setupStaff(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.9; Object.assign(R.cam,{x0:-4.52,x1:4.52,z0:-3.42,z1:3.42});   // (the view outside the windows is part of the room's size: the camera stays inside the walls)
  
   R.fill=R=>{ const off=cbnOffice(), ids=off.length?off:townCasts(); folk(R.scene,'suit_lady',M.head,['idle_suit','f_talk','idle_1'],R.folk); if(ids.length) [0,2,4].forEach((k,i)=>{ if(Q.npc<14&&i) return; const f=workSit(R,ids[(k*3+1)%ids.length],M['chair_'+k],i===1,['office','polo','kaftan','gown']); if(f) f.guest=true; }); };
-  fillRoom(R); R.spot(M.exit,'Go back outside',()=>leaveRoom(TCH.at),1.5); R.spot(M.class,()=>`Go in to your class · ${TCH.J.S.me?TCHX.CLASSES[TCH.J.S.me.c][0]:''}`,enterClass,1.3); R.spot(M.tea,'Drink water',()=>toast('Cold water. Now your voice is ready.',1.8),1);
+  fillRoom(R); R.spot(M.exit,'Go back outside',()=>leaveRoom(TCH.at),1.5); R.spot(M.class,()=>{ const J=NNY.J; return J.isOn()?J.left()>0?`Take the broom · clean class ${NNX.PER_DAY-J.left()+1} of ${NNX.PER_DAY}`:'Your three classes are done today':tchIn()?`Go in to your class · ${TCH.J.S.me?TCHX.CLASSES[TCH.J.S.me.c][0]:''}`:'The classes'; },()=>{ const J=NNY.J; if(!J.isOn()) return tchIn()?enterClass():tchOpen(); if(J.left()<=0) return toast('You have cleaned your three classes today. Come back tomorrow.',3); if(!(ON&&ON.signedIn)) return toast('You are not online now. Wait small.',2.6); nnySend({a:'start'}); },1.3); R.spot(M.tea,'Drink water',()=>toast('Cold water. Now your voice is ready.',1.8),1);
   R.spot(M.notice,'Notice board · Teacher of the Week',()=>tchOpen('star'),1.3);
-  R.spot(M.head,'Talk to the head teacher',()=>{ const m=TCH.J.S.me; openMenu('HEAD TEACHER','"Take good care of the children. They remember everything."',[{name:'My class and my pay',sub:m?`${TCHX.CLASSES[m.c][0]} · ${m.v?'ready to vote':`lesson ${m.l} of ${TCHX.SEASON}`}`:'',btn:'SEE',act:()=>{ closeMenu(); tchOpen(); }},{name:'The school office',sub:'Courses, certificates and graduate work',btn:'GO',act:()=>{ closeMenu(); enterSchool(TCH.at,true); }}]); },1.5); }
+  R.spot(M.head,'Talk to the head teacher',()=>{ const m=TCH.J.S.me; openMenu('HEAD TEACHER','"Take good care of the children. They remember everything."',[...prinRows(),NNY.J.isOn()?{name:'My work and my pay',sub:`${NNY.J.title()} · ${NNX.PER_DAY-NNY.J.left()} of ${NNX.PER_DAY} classes today`,btn:'SEE',act:()=>{ closeMenu(); openPhone(); if(PHONE.open&&PH) PH.openTo('nannyjob'); }}:{name:'My class and my pay',sub:m?`${TCHX.CLASSES[m.c][0]} · ${m.v?'ready to vote':`lesson ${m.l} of ${TCHX.SEASON}`}`:'',btn:'SEE',act:()=>{ closeMenu(); tchOpen(); }},{name:'The school office',sub:'Courses, certificates and graduate work',btn:'GO',act:()=>{ closeMenu(); enterSchool(TCH.at,true); }}]); },1.5); }
 async function enterClass(){ if(busy) return; if(!tchSmart('Your class',enterClass)) return; const R=await intGet('int_class','Opening your class…'); if(!R) return; setupClass(R); if(!TCH.K.list.filter(Boolean).length) toast('The children are sitting down…',3); await tchFill(R); R.out=()=>TCH.at; R.label='Class'; goRoom(R,'spawn',''); TCH.in=true; TCH.J.sync(false); setTimeout(()=>{ if(TCH.in) toast(`"Good ${ENV.hour<12?'morning':ENV.hour<16?'afternoon':'evening'}, teacher!"`,2.6); },1100); }
 // the two children's bodies (on the iPhone the girl's comes only now), then everybody on a seat
 async function tchFill(R){ if(TCH.K.list.filter(Boolean).length>=20) return; for(const [k,id] of [['schoolboy','p_tobi'],['schoolgirl','p_ife']]) if(!PEOPLE.casts[k]) try{ if(await loadNpc(id)) womanPart(k); }catch(e){ console.warn('pupil',k,e); } try{ await TCH.K.fill(R.scene,R.marks,Q.shadows&&!isTouch); }catch(e){ console.warn('pupils',e); } }
 function setupClass(R){ if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.6; Object.assign(R.cam,{x0:-5.02,x1:5.02,z0:-6.32,z1:4.82}); if(isTouch) for(const l of R.lights) l.castShadow=false;
   TCH.K=createPupils({THREE,C2,clone:cloneCast,casts:id=>PEOPLE.casts[id],simp:simplifier,scaleOf:TCHX.sizeOf,tris:()=>LITEQ?2600:isTouch||Q===QUAL.low?4200:Q===QUAL.medium?8000:12000,half:isTouch||Q===QUAL.low});
-  const out=()=>{ const go=()=>{ TCH.in=false; TCH.J.leave(); enterStaff(TCH.at,true); }; if(!TCH.J.S.L) return go(); openMenu('LEAVE THE CLASS?','The lesson is not finished',[{name:'No, I stay',btn:'STAY',act:closeMenu},{name:'Yes, I leave',sub:'No pay for this lesson, and the children will not like it',btn:'LEAVE',act:()=>{ closeMenu(); go(); }}]); };
+  const out=()=>{ const Y=NNY.J; if(Y.busy()){ const go=()=>{ Y.leave(); classBack(); }; if(Y.W.on?Y.W.paid:Y.V.done) return go(); return openMenu('LEAVE THE CLASS?',Y.W.on?'The class is not clean yet':'Your visit is not finished',[{name:'No, I stay',btn:'STAY',act:closeMenu},{name:'Yes, I leave',sub:'You are not paid for this class',btn:'LEAVE',act:()=>{ closeMenu(); go(); }}]); } const go=()=>{ TCH.in=false; TCH.J.leave(); enterStaff(TCH.at,true); }; if(!TCH.J.S.L) return go(); openMenu('LEAVE THE CLASS?','The lesson is not finished',[{name:'No, I stay',btn:'STAY',act:closeMenu},{name:'Yes, I leave',sub:'No pay for this lesson, and the children will not like it',btn:'LEAVE',act:()=>{ closeMenu(); go(); }}]); };
   R.spot(M.exit,'Back to the staff room',out,1.3);
-  R.spot(M.teach,()=>{ const m=TCH.J.S.me; return TCH.J.busy()||TCH.J.S.done||!m||!m.on?'':m.v?'Ask the class to vote':m.n>=TCHX.PER_DAY?'Today is done · come back tomorrow':`Start the lesson · ${m.n+1} of 2 today`; },()=>{ const m=TCH.J.S.me; if(TCH.J.busy()||TCH.J.S.done||!m||!m.on) return; if(!(ON&&ON.signedIn)) return toast('You are not online now. Wait small.',2.6); if(m.v) return tchSend({a:'vote'}); if(m.n>=TCHX.PER_DAY) return toast('You have taught your two lessons today. Come back tomorrow.',2.8); if(TCH.K.list.filter(Boolean).length<20) return toast('The children are still coming in.',2.4,tchFill(R)); if(!tchSmart('Your class',()=>tchSend({a:'start'}))) return; tchSend({a:'start'}); },1.9);
-  R.tick=dt=>{ TCH.K.tick(dt,camera); TCH.J.tick(); const s=R.signs.sign_class, m=TCH.J.S.me, n=m?TCHX.CLASSES[TCH.J.S.vote?TCH.J.S.vote.c:m.c][0].toUpperCase():''; if(n&&R.sgK!==n){ R.sgK=n; setSign(s,n,'#2a5d78','#ffffff'); setSign(R.signs.sign_exit,'STAFF ROOM','#2f5b45','#ffffff'); } }; }
+  R.spot(M.teach,()=>{ const m=TCH.J.S.me; return NNY.J.busy()||TCH.J.busy()||TCH.J.S.done||!m||!m.on?'':m.v?'Ask the class to vote':m.n>=TCHX.PER_DAY?'Today is done · come back tomorrow':`Start the lesson · ${m.n+1} of 2 today`; },()=>{ const m=TCH.J.S.me; if(NNY.J.busy()||TCH.J.busy()||TCH.J.S.done||!m||!m.on) return; if(!(ON&&ON.signedIn)) return toast('You are not online now. Wait small.',2.6); if(m.v) return tchSend({a:'vote'}); if(m.n>=TCHX.PER_DAY) return toast('You have taught your two lessons today. Come back tomorrow.',2.8); if(TCH.K.list.filter(Boolean).length<20) return toast('The children are still coming in.',2.4,tchFill(R)); if(!tchSmart('Your class',()=>tchSend({a:'start'}))) return; tchSend({a:'start'}); },1.9);
+  R.tick=dt=>{ const Y=NNY.J, yb=Y.busy(); TCH.K.tick(dt,camera); if(yb) Y.tick(); else { TCH.J.tick(); ownMess(); } const s=R.signs.sign_class, m=TCH.J.S.me, n=yb?TCHX.CLASSES[(Y.W.on?Y.W:Y.V).c][0].toUpperCase():m?TCHX.CLASSES[TCH.J.S.vote?TCH.J.S.vote.c:m.c][0].toUpperCase():''; if(n&&R.sgK!==n){ R.sgK=n; setSign(s,n,'#2a5d78','#ffffff'); setSign(R.signs.sign_exit,'STAFF ROOM','#2f5b45','#ffffff'); } }; }
 
 // sitting at your desk, typing, for the length of the shift (walk off and the shift is lost)
 const CBW={on:false};
@@ -14509,10 +14510,10 @@ const noShift=()=>!!HUS.shl&&HUS.shl.n<=0&&HUS.shl.d===new Date().toDateString()
 /* ================= working in a hotel, and the bouncer at the club =================
    src/hoteljob.js and src/bouncer.js have the posts, the work and the apps; the servers' files of the same names keep shifts and pay.
    Here: the staff and the guests who walk through the lobby, what the places in the hotel say to a worker, and the gate at night. */
-const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='hotel'?HTL.J:id==='bouncer'?BNC.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); };
+const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, PJ=id=>id==='hotel'?HTL.J:id==='bouncer'?BNC.J:id==='nanny'?NNY.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); }, NNY={J:null,line:null,pk:''}, nnySend=o=>{ if(ON&&ON.signedIn) ON.send({t:'nny',...o}); };
 const jobPos=()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player, hotelCur=()=>{ const h=HOTELS[H.cur]; return mode==='interior'&&h&&ROOM&&typeof ROOM.label==='string'&&ROOM.label.startsWith(h.name)?h:null; };
 // one work at a time: taking this one leaves the bank, the hotel or the club you worked for
-function jobOnly(id){ if(id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(id!=='hotel'&&HTL.J.me&&HTL.J.me.on) htlSend({a:'quit'}); if(id!=='bouncer'&&BNC.J.me&&BNC.J.me.on) bncSend({a:'quit'}); if(id!=='teacher'&&tchIn()) tchSend({a:'quit'}); }
+function jobOnly(id){ if(id!=='banker'&&BKJ.J&&BKJ.J.me&&BKJ.J.me.on) bkrSend({a:'quit'}); if(id!=='hotel'&&HTL.J.me&&HTL.J.me.on) htlSend({a:'quit'}); if(id!=='bouncer'&&BNC.J.me&&BNC.J.me.on) bncSend({a:'quit'}); if(id!=='teacher'&&tchIn()) tchSend({a:'quit'}); if(id!=='nanny'&&NNY.J.isOn()) nnySend({a:'quit'}); }
 function jobTake(id){ if(LIFE.job!==id){ LIFE.job=id; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } jobOnly(id); }
 const jobWay=p=>{ closePhone(); if(!p) return; if(mode==='interior'&&hotelCur()&&hotelCur().name===p.name) return toast('You are in your hotel. Go to the staff board in the lobby.',3); mapView.setDest(p.x,p.z,{name:p.name,x:p.x,z:p.z,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); };
 const jobAct=(id,who,c,e)=>({naira,pos:jobPos,toast,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },way:jobWay,beep:()=>phoneBeep(1250,.05,.1),ui:{CSS:BKX.CSS,IC:BKX.IC},changed:()=>{ if(PH){ PH.event(id); PH.event('hustle'); } },
@@ -14521,14 +14522,34 @@ const jobAct=(id,who,c,e)=>({naira,pos:jobPos,toast,signed:()=>!!(ON&&ON.signedI
 HTL.J=HJX.createHotelJob({...jobAct('hoteljob','Your hotel','#7a2636','🏨'),send:htlSend,hotels:()=>HOTELS,cur:hotelCur,room:()=>ROOM,floor:()=>H.floor,tiers:()=>tiers(H.cur),openMenu,closeMenu,fade:f=>fadeSwap(f),
   join:h=>{ jobTake('hotel'); htlSend({a:'join',h}); },quit:()=>htlSend({a:'quit'}),isLobby:R=>!!R&&/^int_(hotel|eko)_lobby$/.test(R.name),isCorridor:R=>!!R&&/^hot_corr/.test(R.name),inRoom:()=>!!HTL.room&&ROOM===HTL.room.R,
   dirtLeft:()=>{ const w=hotelDirt(); return w?TIDY.key()===w.key&&TIDY.mode()==='hotel'?TIDY.left():w.n:0; },lift:f=>liftRide(/^hot_corr/.test(ROOM.name)?H.floor:0,f),corridor:(f,n)=>goFloor(f,n),enterRoom:hotelWorkRoom,guest:hotelCaller});
+/* ---- the school nanny and the Principal's visits (src/nanny.js): both are in a class that is not theirs */
+NNY.J=NNX.createNanny({...jobAct('nannyjob','The school','#2b6c8a','🧹'),send:(o,sc)=>sc?schSend(o):nnySend(o),classes:()=>TCHX.CLASSES,kids:()=>TCH.K,card:TCH.J.band,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},mark:k=>ROOM.marks[k]||player,board:L=>tchBoard(L),pos:()=>player,woman:()=>{ const C=hero&&PEOPLE.casts[WARD.cur]; return !!(C&&C.f); },busy:()=>TIDY.busy(),place:()=>tchPlace(),
+  beep:k=>k===2?phoneBeep(880,.08,.14):k===3?phoneBeep(1180,.05,.1):k?phoneBeep(1320,.1,.16):phoneBeep(300,.14,.14),mess:o=>classMess(o),drop:k=>classDrop(k),enter:(m,f)=>classWork(f),out:()=>classBack(),inSchool:()=>mode!=='interior'||!ROOM?0:ROOM.name==='int_staff'?2:isSch(ROOM)||ROOM.name==='int_class'?1:0,
+  join:()=>{ if(cbnStaff()) return toast('You work at the Central Bank. Leave that work first.',4); jobTake('nanny'); nnySend({a:'join'}); },quit:()=>nnySend({a:'quit'}),go:()=>{ closePhone(); if(mode==='interior'&&isCls(ROOM)) return toast('Take the broom at the blue door.',2.6); const p=tchPlace(); if(p&&mode!=='interior'){ mapView.setDest(p.x,p.z,{...p,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); } },
+  point:s=>{ const k=s&&ROOM&&ROOM.name==='int_class'?`${s.x},${s.z}`:''; if(k===NNY.pk) return; NNY.pk=k; NNY.line=arrowsOff(NNY.line); if(!k) return; const lane=s.x<-3?-2.62:s.x+.875, top=-3.4; NNY.line=arrowLine(ROOM.scene,s.z<-2?[[player.x,player.z],...(player.z>-2?[[player.x,top]]:[]),[s.x,s.z]]:[[player.x,player.z],[lane,Math.min(player.z,top)],[lane,s.z]]); }});
+// into a class to work there; and out of it again
+async function classWork(f){ const quit=()=>{ NNY.J.leave(); }; if(!TCH.at) TCH.at=SCHL.at&&!SCHL.at.uni?SCHL.at:tchDoor(); if(mode==='interior'&&ROOM&&ROOM.name==='int_class'&&TCH.K) return fadeSwap(()=>{ const s=ROOM.marks.spawn; player.x=s.x; player.z=s.z; player.speed=0; player.yaw=camState.yaw=-Math.PI/2; f(); }); const R=await intGet('int_class','Opening the class…'); if(!R) return quit(); setupClass(R); await tchFill(R); R.out=()=>TCH.at; R.label='Class'; TCH.in=false; goRoom(R,'spawn',''); setTimeout(()=>{ if(NNY.J.busy()) f(); },700); }
+function classBack(){ classMess(null); if(mode!=='interior'||!ROOM||ROOM.name!=='int_class') return; NNY.line=arrowsOff(NNY.line); NNY.pk=''; if(NNY.J.isOn()||tchIn()) enterStaff(TCH.at,true); else enterSchool(TCH.at,true); }
+// the mess of the children: places on the floor where there is room, desks with crayon, chalk on the board. src/tidy.js draws it and cleans it
+const CLM={l:null,id:'',mode:'class',still:false,cl:-1,vis:null};
+function classPts(R){ if(CLM.vis!==enteredAt||!CLM.pts){ CLM.vis=enteredAt; CLM.cl=-1; const L=[], E=R.marks.exit; for(let i=0;i<1600&&L.length<16;i++){ const x=(Math.random()-.5)*9.2, z=-5+Math.random()*9.4, gap=i<900?1.25:.8; if(!R.free(x,z,.3)||Math.hypot(x-E.x,z-E.z)<1||L.some(q=>Math.hypot(q[0]-x,q[1]-z)<gap)) continue; L.push([Math.round(x*100)/100,Math.round(z*100)/100]); } CLM.pts=L; } return CLM.pts; }
+function classMess(o){ if(!o){ CLM.l=null; CLM.id=''; CLM.cl=-1; return; } const R=INTS.int_class.room, M=R.marks, L=classPts(R).slice(0,o.n).map(([x,z],i)=>[x,z,[0,2,1,0,2][i%5]]); for(const k of o.desks||[]){ const s=M['kid_'+k]; if(s) L.push([s.x,s.z-.47,3,.549,0]); } if(o.board) L.push([M.board.x-1.5+Math.random()*3,M.board.z+.014,3,1.52,1]); if(o.mode==='nanny') NNY.J.W.skip=Math.max(0,NNY.J.W.work-NNY.J.W.drops-L.length);   /* (no room for a place: nobody has to clean it) */ Object.assign(CLM,{l:L,id:o.id,mode:o.mode,still:!!o.still}); }
+function classDrop(k){ const s=ROOM&&ROOM.marks['kid_'+k]; if(!s||!CLM.l) return false; for(let i=0;i<24;i++){ const x=s.x+(i%2?1:-1)*(.8+Math.random()*.2), z=s.z-.9+Math.random()*1.1; if(ROOM.free(x,z,.28)&&Math.hypot(x-player.x,z-player.z)>.5) return TIDY.drop(x,z,i%3?2:1); } return false; }
+const classDirt=()=>mode==='interior'&&ROOM&&ROOM.name==='int_class'&&CLM.l&&!busy?{key:`class:${CLM.id}:${CLM.still?1:0}`,R:ROOM,mode:CLM.mode,list:CLM.l,still:CLM.still}:null;
+// a teacher's own class: as dirty as the server says, and every place the teacher cleans makes it better (not in the lesson)
+function ownMess(){ const m=TCH.J.S.me; if(!TCH.in||!m||!m.on||m.cl===undefined) return; const still=!!(TCH.J.busy()||TCH.J.S.done); classPts(ROOM); if(CLM.cl<0||m.cl<CLM.cl-1||m.cl>CLM.cl+9) classMess({id:'t'+T0.toFixed(2),mode:'class',n:Math.min(12,Math.ceil((100-m.cl)/8)),still}); CLM.cl=m.cl; CLM.still=still; }
+function ownClean(s,n){ tchSend({a:'tidy'}); if(CLM.l) CLM.l=CLM.l.filter(q=>q[0]!==s.x||q[1]!==s.z); toast(n?`${n} dirty place${n>1?'s':''} left in your class`:'Your class shines! The children will like it.',n?1.3:3); }
+// the Principal's visits: rows for the school's menus
+const prinRows=()=>{ const p=SCHL.me&&SCHL.me.pr; if(!p||!p.me) return []; const d=p.insp>=p.of; return [{name:'🏫 Visit a class',sub:d?'Your two visits are done today':`Look at the board, a book and the floor · up to ${naira(p.ipay)} · ${p.insp} of ${p.of} today`,btn:d?'DONE':'GO',off:d,act:()=>{ closeMenu(); prinVisit(); }}]; };
+function prinVisit(){ if(!(ON&&ON.signedIn)) return toast('You are not online now. Wait small.',2.6); if(mode!=='interior'||!(isSch(ROOM)||isCls(ROOM))) { closePhone(); const p=tchPlace(); if(p&&mode!=='interior') mapView.setDest(p.x,p.z,{...p,work:true}); return toast('Go to a school first. Then start from your office.',3); } closePhone(); if(!dressOk(DCODE.needTeach(4),'The class',prinVisit,'school')) return; schSend({a:'insp'}); }   // (a Principal dresses like a good teacher)
 // the uniform: it goes into your wardrobe when you get the job (the front desk suit when you get to the desk). You wear it when a shift
 // starts, and your own clothes come back when you walk out of the hotel. Kept over a reload, so nobody stays in uniform by accident.
 try{ WKIT.on=JSON.parse(localStorage.getItem('naija-workwear')||'null'); }catch(e){}
 function hotelKit(){ const J=HTL.J, me=J&&J.me, id=WARD.cur; if(!hero||!hero.cObj||WARD.busy) return; const C=isV2(id)?V2.casts[id]:null, outs=C&&C.meta&&C.meta.outfits; if(!outs) return;
   if(me&&me.on){ const add=['hotel',...(me.p>=4?['hoteldesk']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('hoteldesk')&&me.p>=4?'👔 Your front desk suit is in your wardrobe.':'👔 Your hotel uniform is in your wardrobe. You wear it at work.',4.5); } }
   const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
-  const gate=!!(BNC.J&&BNC.J.W.on), inn=!!(J&&J.W.on&&mode==='interior');   // (the club lends its bouncers a black suit for the night: it is not theirs, so it is not in the wardrobe)
-  if(gate||inn){ const i=fitsOf(C,gate?['suit','office']:[me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0}; wearFit(i,true); keep(); } }
+  const gate=!!(BNC.J&&BNC.J.W.on), nny=!!(NNY.J&&NNY.J.W.on&&mode==='interior'), inn=nny||!!(J&&J.W.on&&mode==='interior');   // (the club lends its bouncers a black suit for the night: it is not theirs, so it is not in the wardrobe)
+  if(gate||inn){ const i=fitsOf(C,gate?['suit','office']:[!nny&&me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0}; wearFit(i,true); keep(); } }
   else if(WKIT.on&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&(w.g?/^(suit|office)$/:/^hotel/).test(o.id)) wearFit(w.i,true); } }
 // the dirt of a worker's shift (src/tidy.js does the sweeping and the mopping)
 function hotelDirt(){ const J=HTL.J, W=J&&J.W; if(!W||!W.on||mode!=='interior'||!J.atWork()) return null; const lob=ROOM.name==='int_hotel_lobby', q=HTL.room, at=q&&q.R===ROOM&&q.i===W.i&&W.k==='rooms'?'room':lob?0:/^hot_corr/.test(ROOM.name)?H.floor:-1, n=at===-1?0:J.dirt(at); return n?{key:`hotel:${W.n}:${W.i}`,R:ROOM,mode:'hotel',n,ok:lob?(x,z)=>z<7.4&&x<11.4:null}:null; }
@@ -14587,8 +14608,8 @@ function hotelCaller(R,where,bag){ const h=R.hotel, o={here:false,away:0}; if(!h
 const hotelFront=act=>()=>{ if(!hotelDeskWork()) return act(); const b=ROOM.hotel&&ROOM.hotel.back; if(b) fadeSwap(()=>{ player.x=b.x; player.z=b.z; player.speed=0; player.yaw=Math.atan2(ROOM.marks.desk.x-ROOM.marks.receptionist.x,ROOM.marks.desk.z-ROOM.marks.receptionist.z); camState.yaw=player.yaw; }); };
 // a room was really paid for: the managers of this hotel hear of it
 const hotelBooked=(h,price)=>{ const i=HJX.NAMES.indexOf(HOTELS[h].name); if(i>=0&&price>0) setTimeout(()=>htlSend({a:'book',h:i}),2500); };
-function jobMsg(m){ const J=m.t.startsWith('bnc')||m.w==='bnc'?BNC.J:HTL.J, was=J.me; J.on(m); if(m.t==='htlpaid') JOBEV('hotel_shift'); if(m.t==='bncpaid') JOBEV('gate_night'); if(was===null&&J.me&&J.me.on&&LIFE.job&&LIFE.job!==(J===HTL.J?'hotel':'bouncer')) (J===HTL.J?htlSend:bncSend)({a:'quit'}); }
-function jobTick(dt){ HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); }
+function jobMsg(m){ const J=m.t.startsWith('nny')||m.w==='nny'?NNY.J:m.t.startsWith('bnc')||m.w==='bnc'?BNC.J:HTL.J, was=J.me; J.on(m); if(m.t==='htlpaid') JOBEV('hotel_shift'); if(m.t==='bncpaid') JOBEV('gate_night'); if(m.t==='nnypaid') JOBEV('nanny_class'); if(was===null&&J.me&&J.me.on&&LIFE.job&&LIFE.job!==(J===HTL.J?'hotel':J===NNY.J?'nanny':'bouncer')) (J===HTL.J?htlSend:J===NNY.J?nnySend:bncSend)({a:'quit'}); }
+function jobTick(dt){ if((NNY.J.W.in||NNY.J.V.in)&&!busy&&!(mode==='interior'&&ROOM&&ROOM.name==='int_class')){ NNY.J.leave(); classMess(null); } HTL.J.tick(dt); hotelKit(); hotelProp(); BNC.J.tick(dt); gateTick(dt); }
 /* ---- the gate of the club at night: you take the place of the second bouncer; people come to enter, and some make trouble */
 const gateOf=c=>{ const V=VENUES.clubs.find(q=>q.i===c); if(!V) return null; if(!V.gate){ const m=markAt(V.r,'bouncer_2'), d=V.door; if(!m) return null; V.gate={x:m.x,z:m.z,ry:d.ry??V.r.ry,d}; } return V.gate; };
 BNC.J=BNX.createBouncer({...jobAct('bouncerjob','Your club','#2b2f45','🕶️'),send:bncSend,now:()=>CLOCK.now(),hour:()=>ENV.hour,gate:gateOf,onFoot:()=>mode==='walk',key:()=>EKEY(),join:c=>{ jobTake('bouncer'); bncSend({a:'join',c}); },quit:()=>bncSend({a:'quit'}),
@@ -14604,7 +14625,7 @@ function gateTick(dt){ if(BNC.on&&(BNC.t-=dt)<0){ BNC.t=9+Math.random()*10; if(B
 function gateAnim(g,v,dt,ar=0){ const b=g.b; b.v+=(v-b.v)*Math.min(1,dt*8); b.aw.setEffectiveWeight(b.v); const k=b.ar?(b.k=(b.k||0)+(ar-(b.k||0))*Math.min(1,dt*6)):0; if(b.ar) b.ar.setEffectiveWeight(k); b.ai.setEffectiveWeight(Math.max(0,1-b.v-k)); b.mixer.update(dt); }
 for(const c of VENUES.clubs){ const q=gateOf(c.i); if(q) DOORS.push({x:q.x,z:q.z,get r(){ return BNC.J.S.me&&BNC.J.S.me.on&&BNC.J.S.me.c===c.i?1.7:0; },label:()=>BNC.J.gate(c.i),act:()=>BNC.J.act(c.i)}); }
 // the card in My Job: your post, the pay and how far the next one is
-function postRank(P,id){ const g=P.prog(), m=P.me, L=id==='hotel'?HJX.POSTS:BNX.POSTS, i=m?m.p:0, u=id==='hotel'?'shifts':'nights'; return {n:`${P.title()} · ${naira(id==='hotel'?P.dayPay(i):L[i][2])} a ${id==='hotel'?'day':'night'}`,pay:0,next:g.next,pts:m?m.sh:0,of:g.to,from:g.from,by:u,u,pol:false,set:''}; }
+function postRank(P,id){ const g=P.prog(), m=P.me, L=id==='hotel'?HJX.POSTS:id==='nanny'?NNX.POSTS:BNX.POSTS, i=m?m.p:0, u=id==='hotel'?'shifts':id==='nanny'?'good classes':'nights'; return {n:`${P.title()} · ${naira(id==='hotel'?P.dayPay(i):L[i][2])} a ${id==='bouncer'?'night':'day'}`,pay:0,next:g.next,pts:m?m.sh:0,of:g.to,from:g.from,by:u,u,pol:false,set:''}; }
 const JOBS=[
   {id:'okada',n:'Rider: okada and dispatch',e:'🏍️',now:1,d:'Carry passengers on your okada or keke, and take packages across Lagos from Deliveries on your phone. Do the one you like: both pay you and both make you rise.',
     start:()=>myCar.lost?null:({x:myCar.x+1.4,z:myCar.z+.6,ry:myCar.h}),
@@ -14623,6 +14644,9 @@ const JOBS=[
   {id:'banker',n:'Banker',e:'🏦',now:0,d:'Work at your own desk in one of 20 banks. Be the first in a bank and you are its manager. Climb 15 posts, then the Central Bank, from Clerk up to Governor.',
     start:()=>{ const q=BKJ.J&&BKJ.J.near().door; return q?{x:q.x,z:q.z,ry:q.ry}:null; },
     steps:[{t:'Pick your bank: Bank Job on your phone (play online)',ok:()=>bkrIn(),go:()=>BKJ.J.place()},{t:'Work your first shift at your desk',ok:()=>bkrSh()>0,go:()=>BKJ.J.place()},{t:'Work a full day: 4 shifts',ok:()=>bkrSh()>=4,go:()=>BKJ.J.place()}]},
+  {id:'nanny',n:'School nanny',e:'🧹',now:0,d:'The children do not keep their class clean. Clean 3 classes a day for real teachers: sweep, mop, wipe the desks, and help the children. Climb from Nanny Helper to School Matron.',
+    start:()=>{ const q=tchDoor(); return q?{x:q.x,z:q.z,ry:q.ry}:null; },
+    steps:[{t:'Become a nanny: open School Nanny on your phone (play online)',ok:()=>NNY.J.isOn(),go:()=>tchPlace()},{t:'Clean your first class: go to any school',ok:()=>!!(NNY.J.me&&NNY.J.me.all>0),go:()=>tchPlace()},{t:'Clean a full day: 3 classes',ok:()=>!!(NNY.J.me&&NNY.J.me.all>=3),go:()=>tchPlace()}]},
   {id:'hotel',n:'Hotel worker',e:'🏨',now:0,d:'Start as a cleaner in one of 4 hotels. Mop, make rooms ready, carry bags, serve food, then the front desk. Climb 10 posts up to Hotel Manager.',
     start:()=>{ const q=HTL.J.place(), h=q&&HOTELS.find(o=>o.name===q.name); return h?{x:h.door.x,z:h.door.z,ry:h.door.ry}:null; },
     steps:[{t:'Apply at a hotel: Hotel Job on your phone (play online)',ok:()=>!!(HTL.J.me&&HTL.J.me.on),go:()=>HTL.J.place()},{t:'Work your first shift in the hotel',ok:()=>!!(HTL.J.me&&HTL.J.me.sh>0),go:()=>HTL.J.place()},{t:'Work a full day: 4 shifts',ok:()=>!!(HTL.J.me&&HTL.J.me.sh>=4),go:()=>HTL.J.place()}]},
@@ -14656,10 +14680,10 @@ function policeDesk(){ const f=mode==='drive'&&drive.v?drive.v:player, L=[{x:STA
    boys bring you settlement every game day, and people see the crown over your name. The police use the force's own ranks
    (arrests). The top-ranked player of a hustle near you is the oga of the area (MY HUSTLE shows who). */
 const JOB_PTS=[0,15,60,160,400];
-const JOB_RANK={teacher:TCHX.CLASSES.map(q=>q[0]+' teacher'),banker:[...BKX.POSTS.map(q=>q[0]),...BKX.CBN_POSTS.map(q=>'CBN '+q[0])],hotel:HJX.POSTS.map(q=>q[0]),bouncer:BNX.POSTS.map(q=>q[0]),okada:['New rider','Rider','Senior rider','Rider oga','Fleet oga'],
+const JOB_RANK={teacher:TCHX.CLASSES.map(q=>q[0]+' teacher'),banker:[...BKX.POSTS.map(q=>q[0]),...BKX.CBN_POSTS.map(q=>'CBN '+q[0])],hotel:HJX.POSTS.map(q=>q[0]),bouncer:BNX.POSTS.map(q=>q[0]),nanny:NNX.POSTS.map(q=>q[0]),okada:['New rider','Rider','Senior rider','Rider oga','Fleet oga'],
   resto:['Kitchen helper','Cook','Head chef','Restaurant oga','Food chain boss'],farmer:['Small farmer','Farmer','Big farmer','Farm oga','Agric boss'],
   agbero:['Agbero','Ticket collector','Loader boss','Union secretary','Union elder'],police:['Constable','Corporal','Sergeant','Inspector','DPO'],boss:['Petty trader','Business owner','Big oga','Chairman','Odogwu'],seller:['New face','Street plug','The connect','Big connect','The ghost']};
-const JOB_HOW={teacher:'lessons',banker:'shifts at your desk',hotel:'shifts in the hotel',bouncer:'nights at the gate',okada:'passengers and deliveries',resto:'customers you serve, and time your place runs',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs',seller:'bags delivered'};
+const JOB_HOW={teacher:'lessons',banker:'shifts at your desk',hotel:'shifts in the hotel',bouncer:'nights at the gate',nanny:'classes you clean well',okada:'passengers and deliveries',resto:'customers you serve, and time your place runs',farmer:'harvests and sales',agbero:'tickets collected',police:'arrests',boss:'time your business runs',seller:'bags delivered'};
 const JOB_EVP={fare:['okada',1],delivery:['okada',2],food_plate:['resto',.5],farm_harvest:['farmer',1],farm_sell:['farmer',2],ticket:['agbero',1],gold_sale:['seller',1]};
 const JOB_PAY=[1,1.05,1.1,1.2,1.3], OGA_PAY=[0,0,0,30000,80000];
 const jobPts=id=>(LIFE.jp&&LIFE.jp[id])||0;
@@ -14678,7 +14702,7 @@ function ogaTick(){ const r=jobRank(); if(!LIFE.job||r<3||!OGA_PAY[r]) return; c
 function ogaHere(){ if(!LIFE.job||realDay(LIFE.job)||PJ(LIFE.job)) return null; const mine=jobRank(); let best=mine>=3?{n:'You',r:mine,me:true}:null;
   try{ for(const q of (ON&&ON.nearby?ON.nearby():[])){ const [j,r]=(q.jb||'').split(':'), rr=+r||0; if(j!==LIFE.job||rr<3) continue; if(!best||rr>best.r) best={n:q.n,r:rr,me:false}; } }catch(e){}
   return best||{n:'',r:mine,me:true}; }
-const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(j==='teacher') return r===undefined?'':TCH.J.label(rr); if(j==='banker') return BKJ.J?BKJ.J.label(rr):''; if(PJ(j)) return rr>=10?PJ(j).label(rr-10):''; if(rr===6) return MEGAB?MEGAB.label(j.slice(2)):''; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
+const jobLabel=jb=>{ const [j,r]=(jb||'').split(':'), J=jobOf(j), rr=+r||0; if(j==='prin') return '🏫 Principal'; if(j==='teacher') return r===undefined?'':TCH.J.label(rr); if(j==='banker') return BKJ.J?BKJ.J.label(rr):''; if(PJ(j)) return rr>=10?PJ(j).label(rr-10):''; if(rr===6) return MEGAB?MEGAB.label(j.slice(2)):''; if(rr===5) return BOSS_T[j]?`👑 ${BOSS_T[j]}`:''; if(!J||rr<3) return ''; return `👑 ${(JOB_RANK[j]||[])[rr]||''}`; };   // over an oga's name
 // ---- the workplaces (server/src/work.js): the staff, the one boss each, how the seat goes round, who may sack who
 const BOSS_T={okada:'Riders Chairman',resto:'Food Chain CEO',farmer:'Farm Director',cleaning:'Cleaning Company MD',police:'Commissioner',fashion:'Fashion House CEO',catering:'Hotel General Manager',interior:'Design Studio CEO',computer:'Chief Tech Officer',business:'Managing Director',law:'Head of Chambers',medicine:'Chief Medical Director'};
 const WKR={me:null,ls:{},asked:{}}, SACK_WHY={late:'Always late',lazy:'Not working',rude:'Rude to customers',money:'Money is missing'}, POL_R=['Constable','Corporal','Sergeant','Inspector','ASP','CSP'];
@@ -14720,7 +14744,7 @@ const stepOf=()=>{ const J=myJob(); if(!J) return null; return LIFE.tk<J.steps.l
 // pointing where the work is; harder as you rise). Done: a bonus, and the line shows the next big thing in your life. A new
 // day, a new target. Your oga texts you in the morning, and again if you never start by noon.
 const realDay=id=>id==='banker'||id==='teacher';   // (work that counts real days, kept by the server)
-const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class votes':'Today: teach your 2 lessons',ok:()=>tchIn()&&TCH.J.left()<=0,go:()=>tchPlace()}),banker:()=>({t:'Today: work your 4 shifts at the bank',ok:()=>bkrIn()&&BKJ.J.left()<=0,go:()=>BKJ.J.place()}),hotel:()=>({t:'Today: work your 4 shifts at the hotel',ok:()=>HTL.J.left()<=0,go:()=>HTL.J.place()}),
+const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class votes':'Today: teach your 2 lessons',ok:()=>tchIn()&&TCH.J.left()<=0,go:()=>tchPlace()}),banker:()=>({t:'Today: work your 4 shifts at the bank',ok:()=>bkrIn()&&BKJ.J.left()<=0,go:()=>BKJ.J.place()}),nanny:()=>({t:'Today: clean 3 classes at a school',ok:()=>NNY.J.left()<=0,go:()=>tchPlace()}),hotel:()=>({t:'Today: work your 4 shifts at the hotel',ok:()=>HTL.J.left()<=0,go:()=>HTL.J.place()}),
   bouncer:()=>({t:BNC.J.night()?'Tonight: stand at the gate of your club':`Work starts at 8 pm, in ${BNC.J.wait()}`,ok:()=>BNC.J.done(),go:()=>BNC.J.place()}),okada:r=>({t:`Today: carry ${4+2*r} passengers (a delivery counts as 2)`,ev:'ride',n:4+2*r}),
   resto:()=>foodMine().length?{t:'Today: run your food place for 15 minutes',ok:()=>HUS.fd>=900,go:foodSpot}:{t:'Today: serve customers, one shift',ev:'food_shift',n:1,go:foodWork},
   farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null}),
@@ -14730,7 +14754,7 @@ const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class vote
 function bizSpot(){ try{ const b=Object.values(BIZ.sites()).find(b=>b.mine); return b?{x:b.x,z:b.z,name:'Your business'}:null; }catch(e){ return null; } }
 // the week: Monday to Friday you must work; Saturday and Sunday are yours
 const WEEKDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], weekDay=(d=gameDay())=>WEEKDAYS[((d%7)+7)%7], weekend=(d=gameDay())=>(d%7)>=5;
-function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='teacher') return !tchIn()||TCH.J.left()>0?{...DAY_WORK.teacher(),day:true}:null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null; if(PJ(J.id)) return (J.id==='hotel'?HTL.J.left()<=0:BNC.J.done())?null:{...DAY_WORK[J.id](),day:true};   // (a bank day is a real day, kept by the server; the game's own week does not count)
+function dayStep(){ const J=myJob(), d=gameDay(); if(!J||!DAY_WORK[J.id]) return null; if(J.id==='teacher') return !tchIn()||TCH.J.left()>0?{...DAY_WORK.teacher(),day:true}:null; if(J.id==='banker') return !bkrIn()||BKJ.J.left()>0?{...DAY_WORK.banker(),day:true}:null; if(PJ(J.id)) return (J.id==='bouncer'?BNC.J.done():PJ(J.id).left()<=0)?null:{...DAY_WORK[J.id](),day:true};   // (a bank day is a real day, kept by the server; the game's own week does not count)
   if(LIFE.dy!==d){ const was=LIFE.dy; if(was&&!weekend(was)&&LIFE.dd!==was) absent(J,was); LIFE.dy=d; LIFE.tkn=0; LIFE.dd=0; HUS.dd=HUS.bd=HUS.fd=0; HUS.nag=0; lifeSave(); }
   if(LIFE.dd===d||weekend(d)) return null; return {...DAY_WORK[J.id](jobRank(J.id)),day:true}; }
 // you played a work day and never did the work: a query from your oga, pay cut the next day, and the second time in a row
@@ -14783,7 +14807,7 @@ if(UNI_SITE&&UNI_SITE.model==='uni'){ const b=UNI_SITE, f=FACE_DIR(b), hd=MODELS
 for(const B of BKX.BRANCHES){ const a=B.at; if(!a) continue; for(let d=.9;d<9;d+=.3){ const x=a.x+a.f[0]*(a.d/2+d), z=a.z+a.f[1]*(a.d/2+d); if(resolveCircle({x,z},.5)) continue; B.door={x,z,ry:a.ry}; B.ok=1; break; } Object.assign(B.pl,{x:B.door.x,z:B.door.z,door:{x:B.door.x,z:B.door.z,nx:a.f[0],nz:a.f[1],m:1}}); doorMark(B.door.x,B.door.z,'#F2B705','ENTRANCE · '+B.name.split(' · ')[0],'cash').big=1; DOORS.push({x:B.door.x,z:B.door.z,r:2.3,label:'Enter '+B.name,act:()=>enterBank(B)}); }
 for(const d of SCHL.doors){ doorRing(d.x,d.z,'school'); DOORS.push({x:d.x,z:d.z,r:2.2,label:'Enter '+d.name,act:()=>enterSchool(d)}); }
 carsHome(); resumeOkada();   // your cars at home; and if you were on your okada (or in your car), it is right beside you
-async function enterSchool(d,office){ if(busy) return; if(!office&&!d.uni&&tchIn()) return enterStaff(d); const R=await intGet(d.kind==='vip'?'int_school_vip':'int_school','Opening the school…'); if(!R) return; SCHL.at=d; setupSchool(R); R.label=d.name; schSigns(R); goRoom(R,'spawn',SCHL.me&&SCHL.me.c?SCHL.me.today?'You don do today\'s class. Come back tomorrow.':`${schC(SCHL.me.c).n}: your seat dey wait for you.`:`${d.name}. The registrar is in front of you.`); }
+async function enterSchool(d,office){ if(busy) return; if(!office&&!d.uni&&(tchIn()||NNY.J.isOn())) return enterStaff(d); const R=await intGet(d.kind==='vip'?'int_school_vip':'int_school','Opening the school…'); if(!R) return; SCHL.at=d; setupSchool(R); R.label=d.name; schSigns(R); goRoom(R,'spawn',SCHL.me&&SCHL.me.c?SCHL.me.today?'You don do today\'s class. Come back tomorrow.':`${schC(SCHL.me.c).n}: your seat dey wait for you.`:`${d.name}. The registrar is in front of you.`); }
 function schSigns(R){ const m=SCHL.me, V=R.name==='int_school_vip'; setSign(R.signs.sign_course,(m&&m.c?schC(m.c).n:SCHL.at.name).toUpperCase(),...(V?['#16284f','#f0cf7c']:['#1d3a8a','#ffffff'])); setSign(R.signs.sign_reg,V?'ADMISSIONS':'REGISTRAR · APPLY HERE',...(V?['#16284f','#f0cf7c']:['#1d3a8a','#ffffff'])); setSign(R.signs.sign_work,'GRADUATE WORK DESK',...(V?['#16284f','#f0cf7c']:['#14532d','#ffffff'])); if(R.signs.sign_prin) setSign(R.signs.sign_prin,m&&m.pr&&m.pr.n?`PRINCIPAL ${m.pr.n.toUpperCase()}`:'PRINCIPAL · THE SEAT IS OPEN','#16284f','#f0cf7c'); }
 function setupSchool(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks; R.camDist=2.9;
   R.fill=R=>{ folk(R.scene,'suit_lady',M.registrar,['idle_suit','f_talk','idle_1'],R.folk); folk(R.scene,PEOPLE.casts.p_dayo?'p_dayo':'baba',M.lecturer,['talk','argue','idle_1'],R.folk); const L=townCasts(), S=Object.keys(M).filter(k=>/^student_/.test(k)); if(L.length) S.forEach((k,i)=>{ if(i%2===0&&(Q.npc>=14||i%4===0)) workSit(R,L[(i*5+2)%L.length],M[k]); }); };
@@ -14791,7 +14815,7 @@ function setupSchool(R){ fillRoom(R); if(R.ready) return; R.ready=true; const M=
   R.spot(M.exit,'Go back outside',()=>leaveRoom(SCHL.at),1.6);
   R.spot(M.counter,'Talk to the registrar',schReg,1.6);
   R.spot(M.my_seat,()=>CBW.on?CBW.sent?'Open the question again':'Stand up':!SCHL.me||!SCHL.me.c?'A free seat (apply first)':SCHL.me.today?'Your seat · class done today':`Sit for class ${SCHL.me.n+1} of ${schC(SCHL.me.c).days}`,()=>{ if(CBW.on) return CBW.sent&&SCHL.q?schAsk(SCHL.q):cbWorkStop(true); if(!schIn()) return; if(!SCHL.me.c) return toast('Apply at the registrar or on your phone first.',2.6); { const w=schWhere(SCHL.me.c,SCHL.me.sc); if(!schFits(SCHL.at,w)) return toast(`Your class is at ${w==='uni'?'the University of Lagos':w==='vip'?VIP_NAME:'the government school'}. Follow your map.`,3.4,schGo(w)); } schSend({a:'class'}); },1.1);
-  if(M.prin) R.spot(M.prin,()=>SCHL.me&&SCHL.me.pr&&SCHL.me.pr.me?'Your desk · open the applications':'The Principal\'s office',()=>{ if(!schIn()) return; const p=SCHL.me.pr; if(p&&p.me){ schSend({a:'office'}); openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('prin'); return; } schSeatMenu(); },1.4);
+  if(M.prin) R.spot(M.prin,()=>SCHL.me&&SCHL.me.pr&&SCHL.me.pr.me?'Your desk · applications and class visits':'The Principal\'s office',()=>{ if(!schIn()) return; const p=SCHL.me.pr; const app=()=>{ closeMenu(); schSend({a:'office'}); openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('prin'); }; if(p&&p.me) return openMenu('PRINCIPAL\'S DESK','What will you do now?',[...prinRows(),{name:'📨 Applications',sub:SCHL.pr?`${SCHL.pr.list.length} waiting · ${naira(2e6)} for the first answer of the day`:'Say who can study',btn:'OPEN',act:app}]); schSeatMenu(); },1.4);
   R.spot(M.work_desk,()=>CBW.on?'Stand up':SCHL.me&&SCHL.me.certs.length?SCHL.me.worked?'Graduate work · done today':'Do today\'s graduate work':'Graduate work (needs a certificate)',()=>CBW.on?CBW.sent&&SCHL.q?schAsk(SCHL.q):cbWorkStop(true):schWork(),1.4); }
 const schWhere=(k,sc)=>sc==='vip'?'vip':schC(k).uni?'uni':sc==='gov'?'gov':'', schFits=(d,w)=>!w||(w==='uni'?!!d.uni:w==='vip'?d.kind==='vip':d.kind!=='vip'&&!d.uni), pct=v=>Math.round(v*100);
 // the rows of one school's courses: apply, wait, pay
@@ -14801,13 +14825,13 @@ function schRows(s){ const m=SCHL.me, rows=[], ap=m.ap; for(const c of m.list){ 
 function schReg(){ if(!schIn()) return; const s=SCHL.at&&SCHL.at.kind==='vip'?'vip':'gov'; openMenu('REGISTRAR',s==='vip'?'"Welcome to GehGeh School. Our certificate adds 50% to your pay."':'"Education no be scam. Our certificate adds 30% to your pay."',()=>{ const m=SCHL.me, rows=[];
   if(m.c){ const c=schC(m.c); rows.push({name:`${c.e} ${c.n}`,sub:`${m.n} of ${c.days} classes done · ${m.today?'come back tomorrow':'today\'s class is waiting at your seat'}`,btn:'OK',act:closeMenu}); }
   rows.push(...schRows(s).filter(r=>r.btn!=='NOW'));
-  if(!SCHL.at.uni) rows.unshift(tchIn()?{name:'📚 Staff room',sub:`Your class: ${TCH.J.title()}`,btn:'GO',act:()=>{ closeMenu(); enterStaff(SCHL.at); }}:{name:'📚 Become a teacher',sub:`A class of your own. ${naira(TCHX.CLASSES[0][1])} a day, up to ${naira(TCHX.CLASSES[13][1])}`,btn:'SEE',act:()=>{ closeMenu(); tchOpen(); }});
+  rows.unshift(...prinRows()); if(!SCHL.at.uni) rows.unshift(NNY.J.isOn()?{name:'🧹 Staff room',sub:`Your work: ${NNY.J.title()}`,btn:'GO',act:()=>{ closeMenu(); enterStaff(SCHL.at); }}:tchIn()?{name:'📚 Staff room',sub:`Your class: ${TCH.J.title()}`,btn:'GO',act:()=>{ closeMenu(); enterStaff(SCHL.at); }}:{name:'📚 Become a teacher',sub:`A class of your own. ${naira(TCHX.CLASSES[0][1])} a day, up to ${naira(TCHX.CLASSES[13][1])}`,btn:'SEE',act:()=>{ closeMenu(); tchOpen(); }});
   if(m.c) rows.push({name:'Leave this course',sub:'The fee does not come back',btn:'LEAVE',act:()=>openMenu('LEAVE THE COURSE?','You lose the classes you did and the fee',[{name:'No, I will finish',btn:'STAY',act:()=>schReg()},{name:'Yes, leave',btn:'LEAVE',act:()=>{ schSend({a:'quit'}); closeMenu(); }}])});
   return rows; }); }
 // the principal's seat: one week, for a player with two certificates
-const schSeat=()=>{ const m=SCHL.me, p=m.pr||{}; return p.n?{name:`👩🏾‍🏫 ${p.n}`,sub:p.me?`You are the Principal until ${new Date(p.end).toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'short'})}`:`The Principal${p.on?' · online now':' · away, the school board answers'}`,btn:p.me?'LEAVE':'',act:()=>openMenu('LEAVE THE SEAT?','Another graduate can take it at once',[{name:'No, I stay',btn:'STAY',act:closeMenu},{name:'Yes, I leave the seat',btn:'LEAVE',act:()=>{ schSend({a:'unseat'}); closeMenu(); }}])}:{name:'The Principal\'s seat is open',sub:m.certs.length>=p.need?'You run both schools for a week and answer every application':`You need ${p.need} certificates. You have ${m.certs.length}.`,btn:'TAKE IT',off:m.certs.length<p.need,act:()=>schSend({a:'seat'})}; };
-function schSeatMenu(){ openMenu('THE PRINCIPAL','The Principal accepts the students of both schools',()=>[{...schSeat(),btn:schSeat().btn||'OK',act:schSeat().btn?schSeat().act:closeMenu}]); }
-function prinApp(){ const m=SCHL.me, P=SCHL.pr; if(!m||!m.pr||!m.pr.me) return null; if(!P) return {wait:1}; return {end:m.pr.end,day:P.day,why:P.why,pay:naira(P.day.pay),list:P.list.map(a=>{ const c=schC(a.k); return {u:a.u,n:a.n,what:`${c.e} ${c.n}`,where:a.s==='vip'?`${VIP_NAME} · fee ${naira(c.vip)}`:`Government school · fee ${naira(c.fee)}`,more:`${a.certs?a.certs+' certificate'+(a.certs>1?'s':''):'No certificate yet'}${a.no?` · refused ${a.no} time${a.no>1?'s':''}`:''}`,last:a.no>=2}; }),say:(u,ok,why)=>schSend({a:'say',u,ok:ok?1:0,why})}; }
+const schSeat=()=>{ const m=SCHL.me, p=m.pr||{}; return p.n?{name:`👩🏾‍🏫 ${p.n}`,sub:p.me?`You are the Principal until ${new Date(p.end).toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'short'})}`:`The Principal${p.on?' · online now':' · away, the school board answers'}`,btn:p.me?'LEAVE':'',act:()=>openMenu('LEAVE THE SEAT?','Another graduate can take it at once',[{name:'No, I stay',btn:'STAY',act:closeMenu},{name:'Yes, I leave the seat',btn:'LEAVE',act:()=>{ schSend({a:'unseat'}); closeMenu(); }}])}:{name:'🏫 The Principal\'s seat is open',sub:p.can?`You run both schools for a week. Visit classes: up to ${naira(4e7)} a day`:`You need ${p.need} certificates (you have ${m.certs.length}), or teach Primary 4 and above`,btn:'TAKE IT',off:!p.can,act:()=>schSend({a:'seat'})}; };
+function schSeatMenu(){ openMenu('THE PRINCIPAL','Answers the students, visits the classes, sends the nannies',()=>[{...schSeat(),btn:schSeat().btn||'OK',act:schSeat().btn?schSeat().act:closeMenu}]); }
+function prinApp(){ const m=SCHL.me, P=SCHL.pr; if(!m||!m.pr||!m.pr.me) return null; if(!P) return {wait:1}; return {end:m.pr.end,insp:m.pr.insp||0,of:m.pr.of||2,ipay:naira(m.pr.ipay||0),go:prinVisit,day:P.day,why:P.why,pay:naira(P.day.pay),list:P.list.map(a=>{ const c=schC(a.k); return {u:a.u,n:a.n,what:`${c.e} ${c.n}`,where:a.s==='vip'?`${VIP_NAME} · fee ${naira(c.vip)}`:`Government school · fee ${naira(c.fee)}`,more:`${a.certs?a.certs+' certificate'+(a.certs>1?'s':''):'No certificate yet'}${a.no?` · refused ${a.no} time${a.no>1?'s':''}`:''}`,last:a.no>=2}; }),say:(u,ok,why)=>schSend({a:'say',u,ok:ok?1:0,why})}; }
 function schWork(){ if(!schIn()) return; const m=SCHL.me; if(!m.certs.length) return toast('You need a certificate for this work. The registrar can help you.',3); if(m.worked) return toast('You have worked today. Come back tomorrow.',2.6);
   openMenu('GRADUATE WORK','One day of work a day: decide three small cases',m.certs.map(c=>({name:`${schC(c.id).e} ${c.title}`,sub:`Pays up to ${naira(c.pay)} · ${c.n} day${c.n===1?'':'s'} worked${c.next?` · promotion at ${c.next}`:' · the top'}`,btn:'WORK',act:()=>{ closeMenu(); schSend({a:'work',k:c.id}); }}))); }
 function schGo(w){ if(w===1) w='uni'; const L=SCHL.doors.filter(d=>schFits(d,w)&&(w!=='gov'||!CAMPUS.gov||d.kind==='gov')).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z)), d=L[0]; if(d) mapView.setDest(d.x,d.z,{name:d.name,x:d.x,z:d.z}); }
@@ -14816,6 +14840,7 @@ const eduHUD=()=>{ const n=document.getElementById('rkn'); if(n) n.classList.tog
 function schOn(m){
   if(m.t==='schnew'){ if(!ON||m.n!==ON.myName) toast(`🎓 ${m.n} don graduate in ${m.c}! Lagos, clap for them.`,5); return; }
   if(m.t==='schme'){ SCHL.me=m.m; eduHUD(); if(m.m.pr&&m.m.pr.me&&!SCHL.pr) schSend({a:'office'}); if(!(m.m.pr&&m.m.pr.me)) SCHL.pr=null; if(PH) PH.event('school'); if(MENU.open&&MENU.title==='REGISTRAR') menuUI(); if(isSch(ROOM)&&mode==='interior') schSigns(ROOM); return; }
+  if(m.t.startsWith('schinsp')||m.t==='err'&&NNY.J.V.on) return NNY.J.on(m);
   if(m.t==='schpr'){ SCHL.pr=m; if(PH) PH.event('prin',m.list.length); return; }
   if(m.t==='schnewap'){ toast(`📨 ${m.n} wants to study ${schC(m.k).n}${m.s==='vip'?' at '+VIP_NAME:''}. Open the Principal app.`,4.5); return; }
   if(m.t==='schprin'){ if(!ON||m.n!==ON.myName) toast(`🏫 ${m.n} is the new Principal of the two schools.`,4.5); return; }
@@ -14931,7 +14956,7 @@ function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode===
   if(inn&&!ph) return {...B,t:'Your work is outside',quiet:true,calm:true};
   const by=J.id==='resto'?S.save&&noShift()&&CASH.n<S.save?'delivery':'':S.ev==='ride'?'fare':S.ev||(S.save?{okada:'fare'}[J.id]||'delivery':J.id==='okada'?'fare':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
   let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
-  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',bouncer:'to the gate of your club',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
+  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',nanny:'to the school',bouncer:'to the gate of your club',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
   const o={...B,...L}; if(!o.m&&B.m0) o.m=B.m0; if(ph&&!o.btn) o.btn='SHOW ME'; return o; }
 // a tap on the card, or the big button in My Job: do it, or show it
 function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act(); else { const S=stepOf(), h=S&&stepPlace(S); if(h&&mode!=='interior'&&!mapView.dest) mapView.setDest(h.x,h.z,{name:h.name||S.t,x:h.x,z:h.z,work:true}); }
@@ -14944,11 +14969,12 @@ function dayTexts(){ if(realDay(LIFE.job)||PJ(LIFE.job)) return; const J=myJob()
 function hustleTick(dt){ if(!started||!LIFE) return; if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.duty+=dt; if(JOB_MOVED&&PH&&!HUS.open){ const w=JOB_MOVED; JOB_MOVED=''; PH.event('sms',{id:'hustle',n:'Your hustle',c:'#b8860b',e:w==='water'?'🍲':'🏍️',x:w==='water'?'Pure water is no longer a work. You are a restaurant owner now, and you keep your points: serve food, save, buy your own place. You can still sell the sachets you have.':'Dispatch and okada are one work now. You are a rider: carry people or packages, both count. Your points are joined.'}); } if(ownBiz()){ HUS.biz+=dt; HUS.bp=(HUS.bp||0)+dt; if(HUS.bp>=60){ HUS.bp=0; jobPoint('boss',1); } }
   if(LIFE.job==='resto'&&(HUS.ft=(HUS.ft||0)+dt)>=1){ const s=HUS.ft; HUS.ft=0; if(LIFE.resto||foodMine().some(b=>b.pub.open)){ HUS.fd=(HUS.fd||0)+s; HUS.fp=(HUS.fp||0)+s; if(HUS.fp>=60){ HUS.fp=0; jobPoint('resto',1); } } }
   if(POLICE&&POLICE.duty&&POLICE.duty()) HUS.dd=(HUS.dd||0)+dt; if(ownBiz()) HUS.bd=(HUS.bd||0)+dt;
-  if((HUS.t-=dt)>0) return; HUS.t=.5; if(TCH.in&&!(mode==='interior'&&ROOM.name==='int_class')){ TCH.in=false; TCH.J.leave(); } hustleCheck(); ogaTick(); dayTexts(); }
+  if((HUS.t-=dt)>0) return; HUS.t=.5; if(TCH.in&&!busy&&!(mode==='interior'&&ROOM.name==='int_class')){ TCH.in=false; TCH.J.leave(); } hustleCheck(); ogaTick(); dayTexts(); }
 // ---- choosing: the cards, then the story
 // what each hustle pays, what you need and how hard it is (the numbers are the game's own: fares, sachets, the park's ticket, the police reward)
 const HUS_INFO={
   banker:{pay:'₦400,000 a day, up to ₦5 billion a day',need:'Nothing. Your desk is free · play online',hard:2,tag:'NEW · 23 POSTS TO CLIMB'},
+  nanny:{pay:'₦300,000 a day, up to ₦8,000,000 a day',need:'Nothing. Everybody can start · play online',hard:1,tag:'NEW · HELP THE TEACHERS'},
   hotel:{pay:'₦300,000 a day, up to ₦9,000,000 a day',need:'Nothing. Apply and start · play online',hard:1,tag:'NEW · 10 POSTS TO CLIMB'},
   bouncer:{pay:'₦300,000 a night, up to ₦1,400,000 a night',need:'Nothing. Only at night · play online',hard:1,tag:'NEW · NIGHT WORK'},
   teacher:{pay:'₦300,000 a day, up to ₦30 million a day',need:'Good clothes, from ₦90,000 · play online',hard:2,tag:'NEW · 14 CLASSES TO CLIMB'},
@@ -15004,7 +15030,7 @@ function startFresh(J){ if(LIFE.sp!=null){ LIFE_SYNC.intro=1; return; }   // (a 
     fadeSwap(()=>{ player.x=p.x; player.z=p.z; player.y=groundY(p.x,p.z); player.yaw=p.ry||0; camState.yaw=player.yaw; rig.root.position.set(player.x,player.y,player.z); }); }
   LIFE_SYNC.intro=1; }
 // My Job on your phone: what to do now with one big button, how the work goes in three pictures, your tasks, your rank
-const JOB_STEPS={teacher:[['door','Dress well, go to any school'],['person','Teach and help 20 pupils'],['cash','Get paid after every lesson']],banker:[['phone','Pick a bank in Bank Job'],['door','Sit at your own desk'],['cash','Get paid for every shift']],hotel:[['phone','Apply in Hotel Job'],['door','Work at the hotel'],['cash','Get paid and move up']],bouncer:[['phone','Ask a club in Security Job'],['shield','Stand at the gate at night'],['cash','Get paid for every hour']],okada:[['key','Ride your okada'],['person','Carry people who wave, or packages'],['cash','Drop them and get paid']],
+const JOB_STEPS={teacher:[['door','Dress well, go to any school'],['person','Teach and help 20 pupils'],['cash','Get paid after every lesson']],banker:[['phone','Pick a bank in Bank Job'],['door','Sit at your own desk'],['cash','Get paid for every shift']],nanny:[['door','Go to any school'],['person','Clean 3 classes, help the children'],['cash','Get paid after every class']],hotel:[['phone','Apply in Hotel Job'],['door','Work at the hotel'],['cash','Get paid and move up']],bouncer:[['phone','Ask a club in Security Job'],['shield','Stand at the gate at night'],['cash','Get paid for every hour']],okada:[['key','Ride your okada'],['person','Carry people who wave, or packages'],['cash','Drop them and get paid']],
   resto:[['person','Serve food for a wage'],['door','Buy your own small place'],['cash','Grow it and hire workers']],farmer:[['leaf','Plant seeds'],['drop','Water them'],['cash','Harvest and sell']],
   agbero:[['bus','Join the park union'],['walk','Stop the danfos'],['cash','Collect the ticket money']],police:[['shield','Join at a police desk'],['walk','Patrol the streets'],['cash','Arrest wanted people']],
   boss:[['cash','Save your money'],['door','Buy a buka or a shop'],['person','Customers pay you']],seller:[['bag','Buy the side bag'],['leaf','Take from a farmer'],['cash','Deliver to clients']]};
@@ -15743,10 +15769,10 @@ function tidyMenu(){ const k=TIDY.key(), n=TIDY.left(); openMenu('CLEANING',`Thi
 const TIDY=createTidy({ THREE, body:createFarmBody, player, life:()=>LIFE, save:now=>lifeSave(now), say:(t,s)=>toast(t,s), lerpA, busy:()=>busy, input:inputVec, beep:()=>phoneBeep(1250,.05,.1),
   quiet:()=>{ if(PHONE.open) closePhone(); crOff(); }, stand:(dt,v)=>{ player.y=0; rig.root.position.set(player.x,0,player.z); rig.root.rotation.y=player.yaw; if(hero) heroAnim(dt,v); },
   hero:()=>{ if(tidyMe.o!==hero.cObj){ tidyMe.o=hero.cObj; tidyMe.D=homeInfo(); } return {obj:hero.cObj,D:tidyMe.D,rest:hero.rest,yaw:player.yaw,y:0}; },
-  hold:()=>SERV.hold(), spot:(m,s,n)=>m==='hotel'?HTL.J.spot(n):SERV.spot(m,s,n),
+  hold:()=>SERV.hold(), spot:(m,s,n)=>m==='hotel'?HTL.J.spot(n):m==='nanny'?NNY.J.spot(n):m==='class'?ownClean(s,n):SERV.spot(m,s,n),
   done:(k,did)=>{ FIGHT.hp=Math.min(100,FIGHT.hp+15); if(did>=3) credAdd('fresh',20,false); const rent=/^(face|let:)/.test(k)&&!letMine(k.slice(4)); if(did>=3&&rent) addCash(5000,undefined,'Cleaned the house'); toast(rent&&did>=3?'This place dey shine! The landlord happy, he dash you ₦5,000.':'Everywhere dey shine! Fresh air, clear mind.',4); },
   // where you are: your own house, a house you clean for the game's employer, or for another player
-  where:()=>{ if(mode!=='interior'||!ROOM||!hero||!ROOM.scene||!ROOM.free||HOMEX&&HOMEX.active()||homeKey()==='resto') return null; const hw=hotelDirt(); if(hw) return hw; const v=ROOM.visit;
+  where:()=>{ if(mode!=='interior'||!ROOM||!hero||!ROOM.scene||!ROOM.free||HOMEX&&HOMEX.active()||homeKey()==='resto') return null; const hw=hotelDirt()||classDirt(); if(hw) return hw; const v=ROOM.visit;
     if(!v) return homeHere()?{key:tidyKey(),R:ROOM,mode:'mine'}:null; const j=SERV.jobAt(tidyKey()); if(j&&j.em===v) return {key:tidyKey(),R:ROOM,mode:'job',n:j.left};
     const D=SERV.S.deal, q=SERV.S.spots; return D&&q&&D.u===v&&roomKey()===q.r?{key:tidyKey(),R:ROOM,mode:'deal',list:q.l}:null; },
   person:(R,who,at)=>{ const ids=townCasts().filter(k=>PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===!!who.f&&PEOPLE.casts[k].clips.walk), id=ids.find(k=>(PEOPLE.casts[k].who||k)==='p_'+who.img)||ids[who.n.length%Math.max(1,ids.length)]; if(!id) return null; const C=PEOPLE.casts[id], f=cbnPerson(R.scene,id,{x:0,z:0,yaw:0},C.clips.idle_1||C.clips[C.idle0],null,['tee_jeans','jeans','polo']); if(!f) return null;
@@ -16285,7 +16311,7 @@ function crowdTick(dt){ if((CRWD.t-=dt)>0||mode!=='interior'||!ON||!ON.signedIn)
   else { let n=keep-on; for(const f of G) if(n>0&&f.away&&!seen(f)){ f.away=false; f.root.visible=true; n--; } } }
 const guestOf=(f,k)=>{ if(f) f.mk=k; if(f&&isGuest(k)) f.guest=true; return f; };
 function seatTaken(m){ if(!ON||!ON.signedIn||!ON.someoneAt(m.x,m.z,.45)) return false; toast('Somebody dey sit there already.',2); return true; }
-function roomKey(){ try{ if(ROOM.name==='int_church') return 'Church@0,0'; if(ROOM.name==='int_queen') return 'Lagos Queen@0,0'; if(ROOM.name==='int_queen_in') return 'Grand Salon@0,0'; if(ROOM.name==='int_mosque') return 'Mosque@0,0'; if(isBk(ROOM)&&BKJ.at) return `${ROOM.name}@${BKJ.at.i},${BKJ.f}`; if(ROOM.name==='int_cbn_office') return `int_cbn_office@${CBK.b},0`; if(ROOM.name==='int_class') return 'int_class@'+(ON&&ON.myName||'me');   /* your own class: nobody else is in it */ if(ROOM.name==='int_cbn_gov') return 'int_cbn_gov@0,0';   /* one hall for all of Lagos */ if(/^int_jet_/.test(ROOM.name||'')) return ROOM.name+'@'+(ON&&ON.myName||'me'); const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
+function roomKey(){ try{ if(ROOM.name==='int_church') return 'Church@0,0'; if(ROOM.name==='int_queen') return 'Lagos Queen@0,0'; if(ROOM.name==='int_queen_in') return 'Grand Salon@0,0'; if(ROOM.name==='int_mosque') return 'Mosque@0,0'; if(isBk(ROOM)&&BKJ.at) return `${ROOM.name}@${BKJ.at.i},${BKJ.f}`; if(ROOM.name==='int_cbn_office') return `int_cbn_office@${CBK.b},0`; if(ROOM.name==='int_staff'&&TCH.at) return `School staff room@${Math.round(TCH.at.x)},${Math.round(TCH.at.z)}`; if(ROOM.name==='int_class') return 'int_class@'+(ON&&ON.myName||'me');   /* your own class: nobody else is in it */ if(ROOM.name==='int_cbn_gov') return 'int_cbn_gov@0,0';   /* one hall for all of Lagos */ if(/^int_jet_/.test(ROOM.name||'')) return ROOM.name+'@'+(ON&&ON.myName||'me'); const hk=homeKey(1); if(hk) return hk+'@'+(ROOM.visit||(ON&&ON.myName)||'me');
   const o=ROOM.out&&ROOM.out(), n=String(ROOM.name||''), l=String(ROOM.label||n||'room'); let h=7; for(const c of n+'|'+l) h=(h*31+c.charCodeAt(0))>>>0;
   return l.replace(/[^A-Za-z0-9_ .:'-]/g,'').replace(/ +/g,' ').slice(0,26)+'_'+h.toString(36).slice(-4)+'@'+(o?Math.round(o.x)+','+Math.round(o.z):'0,0'); }catch(e){ return 'room@0,0'; } }
 // ---- visiting: when a friend is home in their own house, their door opens for you; when they go out, you go out too
