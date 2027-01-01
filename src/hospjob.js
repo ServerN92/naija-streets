@@ -54,7 +54,7 @@ export function createHospJob(A) {
 
   // ---------------------------------------------------------------- a shift
   const step = () => W.on && !W.sent && W.L[W.i] ? W.L[W.i][W.s] : null;
-  function begin(m) { const L = MAKE[m.k](A.beds()); Object.assign(W, { on: true, k: m.k, n: m.n, L, i: 0, s: 0, of: L.length, ok: 0, bad: 0, q: null, carry: '', sent: false, sentT: 0, out: 0, guest: null }); A.toast(`Shift ${m.n} of ${PER_DAY}: ${WORKS[m.k]}.`, 4); A.changed(); }
+  function begin(m) { const L = MAKE[m.k](A.beds()); Object.assign(W, { on: true, k: m.k, n: m.n, L, i: 0, s: 0, of: L.length, ok: 0, bad: 0, q: null, carry: '', sent: false, sentT: 0, lost: 0, dead: 0, out: 0, guest: null }); A.toast(`Shift ${m.n} of ${PER_DAY}: ${WORKS[m.k]}.`, 4); A.changed(); }
   function bye() { if (W.guest) { W.guest.away = 1; W.guest = null; } }
   function stop(say) { if (!W.on) return; if (W.q) A.closeMenu(); W.on = false; W.q = null; W.carry = ''; bye(); if (say) A.toast(say, 4); A.changed(); }
   function done(good) { const q = step(); W.q = null; if (!good) W.bad = 1; W.carry = q.carry ? 'tray' : ''; bye(); if (++W.s < W.L[W.i].length) return; if (!W.bad) W.ok++; W.bad = 0; W.s = 0; W.carry = ''; if (++W.i >= W.of) { W.sent = true; A.send({ a: 'end', ok: W.ok, of: W.of }); } }
@@ -66,8 +66,9 @@ export function createHospJob(A) {
     if (!atWork()) return null; if (k === 'board') return W.on ? null : { label: left() > 0 ? `Start work · shift ${PER_DAY - left() + 1} of ${PER_DAY}` : 'Your work is done for today', act: () => left() > 0 ? A.send({ a: 'start' }) : A.toast('You have worked your four shifts today. Come back tomorrow.', 3) };
     const q = step(); if (!q || q.to !== k) return null; if (q.who) return W.guest && W.guest.here ? { label: 'Talk to the patient', act: ask } : { label: 'A patient is coming…', act: () => A.toast('Wait here. A patient is coming.', 2) }; return { label: q.label, act: ask }; }
   function tick(dt) {
-    if (!W.on) return; if (!atWork()) { if ((W.out += dt) > 2) { A.send({ a: 'stop' }); stop('You left the hospital. This shift is not paid.'); } return; } W.out = 0;
-    if (W.sent && (W.sentT += dt) > 90) return stop('The line is bad. Your shift was not saved.'); const q = step(); if (q && q.who && !W.guest) W.guest = A.caller(q.who); }
+    if (!W.on) return; if (!atWork()) { if ((W.out += dt) > 2) { A.send({ a: 'stop' }); stop(mine() < 0 ? 'You changed your work. This shift is not paid.' : 'You left the hospital. This shift is not paid.'); } return; } W.out = 0;
+    if (W.sent) { if (!A.signed()) { W.lost = 4; W.sentT = 0; if ((W.dead = (W.dead || 0) + dt) > 600) return stop('The line is bad. Your shift was not saved.'); } else if (W.lost > 0 && (W.lost -= dt) <= 0) A.send({ a: 'end', ok: W.ok, of: W.of }); if ((W.sentT += dt) > 90) return stop('The line is bad. Your shift was not saved.'); }   // (the line fell at the very end: it is sent again when the line is back)
+     const q = step(); if (q && q.who && !W.guest) W.guest = A.caller(q.who); }
 
   // the trail on the floor and the words over it. undefined = not in a hospital
   function guide() { if (!A.cur()) return undefined; if (!atWork()) return S.me && !S.me.on ? { to: 'board_go', txt: 'STAFF BOARD · WORK HERE' } : null; if (!W.on) return left() > 0 ? { to: 'board_go', txt: 'STAFF BOARD · START WORK' } : null; const q = step(); return q ? { to: q.to, txt: WHERE[q.to] || `${Bed(q.to).toUpperCase()} · ${ward(q.to).toUpperCase()}` } : null; }
