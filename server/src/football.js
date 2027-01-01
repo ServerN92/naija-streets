@@ -26,7 +26,7 @@ export const FOOTBALL = {
   // to move up: all of it, counted from the day you came into the team. rating: the mean of the last ten matches;
   // goals: goals and assists together, or `great` instead, the rating of somebody who plays very well without scoring
   up: [{ matches: 12, wins: 6, train: 16, skill: 45, rating: 7, goals: 8, great: 7.3 }, { matches: 30, wins: 14, train: 32, skill: 70, rating: 7.2, goals: 20, great: 7.5 }],
-  start: 30, perDay: 4, drills: 2, trainMs: 60e3, trainOpen: 20 * MIN, near: 80, gain: 1.5, low: .5,
+  start: 30, perDay: 4, drills: 2, trainMs: 60e3, trainOpen: 20 * MIN, near: 150, gain: 1.5, low: .5,
   rest: 3, slip: .5, most: 10,       // after three days without training both skills slip by half a point a day, ten points at most
   size: 7, first: 5 * MIN, every: 10 * MIN, stay: .6, busy: .3, live: 60,   // paid: on the pitch for 60% of the match, and moving for 30% of that
 };
