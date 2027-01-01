@@ -14398,9 +14398,9 @@ function updateRoadblocks(dt){ if(!CPB.ready) return; if(!CPB.card) CPB.card=cpC
     if(r.srch){ rbSearchTick(r,dt); if(r.srch) CPB.near={t:r.srch.v?'They are searching your motor':'They are searching you',s:'Stay calm, it is quick',k:r.srch.t/r.srch.T,pr:9}; continue; }
     if(mode==='drive'&&drive.v&&!drive.ride&&drive.v.type!=='skate'&&!CPB.run) rbDrive(r,dt); else { r.side=0; r.hold=0; if(mode!=='walk'||!r.stop) if(r.off&&!MENU.open) rbBack(r); }
     // a gun in your hand in front of them: one warning, then they come
-    if(mode==='walk'&&d<17&&ARMS.cur==='ak'&&!rbOpen(r)){ if(T0-(r.warnT||-99)>25){ r.warnT=T0; for(const q of r.guards){ q.act='hail'; q.actT=3; q.eye=null; } toast('Police: "Drop that gun! Put am away now now!"',3); } else if(T0-r.warnT>4){ rbAlarm(r); toast('Police: "Weapon! Take cover! Fire!"',2.4); continue; } }
+    if(mode==='walk'&&d<17&&ARMS.cur==='ak'&&!rbOpen(r)&&!(guardAtCheck(r)&&GRD.J.W.on)){ if(T0-(r.warnT||-99)>25){ r.warnT=T0; for(const q of r.guards){ q.act='hail'; q.actT=3; q.eye=null; } toast('Police: "Drop that gun! Put am away now now!"',3); } else if(T0-r.warnT>4){ rbAlarm(r); toast('Police: "Weapon! Take cover! Fire!"',2.4); continue; } }
     // on foot: sometimes they stop you as you pass
-    if(mode==='walk'&&d<5&&!rbOpen(r)&&!r.stop&&T0-CPB.foot>90){ CPB.foot=T0; if(MR()<(ENV.hour>=21||ENV.hour<5.5?.85:.45)){ r.stop=true; r.stopT=T0; toast('Police: "You! Come here. Wetin dey your bag?"',2.4); } }
+    if(mode==='walk'&&d<5&&!rbOpen(r)&&!r.stop&&T0-CPB.foot>90&&!guardAtCheck(r)){ CPB.foot=T0; if(MR()<(ENV.hour>=21||ENV.hour<5.5?.85:.45)){ r.stop=true; r.stopT=T0; toast('Police: "You! Come here. Wetin dey your bag?"',2.4); } }
     if(r.stop&&(d>9||T0-r.stopT>25)){ if(d>9&&T0-r.stopT<25&&mode==='walk'){ addHeat(.2); toast('Police: "You dey run? Come back here!"',2); } r.stop=false; } }
   cpRunTick(dt); { const n=CPB.near; CPB.near=null; if(!CPB.run) if(n&&!MENU.open&&!busy) CPB.card.show(n); else CPB.card.hide(); }
   mechTick(dt);
@@ -14638,6 +14638,8 @@ const parkedAt=(x,z)=>vehicles.some(v=>{ const dx=x-v.x, dz=z-v.z; if(v.ai||Math
 function guardSpot(c){ const P=GDX.PLACES[c], a=P&&guardAnchor(P[0]), old=GRD.at[c]; if(!a) return null; if(old&&(GRD.J.W.on||!resolveCircle({x:old.x,z:old.z},.4))) return old;
   for(const view of [1,0]) /* first a place with open ground in front of you */ for(let r=3.6;r<14;r+=.8) for(let i=0;i<16;i++){ const w=a.ry+(i%2?-1:1)*Math.ceil(i/2)*Math.PI/8, x=a.x+Math.sin(w)*r, z=a.z+Math.cos(w)*r; if(!onLand(x,z,.6)||resolveCircle({x,z},.5)||roadAt(x,z,.4)||DOORS.some(d=>d!==GRD.door&&Math.hypot(d.x-x,d.z-z)<3.6)||parkedAt(x,z)||view&&[1.2,2.4,3.6,4.8,6].some(k=>{ const q={x:x+Math.sin(w)*k,z:z+Math.cos(w)*k}; return parkedAt(q.x,q.z)||resolveCircle(q,.4); })) continue; return GRD.at[c]={x,z,ry:w}; }
   return GRD.at[c]={x:a.x,z:a.z,ry:a.ry}; }
+// a security officer deployed to the checkpoint: the police there know him, they do not search him or fear the company's gun
+const guardAtCheck=r=>{ const J=GRD.J; return !!(J&&J.me&&J.me.on&&J.me.c>=0&&GDX.PLACES[J.me.c][0]==='check'&&r===CPB.list[0]); };
 const guardPost=()=>GRD.J.me&&GRD.J.me.on?guardSpot(GRD.J.me.c):null, guardNearest=()=>{ const f=jobPos(); let b=0, bd=1e18; GDX.PLACES.forEach((P,c)=>{ const a=guardAnchor(P[0]), d=a?Math.hypot(a.x-f.x,a.z-f.z):1e18; if(d<bd){ bd=d; b=c; } }); return b; };
 // somebody near you is being taken or robbed: a guard may leave the post to help
 const guardDanger=()=>{ const f=jobPos(), n=q=>!!q&&Math.hypot(q.x-f.x,q.z-f.z)<150; return n(ROB.ev)||n(KID.ev&&(KID.ev.vic||KID.ev.v))||n(STR.ev&&STR.ev.V)||BC.st!=='off'&&(n(BC.vic)||BC.tr.some(T=>n(T.v))); };
