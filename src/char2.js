@@ -3,6 +3,7 @@
 // Any Mixamo move (the game's moves.glb, the new moves2.glb, the hero's clips) is fitted onto it here: every bone is turned
 // so it points where the Mixamo bone points (our A-pose first lined up with Mixamo's T-pose), keeping its twist.
 import * as THREE from 'three';
+import { makeCoat, coatSkeleton } from './coat.js';
 
 export const bname = n => n.replace(/^.*mixamorig\d*:?/, '');
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
@@ -168,7 +169,7 @@ UNI.store = { ...UNI.staff, cloth: 0x1f4d3a, parts: { ...UNI.staff.parts, pshirt
 UNI.storesuit = { ...UNI.desk, cloth: 0x1f4d3a, parts: { ...UNI.desk.parts, jacket: 0x1f4d3a, blazer: 0x1f4d3a, lapels: 0x183e2f, flapL: 0x183e2f, flapR: 0x183e2f, pencil: 0x1f4d3a, tie: 0xb5623a }, word: ['NAIJA HOME', 'STAFF'] };
 const NG = 0x2f8580, ND = 0x24686a, DW = 0xeef1ef;   // the hospital: green for the nurses, a white coat for the doctors
 UNI.nurse = { cloth: NG, parts: { pshirt: NG, pcollar: ND, collar: ND, placket: ND, btn: DW, ptrousers: ND, pskirt: ND, pbelt: ND, buckle: ND, belt: ND }, hide: /~(beret|flash|star|tagp)/, tag: 'pshirt', at: [.43, .085], word: ['NURSE', 'HOSPITAL'], plate: 'white' };
-UNI.doctor = { cloth: DW, parts: { jacket: DW, blazer: DW, lapels: 0xdfe5e3, flapL: 0xdfe5e3, flapR: 0xdfe5e3, tie: 0x1d4f91, btn: 0xb9c2c0, button: 0xb9c2c0, trousers: 0x26414f, pencil: 0x26414f, blouse: 0xcfe2e4 }, tag: /jacket|blazer/, at: [.395, .085], atM: [.385, .152], word: ['DOCTOR', 'HOSPITAL'], plate: 'white' };
+UNI.doctor = { cloth: DW, parts: { jacket: DW, blazer: DW, lapels: 0xdfe5e3, flapL: 0xdfe5e3, flapR: 0xdfe5e3, tie: 0x1d4f91, btn: 0xb9c2c0, button: 0xb9c2c0, trousers: 0x26414f, pencil: 0x26414f, blouse: 0xcfe2e4 }, tag: /jacket|blazer/, at: [.395, .085], atM: [.385, .152], word: ['DOCTOR', 'HOSPITAL'], plate: 'white', coat: 1 };   // (the long coat and the stethoscope: src/coat.js)
 const uniOf = (root, i) => { const o = root.userData.outfits && root.userData.outfits[+i]; return o && o.as ? o : null; };
 // the security officer: sand shirt, dark brown trousers, black belt (not the police's colours), and a plate with SECURITY
 UNI.guard = { cloth: 0x9a8050, parts: { pshirt: 0x9a8050, pcollar: 0x4a3a22, collar: 0x4a3a22, placket: 0x8f7849, btn: 0x2a2118, ptrousers: 0x33281b, pskirt: 0x33281b, pbelt: 0x111013, buckle: 0xb9bcc0, belt: 0x111013 }, hide: /~(beret|flash|star|tagp)/, tag: 'pshirt', at: [.43, .085], word: ['SECURITY', 'OFFICER'], plate: 'dark' };
@@ -176,7 +177,8 @@ UNI.guard = { cloth: 0x9a8050, parts: { pshirt: 0x9a8050, pcollar: 0x4a3a22, col
 UNI.bouncer = { ...UNI.desk, cloth: 0x17181c, parts: { ...UNI.desk.parts, jacket: 0x17181c, blazer: 0x17181c, lapels: 0x0e0f12, flapL: 0x0e0f12, flapR: 0x0e0f12, trousers: 0x131417, pencil: 0x131417 }, word: ['BOUNCER', 'CLUB STAFF'] };
 export const baseFit = (root, i) => { const o = uniOf(root, i); return o ? root.userData.outfits.findIndex(q => o.as.includes(q.id)) : +i; };
 const PLAIN = new WeakMap(), TINT = new Map(), partOf = o => { const m = /_o[0-9a-z]~([A-Za-z]\w*?)_\d+$/.exec((o.material && o.material.name) || ''); return m ? m[1] : ''; };
-function tinted(m, c) { const k = m.uuid + c; let q = TINT.get(k); if (q) return q; q = m.clone(); q.name = m.name; q.onBeforeCompile = m.onBeforeCompile; q.customProgramCacheKey = m.customProgramCacheKey; if (q.emissive && m.emissive.equals(m.color)) q.emissive.set(c); q.color.set(c); if (/trousers|skirt|pbelt|~belt|buckle/.test(q.name)) { q.polygonOffset = true; q.polygonOffsetFactor = -3; q.polygonOffsetUnits = /buckle/.test(q.name) ? -1800 : /belt/.test(q.name) ? -1200 : -600; }   // (the shirt tucked in does not peep out over the waist)
+function tinted(m, c, plain) { const k = m.uuid + c + (plain ? 'p' : ''); let q = TINT.get(k); if (q) return q; q = m.clone(); q.name = m.name; q.onBeforeCompile = m.onBeforeCompile; q.customProgramCacheKey = m.customProgramCacheKey; if (q.emissive && m.emissive.equals(m.color)) q.emissive.set(c); q.color.set(c); if (plain && /~tie/.test(q.name)) { q.polygonOffset = true; q.polygonOffsetFactor = -1; q.polygonOffsetUnits = -200; }   // (the tie lies on the shirt made for the open coat)
+  if (!plain && /trousers|skirt|pbelt|~belt|buckle/.test(q.name)) { q.polygonOffset = true; q.polygonOffsetFactor = -3; q.polygonOffsetUnits = /buckle/.test(q.name) ? -1800 : /belt/.test(q.name) ? -1200 : -600; }   // (the shirt tucked in does not peep out over the waist)
   TINT.set(k, q); if (WEAR.look) WEAR.look([q]); return q; }
 // the small plate on the chest: two lines, in gold, black (the guards) or white (the hospital)
 const TAGS = new Map(), PLATE = { gold: ['#d9b45a', '#5c4310', '#2a1a08'], dark: ['#15171a', '#e8c24a', '#f4efe2'], white: ['#ffffff', '#0f6b4f', '#16302a'] };
@@ -194,11 +196,12 @@ function tagOn(root, cloth, tag, pu, ps) {
   const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); q.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); q.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); q.setIndex([0, 1, 2, 0, 2, 3]); q.userData.worn = 1;
   const k = new THREE.SkinnedMesh(q, tag); k.name = 'unitag'; k.userData.worn = 1; k.position.copy(cloth.position); k.quaternion.copy(cloth.quaternion); k.scale.copy(cloth.scale); k.frustumCulled = false; k.receiveShadow = true; k.layers.mask = cloth.layers.mask; k.bindMode = cloth.bindMode; k.bind(S, cloth.bindMatrix); cloth.parent.add(k); k.updateMatrixWorld(true);
 }
-function uniformOff(root) { kitOff(root); const gone = []; root.traverse(o => { if (o.name === 'unitag') gone.push(o); else if (o.isMesh && PLAIN.has(o)) { o.material = PLAIN.get(o); PLAIN.delete(o); } }); for (const o of gone) { if (!o.geometry.userData.keep) o.geometry.dispose(); o.removeFromParent(); } }
+function uniformOff(root) { kitOff(root); coatOff(root); const gone = []; root.traverse(o => { if (o.name === 'unitag') gone.push(o); else if (o.isMesh && PLAIN.has(o)) { o.material = PLAIN.get(o); PLAIN.delete(o); } }); for (const o of gone) { if (!o.geometry.userData.keep) o.geometry.dispose(); o.removeFromParent(); } }
 function uniformOn(root, i) { const U = UNI[uniOf(root, i).uni], s = outfitChar(baseFit(root, i)); let cloth = null; if (!U) return;
   if (U.kit) return kitOn(root, i, U);   // (the football kit, at the end of this file)
   root.traverse(o => { if (U.hide && o.name.startsWith('o' + s + '~') && U.hide.test(o.name)) o.visible = false; if (U.hide && o.name.startsWith('hair~') && !o.userData.hairOff) o.visible = true;   // (no beret: the hair shows)
-    if (!o.isMesh || !(o.material && (o.material.name || '').includes('_o' + s + '~'))) return; const p = partOf(o), c = U.parts[p]; if (c !== undefined) { PLAIN.set(o, o.material); o.material = tinted(o.material.toneOf || o.material, c); } if (!cloth && o.isSkinnedMesh && (U.tag.test ? U.tag.test(p) : U.tag === p)) cloth = o; });
+    if (!o.isMesh || !(o.material && (o.material.name || '').includes('_o' + s + '~'))) return; const p = partOf(o), c = U.parts[p]; if (c !== undefined) { PLAIN.set(o, o.material); o.material = tinted(o.material.toneOf || o.material, c, U.coat); } if (!cloth && o.isSkinnedMesh && (U.tag.test ? U.tag.test(p) : U.tag === p)) cloth = o; });
+  if (U.coat && cloth && coatOn(root, cloth, s, U)) return;
   if (cloth) try { tagOn(root, cloth, tagMat(U.word, U.plate), ...(U.atM && partOf(cloth) === 'jacket' ? U.atM : U.at)); } catch (e) { console.warn('name tag', e); } }
 export function setOutfit(root, i) {
   uniformOff(root); if (uniOf(root, i)) { const b = baseFit(root, i); if (b >= 0 && outfitsIn(root).includes(outfitChar(b))) { const r = setOutfit(root, b); root.userData.wantFit = +i; root.userData.outfitChar = outfitChar(+i); root.userData.outfitAs = UNI[uniOf(root, i).uni].hide ? '-' : outfitChar(b); uniformOn(root, i); return r; } i = 0; } root.userData.outfitAs = null;
@@ -550,7 +553,7 @@ function sizeMeshes(root) { const J = root.userData.manJ, B = BUILDS[root.userDa
     if (F) { const k = Object.keys(F).find(k => F[k] === g) || 'all', W = want.userData.fits; o.geometry = (W && W[k]) || want; } else o.geometry = want; });
 }
 // one person (a copy) in a size; anything that is not in BUILDS is the body as it was made
-export function setSize(root, kind) { if (!root.userData.manJ) return false; manStance(root, kind); kitOff(root); sizeMeshes(root); kitAgain(root); return true; }
+export function setSize(root, kind) { if (!root.userData.manJ) return false; manStance(root, kind); kitOff(root); coatOff(root); sizeMeshes(root); kitAgain(root); return true; }
 export function manStance(root, kind) { const S = root.userData.manS, B = BUILDS[kind]; root.userData.build = B ? kind : null; if (!S) return;
   root.traverse(b => { const k = b.isBone && bname(b.name), s = k && S[k]; if (!s) return; const d = B ? B.out[/Arm/.test(k) ? 0 : 1] : 0; b.position.set(s[0][0] + s[1][0] * d, s[0][1] + s[1][1] * d, s[0][2] + s[1][2] * d); }); }
 
@@ -657,7 +660,28 @@ function kitOn(root, i, U) {
   if (shorts) { const g = kitOnce(shorts.geometry, 'shorts', () => shortsOf(shorts)), l = body && kitOnce(body.geometry, 'legs', () => legsOf(body)); if (g && l) { KITCUT.set(shorts, shorts.geometry); shorts.geometry = g; KITCUT.set(body, body.geometry); body.geometry = l; } }
   if (body) { const g = body.geometry.userData.shoeOf || body.geometry, q = kitOnce(g, 'socks', () => socksOf({ geometry: g, skeleton: body.skeleton, bindMatrix: body.bindMatrix })); if (q) kitAdd(body, q, sockMat(K.socks)); }
   const t = root.userData.shirtName; if (cloth && t) { const q = kitOnce(cloth.geometry, 'back', () => backOf(cloth)); if (q) kitAdd(cloth, q, nameMat(t, K.name)).renderOrder = 1; } }
-const kitIs = root => { const i = root.userData.wantFit, o = i >= 0 && uniOf(root, i); return o && o.uni === 'football' ? i : -1; };
+/* ================= the doctor's coat (src/coat.js) ================= */
+const COATGEO = new WeakMap(), COATMAT = {};   // jacket geometry -> its coat; freed when the last one who wears it takes it off
+function coatMat(k) { let m = COATMAT[k]; if (m) return m; m = COATMAT[k] = k === 'coat' ? new THREE.MeshStandardMaterial({ color: DW, roughness: .95, metalness: 0, vertexColors: true, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .5, metalness: .2, vertexColors: true });
+  m.emissive = m.color.clone(); if (k !== 'coat') m.emissive.set(0x222222); m.emissiveIntensity = 0; m.name = 'uniform_' + k; if (WEAR.look) WEAR.look([m]); return m; }
+function coatOn(root, jacket, s, U) { const g = jacket.geometry, own = {}, hid = []; let C = COATGEO.get(g);
+  root.traverse(o => { if (o.isSkinnedMesh && (o.material.name || '').includes('_o' + s + '~')) own[partOf(o)] = o; else if (o.isSkinnedMesh && o.geometry.userData.fits && !own.skin) own.skin = o; else if (o.isSkinnedMesh && /_head_/.test(o.material.name || '')) own.head = o; });
+  if (!C) { try { C = makeCoat({ jacket, inner: own.shirt || own.blouse, legs: [own.trousers || own.pencil].filter(Boolean), tie: own.tie, skin: own.skin && { geometry: own.skin.geometry.userData.fits.all, skeleton: own.skin.skeleton, bindMatrix: own.skin.bindMatrix }, frame: kitFrame, f: !!own.pencil }); } catch (e) { console.warn('coat', e); } if (!C) return false; C.n = 0; COATGEO.set(g, C); }
+  let host = jacket.parent; while (host !== root && /^o\w~/.test(host.name)) host = host.parent;   // (its own group is put out of sight)
+  const S = coatSkeleton(jacket, C), add = (geo, mat) => { const k = new THREE.SkinnedMesh(geo, mat); k.name = 'unitag'; k.userData.worn = 1; geo.userData.keep = 1; k.frustumCulled = false; k.castShadow = jacket.castShadow; k.receiveShadow = true; k.layers.mask = jacket.layers.mask; k.bind(S, new THREE.Matrix4()); host.add(k); k.updateMatrixWorld(true); return k; };
+  C.n++; add(C.coat, coatMat('coat')); add(C.steth, coatMat('steth')); if (C.shirt) { const q = own.shirt || own.blouse; add(C.shirt, coatShirt(q.material)); }
+  Object.defineProperty(root.userData, 'coat', { value: { C, S, g, hid }, enumerable: false, configurable: true, writable: true });
+  root.traverse(o => { if (o.visible && o.name.startsWith('o' + s + '~') && /~(jacket|blazer|lapels|flap[LR]?|btn|button)/.test(o.name)) { o.visible = false; hid.push(o); } });
+  if (!own.pencil) for (const b of [own.skin, own.head]) { const q = b && kitOnce(b.geometry, 'coat', () => coatSkin(b)); if (q) { KITCUT.set(b, b.geometry); b.geometry = q; } }
+  if (C.tag) add(C.tag, tagMat(U.word, U.plate)).castShadow = false;
+  return true; }
+// a man's skin under shirt and coat is left out: it came through beside his collar
+function coatSkin(o) { const F = kitFrame(o), g = o.geometry, X = g.index; if (!F || !X) return null; const P = g.attributes.position, v = new THREE.Vector3(), top = F.at(F.B.al).sub(F.hip).dot(F.up) * F.u + .05, in_ = i => { v.fromBufferAttribute(P, i).sub(F.hip); const y = v.dot(F.up) * F.u, x = Math.abs(v.dot(F.side) * F.u); return y > 0 && y < top + (x > .062 ? .08 : 0) && x < .22; }, L = [];
+  for (let t = 0; t < X.count; t += 3) { const a = X.getX(t), b = X.getX(t + 1), c = X.getX(t + 2); if (!(in_(a) && in_(b) && in_(c))) L.push(a, b, c); } const q = kitShare(g); kitIndex(q, L); q.userData.shoeOf = g; return q; }
+// the shirt's own cloth, without its picture of folds (the new piece has no places for it)
+function coatShirt(m) { const k = 'sh' + m.uuid; let q = KITMAT.get(k); if (!q) { q = new THREE.MeshStandardMaterial({ color: m.color, roughness: m.roughness, metalness: 0 }); q.emissive = m.color.clone(); q.emissiveIntensity = 0; q.name = 'uniform_shirt'; KITMAT.set(k, q); if (WEAR.look) WEAR.look([q]); } return q; }
+function coatOff(root) { const W = root.userData.coat; if (!W) return; root.userData.coat = null; for (const b of W.S.coat) b.removeFromParent(); for (const o of W.hid) o.visible = true; const gone = []; root.traverse(o => { if (o.skeleton === W.S) gone.push(o); }); for (const o of gone) o.removeFromParent(); W.S.dispose(); if (--W.C.n <= 0) { for (const k of ['coat', 'steth', 'shirt', 'tag']) if (W.C[k]) W.C[k].dispose(); COATGEO.delete(W.g); } }
+const kitIs = root => { const i = root.userData.wantFit, o = i >= 0 && uniOf(root, i); return o && (o.uni === 'football' || UNI[o.uni] && UNI[o.uni].coat) ? i : -1; };
 function kitAgain(root) { const i = kitIs(root); if (i < 0) return; uniformOff(root); uniformOn(root, i); }
 // the name on the back, and the kit's colours ({ shirt, trim, shorts, socks, name }; null: the player's own club). Works before or after the kit is put on
 export function setShirt(root, name, kit) { const d = root.userData, n = name || ''; if ((d.shirtName || '') === n && kit === undefined) return; d.shirtName = n; if (kit !== undefined) d.kit = kit; kitAgain(root); }
