@@ -171,21 +171,21 @@ export function createBusiness(api) {
     if (m.t === 'bz') {
       if (m.kinds) RK = m.kinds; else if (m.rules) RK.buka = m.rules;
       for (const p of m.s) { PUB[p.id] = p; if (!p.o) MINE[p.id] = null; const b = B[p.id]; if (!b) continue; b.pub = p; if (!p.o) b.mine = null; paint(b); people(b); }
-      if (api.menuOpen() && CUR) refresh();
+      again();
     } else if (m.t === 'bzlost') {   // taken back in the start over (once)
       const W = { buka: 'buka', mama: 'Mama Put', canteen: 'canteen', barber: 'barbing salon', pos: 'POS stand' }, l = [...new Set(m.k)].map(k => W[k] || k), s = l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
       api.toast(`Start over: your ${s} don go back on sale. Everybody dey start from zero. Hustle, then buy again!`, 7);
-    } else if (m.t === 'bzd') { MINE[m.b.id] = m.b; const b = B[m.b.id]; if (b) { b.mine = m.b; if (api.menuOpen() && CUR === b) refresh(); } }
+    } else if (m.t === 'bzd') { MINE[m.b.id] = m.b; const b = B[m.b.id]; if (b) { b.mine = m.b; if (CUR === b) again(); } }
     else if (m.t === 'bzorder') order(m);
     else if (m.t === 'bzdone') done(m);
     else if (m.t === 'bzate') { const kd = kindOf(m.id || 'buka'), D = RK[kd] && RK[kd].items[m.k]; if (D && api.ate && api.ate(kd, m.k, D.n)) return; api.heal(40); if (api.eat) api.eat(1); api.toast(`You chop ${D ? D.n.toLowerCase() : 'food'}. Body don set! +40 health`, 3); }
-    else if (m.t === 'mk') { MKT.l = m.l || []; if (api.menuOpen() && CUR) refresh(); }
+    else if (m.t === 'mk') { MKT.l = m.l || []; again(); }
     else if (m.t === 'mkmine') MKT.mine = m.l || [];
     else if (m.t === 'mkback') { const got = []; for (const [k, n] of m.items || []) { api.farmPut(k, n); got.push(`${n} ${k}`); } if (got.length) api.toast(`Back in your farm store from the market: ${got.join(', ')}.`, 3.5); }
     else if (m.t === 'mkerr') { if (m.n > 0 && m.crop) api.farmPut(m.crop, m.n); api.toast(m.m, 3); }
     else if (m.t === 'bzsent') api.toast(`Sent ${naira(m.n)} to ${m.to}${m.fee ? ` (fee ${naira(m.fee)})` : ''}.`, 3.5);
     else if (m.t === 'bzcut') { const D = RK.barber && RK.barber.items[m.k]; api.heal(10); api.toast(`Fresh ${D ? D.n.toLowerCase() : 'cut'}! You look clean. +10 health`, 3); if (api.hairCut) api.hairCut(m.k); }
-    else if ((m.t === 'err' || m.t === 'ok') && m.w === 'bz') { api.toast(m.m, 3); if (api.menuOpen() && CUR) setTimeout(refresh, 50); }
+    else if ((m.t === 'err' || m.t === 'ok') && m.w === 'bz') { api.toast(m.m, 3); setTimeout(again, 50); }
   }
   function signedOut() { if (WORK) stopWork(); for (const k in MINE) delete MINE[k]; for (const b of Object.values(B)) { b.mine = null; } }
 
@@ -220,7 +220,7 @@ export function createBusiness(api) {
   function order(m) {
     const b = B[m.id], R = b && RK[b.kind]; if (!R) return;
     if (!WORK) { if (api.menuOpen() && api.closeMenu) api.closeMenu(); const w = W(b, KINDS[b.kind].staff.x * (b.side || 1), KINDS[b.kind].staff.z); WORK = { b, el: document.createElement('section'), n: 0 }; WORK.el.id = 'bzW'; WORK.el.setAttribute('role', 'dialog'); WORK.el.setAttribute('aria-label', 'Your shift'); document.body.append(WORK.el); document.body.classList.add('bzwork'); people(b); api.work(true, w.x, w.z, b.ry); }
-    const X = WORK; clearTimeout(X.late); X.next = m; const wait = X.n ? 480 : 0; X.n++; clearTimeout(X.show); X.show = setTimeout(() => showOrder(m, R), wait); X.t0 = performance.now();
+    const X = WORK; clearTimeout(X.late); X.next = m; const wait = X.n ? 480 : 0; X.n++; clearTimeout(X.show); X.show = setTimeout(() => showOrder(m, R), wait); X.wait = 0; X.t0 = performance.now();
   }
   function showOrder(m, R) {
     const X = WORK; if (!X) return; const E = X.el, mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }; X.sent = false; E.textContent = '';
@@ -232,8 +232,9 @@ export function createBusiness(api) {
   }
   function give(k, q) {
     const X = WORK; if (!X || X.sent) return; X.sent = true; clearTimeout(X.late); const m = X.next, ok = k === m.k; for (const [i, e] of X.keys) if (e === q || i === m.k) e.classList.add(i === m.k ? 'ok' : 'no'); if (ok && api.served) api.served();
-    setTimeout(() => { if (WORK === X) api.send({ t: 'bz', a: 'serve', id: X.b.id, k }); }, Math.max(0, 960 - (performance.now() - X.t0)));
+    setTimeout(() => { if (WORK === X) { X.wait = performance.now(); api.send({ t: 'bz', a: 'serve', id: X.b.id, k }); } }, Math.max(0, 960 - (performance.now() - X.t0)));
   }
+  function lost() { api.send({ t: 'bz', a: 'off', id: WORK.b.id }); stopWork(); api.toast('The line is lost, so your shift ends here. The customers you served are paid. Start again when the line is back.', 5); }   // (the server closes the shift and pays when you go)
   function leave() { const X = WORK; if (!X) return; api.send({ t: 'bz', a: 'off', id: X.b.id }); stopWork(); }
   function stopWork() { const X = WORK; if (!X) return; WORK = null; clearTimeout(X.late); clearTimeout(X.show); X.el.remove(); document.body.classList.remove('bzwork'); people(X.b); api.work(false); }
   function done(m) {
@@ -242,8 +243,9 @@ export function createBusiness(api) {
   }
   document.addEventListener('keydown', e => { if (!WORK || !WORK.keys || e.repeat) return; const q = WORK.keys[+e.key - 1]; if (q) { e.preventDefault(); e.stopPropagation(); q[1].click(); } }, true);
 
-  const send = (a, o = {}) => api.send({ t: 'bz', a, id: CUR.id, ...o });
+  const send = (a, o = {}) => { if (!CUR) return false; const ok = api.send({ t: 'bz', a, id: CUR.id, ...o }); if (!ok) api.toast('The line is lost. Wait small and press again.', 2.6); return ok; };
   function refresh() { if (!CUR) return; const t = title(); api.openMenu(t[0], t[1], rows); }
+  function again() { if (!CUR || !api.menuIs(rows)) return; const t = title(); api.menuSame(t[0], t[1]); }   // news while this menu is open: no jump to the top
   const R0 = b => RK[b.kind];
   function title() {
     const b = CUR, P = b.pub || {}, KD = KINDS[b.kind];
@@ -269,7 +271,7 @@ export function createBusiness(api) {
       return [...first, { name: '👩🏾‍🍳 Work a shift here', sub: `Serve ${R.shift.n} customers · ${naira(Math.min(...w))} to ${naira(Math.max(...w))} a plate and tips · ${naira(R.bonus)} bonus once a day`, btn: 'WORK', off: !P.open, act() { send('shift'); } },
         { name: `Buy this ${KD.word}`, sub: 'The first player to buy it owns it. All the money is yours', btn: naira(R.price), off: cash < R.price, act() { VIEW = 'buy'; refresh(); } }, ...more];
     }
-    if (foodB(b) && !mineB(b)) { const S = api.myJob ? api.myJob() : ''; return [...(S === b.id ? [{ name: '👩🏾‍🍳 Start your shift', sub: `${P.o} hired you. Serve ${R.shift.n} customers`, btn: 'WORK', act() { send('shift'); } }] : []), ...first, ...more]; }
+    if (foodB(b) && !mineB(b)) { const S = api.myJob ? api.myJob() : ''; return [...(S === b.id ? [{ name: '👩🏾‍🍳 Start your shift', sub: `${P.o} hired you. Serve ${R.shift.n} customers`, btn: 'WORK', act() { send('shift'); } }] : []), ...first, ...(S !== b.id && !Object.values(B).some(q => foodB(q) && q.pub && !q.pub.o) ? [{ name: '👩🏾‍🍳 Help here for a wage', sub: `Every food place has an owner now. Serve ${R.shift.n} customers and get paid`, btn: 'WORK', off: !P.open, act() { send('shift'); } }] : []), ...more]; }
     if (!P.o) return [{ name: `Buy this ${KD.word}`, sub: 'You can own 2 businesses. Sell it back any time for half.', btn: naira(R.price), off: cash < R.price, rank: api.bizRank ? api.bizRank() : 0, act() { send('buy'); } }];
     if (!mineB(b) && b.kind === 'pos') return [
       { name: 'Send money to a player', sub: `By username · fee ${R.send.pct * 100}% (${naira(R.send.min)} to ${naira(R.send.max)}) · arrives at once`, btn: 'SEND ▸', off: !P.open, act() { askSend(); } },
@@ -368,6 +370,7 @@ export function createBusiness(api) {
     if ((pplT -= dt) <= 0) { pplT = 2; for (const b of Object.values(B)) people(b); }
     if ((glowT -= dt) <= 0) { glowT = 1; const k = api.glow(); for (const b of Object.values(B)) if (b.sign) b.sign.material.emissiveIntensity = b.pub && b.pub.open ? .08 + k * .55 : k * .08; }
     if (CUR && !api.menuOpen()) CUR = null;
+    if (WORK && (!api.signedIn() || WORK.wait && performance.now() - WORK.wait > 7000)) lost();   // no answer: the buttons must not stay dead
     if (WORK && !api.working()) leave();   // hurt, fainted or taken away in the middle of the shift
   }
 

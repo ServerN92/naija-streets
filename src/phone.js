@@ -1108,7 +1108,11 @@ export function createPhone(api) {
 
   // ---------------------------------------------------------------- what the game tells the phone
   let cashQ = 0, cashT = null, cashW = '';
+  // news never rebuilds the page under your finger: it waits until you let go (a tap needs the same button down and up)
+  let down = false; const held = [];
+  { const up = () => { if (down) setTimeout(() => { down = false; while (held.length && !down) event(...held.shift()); }, 40); }; wrap.addEventListener('pointerdown', () => { down = true; }, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }
   function event(kind, d = {}) {
+    if (down && held.length < 60) { held.push([kind, d]); return; }
     if (kind === 'dm') { if ((R.dm || 0) !== d.n) { R.dm = d.n; setBadges(); } if (R.open && R.app === 'msg' && !R.thread) { const k = dmKey(); if (k !== R.dmK) openApp('msg'); } return; }
     if (kind === 'rich') { if (R.app === 'rich') richList(); return; }
     if (kind === 'cash') { const t = { d: d.d, t: Date.now(), w: d.why || api.where() }; S.tx.unshift(t); if (S.tx.length > 40) S.tx.length = 40; save(); cashQ += d.d; cashW = t.w; clearTimeout(cashT);
