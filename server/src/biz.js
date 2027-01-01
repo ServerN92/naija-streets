@@ -438,6 +438,7 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
   // ---- a shift behind the counter: {a:'shift'} starts, {a:'serve', k} gives a plate, {a:'off'} goes home. Four shifts a day, at your own joint or helping at one nobody owns
   const shifts = new Map(), worked = new Map();   // account -> the shift now; account -> { k: the day, n: shifts, paid: the bonus of the day }
   const hired = (uid, b) => { const j = ctx.job ? ctx.job(uid) : null; return !!(j && j.b === b.id && b.owner === j.e); };   // hired by the owner through Services (server/src/services.js): the sales go in the owner's till
+  const noneFree = () => ![...B.values()].some(b => K(b).food && !b.owner);   // every food place has an owner: anybody may still help at one for the same wage, so the work of a new restaurant person can always begin
   const dayOf = uid => { const k = dayKey(now()); let d = worked.get(uid); if (!d || d.k !== k) worked.set(uid, d = { k, n: 0, paid: 0 }); return d; };
   function nextOrder(C, x) {
     const b = B.get(x.id), k = K(b), t = now(), mineIt = b.owner === C.user.id || (x.hire && hired(C.user.id, b)), ks = Object.keys(k.items).filter(i => !mineIt || k.has(b, i));
@@ -459,15 +460,15 @@ export function createBiz({ db, now = () => Date.now(), rand = Math.random, log 
     if (m.a === 'off') { if (x) endShift(C, 'off'); return; }
     if (m.a === 'shift') {
       if (x) shifts.delete(uid); const d = dayOf(uid), hire = b.owner !== uid && hired(uid, b), mineIt = b.owner === uid || hire;
-      if (b.owner && !mineIt) return ctx.err(C, 'bz', `This is ${b.oname}'s place. Work at your own, or at one nobody has bought.`);
+      if (b.owner && !mineIt && !noneFree()) return ctx.err(C, 'bz', `This is ${b.oname}'s place. Work at your own, or at one nobody has bought.`);
       if (!hire && d.n >= SHIFT.day) return ctx.err(C, 'bz', `You don work ${SHIFT.day} shifts today. Rest, come back tomorrow.`);
       if (mineIt && !k.ready(b, t)) return ctx.err(C, 'bz', hire ? `No food in the pots. Tell ${b.oname} to cook first.` : 'No food in the pots. Cook first, then open for customers.');
       if (!mineIt && !dayTime(t)) return ctx.err(C, 'bz', 'Night don reach. Come and work in the morning.');
-      if (hire) { if (ctx.jobOn) ctx.jobOn(uid); } else d.n++; const y = { id: b.id, i: 0, ok: 0, got: 0, k: '', t, own: mineIt, hire }; shifts.set(uid, y); if (mineIt) { b.here = t + 40e3; touch(b); } return nextOrder(C, y);
+      if (hire) { if (ctx.jobOn) ctx.jobOn(uid); } else d.n++; const y = { id: b.id, i: 0, ok: 0, got: 0, k: '', t, own: mineIt, hire, help: !!b.owner && !mineIt }; shifts.set(uid, y); if (mineIt) { b.here = t + 40e3; touch(b); } return nextOrder(C, y);
     }
     if (m.a === 'serve') {
       if (!x || x.id !== b.id || t - x.t < SHIFT.minMs) return; const mineIt = b.owner === uid || (x.hire && hired(uid, b)), late = t - x.t > SHIFT.ms + 3000;
-      if (!mineIt && b.owner) return endShift(C, 'sold');   // somebody bought it in the middle of the work
+      if (!mineIt && b.owner && !x.help) return endShift(C, 'sold');   // somebody bought it in the middle of the work
       if (m.k === x.k && !late && (!mineIt || k.has(b, x.k))) {
         x.ok++; const fast = clamp(1 - (t - x.t) / SHIFT.ms, 0, 1), p = mineIt ? Math.min(b.d.pr[x.k], round50(k.items[x.k].p * 1.25)) : k.items[x.k].p, tip = round50(p * (SHIFT.tip[0] + (SHIFT.tip[1] - SHIFT.tip[0]) * fast));
         if (mineIt) { sell(b, x.k, p, '', t); b.till += tip; b.d.day.earned += tip; b.d.tot.earned += tip; x.got += p + tip; } else x.got += round50(p * SHIFT.wage) + Math.round(tip / 2);

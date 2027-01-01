@@ -23,6 +23,8 @@ const CSS = `
 .iph{--w:clamp(284px,calc((100vh - 70px - var(--st) - var(--sb)) * .465),330px);width:var(--w);height:min(calc(var(--w) * 2.16),calc(100vh - 24px - var(--st) - var(--sb)));
   border-radius:calc(var(--w) * .165);background:#08080a;padding:calc(var(--w) * .03);box-sizing:border-box;container-type:inline-size;position:relative;
   box-shadow:0 0 0 1.5px #4a4d55,0 0 0 4px #17181c,0 0 0 5px #2b2d33,0 26px 60px rgba(0,0,0,.65);transform-origin:100% 100%;animation:iphUp .32s cubic-bezier(.2,.9,.25,1)}
+/* held upright: the phone gets smaller so its three buttons stay on the screen */
+@media (orientation:portrait) and (max-width:430px){.iph{--w:min(330px,calc(100vw - 92px))}.iph-wrap{right:calc(6px + var(--sr));gap:8px}}
 @keyframes iphUp{from{transform:translateY(40%) scale(.92);opacity:0}to{transform:none;opacity:1}}
 .iph::before{content:'';position:absolute;right:-6px;top:22%;width:3px;height:12%;border-radius:2px;background:#2b2d33}
 .iph::after{content:'';position:absolute;left:-6px;top:18%;width:3px;height:7%;border-radius:2px;background:#2b2d33;box-shadow:0 calc(var(--w) * .2) 0 #2b2d33}
@@ -1108,7 +1110,11 @@ export function createPhone(api) {
 
   // ---------------------------------------------------------------- what the game tells the phone
   let cashQ = 0, cashT = null, cashW = '';
+  // news never rebuilds the page under your finger: it waits until you let go (a tap needs the same button down and up)
+  let down = false; const held = [];
+  { const up = () => { if (down) setTimeout(() => { down = false; while (held.length && !down) event(...held.shift()); }, 40); }; wrap.addEventListener('pointerdown', () => { down = true; }, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }
   function event(kind, d = {}) {
+    if (down && held.length < 60) { held.push([kind, d]); return; }
     if (kind === 'dm') { if ((R.dm || 0) !== d.n) { R.dm = d.n; setBadges(); } if (R.open && R.app === 'msg' && !R.thread) { const k = dmKey(); if (k !== R.dmK) openApp('msg'); } return; }
     if (kind === 'rich') { if (R.app === 'rich') richList(); return; }
     if (kind === 'cash') { const t = { d: d.d, t: Date.now(), w: d.why || api.where() }; S.tx.unshift(t); if (S.tx.length > 40) S.tx.length = 40; save(); cashQ += d.d; cashW = t.w; clearTimeout(cashT);

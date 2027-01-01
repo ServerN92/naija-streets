@@ -4733,10 +4733,12 @@ function look(dx,dy){ const a=gunOut()&&ARMS.aim, k=CAMS.s; camState.yaw-=dx*(a?
 function camFollow(dt){ if(!CAMS.f||mode!=='walk'||(gunOut()&&ARMS.aim)||T0-camState.last<.6||player.speed<.5||WARD.open||HL.act) return;
   let d=player.yaw-camState.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); if(Math.abs(d)>2.5) return;
   const k=(CAMS.f===2?2.4:1.1)*clamp(player.speed/RUN_V,.3,1); camState.yaw+=d*(1-Math.exp(-k*dt)); }
-function lockPointer(){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} }
+// the phone, the choice of work, a question, a lesson and the food shift have buttons: with the mouse locked they cannot be clicked (hold and pull to look round)
+const mouseFree=()=>PHONE.open||HUS.open||MENU.open&&!!MENU.ask||!!(TCH.J&&TCH.J.mouse())||document.body.classList.contains('bzwork');
+function lockPointer(){ if(mouseFree()) return; try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} }
 cvs.addEventListener('contextmenu',e=>e.preventDefault());
 cvs.addEventListener('pointerdown',e=>{ if(!started||e.pointerType!=='mouse') return; if(PHONE.cam){ dragging=true; return; } if(document.pointerLockElement===cvs&&mode==='walk'){ if(gunOut()){ if(e.button===0) ARMS.trig=true; else if(e.button===2) ARMS.aim=true; } else if(e.button===0) playerAttack('punch'); else if(e.button===2) playerAttack('kick'); }
-  $('#settings').hidden=true; dragging=true; if(document.pointerLockElement!==cvs&&!(MENU.open&&MENU.ask)&&!(TCH.J&&TCH.J.mouse())) lockPointer();   /* (a question or a lesson has buttons: the mouse stays free there, hold and pull to look round) */ $('#lookhint').hidden=true; });
+  $('#settings').hidden=true; dragging=true; if(document.pointerLockElement!==cvs) lockPointer(); $('#lookhint').hidden=true; });
 addEventListener('pointerup',()=>{ dragging=false; });
 document.addEventListener('mouseup',e=>{ if(e.button===0) ARMS.trig=false; else if(e.button===2&&!touchUI) ARMS.aim=false; });
 document.addEventListener('mousemove',e=>{ if(!started||mapView.isOpen) return; if(document.pointerLockElement===cvs||(dragging&&e.buttons)) look(e.movementX,e.movementY); });
@@ -8823,14 +8825,18 @@ function jobRing(x,z,col,text){ if(!JOB.ring){ const m=PIN.glow(0xf2b705,3.6); s
 function jobRoute(){ const k=JOB.state==='pick'?JOB.pick:JOB.drop; if(k) mapView.setDest(k.x,k.z,{name:k.name,job:true}); }
 function takeJob(o){ if(JOB.state||bikeStop()) return; const pa=kerbPoint(o.a.x,o.a.z), pb=kerbPoint(o.b.x,o.b.z);
   Object.assign(JOB,{state:'pick',pick:{x:pa.x,z:pa.z,name:o.a.name},drop:{x:pb.x,z:pb.z,name:o.b.name},pay:o.pay,limit:o.limit,t:0,what:o.what,who:o.who,fast:o.fast,offers:null});
-  jobRing(pa.x,pa.z,0xf2b705,'PICK UP'); jobRoute(); toast(`${o.who}: "Come carry ${o.what} for ${o.a.name}. I go pay you ${naira(o.pay)}."`,3.4); closePhone(); }
+  jobRing(pa.x,pa.z,0xf2b705,'PICK UP'); jobRoute(); jobKeep(); toast(`${o.who}: "Come carry ${o.what} for ${o.a.name}. I go pay you ${naira(o.pay)}."`,3.4); closePhone(); }
 function endJob(msg,t=3.2){ if(JOB.ring) JOB.ring.visible=false; if(JOB.label){ JOB.label.parent&&JOB.label.parent.remove(JOB.label); JOB.label.material.map.dispose(); JOB.label.material.dispose(); JOB.label=null; }
-  const was=JOB.state; Object.assign(JOB,{state:null,pick:null,drop:null}); if(was&&mapView.dest&&mapView.dest.place&&mapView.dest.place.job) mapView.clearRoute(); if(msg) toast(msg,t); if(PHONE.open) phoneUI(); }
-function updateJob(dt){ if(!JOB.state) return; if(JOB.ring&&JOB.ring.visible){ JOB.ring.material.opacity=.55+.3*Math.sin(T0*4); }
+  const was=JOB.state; Object.assign(JOB,{state:null,pick:null,drop:null}); jobKeep(); if(was&&mapView.dest&&mapView.dest.place&&mapView.dest.place.job) mapView.clearRoute(); if(msg) toast(msg,t); if(PHONE.open) phoneUI(); }
+// a package you carry is still with you after the game was closed (an hour, same player)
+function jobKeep(){ try{ if(JOB.state) localStorage.setItem('naija-dlv',JSON.stringify({u:LIFE.u||'',at:Date.now(),j:[JOB.state,JOB.pick,JOB.drop,JOB.pay,JOB.limit,Math.round(JOB.t),JOB.what,JOB.who]})); else localStorage.removeItem('naija-dlv'); }catch(e){} }
+function jobBack(){ JOB.back=LIFE.u||''; try{ const q=JSON.parse(localStorage.getItem('naija-dlv')||'null'); if(!q||q.u!==(LIFE.u||'')) return; if(Date.now()-q.at>36e5) return void localStorage.removeItem('naija-dlv');
+  const [state,pick,drop,pay,limit,t,what,who]=q.j; Object.assign(JOB,{state,pick,drop,pay:Math.min(+pay||0,250000),limit,t,what,who}); const k=state==='pick'?pick:drop; jobRing(k.x,k.z,state==='pick'?0xf2b705:0x3fc27a,state==='pick'?'PICK UP':'DROP OFF'); jobRoute(); toast(`Your delivery still dey: ${what} ${state==='pick'?'for':'to'} ${k.name}.`,4); }catch(e){ JOB.state=null; } }
+function updateJob(dt){ if(!JOB.state){ if(started&&!busy&&JOB.back!==(LIFE.u||'')) jobBack(); return; } if((JOB.kt=(JOB.kt||0)+dt)>3){ JOB.kt=0; jobKeep(); } if(JOB.ring&&JOB.ring.visible){ JOB.ring.material.opacity=.55+.3*Math.sin(T0*4); }
   if(FIGHT.dead||COPS.bust){ endJob(FIGHT.dead?'The package got lost while you were at LUTH. Job failed.':'Police took the package. Job failed.'); return; }
   if(bikeBad()) return;   // the clock of the delivery stands still until it is fixed
   const f=mode==='drive'&&drive.v?drive.v:player, slow=mode!=='drive'||Math.abs(drive.speed)<4;
-  if(JOB.state==='pick'){ const k=JOB.pick; if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ JOB.state='drop'; JOB.t=0; jobRing(JOB.drop.x,JOB.drop.z,0x3fc27a,'DROP OFF'); jobRoute();
+  if(JOB.state==='pick'){ const k=JOB.pick; if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ JOB.state='drop'; JOB.t=0; jobRing(JOB.drop.x,JOB.drop.z,0x3fc27a,'DROP OFF'); jobRoute(); jobKeep();
       toast(`You collected ${JOB.what}. Take am reach ${JOB.drop.name} in ${fmtClock(JOB.limit)}!`,3); } }
   else if(JOB.state==='drop'){ JOB.t+=dt; const k=JOB.drop;
     if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ const late=JOB.t>JOB.limit, pay=Math.round((late?JOB.pay*.3:JOB.pay)*jobMul('okada')/50)*50; addCash(pay,LIFE.job==='okada'?'dispatch':''); JOBEV('delivery');
@@ -11469,7 +11475,10 @@ function menuCard(r,el){ const c=el('article','mc'+(r.face?' who':'')+(r.live?' 
 // a row with only a price: the price is a tag, and the button says what you do with the money
 const payWord=n=>{ const s=MENU.title+' | '+n; return /EFCC|POLICE|SEARCH|IMPOUND|PAPERS|GUNS|PRINCIPAL|REGISTRAR|KIDNAP/.test(MENU.title)?'Pay':/RACEWAY/.test(MENU.title)?'Enter':/MECHANIC|\bFix|repair|patch|Engine service/i.test(s)?'Fix it':/SPRAY/.test(s)?'Spray it':/^(Pay|Settle|Roger|Leave|Join|Call|Make your case|Give)\b/i.test(n)?'Pay':/HOTEL|RECEPTION|Book|Suite|\bRoom|Round of|Spa |tour/i.test(s)?'Book':/^Rent|RENT/.test(n)?'Rent':/SCHOOL|WAEC|JAMB|UNIVERSITY|EXAM|CLASS/i.test(s)?'Start':'Buy'; };
 const EMO=/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s+(.+)$/u;   // a name that begins with a little picture: the picture gets its own tile
-function menuUI(){ const b=$('#menuBody'), BX=$('#menu'), top=MENU.drawn===MENU.k?BX.scrollTop:0; MENU.drawn=MENU.k; const LF=!!(MENU.trip&&MENU.trip.lift); BX.classList.toggle('lift',LF); BX.classList.toggle('trip',!!MENU.trip&&!LF); if(MENU.trip){ BX.classList.remove('cards'); if(LF) return LIFTB.liftUI(b,$('#menu'),MENU.trip,(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }); return tripUI(); } const LL=typeof MENU.rows==='function'?MENU.rows():MENU.rows, cards=LL.filter(r=>r.btns).length; BX.classList.toggle('cards',cards>0); BX.classList.toggle('few',cards>0&&cards<3); BX.classList.toggle('three',cards===3); BX.classList.toggle('hirers',LL.some(r=>r.face)); b.textContent=''; $('#menuTitle').textContent=MENU.title; $('#menuNote').textContent=MENU.ask?MENU.note:(MENU.note?MENU.note+' · ':'')+'You have '+naira(CASH.n); $('#menuNote').style.cssText=MENU.ask?'font-size:18px;line-height:1.3;color:#fff;font-weight:600':'';
+let MDN=0, MLATE=false;
+{ const M=$('#menu'), up=()=>{ if(!MDN) return; setTimeout(()=>{ MDN=0; if(MLATE){ MLATE=false; if(MENU.open) menuUI(); } },40); };
+  M.addEventListener('pointerdown',()=>{ MDN=MENU.k; },true); M.addEventListener('click',()=>{ MDN=0; },true); addEventListener('pointerup',up,true); addEventListener('pointercancel',up,true); }
+function menuUI(){ if(MDN&&MDN===MENU.k&&MENU.drawn===MENU.k){ MLATE=true; return; } MLATE=false; const b=$('#menuBody'), BX=$('#menu'), top=MENU.drawn===MENU.k?BX.scrollTop:0; MENU.drawn=MENU.k; const LF=!!(MENU.trip&&MENU.trip.lift); BX.classList.toggle('lift',LF); BX.classList.toggle('trip',!!MENU.trip&&!LF); if(MENU.trip){ BX.classList.remove('cards'); if(LF) return LIFTB.liftUI(b,$('#menu'),MENU.trip,(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }); return tripUI(); } const LL=typeof MENU.rows==='function'?MENU.rows():MENU.rows, cards=LL.filter(r=>r.btns).length; BX.classList.toggle('cards',cards>0); BX.classList.toggle('few',cards>0&&cards<3); BX.classList.toggle('three',cards===3); BX.classList.toggle('hirers',LL.some(r=>r.face)); b.textContent=''; $('#menuTitle').textContent=MENU.title; $('#menuNote').textContent=MENU.ask?MENU.note:(MENU.note?MENU.note+' · ':'')+'You have '+naira(CASH.n); $('#menuNote').style.cssText=MENU.ask?'font-size:18px;line-height:1.3;color:#fff;font-weight:600':'';
   const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
   for(const r of LL){ if(r.btns){ b.append(menuCard(r,el)); continue; } const row=el('div','sh-row'), t=el('span'), em=!r.css&&!r.th&&EMO.exec(r.name); if(em) row.append(el('i','sh-em',em[1])); t.append(el('b',null,em?em[2]:r.name),el('small',null,r.sub||'')); if(r.css||r.th){ const ic=el('i','sh-ic'+(r.th?' th':'')); if(r.css) ic.style.cssText=r.css; if(r.th){ ic.dataset.th=r.th; if(CST.th[r.th]) ic.style.background=CST.th[r.th]; } row.append(ic); } const lk=r.rank>0&&myRank()<r.rank, btn=el('button','sh-buy'+(lk?' locked':''),lk?`🔒 ${rankName(r.rank)}`:(r.btn||(r.price>0?payWord(r.name):'OK'))); btn.type='button';
     btn.disabled=!lk&&(!!r.off||(r.price>0&&CASH.n<r.price)); btn.addEventListener('click',()=>{ if(lk){ rankGate(r.rank,r.name); return; } if(btn.disabled) return; if(r.price>0){ if(CASH.n<r.price) return; whyDo(MENU.title+' · '+r.name,()=>addCash(-r.price)); cashHUD(); } whyDo(MENU.title+' · '+r.name,()=>r.act()); if(MENU.open) menuUI(); }); if(r.price>0&&!r.btn&&!lk){ const q=el('span','sh-pay'); q.append(el('b','sh-tag',naira(r.price)),btn); row.append(t,q); } else row.append(t,btn); if(MENU.ask&&r.btn==='PICK'){ row.style.cursor='pointer'; row.addEventListener('click',e=>{ if(e.target!==btn) btn.click(); }); }   /* (a question: the words of the answer can be pressed too) */ b.append(row); } BX.scrollTop=top; }
@@ -14498,9 +14507,9 @@ const ownBiz=()=>{ try{ return !!(BIZ&&BIZ.sites&&Object.values(BIZ.sites()).som
 // the restaurant owner: the food places on the map (src/business.js), yours, the free ones, and the big restaurant at Eko Food Plaza
 const foodAll=()=>{ try{ return ON&&ON.signedIn?Object.values(BIZ.sites()).filter(b=>/^(mama|canteen|buka)$/.test(b.kind)&&b.pub):[]; }catch(e){ return []; } };
 const foodMine=()=>foodAll().filter(b=>b.mine), foodFree=big=>foodAll().filter(b=>!b.pub.o&&(!big||b.kind==='buka')), foodGo=(b,w)=>b?{x:b.x,z:b.z,name:w||{mama:'Mama Put',canteen:'Canteen',buka:'Buka'}[b.kind]}:null;
-const foodBig=()=>!!LIFE.resto||foodMine().some(b=>b.kind==='buka'), foodFull=()=>foodAll().length>0&&!foodFree(true).length;
-const FOOD_FULL='Play online to see the food places. If every one has an owner, ask for work in Services on your phone.';
-function foodWork(){ return foodGo(nearestOf(foodFree(),player.x,player.z)); }
+const foodBig=()=>!!LIFE.resto||foodMine().some(b=>b.kind==='buka'), foodFull=()=>foodAll().length>0&&!foodFree(true).length, foodNone=()=>foodAll().length>0&&!foodFree().length&&!foodMine().length;   // (none left to buy: those tasks are passed over, and you work for a wage)
+const FOOD_FULL='Play online to see the food places.';
+function foodWork(){ const L=foodFree(); return foodGo(nearestOf(L.length?L:foodAll().filter(b=>!b.mine),player.x,player.z)); }
 function foodBuy(big){ const L=foodFree(big), c=b=>({mama:1,canteen:3,buka:5}[b.kind]), m=Math.min(...L.map(c)); return foodGo(nearestOf(L.filter(b=>c(b)===m),player.x,player.z)); }
 function foodSpot(){ const L=foodMine(); return foodGo(L.find(b=>b.kind==='buka')||L[0],'Your food place'); }
 // what the server says about a shift: points, the first tasks, the raise of your rank, and how many shifts are left today
@@ -14692,10 +14701,10 @@ const JOBS=[
       {t:'Carry 3 passengers (a delivery counts as 2)',ev:'ride',n:3},{t:'Save ₦50,000',save:50000,ok:()=>CASH.n>=50000}]},
   {id:'resto',n:'Restaurant owner',e:'🍲',now:0,d:'Start by serving food for a wage. Save, buy your own small food place, cook and sell, get a bigger one, then hire people to work for you.',
     steps:[{t:'Serve customers: one shift at a food place',ev:'food_shift',n:1,go:foodWork,how:FOOD_FULL},
-      {t:'Buy your own small food place (₦100,000)',save:100000,ok:()=>foodMine().length>0,go:()=>CASH.n>=100000?foodBuy():foodWork(),how:FOOD_FULL},
-      {t:'Cook food and serve at your own place',ev:'food_own',n:1,go:foodSpot},
+      {t:'Buy your own small food place (₦100,000)',save:100000,ok:()=>foodMine().length>0||!!LIFE.resto||foodNone(),go:()=>CASH.n>=100000?foodBuy():foodWork(),how:FOOD_FULL},
+      {t:'Cook food and serve at your own place',ev:'food_own',n:1,ok:()=>(LIFE.tkn|0)>=1||!foodMine().length&&!!LIFE.resto||foodNone(),go:foodSpot},
       {t:'Get a bigger place: a buka (₦500,000)',save:500000,ok:()=>foodBig()||foodFull(),go:()=>CASH.n>=500000?foodBuy(true):foodSpot()},
-      {t:'Hire somebody to work for you',ok:()=>foodMine().some(b=>b.mine.cook>0),go:foodSpot}]},
+      {t:'Hire somebody to work for you',ok:()=>foodMine().some(b=>b.mine.cook>0)||!foodMine().length&&!!LIFE.resto||foodNone(),go:foodSpot}]},
   {id:'farmer',n:'Farmer',e:'🌽',now:1,d:'Collect your free farm at the Farm Settlement by the lagoon: plant, water, harvest, then sell.',
     start:()=>FARM&&FARM.pos?{...FARM.pos(),ry:0}:null,
     steps:[{t:'Collect your free farm from the farm officer',ok:()=>!!(FARM&&FARM.claimed()),go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Farm Settlement'}:null},
@@ -14812,7 +14821,7 @@ const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class vote
   football:()=>{ const J=FBJ.J; return J&&J.me&&J.me.on?J.trainDay()?{t:'Training day: train at the stadium',ok:()=>J.done(),go:()=>J.place()}:{t:`Match day: sign up in Football on your phone. Kick-off in ${J.kickIn()}`,ok:()=>J.done(),go:()=>J.place()}:{t:'Join a team: Football on your phone',ok:()=>false,go:()=>J&&J.place()}; },
   okada:r=>({t:`Today: carry ${4+2*r} passengers (a delivery counts as 2)`,ev:'ride',n:4+2*r}),
   resto:()=>foodMine().length?{t:'Today: run your food place for 15 minutes',ok:()=>HUS.fd>=900,go:foodSpot}:{t:'Today: serve customers, one shift',ev:'food_shift',n:1,go:foodWork},
-  farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null}),
+  farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>farmAt()}),
   agbero:r=>({t:`Today: collect ${4+r} tickets from danfos`,ev:'ticket',n:4+r,go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null}),
   police:()=>({t:'Today: patrol on duty for 10 minutes',ok:()=>HUS.dd>=600,go:()=>POLICE&&POLICE.duty&&POLICE.duty()?null:policeDesk()}),
   boss:()=>({t:'Today: run your business for 15 minutes',ok:()=>HUS.bd>=900,go:bizSpot})};
@@ -14960,9 +14969,10 @@ function hustleCheck(){ const J=myJob(), S=stepOf(); if(!J||!S) return; const do
   }
 // show the way to where a task happens
 // where a task happens (the step's own place, or the usual place for that kind of work) and how to do it
+const farmAt=()=>FARM&&FARM.pos?FARM.sellAt&&FARM.sellAt()||{...FARM.pos(),name:'Your farm'}:null;
 function stepPlace(S){ if(!S) return null; const g=S.go&&S.go(); if(g) return g; const f=mode==='drive'&&drive.v?drive.v:player;
   if(S.ev==='fare'||S.ev==='ride'){ if(mode!=='drive') return starterSpot(); const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),f.x,f.z); return st&&{x:st.x,z:st.z,name:'Bus stop · people wait here'}; }
-  if(S.ev==='farm_harvest'||S.ev==='farm_sell') return FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null;
+  if(S.ev==='farm_harvest'||S.ev==='farm_sell') return farmAt();
   if(S.ev==='ticket') return SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null;
   if(/okada|keke/i.test(S.t)&&!S.save) return starterSpot();
   return null; }
@@ -14980,11 +14990,11 @@ const EKEY=()=>touchUI?'Tap {E}':'Press [E]', EPT=k=>GP(k,'#prompt',touchUI?'Tap
 const wayWord=()=>mapView.dest?isWork(mapView.dest.place)?'Follow the green arrows':'Follow the red arrows':'Go';
 // (the button under the card only counts when it is the right one: Mama Put may stand beside your okada)
 const promptIs=re=>{ const t=$('#prompt').hidden?'':$('#promptTxt').textContent; return t&&re&&re.test(t)?t:''; };
-const GOAL_RE={ride:/okada/i,resto:/\beat\b|food|buka|mama|canteen/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
+const GOAL_RE={ride:/okada|keke/i,resto:/\beat\b|food|buka|mama|canteen/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
 function goalPlace(g,to,k='go',ph=false){ if(!g) return null; const d=farTo(g), pr=ph?'':promptIs(GOAL_RE[k]), set=mapView.dest&&Math.hypot(mapView.dest.x-g.x,mapView.dest.z-g.z)<25;
   if(d<8&&pr) return {t:`${EKEY()}: ${pr}`,pt:EPT(k)};
-  if(d<8&&ph) return {t:k==='ride'?'Ride your okada':`Go ${to}`,m:farTxt(d)};
-  return {t:`${set?'Follow the green arrows':'Go'} ${to}`,m:farTxt(d),...(set?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
+  if(d<8&&ph) return {t:k==='ride'?`Ride your ${starterName()}`:`Go ${to}`,m:farTxt(d)};
+  return {t:`${set?'Follow the green arrows':'Go'} ${to}`,m:farTxt(d),...(set||d<14?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
 // carrying people: on your okada, or any car that takes passengers
 function goalFare(ph){ const v=mode==='drive'&&!drive.ride?drive.v:null;
   if(!v||!FARE_V[v.type]||v.type==='police') return v?{t:`This one takes no passengers. Use your ${starterName()}`}:goalPlace(starterSpot(),myCar.lost?'to a mechanic and buy an okada or keke':`to your ${starterName()}`,'ride',ph);
@@ -15021,7 +15031,7 @@ function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode===
   if(inn&&!ph) return {...B,t:'Your work is outside',quiet:true,calm:true};
   const by=J.id==='resto'?S.save&&noShift()&&CASH.n<S.save?'delivery':'':S.ev==='ride'?'fare':S.ev||(S.save?{okada:'fare'}[J.id]||'delivery':J.id==='okada'?'fare':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
   let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
-  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',store:'to your store',bouncer:'to the gate of your club',football:'to the stadium',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
+  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:g&&g.name==='Farm produce buyer'?'to the buyer and sell':'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',store:'to your store',bouncer:'to the gate of your club',football:'to the stadium',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
   const o={...B,...L}; if(!o.m&&B.m0) o.m=B.m0; if(ph&&!o.btn) o.btn='SHOW ME'; return o; }
 // a tap on the card, or the big button in My Job: do it, or show it
 function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act(); else { const S=stepOf(), h=S&&stepPlace(S); if(h&&mode!=='interior'&&!mapView.dest) mapView.setDest(h.x,h.z,{name:h.name||S.t,x:h.x,z:h.z,work:true}); }
@@ -16652,9 +16662,9 @@ BIZ=createBusiness({ cashOut:id=>{ if(BAGX) BAGX.open('out',{at:'pos',id}); }, h
     fadeSwap(()=>{ careEat(.7); FIGHT.hp=Math.min(100,FIGHT.hp+15); }); toast(`${n}: belle don full! "Thank you, my customer!"`,3); belly(.3); return true; },
   closeMenu:()=>closeMenu(), working:()=>!!(CB.act&&CB.act.ph==='shift'&&!FIGHT.ko), served:()=>{ burst(.12,900,.12,2); },
   work:(on,x,z,ry)=>{ if(!on){ const A=CB.act; if(A&&A.ph==='shift'){ CB.act=null; Object.assign(player,{x:A.p0.x,z:A.p0.z,speed:0}); hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); camState.yaw=A.cy; camState.last=T0; } return; }
-    if(!hero||CB.act) return; if(PHONE.open) closePhone(); const A=CB.act={ph:'shift',t:0,camH:1.45,p0:{x:player.x,z:player.z},cy:camState.yaw,press:()=>{}}; heroQuiet(); hero.act.idle.setEffectiveWeight(1); camState.yaw=ry+Math.PI+.5; camState.pitch=.14; camState.last=T0;
+    if(document.pointerLockElement) document.exitPointerLock(); if(!hero||CB.act) return; if(PHONE.open) closePhone(); const A=CB.act={ph:'shift',t:0,camH:1.45,p0:{x:player.x,z:player.z},cy:camState.yaw,press:()=>{}}; heroQuiet(); hero.act.idle.setEffectiveWeight(1); camState.yaw=ry+Math.PI+.5; camState.pitch=.14; camState.last=T0;
     A.tick=dt=>{ A.t+=dt; player.x=x; player.z=z; player.yaw=ry; player.speed=0; const r=rig.root; r.position.set(x,groundY(x,z),z); r.rotation.y=ry; hero.act.idle.setEffectiveWeight(1); hero.mixer.update(dt); heroWeapon(); }; },
-  player:()=>({x:player.x,z:player.z}), mode:()=>mode, toast, openMenu, menuOpen:()=>MENU.open, cash:()=>CASH.n,
+  player:()=>({x:player.x,z:player.z}), mode:()=>mode, toast, openMenu, menuOpen:()=>MENU.open, menuIs:f=>MENU.open&&MENU.rows===f, foodFirst:()=>!!LIFE&&LIFE.job==='resto', menuSame:(t,n)=>{ MENU.title=t; MENU.note=n; menuUI(); }, cash:()=>CASH.n,
   heal:n=>{ FIGHT.hp=Math.min(100,FIGHT.hp+n); }, eat:k=>{ careEat(k); belly(.12); }, glow:()=>ENV.sign||0,
   spot:(cast,x,z,ry,acts)=>{ const sp={type:'buka',x,z,m:[{cast,acts,dx:0,dz:0,ry}],on:false,peds:[],boarding:0,hailV:null}; SPOTS.push(sp); return sp; },
   unspot:sp=>{ if(sp.on) spotOff(sp); const i=SPOTS.indexOf(sp); if(i>=0) SPOTS.splice(i,1); },
@@ -17056,4 +17066,4 @@ eb.addEventListener('click',()=>{ if(!FREE_IN()&&!(ON&&ON.signedIn)){ goLive(); 
   if(!LIFE.job){ const first=eb.fresh===true; if(first) LIFE_SYNC.intro=1; if(jailSaved()||RESUME) setTimeout(()=>{ if(!jailSaved()) hustleOpen(first); },first?900:2500); else spWake(first||spNow).then(()=>setTimeout(()=>{ if(!HUS.open) hustleOpen(first||spNow); },700)); } else if(!jailSaved()&&!RESUME) spWake(false);   // the new vehicles come in the background
   { const left=jailSaved(); if(left){ busy=true; let ef=false; try{ ef=localStorage.getItem('naija-jail-efcc')==='1'; }catch(e){} JAIL.efcc=ef; const go=()=>setTimeout(()=>{ fadeSwap(()=>{ enterJail(left); }); },300); if(ef) efcLoad().then(go); else cellWait(12000).then(go); }
     else if(RESUME){ FIGHT.hp=clamp(RESUME.hp||100,15,100); if(RESUME.in&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<3) backInside(RESUME.in); } } });   // you left the game in the cell: straight back in
-document.addEventListener('pointerlockchange',()=>{ if(!document.pointerLockElement&&started&&!touchUI&&!mapView.isOpen&&!(MENU.open&&MENU.ask)) $('#lookhint').hidden=false; else $('#lookhint').hidden=true; });
+document.addEventListener('pointerlockchange',()=>{ if(document.pointerLockElement&&mouseFree()) return document.exitPointerLock(); if(!document.pointerLockElement&&started&&!touchUI&&!mapView.isOpen&&!mouseFree()) $('#lookhint').hidden=false; else $('#lookhint').hidden=true; });

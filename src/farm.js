@@ -952,7 +952,7 @@ export function createFarm(api) {
         ...(STORE_UP.find(([c]) => c > S.cap) ? [(([c, pr]) => ({ name: `🏚️ Bigger store (${c})`, sub: `Holds ${c} instead of ${S.cap}`, btn: naira(pr), off: api.cash() < pr, act: () => bigger() }))(STORE_UP.find(([c]) => c > S.cap))] : []),
         { img: api.faceUrl('musa'), name: 'Musa the farmhand', sub: handOn() ? 'Working now' : 'Waters, harvests, picks and feeds for one game day', btn: handOn() ? 'HIRED' : naira(HAND_PAY), off: handOn() || api.cash() < HAND_PAY, act: () => hireHand() }] },
       { h: 'Sell', rows: [
-        { name: `🚚 ${DRIVER}'s pickup`, sub: S.trip ? `On the way (${S.trip.phase})` : 'Takes your goods to market, keeps 15%', btn: S.trip ? 'BUSY' : 'CALL', off: !!S.trip || !stored(), act: callTruck },
+        { name: `🚚 ${DRIVER}'s pickup`, sub: S.trip ? `On the way (${S.trip.phase})` : !stored() ? 'Your store is empty. Put goods in the store first' : 'Takes your goods to market, keeps 15%', btn: S.trip ? 'BUSY' : 'CALL', off: !!S.trip || !stored(), act: callTruck },
         { name: '🧺 You carry', sub: S.carry ? list(S.carry) : 'Pick up at your store', btn: S.carry ? 'SHOW BUYER' : 'SHOW STORE', act: () => S.carry ? api.gps(MARKET.x, MARKET.z, { name: 'Farm produce buyer' }) : api.gps(W(SIN.u, SIN.v).x, W(SIN.u, SIN.v).z, { name: 'Your farm store' }) }] },
       { h: 'Prices today', rows: Object.keys(GOODS).map(k => ({ name: `${GOODS[k].em} ${GOODS[k].n}`, sub: `per ${GOODS[k].unit}`, btn: naira(price(k)), off: true })) },
       { h: 'How to farm', rows: HOWTO.map(([n, sub]) => ({ name: n, sub })) },
@@ -1055,6 +1055,8 @@ export function createFarm(api) {
     near: () => !!here, claimed: () => S.got, inYard: () => { const p = api.player(), l = L(p.x, p.z); return S.got && Math.abs(l.u) < YARD.u && Math.abs(l.v) < YARD.v; },
     nearSettlement: () => { const p = api.player(); return Math.hypot(p.x - SG.x, p.z - SG.z) < 40; },
     pos: () => ({ x: SG.x, z: SG.z }), truck: () => truck,
+    // goods already with you away from the farm (in your hands or on the lorry outside): the way is to the buyer, not back to the farm
+    sellAt: () => { const l = lorry && L(lorry.x, lorry.z), out = l && (Math.abs(l.u) > YARD.u || Math.abs(l.v) > YARD.v), b = S.carry || out && loaded() ? nearBuyer() : null; return b && { x: b.x, z: b.z, name: 'Farm produce buyer' }; },
     // for the online produce market (src/business.js): what is in your store, take some out, put some back
     store: () => ({ ...S.store }), has: () => !!S.got,
     take: (k, n) => { if ((S.store[k] || 0) < n || n <= 0) return false; S.store[k] -= n; if (!S.store[k]) delete S.store[k]; save(); return true; },

@@ -227,3 +227,14 @@ test('a player hired for a shift sells for the owner; selling the place in the m
   job = { b: 'mama_1', e: ada.user.id }; const t0 = T.biz.get('mama_1').till; run(tunde, 3); assert.deepEqual(over, [['mama_1', false]]); run(tunde, 8); assert.deepEqual(over[1], ['mama_1', true]); assert.equal(tunde.cash, 0, 'the sales are the owner’s'); assert.ok(T.biz.get('mama_1').till >= t0 + 11 * 1200); assert.equal(T.last('Tunde', 'bzdone').own, 2);
   T.biz.handle(ada, { a: 'shift', id: 'mama_1' }); for (let i = 0; i < 4; i++) { const o = T.last('Ada', 'bzorder'); T.adv(2); T.biz.handle(ada, { a: 'serve', id: 'mama_1', k: o.k }); } T.biz.handle(ada, { a: 'sell', id: 'mama_1' }); const c = ada.cash; T.biz.bye(ada); assert.equal(ada.cash, c, 'the till was paid with the sale, not again with the shift');
 });
+
+test('when every food place has an owner, anybody can still help at one for the usual wage, and the till of the owner does not move', () => {
+  const T = setup(), tunde = T.mk('Tunde', 0), all = T.biz.all().filter(b => /^(buka|mama|canteen)$/.test(b.kind)); assert.ok(all.length > 5);
+  all.slice(1).forEach((b, i) => T.biz.admin(b.id, T.mk('Boss_' + i, 0).user.id));
+  const b = T.biz.get(all[1].id), till = b.till;
+  T.biz.handle(tunde, { a: 'shift', id: b.id }); assert.match(T.last('Tunde', 'err').m, /nobody has bought/, 'one is still free: go there');
+  T.biz.admin(all[0].id, T.mk('Boss_x', 0).user.id);
+  T.biz.handle(tunde, { a: 'shift', id: b.id });
+  for (let i = 0; i < SHIFT.n; i++) { const o = T.last('Tunde', 'bzorder'); assert.equal(o.i, i + 1); T.adv(2); T.biz.handle(tunde, { a: 'serve', id: b.id, k: o.k }); }
+  const r = T.last('Tunde', 'bzdone'); assert.equal(r.ok, SHIFT.n); assert.equal(r.own, 0); assert.equal(r.why, ''); assert.equal(tunde.cash, r.got + r.bonus); assert.equal(b.till, till);
+});
