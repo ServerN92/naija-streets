@@ -33,6 +33,7 @@ import { createGrad, drawCap } from './grad.js?v=5047875cbb';
 import { createTidy } from './tidy.js?v=5047875cbb'; import { createPets, petClean } from './pets.js?v=5047875cbb'; import { createPetBody } from './petbody.js?v=5047875cbb'; import * as PETWR from './petwear.js?v=5047875cbb'; import { createServicesApp } from './services.js?v=5047875cbb'; import { createCraftApp } from './craft.js?v=5047875cbb';
 import * as BKX from './bankjob.js?v=5047875cbb'; import * as HJX from './hoteljob.js?v=5047875cbb'; import * as FCSX from './faces.js?v=5047875cbb'; import * as BNX from './bouncer.js?v=5047875cbb'; import * as BKY from './bankyard.js?v=5047875cbb'; import * as DCODE from './dresscode.js?v=5047875cbb'; import * as LIFTB from './liftui.js?v=5047875cbb'; import * as RESTOX from './resto.js?v=5047875cbb'; import { createRestoSale } from './restosale.js?v=5047875cbb'; import { createChatRoom } from './chatroom.js?v=5047875cbb'; import { createPeople } from './people.js?v=5047875cbb'; import { createTalk } from './talk.js?v=5047875cbb'; import { createLiveMap } from './livemap.js?v=5047875cbb'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=5047875cbb';
 import * as JOYX from './joy.js?v=5047875cbb';
+import { mendDance, raise } from './dancefix.js?v=5047875cbb';
 import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=5047875cbb';
 import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=5047875cbb';
 import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=5047875cbb';
@@ -6974,8 +6975,8 @@ function synthMoves(){ const C=PEOPLE.clips, at=(tr,t)=>Array.from(tr.createInte
 // ---- the player's moves (played over walking/standing); from/to play only part of a move
 function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!a) return false; const cur=hero.ov;
   if(cur&&cur.lock&&!o.force) return false;
-  if(hero.out){ if(hero.out.a!==a) hero.out.a.fadeOut(.15); hero.out=null; }
-  if(cur&&cur.a!==a) cur.a.fadeOut(o.atk&&cur.atk?.08:.15);
+  if(hero.out&&(o.atk||hero.out.a===a||(cur&&cur.soft&&cur.a!==a))) heroOutDrop(hero.out.a===a);
+  if(cur&&cur.a!==a){ if(cur.soft&&!o.atk) heroOutSet(cur.a); else cur.a.fadeOut(o.atk&&cur.atk?.08:.15); }   // from one dance to another: the old one goes exactly as fast as the new one comes
   const cd=a.getClip().duration, f0=o.from||0, f1=o.to||1, ts=o.ts||1;
   a.reset(); if(ONCE.has(name)){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } a.timeScale=ts; a.time=f0*cd; a.setEffectiveWeight(0); a.play();
   hero.ov={name,a,t:0,dur:(f1-f0)*cd/ts,hits:(o.hits||[]).map(([at,fn])=>({at,fn,done:false})),lock:o.lock!==false,pause:!!o.pause,lunge:o.lunge||null,root:!!o.root,onEnd:o.onEnd||null,
@@ -6983,8 +6984,13 @@ function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!
   return true; }
 function heroEnd(){ const o=hero.ov; if(!o) return; hero.ov=null;
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); player.x=p.x; player.z=p.z; FIGHT.cx=FIGHT.cz=0; }   // the move travelled: keep where it ended
-  if(o.root) o.a.stop(); else if(o.soft){ hero.out={a:o.a,w:o.a.getEffectiveWeight(),t:0}; } else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }   // (soft: standing comes back only as fast as the dance goes, so the body never snaps)
-function heroOverlay(dt){ const o=hero.ov; if(!o){ const q=hero.out; if(!q) return 0; q.t+=dt; const k=clamp(1-q.t/.28,0,1), w=q.w*k*k*(3-2*k); q.a.setEffectiveWeight(w); if(w<=0){ q.a.stop(); hero.out=null; } return w; } o.t+=dt; if(o.mix) return o.mix(o,dt);
+  if(o.root) o.a.stop(); else if(o.soft){ heroOutDrop(hero.out&&hero.out.a===o.a); heroOutSet(o.a); } else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }   // (soft: standing comes back only as fast as the dance goes, so the body never snaps)
+// a dance on its way out (hero.out): its weight and that of what comes in always make one together
+function heroOutSet(a){ const r=hero.rest&&hero.rest.get(hero.hips), turn=r?hero.hips.quaternion.angleTo(r[1]):0; hero.out={a,w:a.getEffectiveWeight(),t:0,T:.28+.13*turn}; a.paused=true; }   // (held still while it goes, and slower when his back is turned: he comes round one way, he is not thrown round)
+const heroSoftIn=()=>{ hero.ov.inW=Math.max(.3,hero.out?hero.out.T:0); hero.ov.soft=true; };
+function heroOutDrop(same){ const q=hero.out; hero.out=null; if(q&&!same) q.a.fadeOut(.12); }
+function heroOverlay(dt){ const w=heroMove(dt), q=hero.out; if(!q) return w; const o=hero.ov; q.t+=dt; const k=o?1-Math.min(1,o.t/o.inW):clamp(1-q.t/q.T,0,1), v=q.w*(o?k:k*k*(3-2*k)); q.a.setEffectiveWeight(v); if(v<=0){ q.a.stop(); hero.out=null; } return Math.min(1,w+v); }
+function heroMove(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) return o.mix(o,dt);
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); FIGHT.cx=p.x-player.x; FIGHT.cz=p.z-player.z; }
   if(o.pause){ const w=Math.min(1,o.t/.35); o.a.setEffectiveWeight(w); return w; }
   for(const h of o.hits) if(!h.done&&o.t>=h.at*o.dur){ h.done=true; h.fn(); }
@@ -7672,7 +7678,7 @@ function homeClips0(){ if(HL.clipsFor===hero.cObj&&HL.clips) return HL.clips; co
   if(C.sitIn){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=C2.poseClip(D,'home_eat',C2.POSES.eat), k=C.sitLoop.clone();   // eating: seated as in the Mixamo sit, arms from the eating move
     k.tracks=k.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); k.duration=eat.duration; k.name='home_eat_seat'; C.eatSeat=k; }
   C.tv=mv('v2_tv')||(C.sitIn?C.sitLoop:C.sofa); C.sleep=mv('v2_sleep')||fit('f_lie')||fit('lie')||C.sit;
-  C.dance=['v2_dance1','v2_dance2','v2_dance3'].map(mv).filter(Boolean); if(!C.dance.length) C.dance=['dance_1','dance_salsa','dance_macarena'].map(fit).filter(Boolean);
+  C.dance=['v2_dance1','v2_dance2','v2_dance3'].map(mv).filter(Boolean); if(!C.dance.length) C.dance=DANCE3.map(n=>raise(fit(n),hero.cObj,hero.look&&hero.look.off&&hero.look.off[n])).filter(Boolean);
   // seated and alive: lean back with the arms on the backrest, lean forward with the elbows on the knees, look at the phone, rest the hands
   if(C.sitIn){ const UPB=/(Spine\d?|Neck|Head|Shoulder|Arm|ForeArm|Hand)\.quaternion$/; C.sitVar=Object.keys(SIT_VAR).map(n=>{ const p=C2.poseClip(D,'home_v_'+n,SIT_VAR[n]), k=C.sitLoop.clone(), d=Math.max(p.duration,1); k.tracks=k.tracks.filter(t=>!UPB.test(bname(t.name))).map(t=>{ const q=t.clone(); if(q.times[q.times.length-1]>d) q.trim(0,d); return q; }).concat(p.tracks.filter(t=>UPB.test(bname(t.name)))); k.duration=d; k.name='home_sit_'+n;
     const hp=p.tracks.find(t=>/Hips\.quaternion$/.test(t.name)), hs=C.sitLoop.tracks.find(t=>/Hips\.quaternion$/.test(t.name)), sp=k.tracks.find(t=>/Spine\.quaternion$/.test(t.name));   // the back is measured from upright, not from the tilted hips
@@ -8186,7 +8192,7 @@ function updateHomeAct0(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.le
     if(A.bathT>=washT(A)&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='done'){ A.leaving=true; A.lt=0; homeFinish(A); }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='sleep'){ A.sleepT+=dt; if(A.sleepT>=4&&!A.told){ A.told=1; FIGHT.hp=100; const bad=TIDY.mode()==='mine'&&TIDY.pct(TIDY.key())<30; careSleep(bad?.3:0); toast(bad?'Dust and mosquito no let you sleep well. Clean your house!':'You sleep well. Body don rest!',3.5); } }
-  if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), own=C.dance.filter((c,i)=>DNC.has(i)), next=own[HL.danceI++%Math.max(1,own.length)]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); na.reset().play(); A.action.crossFadeTo(na,.5,false); A.action=na; A.clip=next; } A.danceT=0; } }
+  if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), own=C.dance.filter((c,i)=>DNC.has(i)), next=own[HL.danceI++%Math.max(1,own.length)]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); if(A.prev) A.prev.stop(); na.reset().play(); A.prev=A.action; A.xf=0; A.xs=.5; A.action=na; A.clip=next; } A.danceT=0; } }
   if(A.leaving&&!A.fade&&A.lt>=.3&&A.doneSoon){ const d=A.doneSoon; A.doneSoon=null; d(); } }
 // a plate somebody serves you at a table where you sit (src/restosale.js): you eat it, it fills you, and you stay seated
 function restoEat(k,at,T){ const A=HL.act, D=DISHES[k]; if(!A||A.leaving||!D) return; const C=homeClips(), go=(clip)=>{ if(!C.sitIn||!clip) return; if(A.seq==='in'){ A.loopClip=clip; return; } const was=A.seq; seqTo(A,clip,'loop'); if(!was) A.seq=null; };
@@ -11620,7 +11626,7 @@ function setupClub(R){ R.isClub=true; fillRoom(R); if(CLUB.cur&&/owambe/i.test(C
   const hues=R.lights.map((L,i)=>i/R.lights.length); let T=0;
   R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); R.lights.forEach((L,i)=>{ hues[i]=(hues[i]+dt*.05)%1; L.color.setHSL(hues[i],.85,.55); L.intensity=L.userData.base*(.5+beat*.9); }); }; }
 function clubDance(){ if(!hero) return; let C={}; try{ C=homeClips(); }catch(e){} if(!C.dance||!C.dance.length){ toast('Shake body!'); return; } const L=C.dance.map((c,i)=>i).filter(i=>DNC.has(i)), n=L[CLUB.danceI++%L.length], clip=C.dance[n], key='club_dance_'+n;
-  hero.act[key]=hero.act[key]||hero.mixer.clipAction(clip); heroDo(key,{lock:true,to:Math.min(1,14/clip.duration)}); toast(mpick(['You don enter the dance floor. Gbe body e!','Everybody dey look you. You sabi dance!']),2.5); }
+  hero.act[key]=hero.act[key]||hero.mixer.clipAction(clip); if(heroDo(key,{lock:true,to:Math.min(1,14/clip.duration)})) { heroSoftIn(); hero.ov.outW=.35; } toast(mpick(['You don enter the dance floor. Gbe body e!','Everybody dey look you. You sabi dance!']),2.5); }
 
 /* ---- CLUB GBEDU (src/club.js): Odogwu and above. The bouncers look at your rank, your clothes and the police list, then the gate
    fee. Inside: the DJ plays the song you pay for, dance, spray naira, a VIP table with bottles and sparklers. Owambe Lounge stays open to all. */
@@ -11628,9 +11634,10 @@ const GB={need:6,fee:2000000,table:20000000,paid:false,vip:false,tries:0,men:[],
 const GB_F=['p_bisi','p_kemi','p_funmi','p_basira','p_chioma'], GB_M=['p_chidi','p_musa','p_segun','p_sule'], GB_FW=['gown','dinner','jumpsuit','twopiece','iro_buba'], GB_MW=['senator','ankara','nativeset','polo','agbada'];
 const gbIds=L=>L.filter(k=>PEOPLE.casts[k]&&PEOPLE.casts[k].v2), gbPool=L=>{ const A=gbIds(L); if(A.length>3) return A; const f=L===GB_F; for(const k in PEOPLE.casts) if(/^p_/.test(k)&&PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===f&&!A.includes(k)) A.push(k); return A; },   // the people of the town differ from day to day: fill up with others
   gbWait=(R,W,M)=>{ R.waited=(R.waited||0)+1; return !W.length||!M.length||(W.length<3||M.length<3)&&R.waited<8; }, gbVip=()=>GB.vip||myRank()>=7, gbName=()=>PROFILE&&PROFILE.name?PROFILE.name:'the big boss';
+const DANCE3=['dance_1','dance_salsa','dance_macarena'];
 function castDance(id,i){ const C=PEOPLE.casts[id]; if(!C) return null; const D=C._dance||(C._dance={}), n='v2_dance'+(i%3+1); if(D[n]) return D[n];
   try{ const M=V2.movesDone, src=M&&M.g.animations.find(a=>a.name===n); if(src) return D[n]=C2.retargetClip(src,M.S,C2.skeletonInfo(C.tpl),{norm:true}); }catch(e){ console.warn('dance',id,e); }
-  return C.clips.dance_1||C.clips.dance_salsa||C.clips[C.idle0]; }
+  const m=[DANCE3[i%3],...DANCE3].find(q=>C.clips[q]); return m?D[n]=raise(C.clips[m],C.tpl,C.off&&C.off[m]):C.clips[C.idle0]; }
 // outside: two men in suits, a red carpet between gold posts
 function gbDoorside(c){ const r=c.r, ry=r.ry, g=new THREE.Group(), d=c.door, gold=new THREE.MeshStandardMaterial({color:0xc79a3c,metalness:.8,roughness:.3}), red=new THREE.MeshStandardMaterial({color:0x7a1426,roughness:.95});
   { const cs=Math.cos(ry), sn=Math.sin(ry), at=(o,u,v,y)=>{ const x=d.x+u*cs+v*sn, z=d.z-u*sn+v*cs; o.position.set(x,groundY(x,z)+y,z); o.rotation.y=ry; o.receiveShadow=true; o.layers.set(1); g.add(o); return o; };
@@ -16116,7 +16123,7 @@ PLACES.push({name:'Dance Street',sub:'Dance on the stage, battle, win new moves'
   D(14.2,11,2,'Buy a cold drink',()=>openMenu('COLD DRINKS','"E cold die!"',()=>foodRows('cold',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Body don cool. Oya, dance!`,2.4); })));
   D(-15.6,13.6,2,'Buy suya',()=>openMenu('SUYA & CHOPS','Hot from the fire',()=>foodRows('street',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Pepper dey!`,2.4); }))); }
 if(SPEAKERS) SPEAKERS.push(dsAt(9.6,-9.6));   // the towers by the stage play like the speakers on the corners
-const dsClip=(f,clip)=>{ if(!f||!clip) return; f.mixer.stopAllAction(); const a=f.mixer.clipAction(clip); a.reset().play(); a.time=Math.random()*clip.duration; f.nm='dance'; }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
+const dsClip=(f,clip)=>{ if(!f||!clip) return; const a=f.mixer.clipAction(clip); f.nm='dance'; if(a.isRunning()&&a.getEffectiveWeight()>.9) return; for(const b of f.mixer._actions) if(b!==a&&b.isRunning()) b.fadeOut(.35); a.reset(); a.time=Math.random()*clip.duration; a.setEffectiveWeight(1); a.fadeIn(.35).play(); }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
 function dsPeople(parent,at,list,crowd,rivals,dj){ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(W.length<3||Mn.length<3) return false; const put=(id,m,clip,f)=>cbnPerson(parent,id,at(m),clip,list,f?DS_F:DS_M), O={crowd:[],riv:[],dj:null};
   crowd.forEach((m,i)=>{ const f=i%2===1, id=f?W[(i>>1)%W.length]:Mn[(i>>1)%Mn.length], C=PEOPLE.casts[id], p=put(id,m,m.dance!==undefined?castDance(id,m.dance):i%3?C.clips[C.idle0]:C.clips.hail||C.clips[C.idle0],f); if(p){ p.idle=m.dance!==undefined?castDance(id,m.dance):C.clips[C.idle0]; p.go=castDance(id,i); p.guest=!!m.guest; O.crowd.push(p); } });
   rivals.forEach((m,i)=>{ const f=i===1, id=f?W[1]:Mn[(i+1)%Mn.length], p=put(id,m,castDance(id,i),f); if(p) p.go=castDance(id,i+1); O.riv.push(p); }); O.dj=put(Mn[2],dj,castDance(Mn[2],2),false); return O; }
@@ -16138,7 +16145,7 @@ function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); re
 const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:null}, joyOn=()=>{ const o=hero&&hero.ov, on=o&&o.name==='joy'; return on?1:0; };
 function joyMake(info){ if(JOY.for!==hero.cObj){ JOY.clip=null; JOY.for=hero.cObj; } return JOY.clip=JOY.clip||roomWise(()=>JOYX.joyClip(info)); }
 function joyStart(){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(C.info), key='joy', a=hero.act[key]=hero.mixer.clipAction(c);
-  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; hero.ov.inW=.3; hero.ov.outW=.35; hero.ov.soft=true; JOY.last=T0; return c.duration; }
+  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; heroSoftIn(); hero.ov.outW=.35; JOY.last=T0; return c.duration; }
 function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
   const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
   if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw+Math.PI*JOYX.joyTurn(hero.ov.t),1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }   // first his back to you, then round to you
@@ -16209,14 +16216,14 @@ function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTic
 // the emotes made from real dancers' videos: the first three share moves8.glb, each other one has its own file, fetched when somebody picks it (or a friend near you dances it)
 const V8={job:{},done:{},for:null,clip:{}}, V8N=['dance_street','dance_shuffle','dance_groove','dance_sharp','dance_cowprint','dance_blue','dance_kungfu','dance_redcap','dance_spin','dance_squad','dance_bridge','dance_sway','dance_street2','dance_variations'], v8File=k=>k<3?'moves8':V8N[k];
 function v8Moves(k=0){ const f=v8File(k); return V8.done[f]?Promise.resolve(V8.done[f]):V8.job[f]||(V8.job[f]=fetchBuf(purl(f)).then(b=>GLL.parseAsync(b,'')).then(g=>(V8.done[f]={g,S:C2.skeletonInfo(g.scene)})).catch(e=>{ console.warn(f,e); V8.job[f]=null; return null; })); }
-const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}); };
+const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return mendDance(C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}),V8N[k]); };
 // when an emote began, in twentieths of a second of the server's clock (1-65535): sent with the move, so friends who do the same emote, and everybody who watches, see one beat
 const dsClock=()=>(DNC?DNC.clock():performance.now())/50, dsNow=()=>(Math.floor(dsClock())&0xffff)||1;
 function dsBeat(a,q,first){ const d=a.getClip().duration, w=((((dsClock()%65536)-q+65536)%65536)*.05)%d; let e=(w-a.time)%d; if(e>d/2) e-=d; else if(e<-d/2) e+=d; if(Math.abs(e)>.9||first){ a.time=w; e=0; } a.timeScale=Math.abs(e)<.03?1:1+Math.max(-.22,Math.min(.22,e*1.2)); }   // a little off the beat: the dance runs a touch faster or slower till it is back on it (it used to jump, which looked like lag on a slow phone)
-function dsTick(){ const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
+function dsTick(){ if(hero&&hero.out&&(HL.act||CB.act||SPQ.on||(mode!=='walk'&&mode!=='interior'))) heroOutDrop(); const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
 const dsEmote=()=>{ const o=hero&&hero.ov, m=o&&/^emote_(\d+)$/.exec(o.name); return m?+m[1]:-1; };
 async function dsPlay(i,round,q,who){ if(mode==='interior'&&ROOM.name==='int_mosque'){ toast('Not here. The mosque is a place of prayer.',2); return false; } if(!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko||(!round&&(BAGX&&BAGX.busy&&BAGX.busy()))) return false; if(!V2.movesDone) await Promise.race([v2Moves().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]); let C={}; try{ C=homeClips(); }catch(e){} let clip=C.dance&&C.dance[i]; if(i>=3){ if(!V8N[i-3]||!C.info||!await v8Moves(i-3)||!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko) return false; if(V8.for!==hero.cObj){ V8.clip={}; V8.for=hero.cObj; } clip=V8.clip[i]=V8.clip[i]||v8Clip(homeClips().info,i-3); } if(!clip) return false; const key='emote_'+i, face=()=>{ if(round) return; if(who){ const p=ON.nearby().find(p=>p.id===who.id); if(p&&p.r!==undefined) player.yaw=p.r; } if(q===undefined||who){ camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; } }; if(hero.ov&&hero.ov.name===key){ if(!round&&(q||!hero.ov.dq)){ hero.ov.dq=q||dsNow(); face(); } return true; }
-  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; if(!round){ hero.ov.dq=q||dsNow(); hero.ov.inW=.3; dsBeat(hero.ov.a,hero.ov.dq,1); face(); } return true; }
+  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; heroSoftIn(); if(!round){ hero.ov.dq=q||dsNow(); dsBeat(hero.ov.a,hero.ov.dq,1); face(); } return true; }
 async function enterDanceHall(){ if(busy) return; const wait=v2Moves().catch(()=>{}), R=await intGet('int_dance','The Dance Hall is opening…'); if(!R) return; busy=true; try{ await Promise.race([wait,new Promise(r=>setTimeout(r,6000))]); }finally{ busy=false; } setupDance(R); R.label='Dance Hall'; goRoom(R,'spawn','The floor is yours. Who wants a battle?'); }
 function setupDance(R){ R.isClub=true; R.music=['afrobeats','amapiano','street']; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene; R.camDist=3.4; R.out=()=>DS_DOOR; S.background=new THREE.Color(0x0b0810); S.environmentIntensity=.42;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=2.1; o.color.set('#f1e2ff'); } else if(o.isDirectionalLight){ o.intensity=.35; o.castShadow=false; } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#17111f'); }
@@ -16361,7 +16368,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   else if(k==='crawl'||k==='tread'){ c=C2.poseClip(D,'on_'+k,swimKeys()[k]); }
   else if(/^dance([3-9]|1\d)$/.test(k)&&V8N[k.slice(5)-3]){ const q=k.slice(5)-3; if(await v8Moves(q)) c=v8Clip(D,q); }
   else if(/^spray[123]$/.test(k)){ if(await sprLoad()) c=sprClip(D,+k[5]); }
-  else if(/^dance/.test(k)) c=fit(['dance_1','dance_salsa','dance_macarena'][+k.slice(5)]);
+  else if(/^dance/.test(k)){ const n=DANCE3[+k.slice(5)]; c=raise(fit(n),C.tpl,C.off&&C.off[n]); }
   if(!c) return; X.off[name]=0; X.clips[name]=c; }
 function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
   if(mode==='drive'&&drive.v){ const v=drive.v; return {x:v.x,y:v.y,z:v.z,r:v.h,a:'d',s:drive.ride?v.speed:drive.speed,v:v.type,vc:typeof v.color==='string'?v.color:'',q:ONME.q,...(v.fr?{rd:v.fr}:{})}; }
