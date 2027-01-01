@@ -45,11 +45,11 @@ export function createHotelJob(A) {
   function begin(m) {   // the server said yes
     const k = m.k, grand = mine() === 3, L = []; for (let i = 0; i < COUNT[k]; i++) { let q; do { const f = grand ? 1 + rnd(2) : 1 + rnd(4); q = { f, n: 1 + rnd(grand ? 5 : 8) }; } while (L.some(o => o.f === q.f && o.n === q.n)); if (L.length && (k === 'check' || k === 'rooms')) q.f = L[0].f; if (k === 'clean') { q.n = 0; if (!i) q.f = 0; }   // (the cleaner: the lobby, then two floors)
       if (L.some(o => o.f === q.f && o.n === q.n)) { i--; continue; } L.push(q); }
-    Object.assign(W, { on: true, k, n: m.n, i: 0, of: COUNT[k], ok: 0, L, st: 0, bed: false, carry: '', food: pick(FOOD), sent: false, sentT: 0, q: null, dl: -1, guest: null, asked: new Set(), seen: 0 });
+    Object.assign(W, { on: true, k, n: m.n, i: 0, of: COUNT[k], ok: 0, L, st: 0, bed: false, carry: '', food: pick(FOOD), sent: false, sentT: 0, rt: 0, q: null, dl: -1, guest: null, asked: new Set(), seen: 0 });
     A.toast(`Shift ${m.n} of ${PER_DAY}: ${WORKS[k]}.`, 4); if (k === 'bags') callGuest(); A.changed(); }
   function stop(say) { if (!W.on) return; W.on = false; W.carry = ''; if (W.guest) W.guest.away = 1; W.guest = null; if (say) A.toast(say, 4); A.changed(); }
   function next(good = true) { if (good) W.ok++; W.i++; W.q = null; W.dl = -1; W.st = 0; W.bed = false; W.carry = ''; W.food = pick(FOOD); if (W.i >= W.of) return finish(); if (W.k === 'bags') callGuest(); }
-  function finish() { if (W.sent) return; W.sent = true; W.carry = ''; A.send({ a: 'end', ok: W.ok, of: W.of }); }
+  function finish() { if (W.sent) return; W.sent = true; W.rt = 0; W.carry = ''; A.send({ a: 'end', ok: W.ok, of: W.of }); }
   const job = () => W.on && !W.sent ? W.L[W.i] : null;
 
   // what the places in the hotel say to a worker on shift: null = nothing special, the place works as for everybody
@@ -69,7 +69,7 @@ export function createHotelJob(A) {
     return null; }
   const roomDone = () => W.bed && A.dirtLeft() === 0;
   const bed = () => W.bed ? null : { label: 'Make the bed', act: () => A.fade(() => { W.bed = true; A.beep(); A.toast(A.dirtLeft() ? 'The bed is ready. Now clean the floor.' : 'The bed is ready. The room shines!', 2.4); }) };
-  const leave = () => ({ label: roomDone() ? 'The room is ready · go out' : 'Finish the room first', act: () => { if (!roomDone()) return A.toast(W.bed ? 'The floor is not clean yet.' : 'Make the bed first.', 2.2); const q = job(); next(); A.corridor(q.f, q.n); } });
+  const leave = () => ({ label: !job() ? 'Go out' : roomDone() ? 'The room is ready · go out' : 'Finish the room first', act: () => { const q = W.L[Math.min(W.i, W.L.length - 1)], t = Date.now(); if (job() && !roomDone() && t - (W.go || 0) > 5e3) { W.go = t; return A.toast(`${W.bed ? 'The floor is not clean yet.' : 'Make the bed first.'} Press again to go out.`, 3); } if (job() && roomDone()) next(); W.go = 0; A.corridor(q.f, q.n); } });   // (never locked in: the door opens the second time, the work waits)
   // the cleaner has finished a dirty place (n are left)
   function spot(n) { if (!W.on || W.sent) return; W.dl = n; if (n) return A.toast(`${n} dirty place${n > 1 ? 's' : ''} left`, 1.3); if (W.k === 'clean') { const q = job(), nx = W.L[W.i + 1]; A.toast(`${q.f ? `Floor ${q.f}` : 'The lobby'} shines!${nx ? ` Now clean floor ${nx.f}. Take the lift.` : ''}`, 3); next(); } else if (W.k === 'rooms') A.toast(W.bed ? 'The room is ready. Go out.' : 'The floor is clean. Now make the bed.', 2.4); }
   const dirt = where => { const q = job(); if (!q || where === 'room' !== (W.k === 'rooms') || where !== 'room' && (W.k !== 'clean' || where !== q.f)) return 0; return W.dl >= 0 ? W.dl : W.k === 'rooms' ? 3 : q.f ? 4 : 5; };   // where: 'room', or the floor (0 = the lobby)
@@ -94,7 +94,8 @@ export function createHotelJob(A) {
   function callGuest() { W.want = 1; }
   function tick(dt) {
     const R = A.room(); if (!W.on) return;
-    if (!atWork()) { if ((W.out = (W.out || 0) + dt) > 2) { A.send({ a: 'stop' }); stop('You left the hotel. This shift is not paid.'); } return; } W.out = 0; if (W.sent && (W.sentT += dt) > 90) return stop('The line is bad. Your shift was not saved.'); const q = job(), lob = A.isLobby(R), desk = ['desk', 'pay', 'guests'].includes(W.k);
+    if (!atWork()) { if ((W.out = (W.out || 0) + dt) > 2) { A.send({ a: 'stop' }); stop('You left the hotel. This shift is not paid.'); } return; } W.out = 0; if (W.sent) { if (!A.signed()) W.rt = W.rt < 0 ? W.rt + dt : 4; else if ((W.rt += dt) > 8) { W.rt = 0; A.send({ a: 'end', ok: W.ok, of: W.of }); } }   // (the line dropped: the pay is asked for again)
+    if (W.sent && (W.sentT += dt) > 180) return stop('The line is bad. Your shift was not saved.'); const q = job(), lob = A.isLobby(R), desk = ['desk', 'pay', 'guests'].includes(W.k);
     if (lob && q && !W.guest && (desk || W.want)) { W.want = 0; W.guest = A.guest(R, desk ? 'desk' : 'hall', W.k === 'bags'); }
   }
 
@@ -118,7 +119,7 @@ export function createHotelJob(A) {
   function on(m) {
     if (m.t === 'htlme') { S.me = m.m; A.changed(); return; }
     if (m.t === 'htlshift') return begin(m);
-    if (m.t === 'htlwait') { setTimeout(() => { if (W.on && W.sent) A.send({ a: 'end', ok: W.ok, of: W.of }); }, m.ms + 400); return; }
+    if (m.t === 'htlwait') { W.rt = 8 - (m.ms + 400) / 1000; return; }   // (too quick: asked again when the time is up)
     if (m.t === 'htlshare') { A.toast(`🏨 ${m.n} booked a room in your hotel. ${N(m.x)} for the manager.`, 4); return; }
     if (m.t === 'htlpaid') { stop(); A.paid(m); A.toast(`🏨 Shift ${m.n} of ${PER_DAY} done. ${N(m.pay)} paid.${m.ok < m.of ? ` ${m.ok} of ${m.of} right.` : ''}${m.n >= PER_DAY ? ' Your day is finished. See you tomorrow.' : ''}`, 4.6); if (m.up) A.promoted(m.up, dayPay(m.p)); return; }
     if (m.t === 'ok' && S.go >= 0) { S.go = -1; A.hired(m.m, place()); return; }

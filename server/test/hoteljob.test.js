@@ -53,3 +53,25 @@ test('hotel: no chat rooms and no talking inside, only faces; the floors count a
   const { inHotel, FACES } = await import('../src/hoteljob.js');
   for (const r of ['Mushin Grand Hotel_ab12@1,2', 'Mushin Grand Hotel floor 3_ab12@1,2', 'Eko Grand Hotel_zz@0,0']) assert.ok(inHotel(r)); for (const r of ['', undefined, 'VELVET Eko Grand Hotel_a@0,0', 'Gbedu Club_a@1,1']) assert.ok(!inHotel(r)); assert.equal(FACES, 4);
 });
+// ---- the page itself, with a pretend game round it
+function page(mk, over = {}) {
+  const sent = [], said = []; const G = { t: T0, on: true, pos: { x: 0, z: 0 }, room: 'lobby', floor: 0, dirt: 0, went: null };
+  const A = { naira: String, send: o => sent.push(o), toast: m => said.push(m), beep() {}, changed() {}, paid() {}, promoted() {}, hired() {}, signed: () => G.on, now: () => G.t, hour: () => 21, pos: () => G.pos, gate: () => ({ x: 0, z: 0 }), onFoot: () => true, key: () => 'E', duty() {}, trouble() {}, calm() {},
+    cur: () => ({ name: HOTELNAMES[0] }), room: () => G.room, isLobby: r => r === 'lobby', isCorridor: r => r === 'cor', inRoom: () => G.room === 'room', floor: () => G.floor, dirtLeft: () => G.dirt, corridor: (f, n) => { G.went = [f, n]; G.room = 'cor'; }, guest: () => null, hotels: () => [], fade: f => f(), ...over };
+  return { J: mk(A), G, sent, said };
+}
+test('the bouncer page: a new night is a new night while the game stays open, and walking off is paid before you are too far', () => {
+  const { J, G, sent, said } = page(PB.createBouncer); G.t = T0 + 109 * 60e3; J.on({ t: 'bncme', m: { on: 1, c: 1, p: 0, sh: 1, n: 1, done: 1 } });
+  assert.ok(J.done()); assert.match(J.gate(1), /This night is done/); G.t += DAY; assert.ok(!J.done()); assert.match(J.gate(1), /Start work/); J.act(1); assert.deepEqual(sent.pop(), { a: 'start' });
+  J.on({ t: 'bncshift', ms: 400e3, hour: 53e3 }); J.tick(.1); G.pos = { x: 7, z: 0 }; J.tick(.1); assert.equal(sent.length, 0); G.pos = { x: 11, z: 0 }; J.tick(.1); assert.equal(sent.pop().a, 'end', 'at 11 m the server (15 m) still pays');
+  G.on = false; for (let i = 0; i < 300; i++) J.tick(.1); assert.ok(J.W.on, 'the line is down: the night is not thrown away'); assert.equal(sent.length, 0); G.on = true; for (let i = 0; i < 60; i++) J.tick(.1); assert.equal(sent.filter(o => o.a === 'end').length, 1);
+  J.on({ t: 'bncpaid', h: 7, pay: 1, n: 1, p: 0, night: 1 }); assert.ok(!J.W.on); J.on({ t: 'bncshift', ms: 400e3, hour: 53e3 }); J.on({ t: 'bncme', m: { on: 0, c: 1, p: 0, sh: 2, n: 2 } }); assert.ok(!J.W.on, 'another work taken: the duty is over'); assert.match(said.at(-1), /left this work/);
+});
+test('the hotel page: the pay is asked for again after a bad line, never twice, and no room keeps you inside', () => {
+  const { J, G, sent, said } = page(PH.createHotelJob); J.on({ t: 'htlme', m: { on: 1, h: 0, p: 1, sh: 4, n: 0, crew: [] } }); J.on({ t: 'htlshift', k: 'rooms', n: 1, p: 1 });
+  G.room = 'room'; G.dirt = 3; J.leave().act(); assert.equal(G.went, null); assert.match(said.at(-1), /Press again to go out/); J.leave().act(); assert.ok(G.went); assert.equal(J.W.i, 0, 'the room is not done'); G.room = 'room'; G.dirt = 0;
+  J.bed().act(); J.leave().act(); assert.equal(J.W.i, 1); J.bed().act(); G.room = 'room'; J.leave().act(); assert.ok(J.W.sent); assert.equal(sent.pop().a, 'end'); J.on({ t: 'htlwait', ms: 20e3 });
+  for (let i = 0; i < 190; i++) J.tick(.1); assert.equal(sent.length, 0, 'not before the time'); for (let i = 0; i < 20; i++) J.tick(.1); assert.equal(sent.length, 1); sent.length = 0;
+  G.on = false; for (let i = 0; i < 300; i++) J.tick(.1); assert.equal(sent.length, 0); G.on = true; for (let i = 0; i < 60; i++) J.tick(.1); assert.equal(sent.length, 1); J.on({ t: 'htlpaid', n: 1, pay: 1, ok: 2, of: 2, p: 1 }); assert.ok(!J.W.on);
+  J.on({ t: 'htlshift', k: 'rooms', n: 2, p: 1 }); J.stop(); G.went = null; J.leave().act(); assert.ok(G.went, 'the shift ended while you were in the room: the door still opens');
+});
