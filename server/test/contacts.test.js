@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { openDb } from '../src/db.js';
-import { createContacts, countryOf, cleanDev, cleanMsg, CT } from '../src/contacts.js';
+import { createContacts, countryOf, cleanDev, cleanMsg, CT, GIFT } from '../src/contacts.js';
 import { createControl } from '../src/control.js';
 import { createAdmin } from '../src/admin.js';
 import { phoneName } from '../src/models.js';
@@ -77,4 +77,12 @@ test('the owner reads the list and writes messages; nobody else can; it is all i
     const N = await (await fetch(at + 'notices', { headers: H })).json(); assert.equal(N.rows[0].m, 'Hello Lagos'); assert.equal(N.all, 2); assert.equal((await post({ stop: N.rows[0].id })).status, 200); assert.equal((await post({ stop: N.rows[0].id })).status, 400);
     const G = (await (await fetch(at + 'log', { headers: H })).json()).rows.map(x => x.a + ': ' + x.detail); assert.deepEqual(G, ['unnotice: message 1', 'notice: to everybody: Hello Lagos', 'list: 1 player']);
   } finally { srv.close(); }
+});
+test('money from the owner comes with a message: at once when they play, or when they come back, until they say OK', () => {
+  const s = setup(), a = s.mk('Ada'), b = s.mk('Bola'), A = s.join(a); A.got.length = 0;
+  assert.equal(s.c.giftText('  '), GIFT); assert.equal(s.c.giftText('Well\n done!'), 'Well done!'); assert.throws(() => s.c.giftText('x'.repeat(CT.msg + 1)));
+  const g = s.c.gift(a, 50000, GIFT); assert.deepEqual(A.got, [{ t: 'nw', g: [{ id: g, n: 50000, m: GIFT }] }]);
+  s.c.gift(b, 700, 'For you'); s.clock.t += 40 * DAY; let B = s.join(b); assert.equal(B.got[0].g.length, 1); assert.equal(B.got[0].g[0].n, 700);
+  s.c.handle(A, { a: 'got', id: B.got[0].g[0].id }); assert.equal(s.c.gifts(b)[0].seen, null, 'nobody else can press OK for them');
+  s.c.handle(B, { a: 'got', id: B.got[0].g[0].id }); assert.equal(s.c.gifts(b)[0].seen, s.clock.t); B = s.join(b); assert.equal(B.got[0].g.length, 0);
 });

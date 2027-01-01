@@ -49,7 +49,7 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   function profile(u, t) {
     const parkSt = world.park.state, chair = parkSt && parkSt.chair === u.id;
     return { ...row(u, t), law: world.law.info(u.id), chair, biz: world.biz.all().filter(b => b.owner === u.id), bank: S.bank.get(u.id) || null,
-      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id) } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
+      dance: world.dance.list(u.id), owns: ctl.owns(u.id), ...(world.contacts ? { devs: world.contacts.devs(u.id), news: world.contacts.news(u.id), gifts: world.contacts.gifts(u.id), giftText: world.contacts.giftText('') } : {}), link: links.of(u.id), ledger: S.ledger.all(u.id), logs: S.userLogs.all(u.id) };
   }
 
   // the owner's actions on one player
@@ -57,8 +57,10 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
     cash(u, b) {
       const n = Math.round(+b.n); if (!(n >= 0) || n > 1e13) throw 'Amount: 0 to 10,000,000,000,000.';
       const mode = b.mode === 'take' ? 'take' : b.mode === 'set' ? 'set' : 'give';
+      const say = mode === 'give' && n > 0 && world.contacts ? world.contacts.giftText(b.m) : '';   // (a message that is too long stops it before any money moves)
       const next = world.setCash(u.id, mode === 'set' ? { set: n, why: 'admin set' } : { delta: mode === 'take' ? -n : n, why: 'admin ' + mode });
       record('cash', u, `${mode} ₦${n.toLocaleString('en-NG')} → ₦${Number(next).toLocaleString('en-NG')}`);
+      if (say) world.contacts.gift(u.id, n, say);
       return { cash: next };
     },
     block(u, b) {

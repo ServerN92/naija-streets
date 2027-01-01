@@ -31,12 +31,17 @@ export function cleanDev(m) {
 // the owner's words: one paragraph, no hidden signs
 export const cleanMsg = s => String(typeof s === 'string' ? s : '').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]+/g, ' ').replace(/ {2,}/g, ' ').trim();
 
+// what a player reads when the owner gives them money, unless the owner writes something else
+export const GIFT = 'Thank you for playing Naija Streets. We appreciate you. Enjoy your reward!';
+
 export function contactTables(raw) {
   raw.exec(`CREATE TABLE IF NOT EXISTS udev(uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, code TEXT NOT NULL, os TEXT NOT NULL, ver TEXT, br TEXT, scr TEXT NOT NULL, ct TEXT, cur INTEGER NOT NULL DEFAULT 0, t0 INTEGER NOT NULL, t INTEGER NOT NULL,
       PRIMARY KEY(uid, os, code, scr)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS unews(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, yes INTEGER NOT NULL, t INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS notice(id INTEGER PRIMARY KEY, t INTEGER NOT NULL, m TEXT NOT NULL, who TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL DEFAULT 0, off INTEGER NOT NULL DEFAULT 0);
-    CREATE TABLE IF NOT EXISTS notice_seen(nid INTEGER NOT NULL REFERENCES notice(id) ON DELETE CASCADE, uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(nid, uid)) WITHOUT ROWID;`);
+    CREATE TABLE IF NOT EXISTS notice_seen(nid INTEGER NOT NULL REFERENCES notice(id) ON DELETE CASCADE, uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, PRIMARY KEY(nid, uid)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS gift(id INTEGER PRIMARY KEY, uid INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, t INTEGER NOT NULL, n INTEGER NOT NULL, m TEXT NOT NULL, seen INTEGER);
+    CREATE INDEX IF NOT EXISTS gift_uid ON gift(uid, id);`);
 }
 export function createContacts({ db, ctx, now = () => Date.now() }) {
   const raw = db.raw, q = s => raw.prepare(s); contactTables(raw);
@@ -50,6 +55,7 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
     wait: q(`SELECT id, m FROM notice n WHERE who='all' AND off=0 AND t > ? AND t >= ? AND NOT EXISTS (SELECT 1 FROM notice_seen s WHERE s.nid=n.id AND s.uid=?) ORDER BY id DESC LIMIT ${CT.show}`),
     saw: q('INSERT OR IGNORE INTO notice_seen(nid,uid) VALUES(?,?)'), count: q('UPDATE notice SET seen=seen+1 WHERE id=?'),
     old: q('DELETE FROM notice_seen WHERE nid IN (SELECT id FROM notice WHERE t < ?)'), list: q('SELECT * FROM notice ORDER BY id DESC LIMIT 50'),
+    giftAdd: q('INSERT INTO gift(uid,t,n,m) VALUES(?,?,?,?)'), giftNew: q('SELECT id, n, m FROM gift WHERE uid=? AND seen IS NULL ORDER BY id LIMIT 5'), giftSaw: q('UPDATE gift SET seen=? WHERE id=? AND uid=? AND seen IS NULL'), gifts: q('SELECT t, n, m, seen FROM gift WHERE uid=? ORDER BY id DESC LIMIT 5'),
     want: q("SELECT COUNT(*) n FROM unews w JOIN users u ON u.id=w.uid WHERE w.yes=1 AND COALESCE(u.email,'') != ''"),
     all: q('SELECT COUNT(*) n FROM users'), lands: q("SELECT ct, COUNT(*) n FROM udev WHERE cur=1 AND ct != '' GROUP BY ct ORDER BY n DESC, ct LIMIT 60"),
   };
@@ -59,7 +65,7 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
   function hello(C) {
     const uid = C.user.id, u = db.userById(uid); if (!u) return; const y = young(uid); let news = newsOf(uid);
     if (y && news) { Q.setNews.run(uid, 0, now()); news = 0; }
-    ctx.send(C, { t: 'nw', news, ...(y ? { no: 1 } : {}), ...(news == null && !y && u.email ? { ask: 1 } : {}), ...(news == null && !y && now() - u.created < 60e3 ? { fresh: 1 } : {}), n: Q.wait.all(now() - CT.days * DAY, u.created, uid).reverse() });
+    ctx.send(C, { t: 'nw', news, ...(y ? { no: 1 } : {}), ...(news == null && !y && u.email ? { ask: 1 } : {}), ...(news == null && !y && now() - u.created < 60e3 ? { fresh: 1 } : {}), n: Q.wait.all(now() - CT.days * DAY, u.created, uid).reverse(), g: Q.giftNew.all(uid) });
   }
   function handle(C, m) {
     const uid = C.user.id;
@@ -67,6 +73,7 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
       const d = cleanDev(m); if (!d || C.devT) return; C.devT = 1;   // once each time they come in
       raw.exec('BEGIN'); try { Q.uncur.run(uid); Q.dev.run(uid, d.code, d.os, d.ver, d.br, d.scr, d.ct, now(), now()); Q.trim.run(uid, uid, CT.devs); raw.exec('COMMIT'); } catch (e) { raw.exec('ROLLBACK'); throw e; }
     } else if (m.a === 'news') { const on = m.on === true && !young(uid) ? 1 : 0; Q.setNews.run(uid, on, now()); ctx.send(C, { t: 'nw', news: on }); }
+    else if (m.a === 'got' && Number.isSafeInteger(m.id)) Q.giftSaw.run(now(), m.id, uid);
     else if (m.a === 'ok' && Number.isSafeInteger(m.id)) { const n = Q.one.get(m.id); if (n && (n.who === 'all' || (C.nwGot && C.nwGot.has(n.id))) && Q.saw.run(n.id, uid).changes) Q.count.run(n.id); }
   }
   // the owner writes to everybody, or to those playing now
@@ -78,7 +85,10 @@ export function createContacts({ db, ctx, now = () => Date.now() }) {
     for (const C of ctx.online.values()) { (C.nwGot ||= new Set()).add(id); ctx.send(C, { t: 'nw', n: [{ id, m }] }); }
     return id;
   }
+  // the owner gave a player money: they see it now, or the next time they come in (it waits until they press OK)
+  function giftText(s) { const m = cleanMsg(s) || GIFT; if (m.length > CT.msg) throw `The message is too long: ${CT.msg} letters at most.`; return m; }
+  function gift(uid, n, m) { const id = Number(Q.giftAdd.run(uid, now(), n, m).lastInsertRowid), C = ctx.online.get(uid); if (C) ctx.send(C, { t: 'nw', g: [{ id, n, m }] }); return id; }
   function stop(id) { if (!Number.isSafeInteger(id) || !Q.off.run(id).changes) return false; for (const C of ctx.online.values()) ctx.send(C, { t: 'nw', x: id }); return true; }
   const show = d => ({ name: phoneName(d.os, d.code, d.scr, d.ver), os: d.os, ver: d.ver || '', br: d.br || '', ct: d.ct || '', code: d.code, t: d.t });
-  return { hello, handle, post, stop, show, devs: uid => Q.devs.all(uid).map(show), news: uid => newsOf(uid), list: () => Q.list.all().map(n => ({ ...n, live: !n.off && n.who === 'all' && n.t > now() - CT.days * DAY })), want: () => Q.want.get().n, lands: () => Q.lands.all() };
+  return { hello, handle, post, stop, gift, giftText, gifts: uid => Q.gifts.all(uid), show, devs: uid => Q.devs.all(uid).map(show), news: uid => newsOf(uid), list: () => Q.list.all().map(n => ({ ...n, live: !n.off && n.who === 'all' && n.t > now() - CT.days * DAY })), want: () => Q.want.get().n, lands: () => Q.lands.all() };
 }

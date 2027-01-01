@@ -5,7 +5,7 @@ const CSS = `.nwT{display:flex!important;flex-direction:row!important;align-item
 .obox .nwT input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:var(--danfo)}.nwT small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}.nwP{margin:0;font-size:12.5px;line-height:1.35;color:var(--muted)}.nwP[hidden]{display:none}
 #nwC{position:fixed;z-index:47;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);width:min(380px,calc(100vw - 28px));max-height:calc(100% - 84px);overflow:auto;box-sizing:border-box;background:rgba(12,14,18,.985);border-top:3px solid #F2B705;border-radius:12px;padding:12px 16px 14px;color:#F7EFDF;font:500 16px/1.35 "Barlow Semi Condensed",system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.45);pointer-events:auto}
 #nwC[hidden]{display:none}#nwC h3{margin:0 0 4px;font:700 17px/1.2 "Barlow Semi Condensed",system-ui,sans-serif;color:#F2B705}#nwC p{margin:0 0 12px;overflow-wrap:anywhere}#nwC p small{display:block;margin-top:4px;font-size:13px;color:#BDB5A6}#nwC div{display:flex;gap:8px}
-#nwC button{flex:1;min-height:44px;border:0;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.13);color:#F7EFDF}#nwC button.y{background:#F2B705;color:#14120A}body.fbon #nwC,body.filming #nwC{display:none}
+#nwC button{flex:1;min-height:44px;border:0;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.13);color:#F7EFDF}#nwC button.y{background:#F2B705;color:#14120A}#nwC .g{margin:0 0 2px;font-size:34px;font-weight:800;line-height:1.1;color:#5FE08F}#nwC p.f{margin:0 0 8px;font-size:14px;color:#BDB5A6}body.fbon #nwC,body.filming #nwC{display:none}
 @media (max-height:480px){#nwC{top:calc(8px + env(safe-area-inset-top));max-height:calc(100% - 16px)}}`;
 const KEPT = 'We save your email, your kind of phone and your country, to look after your account and fix problems. We do not save your exact place.';
 
@@ -14,7 +14,7 @@ export function createNews(A) {
   const st = mk('style'); st.textContent = CSS; document.head.append(st);
   const tick = (big, small) => { const l = mk('label', 'nwT'), i = mk('input'), s = mk('span', '', big); i.type = 'checkbox'; s.append(mk('small', '', small)); l.append(i, s); return [l, i]; };
   const $ = s => document.querySelector(s);
-  let shown = false, no = false, news = null, ask = false, Q = [], cur = null, inAt = 0;
+  let shown = false, no = false, news = null, ask = false, Q = [], G = [], cur = null, inAt = 0;
 
   // on the card for a new account: next to the email box, and only while that box is there
   const [T, tI] = tick('Send me game news by email', 'You can stop it any time.'), P = mk('p', 'nwP', KEPT);
@@ -30,15 +30,16 @@ export function createNews(A) {
 
   const C = mk('section'); C.id = 'nwC'; C.hidden = true; C.setAttribute('role', 'dialog'); document.body.append(C);
   for (const e of ['pointerdown', 'touchstart', 'mousedown', 'click', 'wheel']) C.addEventListener(e, x => x.stopPropagation());
-  function card(kind, title, text, small, btns) {
+  function card(kind, title, text, small, btns, sum) {
     cur = kind; C.textContent = ''; C.setAttribute('aria-label', title); const p = mk('p', '', text), d = mk('div'); if (small) p.append(mk('small', '', small));
     for (const [t, y, f] of btns) { const b = mk('button', y ? 'y' : '', t); b.type = 'button'; b.addEventListener('click', () => { cur = null; C.hidden = true; f(); setTimeout(next, 400); }); d.append(b); }
-    C.append(mk('h3', '', title), p, d); C.hidden = false;
+    C.append(mk('h3', '', title)); if (sum) C.append(mk('p', 'g', '₦' + sum.toLocaleString('en-NG')), mk('p', 'f', 'It is in your pocket now.')); C.append(p, d); C.hidden = false;
     const r = C.getBoundingClientRect(), top = document.elementFromPoint(r.x + r.width / 2, r.bottom - 30);   // another screen covers it (choose your hustle, a film scene): wait for a better moment
     if (!top || !C.contains(top)) { C.hidden = true; cur = null; } else A.seen();
   }
   function next() {
-    const n = Q[0], due = ask && Date.now() - inAt > A.wait; if (cur || !(n || due) || !A.signed() || !A.free()) return;
+    const g = G[0], n = Q[0], due = ask && Date.now() - inAt > A.wait; if (cur || !(g || n || due) || !A.signed() || !A.free()) return;
+    if (g) return card(g, 'Naija Streets has credited you!', g.m, '', [['OK, thank you', 1, () => { G = G.filter(x => x.id !== g.id); A.send({ t: 'nw', a: 'got', id: g.id }); }]], g.n);
     if (n) return card(n, 'News from Naija Streets', n.m, '', [['OK', 1, () => { Q = Q.filter(x => x.id !== n.id); A.send({ t: 'nw', a: 'ok', id: n.id }); }]]);
     const say = on => { ask = false; A.send({ t: 'nw', a: 'news', on }); if (on) A.toast('Thank you. You can stop it under your email in Settings.', 3.5); };
     card('ask', 'Game news by email?', 'New places, clothes and events in Lagos, now and then. You can stop it any time.', KEPT, [['Yes, send it', 1, () => say(true)], ['No, thanks', 0, () => say(false)]]);
@@ -46,8 +47,9 @@ export function createNews(A) {
   setInterval(next, 1500);
 
   function on(m) {
-    if (m.x) { Q = Q.filter(x => x.id !== m.x); if (cur && cur.id === m.x) { cur = null; C.hidden = true; } return; }   // the owner took it back
+    if (m.x) { Q = Q.filter(x => x.id !== m.x); if (cur && !cur.n && cur.id === m.x) { cur = null; C.hidden = true; } return; }   // the owner took it back
     if (m.n) for (const n of m.n) if (!Q.some(x => x.id === n.id)) Q.push(n);
+    if (m.g) for (const g of m.g) if (g.n > 0 && !G.some(x => x.id === g.id)) G.push(g);   // money from the owner
     if (m.news !== undefined) { news = m.news; mI.checked = news === 1; M.hidden = no = !!m.no; look(); if (news != null) ask = false; }
     if (m.fresh && shown) { A.send({ t: 'nw', a: 'news', on: tI.checked }); tI.checked = false; }   // a new account: what they chose on the card
     else if (m.ask) ask = true;
@@ -65,6 +67,6 @@ export function createNews(A) {
   }
   // an old account just added its email on the card: what they chose next to it
   function mail() { if (no) return; ask = false; A.send({ t: 'nw', a: 'news', on: tI.checked }); tI.checked = false; }
-  function bye() { no = false; look(); Q = []; ask = false; cur = null; C.hidden = true; }
+  function bye() { no = false; look(); Q = []; G = []; ask = false; cur = null; C.hidden = true; }
   return { on, hello, bye, mail };
 }
