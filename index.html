@@ -21,13 +21,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="d79e86e6c2">
+<meta name="ns-build" content="426ffe52db">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=d79e86e6c2">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=426ffe52db">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -417,7 +417,7 @@ body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.
 .mc-t ul{list-style:none;margin:5px 0 0;padding:0}.mc-t li{position:relative;padding:0 0 3px 17px;font-size:13.5px;line-height:1.25;color:#e6ded0}.mc-t li::before{content:'';position:absolute;left:2px;top:3px;width:4px;height:8px;border:solid #7fdcab;border-width:0 2px 2px 0;transform:rotate(42deg)}.mc-t ul+small{margin-top:2px}
 .mc-th,.mc-sw{flex:1;display:block}.mc-sp{margin:auto;display:block}.mc-ic{flex:1;display:grid;place-items:center;background:#2c2824}.mc-ic svg{width:62px;height:62px;border-radius:14px}.mc-em{flex:1;display:grid;place-items:center;font-style:normal;font-size:56px;line-height:1;background:#3b3a2c}
 .mc-n.mc-lk{background:rgba(20,20,24,.9);color:#ffd98a}.mc.lock .mc-p img{filter:saturate(.85) brightness(.88)}.mc.own{border-color:#3f8f6b}.mc.own .mc-t{padding-bottom:11px}
-.sh-row i.sh-pi{flex:none;width:44px;height:44px}.sh-pi svg{display:block;width:44px;height:44px;border-radius:11px}.sh-row i.sh-pi~span:not(.sh-pay){flex:1;min-width:0}.shX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -8px 0 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(16,18,22,.86);color:#fff;font-size:17px;font-weight:700;line-height:1}.shop.hero>.shX{float:none;display:block;margin:-6px -8px -52px auto}.shop.asks>.shX,.shop.trip>.shX,.shop.lift>.shX{display:none}
+.sh-row i.sh-pi{flex:none;width:44px;height:44px}.sh-pi svg{display:block;width:44px;height:44px;border-radius:11px}.sh-row i.sh-row.plain>span:not(.sh-pay),.sh-pi~span:not(.sh-pay){flex:1;min-width:0}.shX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -8px 0 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(16,18,22,.86);color:#fff;font-size:17px;font-weight:700;line-height:1}.shop.hero>.shX{float:none;display:block;margin:-6px -8px -52px auto}.shop.asks>.shX,.shop.trip>.shX,.shop.lift>.shX{display:none}
 .shop>.done{display:block;width:100%;min-height:46px;margin-top:12px;border:1px solid var(--line);border-radius:11px;background:#2b2f36;color:#fff;font-weight:700;font-size:15px}.sh-row.back{background:none;border-style:dashed}
 @media (max-width:620px){.shop.cards.wide .sh-b{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.shop.cards.tall .sh-b{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
 @media (max-height:440px){.shop .mn-c,#shopCash{display:inline-block;margin:0 0 0 8px;padding:2px 9px}.shop.cards .sh-b{margin-top:8px}.shop.cards.wide .mc-p,.mc-p{aspect-ratio:16/9}.mc.tall .mc-p,.mc.sq .mc-p{aspect-ratio:1}.mc.tall .mc-p img{object-position:50% 20%}.shop.cards.wide .sh-b{grid-template-columns:repeat(auto-fill,minmax(188px,1fr))}.mc-t li{display:inline-block;margin-right:10px}}
@@ -1156,7 +1156,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=d79e86e6c2"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=426ffe52db"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1186,7 +1186,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=d79e86e6c2"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=426ffe52db"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
