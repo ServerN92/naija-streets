@@ -67,7 +67,7 @@ const CSS = `#bzW{position:fixed;z-index:57;left:50%;bottom:calc(12px + var(--sb
 #bzW .tp{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#c9c2b2}#bzW .tp span{flex:1}#bzW .tp button{border:0;border-radius:99px;background:rgba(255,255,255,.12);color:#f6f1e6;font:700 13px var(--fb,sans-serif);min-height:36px;padding:0 14px;cursor:pointer}
 #bzW p{margin:5px 0 8px;font-size:19px;font-weight:700;line-height:1.25}#bzW p b{color:#f3c64a}#bzW .tm{height:5px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:10px}#bzW .tm i{display:block;height:100%;background:#8fce9a;transform-origin:left;animation:bzT linear both}@keyframes bzT{to{transform:scaleX(0)}}
 #bzW .ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}#bzW .ds button{min-height:46px;border:0;border-radius:13px;background:#efe6d2;color:#1b1d22;font:700 14.5px/1.15 var(--fb,sans-serif);padding:5px 9px;cursor:pointer}#bzW .ds button.ok{background:#4f9a63;color:#fff}#bzW .ds button.no{background:#b5473b;color:#fff}
-body.bzwork .tbtns,body.bzwork #joy,body.bzwork .prompt,body.bzwork .goal{visibility:hidden}
+body.bzwork .tbtns,body.bzwork #joy,body.bzwork .prompt,body.bzwork .goal,body.bzwork .gd-ghost{visibility:hidden}
 @media (max-height:420px){#bzW{padding:8px 12px 9px;width:min(700px,calc(100vw - 24px))}#bzW p{font-size:16.5px;margin:2px 0 5px}#bzW .tm{margin-bottom:7px}#bzW .ds button{min-height:42px}#bzW .ds{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}`;
 
 export function createBusiness(api) {
