@@ -24,13 +24,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Naija Streets: Lagos</title>
 <meta name="description" content="Naija Streets: an open-world Lagos street game in your browser. Ride okada, enter danfo, dodge potholes.">
-<meta name="ns-build" content="3a5d09e86f">
+<meta name="ns-build" content="944a4cd526">
 <meta name="theme-color" content="#0E1014">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Naija Streets">
-<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=3a5d09e86f">');}</script>
+<script>if(window.NS_APP){document.documentElement.classList.add("app");document.write('<link rel="stylesheet" href="src/appui.css?v=944a4cd526">');}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -393,19 +393,38 @@ body.fbon #hud .brand,body.fbon #hud .me,body.fbon #clock,body.fbon #gMark,body.
 /* a price on its own tag, and under it the button */
 .sh-pay{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:96px}.sh-row b.sh-tag{align-self:flex-end;padding:3px 8px 3px 17px;background:#f4ead6;color:#1c1712;font-size:14px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}.sh-pay .sh-buy{min-height:40px}.sh-row i.th~.sh-pay .sh-buy{padding:0 8px;font-size:13px}
 /* food with its picture and price tag, people with their face and what they ask for */
-#menu.cards{width:min(735px,calc(100vw - 28px))}#menu.cards.few{width:min(440px,calc(100vw - 28px))}#menu.cards #menuBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:10px}#menu.cards.few #menuBody{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}#menu.cards .sh-row{grid-column:1/-1;margin:0}
-#menu.cards.three{width:min(590px,calc(100vw - 28px))}#menu.cards .done{min-height:44px;padding:0 22px;border-radius:10px;margin-top:12px}
+.shop.cards{width:min(735px,calc(100vw - 28px))}.shop.cards.few{width:min(440px,calc(100vw - 28px))}.shop.cards .sh-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:10px}.shop.cards.few .sh-b{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}.shop.cards .sh-row{grid-column:1/-1;margin:0}
+.shop.cards.three{width:min(590px,calc(100vw - 28px))}
 .mc{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:#1e1b18;border:1px solid var(--line)}.mc-p{position:relative;aspect-ratio:4/3;background:#3a2a20;display:flex;overflow:hidden}.mc-p img{display:block;flex:1;min-width:0;width:100%;height:100%;object-fit:cover}.mc-no{flex:1;display:grid;place-items:center;font-size:52px}
 .mc-tag{position:absolute;right:0;bottom:9px;padding:5px 9px 5px 19px;background:#f4ead6;color:#1c1712;font-size:15px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;clip-path:polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%)}.mc-tag::before{content:'';position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#3a2a20}
 .mc-n{position:absolute;left:7px;top:7px;padding:4px 8px;border-radius:9px;background:rgba(18,60,42,.92);color:#c9f5dd;font-style:normal;font-size:12px;font-weight:700}
 .mc-t{flex:1;padding:8px 10px 0}.mc-t b{display:block;font-size:16px;line-height:1.15}.mc-t small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.25}.mc-t i{display:inline-block;margin:3px 8px 0 0;font-style:normal;font-size:13px;font-weight:700;color:#e8c877}.mc-t i.on{color:#7fdcab}
 .mc-a{display:flex;gap:6px;padding:9px 10px 10px}.mc-a button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 5px;border:0;border-radius:10px;background:var(--danfo);color:var(--ink);font-weight:700;font-size:13.5px;line-height:1.1}.mc-a button.alt{background:#2d4a3e;color:#dff3e8}.mc-a button:disabled{background:rgba(255,255,255,.1);color:var(--muted)}
 /* a person: the photo on the left, like on a work badge, then the name, the price and the buttons */
-#menu.cards.hirers{width:min(700px,calc(100vw - 28px))}#menu.cards.hirers #menuBody{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}#menu.cards.hirers.few{width:min(440px,calc(100vw - 28px))}.mc.who{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto}.mc.who .mc-p{grid-row:1/3;aspect-ratio:auto;width:calc(74px + 38px*var(--n,1));min-height:132px;background:#9fb0ba}.mc.who .mc-p img{height:100%;width:0;object-position:50% 40%}.mc.who .mc-p img+img{border-left:2px solid #1e1b18}
+.shop.cards.hirers{width:min(700px,calc(100vw - 28px))}.shop.cards.hirers .sh-b{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}.shop.cards.hirers.few{width:min(440px,calc(100vw - 28px))}.mc.who{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto}.mc.who .mc-p{grid-row:1/3;aspect-ratio:auto;width:calc(74px + 38px*var(--n,1));min-height:132px;background:#9fb0ba}.mc.who .mc-p img{height:100%;width:0;object-position:50% 40%}.mc.who .mc-p img+img{border-left:2px solid #1e1b18}
 .mc.who .mc-t{padding-top:9px}.mc.who .mc-tag{position:static;clip-path:none;padding:0;margin:5px 0 0;background:none;color:#f4d58a;font-size:17px}.mc.who .mc-tag::before{display:none}.mc.who.live{border-color:#3f8f6b}
-@media (max-width:400px){#menu.cards #menuBody{gap:8px;grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}.mc-a{flex-direction:column;gap:5px}.mc-a button{flex:none}#menu.cards.hirers #menuBody{grid-template-columns:1fr}.mc.who .mc-p{width:calc(68px + 26px*var(--n,1))}.mc.who .mc-a{flex-direction:row}.mc.who .mc-a button{flex:1 1 0}}
+@media (max-width:400px){.shop.cards .sh-b{gap:8px;grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}.mc-a{flex-direction:column;gap:5px}.mc-a button{flex:none}.shop.cards.hirers .sh-b{grid-template-columns:1fr}.mc.who .mc-p{width:calc(68px + 26px*var(--n,1))}.mc.who .mc-a{flex-direction:row}.mc.who .mc-a button{flex:1 1 0}}
 @media (max-height:440px){.mc-p{aspect-ratio:16/10}}
-@media (min-width:560px) and (max-height:440px){#menu.cards,#menu.cards.hirers{max-width:calc(100vw - 178px)}}
+@media (min-width:560px) and (max-height:440px){.shop.cards,.shop.cards.hirers{max-width:calc(100vw - 178px)}}
+/* what you pay for, shown: the photo, what comes with it, the price on its tag (src/shopart.js) */
+.shop>h2{font-size:17px;line-height:1.2;margin:0 0 4px}.shop .mn-c,#shopCash{display:inline-block;margin:0;padding:4px 10px;border-radius:9px;background:rgba(120,200,150,.16);color:#c9f5dd;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.shop .mn-c{margin:5px 0 0;display:table}
+.mh{display:flex;flex-wrap:wrap;gap:2px;margin:-14px -16px 12px;background:#1b1815;overflow:hidden;border-radius:13px 13px 0 0}.mh[hidden]{display:none}.mh img,.mh-th{display:block;flex:1;min-width:0;width:0;height:clamp(112px,25vh,185px);object-fit:cover}.mh-sp{margin:auto;flex:none;width:168px;height:168px}
+.mh-t{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:4px 14px;padding:9px 16px 10px;box-sizing:border-box;background:#211e1a}.mh-t span{position:relative;padding-left:15px;color:#e6ded0;font-size:13.5px;line-height:1.3}.mh-t span::before{content:'';position:absolute;left:1px;top:3px;width:4px;height:8px;border:solid #7fdcab;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.shop.hero{width:min(430px,calc(100vw - 28px))}.shop.cards.hero.few{width:min(430px,calc(100vw - 28px))}
+.shop.cards.wide{width:min(820px,calc(100vw - 28px))}.shop.cards.wide .sh-b{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}.shop.cards.wide.few{width:min(540px,calc(100vw - 28px))}.shop.cards.wide .mc-p{aspect-ratio:3/2}
+.mc.sq .mc-p{aspect-ratio:1}
+.shop.cards.tall{width:min(760px,calc(100vw - 28px))}.shop.cards.tall .sh-b{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}.mc.tall .mc-p{aspect-ratio:4/5;background:#d9d3cb}.shop.cards.tall.few{width:min(440px,calc(100vw - 28px))}
+.shop.cards.plans,.shop.cards.hero.plans{width:min(470px,calc(100vw - 28px))}.mc.plan{background:#232a2c}.mc.plan .mc-t{padding-top:11px}.mc.plan strong{display:block;margin-top:5px;font-size:19px;line-height:1.1;color:#f4ead6;font-variant-numeric:tabular-nums}
+.mc-t ul{list-style:none;margin:5px 0 0;padding:0}.mc-t li{position:relative;padding:0 0 3px 17px;font-size:13.5px;line-height:1.25;color:#e6ded0}.mc-t li::before{content:'';position:absolute;left:2px;top:3px;width:4px;height:8px;border:solid #7fdcab;border-width:0 2px 2px 0;transform:rotate(42deg)}.mc-t ul+small{margin-top:2px}
+.mc-th,.mc-sw{flex:1;display:block}.mc-sp{margin:auto;display:block}.mc-ic{flex:1;display:grid;place-items:center;background:#2c2824}.mc-ic svg{width:62px;height:62px;border-radius:14px}.mc-em{flex:1;display:grid;place-items:center;font-style:normal;font-size:56px;line-height:1;background:#3b3a2c}
+.mc-n.mc-lk{background:rgba(20,20,24,.9);color:#ffd98a}.mc.lock .mc-p img{filter:saturate(.85) brightness(.88)}.mc.own{border-color:#3f8f6b}.mc.own .mc-t{padding-bottom:11px}
+.sh-row i.sh-pi{flex:none;width:44px;height:44px}.sh-pi svg{display:block;width:44px;height:44px;border-radius:11px}.sh-row i.sh-pi~span:not(.sh-pay){flex:1;min-width:0}.shX{position:sticky;top:0;float:right;z-index:3;width:44px;height:44px;margin:-6px -8px 0 8px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(16,18,22,.86);color:#fff;font-size:17px;font-weight:700;line-height:1}.shop.hero>.shX{float:none;display:block;margin:-6px -8px -52px auto}.shop.asks>.shX,.shop.trip>.shX,.shop.lift>.shX{display:none}
+.shop>.done{display:block;width:100%;min-height:46px;margin-top:12px;border:1px solid var(--line);border-radius:11px;background:#2b2f36;color:#fff;font-weight:700;font-size:15px}.sh-row.back{background:none;border-style:dashed}
+@media (max-width:620px){.shop.cards.wide .sh-b{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.shop.cards.tall .sh-b{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
+@media (max-height:440px){.shop .mn-c,#shopCash{display:inline-block;margin:0 0 0 8px;padding:2px 9px}.shop.cards .sh-b{margin-top:8px}.shop.cards.wide .mc-p,.mc-p{aspect-ratio:16/9}.mc.tall .mc-p,.mc.sq .mc-p{aspect-ratio:1}.mc.tall .mc-p img{object-position:50% 20%}.shop.cards.wide .sh-b{grid-template-columns:repeat(auto-fill,minmax(188px,1fr))}.mc-t li{display:inline-block;margin-right:10px}}
+/* a phone on its side: the photo on the left, the list on the right */
+@media (max-height:440px) and (min-width:620px){.shop.hero:not([hidden]),.shop.cards.hero.few:not([hidden]),.shop.cards.hero.plans:not([hidden]){display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:16px;width:min(700px,calc(100vw - 178px))}.shop.hero>.mh{grid-column:1;grid-row:1/5;align-self:start;position:sticky;top:-14px;margin:-14px 0 -14px -16px;flex-direction:column;flex-wrap:nowrap;border-radius:13px 0 12px 0}.shop.hero .mh img,.shop.hero .mh-th{width:100%;flex:none;height:118px}.shop.hero .mh-t{flex:none}.shop.hero>*{grid-column:2}.shop.hero>.shX{grid-row:1;justify-self:end;margin:-6px -8px 0 0}.shop.hero>h2{grid-row:1;padding-right:46px;align-self:center}.shop.hero .sh-b{align-self:start}}
+
 /* the driver's list: a road with stops */
 #menu.trip{width:min(372px,calc(100vw - 36px));padding:0;background:#12161c}#menu.trip>h2,#menu.trip>.note{display:none}#menu.trip .done{margin:0 14px 14px;width:calc(100% - 28px)}
 .tp-top{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--danfo);color:var(--ink);border-bottom:5px solid #14110a;box-shadow:inset 0 -4px 0 var(--danfo),inset 0 -8px 0 #14110a}.tp-top i{display:block;width:44px;height:44px;flex:none}.tp-top b{display:block;font-size:13px;font-weight:700;opacity:.75}.tp-top p{margin:1px 0 6px;font-size:18px;line-height:1.15;font-weight:800}
@@ -841,15 +860,18 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   <div class="xhair" id="xhair" hidden></div>
   <div class="hvig" id="hvig" aria-hidden="true"></div><div class="hitm" id="hitm" aria-hidden="true"></div><div class="harc" hidden></div><div class="harc" hidden></div><div class="harc" hidden></div>
   <div class="panel shop" id="shop" hidden role="dialog" aria-label="Black market">
+    <button type="button" class="shX" data-x="shopDone" aria-label="Close">✕</button>
     <h2>OGA SHEGE · BLACK MARKET</h2>
     <p class="note" style="margin:0" id="shopCash"></p>
-    <div id="shopBody"></div>
+    <div id="shopBody" class="sh-b"></div>
     <button type="button" class="done" id="shopDone">Done</button>
   </div>
   <div class="panel shop" id="menu" hidden role="dialog" aria-label="Menu">
+    <button type="button" class="shX" data-x="menuDone" aria-label="Close">✕</button>
+    <div class="mh" id="menuHero" hidden></div>
     <h2 id="menuTitle"></h2>
     <p class="note" style="margin:0" id="menuNote"></p>
-    <div id="menuBody"></div>
+    <div id="menuBody" class="sh-b"></div>
     <button type="button" class="done" id="menuDone">Done</button>
   </div>
   <div class="panel ward" id="ward" hidden role="dialog" aria-label="Wardrobe">
@@ -1135,7 +1157,7 @@ body.touchui .tbtns button:not(.tdrv){width:calc(var(--u) * var(--bs));height:ca
   </div>
 </div>
 
-<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=3a5d09e86f"><\/script>');</script>
+<script>if(window.NS_APP)document.write('<script src="src/appui.js?v=944a4cd526"><\/script>');</script>
 <div class="fscard" id="fsCard" hidden role="dialog" aria-label="Play full screen"></div>
 <script>
 // phones too old for the 3D engine (WebGL 2: iOS 15+, any recent Chrome) get a clear message instead of a page that reloads
@@ -1165,7 +1187,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
 // Which phones can play: below the line (iPhone 6s/7/8/SE 2016 on iOS 16 or older, Android phones with 1 GB or less), the
 // game would only restart over and over. Those phones get told plainly, with a "try anyway", before 40 MB is downloaded.
 (function(){
-  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=3a5d09e86f"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
+  function go(){ var s=document.createElement('script'); s.type='module'; s.src="src/game.js?v=944a4cd526"; s.onerror=function(){ window.__nsAgain(); }; s.onload=function(){ try{ sessionStorage.removeItem('ns-again'); }catch(e){} }; document.body.appendChild(s); }
   if(window.__nsNoGL||window.__nsGoing) return;   // (on the way to the other edition: download nothing here)
   var ua=navigator.userAgent, ios=/iP(hone|od)/.test(ua), m=/OS (\d+)_/.exec(ua), iv=m?+m[1]:0, big=Math.max(screen.width,screen.height), dm=+navigator.deviceMemory||0, tried=false;
   try{ tried=localStorage.getItem('naija-tryweak')==='1'; }catch(e){}
