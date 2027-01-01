@@ -7,6 +7,7 @@
 // their own phone. At 100 they are knocked out: they go down for a few seconds, the winner takes 10% of their pocket
 // money (₦20,000 at most, and only if they carry ₦10,000 or more), and they cannot be hit again for two minutes.
 // Somebody who just signed in is protected for 45 seconds, until they throw a blow themselves.
+import { peaceful } from './peace.js';
 export const PVP = {
   dmg: { jab: 9, cross: 11, kick: 15, heavy: 20, drop_kick: 26, gp: 10 },
   reach: { jab: 1.6, cross: 1.7, kick: 2.1, heavy: 2.2, drop_kick: 3.2, gp: 1.9 },
@@ -35,6 +36,7 @@ export function createPvp({ now = () => Date.now(), rand = Math.random, log = ()
     if (!A.has || A.h || A.v || !B.has || B.h || B.v) return;
     if ((A.in || '') !== (B.in || '') || (A.in && !(C.seen && C.seen.has(B.id)))) return;   // never through the walls of a building
     if (T.ko > t) return;
+    if (peaceful(A) || peaceful(B)) return no(C, B.id, 'Peace ground. No weapons and no fighting near the church or the mosque.');
     if (T.guard > t) return no(C, B.id, T.fresh ? `${B.name} just came online. Leave am small.` : `${B.name} don fall already. Leave am.`);
     const dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz);
     if (d > PVP.reach[k] + PVP.slack || Math.abs(A.y - B.y) > 1.6) return;
