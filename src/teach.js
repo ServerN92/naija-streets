@@ -80,7 +80,7 @@ export function createTeach(A) {
   // the server says where the lesson is: the line was away, or an answer did not fit. The page goes there
   function resync(m) { const L = S.L, K = P(); if (!L) return A.send({ a: 'stop' });   // (this page was opened new: the class it knew is gone)
     L.off = 0; wait = null; flash = null; key = ''; L.i = m.ro; L.qi = m.qa; L.bi = m.ba; L.bq = -1; if (m.T >= 0) { L.t1 = now() - m.T; L.ph = m.T >= L.teach ? 'book' : 'teach'; L.msg = ''; } else L.ph = 'roll';
-    L.need.forEach((n, i) => { if (m.nr[i] >= 0) { if (n.st !== 'done') { n.st = 'done'; K.sign(n.k, null); K.rest(n.k); } } else if (n.st === 'gone' && m.T - n.at <= L.ttl) n.st = ''; }); if (L.bi >= L.bk.length) finish(); }
+    L.need.forEach((n, i) => { if (m.nr[i] >= 0) { if (n.st !== 'done') { n.st = 'done'; K.sign(n.k, null); K.rest(n.k); } } else if (n.st === 'gone' && m.T - n.at <= L.ttl) n.st = ''; }); if (L.bi >= L.bk.length) L.end = now() - 1500; }   // (in a moment: the server must see you in the class first)
   // the line is back, but the lesson is over on the server
   function lost() { if (S.L.end) { S.L.off = 0; return finish(); } S.L = null; wait = null; flash = null; const K = P(); for (let i = 0; i < 20; i++) { K.sign(i, null); K.rest(i); } A.point(false); hide(); A.toast('The line was away too long. This lesson is not paid. Start it again at the board.', 5); }
   function paid(m) { if (!S.L) return; const K = P(); S.L = null; flash = null; wait = null; A.point(false); for (let i = 0; i < 20; i++) { K.sign(i, null); K.rest(i); } A.board(['Class is over', 'Go home safely!']); S.done = m; A.paid(m); }

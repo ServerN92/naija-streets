@@ -72,7 +72,7 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
   // where the lesson is now: the page puts itself right with it (after a dropped line, or when an answer did not fit)
   const sync = (C, L) => ctx.send(C, { t: 'tchsync', T: L.t1 ? now() - L.t1 : -1, ro: L.ro.length, qa: L.qa.length, nr: L.need.map(n => n.r), ba: L.ba.length });
   // the line is back: the clock of the lesson stood still meanwhile. Too late, and it counts as walking out
-  function back(uid) { const L = live.get(uid); if (!L || !L.off) return L; const g = now() - L.off; if (g > TCH.hold) { drop(uid); return undefined; } L.off = 0; L.t0 += g; if (L.t1) L.t1 += g; return L; }
+  function back(uid) { const L = live.get(uid); if (!L || !L.off) return L; const g = now() - L.off; if (g > TCH.hold) { drop(uid); return undefined; } L.off = 0; L.at = now(); L.t0 += g; if (L.t1) L.t1 += g; return L; }
   function bye(C) { const L = C.user && live.get(C.user.id), D = L && ctx.online.get(C.user.id); if (L && !L.off && (!D || D === C)) L.off = now(); }
   function hello(C) { const L = back(C.user.id); me(C); if (L) sync(C, L); }
   function tick() { week(); for (const [uid, L] of live) if (L.off && now() - L.off > TCH.hold) drop(uid); for (const [uid, p] of paid) if (now() - p.t > 10 * 60e3) paid.delete(uid); }
@@ -128,6 +128,7 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
       case 'end': {
         if (!L) { const p = paid.get(uid); if (p && t - p.t < 10 * 60e3) { ctx.send(C, p.m); return me(C); } err(C, 'You have no lesson running.'); return me(C); }   // (paid already: the same slip again, no second pay)
         if (!L.t1 || t < L.t1 + TCH.teach - TCH.slack) return sync(C, L);
+        if (ctx.at && !ctx.at(C) && t - (L.at || 0) < 8e3) return sync(C, L);   // (the line is just back: where you stand is not known yet)
         if (ctx.at && !ctx.at(C) || t - L.t0 > TCH.old) { drop(uid); err(C, 'You were not in the class. That lesson is not paid.'); return me(C); }
         live.delete(uid); const day = T(t); if (d.day !== day) { d.day = day; d.n = 0; } if (d.n >= TCH.perDay || d.l >= TCH.season) return me(C);
         if (L.qa.length < TCH.minAsk) { feelings(L, d, true); save(uid, d); err(C, 'You did not teach. Nothing is paid, and the children noticed.'); return me(C); }

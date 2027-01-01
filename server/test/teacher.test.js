@@ -90,6 +90,7 @@ test('no answer is met with silence: twice is the same answer, a wrong moment sa
 test('a dropped line: the lesson waits with its clock stopped, goes on, and is paid once', () => {
   const T = setup(), a = T.mk('Ada'); T.go(a, 'join'); T.go(a, 'start'); const L = T.last('Ada', 'tchgo'); L.roll.forEach((k, i) => T.go(a, 'roll', { i, v: !L.ab.includes(k) })); T.go(a, 'q', { i: 0, v: answer(L.q[0]) }); T.adv(10e3); T.T.bye(a); T.adv(60e3); T.T.tick(); T.T.hello(a);
   assert.equal(T.me('Ada').ls, 1); const s = T.last('Ada', 'tchsync'); assert.deepEqual([s.T, s.ro, s.qa, s.ba], [10e3, 5, 1, 0]); for (let i = 1; i < 5; i++) { T.adv(TCH.gap); T.go(a, 'q', { i, v: answer(L.q[i]) }); } T.adv(TCH.teach); L.bk.forEach((b, i) => T.go(a, 'book', { i, v: true }));
+  T.T.bye(a); T.T.hello(a); a.at = false; T.go(a, 'end'); assert.equal(T.last('Ada', 'tchsync').ba, 4, 'just back: not thrown away'); assert.equal(a.cash, 0); a.at = true;
   T.go(a, 'end'); assert.equal(a.cash, 150000); const p = T.last('Ada', 'tchpaid'); T.T.bye(a); T.T.hello(a); assert.equal(T.me('Ada').ls, 0); const c = T.sent.length; T.go(a, 'end'); assert.equal(T.sent[c][1], p, 'the slip comes again'); assert.equal(a.cash, 150000, 'the money does not'); assert.equal(T.rec(a).n, 1);
 });
 test('away too long is walking out; a second sign in does not stop the lesson of the first', () => {
