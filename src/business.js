@@ -219,9 +219,12 @@ export function createBusiness(api) {
   // ---- a shift behind the counter: the server says what each customer wants
   function order(m) {
     const b = B[m.id], R = b && RK[b.kind]; if (!R) return;
-    if (!WORK) { if (api.menuOpen() && api.closeMenu) api.closeMenu(); const w = W(b, KINDS[b.kind].staff.x * (b.side || 1), KINDS[b.kind].staff.z); WORK = { b, el: document.createElement('section'), n: 0 }; WORK.el.id = 'bzW'; WORK.el.setAttribute('role', 'dialog'); WORK.el.setAttribute('aria-label', 'Your shift'); document.body.append(WORK.el); document.body.classList.add('bzwork'); people(b); api.work(true, w.x, w.z, b.ry); }
+    if (!WORK) { if (api.menuOpen() && api.closeMenu) api.closeMenu(); const w = W(b, KINDS[b.kind].staff.x * (b.side || 1), KINDS[b.kind].staff.z); WORK = { b, el: document.createElement('section'), n: 0 }; WORK.el.id = 'bzW'; WORK.el.setAttribute('role', 'dialog'); WORK.el.setAttribute('aria-label', 'Your shift'); document.body.append(WORK.el); document.body.classList.add('bzwork'); freeMouse(); people(b); api.work(true, w.x, w.z, b.ry); }
     const X = WORK; clearTimeout(X.late); clearTimeout(X.wait); X.next = m; const wait = X.n ? 480 : 0; X.n++; clearTimeout(X.show); X.show = setTimeout(() => showOrder(m, R), wait); X.t0 = performance.now();
   }
+  // the dishes are buttons: the mouse must be free in a shift, also after a click on the street (hold and pull still looks round)
+  const freeMouse = () => { if (WORK && document.pointerLockElement) document.exitPointerLock(); };
+  document.addEventListener('pointerlockchange', freeMouse);
   function showOrder(m, R) {
     const X = WORK; if (!X) return; const E = X.el, mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }; X.sent = false; E.textContent = '';
     const tp = mk('div', 'tp'), off = mk('button', '', 'Go home'); off.type = 'button'; off.addEventListener('click', () => leave()); tp.append(mk('span', '', `Customer ${m.i} of ${m.of} · ${m.ok} served · ${naira(m.got)}`), off);

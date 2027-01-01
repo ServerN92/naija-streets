@@ -11446,7 +11446,9 @@ function closeMenu(){ if(!MENU.open) return; if(CST.on) cstClose(); if(JETS) JET
 // a tap beside a list puts it away, like Done (not a question you must answer, and not a drag to look around)
 { let D=null; const on=()=>MENU.open&&!MENU.ask&&MENU.title!=='ONE CHANCE!'&&!$('#menu').hidden?'m'+MENU.k:DEALER.open?'s':'';
   addEventListener('pointerdown',e=>{ const k=on(); D=k&&!(e.target.closest&&e.target.closest('#menu,#shop'))?{k,id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}:null; },{capture:true,passive:true});
-  addEventListener('pointerup',e=>{ const d=D; D=null; if(!d||d.id!==e.pointerId||on()!==d.k||performance.now()-d.t>600||Math.hypot(e.clientX-d.x,e.clientY-d.y)>14) return; if(d.k==='s') closeShop(); else closeMenu(); },{capture:true,passive:true}); }
+  addEventListener('pointerup',e=>{ const d=D; D=null; if(!d||d.id!==e.pointerId||on()!==d.k||performance.now()-d.t>600||Math.hypot(e.clientX-d.x,e.clientY-d.y)>14) return; if(d.k==='s') closeShop(); else closeMenu(); },{capture:true,passive:true});
+  // a long press or a pull beside an open list locks the mouse and the list stays: give the mouse back, or no button can be clicked (a short click puts the list away and keeps the lock)
+  document.addEventListener('pointerlockchange',()=>{ if(document.pointerLockElement&&(MENU.open||DEALER.open)) setTimeout(()=>{ if(document.pointerLockElement&&(MENU.open||DEALER.open)) document.exitPointerLock(); },on()?700:0); }); }
 // "Where you dey go?": the driver's list looks like a road with stops on it, not like a shop
 function tripUI(){ const b=$('#menuBody'), T=MENU.trip, el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }, ic=(k,z)=>{ const i=el('i'); i.innerHTML=iconSvg(k,z,true); return i; };
   b.textContent=''; const top=el('div','tp-top'), say=el('div'); say.append(el('b',null,MENU.title),el('p',null,MENU.note)); top.append(ic(T.ic,44),say);

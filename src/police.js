@@ -73,7 +73,7 @@ export function createPolice(api) {
       const A = ASK, answer = yes => { if (ASK === A) send({ t: 'law', a: yes ? 'settleok' : 'settleno', i: A.i }); else api.toast('That offer is gone.', 2); ASK = null; api.closeMenu(); };
       return api.openMenu('SETTLE?', `${A.n} ${stars(A.s)} wants to settle you with ${naira(A.amt)}. Take it and he walks free. X-Squad catches some officers.`, () => [
         { name: `Collect the ${naira(A.amt)}`, sub: 'His stars are gone', btn: 'COLLECT', act() { answer(true); } },
-        { name: 'Refuse', sub: '"I no dey collect bribe. You dey under arrest."', btn: 'REFUSE', act() { answer(false); } }]);
+        { name: 'Refuse', sub: '"I no dey collect bribe. You dey under arrest."', btn: 'REFUSE', act() { answer(false); } }], true);   // (a question: a click on the street does not put it away or take the mouse)
     }
     const M = ST.me; api.openMenu('NIGERIA POLICE · MUSHIN', !M ? 'Connecting…' : M.cop ? `${M.rank} ${api.myName()} · ${M.arrests} arrests · today ${naira(M.today)} · all time ${naira(M.earned)}${M.ban ? ` · suspended ${Math.ceil(M.ban / 36e5)} h more` : ''}` : 'Catch the wanted players of Lagos', Object.assign(rows, { v: 'law ' + VIEW }));
   }
