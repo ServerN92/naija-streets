@@ -13,69 +13,69 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=5f3b946c90';
-import * as C2 from './char2.js?v=5f3b946c90';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=5f3b946c90';
-import { createPhone } from './phone.js?v=5f3b946c90';
-import { createGuide } from './guide.js?v=5f3b946c90'; import * as PIN from './pins.js?v=5f3b946c90'; import { createWayLine, createTurnChip } from './wayline.js?v=5f3b946c90'; import { taxiLight } from './taxilight.js?v=5f3b946c90';
+import * as CLOCK from './clock.js?v=6a4f69a939';
+import * as C2 from './char2.js?v=6a4f69a939';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=6a4f69a939';
+import { createPhone } from './phone.js?v=6a4f69a939';
+import { createGuide } from './guide.js?v=6a4f69a939'; import * as PIN from './pins.js?v=6a4f69a939'; import { createWayLine, createTurnChip } from './wayline.js?v=6a4f69a939'; import { taxiLight } from './taxilight.js?v=6a4f69a939';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=5f3b946c90';
-import { createHair } from './hair.js?v=5f3b946c90';
-import { createFaces } from './face.js?v=5f3b946c90';
-import { createHome } from './home.js?v=5f3b946c90';
-import * as INTERIOR from './interior.js?v=5f3b946c90';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=5f3b946c90';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=5f3b946c90';
-import { STAND, createDealer } from './dealer.js?v=5f3b946c90';
-import { createMega } from './mega.js?v=5f3b946c90';
-import { createFans } from './fans.js?v=5f3b946c90';
-import { createGrad, drawCap } from './grad.js?v=5f3b946c90';
-import { createTidy } from './tidy.js?v=5f3b946c90'; import { createPets, petClean } from './pets.js?v=5f3b946c90'; import { createPetBody } from './petbody.js?v=5f3b946c90'; import * as PETWR from './petwear.js?v=5f3b946c90'; import { createServicesApp } from './services.js?v=5f3b946c90'; import { createCraftApp } from './craft.js?v=5f3b946c90';
-import * as BKX from './bankjob.js?v=5f3b946c90'; import * as BKY from './bankyard.js?v=5f3b946c90'; import * as DCODE from './dresscode.js?v=5f3b946c90'; import * as LIFTB from './liftui.js?v=5f3b946c90'; import * as RESTOX from './resto.js?v=5f3b946c90'; import { createRestoSale } from './restosale.js?v=5f3b946c90'; import { createChatRoom } from './chatroom.js?v=5f3b946c90'; import { createPeople } from './people.js?v=5f3b946c90'; import { createTalk } from './talk.js?v=5f3b946c90'; import { createLiveMap } from './livemap.js?v=5f3b946c90'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=5f3b946c90';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=5f3b946c90';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=5f3b946c90';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=5f3b946c90';
-import * as SHOEB from './shoes.js?v=5f3b946c90'; import * as NAILS from './nails.js?v=5f3b946c90'; import * as LOOKB from './looks.js?v=5f3b946c90'; import { createDress } from './dress.js?v=5f3b946c90';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=5f3b946c90';
-import { createTailor } from './tailor.js?v=5f3b946c90';
-import * as BATHX from './bath.js?v=5f3b946c90';
+import { createFootball } from './football.js?v=6a4f69a939';
+import { createHair } from './hair.js?v=6a4f69a939';
+import { createFaces } from './face.js?v=6a4f69a939';
+import { createHome } from './home.js?v=6a4f69a939';
+import * as INTERIOR from './interior.js?v=6a4f69a939';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=6a4f69a939';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=6a4f69a939';
+import { STAND, createDealer } from './dealer.js?v=6a4f69a939';
+import { createMega } from './mega.js?v=6a4f69a939';
+import { createFans } from './fans.js?v=6a4f69a939';
+import { createGrad, drawCap } from './grad.js?v=6a4f69a939';
+import { createTidy } from './tidy.js?v=6a4f69a939'; import { createPets, petClean } from './pets.js?v=6a4f69a939'; import { createPetBody } from './petbody.js?v=6a4f69a939'; import * as PETWR from './petwear.js?v=6a4f69a939'; import { createServicesApp } from './services.js?v=6a4f69a939'; import { createCraftApp } from './craft.js?v=6a4f69a939';
+import * as BKX from './bankjob.js?v=6a4f69a939'; import * as BKY from './bankyard.js?v=6a4f69a939'; import * as DCODE from './dresscode.js?v=6a4f69a939'; import * as LIFTB from './liftui.js?v=6a4f69a939'; import * as RESTOX from './resto.js?v=6a4f69a939'; import { createRestoSale } from './restosale.js?v=6a4f69a939'; import { createChatRoom } from './chatroom.js?v=6a4f69a939'; import { createPeople } from './people.js?v=6a4f69a939'; import { createTalk } from './talk.js?v=6a4f69a939'; import { createLiveMap } from './livemap.js?v=6a4f69a939'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=6a4f69a939';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=6a4f69a939';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=6a4f69a939';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=6a4f69a939';
+import * as SHOEB from './shoes.js?v=6a4f69a939'; import * as NAILS from './nails.js?v=6a4f69a939'; import * as LOOKB from './looks.js?v=6a4f69a939'; import { createDress } from './dress.js?v=6a4f69a939';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=6a4f69a939';
+import { createTailor } from './tailor.js?v=6a4f69a939';
+import * as BATHX from './bath.js?v=6a4f69a939';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=5f3b946c90';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=5f3b946c90';
-import { createWorkRooms } from './work.js?v=5f3b946c90';
-import { createHomeRooms } from './homes.js?v=5f3b946c90';
-import { createLounge, LOUNGE } from './lounge.js?v=5f3b946c90';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=5f3b946c90';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=5f3b946c90';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=5f3b946c90';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=5f3b946c90';
-import { createDance } from './dance.js?v=5f3b946c90';
-import { createSecret } from './secret.js?v=5f3b946c90';
-import { createSeller } from './seller.js?v=5f3b946c90';
-import { createBag } from './bag.js?v=5f3b946c90';
-import { createSkate } from './skatesport.js?v=5f3b946c90';
-import { createFarm } from './farm.js?v=5f3b946c90';
-import { createCrops } from './farmcrops.js?v=5f3b946c90'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=5f3b946c90'; import { createFarmBody } from './farmbody.js?v=5f3b946c90';
-import { createAnimals } from './animals.js?v=5f3b946c90';
-import { createNature } from './nature.js?v=5f3b946c90';
-import { createBusiness } from './business.js?v=5f3b946c90';
-import { createOnline } from './online.js?v=5f3b946c90';
-import { createPolice } from './police.js?v=5f3b946c90';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=5f3b946c90';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=5f3b946c90';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=5f3b946c90';
-import { createHomeLife } from './homelife.js?v=5f3b946c90';
-import { createShisha } from './shisha.js?v=5f3b946c90';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=6a4f69a939';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=6a4f69a939';
+import { createWorkRooms } from './work.js?v=6a4f69a939';
+import { createHomeRooms } from './homes.js?v=6a4f69a939';
+import { createLounge, LOUNGE } from './lounge.js?v=6a4f69a939';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=6a4f69a939';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=6a4f69a939';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=6a4f69a939';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=6a4f69a939';
+import { createDance } from './dance.js?v=6a4f69a939';
+import { createSecret } from './secret.js?v=6a4f69a939';
+import { createSeller } from './seller.js?v=6a4f69a939';
+import { createBag } from './bag.js?v=6a4f69a939';
+import { createSkate } from './skatesport.js?v=6a4f69a939';
+import { createFarm } from './farm.js?v=6a4f69a939';
+import { createCrops } from './farmcrops.js?v=6a4f69a939'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=6a4f69a939'; import { createFarmBody } from './farmbody.js?v=6a4f69a939';
+import { createAnimals } from './animals.js?v=6a4f69a939';
+import { createNature } from './nature.js?v=6a4f69a939';
+import { createBusiness } from './business.js?v=6a4f69a939';
+import { createOnline } from './online.js?v=6a4f69a939';
+import { createPolice } from './police.js?v=6a4f69a939';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=6a4f69a939';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=6a4f69a939';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=6a4f69a939';
+import { createHomeLife } from './homelife.js?v=6a4f69a939';
+import { createShisha } from './shisha.js?v=6a4f69a939';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=5f3b946c90';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=5f3b946c90';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=5f3b946c90';   // the twenty places a new player can start from
-const BUILD='5f3b946c90';
-import { createWetBridge } from './wet.js?v=5f3b946c90';
-import { createSpeedFx } from './speedfx.js?v=5f3b946c90';
-import { createJets } from './jets.js?v=5f3b946c90';
+import * as SUITEX from './suiteshop.js?v=6a4f69a939';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=6a4f69a939';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=6a4f69a939';   // the twenty places a new player can start from
+const BUILD='6a4f69a939';
+import { createWetBridge } from './wet.js?v=6a4f69a939';
+import { createSpeedFx } from './speedfx.js?v=6a4f69a939';
+import { createJets } from './jets.js?v=6a4f69a939';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -126,7 +126,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=5f3b946c90',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=6a4f69a939',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -2259,7 +2259,7 @@ const planeCopy=()=>{ const c=PLANE.g.clone(); c.traverse(o=>{ if(o.isMesh){ o.c
 function castSit(id){ const C=PEOPLE.casts[id]; if(!C) return null; if(C._sit!==undefined) return C._sit; let k=null;
   try{ const D=C2.skeletonInfo(C.tpl), M=V2.movesDone, src=M&&M.g.animations.find(a=>a.name==='v2_sit'); k=src?C2.retargetClip(src,M.S,D,{norm:true}):C2.poseClip(D,'npc_sit',C2.POSES.sit); }catch(e){ console.warn('sit',id,e); }
   if(!V2.movesDone) v2Moves().catch(()=>{}); return C._sit=k; }
-const townCasts=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&k!=='schoolboy');
+const townCasts=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&NOT_KID(k));
 function setPerson(id,at,clip,list){ const C=PEOPLE.casts[id]; if(!C||!clip) return null; const inner=cloneCast(C), root=new THREE.Group(); root.scale.setScalar(C.sc); root.add(inner); inner.position.y=C.y0;
   root.position.set(at.x,at.y||0,at.z); root.rotation.y=at.yaw||0; scene.add(root); const mixer=new THREE.AnimationMixer(inner), a=mixer.clipAction(clip); a.play(); a.time=Math.random()*clip.duration;
   root.traverse(o=>{ if(o.isMesh){ o.castShadow=Q.shadows; o.layers.set(1); } }); const f={root,mixer,clip:clip.name,nm:clip.name,cast:id}; FACES.on(inner,f); list.push(f); return f; }
@@ -3058,7 +3058,8 @@ const CAST={
   hawker:    {f:1,h:1.84,w:.8, idle:['idle_2','idle_1'],                 tw:0,  look:['#4a2c1a','#1aa3a8','#7a2b3a','#3b2f28','#d9482b'], tray:1},
   baba:      {f:0,h:1.77,w:.7, idle:['idle_baba','idle_1'],              tw:0,  look:['#3f2616','#f2f0ea','#f2f0ea','#5a3b22','#23407a']},
   areaboy:   {f:0,h:1.80,w:1.3,idle:['fight_idle','idle_1','phone','text'], tw:.25,look:['#5a3825','#2f6b45','#3a3a3c','#141414','#141110']},
-  schoolboy: {f:0,h:1.45,w:.6, idle:['idle_1','text','idle_2'],          tw:.15,look:['#4a2c1a','#dde8f4','#1f2d4d','#141414','#141110']},
+  schoolgirl:{f:0,h:1.26,w:.45,idle:['idle_1','idle_2'],                 tw:0,  look:['#5a3825','#dde8f4','#1a2f63','#141414','#141110'],kid:1},
+  schoolboy: {f:0,h:1.28,w:.45,idle:['idle_1','idle_2'],                 tw:0,  kid:1,look:['#4a2c1a','#dde8f4','#1f2d4d','#141414','#141110']},
   girl:      {f:1,h:1.68,w:.8, idle:['f_idle','f_talk','f_think','f_bashful','text'], tw:.35,look:['#5a3825','#f0eeea','#55565c','#141414','#141110'],fight:1},   // the female player's body too
   suit_lady: {f:1,h:1.72,w:.45,idle:['idle_suit','f_talk','f_think','phone'], tw:.2, look:['#7b5032','#5a5d68','#4a4d58','#3a3028','#141110']},
   // the police (only come with the vans): a plain-clothes officer in a POLICE cap, and a heavy policewoman in black tactical kit
@@ -3094,7 +3095,7 @@ const M_STREET=['vest_jeans','senator','kaftan','jersey','tee_jeans','suit','sin
 const ROLE_M={baba:[['p_sule',['kaftan','senator']],['p_segun',['senator','kaftan','polo']]],
   areaboy:[['p_femi',['singlet','jersey','hoodie']],['p_chidi',['singlet','jersey']],['p_tunde',['jersey','tee_jeans','singlet','hoodie']],['p_emeka',['hoodie','tee_jeans','jersey']]],
   police_m:[['p_okon',['police']],['p_chidi',['police']],['p_musa',['police']]],
-  schoolboy:[['p_tobi',['polo']]]};   // Tobi in his school shirt and trousers
+  schoolboy:[['p_tobi',['uniform']]]};   // Tobi in his school shirt and shorts
 // the first men are street people now: nobody picks them any more, and whoever played one is the new Chidi, in the clothes and the haircut he had on
 const MEN_OLD=new Set(['p_tunde','p_emeka','p_dayo','p_musa','p_femi','p_segun','p_sule','p_okon']);
 try{ const l=localStorage.getItem('naija-look2'), old=MEN_OLD.has(l)?l:PROFILE&&MEN_OLD.has(PROFILE.c)?PROFILE.c:null;
@@ -3108,12 +3109,16 @@ const M_IN=(()=>{ let me=null; try{ me=localStorage.getItem('naija-look2'); }cat
   return {set:S,pick}; })();
 for(const id in MEN){ const on=M_IN.set.has(id); CAST[id]={f:0,h:1.8,w:on?.3:0,idle:['idle_1','idle_2','phone','text'],tw:.2,look:[M_SKIN[id],'#0e8a44','#16161a','#111111','#141110'],v2:1,lazy:!on,fits:M_STREET}; }
 for(const r in M_IN.pick) CAST[r].as=M_IN.pick[r];
+// the children (about 8): Tobi, and Ife in her pinafore (the iPhone version keeps Tobi alone: less to hold). Nobody can hurt, rob or carry a child, and a child is
+// never anything but a child: not in cars, clubs, offices, cells or gangs
+CAST.schoolgirl.as=['p_ife',['uniform']]; if(IPH) Object.assign(CAST.schoolgirl,{w:0,lazy:1});
+const isChild=p=>!!(p&&CAST[p.cast]&&CAST[p.cast].kid), NOT_KID=k=>!CAST[k].kid;
 // the EFCC officers: the same people as the police, in their EFCC uniform (black vest, EFCC in yellow, name tag): no more files to load
 CAST.efcc_m={...CAST.police_m,cop:1,as:[(M_IN.pick.police_m||['p_okon'])[0],['efcc']]};
 CAST.efcc_f={...CAST.police_f,cop:1,as:[(W_IN.pick.police_f||['p_halima'])[0],['efcc']]};
-// school runs (07:00–08:30, 13:30–15:30 game time) bring out the schoolboys; late night has fewer hawkers and babas
-function pickCast(hour){ const school=hour!=null&&((hour>=7&&hour<8.5)||(hour>=13.5&&hour<15.5)), night=hour!=null&&(hour>=21||hour<5.5); let tot=0; const w={};
-  for(const k in CAST){ let x=CAST[k].w; if(k==='schoolboy') x*=school?5:night?0:.5; if(night&&(k==='baba'||k==='hawker')) x*=.3; if(night&&k==='areaboy') x*=1.6; w[k]=x; tot+=x; }
+// school runs (07:00–08:30, 13:30–17:00 game time) bring out the children; late night has fewer hawkers and babas
+function pickCast(hour){ const school=hour!=null&&((hour>=7&&hour<8.5)||(hour>=13.5&&hour<17)), night=hour!=null&&(hour>=21||hour<5.5); let tot=0; const w={};
+  for(const k in CAST){ let x=CAST[k].w; if(CAST[k].kid) x*=night||hour>=19.5||hour<6.3?0:school?2.6:.8; if(night&&(k==='baba'||k==='hawker')) x*=.3; if(night&&k==='areaboy') x*=1.6; w[k]=x; tot+=x; }
   let r=MR()*tot; for(const k in w){ r-=w[k]; if(r<=0) return k; } return 'mama'; }
 
 // where you stand outside your door: a few steps out, so the camera behind you has room (not inside the house)
@@ -4339,7 +4344,7 @@ function radioPress(){ if(!SND||!SND.SONGS.length) return; if(!MUS.on){ MUS.on=t
 let SPEAKERS=null;
 // people talk out loud (recorded Pidgin lines, assets/sounds say_*): a family per kind of line, women's lines in say_*_f
 const SAYV={t:0};
-function sayAt(p,fam,gain=1){ if(!SND||!p||T0-SAYV.t<.8) return; const f=p.cast&&CAST[p.cast]&&CAST[p.cast].f&&SND.has(fam+'_f')?fam+'_f':fam; if(!SND.has(f)) return; SAYV.t=T0;
+function sayAt(p,fam,gain=1){ if(!SND||!p||isChild(p)||T0-SAYV.t<.8) return; const f=p.cast&&CAST[p.cast]&&CAST[p.cast].f&&SND.has(fam+'_f')?fam+'_f':fam; if(!SND.has(f)) return; SAYV.t=T0;
   SND.play(f,{x:p.x,z:p.z,y:1.6,b:'voice',ref:4,gain,rate:.97+Math.random()*.06}); if(p.body) FACES.talk(p.body.inner,1.4); }
 function musTick(x,z,h,inside){ if(!SND||!SND.SONGS.length) return;
   // channel 0: home radio, else your vehicle's radio, else the cab you ride in
@@ -4831,7 +4836,7 @@ function fleeFrom(v,n){ const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx
   for(let i=0;i<n&&i<far.length;i++){ const p=far[i], side=i%2?-1:1; Object.assign(p,{x:v.x+lx*1.6*side+hx*mrr(-1,1),z:v.z+lz*1.6*side+hz*mrr(-1,1),y:SLAB,state:'flee',timer:mrr(4,6),fall:0,phone:false,yaw:Math.atan2(lx*side,lz*side)+mrr(-.6,.6)}); } }
 // the driver of a car you take: pulled out on your side and thrown on the ground
 function pullOut(v){ const p=freePed(); if(!p) return; const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx, ow=v.c.def.W/2+.7;
-  wakePed(p,MR()<.45?'areaboy':mpick(['baba','areaboy','schoolboy'])); const c={x:v.x+lx*ow+hx*.4,z:v.z+lz*ow+hz*.4}; resolveCircle(c,.3);
+  wakePed(p,MR()<.45?'areaboy':mpick(['baba','areaboy'])); const c={x:v.x+lx*ow+hx*.4,z:v.z+lz*ow+hz*.4}; resolveCircle(c,.3);
   Object.assign(p,{x:c.x,z:c.z,y:0,state:'down',timer:mrr(2,3),downT:.5,got:0,fall:0,vx:lx*1.6,vz:lz*1.6,yaw:Math.atan2(-lx,-lz),carjacked:true,hp:HP0(p.cast)}); p.seq=(p.seq||0)+1; }
 function enterCar(v){ if(v.own||v===myCar) MYLAST=v; if(SND&&v&&!BIKE[v.type]&&v.type!=='skate'&&v.type!=='keke') SND.play('door',{b:'sfx',gain:.7}); drive.skl=null; SKILL.timers={}; v.mh=v.h; v.wh=0; v.lift=0; if(v.type==='skate'){ skReset(); camState.yaw=Math.atan2(Math.cos(v.h),-Math.sin(v.h)); camState.pitch=.2; }   // the camera goes straight behind the board
   if(v.ai){ v.ai=null; v.speed=0; v.jacked=true; pullOut(v); fleeFrom(v,Math.max(0,Math.min(5,(v.c.seats||[]).length-1)));
@@ -4854,7 +4859,7 @@ function jackThreaten(v){ if(mode!=='walk'||FIGHT.ko){ return; } const d=doorOf(
   toast(v.type==='police'?'"Officer, come down! This van na my own now!"':mpick(['"Comot for the motor! Now now!"','"Oya come down! Come down sharp sharp!"','"Driver! Commot before I vex!"']),2.2);
   if(!heroDo('threaten',{force:true,ts:1.6,from:.05,to:.6,hits:[[.38,()=>jackOut(v)]],onEnd:()=>{ if(mode==='walk'&&!FIGHT.ko&&!drive.v&&Math.hypot(player.x-v.x,player.z-v.z)<6) enterCar(v); }})){ jackOut(v); enterCar(v); } }
 function jackOut(v){ if(v.out) return; v.out=true; const p=freePed(); fleeFrom(v,Math.max(0,Math.min(5,(v.c.seats||[]).length-1)));
-  if(!p) return; const d=doorOf(v,.5); wakePed(p,v.type==='police'?'areaboy':MR()<.4?'areaboy':mpick(['baba','areaboy','schoolboy','mama','lady_black']));
+  if(!p) return; const d=doorOf(v,.5); wakePed(p,v.type==='police'?'areaboy':MR()<.4?'areaboy':mpick(['baba','areaboy','mama','lady_black']));
   const c={x:d.x+d.hx*.9,z:d.z+d.hz*.9}; resolveCircle(c,.3);
   Object.assign(p,{x:c.x,z:c.z,y:0,speed:0,atk:null,hp:HP0(p.cast),fall:0,phone:false}); react(p,'hands_up',player.x,player.z,mrr(1,1.4)); p.seq=(p.seq||0)+1;
   if(p.cast==='areaboy'&&MR()<.35) p.fightAfter=true; else p.fleeAfter=true;
@@ -5269,7 +5274,7 @@ function knock(p,v,fx,fz,sp){ if(v===drive.v) jamHit(p,sp); const sg=v.speed<0?-
   p.state='down'; p.timer=3.4+clamp(sp/8,0,2.4); p.kx=v.x; p.kz=v.z; p.downT=0; p.got=0; p.atk=null; p.seq=(p.seq||0)+1; p.fall=0; p.phone=false; p.yaw=Math.atan2(-ux,-uz); p.slowUp=sp>=7; pedThrow(p,ux,uz,sp);
   if(v===drive.v){ drive.speed*=.8; bump(sp*.6); toast(mpick(['Ah! Sorry o!','Ewo! Watch the road!','LASTMA go hear this one o!'])); } }
 // someone dies: they lie where they fell in a spreading pool; people scream and run; if you did it the police come
-function killPed(p,ux,uz,push,how){ if(p.state==='dead') return; if(p.brawl&&!p.brawl.out){ p.brawl.out=true; if(CREW.mine&&p.brawl.side!==CREW.mine&&UNION) UNION.koed(); } if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
+function killPed(p,ux,uz,push,how){ if(p.state==='dead') return; if(isChild(p)) return childRun(p); if(p.brawl&&!p.brawl.out){ p.brawl.out=true; if(CREW.mine&&p.brawl.side!==CREW.mine&&UNION) UNION.koed(); } if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   Object.assign(p,{state:'dead',deadT:0,timer:0,downT:0,fall:0,atk:null,hp:0,vx:ux*push,vz:uz*push,speed:0,phone:false,yaw:Math.atan2(-ux,-uz),carried:false}); p.seq=(p.seq||0)+1;
   bleed(p.x,1.1,p.z,ux,uz,16,2.6); p.pool=bloodPool(p.x+ux*push*.25,p.z+uz*push*.25,1.7,5);
   for(const q of peds){ if(q===p||!(q.state==='walk'||q.state==='idle'||q.state==='spot'||q.state==='react')) continue; const d=Math.hypot(q.x-p.x,q.z-p.z); if(d>28) continue;
@@ -5414,11 +5419,11 @@ function playerPeds(dt){ if(mode!=='walk'||!started||FIGHT.dead) return; const f
     // staring: standing still, facing someone close by (or your camera right on him)
     const calm=p.state==='walk'||p.state==='idle'||p.state==='spot'||(p.state==='react'&&p.staring);
     const look=stand&&calm&&d<4.6&&((dx*fx+dz*fz)/d>.93||(d<3.6&&(dx*cfx+dz*cfz)/d>.97));
-    if(look) stareAt(p,dt,d); else if(p.stare){ p.stare=Math.max(0,p.stare-dt*.7); if(p.staring&&p.stare<1){ p.staring=false; } } } }
+    if(look&&!isChild(p)) stareAt(p,dt,d); else if(p.stare){ p.stare=Math.max(0,p.stare-dt*.7); if(p.staring&&p.stare<1){ p.staring=false; } } } }
 function shoveCheck(p,ux,uz){ if(p.cool>0&&T0<p.bumpT+1.2) return; if(T0<p.bumpT+1.2) return; const fast=player.speed>WALK_V*1.25;
   p.bumps=T0-p.bumpT<14?p.bumps+1:1; p.bumpT=T0; if(!(p.state==='walk'||p.state==='idle'||p.state==='spot'||p.state==='react')) return;
   if(hotHead(p)&&p.bumps>=2&&!p.beaten){ p.state='fight'; p.atk=null; p.atkT=.35; p.staring=false; sayT=5; sayAt(p,'say_angry'); toast(mpick(['"You dey push me again?! Today na today!"','"I warn you! Come, make we see!"']),2.4); return; }
-  const chance=hotHead(p)?(fast?.85:.5):(fast?.3:.08);
+  const chance=isChild(p)?0:hotHead(p)?(fast?.85:.5):(fast?.3:.08);
   if(MR()<chance){ react(p,'punch',player.x,player.z,.9); p.seq=(p.seq||0)+1; p.cool=4;   // a shove: he puts his hands on you and you stagger back
     FIGHT.dash={vx:-ux*3.4,vz:-uz*3.4,t:0,dur:.38}; camState.shake=Math.min(1.2,camState.shake+.3); thud(); if(hero&&!(hero.ov&&hero.ov.lock)) heroDo('hit_body',{force:true,ts:1.9});
     if(sayT<=0||fast){ sayT=4; toast(mpick(SHOVE),2.2); sayAt(p,'say_angry'); } }
@@ -5436,7 +5441,8 @@ function updatePeds(dt){ NPCF++; CROWD.list.length=0; if(NPCF%30===0){ NWALK=0; 
       if(NWALK>Q.peds){ offPed(p); NWALK--; continue; }   // people who ran off after a fight go back to the pool
       p.far=false; recast(p); placePed(p,70,170); continue; }
     if(p.cool>0) p.cool-=dt;
-    if(p.state!=='down'&&p.state!=='dead'&&p.state!=='board'&&p.state!=='getup'&&p.state!=='takedown'&&p.state!=='arrest'&&!p.carried&&p.y<1&&!(p.crook&&(p.crook.st==='ride'||p.crook.st==='bcheld'))) for(const v of vehicles){ const sp=Math.abs(v.speed); if(sp<2.5||v.type==='skate'||flyUp(v)) continue; const dx=p.x-v.x, dz=p.z-v.z; if(Math.abs(dx)>4||Math.abs(dz)>4) continue; const fx=Math.cos(v.h), fz=-Math.sin(v.h);
+    if(isChild(p)) childClear(p);
+    else if(p.state!=='down'&&p.state!=='dead'&&p.state!=='board'&&p.state!=='getup'&&p.state!=='takedown'&&p.state!=='arrest'&&!p.carried&&p.y<1&&!(p.crook&&(p.crook.st==='ride'||p.crook.st==='bcheld'))) for(const v of vehicles){ const sp=Math.abs(v.speed); if(sp<2.5||v.type==='skate'||flyUp(v)) continue; const dx=p.x-v.x, dz=p.z-v.z; if(Math.abs(dx)>4||Math.abs(dz)>4) continue; const fx=Math.cos(v.h), fz=-Math.sin(v.h);
       if(Math.abs(dx*fx+dz*fz)<v.c.def.L/2+.3&&Math.abs(-dx*fz+dz*fx)<v.c.def.W/2+.35){ knock(p,v,fx,fz,sp); break; } }
     if(p.tk){ if(p.state==='down'||p.state==='dead') pedFly(p,dt); else p.tk=null; }
     if(p.state==='dead'){ p.deadT+=dt; { const c={x:p.x+p.vx*dt,z:p.z+p.vz*dt}; resolveCircle(c,.3); if(onLand(c.x,c.z)){ p.x=c.x; p.z=c.z; } } p.vx*=Math.exp(-4*dt); p.vz*=Math.exp(-4*dt);
@@ -5744,8 +5750,8 @@ const SPOTS=[];
       if(!o.skipFree&&!free(cx+dx,cz+dz)) return false; out.push({cast:mem[i][0],acts:mem[i][1],dx,dz,ry}); }
     const sp={type,x:cx,z:cz,m:out,on:false,peds:[],boarding:0,hailV:null,...o}; delete sp.pos; SPOTS.push(sp); return sp; };
   const ACT={mama:['talk','argue','idle_2','no'],lady_red:['talk','sassy','idle_3','no'],lady_black:['talk','idle_4','sassy','no'],hawker:['idle_2','talk','no','idle_1'],
-    baba:['talk','idle_baba','no','phone'],areaboy:['talk','fight_idle','argue','idle_1','phone'],schoolboy:['talk','idle_1','no','text']};
-  const WAIT={mama:['idle_1','idle_2','phone'],lady_red:['idle_3','text'],lady_black:['idle_4','text'],hawker:['idle_2'],baba:['idle_baba','idle_1'],areaboy:['idle_1','text','phone'],schoolboy:['idle_1','text']};
+    baba:['talk','idle_baba','no','phone'],areaboy:['talk','fight_idle','argue','idle_1','phone'],schoolboy:['talk','idle_1','no']};
+  const WAIT={mama:['idle_1','idle_2','phone'],lady_red:['idle_3','text'],lady_black:['idle_4','text'],hawker:['idle_2'],baba:['idle_baba','idle_1'],areaboy:['idle_1','text','phone'],schoolboy:['idle_1','talk']};
   // shop fronts: haggling over tomatoes, friends gisting, a hawker selling, someone on a call
   const SHOP=[[['mama',['argue','no','talk']],['hawker',['idle_2','no','talk']]],[['lady_red',ACT.lady_red],['lady_black',ACT.lady_black]],
     [['lady_red',ACT.lady_red],['lady_black',ACT.lady_black],['mama',['talk','idle_2']]],[['mama',ACT.mama],['lady_black',['no','talk','idle_4']]],
@@ -5758,7 +5764,7 @@ const SPOTS=[];
     for(let i=0;i<arms.length;i++){ const r=SR(); if(r>.3) continue; const p=arms[i], q=arms[(i+1)%arms.length]; let gap=q.ang-p.ang; if(gap<=0) gap+=Math.PI*2; if(gap<.6) continue;
       const mid=p.ang+gap/2, d=Math.max(n.r+2.2,(Math.max(p.e.hw,q.e.hw)+2)/Math.max(.35,Math.sin(Math.min(gap,Math.PI)/2))), x=n.x+Math.cos(mid)*d, z=n.z+Math.sin(mid)*d;
       if(r<.2||!nearSchool(x,z)){ const m=[['areaboy',ACT.areaboy],['areaboy',ACT.areaboy]]; if(SR()<.5) m.push(SR()<.6?['areaboy',ACT.areaboy]:['lady_black',['sassy','talk','text']]); addSpot('corner',x,z,m,{rot:SR()*6.28}); }
-      else { const m=[['schoolboy',ACT.schoolboy],['schoolboy',ACT.schoolboy]]; if(SR()<.6) m.push(['schoolboy',ACT.schoolboy]); addSpot('school',x,z,m,{rot:SR()*6.28,school:true,day:true}); } } }
+      else { const m=[['schoolboy',ACT.schoolboy],['schoolgirl',ACT.schoolboy]]; if(SR()<.6) m.push([SR()<.5?'schoolboy':'schoolgirl',ACT.schoolboy]); addSpot('school',x,z,m,{rot:SR()*6.28,school:true,day:true}); } } }
   // house fronts: the baba of the house, sometimes with his wife
   for(const g of GATES){ if(SR()>.5) continue; const x=g.x+g.nx*.6, z=g.z+g.nz*.6, face=Math.atan2(g.nx,g.nz);
     if(SR()<.7) addSpot('gate',x,z,[['baba',['idle_baba','idle_baba','phone','talk']]],{face,day:true});
@@ -5767,9 +5773,9 @@ const SPOTS=[];
   { const rx=-APT.nz, rz=APT.nx; addSpot('home',APT.front.x+rx*2.4+APT.nx*.4,APT.front.z+rz*2.4+APT.nz*.4,[['baba',['idle_baba','talk','idle_baba','phone']]],{face:Math.atan2(-rx,-rz),day:true}); }
   // young men working out on the football pitches
   for(const a of AREAS){ if(a.k!=='pitch'||a.a<1500) continue; let x=0,z=0; for(const p of a.pts){ x+=p[0]; z+=p[1]; } x/=a.pts.length; z/=a.pts.length;
-    for(const [dx,dz] of [[0,0],[9,6],[-10,-5]]) addSpot('workout',x+dx,z+dz,[['areaboy',['situps']],['schoolboy',['pushups','situps']],['areaboy',['pushups','idle_1']]],{rot:SR()*6.28,day:true}); }
+    for(const [dx,dz] of [[0,0],[9,6],[-10,-5]]) addSpot('workout',x+dx,z+dz,[['areaboy',['situps']],['areaboy',['pushups','situps']],['areaboy',['pushups','idle_1']]],{rot:SR()*6.28,day:true}); }
   // bus stops at the kerb of the big roads (and the real ones on the map): people wait, then wave down danfos, kekes, buses and okadas
-  const RIDERS=['lady_red','lady_black','mama','schoolboy','areaboy','baba','mama','lady_red'];
+  const RIDERS=['lady_red','lady_black','mama','areaboy','baba','mama','lady_red'];
   const stopOn=(e,u,side,real)=>{ const A0=nodes[e.a], dx=e.fx*e.len, dz=e.fz*e.len, rx=-e.fz, rz=e.fx, off=e.hw+1.3, cx=A0.x+dx*u+rx*off*side, cz=A0.z+dz*u+rz*off*side, n=2+(SR()<.5?1:0)+(real?1:0), m=[];
     for(let i=0;i<n;i++){ const c=pk(RIDERS); m.push([c,WAIT[c]]); }
     // ex/ez: which way traffic on this side drives; ox/oz: a point on the centre line; nx/nz: towards this kerb
@@ -5783,7 +5789,7 @@ const SPOTS=[];
   const BUY={lady_red:['talk','argue','no','idle_3','sassy'],lady_black:['talk','no','argue','idle_4'],mama:['argue','no','talk','idle_2'],areaboy:['talk','no','idle_1','phone'],schoolboy:['idle_1','talk','no'],baba:['talk','no','idle_baba']};
   for(const m of MARKETS){ let k=0; for(const st of m.stalls){ if(SR()>.62||k>=160) continue; const c=Math.cos(st.ang), s2=Math.sin(st.ang), vx=-s2, vz=c, sd=st.side;
       const sx=st.x-vx*sd*1.05, sz=st.z-vz*sd*1.05, seller=SR()<.45?'baba':SR()<.75?'mama':'hawker', mem=[[seller,SELL[seller]]], pos=[[0,0,Math.atan2(vx*sd,vz*sd)]];
-      const nb=SR()<.35?0:SR()<.7?1:2; for(let i=0;i<nb;i++){ const who=pk(['lady_red','lady_black','mama','mama','areaboy','schoolboy','baba']), u=(i-(nb-1)/2)*.9, bx=st.x+vx*sd*1.25+c*u-sx, bz=st.z+vz*sd*1.25+s2*u-sz; mem.push([who,BUY[who]]); pos.push([bx,bz,Math.atan2(-vx*sd,-vz*sd)]); }
+      const nb=SR()<.35?0:SR()<.7?1:2; for(let i=0;i<nb;i++){ const who=pk(['lady_red','lady_black','mama','mama','areaboy','baba']), u=(i-(nb-1)/2)*.9, bx=st.x+vx*sd*1.25+c*u-sx, bz=st.z+vz*sd*1.25+s2*u-sz; mem.push([who,BUY[who]]); pos.push([bx,bz,Math.atan2(-vx*sd,-vz*sd)]); }
       if(addSpot('market',sx,sz,mem,{pos,day:true,market:m})) k++; } }
   // the motor park: a queue under the shelter, conductors calling their routes by the danfos
   if(SITES.park&&SITES.park.queue){ const pk2=SITES.park, c=Math.cos(pk2.ang), s2=Math.sin(pk2.ang), [qx,,qz]=pk2.queue, face=Math.atan2(-s2*pk2.fs*-1,c*pk2.fs*-1);
@@ -5791,11 +5797,13 @@ const SPOTS=[];
       addSpot('park',x,z,m,{row:true,ex:c,ez:s2,face:Math.atan2(s2*pk2.fs,-c*pk2.fs),skipFree:true,park:pk2}); }
     for(const bay of pk2.bays.filter((b,i)=>i%2===0)){ const x=bay.x+c*3.2, z=bay.z+s2*3.2; const sp=addSpot('tout',x,z,[['areaboy',['hail','talk','hail','argue']]],{face:Math.atan2(-bay.fwx,-bay.fwz),skipFree:true,park:pk2}); if(sp) for(const e of sp.m) e.uvest='o'; } }
   // under the flyovers: people who live there, gisting by their tents day and night
-  for(const fo of FLYOVERS) for(const c of fo.camps){ const m=[[pk(['baba','areaboy','mama','hawker','areaboy']),null],[pk(['areaboy','lady_black','baba','mama']),null]]; if(SR()<.4) m.push([pk(['schoolboy','girl','areaboy']),null]);
+  for(const fo of FLYOVERS) for(const c of fo.camps){ const m=[[pk(['baba','areaboy','mama','hawker','areaboy']),null],[pk(['areaboy','lady_black','baba','mama']),null]]; if(SR()<.4) m.push([pk(['girl','areaboy']),null]);
     for(const q of m) q[1]=WAIT[q[0]]||ACT[q[0]]||['idle_1','talk']; addSpot('camp',c.x,c.z,m,{rot:SR()*6.28,skipFree:true}); }
   // school compounds: pupils in groups in the yard during school hours
   for(const sc of SCHOOLS){ if(sc.x===undefined) continue; let n=0; const span=Math.min(60,Math.sqrt(sc.a.a)*.45), want=Math.min(12,4+Math.floor(sc.a.a/2500)); for(let t=0;t<260&&n<want;t++){ const x=sc.x+rr(-span,span), z=sc.z+rr(-span,span); if(!inPoly(sc.a.pts,x,z)||sportOff(x,z)) continue;
-      const m=[['schoolboy',['talk','idle_1','no','text']],['schoolboy',['idle_1','talk','idle_2']],['schoolboy',['talk','no','idle_1']]]; if(addSpot('pupils',x,z,m,{rot:SR()*6.28,hours:[7.3,13.4]})) n++; } } }
+      const A=['talk','idle_1','no','idle_2'], m=[['schoolboy',A],['schoolgirl',A],[SR()<.5?'schoolboy':'schoolgirl',A]], o={rot:SR()*6.28,hours:[7,17]};
+      if(n%3===1){ m.push(['schoolgirl',A]); o.play=true; o.pos=m.map((_,i)=>[Math.sin(i*1.571)*2.5,Math.cos(i*1.571)*2.5,i*1.571+1.571]); }   // some run after each other in a ring
+      if(addSpot('pupils',x,z,m,o)) n++; } } }
 
 
 // the area boys' speakers: a black box on the ground at about half the street corners (musTick plays music from them)
@@ -5902,6 +5910,7 @@ function poseBody(p,dt){ const b=p.body, C=PEOPLE.casts[b.id], cl=C.clips, st=p.
   else if(st==='tsell'){ if(p.speed>.15){ name=p.speed>1.6&&cl.run?'run':'walk'; ts=clamp(p.speed/1.35,.5,1.8); } else name=p.act&&cl[p.act]?p.act:C.idle0; }
   else if(st==='idle') name=p.stand||C.idle0;
   else if(st==='react'&&p.hype&&p.speed>.35){ name=p.speed>2&&cl.run?'run':'walk'; ts=name==='run'?clamp(p.speed/2.6,.85,1.4):clamp(p.speed/1.35,.6,1.6); }
+  else if(st==='spot'&&p.speed>.4&&cl.run){ name='run'; ts=clamp(p.speed/2.3,.9,1.5); }
   else if(st==='spot'||st==='react') name=p.act||C.idle0;
   else if(st==='flee'){ if(cl.run){ name='run'; ts=clamp(p.speed/2.4,1.3,2.2); } else { name='walk'; ts=1.8; } }
   else if(st==='fight'){ if(p.dodgeT>0&&cl[p.dclip]){ name=p.dclip; ts=2.4; } else if(p.atk){ name=p.atk; ts=AI_INFO[p.atk].ts; } else if(p.speed>.3){ name=p.speed>2.4&&cl.run?'run':'walk'; ts=name==='run'?clamp(p.speed/2.4,1.2,2):clamp(p.speed/1.35,.7,1.6); } else name=cl.fight_idle?'fight_idle':C.idle0; }
@@ -5986,7 +5995,7 @@ function crowdPrep(B,MS,tris,col){ let idx=B.idx; if(MS&&col&&idx.length>tris*3.
 const CROWD_MAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78,metalness:0,emissive:0xffffff,emissiveIntensity:0});
 CROWD_MAT.onBeforeCompile=sh=>{ sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance *= vColor.rgb;'); }; HERO_MATS.push(CROWD_MAT);   // the night lift, in their own colours
 // who sits where (a few looks per seat keep memory small): okada riders are men, the conductor hangs from the door
-const SEAT_CASTS={okaD:['areaboy','baba'],lowD:['areaboy','baba','suit_lady','lady_red'],low:['mama','lady_red','girl','schoolboy','baba','suit_lady'],bed:['areaboy'],seat:['areaboy','baba','suit_lady','mama','lady_red'],pass:['mama','lady_red','lady_black','girl','schoolboy','baba','areaboy','suit_lady'],bike:['areaboy','baba'],bikeP:['mama','lady_red','lady_black','girl','schoolboy','areaboy','baba','suit_lady'],stand:['areaboy','schoolboy'],
+const SEAT_CASTS={okaD:['areaboy','baba'],lowD:['areaboy','baba','suit_lady','lady_red'],low:['mama','lady_red','girl','baba','suit_lady'],bed:['areaboy'],seat:['areaboy','baba','suit_lady','mama','lady_red'],pass:['mama','lady_red','lady_black','girl','baba','areaboy','suit_lady'],bike:['areaboy','baba'],bikeP:['mama','lady_red','lady_black','girl','areaboy','baba','suit_lady'],stand:['areaboy'],
   seatP:['police_m','police_f'],passP:['police_m','police_f'],bedP:['police_m','police_f']};
 // one frame of a cast: the clip at time t, skinned on the CPU into one plain mesh (all its parts; same height as the real body)
 function crowdSkin(C,J,clip,t,off,hipTo,pose){ const tpl=C.tpl, mx=J.mixer; mx.stopAllAction(); if(clip){ mx.clipAction(clip).reset().play(); mx.setTime(t); } tpl.updateMatrixWorld(true);
@@ -6122,7 +6131,7 @@ const _crq=new THREE.Quaternion(), _crp=new THREE.Vector3(), _crm=new THREE.Matr
 function crowdStart(){ for(const m of CROWD.used){ m.count=0; m.visible=false; } CROWD.used.length=0; }
 function crowdFrame(p,K){ const st=p.state, f=((p.ph/6.2832)%1+1)%1;
   if(st==='down'||st==='dead'||st==='carried'||p.fall>.5) return K.lie||K.idle;
-  if(st==='flee'&&K.run) return K.run[Math.floor(f*K.run.length)%K.run.length];
+  if((st==='flee'||st==='spot'&&p.speed>.4)&&K.run) return K.run[Math.floor(f*K.run.length)%K.run.length];
   if(p.speed>.15&&st!=='spot'&&st!=='react'&&st!=='idle'&&st!=='hurt') return K.walk[Math.floor(f*K.walk.length)%K.walk.length];
   if(K.text&&((p.phone&&st==='idle')||((st==='spot'||st==='react')&&(p.act==='text'||p.act==='phone')))) return K.text;
   return K.idle; }
@@ -6135,7 +6144,7 @@ function crowdDraw(){ crowdStart(); frusF=-1; for(const p of CROWD.list){ const 
 let sayT=0;
 const SAY={areaboy:['"Oga, anything for the boys?"','"How far, my guy!"','"Boss, you go settle us?"'],baba:['"Ah, my son! How is work?"','"Greet your mother for me o."'],
   mama:['"My pikin, how you dey?"','"Abeg, come buy something!"'],hawker:['"Fine tomato! I go do am cheap for you!"','"Customer, come buy!"'],
-  lady_red:['"Hey! How far?"','"You dey this area?"'],lady_black:['"Hi! You dey alright?"','"Ehen? How far?"'],schoolboy:['"Good %s sir!"','"Uncle, good %s!"']};
+  lady_red:['"Hey! How far?"','"You dey this area?"'],lady_black:['"Hi! You dey alright?"','"Ehen? How far?"'],schoolboy:[isF()?'"Good %s ma!"':'"Good %s sir!"',isF()?'"Aunty, good %s!"':'"Uncle, good %s!"']}; SAY.schoolgirl=SAY.schoolboy;
 const BUMP=['"Ah ah! You no dey look road?"','"Oga, calm down o!"','"Wetin be this one now?"','"Abeg, mind yourself!"'];
 function react(p,act,tx,tz,dur){ p.hype=null; if(p.state!=='react') p.prev=p.state; p.state='react'; if(CAST[p.cast].tray&&(act==='text'||act==='phone')) act='no';
   p.act=act; p.ry=Math.atan2(tx-p.x,tz-p.z); p.timer=dur; p.cool=12; p.replan=false; }
@@ -6144,7 +6153,7 @@ function endReact(p){ if(p.fightAfter){ p.fightAfter=false; p.state='fight'; p.a
   if(p.spot){ p.state='spot'; p.act=null; nextAct(p); return; }
   if(p.prev==='idle'){ p.state='idle'; p.timer=mrr(1,3); return; }
   if(p.replan||!p.q.length) replanPed(p); p.state='walk'; p.startT=1.6; }
-function bumped(p){ const fast=player.speed>WALK_V*1.3;
+function bumped(p){ const fast=player.speed>WALK_V*1.3&&!isChild(p);
   react(p,fast?(MR()<.6?'argue':'no'):(MR()<.6?'talk':'sassy'),player.x,player.z,fast?mrr(3,4.5):mrr(2.5,4));   // slow: greet and wave; fast: quarrel
   if(sayT<=0&&MR()<.75){ sayT=7; const h=ENV.hour; sayAt(p,fast?'say_bump':'say_greet'); toast(fast?mpick(BUMP):mpick(SAY[p.cast]||['"How far?"']).replace('%s',h<12?'morning':h<16?'afternoon':'evening'),2.4); } }
 function hornHeard(){ if(mode!=='drive'||!drive.v) return; const v=drive.v, fx=Math.cos(v.h), fz=-Math.sin(v.h); let n=0;
@@ -6153,7 +6162,21 @@ function hornHeard(){ if(mode!=='drive'||!drive.v) return; const v=drive.v, fx=M
   if(n&&sayT<=0&&MR()<.5){ sayT=6; toast(mpick(['"Who you dey horn for?!"','"We hear you o!"','"Abeg, no vex us with horn!"']),2.2); } }
 function nextAct(p){ const L=p.acts&&p.acts.length?p.acts:CAST[p.cast].idle; let a=mpick(L); if(a===p.act&&L.length>1) a=mpick(L.filter(x=>x!==p.act));
   const C=PEOPLE.casts[p.cast], k=C&&C.clips[a], d=k?k.duration:6; p.act=a; p.timer=clamp(d<6?d*Math.ceil(mrr(1,2.5)):d,3.5,a==='argue'?9:a==='phone'?14:11); }
-function spotPed(p,dt){ const s=p.spot; p.speed=0; let ry=p.home?p.home.ry:p.yaw;
+// children at play: they run round after each other, then stand and talk a while, and run again
+function childPlay(p,s,dt){ const n=s.peds.length||1, i=Math.max(0,s.peds.indexOf(p)); s.pa=(s.pa||0)+dt*.95/n; s.pt=(s.pt??MR()*20)+dt/n;
+  if(s.pt%27>18){ p.speed=0; p.timer-=dt; if(p.timer<=0||!p.act) nextAct(p); p.yaw=lerpA(p.yaw,Math.atan2(s.x-p.x,s.z-p.z),Math.min(1,dt*4)); return; }
+  const a=s.pa+i*6.2832/n+.22*Math.sin(s.pt*.8+i*2.1), r=2.5+.35*Math.sin(s.pt*.6+i), dx=s.x+Math.sin(a)*r-p.x, dz=s.z+Math.cos(a)*r-p.z, d=Math.hypot(dx,dz), st=Math.min(d,3.1*dt);
+  if(d>1e-3){ p.x+=dx/d*st; p.z+=dz/d*st; p.y=groundY(p.x,p.z); p.yaw=lerpA(p.yaw,Math.atan2(dx,dz),Math.min(1,dt*9)); } p.speed+=((dt>0?Math.min(3.1,st/dt):0)-p.speed)*Math.min(1,dt*5); }
+// a car comes: the child is out of its way before it gets there
+function childClear(p){ for(const v of vehicles){ const sp=Math.abs(v.speed); if(sp<1||v.type==='skate'||flyUp(v)) continue; const dx=p.x-v.x, dz=p.z-v.z; if(Math.abs(dx)>34||Math.abs(dz)>34) continue;
+    const sg=v.speed<0?-1:1, fx=Math.cos(v.h)*sg, fz=-Math.sin(v.h)*sg, a=dx*fx+dz*fz, o=-dx*fz+dz*fx, L=v.c.def.L/2, W=v.c.def.W/2+.6; if(a<-L-.3||a>L+1+sp*.7||Math.abs(o)>=W) continue;
+    const g=T0<(p.cgT||0)?p.cg:o<0?-1:1, st=Math.min(W-g*o+.02,a<L+.9+sp*.12?.5:.16), c={x:p.x-fz*g*st,z:p.z+fx*g*st}; resolveCircle(c,.25); const went=((c.x-p.x)*-fz+(c.z-p.z)*fx)*g;
+    if(went<st*.4){ p.cg=-g; p.cgT=T0+1.2; }   // a wall on that side: over to the other side
+    if(onLand(c.x,c.z)&&went>0){ p.x=c.x; p.z=c.z; if(p.state==='spot') p.y=groundY(p.x,p.z); } } }
+// trouble near a child: the child runs away from it, and nothing happens to them
+function childRun(p,x=player.x,z=player.z){ if(p.state==='off') return; if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; p.home=null; }
+  Object.assign(p,{state:'flee',timer:mrr(4,7),atk:null,phone:false,burnT:0,hp:null}); p.yaw=Math.atan2(p.x-x,p.z-z)+mrr(-.4,.4); }
+function spotPed(p,dt){ const s=p.spot; if(s&&s.play&&isChild(p)) return childPlay(p,s,dt); p.speed=0; let ry=p.home?p.home.ry:p.yaw;
   if(s&&s.hailV){ if(p.hv!==s.hailV){ p.hv=s.hailV; p.wants=MR()<.7; } if(p.wants){ ry=Math.atan2(s.hailV.x-p.x,s.hailV.z-p.z); p.act='hail'; p.timer=.4; } }
   if(p.act==='hail'&&!(s&&s.hailV&&p.wants)) p.timer=0;
   p.timer-=dt; if(p.timer<=0) nextAct(p);
@@ -6183,18 +6206,18 @@ function offPed(p){ p.hs=0; p.bc=false; p.efcc=0; if(p.cig){ if(p.cig.parent) p.
   Object.assign(p,{hp:null,wounds:null,ac:null,beaten:false,looted:false,kos:0,cop:0,block:0,toll:null,agb:null,rob:null,robber:false,burnT:0,van:null,wid:null,mad:0,after:null,fleeAfter:false,fightAfter:false,carjacked:false,copHit:0,atk:null,bestD:99,bestT:0,ghost:false,stuckT:0,stuckN:0,detT:0,crook:null,stolen:0,post:null,aimOn:false,hat:null,side:null,gang:null,meT:0,_dn:false,uvest:null,brawl:null,noseT:0,nosC:0,kit:null}); }   // back to the pool as nobody in particular
 function recast(p){ p.hot=undefined; if(MR()<.35){ const c=pickCast(ENV.hour); if(c!==p.cast){ p.cast=c; p.lod=-1; } } p.tw=MR()<CAST[p.cast].tw; p.startT=0; p.cool=0; }
 function spotOn(s){ s.on=true; s.peds=[]; s.boarding=0; s.hailV=null; const night=ENV.hour>=21||ENV.hour<5.5;
-  for(const m of s.m){ const p=peds.find(q=>q.state==='off'); if(!p) break; const c=night&&m.cast==='schoolboy'?'areaboy':m.cast;
+  for(const m of s.m){ const p=peds.find(q=>q.state==='off'); if(!p) break; const c=night&&m.cast==='schoolboy'?'areaboy':night&&m.cast==='schoolgirl'?'lady_black':IPH&&m.cast==='schoolgirl'?'schoolboy':m.cast;
     p.cast=c; p.lod=-1; p.spot=s; p.home=m; p.hot=undefined; p.acts=m.acts.filter(a=>!(CAST[c].tray&&(a==='text'||a==='phone')));
     p.x=s.x+m.dx; p.z=s.z+m.dz; p.y=groundY(p.x,p.z); p.yaw=m.ry; p.speed=0; p.fall=0; p.vx=p.vz=0; p.cool=0; p.hat=m.hat||null; p.uvest=m.uvest||null; p.state='spot'; p.act=null; p.hv=null; p.wants=false; nextAct(p); p.timer*=.2+MR()*.8;
     s.peds.push(p); } }
 function spotOff(s){ for(const p of s.peds) if(p.spot===s) offPed(p); s.peds=[]; s.on=false; s.hailV=null; }
-function updateSpots(){ const h=ENV.hour, school=(h>=7&&h<8.5)||(h>=13.5&&h<15.5), night=h>=21.5||h<5.5, f=mode==='drive'&&drive.v?drive.v:player;
+function updateSpots(){ const h=ENV.hour, school=(h>=7&&h<8.5)||(h>=13.5&&h<17), night=h>=21.5||h<5.5, f=mode==='drive'&&drive.v?drive.v:player;
   let cand=null, cd=110*110, far=null, fd=0;
   for(const s of SPOTS){ const d2=(s.x-f.x)**2+(s.z-f.z)**2, ok=!(s.school&&!school)&&!(s.day&&night)&&!(s.hours&&!(h>=s.hours[0]&&h<s.hours[1]));
     if(s.on){ if(d2>145*145||!ok){ spotOff(s); continue; } if(s.type==='stop') hailCheck(s); if(d2>fd&&!s.boarding){ fd=d2; far=s; } continue; }
-    if(ok&&d2<cd){ cd=d2; cand=s; } }
+    { const k=s.type==='pupils'?d2*.35:d2; if(ok&&d2<110*110&&k<cd){ cd=k; cand=s; } } }   // (the children of a school come before the market beside it)
   if(!cand) return; let free=0; for(const p of peds) if(p.state==='off') free++;
-  if(free>=cand.m.length) spotOn(cand); else if(far&&fd>cd*2.2&&fd>60*60) spotOff(far);   // move people to where the player is
+  if(free>=(cand.play?3:cand.m.length)) spotOn(cand); else if(far&&fd>cd*2.2&&fd>60*60) spotOff(far);   // move people to where the player is
 }
 let spotT=0, bodyT=0;
 function updatePeople(dt){ if(sayT>0) sayT-=dt; if((spotT-=dt)<=0){ spotT=.5; updateSpots(); } if((bodyT-=dt)<=0){ bodyT=.2; assignBodies(); }
@@ -6202,7 +6225,7 @@ function updatePeople(dt){ if(sayT>0) sayT-=dt; if((spotT-=dt)<=0){ spotT=.5; up
 const freePed=()=>peds.find(q=>q.state==='off');
 function wakePed(p,c){ p.cast=c; p.lod=-1; p.spot=null; p.home=null; Object.assign(p,{badT:-99,fall:0,vx:0,vz:0,cool:0,act:null,hv:null,wants:false,speed:0,phone:false,stare:0,bumps:0,bumpT:-99});
   p.hot=undefined; }
-const hotHead=p=>p.hot??(p.hot=p.cast==='areaboy'||(!CAST[p.cast]?.f&&p.cast!=='baba'&&p.cast!=='schoolboy'&&!p.cop&&MR()<.25));   // who pushes you back, or fights you for staring
+const hotHead=p=>p.hot??(p.hot=p.cast==='areaboy'||(!CAST[p.cast]?.f&&p.cast!=='baba'&&!isChild(p)&&!p.cop&&MR()<.25));   // who pushes you back, or fights you for staring
 // ---- people crossing the big roads by footbridge: up the steps, over the deck, down, and on along the street
 const XB={t:0};
 function fbPath(fb,fromA){ const at=(l,t)=>[fb.cx+fb.rx*l+fb.dx*t,fb.cz+fb.rz*l+fb.dz*t], [A,B]=fromA?fb.stairs:[fb.stairs[1],fb.stairs[0]], P=[], put=(xz,y)=>P.push({x:xz[0],z:xz[1],y});
@@ -6236,7 +6259,7 @@ function tradePed(p,dt){ const T=p.tr, light=T.n.tl?lightAt(T.n,T.fx,T.fz):'g', 
 // ---- markets: crowds of shoppers from stall to stall while you are there, pricing, bargaining, on the phone
 const SHOP={t:0,peds:[]};
 for(const M of MARKETS){ if(!M.stalls.length) continue; let x=0,z=0; for(const st of M.stalls){ x+=st.x; z+=st.z; } M.cx=x/M.stalls.length; M.cz=z/M.stalls.length; M.r=0; for(const st of M.stalls) M.r=Math.max(M.r,Math.hypot(st.x-M.cx,st.z-M.cz)); }
-const SHOP_ACTS={mama:['talk','argue','no','idle_2'],lady_red:['talk','text','sassy','idle_3'],lady_black:['talk','no','text','idle_4'],baba:['talk','no','idle_baba','phone'],areaboy:['talk','phone','idle_1','text'],schoolboy:['idle_1','talk'],hawker:['talk','idle_2','no'],girl:['f_talk','f_think','text','f_bashful'],suit_lady:['f_talk','phone','f_think']};
+const SHOP_ACTS={mama:['talk','argue','no','idle_2'],lady_red:['talk','text','sassy','idle_3'],lady_black:['talk','no','text','idle_4'],baba:['talk','no','idle_baba','phone'],areaboy:['talk','phone','idle_1','text'],schoolboy:['idle_1','talk'],schoolgirl:['idle_1','talk'],hawker:['talk','idle_2','no'],girl:['f_talk','f_think','text','f_bashful'],suit_lady:['f_talk','phone','f_think']};
 const shopCast=()=>mpick(['mama','mama','lady_red','lady_black','baba','areaboy','hawker','suit_lady',...(isF()?[]:['girl'])]);
 function shopFront(M,near){ let L=M.stalls; if(near){ const c=L.filter(st=>Math.abs(st.x-near.x)<26&&Math.abs(st.z-near.z)<26); if(c.length>2) L=c; } const st=mpick(L), c=Math.cos(st.ang), s2=Math.sin(st.ang), vx=-s2, vz=c, sd=st.side, u=mrr(-.9,.9), o=mrr(1.3,2);
   const t={x:st.x+vx*sd*o+c*u,z:st.z+vz*sd*o+s2*u,ry:Math.atan2(-vx*sd,-vz*sd)}; resolveCircle(t,.3); return t; }
@@ -6541,7 +6564,7 @@ function boardHand(on){ const M=MODELS.skate; if(!on||!M||!hero||!mySkate||!mySk
    with a planted foot, carving with the lean the turn needs, an ollie now and then. They keep off the highways, slow down
    and wait for people and cars in their way (cars wait for them too), and a car that hits one knocks him off his board:
    he falls, gets up and rides on. Far from you (or out of sight for a while) a skater is put back on a street near you. */
-const SKATERS=[], SKATE_CAST=['areaboy','schoolboy','girl','p_tunde','lady_black','p_ada','p_amaka'];
+const SKATERS=[], SKATE_CAST=['areaboy','girl','p_tunde','lady_black','p_ada','p_amaka'];
 let skaterT=3;
 const skaterWant=()=>mode==='interior'?0:Q===QUAL.low?2:3;
 // the riding line: the people's walking line along the street, moved out onto the edge of the road
@@ -6618,7 +6641,7 @@ function updateSkaters(dt){ if(!MODELS.skate||!PEOPLE.done) return;
    then, and worshippers outside the churches and mosques. All of it only near you, and gone again when you are far. */
 const LIVE={roam:[],roamT:0,grp:[],grpT:2,bal:new Map(),balT:0,balL:null,home:[],homeT:4,bags:[],bagT:0,arr:null,arrT:55,n:Q===QUAL.low?0:Q===QUAL.medium?1:2,log:{}};
 const liveIds=(ok=()=>true)=>Object.keys(CROWD.J).filter(id=>CAST[id]&&!CAST[id].cop&&ok(id));
-const LV_SPORT=['areaboy','schoolboy','girl','p_tunde','p_ada','p_amaka'], LV_BIKE=['areaboy','schoolboy','p_tunde','baba'];
+const LV_SPORT=['areaboy','girl','p_tunde','p_ada','p_amaka'], LV_BIKE=['areaboy','p_tunde','baba'];
 const BIKEM=(()=>{ let G=null; return ()=>{ if(G) return G; const cy=(a,b,r,n=7)=>{ const A=new THREE.Vector3(...a), B=new THREE.Vector3(...b), l=A.distanceTo(B); return new THREE.CylinderGeometry(r,r,l,n,1).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize())).translate((A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2); };
   const C=[0,.3,.15], S=[0,.93,-.02], HT=[0,.95,.52], HB=[0,.76,.56], F=[0,.35,.72], R=[0,.35,-.3], wheel=[new THREE.TorusGeometry(.33,.021,6,22).rotateY(Math.PI/2),new THREE.CylinderGeometry(.03,.03,.09,8).rotateZ(Math.PI/2)]; for(let i=0;i<9;i++){ const a=i/9*6.283; wheel.push(cy([.02,0,0],[0,Math.cos(a)*.32,Math.sin(a)*.32],.0035,3)); }
   const frame=[cy(C,S,.018),cy(C,HB,.02),cy([0,.86,0],HT,.017),cy(HB,HT,.023)]; for(const x of [-.05,.05]) frame.push(cy([x,.3,.13],[x,.35,-.3],.01,5),cy([x*.5,.84,-.01],[x,.35,-.3],.009,5),cy([x,.76,.56],[x,.35,.72],.013,6));
@@ -6848,7 +6871,7 @@ function heroOverlay(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) r
   if(o.t>=o.dur){ heroEnd(); return 0; } return w; }
 // pick who the player is hitting: the nearest person in front, within reach (a little help with aiming)
 function pickFoe(reach,cone=1.2){ let best=null, bs=1e9; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw);
-  for(const p of peds){ if(p.state==='off'||p.state==='down'||p.state==='dead'||p.state==='getup'||p.state==='takedown'||p.state==='arrest'||p.carried) continue; const dx=p.x-player.x, dz=p.z-player.z, d=Math.hypot(dx,dz); if(d>reach||d<.05) continue;
+  for(const p of peds){ if(p.state==='off'||p.state==='down'||p.state==='dead'||p.state==='getup'||p.state==='takedown'||p.state==='arrest'||p.carried||isChild(p)) continue; const dx=p.x-player.x, dz=p.z-player.z, d=Math.hypot(dx,dz); if(d>reach||d<.05) continue;
     const ang=Math.acos(clamp((dx*fx+dz*fz)/d,-1,1)); if(ang>cone) continue; const s=d+ang*1.2+(FIGHT.attackers&&FIGHT.attackers.includes(p)?-.6:0); if(s<bs){ bs=s; best=p; } } return best; }
 const segDur=mi=>{ const a=hero.act[mi.act]; return a?((mi.to||1)-(mi.from||0))*a.getClip().duration/mi.ts:.5; };
 function playerAttack(kind){ if(mode!=='walk'||!fightReady()||FIGHT.ko||busy||mapView.isOpen||JACK.go) return; if(CARRY.p){ carryDrop(); return; }
@@ -7146,13 +7169,13 @@ function takedown(foe){ player.yaw=Math.atan2(foe.x-player.x,foe.z-player.z); co
   player.speed=0; FIGHT.buf=null; FIGHT.chain=0; heroDo('takedown_a',{force:true,ts:1.7,to:TK,root:true,onEnd:()=>{ if(!FIGHT.ko) heroDo('rise',{force:true,ts:1.5,lock:false}); }});
   FIGHT.lastAtk=T0; crime(foe,1.2); provoke(foe); camState.shake=Math.min(1,camState.shake+.2); setTimeout(()=>smack(1.4),TK*7250/1.7*.8); }
 // ---- people getting hit
-function hurtPed(p,dmg,how,knock=0){ p.meT=T0; if(p.hp==null) p.hp=HP0(p.cast); p.hp-=dmg; if(!p.brawl&&!badMan(p)){ incident(p.x,p.z,'fight'); if(PH&&how!=='car') PH.event('fight',{place:placeNameAt(p.x,p.z)}); crime(p,how==='drop_kick'?1.5:1); } if(p.cop){ p.mad=1; FIGHT.heat=Math.max(FIGHT.heat,1.65); FIGHT.crimeT=0; }   // touch an officer: two stars
+function hurtPed(p,dmg,how,knock=0){ if(isChild(p)) return childRun(p); p.meT=T0; if(p.hp==null) p.hp=HP0(p.cast); p.hp-=dmg; if(!p.brawl&&!badMan(p)){ incident(p.x,p.z,'fight'); if(PH&&how!=='car') PH.event('fight',{place:placeNameAt(p.x,p.z)}); crime(p,how==='drop_kick'?1.5:1); } if(p.cop){ p.mad=1; FIGHT.heat=Math.max(FIGHT.heat,1.65); FIGHT.crimeT=0; }   // touch an officer: two stars
   const dx=p.x-player.x, dz=p.z-player.z, d=Math.hypot(dx,dz)||1, ux=dx/d, uz=dz/d; FIGHT.foe=p; FIGHT.foeT=4;
   if(p.hp<=0||knock) koPed(p,ux,uz,knock||2.4);
   else { if(p.state!=='hurt') p.after=p.state==='fight'?'fight':null; p.state='hurt'; p.react=how==='punch'?mpick(['hit_head','hit_head','hit_body']):how==='kick'?mpick(['hit_side','hit_body']):'uppercut';
     p.timer=durOf(p,p.react)/1.6*.85; p.vx=ux*(how==='punch'?1:2); p.vz=uz*(how==='punch'?1:2); p.speed=0; p.atk=null; p.dodgeT=0; p.seq=(p.seq||0)+1; p.yaw=Math.atan2(-ux,-uz); }
   if(!p.brawl) provoke(p); }
-function koPed(p,ux,uz,push){ if(p.brawl) return crewKO(p,ux,uz,push); lootPed(p); p.kos=(p.kos||0)+1; if(p.kos>=3||p.hp<-45) return killPed(p,ux,uz,push,'fight');   // beaten again and again: they don't get up
+function koPed(p,ux,uz,push){ if(isChild(p)) return childRun(p); if(p.brawl) return crewKO(p,ux,uz,push); lootPed(p); p.kos=(p.kos||0)+1; if(p.kos>=3||p.hp<-45) return killPed(p,ux,uz,push,'fight');   // beaten again and again: they don't get up
   bloodPool(p.x+ux*push*.3,p.z+uz*push*.3,.55,2);
   Object.assign(p,{state:'down',timer:mrr(4,6),downT:0,got:0,fall:0,vx:ux*push,vz:uz*push,atk:null,hp:0,beaten:true,yaw:Math.atan2(-ux,-uz)}); p.seq=(p.seq||0)+1;
   if(sayT<=0&&MR()<.6){ sayT=5; toast(p.cast==='areaboy'?mpick(['"Ehn! You don finish me!"','"I go come back o!"']):mpick(['"Help! Help o!"','"Somebody call police!"']),2.2); } }
@@ -7319,7 +7342,7 @@ function carryGrab(){ if(CARRY.p){ carryDrop(); return; } if(boardPickUp()) retu
   { const f=pickFoe(2.6,1.6); if(f&&f.body&&hero.act.takedown_a&&(f.state==='fight'||f.state==='hurt'||f===FIGHT.foe)&&!(f.atk&&f.cast==='areaboy')&&!armed()) return takedown(f); }   // in a fight, GRAB slams him down
   if(armed()){ const v=pickFoe(2.8,1.4); if(v&&!v.cop&&!v.dealer&&!v.looted&&(v.state==='walk'||v.state==='idle'||v.state==='spot'||v.state==='react'||v.state==='shop'||v.state==='tsell')){ player.yaw=Math.atan2(v.x-player.x,v.z-player.z); return robPed(v); }
     if(v&&v.looted){ toast('"I don give you everything!"',1.6); return; } }   // a weapon in your hand: GRAB robs
-  let best=null, bd=1.9; for(const p of peds){ if(!(p.state==='walk'||p.state==='idle'||p.state==='spot'||p.state==='react'||p.state==='flee'||p.state==='down'||p.state==='hurt'||p.state==='shop')) continue; const d=Math.hypot(p.x-player.x,p.z-player.z); if(d<bd){ bd=d; best=p; } }
+  let best=null, bd=1.9; for(const p of peds){ if(!(p.state==='walk'||p.state==='idle'||p.state==='spot'||p.state==='react'||p.state==='flee'||p.state==='down'||p.state==='hurt'||p.state==='shop')||isChild(p)) continue; const d=Math.hypot(p.x-player.x,p.z-player.z); if(d<bd){ bd=d; best=p; } }
   if(!best){ toast('Nobody close enough to carry.',1.6); return; }
   const p=best; if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   Object.assign(p,{state:'carried',carried:true,speed:0,atk:null,fall:1,vx:0,vz:0,timer:0}); p.seq=(p.seq||0)+1; CARRY.p=p; CARRY.t=0; CARRY.cry=2.5; player.speed=0;
@@ -8165,7 +8188,7 @@ const nearWard=()=>!!hero&&mode==='interior'&&ROOM===INT&&!INT.visit&&Math.hypot
    Mixamo skeleton whose bones are turned like Mixamo's, so the game's moves (fighting, phone, getting up…) play on it as they are.
    Their own idle, walk, swagger, run and jump come from moves2.glb, fitted bone by bone (src/char2.js). */
 const V2={list:[...Object.entries(MEN).map(([id,name])=>({id,name,f:0,npc:MEN_OLD.has(id)?1:0,...(id==='p_chidi'?{shape:1}:id==='p_kola'?{shape:1,pre:'k_'}:{})})),
-    ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1,shape:1})),{id:'p_lin',name:'Lin',f:1,mx:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
+    ...Object.entries(WOMEN).map(([id,name])=>({id,name,f:1,shape:1})),{id:'p_lin',name:'Lin',f:1,mx:1,npc:1},{id:'p_tobi',name:'Tobi',f:0,npc:1},{id:'p_ife',name:'Ife',f:0,npc:1}],   // mx: Mixamo people (their own clothes; colours change); npc: only walks the streets
   moves:null,job:{},casts:{},fit:{},shape:{},sw:{}};
 try{ const s=JSON.parse(localStorage.getItem('naija-fit')||'null'); if(s&&typeof s==='object') V2.fit=s; }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem('naija-shape')||'null'); if(s&&typeof s==='object') V2.shape=s; }catch(e){}
@@ -8709,7 +8732,7 @@ function updateMoney(dt){ for(let i=CASH.drops.length-1;i>=0;i--){ const d=CASH.
 function cashHUD(){ if(CASH.shown!==CASH.n){ CASH.shown=CASH.n; const e=$('#cash'); e.textContent=nairaShort(CASH.n); e.title=naira(CASH.n); if(CASH.flashT>0) e.className='cash '+(CASH.flash>0?'up':'down'); } }
 // a robbery: hands up, money on the floor, then they run (and the street remembers)
 const SELLER=/^(market|gist)$/;
-function robPed(p){ const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=seller?cashOf(p.cast,3)+Math.round(mrr(40000,200000)/500)*500:cashOf(p.cast,1.4);
+function robPed(p){ if(isChild(p)) return childRun(p); const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=seller?cashOf(p.cast,3)+Math.round(mrr(40000,200000)/500)*500:cashOf(p.cast,1.4);
   if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   Object.assign(p,{speed:0,atk:null}); react(p,'hands_up',player.x,player.z,mrr(1.8,2.4)); p.fleeAfter=true; p.looted=true; p.seq=(p.seq||0)+1;
   setTimeout(()=>{ if(p.state!=='off') dropCash(p.x+(player.x-p.x)*.4,p.z+(player.z-p.z)*.4,amt); },650);
@@ -8806,7 +8829,7 @@ function rayCar(o,d,v){ const fx=Math.cos(v.h), fz=-Math.sin(v.h), rx=o.x-v.x, r
   SL.t0=0; SL.t1=1e9; return rslab(lx,dlx,-D.L/2,D.L/2)&&rslab(o.y,d.y,(v.y||0)+.2,(v.y||0)+Hh)&&rslab(lz,dlz,-D.W/2,D.W/2)?SL.t0:-1; }
 function rayHit(o,d,maxD,shooter){ let best={t:maxD,kind:null}; const tw=rayDist(o,d,maxD); if(tw<best.t) best={t:tw,kind:'world'};
   if(d.y<-1e-4){ let tg=(walkY(o.x,o.z,0)-o.y)/d.y; if(tg>0&&tg<best.t) tg=(walkY(o.x+d.x*tg,o.z+d.z*tg,0)-o.y)/d.y; if(tg>0&&tg<best.t) best={t:tg,kind:'ground'}; }
-  for(const p of peds){ if(p===shooter||p.state==='off'||p.carried) continue; const dx=p.x-o.x, dz=p.z-o.z; if(dx*dx+dz*dz>(best.t+2)*(best.t+2)) continue;
+  for(const p of peds){ if(p===shooter||p.state==='off'||p.carried||isChild(p)) continue; const dx=p.x-o.x, dz=p.z-o.z; if(dx*dx+dz*dz>(best.t+2)*(best.t+2)) continue;
     if(p.state==='down'||p.state==='dead'||p.state==='takedown'){ const t=raySphere(o,d,p.x,p.y+.25,p.z,.5); if(t>0&&t<best.t) best={t,kind:'ped',p,head:false}; continue; }
     const t=rayCyl(o,d,p.x,p.z,.3,p.y+.05,p.y+1.72); if(t>0&&t<best.t) best={t,kind:'ped',p,head:o.y+d.y*t-p.y>1.5,hy:o.y+d.y*t-p.y}; }
   if(shooter!==player&&shooter){ if(mode==='walk'){ const t=rayCyl(o,d,player.x,player.z,.32,player.y,player.y+meTall()); if(t>0&&t<best.t) best={t,kind:'player'}; } }
@@ -8862,7 +8885,7 @@ function shoot(o,dir,shooter,{dmg=34,range=140,spread=0,muzzle=null}={}){ const 
   else if(h.kind==='player') bulletPlayer(h.inCar?dmg*.35:dmg,shooter);
   else if(h.kind==='veh'){ impact(h,end,d); bulletCar(h.v,shooter); } else if(h.kind) impact(h,end,d);
   return h; }
-function bulletPed(p,dmg,d,shooter,head,leg){ const mine=shooter===player; if(p.hp==null) p.hp=HP0(p.cast); p.hp-=dmg; FIGHT.foe=p; FIGHT.foeT=4;
+function bulletPed(p,dmg,d,shooter,head,leg){ if(isChild(p)) return childRun(p); const mine=shooter===player; if(p.hp==null) p.hp=HP0(p.cast); p.hp-=dmg; FIGHT.foe=p; FIGHT.foeT=4;
   if(dmg>0){ const part=head?'head':leg?mpick(['legL','legR']):mpick(['chest','chest','belly','belly','armL','armR']); bleed(p.x,p.y+(head?1.62:leg?.6:1.25),p.z,d.x,d.z,head?14:7,head?3.4:2.6); wound(p,part,d.x,d.z,head?.034:.046,{run:1.6,grow:5}); if(head||MR()<.5) wound(p,part,-d.x,-d.z,head?.055:.06,{run:1.4,grow:5}); if(leg) p.limp=T0; } p.stopT=.05;
   if(mine){ p.meT=T0; if(!badMan(p)) crime(p,.6); if(p.cop){ p.mad=1; FIGHT.heat=Math.min(HEAT_MAX,Math.max(FIGHT.heat+.5,2.65)); } }   // shooting at the police: three stars
   if(p.hp<=0){ killPed(p,d.x,d.z,head?1.6:1.1,mine?'gun':'shot'); return; }
@@ -8979,7 +9002,7 @@ function explode(x,y,z,power=1,byMe=true){ const R=6.2*power; if(PH) PH.event('e
   for(let i=0;i<14*q;i++){ const a=i/14*6.28; emit('smoke',x+Math.cos(a)*1.2,groundY(x,z)+.3,z+Math.sin(a)*1.2,Math.cos(a)*8*power,mrr(.2,.7),Math.sin(a)*8*power,mrr(1.2,2.2),.8,3.6*power,.42,.34,.26,.5); }   // dust along the ground
   sparks(x,y+.6,z,Math.round(30*q),1.7); puff({x,y,z},18,null);
   const dc=Math.hypot(x-player.x,z-player.z); camState.shake=Math.min(1.6,camState.shake+Math.max(0,1.5-dc/25));
-  for(const p of peds){ if(p.state==='off'||p.carried) continue; const dx=p.x-x, dz=p.z-z, d=Math.hypot(dx,dz); if(d>R) continue; const ux=dx/(d||1), uz=dz/(d||1);
+  for(const p of peds){ if(p.state==='off'||p.carried) continue; const dx=p.x-x, dz=p.z-z, d=Math.hypot(dx,dz); if(d>R) continue; if(isChild(p)){ childRun(p,x,z); continue; } const ux=dx/(d||1), uz=dz/(d||1);
     if(p.state==='dead'){ p.vx+=ux*3; p.vz+=uz*3; continue; }
     if(d<R*.45||p.hp!=null&&p.hp<35) killPed(p,ux,uz,7*(1-d/R)+2,byMe?'blast':'shot'); else { if(p.hp==null) p.hp=HP0(p.cast); p.hp-=60*(1-d/R); if(p.state==='down') continue; koPed(p,ux,uz,5*(1-d/R)+1.5); } }
   if(mode==='walk'&&!FIGHT.dead){ const d=Math.hypot(player.x-x,player.z-z); if(d<R){ const k=Math.pow(1-d/R,1.3); FIGHT.hp-=k*150; FIGHT.calmT=0; bleed(player.x,1.2,player.z,(player.x-x)/(d||1),(player.z-z)/(d||1),8,2);
@@ -9076,7 +9099,7 @@ function updateThrown(dt){ for(let i=THROWN.length-1;i>=0;i--){ const T=THROWN[i
     // cars and people
     if(!hit) for(const v of vehicles){ if(Math.abs(v.x-T.x)>4||Math.abs(v.z-T.z)>4) continue; const fx=Math.cos(v.h), fz=-Math.sin(v.h), rx=T.x-v.x, rz=T.z-v.z, D=v.c.def; if(Math.abs(rx*fx+rz*fz)<D.L/2&&Math.abs(-rx*fz+rz*fx)<D.W/2&&T.y<(v.y||0)+(D.H||1.5)){ hit=v; break; } }
     if(!hit&&T.kind!=='gren'){ if(T.by!==player&&mode==='walk'&&Math.hypot(T.x-player.x,T.z-player.z)<.45&&T.y>player.y&&T.y<player.y+1.8) hit='player';
-      else for(const p of peds){ if(p===T.by||p.state==='off'||p.state==='dead'||p.carried) continue; if(Math.abs(p.x-T.x)<.4&&Math.abs(p.z-T.z)<.4&&T.y>p.y&&T.y<p.y+1.75){ hit=p; break; } } }
+      else for(const p of peds){ if(p===T.by||p.state==='off'||p.state==='dead'||p.carried||isChild(p)) continue; if(Math.abs(p.x-T.x)<.4&&Math.abs(p.z-T.z)<.4&&T.y>p.y&&T.y<p.y+1.75){ hit=p; break; } } }
     const gy=walkY(T.x,T.z,0); if(!hit&&T.y<=gy+.06) hit='ground';
     if(hit){ if(T.kind==='molo'){ petrolFire(T.x,T.z,T.by===player); if(hit.c) carDamage(hit,40,T.by===player); else if(hit.cast) ignite(hit,T.by===player); burst(.25,1800,.4,5); scene.remove(T.m); THROWN.splice(i,1); continue; }
       if(T.kind==='stone'){ if(hit==='player') hitPlayer(6,T.by,'stone'); else if(hit.c){ clunk(.7); if(hit===drive.v){ camState.shake=Math.min(1,camState.shake+.25); carDamage(hit,3,false); } } else if(hit.cast&&hit!==T.by){ hurtPed(hit,6,'punch'); } if(hit!=='ground'&&hit!=='wall'||T.bounces>0){ scene.remove(T.m); THROWN.splice(i,1); continue; } }
@@ -9087,7 +9110,7 @@ function updateThrown(dt){ for(let i=THROWN.length-1;i>=0;i--){ const T=THROWN[i
 // a pool of burning petrol
 function petrolFire(x,z,byMe){ FIRES.push({x,z,r:2.4,t:0,life:mrr(8,11),byMe}); scorch(x,z,1.8); for(let i=0;i<24;i++){ const a=MR()*6.28, s=mrr(1,3.5); emit('fire',x,walkY(x,z,0)+.2,z,Math.cos(a)*s,mrr(1,3),Math.sin(a)*s,mrr(.5,1),mrr(1,1.8),.3,1,.75,.35,1); }
   if(byMe){ addHeat(.5); incident(x,z,'fight'); } shotsFired(x,z,false); }
-function ignite(p,byMe){ if(p.state==='off'||p.state==='dead') return; if(!(p.burnT>0)&&sayT<=0&&Math.hypot(p.x-player.x,p.z-player.z)<40){ sayT=3; toast(mpick(['"Fire! Fire! Help me!"','"Jesus! I dey burn!"','"Water! Somebody bring water!"']),2); }
+function ignite(p,byMe){ if(p.state==='off'||p.state==='dead') return; if(isChild(p)) return childRun(p); if(!(p.burnT>0)&&sayT<=0&&Math.hypot(p.x-player.x,p.z-player.z)<40){ sayT=3; toast(mpick(['"Fire! Fire! Help me!"','"Jesus! I dey burn!"','"Water! Somebody bring water!"']),2); }
   p.burnT=mrr(4,6); p.burnBy=byMe; if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   if(p.state!=='down'&&p.state!=='hurt'&&!p.cop){ p.state='flee'; p.timer=p.burnT; p.yaw=MR()*6.28; p.atk=null; } if(byMe) crime(p,1); }
 function updateFires(dt){ for(let i=FIRES.length-1;i>=0;i--){ const F=FIRES[i]; F.t+=dt; if(F.t>F.life){ FIRES.splice(i,1); continue; } const k=Math.min(1,(F.life-F.t)/2), y=walkY(F.x,F.z,0)+.05;
@@ -9878,7 +9901,7 @@ function updateCrooks(dt){ const here=mode!=='interior'&&inUB(player.x,player.z)
   if(!here){ for(const q of CROOK.list) if(Math.hypot(q.x-player.x,q.z-player.z)>80) crookOut(q); CROOK.demand=null; return; }
   const core=ubCore(player.x,player.z), night=ENV.night;
   // a pickpocket now and then while you walk among people
-  if(mode==='walk'&&!FIGHT.ko&&(CROOK.t-=dt)<=0){ CROOK.t=core?mrr(25,45):mrr(55,100); if(!CROOK.list.some(q=>q.crook.k==='pick')&&CASH.n>2000){ const c=crookSpot(9,16); if(c) crookWake('pick',c.x,c.z,MR()<.75?'areaboy':'schoolboy'); } }
+  if(mode==='walk'&&!FIGHT.ko&&(CROOK.t-=dt)<=0){ CROOK.t=core?mrr(25,45):mrr(55,100); if(!CROOK.list.some(q=>q.crook.k==='pick')&&CASH.n>2000){ const c=crookSpot(9,16); if(c) crookWake('pick',c.x,c.z,'areaboy'); } }
   // armed robbers: at night anywhere here, by day only under the bridge, and not too often
   if(mode==='walk'&&!FIGHT.ko&&(CROOK.robT-=dt)<=0){ CROOK.robT=night?mrr(50,95):core?mrr(110,200):1e9; if((night||core)&&!CROOK.list.some(q=>q.crook.k==='rob')){ const c=crookSpot(14,22); if(c){ const a=crookWake('rob',c.x,c.z), b=crookWake('rob',c.x+mrr(-1.5,1.5),c.z+mrr(-1.5,1.5)); if(a&&b){ a.crook.mate=b; b.crook.mate=a; } } } }
   for(const q of CROOK.list){ const K=q.crook, dx=player.x-q.x, dz=player.z-q.z, d=Math.hypot(dx,dz)||.01, face=Math.atan2(dx,dz); K.t+=dt; q.aimOn=false; q.recoil=(q.recoil||0)*Math.exp(-12*dt);
@@ -10266,7 +10289,7 @@ function kidTry(dt){ if(!KID.den||KID.ev||KID.held||mode!=='walk'||FIGHT.ko||!in
 function kidNPC(dt){ if(!KID.den||KID.ev||KID.held||mode==='interior'||!started) return; if((KID.ncool-=dt)>0) return; const ub=inUB(player.x,player.z); KID.ncool=ub?(ENV.night?mrr(200,360):mrr(300,520)):ENV.night?mrr(260,420):mrr(380,600);
   if(STR.ev||ROB.ev||starCount()>0||FIGHT.dead||!kidStart()) KID.ncool=25; }
 function streetVic(a,b,road=9){ let best=null, bs=-1e9; const f=pTarget(), fx=Math.sin(camState.yaw), fz=Math.cos(camState.yaw);   // somebody walking by a road, best in front of you
-  for(const p of peds){ if(p.state!=='walk'||p.spot||p.cop||p.dealer||p.crook||p.carried||p.rob||p.brawl||p.fare||p.home||p.cast==='areaboy'||p.cast==='schoolboy'||CAST[p.cast]?.cop) continue;
+  for(const p of peds){ if(p.state!=='walk'||p.spot||p.cop||p.dealer||p.crook||p.carried||p.rob||p.brawl||p.fare||p.home||p.cast==='areaboy'||isChild(p)||CAST[p.cast]?.cop) continue;
     const dx=p.x-f.x, dz=p.z-f.z, d=Math.hypot(dx,dz); if(d<a||d>b) continue; const [e,de]=nearestRoad(p.x,p.z,q=>q.drive&&!FLYE.has(q.i)); if((!e||de>road)&&!(road>20&&MK_AT.some(m=>m.n&&Math.hypot(m.x-p.x,m.z-p.z)<m.r+8))) continue; const k=(dx*fx+dz*fz)/d*30-Math.abs(d-(a+b)/2)*.5; if(k>bs){ bs=k; best=p; } } return best; }
 function kidStart(){ const vic=streetVic(18,80); if(!vic) return false; const g=goalAt(vic.x,vic.z); let v=null; const gt=KID.truck!==0&&(KID.truck||MR()<.5)?btType():null;   // half the time they come in a black pickup with a machine gun on the back
   if(gt){ v=newVehicle(gt,'#1c1d1c',true); if(!BTY[v.type]||!vanPlace(v,g)){ bcDrop(v); v=null; } else { btGun(v); kidPaint(v); v.ai.maxV=15; v.band=true; } } if(!v) v=vanPick(g,['danfo','sedan','car2','suv']); if(!v) return false; v.ai.goal=g; v.taxi=true; v.kidV=true; v.ocT=T0; KID.ev={v,who:'npc',st:'come',t:0,g,vic,men:[],riders:[],dmg0:v.dmg||0}; if(v.band){ const T=KID.ev.T={v,angry:false}; for(let k=0;k<2;k++){ const P=bcAt(v,...btSlot(v,k)), q=gangWake('kid',P.x,P.z,{hat:'mask',gun:true,st:'ride',hp:260,yaw:v.h,K:{T,slot:k,ev:KID.ev}}); if(q){ q.y=P.y; KID.ev.riders.push(q); } } } return true; }
@@ -10696,7 +10719,7 @@ function bcDrop(v){ bcSign(v,false); const i=vehicles.indexOf(v); if(i>=0) vehic
 function bcCan(){ return started&&CAMP&&btType()&&!busy&&(mode==='walk'||mode==='drive'&&!drive.ride)&&!KID.held&&!KID.ev&&BT.st==='home'&&!BAND.raid&&!FIGHT.dead&&!inForest(player.x,player.z)&&!jailSaved()&&T0>90; }
 function bcStart(){ if(!bcCan()) return false;
   // someone walking by a road 40-110 m away, not in view yet is fine (they come to them)
-  let vic=null; for(const p of peds){ if(p.state!=='walk'||p.spot||p.cop||p.dealer||p.crook||p.carried||p.bc||p.cast==='schoolboy'||CAST[p.cast]?.cop||!PEOPLE.casts[p.cast]) continue;
+  let vic=null; for(const p of peds){ if(p.state!=='walk'||p.spot||p.cop||p.dealer||p.crook||p.carried||p.bc||isChild(p)||CAST[p.cast]?.cop||!PEOPLE.casts[p.cast]) continue;
     const d=Math.hypot(p.x-player.x,p.z-player.z); if(d<35||d>110||inForest(p.x,p.z)) continue; const [e,de]=nearestRoad(p.x,p.z,q=>q.drive&&!FLYE.has(q.i)); if(!e||de>8) continue; vic=p; break; }
   if(!vic) return false; const tA=btType(), tB=mpick(BT_TYPES.filter(k=>k!==tA&&MODELS[k]))||tA; const g=goalAt(vic.x,vic.z), A=newVehicle(tA,'#56603f',true); if(!BTY[A.type]||!vanPlace(A,g)){ bcDrop(A); return false; }
   const B=newVehicle(tB,'#4d5638',true); let ok=false;
@@ -12449,7 +12472,7 @@ function boxArms(dt){ if(!BOXC.st||!hero||mode!=='walk') return; if(BOXC.b!==her
 var RSALE=createRestoSale({ face:faceUrl, C2, DISHES, naira, toast, openMenu, closeMenu, menuOpen:()=>MENU.open&&/^(RESTAURANT BUSINESS|COOK FOR CUSTOMERS|YOUR WORKERS|FOOD MENU)$/.test(MENU.title), redraw:()=>menuUI(), player, lerpA, room:()=>ROOM, lite:Q.npc<14, cash:()=>CASH.n,
   here:()=>mode==='interior'&&HOMEX?HOMEX.here():null, arranging:()=>!!(HOMEX&&HOMEX.active()), seats:I=>HOMEX.seatsAt(I), saved:()=>lifeSave(true), acting:()=>!!HL.act, act:()=>HL.act&&!HL.act.leaving&&HL.act.seq!=='out'?HL.act:null, cookAct:s=>doAct(s), eat:(k,at,T)=>restoEat(k,at,T), me:()=>ON?ON.myName:'', bodyOf:n=>ON&&ON.bodyOf?ON.bodyOf(n):null,
   send:o=>!!(ON&&ON.signedIn&&ON.send(o)), signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, casts:()=>PEOPLE.casts, town:()=>townCasts(), castSit:id=>castSit(id),
-  townAll:()=>Object.keys(CAST).filter(k=>!CAST[k].cop&&k!=='schoolboy').sort(),
+  townAll:()=>Object.keys(CAST).filter(k=>!CAST[k].cop&&NOT_KID(k)).sort(),
   person:(p,id,at,clip,L,fit,n)=>{ const f=cbnPerson(p,id,at,clip,L,fit||['jeans','tee_jeans','polo','kaftan','gown','office','senator','ankara','iro_buba'],n); if(f) f.root.traverse(o=>{ if(o.isMesh){ o.castShadow=Q.shadows; o.frustumCulled=false; } }); return f; },
   plate:k=>HLIFE().makePlate(k), pot:(r,h,k)=>HLIFE().makePot(r,h,k), plateSign:(t,c,h)=>PIN.plate(t,c,h), ding:f=>phoneBeep(f,.09,.05), coin:()=>{ phoneBeep(880,.07,.05); setTimeout(()=>phoneBeep(1320,.12,.05),80); },
   holdBody:(w,h,wd,yaw)=>{ const B=w.bn||(w.bn={}), c=w.f.inner, u=new THREE.Vector3(0,1,0), f=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)), r=new THREE.Vector3(-f.z,0,f.x); c.updateMatrixWorld(true);
@@ -12493,7 +12516,7 @@ NMB.g=(()=>{ const G=DLR.naija(), A=GRA.sites.motors; G.position.set(A.x,0,A.z);
   worldGroup(gp('hotel',0,-50).x,gp('hotel',0,-50).z,G=>{ folk(scene,'areaboy',gp('hotel',28,-65.6),['idle_1','talk'],G.list); const L=(H_.S&&H_.S.json&&H_.S.json.loungers)||[], ids=townCasts(), rnd=mulberry32(515);
     for(let i=0;i<L.length&&ids.length;i++){ if(rnd()>.4) continue; const [lx,lz,yw]=L[i], id=ids[(rnd()*ids.length)|0], clip=castSit(id), w=setPt(H_.S||H_,lx,lz); if(clip) setPerson(id,{x:w.x,y:.32,z:w.z,yaw:H_.ry+yw+Math.PI},clip,G.list); }
     const P=(H_.S&&H_.S.json&&H_.S.json.picnic)||[]; P.slice(0,5).forEach(([lx,lz],i)=>{ const w=setPt(H_.S||H_,lx,lz); folk(scene,TALK[i%TALK.length][0],{x:w.x+1.2,z:w.z,yaw:-1.2},TALK[i%TALK.length][1],G.list); folk(scene,TALK[(i+2)%TALK.length][0],{x:w.x-1.2,z:w.z+.4,yaw:1.6},TALK[(i+2)%TALK.length][1],G.list); }); });
-  worldGroup(gp('hotel',67,97).x,gp('hotel',67,97).z,G=>{ folk(scene,'baba',gp('hotel',66,97,Math.PI),['idle_baba','talk'],G.list); folk(scene,'schoolboy',gp('hotel',68.5,97.5,Math.PI),['idle_1'],G.list); }); }
+  worldGroup(gp('hotel',67,97).x,gp('hotel',67,97).z,G=>{ folk(scene,'baba',gp('hotel',66,97,Math.PI),['idle_baba','talk'],G.list); folk(scene,'areaboy',gp('hotel',68.5,97.5,Math.PI),['idle_1'],G.list); }); }
 worldGroup(GRA.sites.motors.x,GRA.sites.motors.z,G=>{ folk(scene,'baba',gp('motors',-6,8.5,Math.PI),['talk','idle_baba'],G.list); folk(scene,'police_m',gp('motors',-24,20.6),['idle_1','phone'],G.list); });
 worldGroup(GRA.sites.garage.x,GRA.sites.garage.z,G=>{ folk(scene,'areaboy',gp('garage',-8.6,-3.2,Math.PI),['idle_1','talk'],G.list); folk(scene,'p_tunde',gp('garage',.8,-2.2,.6),['idle_2','idle_1'],G.list); folk(scene,'baba',gp('garage',9.8,-1.2,-2.6),['idle_baba','talk'],G.list); });
 // when a set has loaded: cars parked at the hotel, the new cars seen through the showroom glass
@@ -12626,7 +12649,7 @@ const cbnCops=f=>Object.keys(PEOPLE.casts).filter(k=>{ const C=PEOPLE.casts[k]; 
 function cbnGuard(parent,at,list,f=false,clips=['idle_1','idle_2','idle_suit']){ const ids=cbnCops(f).length?cbnCops(f):cbnCops(); if(!at) return null;
   if(!ids.length) return folk(parent,PEOPLE.casts.police_m?'police_m':townCasts()[0],at,clips,list);
   const id=ids[(MR()*ids.length)|0], C=PEOPLE.casts[id], cl=clips.map(n=>C.clips[n]).find(Boolean)||C.clips[C.idle0]; return cbnPerson(parent,id,at,cl,list,['police']); }
-const cbnOffice=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&k!=='schoolboy'&&PEOPLE.casts[k].v2&&npcCast(PEOPLE.casts[k].who||k)&&fitsOf(npcCast(PEOPLE.casts[k].who||k),['office','suit']).length);
+const cbnOffice=()=>Object.keys(PEOPLE.casts).filter(k=>CAST[k]&&!CAST[k].cop&&NOT_KID(k)&&PEOPLE.casts[k].v2&&npcCast(PEOPLE.casts[k].who||k)&&fitsOf(npcCast(PEOPLE.casts[k].who||k),['office','suit']).length);
 // sitting at the desk, typing: the sitting body with the arms and head of a typing pose
 function castType(id){ const C=PEOPLE.casts[id]; if(!C) return null; if(C._type) return C._type; const s=castSit(id); if(!s) return null; if(!V2.movesDone) return s;
   try{ const D=C2.skeletonInfo(C.tpl), dur=s.duration||2, keys=[], U=(f,x=0)=>[x,1,f];
@@ -13372,7 +13395,7 @@ function toiletAct(){ if(!TL.ok||busy) return; if(TL.inside==='me') return;
 function tlPath(){ const C=LIFEC, fo=C.fo, toRoad=C.side?-1:1, vRd=C.side?fo.l1:fo.l0, along=v=>({x:fo.cx+fo.fx*v.u+fo.rx*v.v,z:fo.cz+fo.fz*v.u+fo.rz*v.v});
   const d=C.door, ud=(d.x-fo.cx)*fo.fx+(d.z-fo.cz)*fo.fz, far=along({u:C.end*(fo.L/2-26-MR()*14),v:vRd+toRoad*.15}), mid=along({u:ud-C.end*2.2,v:vRd+toRoad*.15});
   return {far,mid}; }
-function tlSpawn(){ const casts=['areaboy','baba','mama','hawker','lady_black','schoolboy'].filter(k=>PEOPLE.casts[k]); if(!casts.length) return;
+function tlSpawn(){ const casts=['areaboy','baba','mama','hawker','lady_black'].filter(k=>PEOPLE.casts[k]); if(!casts.length) return;
   const P=tlPath(), cast=casts[(MR()*casts.length)|0], f=folk(scene,cast,{x:P.far.x,z:P.far.z,yaw:0},['walk'],null); if(!f) return;
   f.root.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } });
   TL.vis.push({f,st:'in',path:[P.mid,LIFEC.door],pi:0,far:P.far,t:0,clip:'walk'}); }
@@ -14156,7 +14179,7 @@ function jailTick(dt){ { JAIL.left-=dt; if((JAIL.saveT-=dt)<=0){ JAIL.saveT=1; j
       if(JAIL.left<=0&&!busy) leaveJail(); } }
 // the people inside: whoever was picked up with you, then a few others (men with men, women with women)
 function jailInmates(){ const R=JAIL.room, S=R.scene; for(const q of JAIL.people) S.remove(q.root); JAIL.people.length=0;
-  const pool=isF()?['mama','lady_red','lady_black','hawker','suit_lady']:['areaboy','baba','areaboy','schoolboy']; const who=[];
+  const pool=isF()?['mama','lady_red','lady_black','hawker','suit_lady']:['areaboy','baba','areaboy','baba']; const who=[];
   for(const c of JAIL.taken) if(PEOPLE.casts[c]&&CAST[c]&&(!!CAST[c].f===isF())&&who.length<4) who.push(c);
   for(let t=0;t<12&&who.length<4;t++){ const c=mpick(pool); if(PEOPLE.casts[c]) who.push(c); }
   const spots=[[-2.4,-1.9,.5,'idle'],[-.8,-2.05,0,'talk'],[1.9,-1.5,-.6,'argue'],[-2.6,.6,1.4,'lie']];
