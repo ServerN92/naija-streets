@@ -73,7 +73,7 @@ const CSS = `
 @keyframes iphApp{from{transform:scale(.35);opacity:0;border-radius:20cqw}to{transform:none;opacity:1}}
 .iph-nav{flex:none;padding:12.5cqw 4.6cqw 2cqw;display:flex;align-items:flex-end;justify-content:space-between;gap:2cqw;min-height:9cqw}
 .iph-nav h1{margin:0;font-size:7.6cqw;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iph-back{font-size:4.4cqw;color:#0a84ff!important;display:flex;align-items:center;gap:.6cqw;white-space:nowrap}
+.iph-back{min-height:max(38px,11cqw);min-width:max(44px,16cqw);margin:-3cqw 0 -2.4cqw -1cqw;padding:0 1cqw!important;font-size:4.4cqw;color:#0a84ff!important;display:flex;align-items:center;gap:.6cqw;white-space:nowrap}
 .iph-back b{font-size:7cqw;line-height:.8;font-weight:400}
 .iph-act{font-size:6.4cqw;color:#0a84ff!important;min-width:8cqw}
 .iph-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:1cqw 4.2cqw 9cqw;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;user-select:text;-webkit-user-select:text}
@@ -101,7 +101,7 @@ const CSS = `
 .cb-ta{width:100%;box-sizing:border-box;min-height:34cqw;padding:3cqw;border-radius:3cqw;border:1px solid rgba(0,0,0,.12);background:#fff;color:#111;font:inherit;font-size:max(12px,3.7cqw);resize:vertical;outline:none}
 .cb-ta.sm{min-height:16cqw}.cb-cnt{font-size:3cqw;opacity:.55;text-align:right;margin:1cqw 0 2cqw}
 .cb-letter{white-space:pre-wrap;font-size:3.5cqw;line-height:1.4;background:#f6f3ea;border-radius:3cqw;padding:3cqw;margin:1.5cqw 0;color:#222}
-.cb-row{display:flex;gap:2cqw;margin:1cqw 0 3cqw}.cb-row .fm-btn{flex:1;text-align:center;padding:2.4cqw}.fm-btn.no{background:#c0392b}.fm-btn.cb{background:#0b5d3b}
+.cb-row{display:flex;gap:2cqw;margin:1cqw 0 3cqw}.cb-row .fm-btn{flex:1;text-align:center;padding:2.4cqw;min-height:max(42px,12cqw)}.fm-btn.no{background:#c0392b}.fm-btn.cb{background:#0b5d3b}
 .cb-st{display:inline-block;padding:.6cqw 2cqw;border-radius:2cqw;font-size:3cqw;font-weight:700;color:#fff;background:#888}.cb-st.wait{background:#d18b00}.cb-st.yes{background:#1d8a4e}.cb-st.no{background:#c0392b}
 .iph-li.mine{background:rgba(91,33,182,.08)}.iph-li.mine b{color:#0b5d3b}
 .cb-hero.wk{background:linear-gradient(140deg,#5b21b6,#2e1065)}
@@ -738,7 +738,7 @@ export function createPhone(api) {
         else if (m.paper === 0) { b.append(h('div', 'iph-h', 'Certificate first'), h('div', 'iph-note', 'The Central Bank reads your letter only when your school certificate is in your file. Finish school, then upload it in Bank Job.')); const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Upload certificate'], () => openApp('bankjob', 'cert'))); b.append(r); }
         else {
         b.append(h('div', 'iph-h', 'Apply: why do you want to work with us?'));
-        const ta = h('textarea', 'cb-ta'); ta.maxLength = m.letter[1]; ta.placeholder = 'Dear Governor,\n\nTell us who you are, what you can do, and why you want to work at the Central Bank of Nigeria…'; ta.value = R.cbnDraft.letter;
+        const ta = h('textarea', 'cb-ta'); ta.dataset.k = 'me'; ta.maxLength = m.letter[1]; ta.placeholder = 'Dear Governor,\n\nTell us who you are, what you can do, and why you want to work at the Central Bank of Nigeria…'; ta.value = R.cbnDraft.letter;
         const cnt = h('div', 'cb-cnt'), upd = () => { R.cbnDraft.letter = ta.value; cnt.textContent = `${ta.value.trim().length} / ${m.letter[1]} (at least ${m.letter[0]})`; }; upd();
         ta.addEventListener('input', upd); ta.addEventListener('keydown', e => e.stopPropagation()); ta.addEventListener('focus', () => api.typing && api.typing(true));
         const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Send application'], () => { const L2 = ta.value.trim(); if (L2.length < m.letter[0]) { phToast(`At least ${m.letter[0]} characters`); return; } api.cbnSend({ a: 'apply', letter: L2 }); }));
@@ -751,7 +751,7 @@ export function createPhone(api) {
       for (const a of m.queue || []) {
         const L = h('div', 'iph-list'), r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, a.k === 'promo' ? `${a.n} · promotion to ${m.ranks[a.r][0]}` : `${a.n} · job application`), h('small', null, ago2(a.t))); r.append(tx); L.append(r); b.append(L);
         b.append(h('div', 'cb-letter', a.letter));
-        const ta = h('textarea', 'cb-ta sm'); ta.maxLength = 400; ta.placeholder = 'A message for them (optional)'; ta.value = R.cbnDraft.msg[a.id] || ''; ta.addEventListener('input', () => { R.cbnDraft.msg[a.id] = ta.value; }); ta.addEventListener('keydown', e => e.stopPropagation()); ta.addEventListener('focus', () => api.typing && api.typing(true));
+        const ta = h('textarea', 'cb-ta sm'); ta.dataset.k = a.id; ta.maxLength = 400; ta.placeholder = 'A message for them (optional)'; ta.value = R.cbnDraft.msg[a.id] || ''; ta.addEventListener('input', () => { R.cbnDraft.msg[a.id] = ta.value; }); ta.addEventListener('keydown', e => e.stopPropagation()); ta.addEventListener('focus', () => api.typing && api.typing(true));
         const row = h('div', 'cb-row'); row.append(btn('fm-btn cb', ['Accept'], () => { api.cbnSend({ a: 'decide', id: a.id, yes: true, msg: ta.value }); delete R.cbnDraft.msg[a.id]; }), btn('fm-btn no', ['Reject'], () => { api.cbnSend({ a: 'decide', id: a.id, yes: false, msg: ta.value }); delete R.cbnDraft.msg[a.id]; }));
         b.append(ta, row);
       }
@@ -1136,7 +1136,7 @@ export function createPhone(api) {
     if (kind === 'ranks') { if (R.open && R.app === 'ranks') openApp('ranks', R.rkP); return; }
     if (kind === 'orders' || kind === 'daily') { R.badge.daily = kind === 'daily' ? d : R.badge.daily; setBadges(); if (R.open && R.app === kind) openApp(kind); return; }
     if (kind === 'services') { if (R.open && R.app === 'services') servicesApp(0); return; }
-    if (kind === 'cbn') { if (R.open && R.app === 'cbn') openApp('cbn'); return; }
+    if (kind === 'cbn') { if (R.open && R.app === 'cbn') { const a = document.activeElement, k = R.view && R.view.contains(a) && a.classList.contains('cb-ta') ? a.dataset.k : null, s = k !== null ? [a.selectionStart, a.selectionEnd] : 0; openApp('cbn'); const n = s && R.view.querySelector(`.cb-ta[data-k="${k}"]`); if (n) { n.focus({ preventScroll: true }); n.setSelectionRange(...s); } } return; }
     if (kind === 'sms') { sms(d.id, d.n, d.c, d.e, d.x); if (d.nb && !R.open && api.news) api.news({ n: d.n, e: d.e, x: d.x }); return; }
     if (kind === 'ride') { sms('oyaride', 'Naija Ride', '#f2b705', '🚕', `Your ${d.bike ? 'okada' : 'car'} to ${d.name} don book. Driver: ${d.who}. Fare: ${api.naira(d.fare)}, pay cash. Safe journey!`); return; }
     gistEvent(kind, d);
