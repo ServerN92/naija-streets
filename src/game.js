@@ -4733,7 +4733,9 @@ function look(dx,dy){ const a=gunOut()&&ARMS.aim, k=CAMS.s; camState.yaw-=dx*(a?
 function camFollow(dt){ if(!CAMS.f||mode!=='walk'||(gunOut()&&ARMS.aim)||T0-camState.last<.6||player.speed<.5||WARD.open||HL.act) return;
   let d=player.yaw-camState.yaw; d=Math.atan2(Math.sin(d),Math.cos(d)); if(Math.abs(d)>2.5) return;
   const k=(CAMS.f===2?2.4:1.1)*clamp(player.speed/RUN_V,.3,1); camState.yaw+=d*(1-Math.exp(-k*dt)); }
-function lockPointer(){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} }
+// the phone, the choice of work and the food shift need a free mouse: with it locked their buttons cannot be clicked
+const mouseFree=()=>PHONE.open||HUS.open||document.body.classList.contains('bzwork');
+function lockPointer(){ if(mouseFree()) return; try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} }
 cvs.addEventListener('contextmenu',e=>e.preventDefault());
 cvs.addEventListener('pointerdown',e=>{ if(!started||e.pointerType!=='mouse') return; if(PHONE.cam){ dragging=true; return; } if(document.pointerLockElement===cvs&&mode==='walk'){ if(gunOut()){ if(e.button===0) ARMS.trig=true; else if(e.button===2) ARMS.aim=true; } else if(e.button===0) playerAttack('punch'); else if(e.button===2) playerAttack('kick'); }
   $('#settings').hidden=true; dragging=true; if(document.pointerLockElement!==cvs) lockPointer(); $('#lookhint').hidden=true; });
@@ -14803,7 +14805,7 @@ const DAY_WORK={teacher:()=>({t:TCH.J.S.me&&TCH.J.S.me.v?'Today: your class vote
   football:()=>{ const J=FBJ.J; return J&&J.me&&J.me.on?J.trainDay()?{t:'Training day: train at the stadium',ok:()=>J.done(),go:()=>J.place()}:{t:`Match day: sign up in Football on your phone. Kick-off in ${J.kickIn()}`,ok:()=>J.done(),go:()=>J.place()}:{t:'Join a team: Football on your phone',ok:()=>false,go:()=>J&&J.place()}; },
   okada:r=>({t:`Today: carry ${4+2*r} passengers (a delivery counts as 2)`,ev:'ride',n:4+2*r}),
   resto:()=>foodMine().length?{t:'Today: run your food place for 15 minutes',ok:()=>HUS.fd>=900,go:foodSpot}:{t:'Today: serve customers, one shift',ev:'food_shift',n:1,go:foodWork},
-  farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null}),
+  farmer:()=>({t:'Today: harvest and sell your produce',ev:'farm_sell',n:1,go:()=>farmAt()}),
   agbero:r=>({t:`Today: collect ${4+r} tickets from danfos`,ev:'ticket',n:4+r,go:()=>SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null}),
   police:()=>({t:'Today: patrol on duty for 10 minutes',ok:()=>HUS.dd>=600,go:()=>POLICE&&POLICE.duty&&POLICE.duty()?null:policeDesk()}),
   boss:()=>({t:'Today: run your business for 15 minutes',ok:()=>HUS.bd>=900,go:bizSpot})};
@@ -14951,9 +14953,10 @@ function hustleCheck(){ const J=myJob(), S=stepOf(); if(!J||!S) return; const do
   }
 // show the way to where a task happens
 // where a task happens (the step's own place, or the usual place for that kind of work) and how to do it
+const farmAt=()=>FARM&&FARM.pos?FARM.sellAt&&FARM.sellAt()||{...FARM.pos(),name:'Your farm'}:null;
 function stepPlace(S){ if(!S) return null; const g=S.go&&S.go(); if(g) return g; const f=mode==='drive'&&drive.v?drive.v:player;
   if(S.ev==='fare'||S.ev==='ride'){ if(mode!=='drive') return starterSpot(); const st=nearestOf(SPOTS.filter(sp=>sp.type==='stop'),f.x,f.z); return st&&{x:st.x,z:st.z,name:'Bus stop · people wait here'}; }
-  if(S.ev==='farm_harvest'||S.ev==='farm_sell') return FARM&&FARM.pos?{...FARM.pos(),name:'Your farm'}:null;
+  if(S.ev==='farm_harvest'||S.ev==='farm_sell') return farmAt();
   if(S.ev==='ticket') return SITES.park?{x:SITES.park.cx,z:SITES.park.cz,name:'Mushin Motor Park'}:null;
   if(/okada|keke/i.test(S.t)&&!S.save) return starterSpot();
   return null; }
@@ -14971,7 +14974,7 @@ const EKEY=()=>touchUI?'Tap {E}':'Press [E]', EPT=k=>GP(k,'#prompt',touchUI?'Tap
 const wayWord=()=>mapView.dest?isWork(mapView.dest.place)?'Follow the green arrows':'Follow the red arrows':'Go';
 // (the button under the card only counts when it is the right one: Mama Put may stand beside your okada)
 const promptIs=re=>{ const t=$('#prompt').hidden?'':$('#promptTxt').textContent; return t&&re&&re.test(t)?t:''; };
-const GOAL_RE={ride:/okada/i,resto:/\beat\b|food|buka|mama|canteen/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
+const GOAL_RE={ride:/okada|keke/i,resto:/\beat\b|food|buka|mama|canteen/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
 function goalPlace(g,to,k='go',ph=false){ if(!g) return null; const d=farTo(g), pr=ph?'':promptIs(GOAL_RE[k]), set=mapView.dest&&Math.hypot(mapView.dest.x-g.x,mapView.dest.z-g.z)<25;
   if(d<8&&pr) return {t:`${EKEY()}: ${pr}`,pt:EPT(k)};
   if(d<8&&ph) return {t:k==='ride'?`Ride your ${starterName()}`:`Go ${to}`,m:farTxt(d)};
@@ -15012,7 +15015,7 @@ function goalNow(ph=false){ if(!started||!LIFE||JAIL.left>0||FIGHT.dead||mode===
   if(inn&&!ph) return {...B,t:'Your work is outside',quiet:true,calm:true};
   const by=J.id==='resto'?S.save&&noShift()&&CASH.n<S.save?'delivery':'':S.ev==='ride'?'fare':S.ev||(S.save?{okada:'fare'}[J.id]||'delivery':J.id==='okada'?'fare':''), farm=FARM&&(FARM.inYard()||FARM.nearSettlement());
   let L=by==='fare'?goalFare(ph):by==='delivery'?goalDelivery(ph):J.id==='farmer'&&farm?{t:FARM.claimed()?'Follow the yellow arrows on the farm':'Talk to the farm officer by the gate'}:null;
-  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',store:'to your store',bouncer:'to the gate of your club',football:'to the stadium',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
+  if(!L){ const g=stepPlace(S), nm={teacher:'to the school',farmer:g&&g.name==='Farm produce buyer'?'to the buyer and sell':'to your farm',resto:g&&g.name==='Your food place'?'to your food place':S.save&&CASH.n>=S.save?'to a food place and buy it':'to a food place and serve',agbero:'to the motor park',banker:CBNO.me&&CBNO.me.on?'to the Central Bank':'to your bank',hotel:'to your hotel',store:'to your store',bouncer:'to the gate of your club',football:'to the stadium',police:'to the police desk and join',boss:ownBiz()?'to your business':'to a shop and buy it',seller:'to the hidden place'}[J.id]||'to your work'; L=g?goalPlace(g,nm,J.id,ph):{t:S.how||S.t}; }
   const o={...B,...L}; if(!o.m&&B.m0) o.m=B.m0; if(ph&&!o.btn) o.btn='SHOW ME'; return o; }
 // a tap on the card, or the big button in My Job: do it, or show it
 function goalGo(ph=false){ const g=goalNow(ph); if(!g) return; if(g.act) g.act(); else { const S=stepOf(), h=S&&stepPlace(S); if(h&&mode!=='interior'&&!mapView.dest) mapView.setDest(h.x,h.z,{name:h.name||S.t,x:h.x,z:h.z,work:true}); }
@@ -16629,7 +16632,7 @@ BIZ=createBusiness({ cashOut:id=>{ if(BAGX) BAGX.open('out',{at:'pos',id}); }, h
     fadeSwap(()=>{ careEat(.7); FIGHT.hp=Math.min(100,FIGHT.hp+15); }); toast(`${n}: belle don full! "Thank you, my customer!"`,3); belly(.3); return true; },
   closeMenu:()=>closeMenu(), working:()=>!!(CB.act&&CB.act.ph==='shift'&&!FIGHT.ko), served:()=>{ burst(.12,900,.12,2); },
   work:(on,x,z,ry)=>{ if(!on){ const A=CB.act; if(A&&A.ph==='shift'){ CB.act=null; Object.assign(player,{x:A.p0.x,z:A.p0.z,speed:0}); hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); camState.yaw=A.cy; camState.last=T0; } return; }
-    if(!hero||CB.act) return; if(PHONE.open) closePhone(); const A=CB.act={ph:'shift',t:0,camH:1.45,p0:{x:player.x,z:player.z},cy:camState.yaw,press:()=>{}}; heroQuiet(); hero.act.idle.setEffectiveWeight(1); camState.yaw=ry+Math.PI+.5; camState.pitch=.14; camState.last=T0;
+    if(document.pointerLockElement) document.exitPointerLock(); if(!hero||CB.act) return; if(PHONE.open) closePhone(); const A=CB.act={ph:'shift',t:0,camH:1.45,p0:{x:player.x,z:player.z},cy:camState.yaw,press:()=>{}}; heroQuiet(); hero.act.idle.setEffectiveWeight(1); camState.yaw=ry+Math.PI+.5; camState.pitch=.14; camState.last=T0;
     A.tick=dt=>{ A.t+=dt; player.x=x; player.z=z; player.yaw=ry; player.speed=0; const r=rig.root; r.position.set(x,groundY(x,z),z); r.rotation.y=ry; hero.act.idle.setEffectiveWeight(1); hero.mixer.update(dt); heroWeapon(); }; },
   player:()=>({x:player.x,z:player.z}), mode:()=>mode, toast, openMenu, menuOpen:()=>MENU.open, menuIs:f=>MENU.open&&MENU.rows===f, foodFirst:()=>!!LIFE&&LIFE.job==='resto', menuSame:(t,n)=>{ MENU.title=t; MENU.note=n; menuUI(); }, cash:()=>CASH.n,
   heal:n=>{ FIGHT.hp=Math.min(100,FIGHT.hp+n); }, eat:k=>{ careEat(k); belly(.12); }, glow:()=>ENV.sign||0,
@@ -17033,4 +17036,4 @@ eb.addEventListener('click',()=>{ if(!FREE_IN()&&!(ON&&ON.signedIn)){ goLive(); 
   if(!LIFE.job){ const first=eb.fresh===true; if(first) LIFE_SYNC.intro=1; if(jailSaved()||RESUME) setTimeout(()=>{ if(!jailSaved()) hustleOpen(first); },first?900:2500); else spWake(first||spNow).then(()=>setTimeout(()=>{ if(!HUS.open) hustleOpen(first||spNow); },700)); } else if(!jailSaved()&&!RESUME) spWake(false);   // the new vehicles come in the background
   { const left=jailSaved(); if(left){ busy=true; let ef=false; try{ ef=localStorage.getItem('naija-jail-efcc')==='1'; }catch(e){} JAIL.efcc=ef; const go=()=>setTimeout(()=>{ fadeSwap(()=>{ enterJail(left); }); },300); if(ef) efcLoad().then(go); else cellWait(12000).then(go); }
     else if(RESUME){ FIGHT.hp=clamp(RESUME.hp||100,15,100); if(RESUME.in&&Math.hypot(player.x-RESUME.x,player.z-RESUME.z)<3) backInside(RESUME.in); } } });   // you left the game in the cell: straight back in
-document.addEventListener('pointerlockchange',()=>{ if(!document.pointerLockElement&&started&&!touchUI&&!mapView.isOpen) $('#lookhint').hidden=false; else $('#lookhint').hidden=true; });
+document.addEventListener('pointerlockchange',()=>{ if(document.pointerLockElement&&mouseFree()) return document.exitPointerLock(); if(!document.pointerLockElement&&started&&!touchUI&&!mapView.isOpen) $('#lookhint').hidden=false; else $('#lookhint').hidden=true; });
