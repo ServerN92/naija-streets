@@ -42,7 +42,7 @@ export function lifeOk(d, now = Date.now()) {
     pool: poolOk(d.pool),                                 // the swimming pool style built at each estate house
     hc: hcOk(d.hc, now),                                  // when each floor of your houses was last cleaned (seconds)
     ...homeOk(d, now),                                    // your furniture: placed per house, kept in your store, boxes on the way
-    ...panOk(d),                                          // the foodstuff in your kitchen
+    ...panOk(d), plates: platesOk(d.plates),                                          // the foodstuff in your kitchen
     ...hairOk(d),                                         // your hair from the salon (per person you play) and the wigs you own
     t: Math.round(num(d.t, 0, now + DAY_MS)),
     // street cred (the rank): points, the day being counted (yyyymmdd), active seconds counted that day, what each deed paid that day, the streak
@@ -63,6 +63,9 @@ export function lifeOk(d, now = Date.now()) {
 function yhOk(y) { if (!y || typeof y !== 'object') return null; const num = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo); return { st: ['learn', 'free', 'dropped', 'caught'].includes(y.st) ? y.st : '', days: (Array.isArray(y.days) ? y.days : []).map(v => v | 0).filter(v => v > 0).slice(0, 8), t0: num(y.t0, 0, 2e13), grad: num(y.grad, 0, 2e13), last: num(y.last, 0, 2e13), n: num(y.n, 0, 9999) | 0, dirty: num(y.dirty, 0, 1e12), jail: num(y.jail, 0, 2e13), caught: num(y.caught, 0, 2e13), heat: num(y.heat, 0, 100), legit: num(y.legit, 0, 1e12), desk: y.desk ? 1 : 0, hd: num(y.hd, 0, 1e8) | 0 }; }
 const FUR = /^[a-z0-9_]{2,24}$/, HOUSEID = k => k === 'flat' || k === 'resto' || HOUSE.test(k) || /^let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k);   // (let: a house you rent or bought from the TO LET ones)
 const FOOD = new Set(['rice', 'beans', 'garri', 'yam', 'plantain', 'pepper', 'oil', 'fish', 'egg', 'noodles']);
+// plates of cooked food waiting in your kitchen
+const DISH = ['jollof', 'beans', 'eba', 'ofada', 'yam', 'noodles'];
+function platesOk(p) { const o = {}; if (p && typeof p === 'object' && !Array.isArray(p)) for (const k of DISH) if (Object.hasOwn(p, k) && typeof p[k] === 'number' && p[k] >= 1) o[k] = Math.min(9, Math.floor(p[k])); return o; }
 function panOk(d) {
   if (!d.pan || typeof d.pan !== 'object' || Array.isArray(d.pan)) return {};   // a life from before kitchens: the game gives the starting food
   const pan = {}; for (const [k, v] of Object.entries(d.pan).slice(0, 20)) if (FOOD.has(k) && typeof v === 'number' && v >= 1) pan[k] = Math.min(20, Math.floor(v));

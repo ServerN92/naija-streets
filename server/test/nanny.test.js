@@ -54,3 +54,13 @@ test('the Principal: a teacher of Primary 4 may sit, two visits a day, and the w
   m = visit(true); assert.equal(m.who, '', 'not the same class again'); assert.equal(S.last(p, 'schinspd').n, 2); S.P.handle(p, { a: 'insp' }); assert.match(S.last(p, 'err').m, /two classes today/);
   S.adv(864e5); S.put(a, { cl: 95, cd: '2026-10-23', last: '2026-10-23', fl: 0 }); const was = S.rec(a).m[3]; m = visit(true); assert.equal(m.who, 'Ada'); assert.ok(S.rec(a).m[3] > was); assert.match(S.last(a, 'tchnote').m, /Well done/); const c1 = p.cash; S.P.handle(p, { a: 'insp' }); S.P.handle(p, { a: 'inspa', i: 0, v: true }); S.P.handle(p, { a: 'inspa', i: 1, v: true }); S.P.handle(p, { a: 'inspa', i: 2, v: true }); assert.match(S.last(p, 'err').m, /too fast/); assert.equal(p.cash, c1);
 });
+test('a phone that loses the line for a moment keeps its class and its lesson; away too long and it is over', () => {
+  const S = setup(), n = S.mk('Ngozi'); S.N.handle(n, { a: 'join' }); S.N.handle(n, { a: 'start' }); const g = S.last(n, 'nnygo'); S.adv(60e3); S.N.bye(n); S.adv(20e3); S.N.hello(n); assert.equal(S.last(n, 'nnyme').m.w, 1);
+  S.N.handle(n, { a: 'need', i: 0, v: g.need[0].o.indexOf(NEEDS[g.need[0].K][1]) }); assert.equal(S.last(n, 'nnyr').ok, 0); S.N.handle(n, { a: 'need', i: 0, v: (g.need[0].o.indexOf(NEEDS[g.need[0].K][1]) + 1) % 3 }); assert.equal(S.last(n, 'nnyr').ok, 0, 'the first answer stays');
+  S.adv(40e3); S.N.handle(n, { a: 'end', ok: g.s + g.drops + g.dk.length + 1 }); assert.ok(S.last(n, 'nnypaid').pay > 0); assert.equal(S.last(n, 'nnyme').m.w, 0); const c = n.cash;
+  S.N.handle(n, { a: 'start' }); S.N.bye(n); S.adv(NANNY.back + 1000); S.N.hello(n); assert.equal(S.last(n, 'nnyme').m.w, 0); S.N.handle(n, { a: 'end', ok: 9 }); assert.match(S.last(n, 'err').m, /no class/); assert.equal(n.cash, c);
+  const a = S.mk('Ada'); S.T.handle(a, { a: 'join' }); S.T.handle(a, { a: 'start' }); S.T.bye(a); S.adv(15e3); S.T.hello(a); assert.equal(S.last(a, 'tchme').m.w, 1); const L = S.last(a, 'tchgo'); L.roll.forEach((k, i) => S.T.handle(a, { a: 'roll', i, v: !L.ab.includes(k) })); for (let i = 0; i < 5; i++) { S.T.handle(a, { a: 'q', i, v: 0 }); S.adv(TCH.gap); } S.adv(20e3); S.T.handle(a, { a: 'end' }); assert.ok(S.last(a, 'tchpaid').pay > 0);
+  const b = S.mk('Bayo'); S.T.handle(b, { a: 'join' }); S.T.handle(b, { a: 'start' }); S.T.bye(b); S.adv(TCH.back + 1000); S.T.classes(); S.T.hello(b); assert.equal(S.last(b, 'tchme').m.w, 0);
+  // an old line that closes after the new one is open changes nothing
+  const d = S.mk('Dayo'); S.N.handle(d, { a: 'join' }); S.N.handle(d, { a: 'start' }); S.N.bye({ ...d }); S.adv(NANNY.back + 5000); S.N.hello(d); assert.equal(S.last(d, 'nnyme').m.w, 1);
+});

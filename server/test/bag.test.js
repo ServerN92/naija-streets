@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
-import { createBag, BAG, feeOf } from '../src/bag.js';
+import { createBag, BAG, feeOf, TAKE, HOMEFOOD, HOMEDAY } from '../src/bag.js';
 const M = 1e6;
 function setup() {
   let t = Date.UTC(2026, 11, 28, 9); const db = openDb(':memory:'), sent = [], online = new Map(), fees = []; let shut = null;
@@ -50,4 +50,12 @@ test('every place sells its own food to carry, at its own price; a bag that is f
   const T = setup(), a = T.mk('Ada', 1, 1e6), b = T.mk('Bola', 1, 0); T.go(a, 'buy', { k: 'suya', at: 'street' }); assert.equal(a.cash, 988000); T.go(a, 'buy', { k: 'suya', at: 'mama' }); T.go(a, 'buy', { k: 'beer', at: 'bar' }); T.go(a, 'buy', { k: 'toString', at: 'bar' }); T.go(a, 'buy', { k: 'pie', at: '__proto__' }); assert.equal(a.cash, 988000, 'not sold there, or no open bottle in a bag');
   T.go(a, 'eat', { k: 'suya' }); assert.equal(T.last(a, 'bgeat').k, 'suya'); assert.equal(T.last(b, 'bgmunch').k, 'suya', 'people near see you eat'); assert.equal(T.last(a, 'bg').it.suya, undefined, 'finished');
   for (let i = 0; i < 25; i++) T.go(a, 'buy', { k: 'water', at: 'canteen' }); assert.equal(T.last(a, 'bg').it.water, BAG.kinds.pack.room); assert.match(T.err(a), /full/); assert.equal(T.b.full(a), true); assert.equal(T.b.add(a, 'yamegg'), false); T.go(a, 'drop', { k: 'water' }); assert.equal(T.b.add(a, 'yamegg'), true); assert.equal(T.b.add(b, 'champagne'), false); T.again(); T.go(a, 'me'); assert.equal(T.last(a, 'bg').it.yamegg, 1, 'kept');
+});
+test('a plate from your own kitchen goes in the bag: only home dishes, only when there is room, and so many in a day', () => {
+  const T = setup(), a = T.mk('Ada', 0, 0), it = () => T.b.of(a.user.id).it, sum = () => Object.values(it()).reduce((x, y) => x + y, 0);
+  for (const k of HOMEFOOD) assert.ok(TAKE.includes(k), k); for (const k of ['champagne', 'suya', '__proto__', 'constructor', null, 7, undefined]) T.go(a, 'home', { k }); assert.deepEqual(it(), {});
+  T.go(a, 'home', { k: 'jolplate' }); assert.deepEqual(it(), { jolplate: 1 }); assert.deepEqual(T.last(a, 'bggot2'), { t: 'bggot2', k: 'jolplate', h: 1 }); assert.equal(a.cash, 0);
+  for (let i = 1; i < HOMEDAY; i++) { T.go(a, 'home', { k: 'yamegg' }); if (sum() > 3) T.go(a, 'eat', { k: 'yamegg' }); } const n = sum(); T.go(a, 'home', { k: 'yamegg' }); assert.match(T.err(a), /tomorrow/); assert.equal(sum(), n);
+  T.adv(864e5); T.go(a, 'home', { k: 'eba' }); T.go(a, 'home', { k: 'ebafish' }); assert.equal(sum(), n + 1, 'a new day');
+  const b = T.mk('Bola', 2, 5e6); T.go(b, 'kind', { k: 'purse', c: 0 }); for (let i = 0; i < 4; i++) T.go(b, 'home', { k: 'noodles' }); assert.deepEqual(T.b.of(b.user.id).it, { noodles: BAG.kinds.purse.room }); assert.match(T.err(b), /full/);
 });
