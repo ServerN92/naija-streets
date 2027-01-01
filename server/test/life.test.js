@@ -71,6 +71,7 @@ test('life: where you left off, your hustle points and the oga badge are kept, c
   assert.deepEqual(d.jp, { okada: 170.3, water: 0, farmer: 1e6 });
   assert.deepEqual(d.pos, { x: 12.3, z: -9000, r: 7, t: t + 60000, st: 5, car: 1, hp: 100, in: null });
   const inn = q => lifeOk({ ...d, pos: { ...d.pos, hp: 250, in: q } }, t).pos;   // the house you were inside: only a real house and a plain name
+  for (const k of ['yacht', 'yacht:f1']) assert.equal(inn({ k, n: 'Ada', x: 1, z: 2, r: 0 }).in.k, k); assert.ok(!inn({ k: 'yacht:f2', n: '', x: 1, z: 2, r: 0 }).in);   // on board a yacht, on deck or in the saloon
   assert.deepEqual(inn({ k: 'resto', n: 'Bola_x', x: 1, z: 2, r: 0 }).in, { k: 'resto', n: 'Bola_x', x: 1, z: 2, r: 0 });   // a friend's restaurant too
   assert.deepEqual(inn({ k: 'est:A05:f1', n: 'Ada_1', x: 500, z: 2, r: 1, more: 1 }).in, { k: 'est:A05:f1', n: 'Ada_1', x: 99, z: 2, r: 1 }); assert.equal(inn(null).hp, 100);
   assert.equal(inn({ k: 'bank', n: '', x: 1, z: 1 }).in, null); assert.equal(inn({ k: 'flat', n: '<b>x</b>', x: 1, z: 1 }).in.n, '');
