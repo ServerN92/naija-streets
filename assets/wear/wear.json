@@ -159,6 +159,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_amaka": [
@@ -321,6 +346,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_basira": [
@@ -483,6 +533,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_bisi": [
@@ -645,6 +720,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_chidi": [
@@ -762,6 +862,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_chioma": [
@@ -924,6 +1049,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_funmi": [
@@ -1086,6 +1236,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_halima": [
@@ -1248,6 +1423,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_kemi": [
@@ -1410,6 +1610,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_kola": [
@@ -1527,6 +1752,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_nkechi": [
@@ -1689,6 +1939,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_simi": [
@@ -1851,6 +2126,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_tunde": [
@@ -1878,6 +2178,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_emeka": [
@@ -1905,6 +2230,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_dayo": [
@@ -1932,6 +2282,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_musa": [
@@ -1959,6 +2334,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_femi": [
@@ -1986,6 +2386,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_segun": [
@@ -2013,6 +2438,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_sule": [
@@ -2040,6 +2490,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_okon": [
@@ -2067,6 +2542,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_tundeg": [
@@ -2094,6 +2594,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ],
 "p_temi": [
@@ -2121,6 +2646,31 @@
 "office"
 ],
 "uni": "desk"
+},
+{
+"id": "store",
+"name": "NAIJA HOME shop uniform",
+"sw": [
+"#1f4d3a",
+"#1d1c20"
+],
+"as": [
+"police"
+],
+"uni": "store"
+},
+{
+"id": "storesuit",
+"name": "NAIJA HOME sales suit",
+"sw": [
+"#1f4d3a",
+"#1f4d3a"
+],
+"as": [
+"suit",
+"office"
+],
+"uni": "storesuit"
 }
 ]
 }
