@@ -3,8 +3,10 @@
 // yet, up to the number the room is made for: past that number, new people get a "copy" of the room with others in it.
 // Two people in one copy always see each other both ways. When people leave, half-empty copies are put together again.
 // - public rooms (clubs, hotels, banks, shops): the game says how many the room is made for (m.pb)
+// - the yard of a church or a mosque (m.yd: which one): the same rule, out in the open. People on the street still see everybody near them
 // - houses: the number is set here, and only people the owner lets in take part (a friend, an invited one, or at an open party)
 export const HOUSE = { est: 20, flat: 12, let: 10, face: 6, resto: 24 };
+export const YARD = 30, ydOf = v => (Number.isInteger(v) && v >= 1 && v <= 40 ? v : 0);
 export const PUB_MIN = 4, PUB_MAX = 50;
 export const pubOf = v => (Number.isInteger(v) && v >= PUB_MIN && v <= PUB_MAX ? v : 0);
 
@@ -12,7 +14,7 @@ export function createRooms({ mayBeIn }) {
   let turn = 0;
   // the room a player counts in: '' when nobody but friends may see them there
   function keyOf(P, uid) {
-    if (!P.in || P.h || !P.has) return null;
+    if (P.h || !P.has) return null; if (!P.in) return P.yd ? { k: 'yard|' + P.yd, cap: YARD } : null;   // the yard of a church or a mosque, out in the open
     const h = mayBeIn(P.in, uid);   // null: not a house; false: may not be in there; else the kind of house
     if (h === false) return null;
     if (h) return { k: 'h|' + P.in, cap: HOUSE[h] || 10 };
