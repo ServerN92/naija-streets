@@ -8822,14 +8822,18 @@ function jobRing(x,z,col,text){ if(!JOB.ring){ const m=PIN.glow(0xf2b705,3.6); s
 function jobRoute(){ const k=JOB.state==='pick'?JOB.pick:JOB.drop; if(k) mapView.setDest(k.x,k.z,{name:k.name,job:true}); }
 function takeJob(o){ if(JOB.state||bikeStop()) return; const pa=kerbPoint(o.a.x,o.a.z), pb=kerbPoint(o.b.x,o.b.z);
   Object.assign(JOB,{state:'pick',pick:{x:pa.x,z:pa.z,name:o.a.name},drop:{x:pb.x,z:pb.z,name:o.b.name},pay:o.pay,limit:o.limit,t:0,what:o.what,who:o.who,fast:o.fast,offers:null});
-  jobRing(pa.x,pa.z,0xf2b705,'PICK UP'); jobRoute(); toast(`${o.who}: "Come carry ${o.what} for ${o.a.name}. I go pay you ${naira(o.pay)}."`,3.4); closePhone(); }
+  jobRing(pa.x,pa.z,0xf2b705,'PICK UP'); jobRoute(); jobKeep(); toast(`${o.who}: "Come carry ${o.what} for ${o.a.name}. I go pay you ${naira(o.pay)}."`,3.4); closePhone(); }
 function endJob(msg,t=3.2){ if(JOB.ring) JOB.ring.visible=false; if(JOB.label){ JOB.label.parent&&JOB.label.parent.remove(JOB.label); JOB.label.material.map.dispose(); JOB.label.material.dispose(); JOB.label=null; }
-  const was=JOB.state; Object.assign(JOB,{state:null,pick:null,drop:null}); if(was&&mapView.dest&&mapView.dest.place&&mapView.dest.place.job) mapView.clearRoute(); if(msg) toast(msg,t); if(PHONE.open) phoneUI(); }
-function updateJob(dt){ if(!JOB.state) return; if(JOB.ring&&JOB.ring.visible){ JOB.ring.material.opacity=.55+.3*Math.sin(T0*4); }
+  const was=JOB.state; Object.assign(JOB,{state:null,pick:null,drop:null}); jobKeep(); if(was&&mapView.dest&&mapView.dest.place&&mapView.dest.place.job) mapView.clearRoute(); if(msg) toast(msg,t); if(PHONE.open) phoneUI(); }
+// a package you carry is still with you after the game was closed (an hour, same player)
+function jobKeep(){ try{ if(JOB.state) localStorage.setItem('naija-dlv',JSON.stringify({u:LIFE.u||'',at:Date.now(),j:[JOB.state,JOB.pick,JOB.drop,JOB.pay,JOB.limit,Math.round(JOB.t),JOB.what,JOB.who]})); else localStorage.removeItem('naija-dlv'); }catch(e){} }
+function jobBack(){ JOB.back=LIFE.u||''; try{ const q=JSON.parse(localStorage.getItem('naija-dlv')||'null'); if(!q||q.u!==(LIFE.u||'')) return; if(Date.now()-q.at>36e5) return void localStorage.removeItem('naija-dlv');
+  const [state,pick,drop,pay,limit,t,what,who]=q.j; Object.assign(JOB,{state,pick,drop,pay:Math.min(+pay||0,250000),limit,t,what,who}); const k=state==='pick'?pick:drop; jobRing(k.x,k.z,state==='pick'?0xf2b705:0x3fc27a,state==='pick'?'PICK UP':'DROP OFF'); jobRoute(); toast(`Your delivery still dey: ${what} ${state==='pick'?'for':'to'} ${k.name}.`,4); }catch(e){ JOB.state=null; } }
+function updateJob(dt){ if(!JOB.state){ if(started&&!busy&&JOB.back!==(LIFE.u||'')) jobBack(); return; } if((JOB.kt=(JOB.kt||0)+dt)>3){ JOB.kt=0; jobKeep(); } if(JOB.ring&&JOB.ring.visible){ JOB.ring.material.opacity=.55+.3*Math.sin(T0*4); }
   if(FIGHT.dead||COPS.bust){ endJob(FIGHT.dead?'The package got lost while you were at LUTH. Job failed.':'Police took the package. Job failed.'); return; }
   if(bikeBad()) return;   // the clock of the delivery stands still until it is fixed
   const f=mode==='drive'&&drive.v?drive.v:player, slow=mode!=='drive'||Math.abs(drive.speed)<4;
-  if(JOB.state==='pick'){ const k=JOB.pick; if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ JOB.state='drop'; JOB.t=0; jobRing(JOB.drop.x,JOB.drop.z,0x3fc27a,'DROP OFF'); jobRoute();
+  if(JOB.state==='pick'){ const k=JOB.pick; if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ JOB.state='drop'; JOB.t=0; jobRing(JOB.drop.x,JOB.drop.z,0x3fc27a,'DROP OFF'); jobRoute(); jobKeep();
       toast(`You collected ${JOB.what}. Take am reach ${JOB.drop.name} in ${fmtClock(JOB.limit)}!`,3); } }
   else if(JOB.state==='drop'){ JOB.t+=dt; const k=JOB.drop;
     if(mode!=='interior'&&slow&&Math.hypot(f.x-k.x,f.z-k.z)<(mode==='drive'?5:2.6)){ const late=JOB.t>JOB.limit, pay=Math.round((late?JOB.pay*.3:JOB.pay)*jobMul('okada')/50)*50; addCash(pay,LIFE.job==='okada'?'dispatch':''); JOBEV('delivery');
@@ -14500,7 +14504,7 @@ const ownBiz=()=>{ try{ return !!(BIZ&&BIZ.sites&&Object.values(BIZ.sites()).som
 const foodAll=()=>{ try{ return ON&&ON.signedIn?Object.values(BIZ.sites()).filter(b=>/^(mama|canteen|buka)$/.test(b.kind)&&b.pub):[]; }catch(e){ return []; } };
 const foodMine=()=>foodAll().filter(b=>b.mine), foodFree=big=>foodAll().filter(b=>!b.pub.o&&(!big||b.kind==='buka')), foodGo=(b,w)=>b?{x:b.x,z:b.z,name:w||{mama:'Mama Put',canteen:'Canteen',buka:'Buka'}[b.kind]}:null;
 const foodBig=()=>!!LIFE.resto||foodMine().some(b=>b.kind==='buka'), foodFull=()=>foodAll().length>0&&!foodFree(true).length, foodNone=()=>foodAll().length>0&&!foodFree().length&&!foodMine().length;   // (none left to buy: those tasks are passed over, and you work for a wage)
-const FOOD_FULL='Play online to see the food places. If every one has an owner, ask for work in Services on your phone.';
+const FOOD_FULL='Play online to see the food places.';
 function foodWork(){ const L=foodFree(); return foodGo(nearestOf(L.length?L:foodAll().filter(b=>!b.mine),player.x,player.z)); }
 function foodBuy(big){ const L=foodFree(big), c=b=>({mama:1,canteen:3,buka:5}[b.kind]), m=Math.min(...L.map(c)); return foodGo(nearestOf(L.filter(b=>c(b)===m),player.x,player.z)); }
 function foodSpot(){ const L=foodMine(); return foodGo(L.find(b=>b.kind==='buka')||L[0],'Your food place'); }
@@ -14970,8 +14974,8 @@ const promptIs=re=>{ const t=$('#prompt').hidden?'':$('#promptTxt').textContent;
 const GOAL_RE={ride:/okada/i,resto:/\beat\b|food|buka|mama|canteen/i,farmer:/farm/i,agbero:/union|park|agbero/i,police:/police|desk/i,boss:/buy|business|shop|buka/i,seller:/bag|side|buy|sell|client/i,ease:/toilet|home|enter/i,eat:/rice|eat|food|buka|chop|cook|mama|market|enter/i,sleep:/sleep|tent|home|room|flat|enter|bed/i,dirt:/bath|shower|wash|home|enter/i};
 function goalPlace(g,to,k='go',ph=false){ if(!g) return null; const d=farTo(g), pr=ph?'':promptIs(GOAL_RE[k]), set=mapView.dest&&Math.hypot(mapView.dest.x-g.x,mapView.dest.z-g.z)<25;
   if(d<8&&pr) return {t:`${EKEY()}: ${pr}`,pt:EPT(k)};
-  if(d<8&&ph) return {t:k==='ride'?'Ride your okada':`Go ${to}`,m:farTxt(d)};
-  return {t:`${set?'Follow the green arrows':'Go'} ${to}`,m:farTxt(d),...(set?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
+  if(d<8&&ph) return {t:k==='ride'?`Ride your ${starterName()}`:`Go ${to}`,m:farTxt(d)};
+  return {t:`${set?'Follow the green arrows':'Go'} ${to}`,m:farTxt(d),...(set||d<14?{}:{btn:'SHOW WAY',act:()=>mapView.setDest(g.x,g.z,{name:g.name||'Your work',x:g.x,z:g.z,work:true})})}; }
 // carrying people: on your okada, or any car that takes passengers
 function goalFare(ph){ const v=mode==='drive'&&!drive.ride?drive.v:null;
   if(!v||!FARE_V[v.type]||v.type==='police') return v?{t:`This one takes no passengers. Use your ${starterName()}`}:goalPlace(starterSpot(),myCar.lost?'to a mechanic and buy an okada or keke':`to your ${starterName()}`,'ride',ph);
@@ -16627,7 +16631,7 @@ BIZ=createBusiness({ cashOut:id=>{ if(BAGX) BAGX.open('out',{at:'pos',id}); }, h
   work:(on,x,z,ry)=>{ if(!on){ const A=CB.act; if(A&&A.ph==='shift'){ CB.act=null; Object.assign(player,{x:A.p0.x,z:A.p0.z,speed:0}); hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); camState.yaw=A.cy; camState.last=T0; } return; }
     if(!hero||CB.act) return; if(PHONE.open) closePhone(); const A=CB.act={ph:'shift',t:0,camH:1.45,p0:{x:player.x,z:player.z},cy:camState.yaw,press:()=>{}}; heroQuiet(); hero.act.idle.setEffectiveWeight(1); camState.yaw=ry+Math.PI+.5; camState.pitch=.14; camState.last=T0;
     A.tick=dt=>{ A.t+=dt; player.x=x; player.z=z; player.yaw=ry; player.speed=0; const r=rig.root; r.position.set(x,groundY(x,z),z); r.rotation.y=ry; hero.act.idle.setEffectiveWeight(1); hero.mixer.update(dt); heroWeapon(); }; },
-  player:()=>({x:player.x,z:player.z}), mode:()=>mode, toast, openMenu, menuOpen:()=>MENU.open, menuIs:f=>MENU.open&&MENU.rows===f, menuSame:(t,n)=>{ MENU.title=t; MENU.note=n; menuUI(); }, cash:()=>CASH.n,
+  player:()=>({x:player.x,z:player.z}), mode:()=>mode, toast, openMenu, menuOpen:()=>MENU.open, menuIs:f=>MENU.open&&MENU.rows===f, foodFirst:()=>!!LIFE&&LIFE.job==='resto', menuSame:(t,n)=>{ MENU.title=t; MENU.note=n; menuUI(); }, cash:()=>CASH.n,
   heal:n=>{ FIGHT.hp=Math.min(100,FIGHT.hp+n); }, eat:k=>{ careEat(k); belly(.12); }, glow:()=>ENV.sign||0,
   spot:(cast,x,z,ry,acts)=>{ const sp={type:'buka',x,z,m:[{cast,acts,dx:0,dz:0,ry}],on:false,peds:[],boarding:0,hailV:null}; SPOTS.push(sp); return sp; },
   unspot:sp=>{ if(sp.on) spotOff(sp); const i=SPOTS.indexOf(sp); if(i>=0) SPOTS.splice(i,1); },
