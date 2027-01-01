@@ -35,7 +35,7 @@ export function createGuardJob(A) {
     if (!W.on) return done() ? A.toast(say() + '.', 3) : A.signed() ? A.send({ a: 'start' }) : A.toast('The line is bad. Wait small and try again.', 3); if (W.sent) return; if (!W.bad) return A.toast(`You are on duty. ${clock()} left. Stay close to this place.`, 2.4);
     W.ok++; W.of++; A.beep(); A.toast(W.bad[1], 3); W.bad = null; W.t = 45 + Math.random() * 30; A.calm(); }
   function begin(c, ms) { S.run = 0; S.up = 9; Object.assign(W, { on: true, c, ms: MINS * 60e3, left: ms / 1000, ok: 0, of: 0, t: 25 + Math.random() * 20, say: 12, bad: null, far: 0, help: 0, slack: 0, sent: false, re: 0 }); A.duty(true); }
-  function stop() { if (!W.on) return; W.on = false; W.bad = null; A.calm(); A.duty(false); A.changed(); }
+  function stop() { if (!W.on) return; W.on = W.sent = false; W.bad = null; A.calm(); A.duty(false); A.changed(); }
   function tick(dt) {
     S.up = A.signed() ? Math.min(9, (S.up || 0) + dt) : 0; if (S.run && A.onFoot()) { const l = S.run - Date.now(); S.run = 0; if (!W.on && l > 15e3) { begin(S.me.c, l); A.toast(`You are still on duty. ${clock()} left. Stay close to your post.`, 4); } }
     // sent: when the line dropped, ask for the pay again

@@ -73,6 +73,7 @@ test('the page: the line drops at the end of a shift, or the page is opened agai
   const sent = [], said = []; let on = true; const A = { signed: () => on, naira: n => 'N' + n, send: o => on && sent.push(o), spot: () => ({ x: 0, z: 0 }), near: () => 0, pos: () => ({ x: 0, z: 0 }), onFoot: () => true, key: () => 'E', danger: () => false, trouble() {}, calm() {}, duty() {}, toast: t => said.push(t), beep() {}, changed() {}, paid() {}, promoted() {} };
   const J = PG.createGuardJob(A), me = o => J.on({ t: 'grdme', m: { on: 1, p: 0, sh: 0, c: 2, n: 0, cut: 0, sv: 0, earned: 0, ...o } }); me({ run: 200e3 }); J.tick(.1); assert.equal(J.W.on, true, 'the shift goes on'); assert.ok(J.W.left > 190 && J.W.left < 201);
   on = false; for (let i = 0; i < 2600; i++) { J.tick(.1); if (J.W.bad) J.act(); } assert.equal(J.W.sent, true); assert.equal(sent.length, 0); on = true; for (let i = 0; i < 120 && !sent.length; i++) J.tick(.1); assert.equal(sent.pop().a, 'end');
+  J.on({ t: 'grdpaid', pay: 1, mi: 6, n: 1, full: 1, p: 0, up: '' }); assert.equal(J.W.on, false); assert.equal(J.W.sent, false, 'the button for the next shift is there again'); J.on({ t: 'grdshift', ms: 360e3, c: 2, n: 2 });
   me({ on: 0 }); assert.equal(J.W.on, false, 'another work ends the shift'); on = false; me(); J.act(); assert.match(said.at(-1), /line is bad/);
 });
 test('a running shift is told to a page that opens again, and another place can be picked when no page runs it', () => {
