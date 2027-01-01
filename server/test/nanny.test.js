@@ -5,7 +5,7 @@ import { openDb } from '../src/db.js';
 import { createTeacher, TCH } from '../src/teacher.js';
 import { createNanny, NANNY, NEEDS, nannyPost, nannyPay, floorOf } from '../src/nanny.js';
 import { createSchool, SCH } from '../src/school.js';
-import * as PN from '../../src/nanny.js';
+import * as PN from '../../src/nanny.js';   // (the page's own file: it goes online together with the server part, or this test cannot run)
 
 function setup() {
   const db = openDb(':memory:'); let t = Date.UTC(2026, 9, 22, 9), x = 11; const sent = [], online = new Map(), rnd = () => (x = (x * 48271) % 2147483647) / 2147483647;
