@@ -82,3 +82,17 @@ test('Teacher of the Week: the best of the week, paid once, at home too', () => 
   const T = setup(), a = T.mk('Ada'), b = T.mk('Bola'); for (const C of [a, b]) T.go(C, 'join'); for (let d = 0; d < 2; d++) { T.lesson(a); T.lesson(a); T.lesson(b, { board: .2, care: .2 }); T.lesson(b, { board: .2, care: .2 }); T.adv(864e5 - 4 * (TCH.teach + 1000)); }
   assert.deepEqual(T.me('Bola').star, null); const cash = a.cash; T.adv(3 * 864e5); T.T.tick(); T.T.tick(); assert.equal(a.cash, cash + TCH.star); assert.equal(T.T.star(a.user.id), true); T.go(b, 'info'); assert.equal(T.me('Bola').star.n, 'Ada'); T.adv(7 * 864e5); T.T.tick(); assert.equal(T.T.star(a.user.id), false);
 });
+test('no answer is met with silence: twice is the same answer, a wrong moment says where the lesson is', () => {
+  const T = setup(), a = T.mk('Ada'), n = () => T.sent.length; T.go(a, 'join'); T.go(a, 'start'); const L = T.last('Ada', 'tchgo'); T.go(a, 'start'); assert.deepEqual(T.last('Ada', 'tchgo').roll, L.roll, 'pressed twice: the same lesson');
+  T.go(a, 'q', { i: 0, v: 0 }); assert.equal(T.last('Ada', 'tchsync').T, -1); L.roll.forEach((k, i) => { T.go(a, 'roll', { i, v: true }); const m = T.last('Ada', 'tchr'), c = n(); T.go(a, 'roll', { i, v: false }); assert.equal(n(), c + 1); assert.deepEqual(T.last('Ada', 'tchr'), m); });
+  T.go(a, 'q', { i: 0, v: 0 }); const q = T.last('Ada', 'tchr'); T.go(a, 'q', { i: 0, v: 1 }); assert.deepEqual(T.last('Ada', 'tchr'), q, 'the first answer stays'); T.go(a, 'q', { i: 1, v: 0 }); assert.equal(T.last('Ada', 'tchsync').qa, 1); for (const [k, p] of [['need', { i: 9, v: 0 }], ['book', { i: 0, v: true }], ['end', {}], ['q', { i: 1, v: 7 }]]) { const c = n(); T.go(a, k, p); assert.equal(n(), c + 1, k); }
+});
+test('a dropped line: the lesson waits with its clock stopped, goes on, and is paid once', () => {
+  const T = setup(), a = T.mk('Ada'); T.go(a, 'join'); T.go(a, 'start'); const L = T.last('Ada', 'tchgo'); L.roll.forEach((k, i) => T.go(a, 'roll', { i, v: !L.ab.includes(k) })); T.go(a, 'q', { i: 0, v: answer(L.q[0]) }); T.adv(10e3); T.T.bye(a); T.adv(60e3); T.T.tick(); T.T.hello(a);
+  assert.equal(T.me('Ada').ls, 1); const s = T.last('Ada', 'tchsync'); assert.deepEqual([s.T, s.ro, s.qa, s.ba], [10e3, 5, 1, 0]); for (let i = 1; i < 5; i++) { T.adv(TCH.gap); T.go(a, 'q', { i, v: answer(L.q[i]) }); } T.adv(TCH.teach); L.bk.forEach((b, i) => T.go(a, 'book', { i, v: true }));
+  T.go(a, 'end'); assert.equal(a.cash, 150000); const p = T.last('Ada', 'tchpaid'); T.T.bye(a); T.T.hello(a); assert.equal(T.me('Ada').ls, 0); const c = T.sent.length; T.go(a, 'end'); assert.equal(T.sent[c][1], p, 'the slip comes again'); assert.equal(a.cash, 150000, 'the money does not'); assert.equal(T.rec(a).n, 1);
+});
+test('away too long is walking out; a second sign in does not stop the lesson of the first', () => {
+  const T = setup(), a = T.mk('Ada'); T.go(a, 'join'); const s0 = T.rec(a).m.reduce((x, y) => x + y, 0); T.go(a, 'start'); const L = T.last('Ada', 'tchgo'); L.roll.forEach((k, i) => T.go(a, 'roll', { i, v: !L.ab.includes(k) })); T.T.bye({ user: a.user }); T.adv(TCH.hold + 1000); T.T.tick(); T.T.hello(a); assert.equal(T.me('Ada').ls, 1);
+  T.T.bye(a); T.adv(TCH.hold + 1000); T.T.tick(); assert.ok(T.rec(a).m.reduce((x, y) => x + y, 0) < s0); T.T.hello(a); assert.equal(T.me('Ada').ls, 0); T.go(a, 'q', { i: 0, v: 0 }); assert.equal(a.cash, 0);
+});

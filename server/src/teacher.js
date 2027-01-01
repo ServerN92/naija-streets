@@ -14,7 +14,8 @@ export const TCH = {
   open: 7, uni: 13,           // the classes that are ready; the one that asks for a school certificate
   perDay: 2, season: 10, pupils: 20, yes: 11,
   roll: 5, ask: 5, needs: 6, books: 4,
-  gap: 20e3, first: 7e3, every: 16e3, ttl: 20e3, ttlDown: 700, teach: 106e3, slack: 4e3, old: 12 * 60e3,   // the clock of a lesson (ms)
+  gap: 20e3, first: 7e3, every: 16e3, ttl: 20e3, ttlDown: 700, teach: 106e3, slack: 4e3, old: 12 * 60e3, hold: 90e3,   // hold: a lesson waits so long for a teacher whose line dropped
+  // the clock of a lesson (ms)
   // what a pupil feels: helped well, helped a little, treated badly, not seen; the whole class for an answer taught right or wrong
   feel: { good: 3, ok: .5, bad: -4, ign: -3, right: .1, wrong: -.5, book: 1, badBook: -2, roll: -1, away: -1, awayMax: 3, left: -.5 }, start: -4, down: .2, min: -12, max: 15,
   minAsk: 3,                  // fewer answers than this and it was no lesson: nothing is paid and it does not count
@@ -62,12 +63,19 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
 
   function me(C) {
     week(); const uid = C.user.id, d = recOf(uid), t = T(now()), w = weekOf(now());
-    ctx.send(C, { t: 'tchme', m: { on: d.on, c: d.c, s: d.s, l: d.l, v: d.on && d.l >= TCH.season ? 1 : 0, n: d.day === t ? d.n : 0, earned: d.earned, all: d.all, open, kids: d.m ? kidsOf(d) : [], f: d.m ? d.m.map(x => moodOf(x, d.c)) : [], cert: ctx.certs ? ctx.certs(uid).length : 0,
+    ctx.send(C, { t: 'tchme', m: { on: d.on, ls: live.has(uid) ? 1 : 0, c: d.c, s: d.s, l: d.l, v: d.on && d.l >= TCH.season ? 1 : 0, n: d.day === t ? d.n : 0, earned: d.earned, all: d.all, open, kids: d.m ? kidsOf(d) : [], f: d.m ? d.m.map(x => moodOf(x, d.c)) : [], cert: ctx.certs ? ctx.certs(uid).length : 0,
       wp: d.wk === w ? Math.round(d.wp) : 0, star: W.uid ? { n: W.n, p: W.pts, me: W.uid === uid ? 1 : 0 } : null, lead: lead(w) } });
   }
 
-  // ---- a lesson lives in memory while it is given
-  const live = new Map();
+  // ---- a lesson lives in memory while it is given; `paid`: the last pay slip, sent again if it got lost on the way
+  const live = new Map(), paid = new Map();
+  // where the lesson is now: the page puts itself right with it (after a dropped line, or when an answer did not fit)
+  const sync = (C, L) => ctx.send(C, { t: 'tchsync', T: L.t1 ? now() - L.t1 : -1, ro: L.ro.length, qa: L.qa.length, nr: L.need.map(n => n.r), ba: L.ba.length });
+  // the line is back: the clock of the lesson stood still meanwhile. Too late, and it counts as walking out
+  function back(uid) { const L = live.get(uid); if (!L || !L.off) return L; const g = now() - L.off; if (g > TCH.hold) { drop(uid); return undefined; } L.off = 0; L.t0 += g; if (L.t1) L.t1 += g; return L; }
+  function bye(C) { const L = C.user && live.get(C.user.id), D = L && ctx.online.get(C.user.id); if (L && !L.off && (!D || D === C)) L.off = now(); }
+  function hello(C) { const L = back(C.user.id); me(C); if (L) sync(C, L); }
+  function tick() { week(); for (const [uid, L] of live) if (L.off && now() - L.off > TCH.hold) drop(uid); for (const [uid, p] of paid) if (now() - p.t > 10 * 60e3) paid.delete(uid); }
   function make(d) {
     const ab = shuffle(each(i => i)).slice(0, 2 + Math.floor(rnd() * 2)), here = each(i => i).filter(i => !ab.includes(i)), roll = shuffle([...ab.slice(0, 2), ...shuffle(here).slice(0, TCH.roll - 2)]);
     // everybody gets a turn to need the teacher, before anybody has a second one
@@ -90,7 +98,7 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
   const scoreOf = L => { const k = (l, n) => l.filter(x => x === 1 || x === true).length / n; return Math.round(100 * (.1 * k(L.ro, L.roll.length) + .4 * k(L.qa, L.qs.length) + .4 * L.need.reduce((s, n) => s + (n.r === 0 ? 1 : n.r === 1 ? .4 : 0), 0) / L.need.length + .1 * k(L.ba, L.bk.length))); };
 
   function handle(C, m) {
-    const uid = C.user.id, t = now(), d = recOf(uid), L = live.get(uid), i = Number.isInteger(m.i) ? m.i : -1, v = m.v, r = o => ctx.send(C, { t: 'tchr', ...o });
+    const uid = C.user.id, t = now(), L = back(uid), d = recOf(uid), i = Number.isInteger(m.i) ? m.i : -1, v = m.v, r = o => ctx.send(C, { t: 'tchr', ...o });
     switch (m.a) {
       case 'info': return me(C);
       case 'join': {
@@ -101,26 +109,31 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
       case 'start': {
         if (!d.on) return err(C, 'Become a teacher first: My Job on your phone.'); { const b = ctx.busy && ctx.busy(uid); if (b) return err(C, b); } if (ctx.at && !ctx.at(C)) return err(C, 'Go to your class to teach.');
         if (d.l >= TCH.season) return err(C, 'The season is finished. It is time for the vote.'); if (d.day === T(t) && d.n >= TCH.perDay) return err(C, 'You have taught your two lessons today. Come back tomorrow.');
+        if (L && !L.ro.length && t - L.t0 < 8e3) return ctx.send(C, { ...pub(L, d), gone: 0 });   // (pressed twice: it is the same lesson)
         if (L) drop(uid); const e = recOf(uid), day = T(t); let gone = 0;
         if (e.day !== day) { gone = Math.min(TCH.feel.awayMax, missed(e.last, day)); if (gone) for (let k = 0; k < TCH.pupils; k++) { e.m[k] = clamp(e.m[k] + gone * TCH.feel.away); e.w[k] = e.w[k] || 'away'; } e.last = day; }   // (they ask for you once, not at every lesson you start)
-        const N = make(e); live.set(uid, N); save(uid, e); return ctx.send(C, { ...pub(N, e), gone }); }
+        const N = make(e); live.set(uid, N); paid.delete(uid); save(uid, e); return ctx.send(C, { ...pub(N, e), gone }); }
       case 'roll': {   // is the child here? true or false
-        if (!L || L.t1 || i !== L.ro.length || i >= L.roll.length || typeof v !== 'boolean') return; const ok = v === !L.ab.includes(L.roll[i]); L.ro.push(ok); if (L.ro.length === L.roll.length) L.t1 = t; return r({ w: 'roll', i, ok: ok ? 1 : 0, go: L.t1 ? 1 : 0 }); }
+        if (!L) return me(C); if (L.ro[i] !== undefined) return r({ w: 'roll', i, ok: L.ro[i] ? 1 : 0, go: L.t1 && i === L.roll.length - 1 ? 1 : 0 });   // (asked again: the same answer, nothing counts twice)
+        if (L.t1 || i !== L.ro.length || i >= L.roll.length || typeof v !== 'boolean') return sync(C, L); const ok = v === !L.ab.includes(L.roll[i]); L.ro.push(ok); if (L.ro.length === L.roll.length) L.t1 = t; return r({ w: 'roll', i, ok: ok ? 1 : 0, go: L.t1 ? 1 : 0 }); }
       case 'q': {
-        if (!L || !L.t1 || i !== L.qa.length || i >= L.qs.length || ![0, 1, 2].includes(v) || t < L.t1 + i * TCH.gap - TCH.slack || t > L.t1 + TCH.teach + TCH.slack) return; const ok = v === L.qs[i].a ? 1 : 0; L.qa.push(ok); return r({ w: 'q', i, ok, a: L.qs[i].a }); }
+        if (!L) return me(C); if (L.qa[i] !== undefined) return r({ w: 'q', i, ok: L.qa[i], a: L.qs[i].a });
+        if (!L.t1 || i !== L.qa.length || i >= L.qs.length || ![0, 1, 2].includes(v) || t < L.t1 + i * TCH.gap - TCH.slack || t > L.t1 + TCH.teach + TCH.slack) return sync(C, L); const ok = v === L.qs[i].a ? 1 : 0; L.qa.push(ok); return r({ w: 'q', i, ok, a: L.qs[i].a }); }
       case 'need': {
-        const n = L && L.need[i]; if (!n || !L.t1 || n.r >= 0 || ![0, 1, 2].includes(v)) return; const u = t - L.t1 - n.at; if (u < -TCH.slack || u > L.ttl + TCH.slack) return r({ w: 'need', i, ok: -1 }); n.r = n.o[v]; return r({ w: 'need', i, ok: n.r }); }
+        if (!L) return me(C); const n = L.need[i]; if (n && n.r >= 0) return r({ w: 'need', i, ok: n.r }); if (!n || !L.t1 || ![0, 1, 2].includes(v)) return sync(C, L); const u = t - L.t1 - n.at; if (u < -TCH.slack || u > L.ttl + TCH.slack) return r({ w: 'need', i, ok: -1 }); n.r = n.o[v]; return r({ w: 'need', i, ok: n.r }); }
       case 'book': {
-        if (!L || !L.t1 || t < L.t1 + TCH.teach - TCH.slack || i !== L.ba.length || i >= L.bk.length || typeof v !== 'boolean') return; const ok = v === L.bk[i].good ? 1 : 0; L.ba.push(ok); return r({ w: 'book', i, ok }); }
+        if (!L) return me(C); if (L.ba[i] !== undefined) return r({ w: 'book', i, ok: L.ba[i] });
+        if (!L.t1 || t < L.t1 + TCH.teach - TCH.slack || i !== L.ba.length || i >= L.bk.length || typeof v !== 'boolean') return sync(C, L); const ok = v === L.bk[i].good ? 1 : 0; L.ba.push(ok); return r({ w: 'book', i, ok }); }
       case 'stop': { if (!L) return; drop(uid); return me(C); }
       case 'end': {
-        if (!L) return err(C, 'You have no lesson running.'); if (!L.t1 || t < L.t1 + TCH.teach - TCH.slack) return;
+        if (!L) { const p = paid.get(uid); if (p && t - p.t < 10 * 60e3) { ctx.send(C, p.m); return me(C); } err(C, 'You have no lesson running.'); return me(C); }   // (paid already: the same slip again, no second pay)
+        if (!L.t1 || t < L.t1 + TCH.teach - TCH.slack) return sync(C, L);
         if (ctx.at && !ctx.at(C) || t - L.t0 > TCH.old) { drop(uid); err(C, 'You were not in the class. That lesson is not paid.'); return me(C); }
         live.delete(uid); const day = T(t); if (d.day !== day) { d.day = day; d.n = 0; } if (d.n >= TCH.perDay || d.l >= TCH.season) return me(C);
         if (L.qa.length < TCH.minAsk) { feelings(L, d, true); save(uid, d); err(C, 'You did not teach. Nothing is paid, and the children noticed.'); return me(C); }
         const was = [...d.m], score = scoreOf(L), pay = Math.round(TCH.classes[d.c][1] / TCH.perDay), w = weekOf(t); week(); feelings(L, d, false); d.n++; d.l++; d.all++; d.last = day; d.earned += pay;
         if (d.wk !== w) Object.assign(d, { wk: w, wp: 0, wl: 0 }); d.wp += score; d.wl++; d.wt = t; save(uid, d); ctx.give(C, pay, 'teacher salary'); log('teacher lesson', C.user.name, d.c, d.l, score, pay);
-        ctx.send(C, { t: 'tchpaid', pay, n: d.n, l: d.l, score, up: d.m.filter((x, k) => x - was[k] >= 1).length, down: d.m.filter((x, k) => x - was[k] <= -1).length, q: L.qa.filter(x => x === 1).length, care: L.need.filter(n => n.r === 0).length, v: d.l >= TCH.season ? 1 : 0 });
+        const slip = { t: 'tchpaid', pay, n: d.n, l: d.l, score, up: d.m.filter((x, k) => x - was[k] >= 1).length, down: d.m.filter((x, k) => x - was[k] <= -1).length, q: L.qa.filter(x => x === 1).length, care: L.need.filter(n => n.r === 0).length, v: d.l >= TCH.season ? 1 : 0 }; paid.set(uid, { t, m: slip }); ctx.send(C, slip);
         if (ctx.worked) ctx.worked(C); return me(C); }
       case 'vote': {   // the season is over: the hands go up
         if (!d.on || d.l < TCH.season) return err(C, `The pupils vote after ${TCH.season} lessons.`); if (ctx.at && !ctx.at(C)) return err(C, 'Go to your class to see the vote.');
@@ -130,5 +143,5 @@ export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, l
         save(uid, d); log('teacher vote', C.user.name, c0, yes, pass ? 'up' : 'again'); ctx.send(C, { t: 'tchvote', c: c0, kids, y, why, yes, pass: pass ? 1 : 0, to: d.c, cert: cert ? 1 : 0, last: last ? 1 : 0 }); if (d.c !== c0 && ctx.badge) ctx.badge(uid); return me(C); }
     }
   }
-  return { handle, hello: me, bye: C => { if (C.user) drop(C.user.id); }, tick: week, recOf, on: uid => !!recOf(uid).on, classOf: uid => { const d = recOf(uid); return d.on ? d.c : -1; }, star: uid => W.uid === uid && !!uid };
+  return { handle, hello, bye, tick, recOf, on: uid => !!recOf(uid).on, classOf: uid => { const d = recOf(uid); return d.on ? d.c : -1; }, star: uid => W.uid === uid && !!uid };
 }

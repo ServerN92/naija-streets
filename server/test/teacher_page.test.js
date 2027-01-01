@@ -1,3 +1,29 @@
 // the page shows the teacher's classes, pay and rules from its own list (src/teach.js): it must say what the server pays
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { TCH } from '../src/teacher.js'; import { CLASSES, OPEN, PER_DAY, SEASON, YES, STAR } from '../../src/teach.js';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { TCH } from '../src/teacher.js'; import { createTeach, CLASSES, OPEN, PER_DAY, SEASON, YES, STAR } from '../../src/teach.js';
 test('the page and the server have the same classes, pay and rules', () => { assert.deepEqual(CLASSES, TCH.classes.map(q => [q[0], q[1]])); assert.deepEqual([OPEN, PER_DAY, SEASON, YES, STAR], [TCH.open, TCH.perDay, TCH.season, TCH.yes, TCH.star]); });
+// the lesson on the page, with a small pretend browser: every press is answered, and no question stays dead
+function page() {
+  const win = {}; let t = 1e6; const sent = [], toasts = [], timers = [];
+  class El { constructor(n) { this.tagName = n.toUpperCase(); this.k = []; this.L = {}; this.style = {}; this.dataset = {}; this.className = ''; this.hidden = false; this.tx = ''; } append(...k) { this.k.push(...k); } set textContent(x) { this.k = []; this.tx = String(x); } get textContent() { return this.tx + this.k.map(q => q.textContent).join(''); } setAttribute() {} addEventListener(n, f) { (this.L[n] = this.L[n] || []).push(f); } closest(n) { return this.tagName === n.toUpperCase() ? this : null; } all(n) { return [...(this.tagName === n.toUpperCase() ? [this] : []), ...this.k.flatMap(q => q.all ? q.all(n) : [])]; } }
+  const cl = new Set(), body = new El('body'); body.classList = { add: c => cl.add(c), remove: c => cl.delete(c) }; globalThis.document = { createElement: n => new El(n), head: new El('head'), body }; globalThis.addEventListener = (n, f) => { (win[n] = win[n] || []).push(f); };
+  const D = Date.now, T0 = globalThis.setTimeout; Date.now = () => t; globalThis.setTimeout = (f, ms) => { timers.push([t + ms, f]); return 0; }; let on = true, freed = 0;
+  const K = { sign() {}, rest() {}, pose() {}, feel() {}, set() {} }, J = createTeach({ naira: n => '₦' + n, send: m => sent.push(m), kids: () => K, pos: () => ({ x: 0, z: 0 }), seat: () => ({ x: 9, z: 9 }), desk: () => ({ x: 0, z: 0 }), poseOf: () => '', board() {}, point() {}, beep() {}, toast: m => toasts.push(m), paid() {}, up() {}, online: () => on, free: () => freed++ });
+  const run = ms => { for (let e = t + ms; t < e;) { t += 50; for (const q of timers.splice(0)) q[0] <= t ? q[1]() : timers.push(q); J.tick(); } }, el = () => body.k.find(q => q.id === 'tchP'), btn = () => el().all('button'), press = i => { const e = { stopPropagation() {}, preventDefault() {}, target: btn()[i] }; for (const f of el().L.click) f(e); J.tick(); };
+  J.on({ t: 'tchme', m: { on: 1, ls: 0, c: 0, s: 1, l: 0, n: 0, v: 0, kids: Array.from({ length: 20 }, (_, i) => ['K' + i, i % 2]), f: Array(20).fill(1) } });
+  J.on({ t: 'tchgo', c: 0, no: 1, ab: [0], roll: [0, 1], q: [{ q: 'A?', o: ['x', 'y', 'z'] }, { q: 'B?', o: ['x', 'y', 'z'] }], need: [{ k: 3, K: 'cry', o: ['a', 'b', 'c'], at: 1000 }], ttl: 4000, gap: 5000, teach: 10000, bk: [{ k: 2, q: '1 + 1 = ?', a: '2' }] }); run(300);
+  return { J, sent, toasts, run, btn, press, el, body, set on(v) { on = v; }, get freed() { return freed; }, down: () => { for (const f of el().L.pointerdown) f({ stopPropagation() {} }); }, up: () => { for (const f of win.pointerup) f({}); }, close: () => { Date.now = D; globalThis.setTimeout = T0; delete globalThis.document; } };
+}
+test('a press shows at once, goes out once, is sent again when nobody answers, and the same answer twice counts once', () => {
+  const P = page(); try { assert.ok(P.freed > 0, 'the mouse is free to press'); P.press(0); assert.deepEqual(P.sent, [{ a: 'roll', i: 0, v: true }]); assert.equal(P.btn()[0].className, 'sel'); P.press(1); assert.equal(P.sent.length, 1); P.run(2700); assert.equal(P.sent.length, 2); assert.deepEqual(P.sent[1], P.sent[0]); assert.match(P.el().textContent, /Sending your answer again/);
+    P.J.on({ t: 'tchr', w: 'roll', i: 0, ok: 1, go: 0 }); P.J.on({ t: 'tchr', w: 'roll', i: 0, ok: 1, go: 0 }); P.run(1200); assert.match(P.el().textContent, /2 of 2/); P.press(0); P.J.on({ t: 'tchr', w: 'roll', i: 1, ok: 1, go: 1 }); P.run(1000); assert.match(P.el().textContent, /question 1 of 2/); } finally { P.close(); }
+});
+test('the line under a question changes while a finger is down: the same buttons stay, the press lands', () => {
+  const P = page(); try { P.J.on({ t: 'tchsync', T: 300, ro: 2, qa: 0, nr: [-1], ba: 0 }); P.run(400); const b = P.btn()[1]; P.down(); P.run(600); assert.match(P.el().textContent, /K3 is crying/); assert.equal(P.btn()[1], b, 'the button under the finger is the same one'); P.press(1); P.up(); assert.deepEqual(P.sent.at(-1), { a: 'q', i: 0, v: 1 }); } finally { P.close(); }
+});
+test('the line goes away: the lesson says so, comes back where the server is, or ends with a word', () => {
+  const P = page(); try { P.on = false; P.run(300); assert.match(P.el().textContent, /waiting for you/); assert.equal(P.btn().length, 0); P.on = true; P.run(300); P.J.on({ t: 'tchsync', T: 5200, ro: 2, qa: 1, nr: [-1], ba: 0 }); P.run(400); assert.match(P.el().textContent, /question 2 of 2/); P.press(2); assert.deepEqual(P.sent.at(-1), { a: 'q', i: 1, v: 2 });
+    P.J.on({ t: 'tchme', m: { ...P.J.S.me, ls: 0 } }); P.run(100); assert.equal(P.J.S.L, null); assert.match(P.toasts.at(-1), /not paid/); } finally { P.close(); }
+});
+test('the last message of the lesson is asked for until the pay slip is here', () => {
+  const P = page(); try { P.J.on({ t: 'tchsync', T: 10100, ro: 2, qa: 2, nr: [0], ba: 0 }); P.run(400); P.press(0); P.J.on({ t: 'tchr', w: 'book', i: 0, ok: 1 }); P.run(8000); assert.ok(P.sent.filter(m => m.a === 'end').length >= 2); P.J.on({ t: 'tchpaid', pay: 5, n: 1, l: 1, score: 50, q: 2, care: 1, up: 1, down: 0, v: 0 }); P.run(300); assert.match(P.el().textContent, /₦5 paid/); P.press(0); assert.deepEqual(P.sent.at(-1), { a: 'start' }); } finally { P.close(); }
+});

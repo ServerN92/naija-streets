@@ -4736,7 +4736,7 @@ function camFollow(dt){ if(!CAMS.f||mode!=='walk'||(gunOut()&&ARMS.aim)||T0-camS
 function lockPointer(){ try{ const p=cvs.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(_){} }
 cvs.addEventListener('contextmenu',e=>e.preventDefault());
 cvs.addEventListener('pointerdown',e=>{ if(!started||e.pointerType!=='mouse') return; if(PHONE.cam){ dragging=true; return; } if(document.pointerLockElement===cvs&&mode==='walk'){ if(gunOut()){ if(e.button===0) ARMS.trig=true; else if(e.button===2) ARMS.aim=true; } else if(e.button===0) playerAttack('punch'); else if(e.button===2) playerAttack('kick'); }
-  $('#settings').hidden=true; dragging=true; if(document.pointerLockElement!==cvs) lockPointer(); $('#lookhint').hidden=true; });
+  $('#settings').hidden=true; dragging=true; if(document.pointerLockElement!==cvs&&!(TCH.J&&TCH.J.mouse())) lockPointer();   /* (a lesson has buttons: the mouse stays free there, hold and pull to look round) */ $('#lookhint').hidden=true; });
 addEventListener('pointerup',()=>{ dragging=false; });
 document.addEventListener('mouseup',e=>{ if(e.button===0) ARMS.trig=false; else if(e.button===2&&!touchUI) ARMS.aim=false; });
 document.addEventListener('mousemove',e=>{ if(!started||mapView.isOpen) return; if(document.pointerLockElement===cvs||(dragging&&e.buttons)) look(e.movementX,e.movementY); });
@@ -13044,7 +13044,7 @@ const CBN_STAY='You work at the Central Bank. Leave that work first, then you ca
 const tchNeed=()=>DCODE.needTeach(TCH.J&&TCH.J.S.me?TCH.J.S.me.c:0), tchDress=()=>{ const d=dressNow(), need=tchNeed(); return d?{...d,need,ok:d.n>=need,stars:DCODE.starsOf(need),rows:DCODE.codeRows(V2.casts[WARD.cur].meta.outfits,owns,need)}:null; }, tchSmart=(place,go,more)=>dressOk(tchNeed(),place,go,'school',more);
 const tchOpen=p=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('teachjob',p); }, tchSms=x=>{ if(PH) PH.event('sms',{id:'teachjob',n:'The school',c:'#2f6f4f',e:'📚',x}); };
 TCH.J=TCHX.createTeach({naira,send:tchSend,kids:()=>TCH.K,pos:()=>player,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},desk:()=>ROOM.marks.desk||player,poseOf:k=>POSE_OF[k],board:L=>tchBoard(L),point:on=>{ if(on===TCH.ptr) return; TCH.ptr=on; TCH.line=arrowsOff(TCH.line); const d=ROOM.marks&&ROOM.marks.desk; if(on&&d&&ROOM.name==='int_class') TCH.line=arrowLine(ROOM.scene,[[player.x,player.z],[player.x<-1?player.x:-1,Math.min(player.z,d.z)],[d.x,d.z]]); },
-  beep:k=>k===2?phoneBeep(880,.08,.14):k===3?phoneBeep(1180,.05,.1):k?phoneBeep(1320,.1,.16):phoneBeep(300,.14,.14),toast,css:()=>BKX.bkCss(),dress:()=>tchDress(),signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  online:()=>!!(ON&&ON.signedIn),free:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} },beep:k=>k===4?phoneBeep(660,.04,.08):k===2?phoneBeep(880,.08,.14):k===3?phoneBeep(1180,.05,.1):k?phoneBeep(1320,.1,.16):phoneBeep(300,.14,.14),toast,css:()=>BKX.bkCss(),dress:()=>tchDress(),signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   join:()=>{ const J=jobOf('teacher'); if(cbnStaff()) return toast(CBN_STAY,4); if(J) jobTake('teacher'); TCH.go=1; tchSend({a:'join'}); },
   go:()=>{ closePhone(); if(mode==='interior'&&isCls(ROOM)) return toast(ROOM.name==='int_class'?'You are in your class. Stand in front of the board.':'Go through the door of your class.',3); const p=tchPlace(); if(p){ mapView.setDest(p.x,p.z,{...p,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); } },
   paid:m=>{ credAdd('work',10,false,'lesson'); JOBEV('lesson'); if(m.v) tchSms('Ten lessons are done. Your class is ready to vote. Go and stand in front of the board.'); },
@@ -13097,14 +13097,15 @@ function cbWorkStart(ms,o={}){ const R=ROOM, M=R&&R.marks, s=o.s||M&&(M.my_desk|
     rig.root.position.copy(CBW.p1); rig.root.rotation.y=s.yaw; camState.yaw=s.yaw+(o.sch==='class'?.55:Math.PI+.7); camState.pitch=o.sch==='class'?.24:.3; camState.last=T0;
     toast(o.msg||`You sit down and open the examination reports. Shift: ${Math.round(ms/60000)} minutes. Walk off and you lose that shift.`,3.6); }); }
 function cbWorkTick(dt){ if(!CBW.action) return; CBW.t+=dt; const [f,s]=inputVec();
-  if(CBW.t>.8&&(Math.abs(f)>.4||Math.abs(s)>.4)){ cbWorkStop(true); return; }
+  if(CBW.t>.8&&!(CBW.sch&&MENU.open)&&(Math.abs(f)>.4||Math.abs(s)>.4)){ cbWorkStop(true); return; }
+  if(CBW.sch&&CBW.sent&&!SCHL.q&&!SCHL.fin&&T0-SCHL.qt>3.5){ SCHL.qt=T0; schSend(SCHL.ans||{a:'quiz'}); }   // (no word from the server: ask again)
   rig.root.position.copy(CBW.p1); rig.root.rotation.y=CBW.s.yaw; player.x=CBW.p1.x; player.z=CBW.p1.z; player.y=0; player.speed=0;
   hero.mixer.update(dt); seatLegs({lift:CBW.lift,action:CBW.action,seatY:CBW.seatY,standY:CBW.standY}); heroWeapon();
-  if(!CBW.sent&&(T0-CBW.t0)*1000>=CBW.ms+1500){ CBW.sent=true; ON.send(CBW.sch?{t:'sch',a:'quiz'}:{t:CBW.bk?'bkr':'cbn',a:'end'}); } }
-const cbWorkPrompt=()=>{ const left=Math.max(0,CBW.ms/1000-(T0-CBW.t0)); return CBW.sch?CBW.sent?SCHL.q&&!MENU.open?'E to open the question again':'Answer the questions':`${CBW.sch==='class'?'Listening':'Working'}… ${Math.ceil(left)} s · move and you lose it`:CBW.sent?CBW.next?`Start shift ${CBW.next[0]} of ${CBW.next[1]} · or move to stand up`:'Shift done · move to stand up':`Working… ${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')} left · move and you lose the shift`; };
-const cbWorkE=()=>{ if(!CBW.sch&&CBW.sent&&CBW.next) ON.send({t:CBW.bk?'bkr':'cbn',a:'start'}); else cbWorkStop(true); };
+  if(!CBW.sent&&(T0-CBW.t0)*1000>=CBW.ms+1500){ CBW.sent=true; SCHL.qt=T0; ON.send(CBW.sch?{t:'sch',a:'quiz'}:{t:CBW.bk?'bkr':'cbn',a:'end'}); } }
+const cbWorkPrompt=()=>{ const left=Math.max(0,CBW.ms/1000-(T0-CBW.t0)); return CBW.sch?CBW.sent?SCHL.q&&!MENU.open?'Open the question again':ON&&ON.signedIn?'Wait small…':'The line went away. Wait small…':`${CBW.sch==='class'?'Listening':'Working'}… ${Math.ceil(left)} s · move and you lose it`:CBW.sent?CBW.next?`Start shift ${CBW.next[0]} of ${CBW.next[1]} · or move to stand up`:'Shift done · move to stand up':`Working… ${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')} left · move and you lose the shift`; };
+const cbWorkE=()=>{ if(CBW.sch&&CBW.sent){ if(SCHL.q) schAsk(SCHL.q); return; } if(!CBW.sch&&CBW.sent&&CBW.next) ON.send({t:CBW.bk?'bkr':'cbn',a:'start'}); else cbWorkStop(true); };
 function cbWorkStop(byYou,quiet){ if(!CBW.on) return; const done=CBW.sent; CBW.on=false;
-  if(CBW.sch) ON.send({t:'sch',a:'up'}); else if(!done&&byYou&&!quiet){ ON.send({t:CBW.bk?'bkr':'cbn',a:'end'}); }
+  if(CBW.sch){ ON.send({t:'sch',a:'up'}); if(MENU.open&&SCHL.q) closeMenu(); SCHL.q=null; } else if(!done&&byYou&&!quiet){ ON.send({t:CBW.bk?'bkr':'cbn',a:'end'}); }
   if(CBW.action){ CBW.action.stop(); CBW.action=null; } if(hero&&hero.act.idle){ hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); }
   const q=ROOM&&ROOM.nearFree?ROOM.nearFree(CBW.at.x,CBW.at.z):CBW.at; Object.assign(player,{x:q.x,z:q.z,y:0,speed:0}); rig.root.position.set(q.x,0,q.z); camState.pitch=.22; }
 // how far left of the line a point is, at distance s
@@ -14885,7 +14886,7 @@ function prinApp(){ const m=SCHL.me, P=SCHL.pr; if(!m||!m.pr||!m.pr.me) return n
 function schWork(){ if(!schIn()) return; const m=SCHL.me; if(!m.certs.length) return toast('You need a certificate for this work. The registrar can help you.',3); if(m.worked) return toast('You have worked today. Come back tomorrow.',2.6);
   openMenu('GRADUATE WORK','One day of work a day: decide three small cases',m.certs.map(c=>({name:`${schC(c.id).e} ${c.title}`,sub:`Pays up to ${naira(c.pay)} · ${c.n} day${c.n===1?'':'s'} worked${c.next?` · promotion at ${c.next}`:' · the top'}`,btn:'WORK',act:()=>{ closeMenu(); schSend({a:'work',k:c.id}); }}))); }
 function schGo(w){ if(w===1) w='uni'; const L=SCHL.doors.filter(d=>schFits(d,w)&&(w!=='gov'||!CAMPUS.gov||d.kind==='gov')).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z)), d=L[0]; if(d) mapView.setDest(d.x,d.z,{name:d.name,x:d.x,z:d.z}); }
-function schAsk(m){ openMenu(m.kind==='class'?`QUESTION ${m.i} OF ${m.n}`:`CASE ${m.i} OF ${m.n}`,m.q,m.o.map((o,k)=>({name:o,sub:'',btn:'PICK',act:()=>{ closeMenu(); SCHL.q=null; schSend({a:'ans',i:m.i,o:k}); }})),true); SCHL.q=m; }
+function schAsk(m){ openMenu(m.kind==='class'?`QUESTION ${m.i} OF ${m.n}`:`CASE ${m.i} OF ${m.n}`,m.q,m.o.map((o,k)=>({name:o,sub:'',btn:'PICK',act:()=>{ closeMenu(); SCHL.q=null; SCHL.qt=T0; SCHL.ans={a:'ans',i:m.i,o:k}; schSend(SCHL.ans); }})),true); SCHL.q=m; }
 const eduHUD=()=>{ const n=document.getElementById('rkn'); if(n) n.classList.toggle('edu',!!(SCHL.me&&SCHL.me.certs.length)); };
 function schOn(m){
   if(m.t==='schnew'){ if(!ON||m.n!==ON.myName) toast(`🎓 ${m.n} don graduate in ${m.c}! Lagos, clap for them.`,5); return; }
@@ -14895,10 +14896,10 @@ function schOn(m){
   if(m.t==='schprin'){ if(!ON||m.n!==ON.myName) toast(`🏫 ${m.n} is the new Principal of the two schools.`,4.5); return; }
   if(m.t==='schans'){ const c=schC(m.k), w=m.by?`Principal ${m.by}`:'The school board'; toast(m.ok?`🎉 ${w} accepted you for ${c.n}! Pay the fee to start.`:`${w} said no to ${c.n}: ${m.why}.`,5); if(PH) PH.event('sms',{id:'school',n:'Admissions',c:'#16284f',e:'🏫',x:m.ok?`Congratulations! You are admitted to study ${c.n} at ${m.s==='vip'?VIP_NAME:'the government school'}. Pay ${naira(m.s==='vip'?c.vip:c.fee)} in the School app within 7 days.`:`We are sorry. ${c.n}: ${m.why}. You can apply again in 10 minutes.`}); return; }
   if(m.t==='err'||m.t==='ok'){ toast(m.m,3.6); if(m.t==='err'&&CBW.on&&CBW.sch) cbWorkStop(false,true); return; }
-  if(m.t==='schsit'){ const M=ROOM&&ROOM.marks, c=schC(m.k); if(!M||!isSch(ROOM)||mode!=='interior') return schSend({a:'up'}); return cbWorkStart(m.ms,{s:m.kind==='class'?M.my_seat:M.work_desk,sch:m.kind,msg:m.kind==='class'?`${c.e} ${c.n}. Listen well: three questions dey come. Move and you lose the class.`:`${c.e} You sit down to work. Three cases to decide. Move and you stop.`}); }
-  if(m.t==='schq'){ setTimeout(()=>{ if(CBW.on&&CBW.sch) schAsk(m); },m.i>1?1500:0); return; }
+  if(m.t==='schsit'){ SCHL.q=SCHL.ans=null; SCHL.fin=false; const M=ROOM&&ROOM.marks, c=schC(m.k); if(!M||!isSch(ROOM)||mode!=='interior') return schSend({a:'up'}); return cbWorkStart(m.ms,{s:m.kind==='class'?M.my_seat:M.work_desk,sch:m.kind,msg:m.kind==='class'?`${c.e} ${c.n}. Listen well: three questions dey come. Move and you lose the class.`:`${c.e} You sit down to work. Three cases to decide. Move and you stop.`}); }
+  if(m.t==='schq'){ SCHL.qt=T0; setTimeout(()=>{ if(CBW.on&&CBW.sch&&!(SCHL.q&&SCHL.q.i>=m.i)&&!(SCHL.ans&&SCHL.ans.i>=m.i)) schAsk(m); },m.i>1?1500:0); return; }
   if(m.t==='schr'){ toast(m.ok?'✅ Correct!':`❌ No. The answer is: ${m.right}`,2.6); return; }
-  if(m.t==='schend'){ const c=schC(m.k); CBW.sent=true; setTimeout(()=>{ if(CBW.on&&CBW.sch) cbWorkStop(false,true);
+  if(m.t==='schend'){ const c=schC(m.k); CBW.sent=SCHL.fin=true; SCHL.q=null; setTimeout(()=>{ if(CBW.on&&CBW.sch) cbWorkStop(false,true);
       if(m.kind==='work'){ credAdd('work',30,false,'graduate work'); toast(`💼 ${m.right} of ${m.of} right. ${naira(m.pay)} paid.${m.up?` PROMOTED: you are now a ${m.up}!`:''}`,4.6); return; }
       if(!m.ok){ toast(`${m.right} of ${m.of} right. You need two. Rest one minute and try the class again.`,4); return; }
       credAdd('school',m.done?150:25,false,m.done?'certificate':'class');

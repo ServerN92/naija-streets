@@ -45,12 +45,13 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
   // the graduate sign everybody sees by the name: the best title they hold, and how many certificates
   const sign = d => { const L = Object.keys(d.certs).filter(has); if (!L.length) return ''; const b = L.reduce((a, k) => { const v = level(d.work[k] || 0), w = level(d.work[a] || 0); return v > w || (v === w && COURSES[k].pay > COURSES[a].pay) ? k : a; }); return `${COURSES[b].titles[level(d.work[b] || 0)]}|${L.length}`; };
   function wear(C, d) { if (!C.p) return; const e = sign(d); if ((C.p.ed || '') !== e) { C.p.ed = e; C.p.lv++; C.p.ver++; } }
+  const CUT = 'The line went away in the middle. If today is not done yet, sit down and start again.';   // (a sitting is kept with the connection)
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // one sitting: a lesson or a day of work (kept with the connection: leave and it is gone)
   function sit(C, kind, k) { C.sch = { kind, k, t: now(), qs: shuffle(COURSES[k].q.map((_, i) => i)).slice(0, SCH.ask), i: -1, right: 0, o: null }; ctx.send(C, { t: 'schsit', kind, k, ms: kind === 'class' ? SCH.classMs : SCH.workMs }); }
-  function ask(C) { const s = C.sch, q = COURSES[s.k].q[s.qs[s.i]]; s.o = shuffle([1, 2, 3]); ctx.send(C, { t: 'schq', kind: s.kind, k: s.k, i: s.i + 1, n: SCH.ask, q: q[0], o: s.o.map(j => q[j]) }); }
+  function ask(C, again) { const s = C.sch, q = COURSES[s.k].q[s.qs[s.i]]; if (!again) s.o = shuffle([1, 2, 3]); ctx.send(C, { t: 'schq', kind: s.kind, k: s.k, i: s.i + 1, n: SCH.ask, q: q[0], o: s.o.map(j => q[j]) }); }
   function finish(C, d) {
-    const s = C.sch, uid = C.user.id, t = now(), D = dayKey(t); C.sch = null;
+    const s = C.sch, uid = C.user.id, t = now(), D = dayKey(t); C.sch = null; C.schEnd = t;
     if (s.kind === 'class') {
       if (d.c !== s.k || d.day === D) return me(C, d);
       if (s.right < SCH.pass) { C.schNo = t; me(C, d); return ctx.send(C, { t: 'schend', kind: 'class', k: s.k, ok: 0, right: s.right, of: SCH.ask }); }
@@ -133,11 +134,12 @@ export function createSchool({ db, now = () => Date.now(), rnd = Math.random, lo
         if (d.wday === D) return err('You have worked today. Come back tomorrow.');
         if (ctx.sacked && ctx.sacked(uid, m.k)) return err('The boss sacked you from that work. You can come back tomorrow.');
         return sit(C, 'work', m.k);
-      case 'quiz': { const s = C.sch; if (!s || s.i >= 0) return; const w = t - s.t;
+      case 'quiz': { const s = C.sch; if (!s) return err(CUT); if (s.i >= 0) return ask(C, true); const w = t - s.t;
         if (w < (s.kind === 'class' ? SCH.classMs : SCH.workMs) - 2000) return;
         if (w > SCH.open) { C.sch = null; return err('That took too long. Start again.'); }
         s.i = 0; return ask(C); }
-      case 'ans': { const s = C.sch; if (!s || s.i < 0 || !Number.isInteger(m.o) || m.o < 0 || m.o > 2 || m.i !== s.i + 1) return;
+      case 'ans': { const s = C.sch; if (!s) return C.schEnd && t - C.schEnd < 20e3 ? undefined : err(CUT); if (s.i > 0 && m.i === s.i) return ask(C, true);   // (sent twice: the question that is open now)
+        if (s.i < 0 || !Number.isInteger(m.o) || m.o < 0 || m.o > 2 || m.i !== s.i + 1) return;
         const ok = s.o[m.o] === 1, q = COURSES[s.k].q[s.qs[s.i]]; if (ok) s.right++; ctx.send(C, { t: 'schr', ok: ok ? 1 : 0, right: q[1] });
         s.i++; if (s.i < SCH.ask) return ask(C); return finish(C, d); }
       case 'up': C.sch = null;
