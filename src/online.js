@@ -15,7 +15,7 @@ const TAG_FAR = 150, CHAT_MAX = 40;   // a name is read from this far away (m)
 const TS = matchMedia && matchMedia('(pointer:coarse)').matches ? 1.2 : 1;   // names a little bigger on phones
 const ONCE = new Set(['j', 'jr', 'pu', 'ki', 'hit', 'cl', 'sl']);
 const CLIP = { i: 'idle', w: 'walk', w2: 'walk2', r: 'run', j: 'jump3', jr: 'jump_run', c: 'cr_idle', cw: 'cr_walk', sl: 'cr_slide', p: 'prone_idle', pc: 'prone_fwd', f: 'fight_idle', pu: 'punch', ki: 'kick', k: 'lie', ph: 'text', hit: 'hit_head', cl: 'vault',
-  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread', q0: 'on_q0', q1: 'on_q1', q2: 'on_q2', q3: 'on_q3', q4: 'on_q4', q5: 'on_q5', q6: 'on_q6', q7: 'on_q7', q8: 'on_q8', q9: 'on_q9' };   // the on_ moves are made the first time somebody does them (api.extra)
+  si: 'on_sit', ea: 'on_eat', ck: 'on_cook', sw: 'on_sweep', ba: 'on_bath', bd: 'on_bed', s1: 'on_crawl', s2: 'on_tread', q0: 'on_q0', q1: 'on_q1', q2: 'on_q2', q3: 'on_q3', q4: 'on_q4', q5: 'on_q5', q6: 'on_q6', q7: 'on_q7', q8: 'on_q8', q9: 'on_q9', qa: 'on_qa' };   // the on_ moves are made the first time somebody does them (api.extra)
 const FALLBACK = { jump3: 'jump', jump_run: 'jump', cr_idle: 'idle', cr_walk: 'walk', cr_slide: 'run', prone_idle: 'lie', prone_fwd: 'lie', vault: 'jump', fight_idle: 'idle', text: 'idle', hit_head: 'idle', punch: 'idle', kick: 'idle', lie: 'idle', walk2: 'walk', run: 'walk' };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const $ = s => document.querySelector(s);
@@ -162,8 +162,8 @@ export function createOnline(api) {
     const L = S.last;
     if (st.h) { if (!L || !L.h) { send({ t: 'p', h: 1 }); S.last = { h: 1, t: now }; S.lastSend = now; } return; }
     const o = { t: 'p', x: Math.round(st.x * 100) / 100, y: Math.round(st.y * 100) / 100, z: Math.round(st.z * 100) / 100, r: Math.round(st.r * 1000) / 1000, a: st.a, s: Math.round(Math.abs(st.s) * 10) / 10 * Math.sign(st.s || 0), v: st.v || '', vc: st.vc || '', q: st.q | 0 };
-    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1; if (st.pb) o.pb = st.pb;
-    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm && L.pb === o.pb) return;
+    if (st.in) o.in = st.in; if (st.rd) o.rd = st.rd; if (st.hm) o.hm = 1; if (st.pb) o.pb = st.pb; if (st.yd) o.yd = st.yd;
+    if (L && !L.h && now - L.t < 2000 && Math.abs(L.x - o.x) < .03 && Math.abs(L.z - o.z) < .03 && Math.abs(L.y - o.y) < .05 && Math.abs(L.r - o.r) < .03 && L.a === o.a && Math.abs(L.s - o.s) < .25 && L.v === o.v && L.q === o.q && L.in === o.in && L.rd === o.rd && L.hm === o.hm && L.pb === o.pb && L.yd === o.yd) return;
     send(o); o.t = now; S.last = o; S.lastSend = now;
   }
 
@@ -406,7 +406,7 @@ export function createOnline(api) {
         if (R.root && R.mixer) {
           R.root.visible = true; R.root.position.set(s.x, s.y, s.z); R.lean = (R.lean || 0) + ((s.a === 's1' ? 1.32 : 0) - (R.lean || 0)) * Math.min(1, dt * 5); if (Math.abs(R.lean) < .01) R.lean = 0; R.root.rotation.set(R.lean, s.r, 0);   // a swimmer lies forward on the water
           pose(R, s, dt);
-          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (/^q[3456]$/.test(s.a)) topY = 1.35; else if (s.a === 'q0') topY = 1.5; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
+          if (s.a === 'p' || s.a === 'pc' || s.a === 'k') topY = s.y + .8; else if (s.a === 'c' || s.a === 'cw' || s.a === 'sl' || s.a === 'si' || s.a === 'ea' || /^sh\d/.test(s.a)) topY = s.y + 1.55; else if (/^q[3456a]$/.test(s.a)) topY = 1.35; else if (s.a === 'q0') topY = 1.5; else if (s.a === 'bd') topY = s.y + 1; else if (s.a === 's1') topY = s.y + 1.7;
         }
       }
       if (R.inner && api.wear && R.d < 80 && (R.wk !== R.b || R.wo !== R.inner || (R.wst && R.wst.hk === null))) { R.wk = R.b; R.wo = R.inner; api.wear(R); }   // the park union's vest and the chairman's cap
@@ -711,7 +711,7 @@ export function createOnline(api) {
     inRoom: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k).map(R => R.n) : []; },   // everybody you see in this room
     shownHere: () => { let n = 0; for (const R of RS.values()) if (R.here) n++; return n; },   // the real people drawn around you in this room
     carAt: (x, z, r) => { for (const R of RS.values()) if (R.s && !R.s.in && R.s.v && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },   // another player's car stands there
-    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^q\d$/.test(R.s.a) || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
+    someoneAt: (x, z, r) => { const k = api.roomKey ? api.roomKey() : ''; for (const R of RS.values()) if (R.s && (R.s.in || '') === k && (R.s.a === 'si' || R.s.a === 'ea' || /^q[\da]$/.test(R.s.a) || /^sh\d/.test(R.s.a)) && Math.hypot(R.s.x - x, R.s.z - z) < r) return true; return false; },
     bodyOf: n => { for (const R of RS.values()) if (R.n === n && R.inner && R.s) return R; return null; },   // the body drawn for a player you see
     friendsHere: () => { const k = api.roomKey ? api.roomKey() : ''; return k ? [...RS.values()].filter(R => R.s && R.s.in === k && isFr(R.n)).map(R => R.n) : []; },
     // the other players you could hit: on foot, in sight, not lying down (where they are drawn now)
