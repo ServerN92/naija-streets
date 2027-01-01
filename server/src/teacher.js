@@ -1,0 +1,134 @@
+// The teacher's career: fourteen classes from Nursery to University. A teacher has a class of twenty pupils of their own and
+// gives two lessons a real day; ten lessons are a season. Every pupil remembers how the teacher treated them, by themself. At
+// the end of the season the pupils raise their hands: more than half say yes, and the teacher gets the next class; ten or
+// less, and the same class must be taught for another season. The server makes the lessons, marks every answer and keeps what
+// the children remember, so nobody can fake a vote. Every week (Monday, Lagos time) the best one is the Teacher of the Week.
+import { questions, BANK } from './lessons.js';
+import { dayKey, missed } from './banker.js';
+import { weekOf } from './work.js';
+const M = 1e6;
+export const TCH = {
+  // name, pay for a full day
+  classes: [['Nursery', .3 * M], ['Primary 1', .45 * M], ['Primary 2', .65 * M], ['Primary 3', .95 * M], ['Primary 4', 1.35 * M], ['Primary 5', 1.9 * M], ['Primary 6', 2.7 * M],
+    ['JSS 1', 3.8 * M], ['JSS 2', 5.3 * M], ['JSS 3', 7.5 * M], ['SSS 1', 10.5 * M], ['SSS 2', 14.5 * M], ['SSS 3', 20 * M], ['University', 30 * M]],
+  open: 7, uni: 13,           // the classes that are ready; the one that asks for a school certificate
+  perDay: 2, season: 10, pupils: 20, yes: 11,
+  roll: 5, ask: 5, needs: 6, books: 4,
+  gap: 20e3, first: 7e3, every: 16e3, ttl: 20e3, ttlDown: 700, teach: 106e3, slack: 4e3, old: 12 * 60e3,   // the clock of a lesson (ms)
+  // what a pupil feels: helped well, helped a little, treated badly, not seen; the whole class for an answer taught right or wrong
+  feel: { good: 3, ok: .5, bad: -4, ign: -3, right: .1, wrong: -.5, book: 1, badBook: -2, roll: -1, away: -1, awayMax: 3, left: -.5 }, start: -4, down: .2, min: -12, max: 15,
+  minAsk: 3,                  // fewer answers than this and it was no lesson: nothing is paid and it does not count
+  star: 2 * M, starMin: 4,    // Teacher of the Week: the bonus, and the fewest lessons in the week
+};
+const KIDS = [['Tobi', 'Emeka', 'Musa', 'Segun', 'Chidi', 'Ibrahim', 'Kunle', 'Obinna', 'Femi', 'Yusuf', 'Dayo', 'Uche', 'Sani', 'Wale', 'Kelechi', 'Bashir', 'Tunde', 'Ikenna', 'Gbenga', 'Nnamdi', 'Ahmed', 'Jide', 'Efe', 'Osaze'],
+  ['Ife', 'Ada', 'Zainab', 'Bisi', 'Ngozi', 'Halima', 'Yetunde', 'Chioma', 'Simi', 'Aisha', 'Ronke', 'Amaka', 'Hauwa', 'Kemi', 'Nkechi', 'Fatima', 'Temi', 'Ifeoma', 'Dupe', 'Oge', 'Maryam', 'Lola', 'Ebere', 'Itohan']];
+// what can happen to a child in the lesson: [what you see, [kind and right, not wrong but lazy, bad]]
+export const CARE = {
+  hand: ['has a hand up', 'Yes, ask me your question', 'Wait small, I am coming', 'Put that hand down!'],
+  cry: ['is crying', 'Sorry, dear. Tell me what happened', 'Drink some water', 'Stop that noise!'],
+  hungry: ['is hungry', 'Take this biscuit and water', 'Break time is soon', 'You should have eaten at home!'],
+  sleep: ['is sleeping', 'Wake up gently and wash your face', 'Tap the desk', 'Shout in the ear'],
+  fight: ['is quarrelling', 'Hear both of them and make peace', 'Change your seat', 'Two of you, get out!'],
+  wc: ['needs the toilet', 'Go now and come back quickly', 'Can you wait small?', 'Nobody goes out!'],
+  sick: ['feels sick', 'Call the school nurse', 'Put your head on the desk', 'Stop pretending!'],
+  pen: ['has no pencil', 'Take mine. Write well', 'Share with your friend', 'Then do not write!'],
+};
+const WHY = { ign: 'Teacher did not answer me', bad: 'Teacher shouted at me', wrong: 'Teacher taught us wrong answers', book: 'Teacher marked my book wrong', roll: 'Teacher marked me absent', away: 'Teacher did not come to school', left: 'Teacher left the class', '': 'Teacher does not know me yet' };
+const NK = Object.keys(CARE), TOP = TCH.classes.length - 1;
+
+export function createTeacher({ db, now = () => Date.now(), rnd = Math.random, log = () => {}, open = TCH.open, ctx }) {
+  const raw = db.raw; raw.exec(`CREATE TABLE IF NOT EXISTS teacher(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, data TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS teacher_week(id INTEGER PRIMARY KEY CHECK(id=1), data TEXT NOT NULL);`);
+  const S = { get: raw.prepare('SELECT data FROM teacher WHERE uid=?'), put: raw.prepare('INSERT INTO teacher(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data'), wk: raw.prepare('SELECT data FROM teacher_week WHERE id=1'), wput: raw.prepare('INSERT INTO teacher_week(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data'),
+    best: raw.prepare("SELECT t.uid, t.data, u.name FROM teacher t JOIN users u ON u.id=t.uid WHERE u.banned=0 AND json_extract(t.data,'$.wk')=? AND json_extract(t.data,'$.wl')>=? ORDER BY json_extract(t.data,'$.wp') DESC, json_extract(t.data,'$.wt') ASC, t.uid ASC LIMIT ?") };
+  const recOf = uid => { let d = null; try { const r = S.get.get(uid); d = r ? JSON.parse(r.data) : null; } catch (e) { d = null; } return { on: 0, c: 0, s: 1, l: 0, m: null, w: null, sd: 0, turn: [], day: '', n: 0, last: '', earned: 0, all: 0, wk: 0, wp: 0, wl: 0, wt: 0, ...(d || {}) }; };
+  const save = (uid, d) => S.put.run(uid, JSON.stringify(d));
+  const err = (C, m) => ctx.err(C, 'tch', m), T = t => dayKey(t), clamp = v => Math.round(Math.max(TCH.min, Math.min(TCH.max, v)) * 10) / 10, each = f => Array.from({ length: TCH.pupils }, (_, i) => f(i));
+  const shuffle = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // a fresh class of twenty: boys and girls side by side; the names come from the seed, so they stay the same all season
+  function newClass(d) { d.sd = 1 + Math.floor(rnd() * 1e9); d.m = each(() => clamp(startOf(d.c))); d.w = each(() => ''); d.turn = []; d.l = 0; }
+  function kidsOf(d) { let x = d.sd || 1; const r = () => (x = (x * 48271) % 2147483647) / 2147483647, L = KIDS.map(l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }); return each(i => [L[i % 2][i >> 1], i % 2]); }
+  const startOf = c => TCH.start - TCH.down * c, moodOf = (v, c) => v >= 3 ? 2 : v >= startOf(c) - .01 ? 1 : 0;   // glad, not sure, sadder than the day you met: what the teacher can see
+
+  // ---- the Teacher of the Week
+  const W = { wk: 0, uid: 0, n: '', pts: 0 }; try { Object.assign(W, JSON.parse(S.wk.get()?.data || '{}')); } catch (e) { /* the first week */ }
+  const rows = (wk, min, n) => S.best.all(wk, min, n).map(r => ({ uid: r.uid, n: r.name, p: Math.round(JSON.parse(r.data).wp) }));
+  let LD = null, LDt = 0; const lead = w => { if (!LD || now() - LDt > 30e3 || now() < LDt || LD.w !== w) { LD = { w, l: rows(w, 1, 5).map(q => ({ n: q.n, p: q.p })) }; LDt = now(); } return LD.l; };   // (read twice a minute at most)
+  function week() {
+    const w = weekOf(now()); if (W.wk === w) return; const was = W.uid, b = W.wk ? rows(w - 1, TCH.starMin, 1)[0] : null;   // (a week in which nobody taught enough has no star)
+    Object.assign(W, { wk: w, uid: b ? b.uid : 0, n: b ? b.n : '', pts: b ? b.p : 0 }); S.wput.run(JSON.stringify(W)); if (ctx.badge) for (const u of new Set([was, W.uid])) if (u) ctx.badge(u); if (!b) return;
+    log('teacher of the week', b.n, b.p); const C = ctx.online.get(b.uid); if (C && C.user) { ctx.give(C, TCH.star, 'teacher of the week'); ctx.send(C, { t: 'tchstar', x: TCH.star }); } else if (ctx.credit) ctx.credit(b.uid, TCH.star, 'teacher of the week', 'You are the Teacher of the Week!');
+  }
+
+  function me(C) {
+    week(); const uid = C.user.id, d = recOf(uid), t = T(now()), w = weekOf(now());
+    ctx.send(C, { t: 'tchme', m: { on: d.on, c: d.c, s: d.s, l: d.l, v: d.on && d.l >= TCH.season ? 1 : 0, n: d.day === t ? d.n : 0, earned: d.earned, all: d.all, open, kids: d.m ? kidsOf(d) : [], f: d.m ? d.m.map(x => moodOf(x, d.c)) : [], cert: ctx.certs ? ctx.certs(uid).length : 0,
+      wp: d.wk === w ? Math.round(d.wp) : 0, star: W.uid ? { n: W.n, p: W.pts, me: W.uid === uid ? 1 : 0 } : null, lead: lead(w) } });
+  }
+
+  // ---- a lesson lives in memory while it is given
+  const live = new Map();
+  function make(d) {
+    const ab = shuffle(each(i => i)).slice(0, 2 + Math.floor(rnd() * 2)), here = each(i => i).filter(i => !ab.includes(i)), roll = shuffle([...ab.slice(0, 2), ...shuffle(here).slice(0, TCH.roll - 2)]);
+    // everybody gets a turn to need the teacher, before anybody has a second one
+    const who = []; while (who.length < TCH.needs) { if (!d.turn.length) d.turn = shuffle(each(i => i)); const i = d.turn.findIndex(k => here.includes(k) && !who.includes(k)); if (i < 0) { d.turn.push(...shuffle(here.filter(k => !who.includes(k)))); continue; } who.push(d.turn.splice(i, 1)[0]); }
+    const kinds = shuffle(NK), ttl = TCH.ttl - TCH.ttlDown * d.c, Q = questions(Math.min(d.c, BANK.length - 1), TCH.ask + TCH.books, rnd);
+    return { c: d.c, t0: now(), t1: 0, ab, roll, ro: [], qs: Q.slice(0, TCH.ask), qa: [], ttl, need: who.map((k, i) => { const K = kinds[i % kinds.length], o = shuffle([0, 1, 2]); return { k, K, o, at: TCH.first + i * TCH.every, r: -1 }; }),
+      bk: Q.slice(TCH.ask).map((q, i) => { const good = rnd() < .5; return { k: here[(i * 5 + d.l) % here.length], q: q.q, a: good ? q.o[q.a] : q.o[(q.a + 1 + Math.floor(rnd() * 2)) % 3], good }; }), ba: [] };
+  }
+  const pub = (L, d) => ({ t: 'tchgo', c: L.c, no: d.l + 1, ab: L.ab, roll: L.roll, q: L.qs.map(q => ({ q: q.q, o: q.o })), need: L.need.map(n => ({ k: n.k, K: n.K, x: CARE[n.K][0], o: n.o.map(i => CARE[n.K][1 + i]), at: n.at })), ttl: L.ttl, gap: TCH.gap, teach: TCH.teach, bk: L.bk.map(b => ({ k: b.k, q: b.q, a: b.a })) });
+  // what the children take home from this lesson; `cut`: the teacher walked out, so only the bad things stay
+  function feelings(L, d, cut) {
+    const F = TCH.feel, t = now(), add = (k, v, w) => { if (cut && v > 0) return; d.m[k] = clamp(d.m[k] + v); if (v < 0 && w) d.w[k] = w; }, all = (v, w) => { for (let k = 0; k < TCH.pupils; k++) if (!L.ab.includes(k)) add(k, v, w); };
+    L.ro.forEach((ok, i) => { if (!ok && !L.ab.includes(L.roll[i])) add(L.roll[i], F.roll, 'roll'); });
+    for (let i = 0; i < L.qs.length; i++) if (L.qa[i] === 1) all(F.right); else if (L.qa[i] === 0) all(F.wrong, 'wrong'); else if (!cut) all(F.wrong, 'wrong');
+    for (const n of L.need) if (n.r >= 0) add(n.k, [F.good, F.ok, F.bad][n.r], n.r === 2 ? 'bad' : ''); else if (L.t1 && (!cut || t > L.t1 + n.at + L.ttl)) add(n.k, F.ign, 'ign');
+    L.bk.forEach((b, i) => { if (L.ba[i] === 1) add(b.k, F.book); else if (L.ba[i] === 0 || !cut) add(b.k, F.badBook, 'book'); });
+    if (cut && L.t1) all(F.left, 'left');
+  }
+  function drop(uid) { const L = live.get(uid); if (!L) return; live.delete(uid); const d = recOf(uid); if (d.m && d.c === L.c) { feelings(L, d, true); save(uid, d); } }
+  const scoreOf = L => { const k = (l, n) => l.filter(x => x === 1 || x === true).length / n; return Math.round(100 * (.1 * k(L.ro, L.roll.length) + .4 * k(L.qa, L.qs.length) + .4 * L.need.reduce((s, n) => s + (n.r === 0 ? 1 : n.r === 1 ? .4 : 0), 0) / L.need.length + .1 * k(L.ba, L.bk.length))); };
+
+  function handle(C, m) {
+    const uid = C.user.id, t = now(), d = recOf(uid), L = live.get(uid), i = Number.isInteger(m.i) ? m.i : -1, v = m.v, r = o => ctx.send(C, { t: 'tchr', ...o });
+    switch (m.a) {
+      case 'info': return me(C);
+      case 'join': {
+        if (d.on) return me(C); const b = ctx.busy && ctx.busy(uid); if (b) return err(C, b);
+        const back = !!d.m; if (!back) newClass(d); Object.assign(d, { on: 1, last: d.day === T(t) ? d.day : '' }); save(uid, d); log('teacher join', C.user.name, d.c);   // (days away from the career are not missed days)
+        ctx.ok(C, 'tch', back ? `Welcome back, teacher. Your class is ${TCH.classes[d.c][0]}.` : 'Welcome, teacher! Your first class is Nursery. Go to any school to meet your pupils.'); if (ctx.badge) ctx.badge(uid); return me(C); }
+      case 'quit': { if (!d.on) return; drop(uid); const e = recOf(uid); e.on = 0; save(uid, e); log('teacher quit', C.user.name); if (ctx.badge) ctx.badge(uid); return me(C); }
+      case 'start': {
+        if (!d.on) return err(C, 'Become a teacher first: My Job on your phone.'); { const b = ctx.busy && ctx.busy(uid); if (b) return err(C, b); } if (ctx.at && !ctx.at(C)) return err(C, 'Go to your class to teach.');
+        if (d.l >= TCH.season) return err(C, 'The season is finished. It is time for the vote.'); if (d.day === T(t) && d.n >= TCH.perDay) return err(C, 'You have taught your two lessons today. Come back tomorrow.');
+        if (L) drop(uid); const e = recOf(uid), day = T(t); let gone = 0;
+        if (e.day !== day) { gone = Math.min(TCH.feel.awayMax, missed(e.last, day)); if (gone) for (let k = 0; k < TCH.pupils; k++) { e.m[k] = clamp(e.m[k] + gone * TCH.feel.away); e.w[k] = e.w[k] || 'away'; } e.last = day; }   // (they ask for you once, not at every lesson you start)
+        const N = make(e); live.set(uid, N); save(uid, e); return ctx.send(C, { ...pub(N, e), gone }); }
+      case 'roll': {   // is the child here? true or false
+        if (!L || L.t1 || i !== L.ro.length || i >= L.roll.length || typeof v !== 'boolean') return; const ok = v === !L.ab.includes(L.roll[i]); L.ro.push(ok); if (L.ro.length === L.roll.length) L.t1 = t; return r({ w: 'roll', i, ok: ok ? 1 : 0, go: L.t1 ? 1 : 0 }); }
+      case 'q': {
+        if (!L || !L.t1 || i !== L.qa.length || i >= L.qs.length || ![0, 1, 2].includes(v) || t < L.t1 + i * TCH.gap - TCH.slack || t > L.t1 + TCH.teach + TCH.slack) return; const ok = v === L.qs[i].a ? 1 : 0; L.qa.push(ok); return r({ w: 'q', i, ok, a: L.qs[i].a }); }
+      case 'need': {
+        const n = L && L.need[i]; if (!n || !L.t1 || n.r >= 0 || ![0, 1, 2].includes(v)) return; const u = t - L.t1 - n.at; if (u < -TCH.slack || u > L.ttl + TCH.slack) return r({ w: 'need', i, ok: -1 }); n.r = n.o[v]; return r({ w: 'need', i, ok: n.r }); }
+      case 'book': {
+        if (!L || !L.t1 || t < L.t1 + TCH.teach - TCH.slack || i !== L.ba.length || i >= L.bk.length || typeof v !== 'boolean') return; const ok = v === L.bk[i].good ? 1 : 0; L.ba.push(ok); return r({ w: 'book', i, ok }); }
+      case 'stop': { if (!L) return; drop(uid); return me(C); }
+      case 'end': {
+        if (!L) return err(C, 'You have no lesson running.'); if (!L.t1 || t < L.t1 + TCH.teach - TCH.slack) return;
+        if (ctx.at && !ctx.at(C) || t - L.t0 > TCH.old) { drop(uid); err(C, 'You were not in the class. That lesson is not paid.'); return me(C); }
+        live.delete(uid); const day = T(t); if (d.day !== day) { d.day = day; d.n = 0; } if (d.n >= TCH.perDay || d.l >= TCH.season) return me(C);
+        if (L.qa.length < TCH.minAsk) { feelings(L, d, true); save(uid, d); err(C, 'You did not teach. Nothing is paid, and the children noticed.'); return me(C); }
+        const was = [...d.m], score = scoreOf(L), pay = Math.round(TCH.classes[d.c][1] / TCH.perDay), w = weekOf(t); week(); feelings(L, d, false); d.n++; d.l++; d.all++; d.last = day; d.earned += pay;
+        if (d.wk !== w) Object.assign(d, { wk: w, wp: 0, wl: 0 }); d.wp += score; d.wl++; d.wt = t; save(uid, d); ctx.give(C, pay, 'teacher salary'); log('teacher lesson', C.user.name, d.c, d.l, score, pay);
+        ctx.send(C, { t: 'tchpaid', pay, n: d.n, l: d.l, score, up: d.m.filter((x, k) => x - was[k] >= 1).length, down: d.m.filter((x, k) => x - was[k] <= -1).length, q: L.qa.filter(x => x === 1).length, care: L.need.filter(n => n.r === 0).length, v: d.l >= TCH.season ? 1 : 0 });
+        if (ctx.worked) ctx.worked(C); return me(C); }
+      case 'vote': {   // the season is over: the hands go up
+        if (!d.on || d.l < TCH.season) return err(C, `The pupils vote after ${TCH.season} lessons.`); if (ctx.at && !ctx.at(C)) return err(C, 'Go to your class to see the vote.');
+        const kids = kidsOf(d), y = d.m.map(x => x > 0 ? 1 : 0), yes = y.reduce((a, b) => a + b, 0), pass = yes >= TCH.yes, c0 = d.c, next = c0 + 1, cert = pass && next === TCH.uni && ctx.certs && !ctx.certs(uid).length, last = pass && (c0 === TOP || next >= open);
+        const why = y.map((q, k) => q ? '' : WHY[d.w[k]] || WHY['']);
+        if (pass && !cert && !last) { d.c = next; d.s = 1; newClass(d); } else if (pass) { d.s++; newClass(d); } else { d.s++; d.l = 0; d.turn = []; d.m = d.m.map(x => clamp(x / 2)); d.w = each(() => ''); }   // (the same children: half of what they felt stays)
+        save(uid, d); log('teacher vote', C.user.name, c0, yes, pass ? 'up' : 'again'); ctx.send(C, { t: 'tchvote', c: c0, kids, y, why, yes, pass: pass ? 1 : 0, to: d.c, cert: cert ? 1 : 0, last: last ? 1 : 0 }); if (d.c !== c0 && ctx.badge) ctx.badge(uid); return me(C); }
+    }
+  }
+  return { handle, hello: me, bye: C => { if (C.user) drop(C.user.id); }, tick: week, recOf, on: uid => !!recOf(uid).on, classOf: uid => { const d = recOf(uid); return d.on ? d.c : -1; }, star: uid => W.uid === uid && !!uid };
+}
