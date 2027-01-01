@@ -60,7 +60,7 @@ test('a phone that loses the line for a moment keeps its class and its lesson; a
   S.adv(40e3); S.N.handle(n, { a: 'end', ok: g.s + g.drops + g.dk.length + 1 }); assert.ok(S.last(n, 'nnypaid').pay > 0); assert.equal(S.last(n, 'nnyme').m.w, 0); const c = n.cash;
   S.N.handle(n, { a: 'start' }); S.N.bye(n); S.adv(NANNY.back + 1000); S.N.hello(n); assert.equal(S.last(n, 'nnyme').m.w, 0); S.N.handle(n, { a: 'end', ok: 9 }); assert.match(S.last(n, 'err').m, /no class/); assert.equal(n.cash, c);
   const a = S.mk('Ada'); S.T.handle(a, { a: 'join' }); S.T.handle(a, { a: 'start' }); S.T.bye(a); S.adv(15e3); S.T.hello(a); assert.equal(S.last(a, 'tchme').m.w, 1); const L = S.last(a, 'tchgo'); L.roll.forEach((k, i) => S.T.handle(a, { a: 'roll', i, v: !L.ab.includes(k) })); for (let i = 0; i < 5; i++) { S.T.handle(a, { a: 'q', i, v: 0 }); S.adv(TCH.gap); } S.adv(20e3); S.T.handle(a, { a: 'end' }); assert.ok(S.last(a, 'tchpaid').pay > 0);
-  const b = S.mk('Bayo'); S.T.handle(b, { a: 'join' }); S.T.handle(b, { a: 'start' }); S.T.bye(b); S.adv(TCH.back + 1000); S.T.classes(); S.T.hello(b); assert.equal(S.last(b, 'tchme').m.w, 0);
+  const b = S.mk('Bayo'); S.T.handle(b, { a: 'join' }); S.T.handle(b, { a: 'start' }); S.T.bye(b); S.adv(TCH.hold + 1000); S.T.classes(); S.T.hello(b); assert.equal(S.last(b, 'tchme').m.w, 0);
   // an old line that closes after the new one is open changes nothing
   const d = S.mk('Dayo'); S.N.handle(d, { a: 'join' }); S.N.handle(d, { a: 'start' }); S.N.bye({ ...d }); S.adv(NANNY.back + 5000); S.N.hello(d); assert.equal(S.last(d, 'nnyme').m.w, 1);
 });
