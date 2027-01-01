@@ -105,7 +105,10 @@ const CSS = `
 .cb-hero.wk{background:linear-gradient(140deg,#5b21b6,#2e1065)}
 .sk-row{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:0 3.4cqw 3cqw}.sk-row .fm-btn{text-align:center;padding:2.2cqw}
 .iph-li .rk-tag{flex:none;font-size:3cqw;font-weight:700;color:#5b21b6;white-space:nowrap}
-.cb-hero.wk.bj{background:linear-gradient(140deg,#14508f,#0a2c55)}.bjv .rk-tag{font-size:max(13px,3.7cqw);color:#0f7a46}.bjv .iph-li.mine{background:rgba(20,80,143,.12)}
+.bc-box{margin:0 0 3cqw}.bc-drop{display:block;width:100%;box-sizing:border-box;text-align:center;padding:5cqw 3cqw;border-radius:4cqw;border:.6cqw dashed #14508f;background:#eaf2fb;color:#14305a!important}.bc-drop i{display:block;font-style:normal;font-size:8cqw}.bc-drop b{display:block;font-size:max(14px,4.4cqw);margin:1cqw 0 .6cqw}.bc-drop small{font-size:max(11.5px,3.3cqw);opacity:.8}.bc-drop.no{border-color:#9aa4b2;background:#eef0f3;color:#4a5361!important}
+.bc-f{display:flex;align-items:center;gap:3cqw;width:100%;box-sizing:border-box;text-align:left;padding:2.6cqw;margin:0 0 2cqw;border-radius:4cqw;background:#fff;color:#1b1f24!important;box-shadow:0 1px 4px rgba(0,0,0,.12)}.bc-f.ok{background:#e9f7ee}.bc-ok{font-size:6cqw}
+.bc-p{flex:none;width:27cqw;box-sizing:border-box;padding:1.6cqw 1cqw;text-align:center;background:#fbf5e6;border:1cqw solid #12284c;outline:.3cqw solid #c79a2e;outline-offset:-1.5cqw;color:#12284c}.bc-p i{display:block;font-style:normal;font-size:4.4cqw;line-height:1.1}.bc-p b{display:block;font-size:2.8cqw;line-height:1.1;color:#8c1d1d;margin:.4cqw 0}.bc-p small{display:block;font-size:2.1cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-t{flex:1;min-width:0}.bc-t b{display:block;font-size:max(12.5px,3.7cqw);line-height:1.2;overflow-wrap:anywhere}.bc-t small{display:block;font-size:max(11px,3.1cqw);opacity:.7;margin-top:.6cqw}.bc-bar{height:1.8cqw;border-radius:1cqw;background:#d6dde6;margin-top:1.6cqw;overflow:hidden}.bc-bar i{display:block;height:100%;background:#14508f;animation:bcup 1.4s ease-out both}@keyframes bcup{from{width:0}to{width:100%}}
 .iph-app.light .iph-li small.wrap,.iph-li small.wrap{white-space:normal}
 /* gist (social) */
 .gx-post{background:rgba(255,255,255,.05);border-radius:4cqw;padding:3.4cqw;margin:0 0 3.4cqw}
@@ -646,7 +649,7 @@ export function createPhone(api) {
     R.rkP = p || ''; const d = api.ranks(R.rkP), b = p ? frameApp(d.title, { light: true, back: ['Ranks', () => { R.sack = null; openApp('ranks'); }] }) : frameApp('Work Ranks', { light: true }); R.view.querySelector('h1').style.color = '#5b21b6'; rowsOf(d, b); }
   function bankjobApp(p) {   // Bank Job: your desk, the 20 banks, every post and its pay (src/bankjob.js makes the words)
     R.bjP = p || ''; if (api.bankjobAsk && Date.now() - (R.bjT || 0) > 5e3) { R.bjT = Date.now(); api.bankjobAsk(); }
-    const d = api.bankjob(R.bjP), b = p ? frameApp(d.title, { light: true, back: ['Bank Job', () => openApp('bankjob')] }) : frameApp(d.title, { light: true }); R.view.querySelector('h1').style.color = '#14508f'; rowsOf(d, b); const H = b.querySelector('.cb-hero'); if (H) H.classList.add('bj'); b.classList.add('bjv'); }
+    (R.bjV = R.bjV || api.bankjob({ h, btn, R, toast: phToast, open: q => openApp('bankjob', q), app: (k, q) => openApp(k, q) }))(R.bjP, (t, sub) => frameApp(t, sub ? { light: true, back: ['Bank Job', () => openApp('bankjob')] } : { light: true })); }
   function megaApp(k) {   // Big Business: the huge companies (src/mega.js makes the words)
     R.mgK = k || ''; const d = api.mega(R.mgK), b = k ? frameApp(d.title, { light: true, back: ['Companies', () => openApp('mega')] }) : frameApp(d.title, { light: true }); R.view.querySelector('h1').style.color = '#8a5a00'; rowsOf(d, b); }
   function rowsOf(d, b) {
@@ -695,6 +698,7 @@ export function createPhone(api) {
     const gl = h('div', 'iph-list'), gr = h('div', 'iph-li'), gt = h('div', 'tx'); gt.append(h('b', null, m.gov ? `Governor ${m.gov}` : 'The seat is empty'), h('small', null, m.gov ? (m.isGov ? 'That is you. The letters come to your desk.' : 'Reads every application') : 'The Board reads the letters until a Deputy Governor takes the seat')); gr.append(gt); gl.append(gr); b.append(gl);
     if (m.on) {
       b.append(h('div', 'iph-note', m.today ? '✅ You have worked all your shifts today. Come back tomorrow.' : m.working ? '⏳ Your shift is running at your desk.' : (m.isGov ? '🏢 Go to the Central Bank and take the lift to your office, 20th floor. Today: ' : `🏢 Go to the Central Bank, take the lift to the ${m.k ? api.cbBlocks[m.b][1] : 8}th floor and follow the red arrows to desk ${m.k || ''}. Today: `) + (m.n || 0) + ' of ' + (m.per || 1) + ' shifts done.' + (m.cut ? ' You missed work: your pay is cut ' + Math.round(m.cut * 100) + '% today.' : '')));
+      if (m.hold) { b.append(h('div', 'iph-note', `⚠️ Your pay is cut ${Math.round(m.hold * 100)}%: there is no school certificate in your file. Upload it to get your complete pay.`)); const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Upload certificate'], () => openApp('bankjob', 'cert'))); b.append(r); }
       if (api.dressLine && api.dressLine()) b.append(h('div', 'iph-note', api.dressLine()));
     } else {
       const job = (m.apps || []).find(a => a.k === 'job');
@@ -702,6 +706,7 @@ export function createPhone(api) {
       else {
         if (job && job.st === 'no') { b.append(h('div', 'iph-h', 'Last application')); const L = h('div', 'iph-list'), r = h('div', 'iph-li'), tx = h('div', 'tx'); tx.append(h('b', null, `Rejected by ${job.by === 'The Board' ? 'the Board' : 'Governor ' + job.by}`), h('small', null, ago2(job.rt || job.t))); r.append(tx, h('span', 'cb-st no', 'NO')); L.append(r); b.append(L); if (job.msg) b.append(h('div', 'cb-letter', `“${job.msg}”`)); }
         if (m.may === 0) { b.append(h('div', 'iph-h', 'Bankers only'), h('div', 'iph-note', 'Start in a normal bank. Climb the 15 posts to Branch Manager and work 100 shifts. Then you can write your letter here and start as Clerk.')); const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Open Bank Job'], () => openApp('bankjob'))); b.append(r); }
+        else if (m.paper === 0) { b.append(h('div', 'iph-h', 'Certificate first'), h('div', 'iph-note', 'The Central Bank reads your letter only when your school certificate is in your file. Finish school, then upload it in Bank Job.')); const r = h('div', 'cb-row'); r.append(btn('fm-btn cb', ['Upload certificate'], () => openApp('bankjob', 'cert'))); b.append(r); }
         else {
         b.append(h('div', 'iph-h', 'Apply: why do you want to work with us?'));
         const ta = h('textarea', 'cb-ta'); ta.maxLength = m.letter[1]; ta.placeholder = 'Dear Governor,\n\nTell us who you are, what you can do, and why you want to work at the Central Bank of Nigeria…'; ta.value = R.cbnDraft.letter;

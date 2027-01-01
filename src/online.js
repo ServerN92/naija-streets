@@ -80,7 +80,7 @@ export function createOnline(api) {
       case 'pk': case 'pkme': case 'pkd': case 'pkt': case 'pkf': api.park && api.park(m); break;
       case 'hurt': case 'hitok': case 'pko': case 'pkowin': case 'pvno': api.pvp && api.pvp(m); break;
       case 'lawme': case 'wanted': case 'lawcuff': case 'lawhands': case 'arrested': case 'arrestok': case 'settleask': case 'settled': api.law && api.law(m); break;
-      case 'bkrme': case 'bkrshift': case 'bkrpaid': case 'bkrboss': case 'bkrfind': case 'bkrinv': case 'bkrbonus': api.bkr && api.bkr(m); break;
+      case 'bkrme': case 'bkrshift': case 'bkrpaid': case 'bkrcert': case 'bkrboss': case 'bkrfind': case 'bkrinv': case 'bkrbonus': api.bkr && api.bkr(m); break;
       case 'cbnme': case 'cbnshift': case 'cbnpaid': case 'cbnblk': api.cbn && api.cbn(m); break;
       case 'romme': case 'romask': case 'romok': case 'rompart': case 'romno': case 'romend': case 'kissfx': api.rom && api.rom(m); break;
       case 'polme': api.pol && api.pol(m); break;

@@ -13,68 +13,68 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=b238debd26';
-import * as C2 from './char2.js?v=b238debd26';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=b238debd26';
-import { createPhone } from './phone.js?v=b238debd26';
-import { createGuide } from './guide.js?v=b238debd26'; import * as PIN from './pins.js?v=b238debd26'; import { createWayLine, createTurnChip } from './wayline.js?v=b238debd26'; import { taxiLight } from './taxilight.js?v=b238debd26';
+import * as CLOCK from './clock.js?v=d3ab673092';
+import * as C2 from './char2.js?v=d3ab673092';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose } from './skater.js?v=d3ab673092';
+import { createPhone } from './phone.js?v=d3ab673092';
+import { createGuide } from './guide.js?v=d3ab673092'; import * as PIN from './pins.js?v=d3ab673092'; import { createWayLine, createTurnChip } from './wayline.js?v=d3ab673092'; import { taxiLight } from './taxilight.js?v=d3ab673092';
 import { createSound } from './sound.js?v=0000000000';
-import { createFootball } from './football.js?v=b238debd26';
-import { createHair } from './hair.js?v=b238debd26';
-import { createFaces } from './face.js?v=b238debd26';
-import { createHome } from './home.js?v=b238debd26';
-import * as INTERIOR from './interior.js?v=b238debd26';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=b238debd26';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=b238debd26';
-import { STAND, createDealer } from './dealer.js?v=b238debd26';
-import { createMega } from './mega.js?v=b238debd26';
-import { createFans } from './fans.js?v=b238debd26';
-import { createGrad, drawCap } from './grad.js?v=b238debd26';
-import { createTidy } from './tidy.js?v=b238debd26'; import { createPets, petClean } from './pets.js?v=b238debd26'; import { createPetBody } from './petbody.js?v=b238debd26'; import * as PETWR from './petwear.js?v=b238debd26'; import { createServicesApp } from './services.js?v=b238debd26'; import { createCraftApp } from './craft.js?v=b238debd26';
-import * as BKX from './bankjob.js?v=b238debd26'; import * as BKY from './bankyard.js?v=b238debd26'; import * as DCODE from './dresscode.js?v=b238debd26'; import * as LIFTB from './liftui.js?v=b238debd26'; import * as RESTOX from './resto.js?v=b238debd26'; import { createRestoSale } from './restosale.js?v=b238debd26'; import { createChatRoom } from './chatroom.js?v=b238debd26'; import { createPeople } from './people.js?v=b238debd26'; import { createTalk } from './talk.js?v=b238debd26'; import { createLiveMap } from './livemap.js?v=b238debd26'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=b238debd26';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=b238debd26';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=b238debd26';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=b238debd26';
-import * as SHOEB from './shoes.js?v=b238debd26'; import * as NAILS from './nails.js?v=b238debd26'; import * as LOOKB from './looks.js?v=b238debd26'; import { createDress } from './dress.js?v=b238debd26';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=b238debd26';
-import { createTailor } from './tailor.js?v=b238debd26';
-import * as BATHX from './bath.js?v=b238debd26';
+import { createFootball } from './football.js?v=d3ab673092';
+import { createHair } from './hair.js?v=d3ab673092';
+import { createFaces } from './face.js?v=d3ab673092';
+import { createHome } from './home.js?v=d3ab673092';
+import * as INTERIOR from './interior.js?v=d3ab673092';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=d3ab673092';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=d3ab673092';
+import { STAND, createDealer } from './dealer.js?v=d3ab673092';
+import { createMega } from './mega.js?v=d3ab673092';
+import { createFans } from './fans.js?v=d3ab673092';
+import { createGrad, drawCap } from './grad.js?v=d3ab673092';
+import { createTidy } from './tidy.js?v=d3ab673092'; import { createPets, petClean } from './pets.js?v=d3ab673092'; import { createPetBody } from './petbody.js?v=d3ab673092'; import * as PETWR from './petwear.js?v=d3ab673092'; import { createServicesApp } from './services.js?v=d3ab673092'; import { createCraftApp } from './craft.js?v=d3ab673092';
+import * as BKX from './bankjob.js?v=d3ab673092'; import * as BKY from './bankyard.js?v=d3ab673092'; import * as DCODE from './dresscode.js?v=d3ab673092'; import * as LIFTB from './liftui.js?v=d3ab673092'; import * as RESTOX from './resto.js?v=d3ab673092'; import { createRestoSale } from './restosale.js?v=d3ab673092'; import { createChatRoom } from './chatroom.js?v=d3ab673092'; import { createPeople } from './people.js?v=d3ab673092'; import { createTalk } from './talk.js?v=d3ab673092'; import { createLiveMap } from './livemap.js?v=d3ab673092'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=d3ab673092';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=d3ab673092';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=d3ab673092';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=d3ab673092';
+import * as SHOEB from './shoes.js?v=d3ab673092'; import * as NAILS from './nails.js?v=d3ab673092'; import * as LOOKB from './looks.js?v=d3ab673092'; import { createDress } from './dress.js?v=d3ab673092';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=d3ab673092';
+import { createTailor } from './tailor.js?v=d3ab673092';
+import * as BATHX from './bath.js?v=d3ab673092';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=b238debd26';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=b238debd26';
-import { createWorkRooms } from './work.js?v=b238debd26';
-import { createHomeRooms } from './homes.js?v=b238debd26';
-import { createLounge, LOUNGE } from './lounge.js?v=b238debd26';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=b238debd26';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=b238debd26';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=b238debd26';
-import { createDance } from './dance.js?v=b238debd26';
-import { createSecret } from './secret.js?v=b238debd26';
-import { createSeller } from './seller.js?v=b238debd26';
-import { createBag } from './bag.js?v=b238debd26';
-import { createSkate } from './skatesport.js?v=b238debd26';
-import { createFarm } from './farm.js?v=b238debd26';
-import { createCrops } from './farmcrops.js?v=b238debd26'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=b238debd26'; import { createFarmBody } from './farmbody.js?v=b238debd26';
-import { createAnimals } from './animals.js?v=b238debd26';
-import { createNature } from './nature.js?v=b238debd26';
-import { createBusiness } from './business.js?v=b238debd26';
-import { createOnline } from './online.js?v=b238debd26';
-import { createPolice } from './police.js?v=b238debd26';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=b238debd26';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=b238debd26';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=b238debd26';
-import { createHomeLife } from './homelife.js?v=b238debd26';
-import { createShisha } from './shisha.js?v=b238debd26';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=d3ab673092';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=d3ab673092';
+import { createWorkRooms } from './work.js?v=d3ab673092';
+import { createHomeRooms } from './homes.js?v=d3ab673092';
+import { createLounge, LOUNGE } from './lounge.js?v=d3ab673092';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=d3ab673092';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=d3ab673092';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=d3ab673092';
+import { createDance } from './dance.js?v=d3ab673092';
+import { createSecret } from './secret.js?v=d3ab673092';
+import { createSeller } from './seller.js?v=d3ab673092';
+import { createBag } from './bag.js?v=d3ab673092';
+import { createSkate } from './skatesport.js?v=d3ab673092';
+import { createFarm } from './farm.js?v=d3ab673092';
+import { createCrops } from './farmcrops.js?v=d3ab673092'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=d3ab673092'; import { createFarmBody } from './farmbody.js?v=d3ab673092';
+import { createAnimals } from './animals.js?v=d3ab673092';
+import { createNature } from './nature.js?v=d3ab673092';
+import { createBusiness } from './business.js?v=d3ab673092';
+import { createOnline } from './online.js?v=d3ab673092';
+import { createPolice } from './police.js?v=d3ab673092';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=d3ab673092';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=d3ab673092';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=d3ab673092';
+import { createHomeLife } from './homelife.js?v=d3ab673092';
+import { createShisha } from './shisha.js?v=d3ab673092';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=b238debd26';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=b238debd26';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=b238debd26';   // the twenty places a new player can start from
-const BUILD='b238debd26';
-import { createWetBridge } from './wet.js?v=b238debd26';
-import { createSpeedFx } from './speedfx.js?v=b238debd26';
-import { createJets } from './jets.js?v=b238debd26';
+import * as SUITEX from './suiteshop.js?v=d3ab673092';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=d3ab673092';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=d3ab673092';   // the twenty places a new player can start from
+const BUILD='d3ab673092';
+import { createWetBridge } from './wet.js?v=d3ab673092';
+import { createSpeedFx } from './speedfx.js?v=d3ab673092';
+import { createJets } from './jets.js?v=d3ab673092';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -125,7 +125,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=b238debd26',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=d3ab673092',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -8418,7 +8418,7 @@ PH=createPhone({ started:()=>started, clock:()=>CLOCK.fmtHour(ENV.hour), hour:()
   pose:()=>({x:player.x,y:player.y||0,z:player.z,yaw:player.yaw,cy:camState.yaw,cp:camState.pitch}),
   setDest:pl=>{ mapView.setDest(pl.x,pl.z,pl); if(!PHONE.open) toast(`Your map don show the way to ${pl.name}.`,2.6); },
   denPlace:()=>DEN&&DEN.ok?{name:'Oga Shege corner',x:DEN.x,z:DEN.z}:null, reopen:()=>openPhone(),
-  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), bankjob:p=>BKJ.J.app(p), bankjobAsk:()=>bkrSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
+  cbBlocks:BKX.CB.blocks, dressLine:()=>{ const d=dressInfo(); return d?`👔 Dress code: your position needs smartness ${d.need} (${d.stars}). You wear ${d.name}: ${d.n}. ${d.ok?'You look correct.':'Security will send you to change.'}`:''; }, cbn:()=>({signed:!!(ON&&ON.signedIn)||!!CBNO.fake,me:CBNO.me}), bankjob:T=>BKJ.J.view(T), bankjobAsk:()=>bkrSend({a:'info'}), cbnSend:o=>{ if(ON&&ON.signedIn) ON.send({t:'cbn',...o}); }, openSignIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } },
   online:()=>!!(ON&&ON.signedIn), bankSend:o=>!!(ON&&ON.send({t:'bk',...o})), openOnline:()=>{ closePhone(); if(ON) ON.openPanel(); }, chats:()=>PPL?PPL.chats():[], chat:(v,n)=>{ closePhone(); if(PPL) PPL.show(v,n); } });
 // the guide: what is happening now, so it knows when a first-time tip is due
@@ -12770,7 +12770,7 @@ function cbnOn(m){
   if(m.t==='cbnme'){ CBNO.me=m.m; cbDesks(); if(mode==='interior'&&ROOM.name==='int_cbn_hall') cbHallLine(); if(PH) PH.event('cbn'); return; }
   if(m.t==='cbnblk'){ CBK.crew[m.b]=m.l; if(CBNO.me&&CBNO.me.b===m.b) CBNO.me.crew=m.l; cbDesks(); return; }
   if(m.t==='cbnshift'){ const s=CBNO.me&&CBNO.me.isGov?ROOM&&ROOM.name==='int_cbn_gov'&&ROOM.marks.gov:isCbB()&&CBK.desk; if(!s) return ON.send({t:'cbn',a:'end'}); cbWorkStart(m.ms,{s,msg:`You sit down at your desk. This shift is ${Math.round(m.ms/60000)} minutes. Walk off and you lose it.`}); return; }
-  if(m.t==='cbnpaid'){ credAdd('work',40,false,'shift at the Central Bank'); CBW.next=m.n&&m.n<(CBNO.me&&CBNO.me.per||4)?[m.n+1,CBNO.me&&CBNO.me.per||4]:0; toast(`🏦 Shift done. CBN salary ${naira(m.pay)} paid.${m.cut?` Cut ${Math.round(m.cut*100)}%: you missed work.`:''}`,4.2); if(m.up){ bigMsg('PROMOTED 🎉','ok','CBN '+m.up); if(PH) PH.event('sms',{id:'cbn',n:'Central Bank',c:'#0b5d3b',e:'🏛️',x:`Congratulations! You are now ${m.up} at the Central Bank. Your pay goes up from the next shift.`}); } if(PH) PH.event('cbn'); return; }
+  if(m.t==='cbnpaid'){ credAdd('work',40,false,'shift at the Central Bank'); CBW.next=m.n&&m.n<(CBNO.me&&CBNO.me.per||4)?[m.n+1,CBNO.me&&CBNO.me.per||4]:0; toast(`🏦 Shift done. CBN salary ${naira(m.pay)} paid.${m.cut?` Cut ${Math.round(m.cut*100)}%: you missed work.`:''}${m.hold?` Cut ${Math.round(m.hold*100)}%: no certificate.`:''}`,4.2); if(m.up){ bigMsg('PROMOTED 🎉','ok','CBN '+m.up); if(PH) PH.event('sms',{id:'cbn',n:'Central Bank',c:'#0b5d3b',e:'🏛️',x:`Congratulations! You are now ${m.up} at the Central Bank. Your pay goes up from the next shift.`}); } if(PH) PH.event('cbn'); return; }
   if(m.t==='err'||m.t==='ok'){ toast(m.m,3.4); if(m.t==='err'&&CBW.on) cbWorkStop(false,true); if(PH) PH.event('cbn'); } }
 function cbnShift(){ const me=CBNO.me;
   if(!(ON&&ON.signedIn)){ toast('This desk is for CBN staff. Sign in and apply on the CBN app on your phone.',3); return; }
@@ -12785,10 +12785,11 @@ const BKJ={J:null,at:null,R:null,desk:null,line:null}, isBk=R=>!!R&&/^int_bank(_
 const cbnPlace=()=>{ const p=PLACES.find(p=>p.name==='Central Bank of Nigeria')||{x:0,z:0}; return {x:p.x,z:p.z,name:'Central Bank of Nigeria'}; };
 BKJ.J=BKX.createBankJob({naira,dress:()=>dressInfo(),cbn:()=>CBNO.me,pos:()=>mode==='interior'&&OUTP.t?OUTP:mode==='drive'&&drive.v?drive.v:player,cbnPlace,signed:()=>!!(ON&&ON.signedIn),name:()=>ON?ON.myName:'',signIn:()=>{ closePhone(); if(ON) ON.openPanel(); },
   way:p=>{ closePhone(); if(mode==='interior'&&isBk(ROOM)&&BKJ.at&&p.name===BKJ.at.name) return toast('You are in your bank. Follow the arrows on the floor to your desk.',3); mapView.setDest(p.x,p.z,{name:p.name,x:p.x,z:p.z,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); },
-  join:b=>{ if(LIFE.job!=='banker'){ LIFE.job='banker'; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } BKJ.go=1; bkrSend({a:'join',b}); }, quit:()=>bkrSend({a:'quit'}), find:()=>bkrSend({a:'find'}), invite:n=>bkrSend({a:'invite',n})});
+  join:b=>{ if(LIFE.job!=='banker'){ LIFE.job='banker'; LIFE.tk=0; LIFE.tkn=0; lifeSave(true); } BKJ.go=1; bkrSend({a:'join',b}); }, quit:()=>bkrSend({a:'quit'}), find:()=>bkrSend({a:'find'}), cert:k=>bkrSend({a:'cert',k}), invite:n=>bkrSend({a:'invite',n})});
 const bkrIn=()=>!!(BKJ.J.me&&BKJ.J.me.on||CBNO.me&&CBNO.me.on), bkrSh=()=>CBNO.me&&CBNO.me.on?99:BKJ.J.me?BKJ.J.me.sh:0, bkrOpen=()=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('bankjob'); };
 function bkrOn(m){ const J=BKJ.J;
-  if(m.t==='bkrme'){ const was=J.me; J.me=m.m; if(m.m.out&&CBNO.me&&CBNO.me.may===0) ON.send({t:'cbn',a:'info'}); if(m.m.on&&NEWS) for(let b=0;b<20;b++) NEWS.on({x:'bkinv'+b}); if(PH){ PH.event('bankjob'); PH.event('hustle'); } if(BKJ.at) bankDesks(); if(!was) bkrOffer(); return; }
+  if(m.t==='bkrme'){ const was=J.me; J.me=m.m; if(m.m.out&&CBNO.me&&CBNO.me.may===0) ON.send({t:'cbn',a:'info'}); if(m.m.on&&NEWS) for(let b=0;b<20;b++) NEWS.on({x:'bkinv'+b}); if(PH){ PH.event('bankjob'); PH.event('hustle'); } if(BKJ.at) bankDesks(); if(!was) bkrOffer(); bkrPaper(was); return; }
+  if(m.t==='bkrcert'){ const n=(J.me&&(J.me.papers||[]).find(q=>q.id===m.k)||{n:''}).n; bigMsg('CERTIFICATE ACCEPTED 🎓','ok',m.up?`You are now ${m.up}`:'Complete pay from now on'); if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'🎓',x:`Your ${n} certificate is in your file. You get your complete pay from the next shift.${m.up?` You are promoted to ${m.up}!`:''}`}); return; }
   if(m.t==='bkrshift'){ if(!BKJ.desk||mode!=='interior'||!isBk(ROOM)) return bkrSend({a:'end'}); return cbWorkStart(m.ms,{bk:1,s:BKJ.desk,msg:`You sit down at your desk. This shift is ${Math.round(m.ms/60000)} minutes. Walk off and you lose it.`}); }
   if(m.t==='bkrfind'){ J.S.found=m.l; J.S.fT=Date.now(); if(PH) PH.event('bankjob'); return; }
   if(m.t==='bkrbonus'){ toast(`👏 ${m.n} came to work. ${naira(m.x)} bonus for the manager.`,4); if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'👏',x:`${m.n} came to work. Your bonus: ${naira(m.x)}. ${m.k} came today.`}); return; }
@@ -12796,12 +12797,18 @@ function bkrOn(m){ const J=BKJ.J;
   if(m.t==='bkrinv'){ const B=BKX.BRANCHES[m.b], id='bkinv'+m.b; if(PH) PH.event('sms',{id:'bankjob',n:'Bank Job',c:'#14508f',e:'💼',x:`${m.n} wants you to work in ${B.name}. Open Bank Job to say yes.`});
     if(NEWS&&!FILM.nosave) NEWS.offer(id,()=>({title:`💼 ${m.n} wants you in their bank`,text:`Work at ${B.name}. You start as ${BKX.POSTS[J.me?J.me.p:0][0]}: ${naira(BKX.POSTS[J.me?J.me.p:0][2])} for a full day, and you climb with every shift.`,small:LIFE.job&&LIFE.job!=='banker'?'You leave the work you have now.':'4 shifts a day at your own desk.',btns:[['Yes, I will work there',1,()=>{ J.S.go=m.b; BKJ.J.take(m.b); }],['No, thanks',0,()=>bkrSend({a:'no',b:m.b})]]})); return; }
   if(m.t==='bkrpaid'){ CBW.next=m.n<4?[m.n+1,4]:0; credAdd('work',10,false,'shift at the bank'); JOBEV('bank_shift');
-    toast(`🏦 Shift ${m.n} of 4 done. ${naira(m.pay)} paid.${m.cut?` Cut ${Math.round(m.cut*100)}%: you missed work.`:''}${m.n>=4?' Your day is finished. See you tomorrow.':''}`,4.4);
+    toast(`🏦 Shift ${m.n} of 4 done. ${naira(m.pay)} paid.${m.cut?` Cut ${Math.round(m.cut*100)}%: you missed work.`:''}${m.hold?` Cut ${Math.round(m.hold*100)}%: no certificate.`:''}${m.n>=4?' Your day is finished. See you tomorrow.':''}`,4.4);
     if(m.up){ bigMsg('PROMOTED 🎉','ok',m.up); if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'🏦',x:`Congratulations! You are now ${m.up}. Your new pay is ${naira(BKX.POSTS[m.p][2])} for a full day.`}); }
-    if(m.out&&PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'🏛️',x:'You are ready for the Central Bank. Open CBN Job on your phone and write your letter. You start there as Clerk: ₦30,000,000 a day.'}); return; }
+    if(m.out&&PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'🏛️',x:BKJ.J.me&&BKJ.J.me.papers&&!BKJ.J.me.ct?'You have the shifts for the Central Bank, but it takes nobody without a school certificate. Upload yours in Bank Job, then write your letter.':'You are ready for the Central Bank. Open CBN Job on your phone and write your letter. You start there as Clerk: ₦30,000,000 a day.'}); return; }
   if(m.t==='ok'&&BKJ.go){ BKJ.go=0; closePhone(); toast(m.m,5); if(J.mine()&&mode!=='interior') J.way(J.mine()); else setTimeout(()=>{ if(J.mine()&&mode!=='interior') J.way(J.mine()); },400); return; }
   if(m.t==='err'||m.t==='ok'){ BKJ.go=0; toast(m.m,3.6); if(m.t==='err'&&CBW.on&&CBW.bk) cbWorkStop(false,true); if(PH) PH.event('bankjob'); } }
 // players who came before the bankers hear about it once
+// the school certificate: a message when the pay starts to be cut, a card once a day while it is, and word when a certificate is ready to upload
+function bkrPaper(was){ const m=BKJ.J.me, L=m.papers||[], open=()=>{ openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('bankjob','cert'); }, sms=x=>{ if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'🎓',x}); }; if(!m.papers||FILM.nosave) return;
+  if(m.ct||!(m.on||m.hold)){ if(NEWS) NEWS.on({x:'bkpaper'}); return; } const p=Math.round(m.hold*100), got=L.length>0, neu=got&&was&&was.papers&&!was.papers.length, k='naija-bank-paper', day=new Date().toDateString()+(ON?ON.myName:'');
+  if(neu) sms('Your certificate is on your phone. Open Bank Job, tap Upload and pick it.'); if(!m.hold) return; let old=''; try{ old=localStorage.getItem(k)||''; }catch(e){} if(old===day&&!neu&&!(was&&!was.hold)) return; try{ localStorage.setItem(k,day); }catch(e){}
+  if(!neu) sms(`To get your complete salary you need a school certificate. Until you upload it, your pay is cut ${p}%.`);
+  if(NEWS) NEWS.offer('bkpaper',()=>{ const g=(BKJ.J.me.papers||[]).length>0; return {title:`🎓 Your salary is cut ${p}%`,text:g?'You have a school certificate, but it is not in your bank file. Upload it and get your complete pay.':'You work in the bank without a certificate. Go to school, get one and upload it in Bank Job. Then you get your complete pay.',small:g?'It takes one tap.':'Any course is good. The shortest takes 3 days.',btns:[[g?'Upload it':'Go to school',1,()=>{ if(g) return open(); openPhone(); if(PHONE.open&&PH&&PH.openTo) PH.openTo('school'); }],['Later',0,()=>{}]]}; }); }
 function bkrOffer(){ if(!LIFE.job||LIFE.job==='banker'||bkrIn()||BKJ.J.me.sh>0||!NEWS||FILM.nosave) return; const k='naija-banker-card'; try{ if(localStorage.getItem(k)) return; }catch(e){ return; }
   setTimeout(()=>{ if(!LIFE.job||LIFE.job==='banker'||bkrIn()) return; const done=()=>{ try{ localStorage.setItem(k,'1'); }catch(e){} };
     NEWS.offer('career',()=>({...BKJ.J.offer(),btns:[['See the banks',1,()=>{ done(); bkrOpen(); }],['Keep my work',0,()=>{ done(); toast('No problem. Bank Job is on your phone any time.',3); }]]})); },45e3); }
@@ -14407,7 +14414,7 @@ function schOn(m){
       if(m.kind==='work'){ credAdd('work',30,false,'graduate work'); toast(`💼 ${m.right} of ${m.of} right. ${naira(m.pay)} paid.${m.up?` PROMOTED: you are now a ${m.up}!`:''}`,4.6); return; }
       if(!m.ok){ toast(`${m.right} of ${m.of} right. You need two. Rest one minute and try the class again.`,4); return; }
       credAdd('school',m.done?150:25,false,m.done?'certificate':'class');
-      if(m.done){ if(PH) PH.event('sms',{id:'mama',n:'Mama',c:'#7a4b2a',e:'👩🏾',x:`My pikin don graduate! ${c.n}! I dey dance for here. God bless you. 🎓😭`}); schCert(m.k,true); }
+      if(m.done){ if(PH) PH.event('sms',{id:'mama',n:'Mama',c:'#7a4b2a',e:'👩🏾',x:`My pikin don graduate! ${c.n}! I dey dance for here. God bless you. 🎓😭`}); schCert(m.k,true); if(bkrIn()) bkrSend({a:'info'}); }
       else toast(`✅ Class passed. ${m.left} more to go. Come back tomorrow.`,4); },1500); return; } }
 // graduation day (src/grad.js): the certificate with your photo in cap and gown. first: just graduated (else: looking at it again)
 let GRAD=null; const GRW={cap:null};
