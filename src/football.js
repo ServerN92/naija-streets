@@ -215,12 +215,16 @@ export function createFootball(api) {
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; });
   let grainTex = null;
   function groundLook(m, K, stadium, S) { if (m.userData.fbLook) return; m.userData.fbLook = true; grainTex = grainTex || grain(); const old = m.onBeforeCompile, f = x => x.toFixed(3);
-    m.onBeforeCompile = (sh, r) => { if (old) old.call(m, sh, r); sh.uniforms.fbGrain = { value: grainTex }; S.root.updateWorldMatrix(true, false); sh.uniforms.fbInv = { value: S.root.matrixWorld.clone().invert() };   // metres on the pitch, whatever scale the model is kept in
+    m.onBeforeCompile = (sh, r) => { if (old) old.call(m, sh, r); sh.uniforms.fbGrain = { value: grainTex }; sh.uniforms.fbSeven = S.fbSeven || (S.fbSeven = { value: 0 }); S.root.updateWorldMatrix(true, false); sh.uniforms.fbInv = { value: S.root.matrixWorld.clone().invert() };   // metres on the pitch, whatever scale the model is kept in
       sh.vertexShader = 'varying vec3 vFb; uniform mat4 fbInv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFb=(fbInv*modelMatrix*vec4(transformed,1.)).xyz;');
       const lines = `
         float ln(float d,float w,float a){ return 1.-smoothstep(w-a,w+a,abs(d)); }
         float seg(float d,float t,float lo,float hi,float w,float a){ return ln(d,w,a)*smoothstep(lo-w-a,lo-w+a,t)*(1.-smoothstep(hi+w-a,hi+w+a,t)); }
-        float marks(vec2 p){ vec2 q=abs(p); float a=max(fwidth(p.x)+fwidth(p.y),.004)*.6, w=.065, m=0., HX=${f(K.hx)}, HZ=${f(K.hz)};
+        uniform float fbSeven;
+        float marks7(vec2 p){ vec2 q=abs(p); float a=max(fwidth(p.x)+fwidth(p.y),.004)*.6, w=.065, m=0., HX=30., HZ=19.;   // the career's matches: seven a side, lines of their own in the middle of the big pitch
+          m=max(m,seg(q.y-HZ,q.x,0.,HX,w,a)); m=max(m,seg(q.x-HX,q.y,0.,HZ,w,a)); m=max(m,seg(p.x,q.y,0.,HZ,w,a)); m=max(m,ln(length(p)-5.,w,a)); m=max(m,1.-smoothstep(.16-a,.16+a,length(p)));
+          m=max(m,seg(q.x-(HX-8.),q.y,0.,9.,w,a)); m=max(m,seg(q.y-9.,q.x,HX-8.,HX,w,a)); m=max(m,1.-smoothstep(.14-a,.14+a,length(q-vec2(HX-7.,0.)))); m=max(m,ln(length(q-vec2(HX,HZ))-1.,w,a)*step(q.x,HX)*step(q.y,HZ)); return m; }
+        float marks(vec2 p){ if(fbSeven>.5) return marks7(p); vec2 q=abs(p); float a=max(fwidth(p.x)+fwidth(p.y),.004)*.6, w=.065, m=0., HX=${f(K.hx)}, HZ=${f(K.hz)};
           m=max(m,seg(q.y-HZ,q.x,0.,HX,w,a)); m=max(m,seg(q.x-HX,q.y,0.,HZ,w,a)); m=max(m,seg(p.x,q.y,0.,HZ,w,a)); m=max(m,ln(length(p)-9.15,w,a)); m=max(m,1.-smoothstep(.16-a,.16+a,length(p)));
           m=max(m,seg(q.x-(HX-16.5),q.y,0.,20.16,w,a)); m=max(m,seg(q.y-20.16,q.x,HX-16.5,HX,w,a)); m=max(m,seg(q.x-(HX-5.5),q.y,0.,9.16,w,a)); m=max(m,seg(q.y-9.16,q.x,HX-5.5,HX,w,a));
           vec2 s=q-vec2(HX-11.,0.); m=max(m,1.-smoothstep(.14-a,.14+a,length(s))); m=max(m,ln(length(s)-9.15,w,a)*(1.-smoothstep(HX-16.5-a,HX-16.5+a,q.x))); m=max(m,ln(length(q-vec2(HX,HZ))-1.,w,a)*step(q.x,HX)*step(q.y,HZ)); return m; }`;
@@ -359,8 +363,9 @@ export function createFootball(api) {
   // the menu at the sign
   function menu(PI) {
     if (FB.M) return; const K = PI.K;
-    if (PI.kind === 'stadium') { const opp = STAD_TEAMS[(Math.random() * STAD_TEAMS.length) | 0];
+    if (PI.kind === 'stadium') { const job = api.career ? api.career(PI) : []; const opp = STAD_TEAMS[(Math.random() * STAD_TEAMS.length) | 0];
       api.openMenu(`${PI.name.toUpperCase()}`, `11-a-side under the lights. ${opp[0]} dey come. ${Math.round(K.len / 60)} minutes. The crowd don full.`, [
+        ...job,
         { name: 'League match', sub: `Win ${api.naira(100000)} and big respect · draw ${api.naira(30000)}`, price: 0, btn: 'PLAY', act: () => { api.closeMenu(); start(PI, opp, 0, { win: 100000, draw: 30000, cred: [150, 50, 25] }); } },
         { name: 'Cup final', sub: `Stake ${api.naira(200000)} · win ${api.naira(600000)} · draw, you keep your stake`, price: 200000, rank: 3, act: () => { api.closeMenu(); start(PI, opp, 200000, { win: 600000, draw: 200000, cred: [300, 80, 30] }); } },
         { name: 'How to play', sub: HOWTO(),price: 0, btn: 'OK', act: () => api.closeMenu() }]);
@@ -408,6 +413,7 @@ export function createFootball(api) {
   // ---------------------------------------------------------------- input (you)
   const IN = { shoot: false, pass: false, sprint: false, tackle: false, cam: false, charge: 0, qTk: 0, qSh: 0, qPa: 0, qTh: 0, tk: false };   // q: a tap is kept for a moment, so one made just before the ball arrives still counts, however quick it was
   function key(k, down) { if (!FB.M) return false;
+    if (FB.M.net) { const q = FB.M.net.key(k, down); if (q !== undefined) return q; }
     if (k === ' ') { if (down && !IN.shoot) { IN.qTk = .3; IN.tk = false; } if (!down && IN.shoot && !IN.tk) IN.qSh = .4; IN.shoot = down; } else if (k === 'e' || k === 'j') { if (down && !IN.pass) IN.qPa = .4; IN.pass = down; } else if (k === 'shift') IN.sprint = down; else if (k === 'q' || k === 'l') { if (down && !IN.tackle) IN.qTh = .4; IN.tackle = down; } else if (k === 'v' && down) toggleCam();
     else if (k === 'escape' && down) quitAsk(); else return false; return true; }
   function toggleCam() { FB.view = FB.view === 'tv' ? 'wide' : FB.view === 'wide' ? 'pro' : 'tv'; api.toast(FB.view === 'tv' ? 'TV camera' : FB.view === 'wide' ? 'Wide camera' : 'Behind your man', 1.4); }
@@ -418,7 +424,7 @@ export function createFootball(api) {
     return { u: du / l, v: dv / l, k: Math.min(1, Math.hypot(f, s)) }; }
 
   // ---------------------------------------------------------------- the ball
-  const goalSide = t => t ? -1 : 1;   // team 0 attacks +u
+  const goalSide = t => (t ? -1 : 1) * (FB.M && FB.M.dir || 1);   // team 0 attacks +u
   function kickBall(p, du, dv, sp, vy, kind) { const M = FB.M, B = M.B; B.own = null; B.vu = du * sp; B.vv = dv * sp; B.vy = vy; B.last = p; B.lastT = p.team; B.free = .22; B.from = p; B.kind = kind; B.air = vy > .5 ? 1 : 0;
     p.cool = .35; sKick(clamp(sp / 28, .2, 1)); M.lastKick = { p, kind, t: M.t };
     if (kind === 'shot') { M.shotBy = p; M.shotT = M.t; } }
@@ -631,6 +637,7 @@ export function createFootball(api) {
 
   // ---------------------------------------------------------------- the match, frame by frame
   function update(dt) { const M = FB.M; if (!M) return; const K = M.K, B = M.B;
+    if (M.net) return M.net.update(dt);   // a career match or a training game (src/football/netmatch.js)
     M.pt += dt; const slow = M.phase === 'replay' ? .45 : 1;
     if (M.phase === 'replay') { if ((IN.shoot || IN.pass) && M.pt > .6) { IN.shoot = IN.pass = false; endReplay(); return; } replayTick(dt); return; }
     const sdt = dt * slow, n = Math.max(1, Math.ceil(sdt / (1 / 60))), h = sdt / n;
@@ -677,7 +684,7 @@ export function createFootball(api) {
     $('fbAgain').onclick = () => { const PI = M.PI, opp = M.opp; stop(); menu(PI); }; $('fbLeave').onclick = () => stop(); }
   function quitAsk() { const M = FB.M; if (!M) return; if (M.phase === 'ft') { stop(); return; } if (confirmQuit()) stop(); }
   let quitT = 0; function confirmQuit() { const t = performance.now(); if (t - quitT < 2500) return true; quitT = t; api.toast('Press again to leave the match (you lose your stake).', 2.5); return false; }
-  function stop() { const M = FB.M; if (!M) return; crowdLoop(0); if (M.PI.fansM) for (const m of M.PI.fansM.mats) { m.map = M.PI.fansM.a; M.PI.fansM.q = 0; } setTimeout(() => screen(M.PI, 'idle'), 0); ring.visible = arrow.visible = trail.visible = aimRing.visible = false; for (const o of M.PI.nearFence || []) o.visible = true; for (const p of M.P) { p.m.dispose(); if (p.sh) scene.remove(p.sh); } scene.remove(M.B.m); scene.remove(M.B.sh); for (const f of M.fans) api.folkGone(f); FB.M = null; FB.on = false; ui(false); api.enter(false, M.PI.S.json && M.PI.S.json.marks && M.PI.S.json.marks.sign ? toW(M.PI.S, M.PI.S.json.marks.sign[0], M.PI.S.json.marks.sign[1]) : null);
+  function stop() { const M = FB.M; if (!M) return; crowdLoop(0); if (M.PI.fansM) for (const m of M.PI.fansM.mats) { m.map = M.PI.fansM.a; M.PI.fansM.q = 0; } setTimeout(() => screen(M.PI, 'idle'), 0); ring.visible = arrow.visible = trail.visible = aimRing.visible = false; for (const o of M.PI.nearFence || []) o.visible = true; for (const p of M.P) { p.m.dispose(); if (p.sh) scene.remove(p.sh); } scene.remove(M.B.m); scene.remove(M.B.sh); for (const f of M.fans) api.folkGone(f); FB.M = null; FB.on = false; ui(false); api.enter(false, M.back || (M.PI.S.json && M.PI.S.json.marks && M.PI.S.json.marks.sign ? toW(M.PI.S, M.PI.S.json.marks.sign[0], M.PI.S.json.marks.sign[1]) : null));
     for (const net of M.PI.nets) { net.pos.set(net.rest); net.vel.fill(0); net.m.geometry.attributes.position.needsUpdate = true; } }
 
   // models follow the game state
@@ -708,12 +715,13 @@ export function createFootball(api) {
 
   // ---------------------------------------------------------------- the camera
   function cam(dt) { const M = FB.M; if (!M) return false; const K = M.K, B = M.B, C = M.cam, S = M.S;
-    let pu, pv, py, lu, lv, ly; const fov = K.cam.fov * (innerWidth < innerHeight ? 1.35 : 1);
-    if (M.phase === 'intro') { const a = -Math.PI * .1 + M.pt * .32, r = K.hx * K.intro[0]; pu = Math.cos(a) * r; pv = Math.sin(a) * r * (K.n === 11 ? .55 : 1.1) + K.hz * .6; py = K.intro[1] + M.pt * .8; lu = 0; lv = 0; ly = 0; }
+    let pu, pv, py, lu, lv, ly; const fov = K.cam.fov * (innerWidth < innerHeight ? 1.35 : 1), own = M.net && M.net.cam && M.net.cam(dt);
+    if (own) [pu, pv, py, lu, lv, ly] = own;
+    else if (M.phase === 'intro') { const a = -Math.PI * .1 + M.pt * .32, r = K.hx * K.intro[0]; pu = Math.cos(a) * r; pv = Math.sin(a) * r * (K.n === 11 ? .55 : 1.1) + K.hz * .6; py = K.intro[1] + M.pt * .8; lu = 0; lv = 0; ly = 0; }
     else if (M.phase === 'goal') { const sc = M.scorer, a = M.pt * .4 + Math.atan2(M.K.hz + 5 - sc.v, -sc.u * .2) - .6, r = 6.2 + M.pt * .25; pu = sc.u + Math.cos(a) * r; pv = sc.v + Math.sin(a) * r; py = 2.4 + M.pt * .15; lu = sc.u; lv = sc.v; ly = 1.05; }
     else if (M.phase === 'replay') { const s = Math.sign(B.u || 1), R = M.rp, k = R.end > R.i ? (R.i + R.f - R.i) / (R.end - R.i) : 1; if (k < .55) { pu = B.u - 2; pv = B.v + 7.5; py = 2.6; } else { pu = s * (K.hx + K.gd + K.repD); pv = B.v * .4 + 1.2; py = 2.5; } lu = B.u; lv = B.v; ly = Math.max(.4, B.y); }
     else if (M.phase === 'ft') { const a = M.pt * .2; pu = M.me.u + Math.cos(a) * 6; pv = M.me.v + Math.sin(a) * 6; py = 2.4; lu = M.me.u; lv = M.me.v; ly = 1.1; }
-    else if (FB.view === 'pro') { const me = M.me, gs = 1; pu = me.u - gs * 7.5; pv = me.v * .85; py = 4.2; lu = me.u + gs * 5; lv = me.v * .9 + (B.v - me.v) * .25; ly = .8; }
+    else if (FB.view === 'pro') { const me = M.me, gs = goalSide(0); pu = me.u - gs * 7.5; pv = me.v * .85; py = 4.2; lu = me.u + gs * 5; lv = me.v * .9 + (B.v - me.v) * .25; ly = .8; }
     else { const me = M.me, bu = B.own ? B.own.u : B.u + clamp(B.vu * .25, -4, 4), du = clamp(me.u - bu, -18, 18), dv = clamp(me.v - B.v, -12, 12);
       const lead = B.own && !B.own.gk ? goalSide(B.own.team) * (K.n === 11 ? 3.4 : 2) + B.own.vu * .3 : 0, wide = FB.view === 'wide' ? 1.4 : 1;
       const tu = clamp(bu + lead + du * .36, -K.hx * .9, K.hx * .9), tv = clamp(B.v + dv * .36, -K.hz * .85, K.hz * .7), far = clamp(Math.max(Math.abs(du) - 7, Math.abs(dv) - 6, 0) * .045, 0, .5);
@@ -724,7 +732,7 @@ export function createFootball(api) {
     C.p.lerp(_v.set(P.x, py, P.z), k); C.l.lerp(_w.set(L.x, ly, L.z), k);
     camera.position.copy(C.p); if (M.shake > 0) { M.shake -= dt; const a = M.shake * .25; camera.position.x += rnd(-a, a); camera.position.y += rnd(-a, a); }
     camera.lookAt(C.l); if (Math.abs(camera.fov - fov) > .1) { camera.fov = fov; camera.updateProjectionMatrix(); }
-    camera.updateMatrixWorld(); { const el = $('fbNm'), w = toW(S, M.me.u, M.me.v), q = _v.set(w.x, 2.62, w.z).project(camera), on = (M.phase === 'play' || M.phase === 'restart' || M.phase === 'kickoff') && q.z < 1 && Math.abs(q.x) < .97 && Math.abs(q.y) < .97; if (el) { el.style.display = on ? '' : 'none'; if (on) { el.style.left = (50 + q.x * 50) + '%'; el.style.top = (50 - q.y * 50) + '%'; if (M.nmOf !== M.me) { M.nmOf = M.me; el.textContent = M.me.name; } } } }
+    camera.updateMatrixWorld(); { const el = $('fbNm'), w = toW(S, M.me.u, M.me.v), q = _v.set(w.x, 2.62, w.z).project(camera), on = !M.net && (M.phase === 'play' || M.phase === 'restart' || M.phase === 'kickoff') && q.z < 1 && Math.abs(q.x) < .97 && Math.abs(q.y) < .97; if (el) { el.style.display = on ? '' : 'none'; if (on) { el.style.left = (50 + q.x * 50) + '%'; el.style.top = (50 - q.y * 50) + '%'; if (M.nmOf !== M.me) { M.nmOf = M.me; el.textContent = M.me.name; } } } }
     { const el = $('fbPt'), w = toW(S, M.me.u, M.me.v), q = _v.set(w.x, 1, w.z).project(camera), out = M.phase === 'play' && (q.z > 1 || Math.abs(q.x) > 1 || Math.abs(q.y) > 1);
       if (el) { el.hidden = !out; if (out) { if (q.z > 1) { q.x = -q.x; q.y = -q.y; } const m = Math.max(Math.abs(q.x) / .9, Math.abs(q.y) / .74), x = q.x / m, y = q.y / m; el.style.left = (50 + x * 50) + '%'; el.style.top = (50 - y * 50) + '%'; el.firstChild.style.transform = `rotate(${Math.atan2(x * innerWidth, y * innerHeight)}rad)`; } } }
     const see = !(FB.view !== 'pro' && (M.phase === 'play' || M.phase === 'kickoff' || M.phase === 'restart')); for (const o of M.PI.nearFence || []) o.visible = see;   // the TV camera looks through the near fence
@@ -766,6 +774,8 @@ export function createFootball(api) {
     addPitch, pitchLoaded, menu, key, update, cam, stop, get on() { return FB.on; }, get match() { return FB.M; },
     // every frame (also when not playing): the boys at every pitch near you, the nets settle
     tick(dt, px, pz) { for (const PI of FB.pitches) { const d = Math.hypot(PI.S.x - px, PI.S.z - pz); if (PI.S.state === 2 && !PI.ready) pitchLoaded(PI); if (PI.kind !== 'stadium') boysTick(PI, dt, d < 120); } },
+    // what a career match and the training games need from here (src/football/netmatch.js)
+    parts: { THREE, scene, camera, api, FB, IN, $, BR, toW, yawW, rig, play, stopShot, animTick, place, placeBall, marks, radar, scoreUI, goalFX, say, screen, ui, stop, stick, makeNet, netPush, netTick, newBall, fansTick, crowdTick, crowdLoop, sKick, sWhistle, sCrowd, sNet, sPost, confetti, newShadow: () => { const m = new THREE.Mesh(softGeo, softMat); scene.add(m); return m; }, newBlob: () => { const m = new THREE.Mesh(blob, shadowMat); scene.add(m); return m; } },
     pitches: FB.pitches, KINDS, _play: (p, n, o) => play(p, n, o), _clip: (m, n) => moveClip(m, n), _stop: (p) => stopShot(p, 0),
   };
 }

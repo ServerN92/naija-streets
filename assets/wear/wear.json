@@ -234,6 +234,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_amaka": [
@@ -471,6 +484,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_basira": [
@@ -708,6 +734,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_bisi": [
@@ -945,6 +984,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_chidi": [
@@ -1137,6 +1189,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_chioma": [
@@ -1374,6 +1439,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_funmi": [
@@ -1611,6 +1689,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_halima": [
@@ -1848,6 +1939,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_kemi": [
@@ -2085,6 +2189,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_kola": [
@@ -2277,6 +2394,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_nkechi": [
@@ -2514,6 +2644,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_simi": [
@@ -2751,6 +2894,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_tunde": [
@@ -2853,6 +3009,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_emeka": [
@@ -2955,6 +3124,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_dayo": [
@@ -3057,6 +3239,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_musa": [
@@ -3159,6 +3354,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_femi": [
@@ -3261,6 +3469,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_segun": [
@@ -3363,6 +3584,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_sule": [
@@ -3465,6 +3699,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_okon": [
@@ -3567,6 +3814,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_tundeg": [
@@ -3669,6 +3929,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ],
 "p_temi": [
@@ -3771,6 +4044,19 @@
 "office"
 ],
 "uni": "bouncer"
+},
+{
+"id": "football",
+"name": "Football kit",
+"sw": [
+"#f4f6f4",
+"#0b7a43"
+],
+"as": [
+"jersey",
+"joggers"
+],
+"uni": "football"
 }
 ]
 }

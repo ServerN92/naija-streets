@@ -48,6 +48,6 @@ test('every kind of work can be finished from start to pay, right or wrong, and 
 });
 const NAMES0 = HOSPNAMES[0];
 test('every person has every work uniform once, always in the same order', () => {
-  const L = JSON.parse(readFileSync(new URL('../../assets/wear/wear.json', import.meta.url), 'utf8')), U = ['hotel', 'hoteldesk', 'store', 'storesuit', 'guard', 'nurse', 'doctor', 'bouncer'];
+  const L = JSON.parse(readFileSync(new URL('../../assets/wear/wear.json', import.meta.url), 'utf8')), U = ['hotel', 'hoteldesk', 'store', 'storesuit', 'guard', 'nurse', 'doctor', 'bouncer', 'football'];
   for (const k in L) assert.deepEqual(L[k].filter(o => o.uni).map(o => o.id).slice(0, U.length), U, k);
 });
