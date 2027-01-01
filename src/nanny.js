@@ -42,19 +42,19 @@ export function createNanny(A) {
   const LOOKS = [['board', 'Look at the blackboard'], ['book', 'Look at a pupil\'s book'], ['floor', 'Look at the floor']];
   function visit(m) { W.on = W.in = false; Object.assign(V, { ...m, on: true, r: [null, null, null], done: null }); A.card.free(); A.enter(m, () => { P().set(m.c, m.kids, m.f, []); calm(); A.board([cls(m.c), `${m.bd.q.replace(/ = \?$/, '')}${/\?$/.test(m.bd.q) && !/= \?$/.test(m.bd.q) ? ' ' : ' = '}${m.bd.a}`]); A.mess({ id: 'v' + now(), mode: 'class', n: Math.max(0, Math.ceil((100 - m.cl) / 8)), still: true }); A.toast(`"Good day, Principal!" This is ${m.who ? whose(m) : `a ${cls(m.c)} class`}.`, 3.6); V.in = true; }); }
   const spotOf = i => i === 0 ? A.mark('teach') : i === 1 ? A.seat(V.k) : { x: 0, z: -2.6 };
-  function visiting() { if (!V.in) return; if (V.done) return doneCard(); const i = V.r.findIndex(x => x === null); if (i < 0) return A.card.show({ k: 'vw', tag: 'Class visit', q: 'You write your report…' });
+  function visiting() { if (!V.in) return; if (V.done) return doneCard(); if (V.msg && now() - V.mt > 3200) V.msg = ''; const i = V.r.findIndex(x => x === null); if (i < 0) return A.card.show({ k: 'vw', tag: 'Class visit', q: 'You write your report…' });
     const s = spotOf(i), p = A.pos(), far = Math.hypot(s.x - p.x, s.z - p.z) > (i === 1 ? 1.5 : 1.9), head = { tag: `Class visit ${V.no} of 2 · ${i + 1} of 3` }; A.point(far ? s : null); if (V.wait) return;
     if (far) return A.card.show({ k: 'vf' + i, ...head, q: LOOKS[i][1] + (i === 1 ? `: go to ${name(V, V.k)}` : ''), note: V.msg, nc: V.mc });
     const give = v => { V.wait = 1; A.send({ a: 'inspa', i, v: v === 0 }, 1); };
     if (i < 2) { const q = i ? V.bk : V.bd; return A.card.show({ k: 'vq' + i, ...head, q: `${i ? `${name(V, V.k)} wrote` : 'On the board'}: ${q.q.replace(/ = \?$/, ' =')} ${q.a}`, o: ['Right ✓', 'Wrong ✗'], pick: give, note: V.msg, nc: V.mc }); }
     A.card.show({ k: 'vq2', ...head, q: 'Count the dirty places. Is this class clean?', sub: ['6 or more is too dirty for children.'], o: ['Clean. Well done!', 'Dirty. Send a nanny'], pick: give, note: V.msg, nc: V.mc }); }
-  function looked(m) { V.wait = 0; V.r[m.i] = m.ok; A.card.free(); A.beep(m.ok ? 1 : 0); V.msg = m.ok ? 'You saw it well.' : 'That was not correct. Look well.'; V.mc = m.ok ? 'g' : 'r'; }
+  function looked(m) { V.wait = 0; V.r[m.i] = m.ok; A.card.free(); A.beep(m.ok ? 1 : 0); V.msg = m.ok ? 'You saw it well.' : 'That was not correct. Look well.'; V.mc = m.ok ? 'g' : 'r'; V.mt = now(); }
   function doneCard() { const m = V.done, more = m.n < m.of; A.point(null); A.card.show({ k: 'vd', main: 1, tag: `Visit ${m.n} of ${m.of} done`, right: `${m.right} of 3`, q: `${N(m.pay)} paid`, sub: [!m.sure ? 'You did not see the floor well, so nothing changes in this class.' : m.good ? 'The teacher and the children are happy with your word.' : 'A nanny will come to this class first.'], o: more ? ['Visit the next class', 'Finish'] : ['Finish'], pick: i => { stop(); calm(); A.mess(null); if (more && i === 0) A.send({ a: 'insp' }, 1); else A.out(); } }); }
 
   function on(m) {
     if (m.t === 'nnyme') { S.me = m.m; if (!m.m.on && W.on) { stop(); A.out(); } A.changed(); return; }
     if (m.t === 'nnygo') return begin(m); if (m.t === 'nnyr') return helped(m);
-    if (m.t === 'nnypaid') { W.paid = m; A.card.free(); calm(); A.paid(m); if (m.up) A.promoted(m.up, POSTS[m.p][2]); return; }
+    if (m.t === 'nnypaid') { W.paid = m; A.card.free(); A.mess(null); calm(); A.paid(m); if (m.up) A.promoted(m.up, POSTS[m.p][2]); return; }
     if (m.t === 'schinsp') return visit(m); if (m.t === 'schinspr') return looked(m); if (m.t === 'schinspd') { V.done = m; A.card.free(); A.paid(m); return; }
     if (m.t === 'ok') { if (S.go) { S.go = 0; A.hired(m.m, A.place()); } else A.toast(m.m, 3.6); return; }
     if (m.t === 'err') { S.go = 0; A.toast(m.m, 3.8); if (W.on && (W.sent || !W.in) || V.on && /too fast|left the class/.test(m.m)) { stop(); A.out(); } A.changed(); } }

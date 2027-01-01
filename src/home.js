@@ -197,7 +197,7 @@ export function createHome(A) {
       IN.dress(R, ctx.info, ctx.fl, ctx.host ? ctx.host.paint : L().paint[ctx.house]); if (ctx.kind === 'est' && A.villaDress) A.villaDress(R, ctx.p, ctx.fl);
       R.label = ctx.kind === 'shop' ? ctx.name : `${ctx.name} · ${ctx.fl === 0 ? 'downstairs' : ctx.fl === 1 ? 'upstairs' : ctx.fl === 3 ? 'private floor' : 'top floor'}`;
       if (ctx.fl === 0 && M.door) addSpot(ctx, M.door, 'Go outside', () => leave(), 1.5);
-      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && (!ctx.host || ctx.host.fam) && ctx.kind !== 'shop') { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Cook food', () => A.cook(), 1.8); } }
+      { const k = ctx.rooms.find(r => r[2] === 'kitchen'); if (k && A.cook && (!ctx.host || ctx.host.fam) && ctx.kind !== 'shop') { const cx = (k[3] + k[5]) / 2, cz = (k[4] + k[6]) / 2; addSpot(ctx, R.nearFree ? R.nearFree(cx, cz) : { x: cx, z: cz }, 'Kitchen: cook, eat, pack food', () => A.cook(), 1.8); } }
       if (M.up) addSpot(ctx, M.up, 'Go upstairs', () => enterEst(ctx.p, ctx.fl + 1, 'down', ctx.host), 1.3);
       if (M.down) addSpot(ctx, M.down, 'Go downstairs', () => enterEst(ctx.p, ctx.fl - 1, 'up', ctx.host), 1.3);
       // the lift to the private floor (src/lux.js)

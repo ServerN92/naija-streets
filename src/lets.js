@@ -6,8 +6,8 @@
    names, so game.js walks and lights it like the rooms that came from Blender (buildSimsRoom).
    x: left to right as you look out of the front door's wall from behind; the front door is on the +z side. Metres. */
 export const LET_TYPES = {
-  zinc:   { n: 'Zinc room',              sub: 'One room of zinc · toilet outside (zinc) · no kitchen',            k: ['zinc'],                              p: 6000,  buy: 11e6, wc: 'zinc', kitchen: 0, out: 1, num: 9 },
-  wood:   { n: 'Wooden room',            sub: 'One plank room · toilet outside (wood) · no kitchen',              k: ['wood'],                              p: 9000,  buy: 15e6,   wc: 'wood', kitchen: 0, out: 1, num: 8 },
+  zinc:   { n: 'Zinc room',              sub: 'One room of zinc · toilet outside (zinc) · small gas to cook',            k: ['zinc'],                              p: 6000,  buy: 11e6, wc: 'zinc', kitchen: 0, out: 1, num: 9 },
+  wood:   { n: 'Wooden room',            sub: 'One plank room · toilet outside (wood) · small gas to cook',              k: ['wood'],                              p: 9000,  buy: 15e6,   wc: 'wood', kitchen: 0, out: 1, num: 8 },
   single: { n: 'Single room',            sub: 'Face-me-I-face-you · stove for corner · toilet outside (zinc)',    k: ['faceme'],                            p: 15000,  buy: 20e6,   wc: 'zinc', kitchen: 1, out: 1, num: 9 },
   double: { n: 'Room and parlour',       sub: 'Two rooms · stove for corner · toilet outside (wood)',             k: ['faceme', 'bungalow'],                p: 30000,  buy: 35e6,   wc: 'wood', kitchen: 1, out: 1, num: 9 },
   self:   { n: 'Self-contain',           sub: 'One big room · your own toilet, bath and small kitchen',           k: ['bungalow', 'storey', 'flats3'],      p: 60000,  buy: 60e6,   wc: '',     kitchen: 1, out: 0, num: 10 },
