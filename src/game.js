@@ -13,72 +13,72 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=6086b660f6';
-import * as C2 from './char2.js?v=6086b660f6';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=6086b660f6';
-import { createPhone } from './phone.js?v=6086b660f6';
-import { createGuide } from './guide.js?v=6086b660f6'; import * as PIN from './pins.js?v=6086b660f6'; import { createWayLine, createTurnChip } from './wayline.js?v=6086b660f6'; import { taxiLight } from './taxilight.js?v=6086b660f6';
+import * as CLOCK from './clock.js?v=c33418491c';
+import * as C2 from './char2.js?v=c33418491c';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=c33418491c';
+import { createPhone } from './phone.js?v=c33418491c';
+import { createGuide } from './guide.js?v=c33418491c'; import * as PIN from './pins.js?v=c33418491c'; import { createWayLine, createTurnChip } from './wayline.js?v=c33418491c'; import { taxiLight } from './taxilight.js?v=c33418491c';
 import { createSound } from './sound.js?v=7f7b98f263';
-import { createFootball } from './football.js?v=6086b660f6';
-import { createHair } from './hair.js?v=6086b660f6';
-import { createFaces } from './face.js?v=6086b660f6';
-import { createHome } from './home.js?v=6086b660f6';
-import * as INTERIOR from './interior.js?v=6086b660f6';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=6086b660f6'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=6086b660f6'; import * as FMC from './faceme.js?v=6086b660f6'; import { createOutside } from './outside.js?v=6086b660f6';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=6086b660f6';
-import { STAND, createDealer } from './dealer.js?v=6086b660f6';
-import { createMega } from './mega.js?v=6086b660f6';
-import { createFans } from './fans.js?v=6086b660f6';
-import { createGrad, drawCap } from './grad.js?v=6086b660f6';
-import { createTidy } from './tidy.js?v=6086b660f6'; import { createPets, petClean } from './pets.js?v=6086b660f6'; import { createPetBody } from './petbody.js?v=6086b660f6'; import * as PETWR from './petwear.js?v=6086b660f6'; import { createServicesApp } from './services.js?v=6086b660f6'; import { createCraftApp } from './craft.js?v=6086b660f6';
-import * as BKX from './bankjob.js?v=6086b660f6'; import * as HJX from './hoteljob.js?v=6086b660f6'; import * as FCSX from './faces.js?v=6086b660f6'; import * as BNX from './bouncer.js?v=6086b660f6'; import * as BKY from './bankyard.js?v=6086b660f6'; import * as DCODE from './dresscode.js?v=6086b660f6'; import * as LIFTB from './liftui.js?v=6086b660f6'; import * as RESTOX from './resto.js?v=6086b660f6'; import { createRestoSale } from './restosale.js?v=6086b660f6'; import { createChatRoom } from './chatroom.js?v=6086b660f6'; import { createPeople } from './people.js?v=6086b660f6'; import { createTalk } from './talk.js?v=6086b660f6'; import { createLiveMap } from './livemap.js?v=6086b660f6'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=6086b660f6';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=6086b660f6';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=6086b660f6';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=6086b660f6';
-import * as SHOEB from './shoes.js?v=6086b660f6'; import * as NAILS from './nails.js?v=6086b660f6'; import * as LOOKB from './looks.js?v=6086b660f6'; import { createDress } from './dress.js?v=6086b660f6';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=6086b660f6';
-import { createTailor } from './tailor.js?v=6086b660f6';
-import * as BATHX from './bath.js?v=6086b660f6';
+import { createFootball } from './football.js?v=c33418491c';
+import { createHair } from './hair.js?v=c33418491c';
+import { createFaces } from './face.js?v=c33418491c';
+import { createHome } from './home.js?v=c33418491c';
+import * as INTERIOR from './interior.js?v=c33418491c';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=c33418491c'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=c33418491c'; import * as FMC from './faceme.js?v=c33418491c'; import { createOutside } from './outside.js?v=c33418491c';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=c33418491c';
+import { STAND, createDealer } from './dealer.js?v=c33418491c';
+import { createMega } from './mega.js?v=c33418491c';
+import { createFans } from './fans.js?v=c33418491c';
+import { createGrad, drawCap } from './grad.js?v=c33418491c';
+import { createTidy } from './tidy.js?v=c33418491c'; import { createPets, petClean } from './pets.js?v=c33418491c'; import { createPetBody } from './petbody.js?v=c33418491c'; import * as PETWR from './petwear.js?v=c33418491c'; import { createServicesApp } from './services.js?v=c33418491c'; import { createCraftApp } from './craft.js?v=c33418491c';
+import * as BKX from './bankjob.js?v=c33418491c'; import * as HJX from './hoteljob.js?v=c33418491c'; import * as FCSX from './faces.js?v=c33418491c'; import * as BNX from './bouncer.js?v=c33418491c'; import * as BKY from './bankyard.js?v=c33418491c'; import * as DCODE from './dresscode.js?v=c33418491c'; import * as LIFTB from './liftui.js?v=c33418491c'; import * as RESTOX from './resto.js?v=c33418491c'; import { createRestoSale } from './restosale.js?v=c33418491c'; import { createChatRoom } from './chatroom.js?v=c33418491c'; import { createPeople } from './people.js?v=c33418491c'; import { createTalk } from './talk.js?v=c33418491c'; import { createLiveMap } from './livemap.js?v=c33418491c'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=c33418491c';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=c33418491c';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=c33418491c';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=c33418491c';
+import * as SHOEB from './shoes.js?v=c33418491c'; import * as NAILS from './nails.js?v=c33418491c'; import * as LOOKB from './looks.js?v=c33418491c'; import { createDress } from './dress.js?v=c33418491c';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=c33418491c';
+import { createTailor } from './tailor.js?v=c33418491c';
+import * as BATHX from './bath.js?v=c33418491c';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=6086b660f6';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=6086b660f6';
-import { createWorkRooms } from './work.js?v=6086b660f6';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=6086b660f6';
-import * as TCHX from './teach.js?v=6086b660f6';
-import { createHomeRooms } from './homes.js?v=6086b660f6';
-import { createLounge, LOUNGE } from './lounge.js?v=6086b660f6';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=6086b660f6';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=6086b660f6';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=6086b660f6';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=6086b660f6';
-import { createDance } from './dance.js?v=6086b660f6';
-import { createSecret } from './secret.js?v=6086b660f6';
-import { createSeller } from './seller.js?v=6086b660f6';
-import { createBag } from './bag.js?v=6086b660f6';
-import { createSkate } from './skatesport.js?v=6086b660f6';
-import { createFarm } from './farm.js?v=6086b660f6';
-import { createCrops } from './farmcrops.js?v=6086b660f6'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=6086b660f6'; import { createFarmBody } from './farmbody.js?v=6086b660f6';
-import { createAnimals } from './animals.js?v=6086b660f6';
-import { createNature } from './nature.js?v=6086b660f6';
-import { createBusiness } from './business.js?v=6086b660f6';
-import { createOnline } from './online.js?v=6086b660f6';
-import { createPolice } from './police.js?v=6086b660f6';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=6086b660f6';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=6086b660f6';
-import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=6086b660f6';
-import { createHomeLife } from './homelife.js?v=6086b660f6';
-import { createShisha } from './shisha.js?v=6086b660f6';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=6086b660f6';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=c33418491c';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=c33418491c';
+import { createWorkRooms } from './work.js?v=c33418491c';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=c33418491c';
+import * as TCHX from './teach.js?v=c33418491c';
+import { createHomeRooms } from './homes.js?v=c33418491c';
+import { createLounge, LOUNGE } from './lounge.js?v=c33418491c';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=c33418491c';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=c33418491c';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=c33418491c';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=c33418491c';
+import { createDance } from './dance.js?v=c33418491c';
+import { createSecret } from './secret.js?v=c33418491c';
+import { createSeller } from './seller.js?v=c33418491c';
+import { createBag } from './bag.js?v=c33418491c';
+import { createSkate } from './skatesport.js?v=c33418491c';
+import { createFarm } from './farm.js?v=c33418491c';
+import { createCrops } from './farmcrops.js?v=c33418491c'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=c33418491c'; import { createFarmBody } from './farmbody.js?v=c33418491c';
+import { createAnimals } from './animals.js?v=c33418491c';
+import { createNature } from './nature.js?v=c33418491c';
+import { createBusiness } from './business.js?v=c33418491c';
+import { createOnline } from './online.js?v=c33418491c';
+import { createPolice } from './police.js?v=c33418491c';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=c33418491c';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=c33418491c';
+import { placeType, iconSvg, iconImg, GROUPS as PLACE_GROUPS } from './placeicons.js?v=c33418491c';
+import { createHomeLife } from './homelife.js?v=c33418491c';
+import { createShisha } from './shisha.js?v=c33418491c';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=c33418491c';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=6086b660f6';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=6086b660f6';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=6086b660f6';   // the twenty places a new player can start from
-const BUILD='6086b660f6';
-import { createWetBridge } from './wet.js?v=6086b660f6';
-import { createSpeedFx } from './speedfx.js?v=6086b660f6';
-import { createJets } from './jets.js?v=6086b660f6';
+import * as SUITEX from './suiteshop.js?v=c33418491c';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=c33418491c';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=c33418491c';   // the twenty places a new player can start from
+const BUILD='c33418491c';
+import { createWetBridge } from './wet.js?v=c33418491c';
+import { createSpeedFx } from './speedfx.js?v=c33418491c';
+import { createJets } from './jets.js?v=c33418491c';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -129,7 +129,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=6086b660f6',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=c33418491c',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4882,7 +4882,7 @@ function touchButtons(dt){ if(!touchUI||BL.edit||mode!=='walk'||!fightReady()) r
   else { const f=pickFoe(2.4,1.6); if(f&&f.state!=='down'&&f.state!=='dead'){ g=armed()&&!f.cop&&!f.dealer&&!f.looted&&!(f.state==='fight'||f.state==='hurt')?'ROB':'GRAB'; } else { let n=null; for(const p of peds){ if(p.state==='off'||p.state==='dead'||p.carried) continue; if(Math.abs(p.x-player.x)<1.9&&Math.abs(p.z-player.z)<1.9&&Math.hypot(p.x-player.x,p.z-player.z)<1.9){ n=p; break; } } if(n) g='GRAB'; } }
   if(!gunOut()&&!CARRY.p&&boardNear()) g='PICK UP';   // your board on the ground
   // ATTACK only with a weapon in hand, someone right by you or a fight on; with a gun: AIM and FIRE; with your board: RIDE
-  const W=WEAPONS[ARMS.cur]||{}, gun=gunOut(), at=gun?(W.throw?'THROW':'FIRE'):ARMS.cur==='board'?'RIDE':(armed()||g==='GRAB'||g==='ROB'||fightNear()||T0-FIGHT.lastAtk<3)?'ATTACK':'';
+  const W=WEAPONS[ARMS.cur]||{}, gun=gunOut(), at=gun?(W.throw?'THROW':'FIRE'):ARMS.cur==='board'?'RIDE':!PEACE.on&&(armed()||g==='GRAB'||g==='ROB'||fightNear()||T0-FIGHT.lastAtk<3)?'ATTACK':'';
   const c=CR.sp?'SLIDE':CR.pr?'PRONE':CR.on?'CROUCH':player.speed>WALK_V+.35?'SLIDE':'CROUCH', con=CR.on||!!CR.sp||!!CR.pr;
   if(T0-(TB.ct||0)>.25){ TB.ct=T0; if(V3.done&&CR.for!==hero.cObj) try{ crClips(); }catch(e){} TB.cl=!CR.on&&!CR.sp&&!CARRY.p&&!!CR.clips&&!!climbFind(); }   // a wall or fence you can get over
   const j=fightNear()?'DODGE':TB.cl?'CLIMB':'JUMP', k=g+'|'+cls+'|'+j+'|'+at+'|'+c+con; if(k===TB.k) return; TB.k=k;
@@ -4922,7 +4922,7 @@ function enterCar(v){ if(v.own||v===myCar) MYLAST=v; if(SND&&v&&!BIKE[v.type]&&v
 /* ---- carjack: you walk to the driver's door, threaten, and the driver climbs out with hands up and runs (an area boy may fight you for it) */
 const JACK={go:null}; const FWALK={go:null,st:'',slow:false};   // farm work walks you to the next plant, shelf or lorry (src/farm.js); push the stick and it stops
 const doorOf=(v,out)=>{ const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx, o=OPEN_RIDE[v.type], ow=v.c.def.W/2+(o?.75:out), fw=o?0:.35; return {x:v.x+lx*ow+hx*fw,z:v.z+lz*ow+hz*fw,lx,lz,hx,hz}; };
-function carjack(v){ if(mode!=='walk'||FIGHT.ko||(hero&&hero.ov&&hero.ov.lock)) return; if(CARRY.p) carryDrop();
+function carjack(v){ if(mode!=='walk'||FIGHT.ko||(hero&&hero.ov&&hero.ov.lock)) return; if(v.ai&&PEACE.on) return peaceSay(); if(CARRY.p) carryDrop();
   if(!hero||!hero.act.threaten){ v.ai=null; v.speed=0; v.jacked=true; jackOut(v); return enterCar(v); }   // no threatening move yet: the driver just runs
   v.ai=null; v.speed=0; v.jacked=true; v.parked=false; const d=doorOf(v,1.15), c={x:d.x,z:d.z}; resolveCircle(c,.34); JACK.go={x:c.x,z:c.z,v,t:0}; player.speed=Math.max(player.speed,1); }
 function jackThreaten(v){ if(mode!=='walk'||FIGHT.ko){ return; } const d=doorOf(v,1.15); player.yaw=Math.atan2(-d.lx,-d.lz); player.speed=0;
@@ -6994,7 +6994,7 @@ function pickFoe(reach,cone=1.2){ let best=null, bs=1e9; const fx=Math.sin(playe
   for(const p of peds){ if(p.state==='off'||p.state==='down'||p.state==='dead'||p.state==='getup'||p.state==='takedown'||p.state==='arrest'||p.carried||isChild(p)) continue; const dx=p.x-player.x, dz=p.z-player.z, d=Math.hypot(dx,dz); if(d>reach||d<.05) continue;
     const ang=Math.acos(clamp((dx*fx+dz*fz)/d,-1,1)); if(ang>cone) continue; const s=d+ang*1.2+(FIGHT.attackers&&FIGHT.attackers.includes(p)?-.6:0); if(s<bs){ bs=s; best=p; } } return best; }
 const segDur=mi=>{ const a=hero.act[mi.act]; return a?((mi.to||1)-(mi.from||0))*a.getClip().duration/mi.ts:.5; };
-function playerAttack(kind){ if(mode!=='walk'||!fightReady()||FIGHT.ko||busy||mapView.isOpen||JACK.go) return; if(CARRY.p){ carryDrop(); return; }
+function playerAttack(kind){ if(mode!=='walk'||!fightReady()||FIGHT.ko||busy||mapView.isOpen||JACK.go) return; if(CARRY.p){ carryDrop(); return; } if(PEACE.on) return peaceSay();
   const o=hero.ov; if(o&&o.lock&&!(o.atk&&o.t>=o.cancel*o.dur)){ FIGHT.buf={kind,t:T0}; return; } FIGHT.buf=null;   // too early: it comes out when this blow allows
   const low=groundFoe(), up=low&&pickFoe(1.8,1); if(low&&hero.act.gp&&!(up&&(up.state==='fight'||up.state==='hurt'))) return groundPound(low,kind);   // someone on the floor beside you (and nobody standing in your face): you go down on them
   const running=player.speed>WALK_V*1.3&&!(o&&o.atk); let foe=pickFoe(running?3.6:3.3,running?1.2:2.5);
@@ -7011,7 +7011,7 @@ function swing(name,foe){ const mi=MOVE_INFO[name];
 function landHit(name,foe){ const mi=MOVE_INFO[name]; let p=foe&&foe.state!=='off'&&foe.state!=='dead'&&foe.state!=='down'&&!foe.carried?foe:null;
   const rch=mi.reach+((WEAPONS[ARMS.cur].reach)||0);
   if(p){ const dx=p.x-player.x, dz=p.z-player.z, d=Math.hypot(dx,dz), fwd=(dx*Math.sin(player.yaw)+dz*Math.cos(player.yaw))/(d||1); if(d>rch+.5||fwd<.3) p=null; }
-  if(!p) p=pickFoe(rch,.95);
+  if(!p) p=pickFoe(rch,.95); if(p&&peaceAt(p.x,p.z)) return peaceSay();
   { const rf=remoteFoe(rch+.3,.95); if(rf&&(!p||Math.hypot(rf.x-player.x,rf.z-player.z)<Math.hypot(p.x-player.x,p.z-player.z))) return pvpLand(name,rf); }   // another player (online): the server decides
   if(!p) return;
   if(p.dodgeT>0){ if(sayT<=0&&MR()<.5){ sayT=3; toast(mpick(['"You no fit touch me!"','"Too slow!"','"Ehen? Na so?"']),1.3); } return; }   // he slipped it
@@ -7322,7 +7322,7 @@ function afterDown(p){ p.tk=null; p.slowUp=false; if(p.brawl){ crewLeave(p); ret
   if(MR()<.55){ react(p,MR()<.7?'argue':'no',p.kx??player.x,p.kz??player.z,mrr(4,6)); p.replan=true; if(sayT<=0&&Math.hypot(p.x-player.x,p.z-player.z)<30){ sayT=6; toast(mpick(['"You wan kill me?!"','"Driver, you dey craze?!"','"Na so una dey drive for this Lagos!"']),2.4); } }
   else { p.state='flee'; p.timer=mrr(3,5); p.yaw+=Math.PI+mrr(-.6,.6); } }
 // an area boy in a fight: close in, keep a little space, swing when ready (two at a time; the rest wait their turn)
-function fightPed(p,dt){ const dx=player.x-p.x, dz=player.z-p.z, d=Math.hypot(dx,dz);
+function fightPed(p,dt){ if(PEACE.on||peaceAt(p.x,p.z)){ p.beaten=p.beaten||p.cast==='areaboy'; FIGHT.attackers=FIGHT.attackers.filter(q=>q!==p); calmPed(p); return; } const dx=player.x-p.x, dz=player.z-p.z, d=Math.hypot(dx,dz);
   if(mode!=='walk'||FIGHT.ko||d>30){ p.giveUp=(p.giveUp||0)+dt; if(p.giveUp>4){ calmPed(p); return; } } else p.giveUp=0;
   if(p.dodgeT>0){ p.dodgeT-=dt; const c={x:p.x+p.dvx*dt,z:p.z+p.dvz*dt}; resolveCircle(c,.32); if(onLand(c.x,c.z)){ p.x=c.x; p.z=c.z; } p.yaw=lerpA(p.yaw,Math.atan2(dx,dz),Math.min(1,dt*6)); if(p.dodgeT<=0) p.atkT=Math.min(p.atkT,.25); return; }   // slipped your blow: straight back at you
   p.yaw=lerpA(p.yaw,Math.atan2(dx,dz),Math.min(1,dt*10)); p.atkT=(p.atkT||0)-dt;
@@ -7343,6 +7343,7 @@ function fightPed(p,dt){ const dx=player.x-p.x, dz=player.z-p.z, d=Math.hypot(dx
 function calmPed(p){ p.atk=null; p.giveUp=0; if(p.spot){ p.state='spot'; p.act=null; nextAct(p); } else { replanPed(p); p.startT=1.6; } }
 // you are tougher than the people on the street, but a gang of area boys can still beat you to death
 function hitPlayer(dmg,from,how){ if(FIGHT.ko||FIGHT.dead||busy||mode==='interior'||(hero&&hero.ov&&hero.ov.name==='takedown_a')) return;
+  if(PEACE.on&&how!=='car'&&how!=='train'&&how!=='dog') return;   // peace ground: nobody hurts you here
   if(T0<FIGHT.inv&&how!=='car'){ FIGHT.counter=T0+1.2; whoosh(); return; }   // dodged: your next blow lands harder
   dmg=vestTake(dmg,how); FIGHT.hp-=dmg/1.5; FIGHT.calmT=0; camState.shake=Math.min(1.2,camState.shake+.45); thud();
   { const ux=from?player.x-from.x:0, uz=from?player.z-from.z:0, l=Math.hypot(ux,uz)||1; bleed(player.x,how==='shot'?1.25:1.5,player.z,ux/l,uz/l,how==='car'?10:how==='shot'?6:3,1.4); hurtFrom(from,dmg); if(how==='shot') wound(player,mpick(['chest','belly','armL','armR','legL','legR']),ux/l,uz/l,.044,{run:1.6,grow:5}); else if(how!=='car'||MR()<.8) wound(player,how==='car'?mpick(['head','armL','chest']):MR()<.6?'jaw':'head',ux/l,uz/l,.02,{run:1.4,grow:4}); } if(CARRY.p) carryDrop(true);
@@ -8861,7 +8862,7 @@ function updateMoney(dt){ for(let i=CASH.drops.length-1;i>=0;i--){ const d=CASH.
 function cashHUD(){ if(CASH.shown!==CASH.n){ CASH.shown=CASH.n; const e=$('#cash'); e.textContent=nairaShort(CASH.n); e.title=naira(CASH.n); if(CASH.flashT>0) e.className='cash '+(CASH.flash>0?'up':'down'); } }
 // a robbery: hands up, money on the floor, then they run (and the street remembers)
 const SELLER=/^(market|gist)$/;
-function robPed(p){ if(isChild(p)) return childRun(p); const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=seller?cashOf(p.cast,3)+Math.round(mrr(40000,200000)/500)*500:cashOf(p.cast,1.4);
+function robPed(p){ if(isChild(p)) return childRun(p); if(peaceAt(p.x,p.z)) return peaceSay(); const seller=!!(p.spot&&SELLER.test(p.spot.type)), amt=seller?cashOf(p.cast,3)+Math.round(mrr(40000,200000)/500)*500:cashOf(p.cast,1.4);
   if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   Object.assign(p,{speed:0,atk:null}); react(p,'hands_up',player.x,player.z,mrr(1.8,2.4)); p.fleeAfter=true; p.looted=true; p.seq=(p.seq||0)+1;
   setTimeout(()=>{ if(p.state!=='off') dropCash(p.x+(player.x-p.x)*.4,p.z+(player.z-p.z)*.4,amt); },650);
@@ -8873,6 +8874,7 @@ function robPed(p){ if(isChild(p)) return childRun(p); const seller=!!(p.spot&&S
    Bought from the black market (Oga Shege's corner, marked on the map). 1–4 (or the weapon button) to choose:
    fists, police baton, katana, AK-47. Blades and the baton hit much harder than fists; the AK shoots (aim with the right
    mouse button or AIM, fire with the left button / J or FIRE, R reloads). Kept on this device. */
+const LV_SITES=[], PEACE={R:20,on:0,sayT:-9};   // churches and mosques, and the peace ground around them (peaceAt)
 const WEAPONS={
   fists:{name:'Fists'},
   baton:{name:'Police baton',file:'weapon_baton',len:.62,price:300000,melee:1.7,reach:.3},
@@ -9008,9 +9010,10 @@ function impact(h,p,d){ const near=Math.hypot(p.x-camera.position.x,p.z-camera.p
 function nearMiss(o,d,t){ if(mode!=='walk') return; const dx=player.x-o.x, dy=player.y+meTall()*.8-o.y, dz=player.z-o.z, k=clamp(dx*d.x+dy*d.y+dz*d.z,0,t), e=Math.hypot(dx-d.x*k,dy-d.y*k,dz-d.z*k); if(e<1.5&&k>2){ burst(.05,mrr(4200,6800),.4*(1-e/1.8),8); camState.shake=Math.min(1,camState.shake+.05*(1-e/1.5)); } }
 // one bullet
 function shoot(o,dir,shooter,{dmg=34,range=140,spread=0,muzzle=null}={}){ const d=dir.clone(); if(spread){ d.x+=(MR()-.5)*spread; d.y+=(MR()-.5)*spread; d.z+=(MR()-.5)*spread; d.normalize(); }
-  const h=rayHit(o,d,range,shooter), end=o.clone().addScaledVector(d,h.t); tracer(muzzle||o,end,shooter===player); if(muzzle&&Math.hypot(muzzle.x-camera.position.x,muzzle.z-camera.position.z)<25) shell(muzzle,d); if(shooter!==player&&h.kind!=='player') nearMiss(o,d,h.t);
+  const h=rayHit(o,d,range,shooter), end=o.clone().addScaledVector(d,h.t), calm=(h.kind==='ped'||h.kind==='player'||h.kind==='veh')&&!!peaceAt(end.x,end.z); tracer(muzzle||o,end,shooter===player); if(muzzle&&Math.hypot(muzzle.x-camera.position.x,muzzle.z-camera.position.z)<25) shell(muzzle,d); if(shooter!==player&&h.kind!=='player') nearMiss(o,d,h.t);
   const leg=h.kind==='ped'&&h.hy!==undefined&&h.hy<.85;
-  if(h.kind==='ped') bulletPed(h.p,dmg*(h.head?3:leg?.65:1),d,shooter,h.head,leg);
+  if(calm){ if(shooter===player) peaceSay(); }   // a bullet into the peace ground hurts nobody
+  else if(h.kind==='ped') bulletPed(h.p,dmg*(h.head?3:leg?.65:1),d,shooter,h.head,leg);
   else if(h.kind==='player') bulletPlayer(h.inCar?dmg*.35:dmg,shooter);
   else if(h.kind==='veh'){ impact(h,end,d); bulletCar(h.v,shooter); } else if(h.kind) impact(h,end,d);
   return h; }
@@ -9068,7 +9071,7 @@ function updateArms(dt){ if(MG.on){ const x=true; if($('#xhair').hidden===x) $('
   else AIM.dir.set(Math.sin(player.yaw),0,Math.cos(player.yaw));
   if(WEAPONS[ARMS.cur].throw){ if(ARMS.cur==='molo'&&ARMS.held&&MR()<dt*14){ const q=ARMS.held.localToWorld(_wv2.set(0,0,.2)); flame(q.x,q.y,q.z,.22); } if(ARMS.trig&&!FIGHT.ko&&!busy){ ARMS.trig=false; throwOnce(); } return; }   // a throw per press
   if(ARMS.trig&&ARMS.fireT<=0&&ARMS.reloadT<=0&&!FIGHT.ko&&!busy){ if(ARMS.mag>0) fireOnce(); else if(ARMS.ammo>0) reload(); else { ARMS.fireT=.4; burst(.03,2000,.2,8); if(sayT<=0){ sayT=3; toast('No bullets left. Oga Shege sells them.',2); } } } }
-function selectWeapon(id){ if(!ARMS.own[id]||ARMS.cur===id){ ARMS.pend=null; return; } if(hero&&hero.ov&&hero.ov.lock){ ARMS.pend=id; return; } ARMS.pend=null; ARMS.cur=id; ARMS.aim=false; ARMS.trig=false; AIM.target=null; saveArms(); if(WEAPONS[id].file) loadWeapon(id); lastMode=null; weapHUD(true);
+function selectWeapon(id){ if(!ARMS.own[id]||ARMS.cur===id){ ARMS.pend=null; return; } if(PEACE.on&&id!=='fists'&&id!=='board'){ ARMS.pend=null; return peaceSay(); } if(hero&&hero.ov&&hero.ov.lock){ ARMS.pend=id; return; } ARMS.pend=null; ARMS.cur=id; ARMS.aim=false; ARMS.trig=false; AIM.target=null; saveArms(); if(WEAPONS[id].file) loadWeapon(id); lastMode=null; weapHUD(true);
   toast(WEAPONS[id].name+(id==='ak'?` · ${ARMS.mag}/${ARMS.ammo}`:''),1.2); }
 function cycleWeapon(){ const own=WEAP_ORDER.filter(k=>ARMS.own[k]); if(own.length<2){ toast('Only your fists. Buy weapons from Oga Shege (the black market on your map).',2.6); return; } selectWeapon(own[(own.indexOf(ARMS.cur)+1)%own.length]); }
 function weapHUD(force){ const id=ARMS.cur, t=id==='ak'?`AK-47 ${ARMS.mag}/${ARMS.ammo}${ARMS.reloadT>0?' ·reload':''}`:WEAPONS[id].throw?`${WEAPONS[id].name} ×${ARMS.own[id]|0}`:WEAPONS[id].name; if(force||t!==ARMS.shownT){ ARMS.shownT=t; $('#weap').textContent=t; $('#weap').hidden=!started||mode==='interior'||touchUI&&id==='fists'&&!WEAP_ORDER.some(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]); }
@@ -9230,16 +9233,18 @@ function updateThrown(dt){ for(let i=THROWN.length-1;i>=0;i--){ const T=THROWN[i
     if(!hit&&T.kind!=='gren'){ if(T.by!==player&&mode==='walk'&&Math.hypot(T.x-player.x,T.z-player.z)<.45&&T.y>player.y&&T.y<player.y+1.8) hit='player';
       else for(const p of peds){ if(p===T.by||p.state==='off'||p.state==='dead'||p.carried||isChild(p)) continue; if(Math.abs(p.x-T.x)<.4&&Math.abs(p.z-T.z)<.4&&T.y>p.y&&T.y<p.y+1.75){ hit=p; break; } } }
     const gy=walkY(T.x,T.z,0); if(!hit&&T.y<=gy+.06) hit='ground';
+    if(hit&&T.kind!=='stone'&&peaceAt(T.x,T.z)){ smokePuff(T.x,gy+.3,T.z,.8,.4); if(T.by===player) peaceSay(); scene.remove(T.m); THROWN.splice(i,1); continue; }   // it goes out on peace ground
     if(hit){ if(T.kind==='molo'){ petrolFire(T.x,T.z,T.by===player); if(hit.c) carDamage(hit,40,T.by===player); else if(hit.cast) ignite(hit,T.by===player); burst(.25,1800,.4,5); scene.remove(T.m); THROWN.splice(i,1); continue; }
       if(T.kind==='stone'){ if(hit==='player') hitPlayer(6,T.by,'stone'); else if(hit.c){ clunk(.7); if(hit===drive.v){ camState.shake=Math.min(1,camState.shake+.25); carDamage(hit,3,false); } } else if(hit.cast&&hit!==T.by){ hurtPed(hit,6,'punch'); } if(hit!=='ground'&&hit!=='wall'||T.bounces>0){ scene.remove(T.m); THROWN.splice(i,1); continue; } }
       // bounce (grenades roll to a stop)
       T.bounces++; if(hit==='ground'){ T.y=gy+.06; T.vy=Math.abs(T.vy)*.32; T.vx*=.55; T.vz*=.55; if(Math.abs(T.vy)<.6) T.vy=0; } else { T.vx*=-.35; T.vz*=-.35; T.vy*=.5; } clunk(.15); }
+    if(T.kind==='gren'&&T.t>2.3&&peaceAt(T.x,T.z)){ smokePuff(T.x,T.y+.2,T.z,.8,.4); scene.remove(T.m); THROWN.splice(i,1); continue; }
     if(T.kind==='gren'&&T.t>2.3){ explode(T.x,T.y,T.z,1,T.by===player); scene.remove(T.m); THROWN.splice(i,1); continue; }
     if(T.t>8){ scene.remove(T.m); THROWN.splice(i,1); } } }
 // a pool of burning petrol
 function petrolFire(x,z,byMe){ FIRES.push({x,z,r:2.4,t:0,life:mrr(8,11),byMe}); scorch(x,z,1.8); for(let i=0;i<24;i++){ const a=MR()*6.28, s=mrr(1,3.5); emit('fire',x,walkY(x,z,0)+.2,z,Math.cos(a)*s,mrr(1,3),Math.sin(a)*s,mrr(.5,1),mrr(1,1.8),.3,1,.75,.35,1); }
   if(byMe){ addHeat(.5); incident(x,z,'fight'); } shotsFired(x,z,false); }
-function ignite(p,byMe){ if(p.state==='off'||p.state==='dead') return; if(isChild(p)) return childRun(p); if(!(p.burnT>0)&&sayT<=0&&Math.hypot(p.x-player.x,p.z-player.z)<40){ sayT=3; toast(mpick(['"Fire! Fire! Help me!"','"Jesus! I dey burn!"','"Water! Somebody bring water!"']),2); }
+function ignite(p,byMe){ if(p.state==='off'||p.state==='dead'||peaceAt(p.x,p.z)) return; if(isChild(p)) return childRun(p); if(!(p.burnT>0)&&sayT<=0&&Math.hypot(p.x-player.x,p.z-player.z)<40){ sayT=3; toast(mpick(['"Fire! Fire! Help me!"','"Jesus! I dey burn!"','"Water! Somebody bring water!"']),2); }
   p.burnT=mrr(4,6); p.burnBy=byMe; if(p.spot){ const s=p.spot; s.peds=s.peds.filter(q=>q!==p); p.spot=null; }
   if(p.state!=='down'&&p.state!=='hurt'&&!p.cop){ p.state='flee'; p.timer=p.burnT; p.yaw=MR()*6.28; p.atk=null; } if(byMe) crime(p,1); }
 function updateFires(dt){ for(let i=FIRES.length-1;i>=0;i--){ const F=FIRES[i]; F.t+=dt; if(F.t>F.life){ FIRES.splice(i,1); continue; } const k=Math.min(1,(F.life-F.t)/2), y=walkY(F.x,F.z,0)+.05;
@@ -9342,7 +9347,7 @@ function copMove(p,dx,dz,sp,dt){ p.speed+=(sp-p.speed)*Math.min(1,dt*5); if(p.sp
   if(onLand(c.x,c.z)){ const moved=Math.hypot(c.x-p.x,c.z-p.z); p.x=c.x; p.z=c.z; p.stuckT=moved<p.speed*dt*.35?(p.stuckT||0)+dt:0; } else p.stuckT=(p.stuckT||0)+dt;
   if(p.stuckT>.7&&!(p.detT>0)){ p.detT=1.3; p.detA=(MR()<.5?1:-1)*1.25; p.stuckT=0; p.stuckN=(p.stuckN||0)+1; } }
 const _co=new THREE.Vector3(), _cdv=new THREE.Vector3();
-function copShoot(p,d){ const S=starCount(), L=ARMS.lib.ak, inCar=mode==='drive'&&drive.v, T=inCar?drive.v:player, ty=(inCar?(T.y||0)+1:player.y+1.2);
+function copShoot(p,d){ if(PEACE.on) return; const S=starCount(), L=ARMS.lib.ak, inCar=mode==='drive'&&drive.v, T=inCar?drive.v:player, ty=(inCar?(T.y||0)+1:player.y+1.2);
   if(p.wm&&L&&p.wm.parent===scene) _co.copy(L.muzzle).applyMatrix4(p.wm.matrixWorld); else _co.set(p.x,p.y+1.45,p.z);
   _cdv.set(T.x-_co.x,ty-_co.y,T.z-_co.z).normalize(); const fast=inCar?Math.min(.06,Math.abs(drive.speed)*.004):player.speed>3?.035:0;
   shoot(_co.clone(),_cdv,p,{dmg:S>=5?9:S>=4?8:6,spread:.024+d*.001+fast,range:90,muzzle:_co.clone()}); COPS.shots=(COPS.shots||0)+1; flash(_co); gunshot(clamp(1-d/110,.12,.9)); p.recoil=1; shotsFired(p.x,p.z,false); }
@@ -9350,7 +9355,7 @@ function copShoot(p,d){ const S=starCount(), L=ARMS.lib.ak, inCar=mode==='drive'
 function copPed(p,dt){ const S=starCount(), v=p.van, inCar=mode==='drive'&&drive.v, T=inCar?drive.v:player, dx=T.x-p.x, dz=T.z-p.z, d=Math.hypot(dx,dz);
   if(p.cast==='police_m'){ p.state='copguard'; return; }   // he keeps watch by the van
   const blind=HUNT.on&&HUNT.blind, soft=HUNT.on&&!p.block&&(p.run||T0-FIGHT.lastAtk>8&&!(ARMS.cur in GUNLIKE)&&(!inCar||Math.abs(drive.speed)<2.5));   // no gun in your hand: they come to catch you, not to shoot
-  p.wid=(p.block||S>=3)&&!soft?'ak':'baton'; p.near=false; p.aimOn=false; p.recoil=(p.recoil||0)*Math.exp(-12*dt);
+  p.wid=(p.block||S>=3)&&!soft&&!PEACE.on?'ak':'baton'; p.near=false; p.aimOn=false; p.recoil=(p.recoil||0)*Math.exp(-12*dt);
   if(p.block&&blind){ p.speed=0; return; }
   if(p.block&&S>0&&mode!=='interior'&&!FIGHT.dead){ p.speed=0; p.aimOn=true; p.aimDir.set(dx,(inCar?(T.y||0)+1:player.y+1.2)-(p.y+1.4),dz).normalize(); p.yaw=lerpA(p.yaw,Math.atan2(dx,dz),Math.min(1,dt*6));   // a roadblock: they stay behind the van and shoot
     if((p.losT-=dt)<=0){ p.losT=.3; _co.set(p.x,p.y+1.45,p.z); _cdv.copy(p.aimDir); p.los=d<65&&rayDist(_co,_cdv,d)>=d-.6; }
@@ -9390,7 +9395,7 @@ function copPed(p,dt){ const S=starCount(), v=p.van, inCar=mode==='drive'&&drive
   if(p.ghost){ p.speed=2.4; const k=Math.min(d,2.4*dt)/d; p.x+=dx*k; p.z+=dz*k; p.y=player.y; return; }
   if(d>1.35){ copMove(p,dx,dz,HUNT.on?Math.max(d>3?5.35:3,player.speed+.45):d>5?4.5:2.4,dt); if(d>2.4) p.grab=0; return; } p.speed=Math.max(0,p.speed-dt*8);
   if(HUNT.on){ if(T0-FIGHT.lastAtk<1.2) p.grab=0; else if((p.grab=(p.grab||0)+dt)>.5){ HUNT.grab=T0; if(p.grab>1.1){ COPS.cuffing=true; return; } } }   // he has your shirt: hit him or you are finished
-  const resist=p.mad||S>=2&&(T0-FIGHT.lastAtk<5||(player.speed>3.2&&(p.close=(p.close||0)+dt)>1.6))||FIGHT.hp<=0;
+  const resist=PEACE.on?FIGHT.hp<=0:p.mad||S>=2&&(T0-FIGHT.lastAtk<5||(player.speed>3.2&&(p.close=(p.close||0)+dt)>1.6))||FIGHT.hp<=0;
   if(FIGHT.ko&&!FIGHT.dead||!resist&&player.speed<3.2){ COPS.cuffing=true; return; }
   if(!resist) return;
   if((p.atkT-=dt)<=0&&!(hero&&hero.ov&&hero.ov.name==='takedown_a')){ p.atk=MR()<.75?'punch':'kick'; p.atkTime=0; p.fired=[]; p.seq=(p.seq||0)+1; p.close=0; } }
@@ -9528,7 +9533,7 @@ function huntTick(dt){ const H=HUNT, S=starCount(); if(!started) return; if(!H.o
   // in a car: a van on your tail long enough shoots your tyre
   if(mode==='drive'&&drive.v&&!drive.ride&&!H.blind){ const on=T0-(H.close??-99)<1; H.tail=on?H.tail+dt:Math.max(0,H.tail-dt*.2); if(S>=4&&H.tail>(S>=5?14:22)&&!(H.flat>0)){ H.tail=0; H.flat=22; gunshot(.9); bump(4); huntSay(['Police don shoot your tyre! Comot and run!']); } }
   if(H.flat>0){ H.flat-=dt; if(mode!=='drive') H.flat=0; } huntHUD(); }
-function huntHUD(){ const e=$('#hunt'); if(!e) return; const H=HUNT, tag=!H.on?'':H.door>0?`${H.blind?'POLICE DEY SEARCH HERE':'BREAKING THE DOOR'} · ${Math.ceil(H.door)}`:H.blind?(H.why?'HIDDEN · STARS DROPPING':starCount()>=4?'THEY LOST YOU · HIDE NOW':'THEY LOST YOU'):H.hid>.5?'HIDING… STAY STILL':T0-H.grab<1?'HE DON HOLD YOU · FIGHT BACK!':H.flat>0?'TYRE SHOT':'POLICE DEY CHASE YOU', cl='hunt '+(H.door>0?'bad':H.blind?(H.why?'ok':'mid'):H.hid>.5?'mid':'bad');
+function huntHUD(){ const e=$('#hunt'); if(!e) return; const H=HUNT, tag=!H.on?'':H.door>0?`${H.blind?'POLICE DEY SEARCH HERE':'BREAKING THE DOOR'} · ${Math.ceil(H.door)}`:H.blind?(H.why?'HIDDEN · STARS DROPPING':starCount()>=4?'THEY LOST YOU · HIDE NOW':'THEY LOST YOU'):H.hid>.5?'HIDING… STAY STILL':T0-H.grab<1?(PEACE.on?'He don hold you':'HE DON HOLD YOU · FIGHT BACK!'):H.flat>0?'TYRE SHOT':'POLICE DEY CHASE YOU', cl='hunt '+(H.door>0?'bad':H.blind?(H.why?'ok':'mid'):H.hid>.5?'mid':'bad');
   if(tag!==H.tag||e.className!==cl){ H.tag=tag; e.textContent=tag; e.className=cl; e.hidden=!tag; } }
 
 /* ================= Ikeja Under Bridge =================
@@ -10258,7 +10263,7 @@ const foeAc=q=>q.ac||(q.ac={sight:0,last:T0,b:0,mag:30,hitT:-9,seeT:0,see:true,l
 const aimY=T=>T===player?player.y+meTall()*.66:T.c?(T.y||0)+1:(T.y||0)+1.2;
 const _lo=new THREE.Vector3(), _ld=new THREE.Vector3();
 function sees(x,y,z,T,h=0){ const ty=h||aimY(T); _lo.set(x,y,z); _ld.set(T.x-x,ty-y,T.z-z); const l=_ld.length(); if(l<.6) return true; _ld.multiplyScalar(1/l); return rayDist(_lo,_ld,l)>l-.45; }
-function gangFire(q,T,dt){ const A=foeAc(q), S=foeOf(q), ty=aimY(T), dx=T.x-q.x, dz=T.z-q.z, d=Math.hypot(dx,dz), you=T===player||T===drive.v&&mode==='drive'; q.aimOn=true; q.aimDir.set(dx,ty-(q.y+1.4),dz).normalize();
+function gangFire(q,T,dt){ if(peaceAt(T.x,T.z)||peaceAt(q.x,q.z)){ q.aimOn=false; return foeAc(q); } const A=foeAc(q), S=foeOf(q), ty=aimY(T), dx=T.x-q.x, dz=T.z-q.z, d=Math.hypot(dx,dz), you=T===player||T===drive.v&&mode==='drive'; q.aimOn=true; q.aimDir.set(dx,ty-(q.y+1.4),dz).normalize();
   if((A.seeT-=dt)<=0){ A.seeT=.16; A.see=sees(q.x,q.y+1.45,q.z,T); }
   const sp=T===player?player.speed:Math.abs(T.speed||0), run=sp>2.2; if(A.see){ A.lost=0; A.sight=Math.min(S.set,A.sight+dt*(run?.35:1)); } else { A.lost+=dt; A.sight=Math.max(0,A.sight-dt*1.6); }
   A.at=T0; if((q.fireT-=dt)>0) return A;
@@ -10410,7 +10415,7 @@ function vanPlace(v,g){ const D=goalField(g), opts=[];
   return null; }
 const vanSide=(v,k)=>{ const hx=Math.cos(v.h), hz=-Math.sin(v.h), lx=hz, lz=-hx, ow=v.c.def.W/2+.8; return {x:v.x+lx*ow-hx*(k*.9-.6),z:v.z+lz*ow-hz*(k*.9-.6)}; };
 // for you (at night, on foot, alone in Under Bridge)
-function kidTry(dt){ if(!KID.den||KID.ev||KID.held||mode!=='walk'||FIGHT.ko||!inUB(player.x,player.z)||inDen(player.x,player.z)||starCount()>0||CASH.n<30000||RIDE.state||T0-CULT.callT<180) return;
+function kidTry(dt){ if(!KID.den||KID.ev||KID.held||mode!=='walk'||FIGHT.ko||!inUB(player.x,player.z)||inDen(player.x,player.z)||peaceAt(player.x,player.z,60)||starCount()>0||CASH.n<30000||RIDE.state||T0-CULT.callT<180) return;
   if((KID.cool-=dt)>0) return; KID.cool=ENV.night?mrr(260,460):mrr(600,1000); if(!ENV.night&&MR()<.6) return;
   const [e,de]=nearestRoad(player.x,player.z,q=>q.drive&&!FLYE.has(q.i)); if(!e||de>14) return;
   const g=goalAt(player.x,player.z), v=vanPick(g,['danfo','sedan','car2','suv']); if(!v) return; v.ai.goal=g; v.taxi=true; v.kidV=true; v.ocT=T0; KID.ev={v,who:'me',st:'come',t:0,g,men:[]}; }
@@ -10481,7 +10486,7 @@ function updateKid(dt){ kitWarm(dt); thankTick(dt); if(!KID.den) return; const D
       else { const V=ev.vic; vicTake(V); helpSign(V,true); streetFright(V.x,V.z); const G=ev.men.find(q=>q.wid); if(G) gangAir(G); toast(CAST[V.cast]?.f?'"Help! Help! Dem dey carry me!" Kidnappers are dragging a woman into a bus!':'"Help! Help!" Kidnappers are dragging a man into a bus!',3.2); kidSign(v,true); } }
     else if(ev.t>70){ kidEnd(); } return; }
   if(ev.st==='grab'){ const men=ev.men.filter(q=>upright(q)&&q.crook&&q.crook.ev===ev);
-    if(ev.who==='me'){ if(men.length<2||ev.men.some(q=>q.wid&&!upright(q))||ev.t>25||mode!=='walk'||Math.hypot(player.x-v.x,player.z-v.z)>40){ for(const q of men){ q.crook.st=q.wid&&T0-(q.meT||-99)<8?'hunt':'flee'; q.crook.t=0; } kidEnd(); toast('The kidnappers give up and run back to their bus!',2.4); return; }
+    if(ev.who==='me'){ if(men.length<2||ev.men.some(q=>q.wid&&!upright(q))||ev.t>25||PEACE.on||mode!=='walk'||Math.hypot(player.x-v.x,player.z-v.z)>40){ for(const q of men){ q.crook.st=q.wid&&T0-(q.meT||-99)<8?'hunt':'flee'; q.crook.t=0; } kidEnd(); toast('The kidnappers give up and run back to their bus!',2.4); return; }
       let close=0; for(const q of men) if(Math.hypot(q.x-player.x,q.z-player.z)<1.6) close++;
       if(close>=2||(close===1&&FIGHT.hp<45)) KID.grabT+=dt*(T0-FIGHT.lastAtk<.8?.2:1); else KID.grabT=Math.max(0,KID.grabT-dt*.5);
       if(KID.grabT>1.6){ ev.st='taken'; kidnapPlayer(); } return; }
@@ -10531,7 +10536,7 @@ function blkTick(dt){ for(let i=BLK.length-1;i>=0;i--){ const K=BLK[i]; K.t+=dt;
 
 function strStart(k){ const ok=k==='snatch'?strSnatch():strCar(); if(ok) STR.last=k; return ok; }
 function updateStr(dt){ helpTick(); blkTick(dt); if(!started) return; const E=STR.ev, f=pTarget();
-  if(!E){ if(mode==='interior'||(STR.next-=dt)>0) return; STR.next=12; if(KID.ev||KID.held||ROB.ev||starCount()>0||FIGHT.dead||FIGHT.ko||busy||(inFarmZone&&inFarmZone(f.x,f.z))) return; const k=STR.last==='snatch'||(STR.last===''&&MR()<.4)?'car':'snatch'; if(!strStart(k)) strStart(k==='car'?'snatch':'car'); return; }
+  if(!E){ if(mode==='interior'||(STR.next-=dt)>0) return; STR.next=12; if(KID.ev||KID.held||ROB.ev||starCount()>0||FIGHT.dead||FIGHT.ko||busy||(inFarmZone&&inFarmZone(f.x,f.z))||peaceAt(f.x,f.z,70)) return; const k=STR.last==='snatch'||(STR.last===''&&MR()<.4)?'car':'snatch'; if(!strStart(k)) strStart(k==='car'?'snatch':'car'); return; }
   E.t+=dt; const V=E.V, dV=Math.hypot(V.x-f.x,V.z-f.z); if(mode==='interior'||dV>150&&E.men.every(q=>Math.hypot(q.x-f.x,q.z-f.z)>90)){ for(const q of E.men) gangOut(q); strEnd(); return; }
   if(E.k==='snatch'){ const q=E.q, up=q.state==='crook'&&q.crook;
     if(E.ph==='come'){ if(!up||V.state!=='walk'){ strEnd(); return; } const dx=V.x-q.x, dz=V.z-q.z, d=Math.hypot(dx,dz); copMove(q,dx,dz,d>5?2.2:4.6,dt); q.yaw=lerpA(q.yaw,Math.atan2(dx,dz),Math.min(1,dt*8));
@@ -10822,7 +10827,7 @@ function updateBT(dt){ btMake(); const v=BT.v; if(!v) return; BT.t+=dt;
   if(BT.st==='sneak'){ const q=BT.grab; if(!q||!upright(q)||!q.crook||mode!=='walk'){ btGiveUp(); return; } const d=Math.hypot(q.x-player.x,q.z-player.z); if(BT.t>40){ btGiveUp(); return; }
     if(d<1.3&&T0-FIGHT.lastAtk>1){ BT.st='carry'; BT.carrier=q; q.crook.st='carry'; BT.wr=0; toast('The man grabs you from behind and throws you over his shoulder! Kick (E) to get free!',3); }
     return; }
-  if(BT.st==='grab'){ const q=BT.grab; if(!q||!upright(q)||!q.crook||mode!=='walk'||BT.t>30||Math.hypot(player.x-v.x,player.z-v.z)>45){ btGiveUp('The bandits give up and jump back in the truck!'); return; }
+  if(BT.st==='grab'){ const q=BT.grab; if(!q||!upright(q)||!q.crook||mode!=='walk'||PEACE.on||BT.t>30||Math.hypot(player.x-v.x,player.z-v.z)>45){ btGiveUp('The bandits give up and jump back in the truck!'); return; }
     const d=Math.hypot(q.x-player.x,q.z-player.z); if(d<1.4&&!FIGHT.dead) BT.grabT+=dt*(T0-FIGHT.lastAtk<.8?.25:1); else BT.grabT=Math.max(0,BT.grabT-dt*.5);
     if(BT.grabT>1.2){ BT.st='carry'; BT.carrier=q; q.crook.st='carry'; BT.wr=0; FIGHT.ko=false; toast('He throws you over his shoulder! Kick (E) to get free!',2.8); } return; }
   if(BT.st==='carry'){ const q=BT.carrier; if(!q||!upright(q)||!q.crook){ BT.carrier=null; BT.st='grab'; BT.grabT=0; NOMOVE=false; return; }
@@ -10930,6 +10935,7 @@ function mgTick(dt){ const v=MG.v; if(!v||!Number.isFinite(v.x+v.z+v.h)||!vehicl
   const B=BTY[v.type], P=bcAt(v,...B.slots[0]); player.x=P.x; player.z=P.z; player.y=P.y; player.speed=0; player.vy=0;
   crosshair(); btAim(v,AIM.pt.x,AIM.pt.y,AIM.pt.z,dt,14); player.yaw=lerpA(player.yaw,Math.atan2(AIM.pt.x-player.x,AIM.pt.z-player.z),Math.min(1,dt*10));
   rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false);
+  if(ARMS.trig&&PEACE.on){ ARMS.trig=false; peaceSay(); }
   if(ARMS.trig&&(MG.ft-=dt)<=0){ MG.ft=.085; const o=btMuzzle(v,new THREE.Vector3()); if(o){ const d=AIM.pt.clone().sub(o); if(d.lengthSq()<.05) camFwd(d); d.normalize();
       shoot(o,d,player,{dmg:40,range:190,spread:.022,muzzle:o}); flash(o); gunshot(1.25); shotsFired(player.x,player.z,true); camState.shake=Math.min(1,camState.shake+.09); } } else if(!ARMS.trig) MG.ft=Math.min(MG.ft,0); }
 // ---- the EFCC after a big reward: a minute or two later their black van comes looking for you. Get caught and they "process"
@@ -11217,7 +11223,7 @@ function robSpot(){ const fx=Math.sin(camState.yaw), fz=Math.cos(camState.yaw), 
     if(TOLLS.some(g=>Math.hypot(g.x-x,g.z-z)<40)||(AGB.posts||[]).some(g=>Math.hypot(g.x-x,g.z-z)<40)||(inFarmZone&&inFarmZone(x,z))) continue;
     return {x,z,nx,nz}; }
   return null; }
-function robStart(){ const S=robSpot(); if(!S) return false; const n=MR()<.5?3:4, v=freePed(); if(!v) return false;
+function robStart(){ const S=robSpot(); if(!S||peaceAt(S.x,S.z,45)) return false; const n=MR()<.5?3:4, v=freePed(); if(!v) return false;
   const cash=Math.round(mrr(15000,30000)/500)*500, R={x:S.x,z:S.z,ph:'rob',t:0,cash,boys:[],v:null,sayT:2,told:false,long:false,fleeTry:ROB.rep>=2&&MR()<.5};
   wakePed(v,'baba'); const vy=Math.atan2(S.nx,S.nz);   // his back to the wall, facing the street
   Object.assign(v,{x:S.x-S.nx*.6,z:S.z-S.nz*.6,y:groundY(S.x,S.z),yaw:vy,state:'toll',rob:R,post:{x:S.x-S.nx*.6,z:S.z-S.nz*.6,ry:vy},speed:0,tact:'hands_up'}); v.seq=(v.seq||0)+1; R.v=v;
@@ -13702,7 +13708,7 @@ function freshTick(dt){ const f=isFresh(); if(f!==FRESH.on){ FRESH.on=f; const e
    bus stop you can beg (people give ₦100 to ₦1,000; nobody gives to somebody who smells). */
 /* ---- church and mosque compounds: a wall with a gate and a name over it, a paved yard, loudspeakers on a pole; a canopy with chairs at a church,
    taps for washing, a water tank and prayer mats at a mosque. Each one is fitted to the free ground round the building: no wall where there is no room. */
-const LV_SITES=[];
+
 { const WL={m:null,p:null}, mats=()=>{ if(!WL.m){ WL.m=new THREE.MeshStandardMaterial({map:T.conc,vertexColors:true,roughness:.92}); WL.m.color.setRGB(1.7,1.7,1.68); WL.p=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}); } return WL; };
   const CH=['GRACE AND MERCY CHAPEL','MOUNTAIN OF PRAISE CHURCH','LIVING WATERS ASSEMBLY','VICTORY HOUSE OF PRAYER'], MO=['AL-NOOR CENTRAL MOSQUE','AR-RAHMA MOSQUE','AL-HUDA MOSQUE','AS-SALAM MOSQUE'], cnt={church:0,mosque:0};
   const paint=(g,c,s=0)=>{ const q=g.index?g.toNonIndexed():g, n=q.attributes.position.count, a=new Float32Array(n*3), k=new THREE.Color(c); for(let i=0;i<n;i++){ a[i*3]=k.r; a[i*3+1]=k.g; a[i*3+2]=k.b; } q.setAttribute('color',new THREE.BufferAttribute(a,3)); if(s){ const P=q.attributes.position, N=q.attributes.normal, U=q.attributes.uv; for(let i=0;i<n;i++){ const nx=Math.abs(N.getX(i)), ny=Math.abs(N.getY(i)); U.setXY(i,(nx>.5?P.getZ(i):P.getX(i))/s,(ny>.5?P.getZ(i):P.getY(i))/s); } } else q.deleteAttribute('uv'); return q; };
@@ -13742,6 +13748,13 @@ const LV_SITES=[];
     const mk=(L,m,sh)=>{ if(!L.length) return; const o=new THREE.Mesh(mergeGeometries(L),m); o.castShadow=sh&&Q.shadows; o.receiveShadow=true; S.g.add(o); }; mk(G,mats().m,true); mk(P,mats().p,true); S.g.position.set(h.x,0,h.z); S.g.rotation.y=h.ry; S.g.traverse(o=>{ o.updateMatrix(); }); S.g.updateMatrixWorld(true); S.g.visible=false; scene.add(S.g); LV_SITES.push(S); } }
 const inYard=(x,z)=>LV_SITES.some(({yard:Y})=>{ if(!Y) return false; const dx=x-Y[0], dz=z-Y[1]; if(Math.abs(dx)>90||Math.abs(dz)>90) return false; const u=dx*Y[2][0]+dz*Y[2][1], v=dx*Y[3][0]+dz*Y[3][1]; return u>Y[4]&&u<Y[5]&&v>Y[6]-.5&&v<Y[7]; });
 const yardOf=(x,z)=>{ for(let i=0;i<LV_SITES.length;i++){ const Y=LV_SITES[i].yard; if(!Y) continue; const dx=x-Y[0], dz=z-Y[1]; if(Math.abs(dx)>90||Math.abs(dz)>90) continue; const u=dx*Y[2][0]+dz*Y[2][1], v=dx*Y[3][0]+dz*Y[3][1]; if(u>Y[4]-.3&&u<Y[5]+.3&&v>Y[6]-3&&v<Y[7]+.3) return i+1; } return 0; };
+// peace ground: the plot of every church and mosque and PEACE.R metres around it. Nobody fights there, no weapon works, and the police, robbers and kidnappers hold their fire too (the server refuses blows between players there: server/src/peace.js)
+function peaceAt(x,z,m=PEACE.R){ for(let i=0;i<LV_SITES.length;i++){ const S=LV_SITES[i], dx=x-S.x, dz=z-S.z; if(Math.abs(dx)>110+m||Math.abs(dz)>110+m) continue; const Z=S.pz||(S.pz=peaceRect(S)), u=dx*Z[2]+dz*Z[3], v=dx*Z[4]+dz*Z[5], a=Math.max(Z[6]-u,u-Z[7],0), b=Math.max(Z[8]-v,v-Z[9],0); if(a*a+b*b<=m*m) return i+1; } return 0; }
+function peaceRect(S){ const Y=S.yard, c=Math.cos(S.ry), n=Math.sin(S.ry), r=Y?Y[2]:[c,-n], f=Y?Y[3]:[n,c]; return [S.x,S.z,r[0],r[1],f[0],f[1],Y?Y[4]:-S.hd,Y?Y[5]:S.hd,-S.hd,Y?Y[7]:S.hd+3]; }
+function peaceSay(){ if(T0-PEACE.sayT<2.5) return; PEACE.sayT=T0; const S=LV_SITES[(PEACE.on||1)-1]; toast(`Peace ground. No weapons and no fighting near the ${S&&S.kind==='mosque'&&PEACE.on?'mosque':PEACE.on?'church':'church or the mosque'}.`,2.6); }
+function peaceTick(){ const was=PEACE.on; PEACE.on=mode==='interior'?0:peaceAt(player.x,player.z); if(!PEACE.on) return; if(mode!=='walk') return;
+  const arm=ARMS.cur!=='fists'&&ARMS.cur!=='board'; if(arm){ ARMS.trig=false; ARMS.aim=false; selectWeapon('fists'); } FIGHT.buf=null;
+  if((!was||arm)&&started&&T0-(PEACE.inT??-99)>(arm?3:90)){ PEACE.inT=PEACE.sayT=T0; const k=LV_SITES[PEACE.on-1].kind; toast(arm?`Your weapon is put away. This is peace ground, near the ${k}.`:`Peace ground near the ${k}. No weapons, no fighting.`,3); } }
 let siteT=0; function siteTick(dt){ if((siteT-=dt)>0) return; siteT=.3; for(const S of LV_SITES) S.g.visible=mode!=='interior'&&Math.hypot(S.x-camera.position.x,S.z-camera.position.z)<Math.min(320,Q.draw*1.4+40); }
 /* ---- church and mosque (src/worship.js): every one on the map has a door; all churches lead to one hall and all mosques to one, so
    players meet. Sunday service, morning devotion, Bible study; the five prayers and Jumu'ah. Any player may enter any of them. */
@@ -15787,7 +15800,7 @@ function simulate(dt){ DRS.pre(); SHU.pre(); GWN.pre(); TIDY.pre(); petFB.restor
   if(started&&!busy&&!mapView.isOpen){ if(mode==='walk'){ if(RWY.on||OUTX&&OUTX.active()){} else if(SHP.ride) shipRideTick(dt); else if(MG.on) mgTick(dt); else if(CB.act) cbUpdate(dt); else updateWalk(dt,false); } else if(mode==='interior'){ if(HOMEX&&HOMEX.active()){} else if(HL.act) updateHomeAct(dt); else if(CBW.on) cbWorkTick(dt); else if(TIDY.busy()) TIDY.act(dt); else if(PETS.busy()) PETS.act(dt); else updateWalk(dt,true); homeTick(dt); } else if(mode==='enter') updateEnter(dt); else if(mode==='foot'){ if(FOOT) FOOT.update(dt); } else updateDrive(dt); }
   else if(mapView.isOpen&&mode==='drive'){ drive.speed=0; drive.v.speed=0; }
   updateEnv(dt); updateStorm(dt); if(CB.sayOn) cbSayTick(dt); if(CB.bed&&(CB.kc=(CB.kc||0)-dt)<=0){ CB.kc=1.5; if(Math.hypot(player.x-CB.bed.x,player.z-CB.bed.z)<60) cbKeepClear(); }
-  huntTick(dt); if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); gatesTick(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); vehTick(dt); kekeTick(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); if(FANS&&started) FANS.tick(dt); updateStr(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); siteTick(dt); liveTick(dt); boardTick(dt); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); bankCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); if(atSea()) updateWorld(dt); guideTick(dt); }
+  huntTick(dt); if(mode!=='interior'){ updateTraffic(dt); flyTick(dt); updatePeople(dt); updateFight(dt); updateCops(dt); gatesTick(dt); updateRaid(dt); updateCarry(dt); updateRide(dt); updateFare(dt); lateTick(dt); updateMoney(dt); updateJob(dt); vehTick(dt); kekeTick(dt); updatePicks(dt); updateArms(dt); updateDealer(dt); updateTolls(dt); updateAgb(dt); updateRob(dt); if(FANS&&started) FANS.tick(dt); updateStr(dt); updatePeds(dt); updateSkaters(dt); flyLife(dt); peaceTick(); siteTick(dt); liveTick(dt); boardTick(dt); updateUnderBridge(dt); updateIcons(dt); updateCars(dt); updateThrown(dt); updateFires(dt); updateFX(dt); updatePFX(dt); updateBoom(dt); updateBlood(dt); updateLights(dt); for(const v of vehicles) syncCar(v,dt); updateWorld(dt); recycleCars(dt); pullCars(dt); yardCars(dt); bankCars(dt); marketCars(dt); hotelPrefetch(dt); updateWorldFolk(dt); if(FOOT) FOOT.tick(dt,player.x,player.z); if(STADIUM&&STADIUM.lamps){ const on=ENV.lamp>0; if(STADIUM.lamps[0].visible!==on) for(const l of STADIUM.lamps) l.visible=on; } } else { ROOM.update(dt); if(atSea()) updateWorld(dt); guideTick(dt); }
   if(!started){ rig.root.position.set(player.x,player.y,player.z); if(hero) heroAnim(dt,0); else animHuman(rig,0,0,T0,false); camState.yaw+=dt*.05; }
   if(SHQ&&mode==='interior') SHQ.tick(dt); if(RSALE&&started) RSALE.update(dt);
   trainTick(dt); wetPeds(dt); rideTrain(dt); updateCamera(dt); trainCam(); if(atSea()) shipCam(); if(PH) PH.tick(dt); if(GD) GD.update(dt); updateBeacon(); vehHud(dt); if(SECRET) SECRET.pre(); if(FARM) FARM.update(dt); if(SECRET) SECRET.update(dt); if(GOLDS) GOLDS.update(dt); if(ANIM) ANIM.update(dt); if(BIZ) BIZ.update(dt); if(UNION) UNION.update(dt); if(POLICE) POLICE.update(dt); if(BAGX) BAGX.update(dt); DRS.update(dt); dsUpdate(dt); cbnUpdate(dt); jobTick(dt); TIDY.tick(dt); PETS.tick(dt); SERV.tick(dt); if(CRAFT&&started) CRAFT.tick(dt); hustleTick(dt); if(started){ if(mode!=='interior') wship().remind(dt); wayTick(dt); roadGuideTick(dt); stinkFx(dt); holdTick(); swimFx(dt); loveTick(dt); romTick(); yhTick(dt); owTick(dt); } heartTick(dt); lifeTick(dt); rankTick(dt); landTick(dt); if(hero&&(UNION||POLICE)) dutyWear(MYWEAR,hero.cObj,POLICE&&POLICE.duty()?'p':UNION?UNION.badge():'',WARD.cur,fitOf(WARD.cur)); gownTick(dt); crowdDraw(); updateBlobs(); SCAT.update(dt); if(TMB) TMB.update(dt); if(AIRPORT) AIRPORT.update(dt); setsUpdate(dt); try{ prefetchTick(dt); }catch(e){} raceUpdate(dt); estTick(dt); if(HOMEX) HOMEX.tick(dt); updateHUD(dt); if(started){ updateFightHUD(); skillTick(dt); skillButtons(); } updateAudio(); sndTick(dt); }
