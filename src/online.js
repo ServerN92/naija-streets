@@ -354,7 +354,7 @@ export function createOnline(api) {
     if (S.me && api.started()) { sendTick(now); if ((lookT += dt) > 1) { lookT = 0; lookTick(); const p = api.property ? api.property() : -1; if (p >= 0 && p !== S.prop && send({ t: 'rich', a: 'own', p })) S.prop = p; } }
     if (S.panel && S.me && (frameN % 90) === 0) frUI();
     if (!RS.size) { frameN++; nearSay(0, dt); return; }
-    frameN++; const t = now / 1000, cam = camera.position, maxB = api.maxBodies(), inside = api.inside();
+    frameN++; const t = now / 1000, cam = api.camAt ? api.camAt() : camera.position, maxB = api.maxBodies(), inside = api.inside();
     const myRoom = api.roomKey ? api.roomKey() : '', hold = api.holder ? api.holder() : scene, myId = S.me ? S.me.id : -1, riding = api.ridingWith ? api.ridingWith() : 0;
     const put = o => { if (o && o.parent !== hold) hold.add(o); };
     let nb = 0;
