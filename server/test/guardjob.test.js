@@ -60,7 +60,7 @@ test('a person saved: pay and one credit, on or off duty, not too often; nothing
   const b = T.mk('Bola'); T.G.handle(b, { a: 'save', k: 'kid' }); assert.equal(b.cash, 0);
 });
 test('the page: a shift from start to pay, trouble handled, leaving the post', () => {
-  const sent = [], log = []; let pos = { x: 0, z: 0 }, danger = false; const A = { naira: n => 'N' + n, send: o => sent.push(o), spot: () => ({ x: 0, z: 0 }), near: () => 0, pos: () => pos, onFoot: () => true, key: () => 'Press E', danger: () => danger, trouble: () => log.push('trouble'), calm() {}, duty: on => log.push(on ? 'on' : 'off'), toast() {}, beep() {}, changed() {}, paid() {}, saved() {}, cut() {}, promoted: n => log.push(n), hired: (m, p) => log.push(p.name) };
+  const sent = [], log = []; let pos = { x: 0, z: 0 }, danger = false; const A = { signed: () => true, naira: n => 'N' + n, send: o => sent.push(o), spot: () => ({ x: 0, z: 0 }), near: () => 0, pos: () => pos, onFoot: () => true, key: () => 'Press E', danger: () => danger, trouble: () => log.push('trouble'), calm() {}, duty: on => log.push(on ? 'on' : 'off'), toast() {}, beep() {}, changed() {}, paid() {}, saved() {}, cut() {}, promoted: n => log.push(n), hired: (m, p) => log.push(p.name) };
   const J = PG.createGuardJob(A), me = o => J.on({ t: 'grdme', m: { on: 1, p: 0, sh: 0, c: 2, n: 0, cut: 0, sv: 0, earned: 0, ...o } }); me(); assert.equal(J.rank().n, 'Security Guard · N360000 a day'); J.act(); assert.deepEqual(sent.pop(), { a: 'start' });
   J.S.go = 4; J.on({ t: 'grdok', m: 'x' }); assert.equal(log.pop(), 'Oluwaseun Motors car stand');
   const go = () => J.on({ t: 'grdshift', ms: 360e3, c: 2, n: 1 }); go(); let seen = 0; for (let i = 0; i < 4000 && !sent.length; i++) { J.tick(.1); if (J.W.bad) { seen++; J.act(); } assert.ok(J.goal()); }
@@ -68,4 +68,14 @@ test('the page: a shift from start to pay, trouble handled, leaving the post', (
   go(); pos = { x: 60, z: 0 }; for (let i = 0; i < 200 && !sent.length; i++) J.tick(.1); assert.equal(sent.pop()?.a, 'end'); J.stop();
   pos = { x: 0, z: 0 }; go(); J.tick(.1); danger = true; pos = { x: 60, z: 0 }; for (let i = 0; i < 600; i++) J.tick(.1); assert.equal(sent.length, 0, 'time to save somebody'); pos = { x: 0, z: 0 }; J.tick(.1); assert.equal(J.W.far, 0);
   assert.equal(J.killed(), true); J.saved('bag'); J.saved('kid'); assert.deepEqual(sent, [{ a: 'kill' }, { a: 'save', k: 'kid' }]); me({ cut: 8 }); assert.match(J.rank().n, /N252000/);
+});
+test('the page: the line drops at the end of a shift, or the page is opened again in the middle of one', () => {
+  const sent = [], said = []; let on = true; const A = { signed: () => on, naira: n => 'N' + n, send: o => on && sent.push(o), spot: () => ({ x: 0, z: 0 }), near: () => 0, pos: () => ({ x: 0, z: 0 }), onFoot: () => true, key: () => 'E', danger: () => false, trouble() {}, calm() {}, duty() {}, toast: t => said.push(t), beep() {}, changed() {}, paid() {}, promoted() {} };
+  const J = PG.createGuardJob(A), me = o => J.on({ t: 'grdme', m: { on: 1, p: 0, sh: 0, c: 2, n: 0, cut: 0, sv: 0, earned: 0, ...o } }); me({ run: 200e3 }); J.tick(.1); assert.equal(J.W.on, true, 'the shift goes on'); assert.ok(J.W.left > 190 && J.W.left < 201);
+  on = false; for (let i = 0; i < 2600; i++) { J.tick(.1); if (J.W.bad) J.act(); } assert.equal(J.W.sent, true); assert.equal(sent.length, 0); on = true; for (let i = 0; i < 120 && !sent.length; i++) J.tick(.1); assert.equal(sent.pop().a, 'end');
+  me({ on: 0 }); assert.equal(J.W.on, false, 'another work ends the shift'); on = false; me(); J.act(); assert.match(said.at(-1), /line is bad/);
+});
+test('a running shift is told to a page that opens again, and another place can be picked when no page runs it', () => {
+  const T = setup(), a = T.mk('Ada'); T.G.handle(a, { a: 'join', c: 5 }); a.p = { has: true, x: 5000, z: 77 }; T.G.handle(a, { a: 'start' }); T.adv(2 * MIN); T.G.handle(a, { a: 'info' }); assert.equal(T.last('Ada', 'grdme').m.run, 4 * MIN);
+  T.G.handle(a, { a: 'join', c: 1, f: 1 }); assert.equal(T.last('Ada', 'grdme').m.c, 1); assert.equal(T.last('Ada', 'grdme').m.run, 0); T.G.handle(a, { a: 'end' }); assert.equal(a.cash, 0, 'the lost shift pays nothing');
 });

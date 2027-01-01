@@ -16,8 +16,8 @@ export function createFootballJob(A) {
   const done = () => on1() && (trainDay() ? drillsLeft() <= 0 : S.me.n >= PER_DAY);
   const prog = () => { const u = S.me && S.me.up, nx = TEAMS[tm() + 1]; if (!u || !nx) return { next: '', from: 0, to: 0, n: 1, of: 1 }; const k = u.reduce((a, [, h, w]) => a + Math.min(1, h / w), 0) / u.length; return { next: nx[0], from: 0, to: 100, n: Math.floor(k * 100), of: 100 }; };
   const rank = () => { const g = prog(); return { n: `${title()} · ${N(TEAMS[tm()][1])} a win`, pay: 0, next: g.next, pts: g.next ? g.n : 100, of: g.to, from: 0, by: 'percent of what your coach asks', u: 'percent', pol: false, set: '' }; };
-  const signUp = () => { if (!on1()) return; A.send({ a: 'in', role: S.role }); };
-  function train(k) { if (NM.live) return; if (!canTrain(k)) return A.toast(trainDay() ? `You have trained your ${k} two times today.` : `Today is a match day. Training starts in ${mins(left('train'))}.`, 3.2); S.ask = k; A.send({ a: 'train', k }); }
+  const signUp = () => { if (!on1()) return; if (!A.signed()) return A.toast('The line is bad. Wait small and try again.', 3); S.sign = 1; A.send({ a: 'in', role: S.role }); };
+  function train(k) { if (NM.live) return; if (!A.signed()) return A.toast('The line is bad. Wait small and try again.', 3); if (!canTrain(k)) return A.toast(trainDay() ? `You have trained your ${k} two times today.` : `Today is a match day. Training starts in ${mins(left('train'))}.`, 3.2); S.ask = k; A.send({ a: 'train', k }); }
   // the rows a footballer finds at the stadium's gate
   function menu() {
     if (!A.signed()) return []; if (!on1()) return [{ name: '⚽ Become a footballer', sub: `Play for ${TEAMS[0][0]}. ${N(TEAMS[0][1])} for every match you win`, price: 0, btn: 'JOIN', act: () => { A.closeMenu(); A.openApp(); } }];
@@ -35,16 +35,16 @@ export function createFootballJob(A) {
   function goal() { if (!on1() || NM.live) return null; const p = place(); if (!queued()) return null; const d = p ? Math.hypot(A.pos().x - p.x, A.pos().z - p.z) : 0; return { id: 'fbl_wait', ic: 'shield', tag: `${title()} · match day`, t: A.indoors() && left('q') < 60e3 ? 'Go outside for your match' : `Kick-off in ${clock(left('q'))}. The bus will pick you up`, calm: d >= 0 }; }
   function on(m) {
     switch (m.t) {
-      case 'fblme': { const was = S.me; S.me = m.m; S.me.p = m.m.tm; S.at = Date.now(); S.fresh = 0; if (!m.m.live) { S.go = null; if (NM.match && !NM.ended) NM.on({ t: 'fbloff' }); } A.kit(was); A.changed(); return; }
-      case 'fblgo': if (NM.live && !NM.training) { NM.on(m); back(); return; } S.go = m; S.try = 0; return;
+      case 'fblme': { const was = S.me; S.me = m.m; S.me.p = m.m.tm; S.at = Date.now(); S.fresh = 0; if (!m.m.live) { S.go = null; if (NM.match && !NM.ended) NM.on({ t: 'fbloff' }); } A.kit(was); if (S.sign && queued()) A.toast(`⚽ You are in! Kick-off in ${mins(left('q'))}. Be outside then: the team bus picks you up where you are.`, 4.5); S.sign = 0; A.changed(); return; }
+      case 'fblgo': if (m.re) S.backT = -1e9; if (NM.live && !NM.training) { NM.on(m); back(); return; } S.go = m; S.try = 0; return;
       case 'fbls': case 'fblev': NM.on(m); return;
       case 'fblend': { S.go = null; const seen = NM.match; NM.on(m); if (m.pay) A.paid(m); if (!seen) A.toast(m.why ? `⚽ Your match is over, ${m.s[m.t0]} - ${m.s[1 - m.t0]}. You did not play it, so there is no pay.` : `⚽ Your match is over, ${m.s[m.t0]} - ${m.s[1 - m.t0]}. ${N(m.pay)} paid.`, 5); if (m.up) A.promoted(m.up, TEAMS[Math.min(2, tm() + 1)][1]); return; }
       case 'fbloff': S.go = null; NM.on(m); gone(); return;
-      case 'fbltrain': S.ask = null; if (!A.free()) { A.send({ a: 'stop' }); return; } W.on = true; A.closePhone(); NM.train(m.k, m.ms, A.pitch()).then(ok => { if (!ok) A.toast('The training pitch did not open. Try again.', 3); A.changed(); }); return;
+      case 'fbltrain': S.ask = null; if (!A.free()) { A.send({ a: 'stop' }); A.toast('Close everything first, then start the training again.', 3); return; } W.on = true; A.closePhone(); NM.train(m.k, m.ms, A.pitch()).then(ok => { if (!ok) A.toast('The training pitch did not open. Try again.', 3); A.changed(); }); return;
       case 'fblwait': NM.trained(m); return;
       case 'fbldone': NM.trained(m); if (m.up) A.promoted(m.up, TEAMS[Math.min(2, tm() + 1)][1]); return;
       case 'ok': if (S.join) { S.join = 0; A.hired(m.m, place()); return; } A.toast(m.m, 3.4); return;
-      case 'err': S.join = 0; S.ask = null; NM.trained(m); A.toast(m.m, 3.8); A.changed(); return; } }
+      case 'err': S.join = S.sign = 0; S.ask = null; NM.trained(m); A.toast(m.m, 3.8); A.changed(); return; } }
 
   // the Football app
   function view(T) {

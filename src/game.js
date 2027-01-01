@@ -14641,7 +14641,7 @@ function guardSpot(c){ const P=GDX.PLACES[c], a=P&&guardAnchor(P[0]), old=GRD.at
 const guardPost=()=>GRD.J.me&&GRD.J.me.on?guardSpot(GRD.J.me.c):null, guardNearest=()=>{ const f=jobPos(); let b=0, bd=1e18; GDX.PLACES.forEach((P,c)=>{ const a=guardAnchor(P[0]), d=a?Math.hypot(a.x-f.x,a.z-f.z):1e18; if(d<bd){ bd=d; b=c; } }); return b; };
 // somebody near you is being taken or robbed: a guard may leave the post to help
 const guardDanger=()=>{ const f=jobPos(), n=q=>!!q&&Math.hypot(q.x-f.x,q.z-f.z)<150; return n(ROB.ev)||n(KID.ev&&(KID.ev.vic||KID.ev.v))||n(STR.ev&&STR.ev.V)||BC.st!=='off'&&(n(BC.vic)||BC.tr.some(T=>n(T.v))); };
-GRD.J=GDX.createGuardJob({...jobAct('guardjob','Guard company','#3c4a2a','🛡️'),send:grdSend,spot:guardSpot,near:guardNearest,onFoot:()=>mode==='walk',key:()=>EKEY(),danger:guardDanger,join:c=>{ jobTake('guard'); grdSend({a:'join',c}); },quit:()=>grdSend({a:'quit'}),
+GRD.J=GDX.createGuardJob({...jobAct('guardjob','Guard company','#3c4a2a','🛡️'),send:grdSend,spot:guardSpot,near:guardNearest,onFoot:()=>mode==='walk',key:()=>EKEY(),danger:guardDanger,join:c=>{ jobTake('guard'); grdSend({a:'join',c,f:GRD.J.W.on?0:1}); },quit:()=>grdSend({a:'quit'}),
   paid:()=>{ cashHUD(); if(PH) PH.event('hustle'); },   // (no street cred for a shift: only for a person saved)
   saved:()=>{ credAdd('rescue',80,false,'you saved somebody'); cashHUD(); if(PH) PH.event('hustle'); },
   cut:n=>{ if(PH) PH.event('sms',{id:'guardjob',n:'Guard company',c:'#3c4a2a',e:'🛡️',x:`You killed an innocent person. Your pay is 30% lower for your next ${n} shifts. Your gun is for bandits and robbers only.`}); },
