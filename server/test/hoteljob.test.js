@@ -73,5 +73,6 @@ test('the hotel page: the pay is asked for again after a bad line, never twice, 
   J.bed().act(); J.leave().act(); assert.equal(J.W.i, 1); J.bed().act(); G.room = 'room'; J.leave().act(); assert.ok(J.W.sent); assert.equal(sent.pop().a, 'end'); J.on({ t: 'htlwait', ms: 20e3 });
   for (let i = 0; i < 190; i++) J.tick(.1); assert.equal(sent.length, 0, 'not before the time'); for (let i = 0; i < 20; i++) J.tick(.1); assert.equal(sent.length, 1); sent.length = 0;
   G.on = false; for (let i = 0; i < 300; i++) J.tick(.1); assert.equal(sent.length, 0); G.on = true; for (let i = 0; i < 60; i++) J.tick(.1); assert.equal(sent.length, 1); J.on({ t: 'htlpaid', n: 1, pay: 1, ok: 2, of: 2, p: 1 }); assert.ok(!J.W.on);
-  J.on({ t: 'htlshift', k: 'rooms', n: 2, p: 1 }); J.stop(); G.went = null; J.leave().act(); assert.ok(G.went, 'the shift ended while you were in the room: the door still opens');
+  J.on({ t: 'htlshift', k: 'rooms', n: 2, p: 1 }); J.on({ t: 'htlme', m: { on: 1, h: 0, p: 1, sh: 5, n: 1, crew: [] } }); assert.ok(J.W.on); J.on({ t: 'htlme', m: { on: 0, h: 0, p: 1, sh: 5, n: 1, crew: [] } }); assert.ok(!J.W.on, 'left the work in the middle: the shift stops'); assert.match(said.at(-1), /You left this work/);
+  J.on({ t: 'htlme', m: { on: 1, h: 0, p: 1, sh: 5, n: 1, crew: [] } }); J.on({ t: 'htlshift', k: 'rooms', n: 2, p: 1 }); J.stop(); G.went = null; J.leave().act(); assert.ok(G.went, 'the shift ended while you were in the room: the door still opens');
 });

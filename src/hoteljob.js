@@ -117,7 +117,7 @@ export function createHotelJob(A) {
     return { ...c, t: W.k === 'clean' ? (q.f ? there : lob) ? `Clean ${q.f ? `floor ${q.f}` : 'the lobby'} · ${A.dirtLeft()} left` : q.f ? `Take the lift to floor ${q.f} and clean it` : 'Go down and clean the lobby' : W.k === 'rooms' ? A.inRoom() ? W.bed ? 'Clean the floor, then go out' : 'Make the bed and clean the floor' : there ? `Clean ${roomName(q)}` : up : W.k === 'bags' ? W.st ? there ? `Bring the bag to ${roomName(q)}` : up : 'Take the bag from the guest' : W.k === 'serve' ? W.st ? there ? `Bring the food to ${roomName(q)}` : up : 'Take the food at the bar door' : W.k === 'check' ? there ? `Check ${roomName(q)}` : up : 'Stand behind the desk and help the guest' }; }
 
   function on(m) {
-    if (m.t === 'htlme') { S.me = m.m; A.changed(); return; }
+    if (m.t === 'htlme') { const h0 = S.me ? S.me.h : -1; S.me = m.m; if (W.on && !W.sent && !(S.me.on && S.me.h === h0)) stop(S.me.on ? 'You moved. This shift is not paid.' : 'You left this work. This shift is not paid.'); A.changed(); return; }   // (before, a worker who left in the middle went on cleaning for nothing)
     if (m.t === 'htlshift') return begin(m);
     if (m.t === 'htlwait') { W.rt = 8 - (m.ms + 400) / 1000; return; }   // (too quick: asked again when the time is up)
     if (m.t === 'htlshare') { A.toast(`🏨 ${m.n} booked a room in your hotel. ${N(m.x)} for the manager.`, 4); return; }
