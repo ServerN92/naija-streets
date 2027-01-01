@@ -11,8 +11,8 @@ const CSS = `#tchP{position:fixed;left:50%;top:calc(12px + var(--st,0px));transf
 #tchP .q{font:600 20px/1.22 'Barlow Semi Condensed','Barlow',sans-serif;margin:7px 0 10px;text-wrap:balance}#tchP .o{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tchP .o.two{grid-template-columns:1fr 1fr}#tchP .o.one{grid-template-columns:1fr}
 #tchP button{appearance:none;border:0;border-radius:11px;min-height:46px;padding:7px 10px;background:#2b3240;color:#fff;font:600 15px/1.18 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer}#tchP button kbd{font:600 12px/1 'Barlow',sans-serif;border:1px solid rgba(255,255,255,.35);border-radius:5px;padding:3px 5px;color:rgba(255,255,255,.75);background:none}body.touchui #tchP kbd{display:none}
 #tchP button:active{filter:brightness(1.2)}#tchP button.ok{background:#2f8a57}#tchP button.no{background:#a8402f}#tchP button.main{background:#2f8a57}#tchP .n{margin-top:9px;font-size:14px;color:#ffd08a}#tchP .n.g{color:#a9dcb8}#tchP .n.r{color:#ffb3a3}#tchP .s{color:rgba(255,255,255,.8);font-size:15px;margin:2px 0 11px}#tchP .s p{margin:0 0 4px}
-body.tchon #task,body.tchon #wayTurn,body.tchon .hud .me,body.tchon #lookhint,body.tchon #nwC,body.tchon #nwK{display:none!important}body.tchon .toast:not(.carecard):not(.romcard){top:auto;bottom:calc(120px + var(--st,0px))}
-@media (max-height:480px){#tchP{padding:7px 11px 9px;width:min(460px,calc(100vw - 390px));top:calc(6px + var(--st,0px))}#tchP .q{font-size:16.5px;margin:4px 0 7px}#tchP button{min-height:38px;font-size:13.5px;padding:4px 7px}#tchP .o{gap:6px}#tchP .n{margin-top:5px;font-size:13px}#tchP .s{font-size:13.5px;margin-bottom:7px}}
+body.tchon:has(#menu:not([hidden])) #tchP{display:none}body.tchon .big{top:auto;bottom:calc(74px + var(--st,0px))}body.tchon #task,body.tchon #wayTurn,body.tchon .hud .me,body.tchon #lookhint,body.tchon #nwC,body.tchon #nwK{display:none!important}body.tchon .toast:not(.carecard):not(.romcard){top:auto;bottom:calc(120px + var(--st,0px))}
+@media (max-height:480px){#tchP{padding:7px 11px 9px;left:calc(50% - 52px);width:min(460px,calc(100vw - 390px));top:calc(6px + var(--st,0px))}#tchP .q{font-size:16.5px;margin:4px 0 7px}#tchP button{min-height:38px;font-size:13.5px;padding:4px 7px}#tchP .o{gap:6px}#tchP .n{margin-top:5px;font-size:13px}#tchP .s{font-size:13.5px;margin-bottom:7px}}
 @media (max-width:560px){#tchP .o{grid-template-columns:1fr}#tchP button{min-height:42px}#tchP .q{font-size:18px}}`;
 
 export function createTeach(A) {
@@ -77,7 +77,7 @@ export function createTeach(A) {
   // the class as it is now (between the lessons)
   function sync(say) { const K = P(), m = S.me; if (!K || !m || !m.on || S.L || S.vote) return; K.set(m.c, m.kids, m.f, []); for (let i = 0; i < 20; i++) { K.sign(i, null); K.rest(i); } A.board([cls(m.c), m.v ? 'Time for the vote!' : m.n >= PER_DAY ? 'See you tomorrow' : `Season ${m.s} · lesson ${m.l + 1} of ${SEASON}`]); if (say) A.toast(`"Good morning, teacher!"`, 2.4); }
   function on(m) {
-    if (m.t === 'tchme') { const was = S.me; S.me = m.m; if (S.L && !m.m.on) { S.L = null; hide(); } if (!S.L && !S.vote && !S.done) sync(); return was; }
+    if (m.t === 'tchme') { const was = S.me; S.me = m.m; if (S.L && !m.m.on) { S.L = null; hide(); } else if (S.L && m.m.w === 0) { S.L = null; lock = 0; hide(); A.toast && A.toast('The line was lost for too long. Start the lesson again.', 4); } if (!S.L && !S.vote && !S.done) sync(); return was; }
     if (m.t === 'tchgo') return start(m); if (m.t === 'tchr') return reply(m); if (m.t === 'tchpaid') return paid(m); if (m.t === 'tchvote') return vote(m);
     if (m.t === 'err') { lock = 0; if (S.L && S.L.ph === 'book') { S.L = null; hide(); sync(); } } }
   // every picture while you are in the class

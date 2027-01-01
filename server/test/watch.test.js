@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { openDb } from '../src/db.js';
 import { createWorld, PROTO } from '../src/world.js';
 import { createAdmin } from '../src/admin.js';
-import { cleanWhy, WT } from '../src/watch.js';
+import { cleanWhy, createWatch, WT } from '../src/watch.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function line() { const H = {}, got = []; return { open: true, alive: true, got, send: s => got.push(JSON.parse(s)), on: (k, f) => { (H[k] ||= []).push(f); }, close() { this.open = false; for (const f of H.close || []) f(); }, ping() { }, say: m => { for (const f of H.message || []) f(typeof m === 'string' ? m : JSON.stringify(m)); } }; }
@@ -69,4 +69,21 @@ test('inside a building the map shows the door, not the numbers of the room', as
   const { world, enter, ask } = await city(), A = await enter('Halima', '1.1.1.9'), at = async () => (await ask('live')).d.p[0].slice(2, 6), go = (x, z, inn) => A.ws.say({ t: 'p', x, y: 0, z, r: 0, s: 0, a: 'i', ...(inn ? { in: inn } : {}) });
   go(2, -1, 'let:zinc:-31:-582Halima'); assert.deepEqual((await at()).slice(0, 2), [-31, -582]); go(140, 77); assert.deepEqual((await at()).slice(0, 2), [140, 77]);
   go(3, 4, 'mall'); const q = await at(); assert.deepEqual(q.slice(0, 2), [140, 77]); assert.ok(q[3]); world.stop();
+});
+
+test('time played: today, 7 and 30 days in Lagos days, a visit over midnight in both days, and the visit going on now', () => {
+  const db = openDb(':memory:'), on = new Map(), H = 36e5, D = 864e5, MID = Date.UTC(2027, 0, 9, 23), t = MID + 10 * H;   // 10 in the morning of 10 January in Lagos
+  const id = ['Ada', 'Bola', 'Chi', 'Dayo'].map(name => db.addUser({ name, salt: Buffer.from('s'), hash: Buffer.from('h'), email: '', now: t, cash: 0 })), w = createWatch({ db, online: on, now: () => t });
+  const out = (u, end, m) => db.raw.prepare("INSERT INTO ev(uid,t,k,s) VALUES(?,?,'out',?)").run(u, end, m);
+  out(id[0], MID + H, 120); out(id[0], MID - 6 * D + 2 * H, 30); out(id[0], MID - 7 * D + 2 * H, 50); out(id[0], MID - 29 * D + H, 90); out(id[0], MID - 40 * D, 600); out(id[1], MID + 3 * H, 45); out(id[2], MID + H, 0);
+  const a = w.played(id[0]); assert.deepEqual([a.day, a.week, a.month], [60, 150, 260]); assert.equal(a.days.length, 30); assert.deepEqual([a.days[29], a.days[28], a.days[23], a.days[22], a.days[0]], [60, 60, 30, 50, 60]);
+  on.set(id[3], { user: { id: id[3], name: 'Dayo' }, watch: { t0: t - 2 * H } }); assert.equal(w.played(id[3]).day, 120);
+  const r = w.active(); assert.deepEqual(r.day.rows.map(x => [x.name, x.m, x.v]), [['Dayo', 120, 1], ['Ada', 60, 1], ['Bola', 45, 1]]); assert.equal(r.day.n, 3); assert.equal(r.day.all, 225);
+  assert.deepEqual(r.week.rows.map(x => [x.name, x.m]), [['Ada', 150], ['Dayo', 120], ['Bola', 45]]); assert.equal(r.month.rows[0].m, 260); assert.deepEqual([w.played(id[2]).month, r.month.n], [0, 3]);
+});
+
+test('the owner sees the time and the gender on a player, and the most active list; nobody else does', async () => {
+  const { db, world, enter, ask } = await city(), A = await enter('Amaka', '1.1.1.1'); A.ws.say({ t: 'look', c: 'p_ada', f: 1, g: 'f' }); db.raw.prepare("INSERT INTO ev(uid,t,k,s) VALUES(?,?,'out',5)").run(A.uid, Date.now() - 1);
+  const u = (await ask('user?id=' + A.uid)).d; assert.equal(u.sx, 'f'); assert.equal(u.played.month, 5); assert.equal((await ask('active')).d.month.rows[0].sx, 'f'); assert.equal((await ask('active', null, 'wrong')).code, 401);
+  const s = (await ask('stats')).d; assert.equal(s.sexes.all.f, 1); assert.equal(s.active.month.rows[0].name, 'Amaka'); assert.equal((await ask('list?sx=f')).d.rows[0].sx, 'f'); world.stop();
 });

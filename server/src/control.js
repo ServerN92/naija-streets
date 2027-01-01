@@ -26,6 +26,9 @@ const REAL = '(l.d - l.held)';
 
 // kinds of device in the filter: [the systems in it]
 const KINDS = { android: ['android'], ios: ['ios'], pc: ['windows', 'mac', 'linux', 'chromeos', 'other'] };
+// a man or a woman: from the character they chose (the saved look); nothing when they have not chosen one yet
+const SEX = "(CASE WHEN json_valid(u.look) THEN CASE json_extract(u.look, '$.g') WHEN 'm' THEN 'm' WHEN 'f' THEN 'f' END END)";
+const SEXES = { m: `${SEX} = 'm'`, f: `${SEX} = 'f'`, none: `${SEX} IS NULL` };
 const LIST = 20000;   // the most players in one downloaded list
 
 export function createControl({ db, world, dbFile = '', backupDir = '', now = () => Date.now() }) {
@@ -41,24 +44,33 @@ export function createControl({ db, world, dbFile = '', backupDir = '', now = ()
     return ['(instr(u.lname, ?) > 0 OR instr(COALESCE(u.email, \'\'), ?) > 0 OR u.id = ?)', [s, s, n ? +n[1] : -1]];
   }
   // the same choice for the page and for the downloaded list
-  function pick({ text, group, os, ct }) {
+  function pick({ text, group, os, ct, sx }) {
     const t = now(), G = own(GROUPS, group) || GROUPS.all, on = onlineIds(), [w, a] = find(text), args = [...G[2](t, on), ...a];
-    const K = own(KINDS, os), land = String(ct || '').slice(0, 60); if (K) args.push(...K); if (land) args.push(land);
-    return { args, from: `FROM users u LEFT JOIN rich r ON r.uid = u.id LEFT JOIN udev d ON d.uid = u.id AND d.cur = 1 LEFT JOIN unews w ON w.uid = u.id WHERE ${G[1]} AND ${w}${K ? ` AND d.os IN (${K.map(() => '?').join()})` : ''}${land ? ' AND d.ct = ?' : ''}` };
+    const X = own(SEXES, sx), K = own(KINDS, os), land = String(ct || '').slice(0, 60); if (K) args.push(...K); if (land) args.push(land);
+    return { args, from: `FROM users u LEFT JOIN rich r ON r.uid = u.id LEFT JOIN udev d ON d.uid = u.id AND d.cur = 1 LEFT JOIN unews w ON w.uid = u.id WHERE ${G[1]} AND ${w}${X ? ` AND ${X}` : ''}${K ? ` AND d.os IN (${K.map(() => '?').join()})` : ''}${land ? ' AND d.ct = ?' : ''}` };
   }
   const last = (x, as) => `(SELECT ${x} FROM ledger l WHERE l.uid = u.id ORDER BY l.t DESC, l.id DESC LIMIT 1) ${as}`, LASTM = last('l.d - l.held', 'ld') + ', ' + last('l.t', 'lt');   // the last change of their money
   const DEV = 'd.os d_os, d.code d_code, d.scr d_scr, d.ver d_ver, d.br d_br, d.ct d_ct, d.t d_t, w.yes news';
-  function players({ text, group, sort, os, ct, page = 0, per = 50 }) {
-    const { from, args } = pick({ text, group, os, ct });
+  function players({ text, group, sort, os, ct, sx, page = 0, per = 50 }) {
+    const { from, args } = pick({ text, group, os, ct, sx });
     return { n: q(`SELECT COUNT(*) n ${from}`).get(...args).n, page, per,
-      rows: q(`SELECT u.*, MAX(COALESCE(r.worth, 0), u.cash) worth, ${LASTM}, ${DEV} ${from} ORDER BY ${own(SORT, sort) || SORT.id} LIMIT ? OFFSET ?`).all(...args, per, page * per) };
+      rows: q(`SELECT u.*, ${SEX} sx, MAX(COALESCE(r.worth, 0), u.cash) worth, ${LASTM}, ${DEV} ${from} ORDER BY ${own(SORT, sort) || SORT.id} LIMIT ? OFFSET ?`).all(...args, per, page * per) };
   }
-  function everyone(o) { const { from, args } = pick(o); return q(`SELECT u.id, u.name, u.email, u.created, u.seen, ${DEV} ${from} ORDER BY ${own(SORT, o.sort) && o.sort !== 'worth' ? SORT[o.sort] : SORT.id} LIMIT ${LIST}`).all(...args); }
+  function everyone(o) { const { from, args } = pick(o); return q(`SELECT u.id, u.name, u.email, u.created, u.seen, ${SEX} sx, ${DEV} ${from} ORDER BY ${own(SORT, o.sort) && o.sort !== 'worth' ? SORT[o.sort] : SORT.id} LIMIT ${LIST}`).all(...args); }
   function groups() {   // how many are in each group, in one pass
     const t = now(), on = onlineIds(), K = Object.keys(GROUPS), args = K.flatMap(k => GROUPS[k][2](t, on));
     const r = q(`SELECT ${K.map(k => `COALESCE(SUM(${GROUPS[k][1]}), 0) g_${k}`).join(', ')} FROM users u`).get(...args);
     return K.map(k => ({ k, name: GROUPS[k][0], n: r['g_' + k] }));
   }
+
+  // how many men and women: of everybody, online now, who played this week, and who joined this week
+  function sexes() {
+    const t = now(), W = { all: ['1', []], online: GROUPS.online.slice(1), week: GROUPS.active7.slice(1), new7: GROUPS.new7.slice(1) }, K = Object.keys(W);
+    const args = k => (k === 'all' ? [] : W[k][1](t, onlineIds())), X = Object.keys(SEXES);
+    const r = q(`SELECT ${K.flatMap(k => X.map(x => `COALESCE(SUM(${W[k][0]} AND ${SEXES[x]}), 0) ${k}_${x}`)).join(', ')} FROM users u`).get(...K.flatMap(k => X.flatMap(() => args(k))));
+    return Object.fromEntries(K.map(k => [k, Object.fromEntries(X.map(x => [x, r[k + '_' + x]]))]));
+  }
+  const sexOf = uid => (q(`SELECT ${SEX} sx FROM users u WHERE u.id = ?`).get(uid) || {}).sx || '';
 
   // what a player owns, from their life record
   function owns(uid) {
@@ -97,5 +109,5 @@ export function createControl({ db, world, dbFile = '', backupDir = '', now = ()
     return { up: Math.round(process.uptime()), node: process.version, mem: process.memoryUsage().rss, memAll: os.totalmem(), load: os.loadavg()[0], online: world.online, conns: world.conns || 0,
       db: dbFile ? size(dbFile) + size(dbFile + '-wal') : 0, disk, backups, sessions: q('SELECT COUNT(*) n FROM sessions').get().n, moves: q('SELECT COALESCE(MAX(id), 0) m FROM ledger').get().m };
   }
-  return { players, everyone, groups, owns, money, heldCount, server };
+  return { players, everyone, groups, sexes, sexOf, owns, money, heldCount, server };
 }

@@ -128,3 +128,7 @@ test('furniture in a house you rent: kept under its TO LET name, nothing else ge
   const k = 'let:self:-120:455', L = lifeOk({ deco: { [k]: [['bed_queen', 0, 1, 2, 0]], 'let:<b>:1:2': [['bed_queen', 0, 1, 2, 0]], 'let:self:1': [['bed_queen', 0, 1, 2, 0]] }, store: { [k]: ['tv_55'] }, boxes: [['tv_55', k, 5, 'door']] });
   assert.deepEqual(L.deco, { [k]: [['bed_queen', 0, 1, 2, 0]] }); assert.deepEqual(L.store, { [k]: ['tv_55'] }); assert.equal(L.boxes.length, 1);
 });
+test('cooked plates in your kitchen are kept: known dishes, whole plates, nine at most', async () => {
+  assert.deepEqual(lifeOk({ plates: { jollof: 2, eba: 40, yam: 1.9, noodles: 0, beans: '3', gold: 5, __proto__: { ofada: 3 } } }).plates, { jollof: 2, eba: 9, yam: 1 }); assert.deepEqual(lifeOk({ plates: [1, 2] }).plates, {}); assert.deepEqual(lifeOk({}).plates, {});
+  const { HOMEFOOD } = await import('../src/bag.js'), { DISH_PIC } = await import('../../src/food.js'); assert.deepEqual([...HOMEFOOD].sort(), Object.values(DISH_PIC).sort(), 'the kitchen and the bag know the same dishes');
+});

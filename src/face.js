@@ -25,7 +25,7 @@ export function createFaces(THREE) {
     if (++n % 60 === 0) for (let i = L.length - 1; i >= 0; i--) if (!live(L[i].root)) L.splice(i, 1);
     const cx = cam.position.x, cz = cam.position.z;
     for (const e of L) {
-      const r = e.root, ud = r.userData; if (ud.talkT > 0) ud.talkT -= dt;
+      const r = e.root, ud = r.userData; if (ud.talkT > 0) ud.talkT -= dt; if (ud.joyT > 0) ud.joyT -= dt;
       if (!visible(r)) continue;
       r.getWorldPosition(_p); const d = Math.hypot(_p.x - cx, _p.z - cz); if (d > 26) continue;   // too far to see a face
       // blink: every 2-6 s, a little under a fifth of a second
@@ -36,7 +36,7 @@ export function createFaces(THREE) {
       const talking = ud.talkT > 0 || (e.ctx && e.ctx.clip && TALK.test(e.ctx.clip));
       e.ph += dt; const want = talking ? Math.max(0, .15 + .55 * Math.sin(e.ph * 13) * Math.sin(e.ph * 4.7 + 1) + .3 * Math.sin(e.ph * 23)) : 0;
       e.mo += (Math.min(1, want) - e.mo) * Math.min(1, dt * 18); if (e.o != null) e.inf[e.o] = e.mo;
-      if (e.s != null) e.inf[e.s] = e.sm + (talking ? .15 : 0);
+      if (e.s != null) { e.j = (e.j || 0) + ((ud.joyT > 0 ? 1 : 0) - (e.j || 0)) * Math.min(1, dt * 9); e.inf[e.s] = (e.sm + (talking ? .15 : 0)) * (1 - e.j) + e.j * 1.6; }   // (joyT: a big smile, the money dance; the lips stay closed, there are no teeth)
       // look at you: a near person turns the head (not the body) toward you, smoothly, and only if you are in front
       if (!e.bone || !e.look || !me) continue;
       const B = e.bone;

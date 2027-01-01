@@ -38,6 +38,7 @@ const CSS = `
 .iph-bat{width:6.2cqw;height:2.9cqw;border:.35cqw solid rgba(255,255,255,.55);border-radius:.9cqw;padding:.3cqw;box-sizing:border-box;position:relative}
 .iph-bat::after{content:'';position:absolute;right:-1cqw;top:.8cqw;width:.6cqw;height:1.1cqw;border-radius:0 .3cqw .3cqw 0;background:rgba(255,255,255,.55)}
 .iph-bat i{display:block;height:100%;background:#fff;border-radius:.4cqw}
+.iph-scr:has(>.iph-app.light) .iph-st{color:#16181d;text-shadow:none}.iph-scr:has(>.iph-app.light) .iph-bat{border-color:rgba(0,0,0,.5)}.iph-scr:has(>.iph-app.light) .iph-bat::after{background:rgba(0,0,0,.5)}.iph-scr:has(>.iph-app.light) .iph-bars i,.iph-scr:has(>.iph-app.light) .iph-bat i{background:#16181d}
 .iph-home{position:absolute;inset:0;transition:transform .3s,opacity .3s,filter .3s}
 .iph-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:13.5cqw 5.5cqw 30cqw;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}.iph-scroll::-webkit-scrollbar{display:none}   /* the apps scroll up under the dock when the screen is short (a phone held sideways) */
 .iph-home.away{transform:scale(.9);opacity:0;filter:blur(4px);pointer-events:none}

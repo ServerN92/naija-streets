@@ -25,21 +25,24 @@ export const BAG = {
   fee: { atm: [0, 100, 100], pos: [.01, 100, 100000], club: [.02, 200, 200000] },   // part of it, least, most
   min: 1000, near: 5, gap: 2000, rob: .25, robMost: 2e7,
 };
+// cooked at home and packed in the bag (the dishes of the kitchen in src/game.js): one plate each time, and not more than this in a day
+export const HOMEFOOD = ['jolplate', 'beansdodo', 'ebafish', 'ricefish', 'yamegg', 'noodles'], HOMEDAY = 20;
 const KINDS = Object.keys(BAG.kinds), N = n => '₦' + n.toLocaleString('en-NG'), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const feeOf = (at, n) => { const f = BAG.fee[at]; return clamp(Math.round(n * f[0]), f[1], f[2]); };
 
 export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
   const raw = db.raw; raw.exec('CREATE TABLE IF NOT EXISTS bag(uid INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, cash INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL)');
   const S = { get: raw.prepare('SELECT * FROM bag WHERE uid=?'), put: raw.prepare('INSERT INTO bag(uid,cash,data) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET cash=excluded.cash,data=excluded.data') };
-  const D = new Map(), fresh = () => ({ k: 'pack', c: 0, on: 1, own: ['pack'], it: {}, day: 0, gave: 0 });
+  const D = new Map(), fresh = () => ({ k: 'pack', c: 0, on: 1, own: ['pack'], it: {}, day: 0, gave: 0, hm: 0 });
   const get = uid => { let d = D.get(uid); if (!d) { const r = S.get.get(uid); let x = {}; try { x = r ? JSON.parse(r.data) : {}; } catch (e) {} d = { ...fresh(), ...x, cash: r ? r.cash : 0 }; D.set(uid, d); } return d; };
   const put = (uid, d) => { const { cash, ...x } = d; S.put.run(uid, cash, JSON.stringify(x)); };
   const once = f => { raw.exec('BEGIN'); try { const r = f(); raw.exec('COMMIT'); return r; } catch (e) { raw.exec('ROLLBACK'); throw e; } };
   const most = C => BAG.most[clamp(ctx.tier(C) | 0, 0, BAG.most.length - 1)], count = d => Object.values(d.it).reduce((s, n) => s + n, 0), today = () => Math.floor(now() / 864e5);
+  const newDay = d => { if (d.day !== today()) { d.day = today(); d.gave = 0; d.hm = 0; } };   // what you may still give away, and pack at home, starts again
   const seen = d => d.on ? ({ pack: 'p', hand: 'h', purse: 'm' })[d.k] + d.c : '';
   function look(C, d) { if (C.p && (C.p.bg || '') !== seen(d)) { C.p.bg = seen(d); C.p.lv++; C.p.ver++; } }
   function me(C) {
-    const d = get(C.user.id); look(C, d); if (d.day !== today()) { d.day = today(); d.gave = 0; }
+    const d = get(C.user.id); look(C, d); newDay(d);
     ctx.send(C, { t: 'bg', n: d.cash, most: most(C), k: d.k, c: d.c, on: d.on, own: d.own, it: d.it, room: BAG.kinds[d.k].room, kinds: BAG.kinds, food: BAG.food, fee: BAG.fee, left: Math.max(0, most(C) - d.gave) });
   }
   // food from a joint a player owns (server/src/biz.js): is there room, and in it goes
@@ -66,13 +69,13 @@ export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
       }
       case 'spray': {
         if (!amount(m.n)) return; const t = now(); if (t - (C.bgT || 0) < BAG.gap) return; if (!C.p || !C.p.has || C.p.v) return err('Come down from the motor first.'); if (m.n > d.cash) return err('You do not have that much cash in hand. Withdraw at an ATM or a POS.');
-        C.bgT = t; if (d.day !== today()) { d.day = today(); d.gave = 0; }
+        C.bgT = t; newDay(d);
         const E = ctx.star ? ctx.star(C) : null, tip = E ? Math.min(m.n, Math.max(0, most(C) - d.gave)) : 0;   // sprayed on somebody who dances at Dance Street: it is theirs (inside the day's limit for giving)
         once(() => { d.cash -= m.n; d.gave += tip; save(); if (tip) ctx.give(E, tip, 'sprayed on you'); }); if (tip) { ctx.send(E, { t: 'dn', a: 'tip', n: tip, from: C.user.name }); log('tip', C.user.name, '->', E.user.name, tip); } save(); log('spray', C.user.name, m.n, C.p.in || 'outside'); ctx.near(C, { t: 'bgspray', i: C.p.id, n: m.n }); ctx.send(C, { t: 'bgsprayed', n: m.n }); return me(C);
       }
       case 'give': {   // to somebody next to you: hand to hand
         if (!amount(m.n)) return; const E = ctx.beside(C, m.i, BAG.near); if (!E) return err('Stand next to the person first.'); if (m.n > d.cash) return err('You do not have that much cash in hand.');
-        if (d.day !== today()) { d.day = today(); d.gave = 0; } const left = most(C) - d.gave; if (m.n > left) return err(`Today you can still give ${N(Math.max(0, left))} in cash. Send more with your bank app.`);
+        newDay(d); const left = most(C) - d.gave; if (m.n > left) return err(`Today you can still give ${N(Math.max(0, left))} in cash. Send more with your bank app.`);
         const e = get(E.user.id); if (e.cash + m.n > most(E)) return err(`${E.user.name} cannot carry that much cash.`);
         once(() => { d.cash -= m.n; d.gave += m.n; e.cash += m.n; save(); put(E.user.id, e); }); log('cash given', C.user.name, '->', E.user.name, m.n);
         ctx.send(C, { t: 'bggave', n: m.n, to: E.user.name }); ctx.send(E, { t: 'bggot', n: m.n, from: C.user.name }); me(E); return me(C);
@@ -90,6 +93,11 @@ export function createBag({ db, now = () => Date.now(), log = () => {}, ctx }) {
       case 'buy': {
         const M = Object.hasOwn(MENU, m.at || 'mama') && MENU[m.at || 'mama'], p = M && TAKE.includes(m.k) && Object.hasOwn(M, m.k) && M[m.k]; if (!p) return; if (full(C)) return err('Your bag is full. Eat something first, or carry a bigger bag.'); if (!ctx.spend(C, p, 'food for the bag')) return err('You do not have the money.');
         d.it[m.k] = (d.it[m.k] || 0) + 1; save(); ctx.send(C, { t: 'bggot2', k: m.k }); return me(C);
+      }
+      case 'home': {   // a plate from your own kitchen
+        if (!HOMEFOOD.includes(m.k)) return; newDay(d);
+        if (full(C)) return err('Your bag is full. Eat something first, or carry a bigger bag.'); if (d.hm >= HOMEDAY) return err(`You packed ${HOMEDAY} plates from home today. Come back tomorrow.`);
+        d.hm++; d.it[m.k] = (d.it[m.k] || 0) + 1; save(); ctx.send(C, { t: 'bggot2', k: m.k, h: 1 }); return me(C);
       }
       case 'eat': case 'drop': if (!Object.hasOwn(d.it, m.k) || !(d.it[m.k] > 0)) return me(C); if (!--d.it[m.k]) delete d.it[m.k]; save(); if (m.a === 'eat') { ctx.send(C, { t: 'bgeat', k: m.k }); if (C.p && C.p.has && !C.p.v) ctx.near(C, { t: 'bgmunch', i: C.p.id, k: m.k }); } return me(C);
     }

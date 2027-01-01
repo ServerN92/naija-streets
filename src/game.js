@@ -13,74 +13,76 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=f033b69d7a';
-import * as SHOPA from './shopart.js?v=f033b69d7a';
-import * as C2 from './char2.js?v=f033b69d7a';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=f033b69d7a';
-import { createPhone } from './phone.js?v=f033b69d7a';
-import { createGuide } from './guide.js?v=f033b69d7a'; import * as PIN from './pins.js?v=f033b69d7a'; import { createWayLine, createTurnChip } from './wayline.js?v=f033b69d7a'; import { taxiLight } from './taxilight.js?v=f033b69d7a';
+import * as CLOCK from './clock.js?v=a4c0e26c77';
+import * as SHOPA from './shopart.js?v=a4c0e26c77';
+import * as C2 from './char2.js?v=a4c0e26c77';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=a4c0e26c77';
+import { createPhone } from './phone.js?v=a4c0e26c77';
+import { createGuide } from './guide.js?v=a4c0e26c77'; import * as PIN from './pins.js?v=a4c0e26c77'; import { createWayLine, createTurnChip } from './wayline.js?v=a4c0e26c77'; import { taxiLight } from './taxilight.js?v=a4c0e26c77';
 import { createSound } from './sound.js?v=7f7b98f263';
-import { createFootball } from './football.js?v=f033b69d7a';
-import { createHair } from './hair.js?v=f033b69d7a';
-import { createFaces } from './face.js?v=f033b69d7a';
-import { createHome } from './home.js?v=f033b69d7a';
-import * as INTERIOR from './interior.js?v=f033b69d7a';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=f033b69d7a'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=f033b69d7a'; import * as FMC from './faceme.js?v=f033b69d7a'; import { createOutside } from './outside.js?v=f033b69d7a';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=f033b69d7a';
-import { STAND, createDealer } from './dealer.js?v=f033b69d7a';
-import { createMega } from './mega.js?v=f033b69d7a';
-import { createFans } from './fans.js?v=f033b69d7a';
-import { createGrad, drawCap } from './grad.js?v=f033b69d7a';
-import { createTidy } from './tidy.js?v=f033b69d7a'; import { createPets, petClean } from './pets.js?v=f033b69d7a'; import { createPetBody } from './petbody.js?v=f033b69d7a'; import * as PETWR from './petwear.js?v=f033b69d7a'; import { createServicesApp } from './services.js?v=f033b69d7a'; import { createCraftApp } from './craft.js?v=f033b69d7a';
-import * as BKX from './bankjob.js?v=f033b69d7a'; import * as HJX from './hoteljob.js?v=f033b69d7a'; import * as FCSX from './faces.js?v=f033b69d7a'; import * as BNX from './bouncer.js?v=f033b69d7a'; import * as NNX from './nanny.js?v=f033b69d7a'; import * as BKY from './bankyard.js?v=f033b69d7a'; import * as DCODE from './dresscode.js?v=f033b69d7a'; import * as LIFTB from './liftui.js?v=f033b69d7a'; import * as RESTOX from './resto.js?v=f033b69d7a'; import { createRestoSale } from './restosale.js?v=f033b69d7a'; import { createChatRoom } from './chatroom.js?v=f033b69d7a'; import { createPeople } from './people.js?v=f033b69d7a'; import { createTalk } from './talk.js?v=f033b69d7a'; import { createLiveMap } from './livemap.js?v=f033b69d7a'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=f033b69d7a';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=f033b69d7a';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=f033b69d7a';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=f033b69d7a';
-import * as SHOEB from './shoes.js?v=f033b69d7a'; import * as NAILS from './nails.js?v=f033b69d7a'; import * as LOOKB from './looks.js?v=f033b69d7a'; import { createDress } from './dress.js?v=f033b69d7a';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=f033b69d7a';
-import { createTailor } from './tailor.js?v=f033b69d7a';
-import * as BATHX from './bath.js?v=f033b69d7a';
+import { createFootball } from './football.js?v=a4c0e26c77';
+import { createHair } from './hair.js?v=a4c0e26c77';
+import { createFaces } from './face.js?v=a4c0e26c77';
+import { createHome } from './home.js?v=a4c0e26c77';
+import * as INTERIOR from './interior.js?v=a4c0e26c77';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=a4c0e26c77'; import { createRentals, boardSpot, boardFace } from './rentals.js?v=a4c0e26c77'; import * as FMC from './faceme.js?v=a4c0e26c77'; import { createOutside } from './outside.js?v=a4c0e26c77';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=a4c0e26c77';
+import { STAND, createDealer } from './dealer.js?v=a4c0e26c77';
+import { createMega } from './mega.js?v=a4c0e26c77';
+import { createFans } from './fans.js?v=a4c0e26c77';
+import { createGrad, drawCap } from './grad.js?v=a4c0e26c77';
+import { createTidy } from './tidy.js?v=a4c0e26c77'; import { createPets, petClean } from './pets.js?v=a4c0e26c77'; import { createPetBody } from './petbody.js?v=a4c0e26c77'; import * as PETWR from './petwear.js?v=a4c0e26c77'; import { createServicesApp } from './services.js?v=a4c0e26c77'; import { createCraftApp } from './craft.js?v=a4c0e26c77';
+import * as BKX from './bankjob.js?v=a4c0e26c77'; import * as HJX from './hoteljob.js?v=a4c0e26c77'; import * as FCSX from './faces.js?v=a4c0e26c77'; import * as BNX from './bouncer.js?v=a4c0e26c77'; import * as NNX from './nanny.js?v=a4c0e26c77'; import * as BKY from './bankyard.js?v=a4c0e26c77'; import * as DCODE from './dresscode.js?v=a4c0e26c77'; import * as LIFTB from './liftui.js?v=a4c0e26c77'; import * as RESTOX from './resto.js?v=a4c0e26c77'; import { createRestoSale } from './restosale.js?v=a4c0e26c77'; import { createChatRoom } from './chatroom.js?v=a4c0e26c77'; import { createPeople } from './people.js?v=a4c0e26c77'; import { createTalk } from './talk.js?v=a4c0e26c77'; import { createLiveMap } from './livemap.js?v=a4c0e26c77'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=a4c0e26c77';
+import * as JOYX from './joy.js?v=a4c0e26c77';
+import { mendDance, raise } from './dancefix.js?v=a4c0e26c77';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=a4c0e26c77';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=a4c0e26c77';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=a4c0e26c77';
+import * as SHOEB from './shoes.js?v=a4c0e26c77'; import * as NAILS from './nails.js?v=a4c0e26c77'; import * as LOOKB from './looks.js?v=a4c0e26c77'; import { createDress } from './dress.js?v=a4c0e26c77';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=a4c0e26c77';
+import { createTailor } from './tailor.js?v=a4c0e26c77';
+import * as BATHX from './bath.js?v=a4c0e26c77';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=f033b69d7a';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=f033b69d7a';
-import { createWorkRooms } from './work.js?v=f033b69d7a';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=f033b69d7a';
-import * as TCHX from './teach.js?v=f033b69d7a';
-import { createHomeRooms } from './homes.js?v=f033b69d7a';
-import { createLounge, LOUNGE } from './lounge.js?v=f033b69d7a';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=f033b69d7a';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=f033b69d7a';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=f033b69d7a';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=f033b69d7a';
-import { createDance } from './dance.js?v=f033b69d7a';
-import { createSecret } from './secret.js?v=f033b69d7a';
-import { createSeller } from './seller.js?v=f033b69d7a';
-import { createBag } from './bag.js?v=f033b69d7a';
-import { createSkate } from './skatesport.js?v=f033b69d7a';
-import { createFarm } from './farm.js?v=f033b69d7a';
-import { createCrops } from './farmcrops.js?v=f033b69d7a'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=f033b69d7a'; import { createFarmBody } from './farmbody.js?v=f033b69d7a';
-import { createAnimals } from './animals.js?v=f033b69d7a';
-import { createNature } from './nature.js?v=f033b69d7a';
-import { createBusiness } from './business.js?v=f033b69d7a';
-import { createOnline } from './online.js?v=f033b69d7a';
-import { createPolice } from './police.js?v=f033b69d7a';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=f033b69d7a';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=f033b69d7a';
-import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=f033b69d7a';
-import { createHomeLife } from './homelife.js?v=f033b69d7a';
-import { createShisha } from './shisha.js?v=f033b69d7a';
-import { YS, YM, YPRICE, YPAINT, YBACK, YPEOPLE, YWAY, HULLS as YHULLS, LETTERS as YLETTERS, ROOMS as YROOMS, JETTY as YJETTY, yachtAt, yFree, yTall, yachtBoxes, createYachts, createYachtRooms } from './yacht.js?v=f033b69d7a';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=f033b69d7a';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=a4c0e26c77';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=a4c0e26c77';
+import { createWorkRooms } from './work.js?v=a4c0e26c77';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=a4c0e26c77';
+import * as TCHX from './teach.js?v=a4c0e26c77';
+import { createHomeRooms } from './homes.js?v=a4c0e26c77';
+import { createLounge, LOUNGE } from './lounge.js?v=a4c0e26c77';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=a4c0e26c77';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=a4c0e26c77';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=a4c0e26c77';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=a4c0e26c77';
+import { createDance } from './dance.js?v=a4c0e26c77';
+import { createSecret } from './secret.js?v=a4c0e26c77';
+import { createSeller } from './seller.js?v=a4c0e26c77';
+import { createBag } from './bag.js?v=a4c0e26c77';
+import { createSkate } from './skatesport.js?v=a4c0e26c77';
+import { createFarm } from './farm.js?v=a4c0e26c77';
+import { createCrops } from './farmcrops.js?v=a4c0e26c77'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=a4c0e26c77'; import { createFarmBody } from './farmbody.js?v=a4c0e26c77';
+import { createAnimals } from './animals.js?v=a4c0e26c77';
+import { createNature } from './nature.js?v=a4c0e26c77';
+import { createBusiness } from './business.js?v=a4c0e26c77';
+import { createOnline } from './online.js?v=a4c0e26c77';
+import { createPolice } from './police.js?v=a4c0e26c77';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=a4c0e26c77';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=a4c0e26c77';
+import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=a4c0e26c77';
+import { createHomeLife } from './homelife.js?v=a4c0e26c77';
+import { createShisha } from './shisha.js?v=a4c0e26c77';
+import { YS, YM, YPRICE, YPAINT, YBACK, YPEOPLE, YWAY, HULLS as YHULLS, LETTERS as YLETTERS, ROOMS as YROOMS, JETTY as YJETTY, yachtAt, yFree, yTall, yachtBoxes, createYachts, createYachtRooms } from './yacht.js?v=a4c0e26c77';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=a4c0e26c77';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=f033b69d7a';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=f033b69d7a';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=f033b69d7a';   // the twenty places a new player can start from
-const BUILD='f033b69d7a';
-import { createWetBridge } from './wet.js?v=f033b69d7a';
-import { createSpeedFx } from './speedfx.js?v=f033b69d7a';
-import { createJets } from './jets.js?v=f033b69d7a';
+import * as SUITEX from './suiteshop.js?v=a4c0e26c77';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=a4c0e26c77';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=a4c0e26c77';   // the twenty places a new player can start from
+const BUILD='a4c0e26c77';
+import { createWetBridge } from './wet.js?v=a4c0e26c77';
+import { createSpeedFx } from './speedfx.js?v=a4c0e26c77';
+import { createJets } from './jets.js?v=a4c0e26c77';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -131,7 +133,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=f033b69d7a',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=a4c0e26c77',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -3191,8 +3193,9 @@ function credClean(d){ const cx={}; if(d&&d.cx&&typeof d.cx==='object') for(cons
 const FOODS=[['rice','Rice','One derica of long grain rice',1200],['beans','Beans','Oloyin, the sweet honey beans',1000],['garri','Garri','Yellow garri from Ijebu',800],['yam','Yam','One tuber from Benue',1800],['plantain','Plantain','Ripe one, for dodo',1000],
   ['pepper','Tomato and pepper','Tomato, rodo, tatashe and onion',800],['oil','Oil','Groundnut oil in a bottle',800],['fish','Fish','Smoked titus fish',1800],['egg','Eggs','Four fresh eggs',1000],['noodles','Indomie','Two packs of noodles',1000]];
 const DISHES={jollof:{n:'Jollof rice',need:['rice','pepper','oil'],k:1,hp:45,c:0xd8571e},beans:{n:'Beans and dodo',need:['beans','plantain','oil'],k:1,hp:45,c:0x8a4a22},eba:{n:'Eba and fish stew',need:['garri','fish','pepper'],k:1,hp:60,c:0xe6c04a},ofada:{n:'Rice and fish stew',need:['rice','fish','pepper'],k:1,hp:55,c:0xf1ead8},yam:{n:'Yam and egg sauce',need:['yam','egg','pepper'],k:1,hp:50,c:0xf3ecd2},noodles:{n:'Indomie and egg',need:['noodles','egg'],k:.65,hp:25,c:0xe9c24f}};
+function plClean(p){ const o={}; if(p&&typeof p==='object'&&!Array.isArray(p)) for(const k in DISHES){ const n=Math.max(0,Math.min(9,p[k]|0)); if(n) o[k]=n; } return o; }   // cooked plates in your kitchen
 function panClean(p){ const o={}; if(!p||typeof p!=='object'||Array.isArray(p)) return {rice:1,pepper:1,oil:1,noodles:2,egg:2}; for(const [k] of FOODS){ const n=Math.max(0,Math.min(20,p[k]|0)); if(n) o[k]=n; } return o; }
-const freshLife=()=>({fh:0,fx:{},bon:'',eon:'',sh:{},son:'',ns:0,nf:0,non:'',gw:{},gu:{},gf:{},gon:'',v:LIFE_V,pool:{},hc:{},let:'',letOwn:[],pan:panClean(null),cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,sv:Math.random()<.5?'k':'o',vd:0,t:Date.now()});
+const freshLife=()=>({fh:0,fx:{},bon:'',eon:'',sh:{},son:'',ns:0,nf:0,non:'',gw:{},gu:{},gf:{},gon:'',v:LIFE_V,pool:{},hc:{},let:'',letOwn:[],pan:panClean(null),plates:{},cr:0,cd:0,ca:0,cx:{},cs:0,cl:0,home:'tent',rent:0,ntc:0,rented:0,flat:false,own:['rags'],ease:0,eat:0,sleep:0,dirt:0,job:'',tk:0,tkn:0,hk:0,est:[],estAll:[],estHome:'',deco:{},store:{},boxes:[],paint:{},tok:[],tokb:[],hair:{},wigs:[],pos:null,jp:{},kf:0,kfd:0,ogd:0,seen:0,ffd:0,tips:0,rel:null,relNo:{},relHype:0,yh:null,aso:0,asoS:0,sv:Math.random()<.5?'k':'o',vd:0,t:Date.now()});
 // where you were when you left (you carry on there if you come back soon), your points in each hustle (your rank in the job)
 const posClean=p=>p&&typeof p==='object'&&Number.isFinite(+p.x)&&Number.isFinite(+p.z)?{x:clamp(+p.x,-9e3,9e3),z:clamp(+p.z,-9e3,9e3),r:clamp(+p.r||0,-7,7),t:+p.t||0,st:clamp(p.st|0,0,5),car:clamp(p.car|0,0,60),hp:clamp(Math.round(+p.hp||100),1,100),in:inClean(p.in)}:null;
 // the house you were inside (and whose, when you were visiting), and where you stood in it
@@ -3211,7 +3214,7 @@ function lifeClean(d){ if(!d||typeof d!=='object') return null; if(Object.hasOwn
   const estHome=typeof d.estHome==='string'&&(est.includes(d.estHome)||estAll.includes(d.estHome[0]))?d.estHome:'';
   const {deco,store,boxes,paint,tok,tokb,words,bath,resto}=homeClean(d); const hair={}, HS_=/^[a-z0-9_]{2,24}$/; if(d.hair&&typeof d.hair==='object') for(const [k,v] of Object.entries(d.hair).slice(0,40)) if(/^p_/.test(k)&&typeof v==='string'&&HS_.test(v)) hair[k]=v; for(const k of MEN_OLD) if(hair[k]){ if(!hair.p_chidi) hair.p_chidi=hair[k]; delete hair[k]; } const wigs=Array.isArray(d.wigs)?d.wigs.filter(x=>typeof x==='string'&&HS_.test(x)).slice(0,40):[];
   const LID=k=>typeof k==='string'&&/^[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k), letOwn=Array.isArray(d.letOwn)?[...new Set(d.letOwn.filter(LID))].slice(0,40):[];   // the house you rent (or live in) from the TO LET ones, the ones you bought
-  return {v:LIFE_V,...spClean(d),...petClean(d,PETWR),...gownClean(d),...jewelClean(d),...NAILS.nailClean(d),...LOOKB.lookFix(d),...SHOEB.shoeClean(d),cars:carsClean(d.cars),pool:poolClean(d.pool),hc:hcClean(d.hc),let:LID(d.let)?d.let:'',fh:d.fh?1:0,letOwn,pan:panClean(d.pan),deco,store,boxes,paint,tok,tokb,words,bath,resto,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,sv:/^[okx]$/.test(d.sv)?d.sv:'',vd:clamp(d.vd|0,0,99),t:+d.t||0,u:d.u}; }
+  return {v:LIFE_V,...spClean(d),...petClean(d,PETWR),...gownClean(d),...jewelClean(d),...NAILS.nailClean(d),...LOOKB.lookFix(d),...SHOEB.shoeClean(d),cars:carsClean(d.cars),pool:poolClean(d.pool),hc:hcClean(d.hc),let:LID(d.let)?d.let:'',fh:d.fh?1:0,letOwn,pan:panClean(d.pan),plates:plClean(d.plates),deco,store,boxes,paint,tok,tokb,words,bath,resto,hair,wigs,home:['tent','room','flat'].includes(d.home)?d.home:'tent',rent:Math.max(0,+d.rent||0),rented:Math.max(0,d.rented|0),flat:d.flat===true,own,ease:clamp(+d.ease||0,0,1),eat:clamp(+d.eat||0,0,1),sleep:clamp(+d.sleep||0,0,1),dirt:clamp(+d.dirt||0,0,1),ntc:clamp(+d.ntc||0,0,2*DAY_S),job:typeof d.job==='string'&&/^[a-z_]{2,16}$/.test(d.job)?d.job:'',tk:clamp(d.tk|0,0,20),tkn:clamp(d.tkn|0,0,1e5),hk:clamp(d.hk|0,0,40),est,estAll,estHome,...credClean(d),pos:posClean(d.pos),jp:jpClean(d.jp),kf:clamp(+d.kf||0,0,9),kfd:clamp(d.kfd|0,0,99991231),ogd:clamp(d.ogd|0,0,99991231),seen:d.seen?1:0,ffd:clamp(d.ffd|0,0,1e8),tips:clamp(d.tips|0,0,99),rel:relClean(d.rel),relNo:relNoClean(d.relNo),relHype:clamp(d.relHype|0,0,1e8),yh:yhClean(d.yh),aso:clamp(d.aso|0,0,60),asoS:clamp(d.asoS|0,0,1e8),asoW:d.asoW|0,sv:/^[okx]$/.test(d.sv)?d.sv:'',vd:clamp(d.vd|0,0,99),t:+d.t||0,u:d.u}; }
 // your furniture (src/home.js): placed pieces per house [id, floor, x, z, turn], unboxed pieces kept in your store, boxes on the way
 function homeClean(d){ const FID=/^[a-z0-9_]{2,24}$/, HID=k=>k==='flat'||k==='resto'||!!EST.byId[k]||/^let:[a-z]{2,6}:-?\d{1,5}:-?\d{1,5}$/.test(k), deco={}, store={};
   if(d.deco&&typeof d.deco==='object'&&!Array.isArray(d.deco)) for(const [k,L] of Object.entries(d.deco).slice(0,120)){ if(!HID(k)||!Array.isArray(L)) continue;
@@ -4033,7 +4036,7 @@ try{
   scene.remove(rig.root); rig={root}; scene.add(root); WALK_V=1.7; RUN_V=4.9; { let l2=null; try{ l2=localStorage.getItem('naija-look2'); }catch(e){} if(isF()||(PROFILE&&l2!=='me')) root.visible=false; cObj.visible=false; }   // (the first built-in man is never drawn, however slow the network: only your own person)   // you appear once your own person (Tunde, Amaka, Ada) is on
 }catch(e){ console.warn('Character files could not load, using the built-in model.',e); }
 function heroQuiet(){ crOff(); const a=hero.act; for(const k of ['idle','walk','walk2','run','text','phone']) if(a[k]){ a[k].setEffectiveWeight(0); hero.w[k]=0; } hero.fid=null; hero.still=0;
-  if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } FIGHT.cx=FIGHT.cz=0; }
+  if(a.fight_idle) a.fight_idle.setEffectiveWeight(0); hero.w.fight=0; if(hero.ov){ hero.ov.a.stop(); hero.ov=null; } if(hero.out){ hero.out.a.stop(); hero.out=null; } FIGHT.cx=FIGHT.cz=0; }
 function heroAnim(dt,speed){ const a=hero.act; let ti=0,tw=0,tr=0;
   // stand still for a while and you take out your phone (moves arrive with the people files)
   if(speed<.08){ ti=1; hero.still+=dt; if((CRAFT&&CRAFT.busy())||(GWN.on&&!PHONE.open)||(!PHONE.open&&((BNC.J&&BNC.J.W.on)||(HTL.J&&HTL.J.W.on)||(NNY.J&&NNY.J.busy())))){ hero.still=0; hero.fid=null; } if(PHONE.open&&a.text&&hero.fid!=='text'&&!hero.ov){ hero.fid='text'; a.text.reset().play(); } else if(!hero.fid&&hero.still>8&&started&&(mode==='walk'||mode==='interior')&&(a.text||a.phone)){ hero.fid=a.phone&&(!a.text||MR()<.3)?'phone':'text'; a[hero.fid].reset().play(); } }
@@ -4648,7 +4651,7 @@ function updateHUD(dt){ if(!started) return;
   if(txt!==lastPrompt){ lastPrompt=txt; $('#prompt').hidden=!txt; $('#promptTxt').textContent=txt; if(touchUI&&!BL.edit) $('#tE').hidden=true; }   // (on a phone the prompt itself is the E button: one E, only when there is something to do)
   if(mode==='drive'){ if(SPEEDO.hidden) SPEEDO.hidden=false; const k=Math.round(Math.abs(drive.speed)*3.6); if(k!==SPEEDO.k){ SPEEDO.k=k; SPD.textContent=k; } } else if(!SPEEDO.hidden) SPEEDO.hidden=true;
   if(toastT>0&&!mapView.isOpen){ toastT-=dt; const t=$('#toast'); if(toastT<.4){ t.classList.add('out'); t.classList.remove('show'); } if(toastT<=0) t.hidden=true; }   // (slides back up)
-  if(mode!==lastMode){ lastMode=mode; const dv=mode==='drive'&&!drive.ride; $('#tHorn').hidden=!dv; $('#tBrake').hidden=!dv; if(touchUI) drvShow(dv); $('#phoneBtn').hidden=!(mode==='walk'||(mode==='drive'&&drive.ride)); if(PHONE.open&&$('#phoneBtn').hidden) closePhone(); const fb=mode==='walk'&&fightReady(); $('#tJump').hidden=!fb; $('#tCrouch').hidden=!fb; if(!fb){ $('#tGrab').hidden=true; $('#tPunch').hidden=true; } if(mode!=='walk'&&mode!=='interior') crOff(); TB.k=null; weapHUD(true); $('#mmWrap').style.visibility=mode==='interior'?'hidden':''; }
+  if(mode!==lastMode){ const wasIn=lastMode==='interior'; lastMode=mode; const dv=mode==='drive'&&!drive.ride; $('#tHorn').hidden=!dv; $('#tBrake').hidden=!dv; if(touchUI) drvShow(dv); $('#phoneBtn').hidden=!(mode==='walk'||mode==='interior'||(mode==='drive'&&drive.ride)); if(PHONE.open&&($('#phoneBtn').hidden||mode==='interior'||wasIn)) closePhone();   /* (through a door the phone goes away; inside you can take it out again) */ const fb=mode==='walk'&&fightReady(); $('#tJump').hidden=!fb; $('#tCrouch').hidden=!fb; if(!fb){ $('#tGrab').hidden=true; $('#tPunch').hidden=true; } if(mode!=='walk'&&mode!=='interior') crOff(); TB.k=null; weapHUD(true); $('#mmWrap').style.visibility=mode==='interior'?'hidden':''; }
   if(mapView.dest&&mode!=='interior'){ const me=mapView.getPlayer(), pl=mapView.dest.place, near=14+(pl&&pl.r?pl.r:0); if(Math.hypot(me.x-mapView.dest.x,me.z-mapView.dest.z)<near){ const job=pl&&pl.job; mapView.clearRoute(); if(!job&&!isWork(pl)&&!(FARE&&FARE.trip)) toast(pl&&pl.friend?`You don reach ${pl.friend}!${pl.in?' They dey inside.':''}`:'You don reach!'); } else { routeTick-=dt; if(routeTick<=0){ routeTick=1.5; mapView.recompute(); } } }
   if(mapView.isOpen){ mapView.draw(); return; }
   if(mode!=='interior'){ mmTick=(mmTick+1)%3; if(!mmTick) drawMinimap(); } }
@@ -4743,6 +4746,9 @@ cvs.addEventListener('wheel',e=>{ e.preventDefault(); camState.zoom=clamp(camSta
 $('#setBtn').addEventListener('click',()=>{ $('#settings').hidden=!$('#settings').hidden; if(!$('#settings').hidden) closePhone(); });
 $('#phoneBtn').addEventListener('click',()=>togglePhone()); $('#shopDone').addEventListener('click',()=>closeShop()); $('#menuDone').addEventListener('click',()=>closeMenu()); $('#weap').addEventListener('click',()=>cycleWeapon()); $('#phClose').addEventListener('click',()=>closePhone()); document.querySelectorAll('.ph-tab').forEach(t=>t.addEventListener('click',()=>{ PHONE.tab=t.dataset.tab; phoneUI(); }));
 $('#mmWrap').addEventListener('click',()=>{ if(started) openMap(); });
+// one tap does one thing: the action button works when the finger goes down, and the list it opens must not get the same tap when the finger goes up (it could buy something)
+{ let D=null; addEventListener('pointerdown',e=>{ D=e.isTrusted&&e.target.closest?e.target.closest('#prompt,#tE,#tGrab,#tPunch,#tJump,canvas'):null; },{capture:true,passive:true});
+  addEventListener('click',e=>{ const d=D; D=null; if(!d||!e.isTrusted||!d.isConnected||d.contains(e.target)||e.target.contains(d)) return; e.preventDefault(); e.stopImmediatePropagation(); },true); }
 $('#prompt').addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); actDown(); }); for(const ev of ['pointerup','pointercancel']) addEventListener(ev,()=>actUp());
 document.querySelectorAll('#qual button').forEach(b=>{ const now=PICK||(isTouch||Q===QUAL.low?'auto':qKey); b.hidden=IPH&&!/^(auto|lite)$/.test(b.dataset.q); b.setAttribute('aria-pressed',b.dataset.q===now?'true':'false');
   b.addEventListener('click',()=>{ if(b.dataset.q===now){ toast(b.textContent+' graphics already on'); return; } try{ if(b.dataset.q==='auto'){ localStorage.removeItem('naija-quality'); localStorage.removeItem('naija-auto'); } else localStorage.setItem('naija-quality',b.dataset.q); }catch(e){} toast('Restarting with '+b.textContent.toLowerCase()+' graphics…'); setTimeout(()=>location.reload(),700); }); });
@@ -6975,7 +6981,8 @@ function synthMoves(){ const C=PEOPLE.clips, at=(tr,t)=>Array.from(tr.createInte
 // ---- the player's moves (played over walking/standing); from/to play only part of a move
 function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!a) return false; const cur=hero.ov;
   if(cur&&cur.lock&&!o.force) return false;
-  if(cur&&cur.a!==a) cur.a.fadeOut(o.atk&&cur.atk?.08:.15);
+  if(hero.out&&(o.atk||hero.out.a===a||(cur&&cur.soft&&cur.a!==a))) heroOutDrop(hero.out.a===a);
+  if(cur&&cur.a!==a){ if(cur.soft&&!o.atk) heroOutSet(cur.a); else cur.a.fadeOut(o.atk&&cur.atk?.08:.15); }   // from one dance to another: the old one goes exactly as fast as the new one comes
   const cd=a.getClip().duration, f0=o.from||0, f1=o.to||1, ts=o.ts||1;
   a.reset(); if(ONCE.has(name)){ a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; } a.timeScale=ts; a.time=f0*cd; a.setEffectiveWeight(0); a.play();
   hero.ov={name,a,t:0,dur:(f1-f0)*cd/ts,hits:(o.hits||[]).map(([at,fn])=>({at,fn,done:false})),lock:o.lock!==false,pause:!!o.pause,lunge:o.lunge||null,root:!!o.root,onEnd:o.onEnd||null,
@@ -6983,13 +6990,18 @@ function heroDo(name,o={}){ if(!hero) return false; const a=hero.act[name]; if(!
   return true; }
 function heroEnd(){ const o=hero.ov; if(!o) return; hero.ov=null;
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); player.x=p.x; player.z=p.z; FIGHT.cx=FIGHT.cz=0; }   // the move travelled: keep where it ended
-  if(o.root) o.a.stop(); else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }
-function heroOverlay(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) return o.mix(o,dt);
+  if(o.root) o.a.stop(); else if(o.soft){ heroOutDrop(hero.out&&hero.out.a===o.a); heroOutSet(o.a); } else o.a.fadeOut(.2); if(o.onEnd) o.onEnd(); }   // (soft: standing comes back only as fast as the dance goes, so the body never snaps)
+// a dance on its way out (hero.out): its weight and that of what comes in always make one together
+function heroOutSet(a){ const r=hero.rest&&hero.rest.get(hero.hips), turn=r?hero.hips.quaternion.angleTo(r[1]):0; hero.out={a,w:a.getEffectiveWeight(),t:0,T:.28+.13*turn}; a.paused=true; }   // (held still while it goes, and slower when his back is turned: he comes round one way, he is not thrown round)
+const heroSoftIn=()=>{ hero.ov.inW=Math.max(.3,hero.out?hero.out.T:0); hero.ov.soft=true; };
+function heroOutDrop(same){ const q=hero.out; hero.out=null; if(q&&!same) q.a.fadeOut(.12); }
+function heroOverlay(dt){ const w=heroMove(dt), q=hero.out; if(!q) return w; const o=hero.ov; q.t+=dt; const k=o?1-Math.min(1,o.t/o.inW):clamp(1-q.t/q.T,0,1), v=q.w*(o?k:k*k*(3-2*k)); q.a.setEffectiveWeight(v); if(v<=0){ q.a.stop(); hero.out=null; } return Math.min(1,w+v); }
+function heroMove(dt){ const o=hero.ov; if(!o) return 0; o.t+=dt; if(o.mix) return o.mix(o,dt);
   if(o.root){ const p=hero.hips.getWorldPosition(_fv); FIGHT.cx=p.x-player.x; FIGHT.cz=p.z-player.z; }
   if(o.pause){ const w=Math.min(1,o.t/.35); o.a.setEffectiveWeight(w); return w; }
   for(const h of o.hits) if(!h.done&&o.t>=h.at*o.dur){ h.done=true; h.fn(); }
   if(hero.ov!==o) return 1;   // a hit can start another move (a knock-down, a death)
-  const w=Math.min(1,o.t/o.inW)*(o.root?1:clamp((o.dur-o.t)/Math.min(.18,o.dur*.3),0,1)); o.a.setEffectiveWeight(w);   // a travelling move ends at full strength, then you stand where it left you
+  const w=Math.min(1,o.t/o.inW)*(o.root?1:clamp((o.dur-o.t)/Math.min(o.outW||.18,o.dur*.3),0,1)); o.a.setEffectiveWeight(w);   // a travelling move ends at full strength, then you stand where it left you
   if(o.t>=o.dur){ heroEnd(); return 0; } return w; }
 // pick who the player is hitting: the nearest person in front, within reach (a little help with aiming)
 function pickFoe(reach,cone=1.2){ let best=null, bs=1e9; const fx=Math.sin(player.yaw), fz=Math.cos(player.yaw);
@@ -7585,10 +7597,10 @@ function updateFight(dt){ FIGHT.attackers=peds.filter(p=>p.state==='fight').sort
     if(near&&FIGHT.arrestT<dt*1.5&&sayT<=0){ sayT=4; toast(st<=2?`Police: "Stop there!" (Settle am: ${touchUI?'tap':'press E'} to roger)`:'Police: "Stop there! Oya, enter motor!"',2.6); }
     if(FIGHT.arrestT>(st<=2?4.2:1.8)) arrest(); }
   siren(!!FIGHT.cop&&cd<180&&mode!=='interior',1-Math.min(1,cd/180)); }
-function updateFightHUD(){ const show=started&&mode!=='interior';   // your life bar is always there on the street
-  if(show){ cashHUD(); weapHUD(); touchButtons(1/30); } else if(!$('#weap').hidden) $('#weap').hidden=true;
+function updateFightHUD(){ const show=started, out=mode!=='interior'; if(FIGHT.inn!==!out) document.body.classList.toggle('inr',FIGHT.inn=!out);   // your life and care bars are always there, in the street and in every room
+  if(show&&out){ cashHUD(); weapHUD(); touchButtons(1/30); } else if(!$('#weap').hidden) $('#weap').hidden=true;
   if($('#vitals').hidden===show){ $('#vitals').hidden=!show; document.body.classList.toggle('vit',show); } if(!show) return;   // phones: the minimap moves down under the bars
-  const hp=Math.round(FIGHT.hp); if(hp!==FIGHT.shownHp){ FIGHT.shownHp=hp; $('#hpFill').style.width=hp+'%'; $('#hpN').textContent=hp; $('#hpFill').classList.toggle('low',hp<35); }
+  const hp=Math.round(FIGHT.hp); if(hp!==FIGHT.shownHp){ FIGHT.shownHp=hp; $('#hpFill').style.width=hp+'%'; $('#hpN').textContent=hp; $('#hpFill').classList.toggle('low',hp<35); } if(!out) return;
   const s=starCount(); if(s!==FIGHT.shownStars){ FIGHT.shownStars=s; { const e=$('#stars'); e.textContent='★'.repeat(s); const i=document.createElement('i'); i.textContent='★'.repeat(5-s); e.append(i); } $('#stars').hidden=s===0; }
   $('#stars').classList.toggle('chase',!!FIGHT.cop);
   const f=FIGHT.foe, fs=f&&FIGHT.foeT>0&&f.state!=='off'; if($('#foe').hidden===!!fs) $('#foe').hidden=!fs;
@@ -7673,7 +7685,7 @@ function homeClips0(){ if(HL.clipsFor===hero.cObj&&HL.clips) return HL.clips; co
   if(C.sitIn){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=C2.poseClip(D,'home_eat',C2.POSES.eat), k=C.sitLoop.clone();   // eating: seated as in the Mixamo sit, arms from the eating move
     k.tracks=k.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); k.duration=eat.duration; k.name='home_eat_seat'; C.eatSeat=k; }
   C.tv=mv('v2_tv')||(C.sitIn?C.sitLoop:C.sofa); C.sleep=mv('v2_sleep')||fit('f_lie')||fit('lie')||C.sit;
-  C.dance=['v2_dance1','v2_dance2','v2_dance3'].map(mv).filter(Boolean); if(!C.dance.length) C.dance=['dance_1','dance_salsa','dance_macarena'].map(fit).filter(Boolean);
+  C.dance=['v2_dance1','v2_dance2','v2_dance3'].map(mv).filter(Boolean); if(!C.dance.length) C.dance=DANCE3.map(n=>raise(fit(n),hero.cObj,hero.look&&hero.look.off&&hero.look.off[n])).filter(Boolean);
   // seated and alive: lean back with the arms on the backrest, lean forward with the elbows on the knees, look at the phone, rest the hands
   if(C.sitIn){ const UPB=/(Spine\d?|Neck|Head|Shoulder|Arm|ForeArm|Hand)\.quaternion$/; C.sitVar=Object.keys(SIT_VAR).map(n=>{ const p=C2.poseClip(D,'home_v_'+n,SIT_VAR[n]), k=C.sitLoop.clone(), d=Math.max(p.duration,1); k.tracks=k.tracks.filter(t=>!UPB.test(bname(t.name))).map(t=>{ const q=t.clone(); if(q.times[q.times.length-1]>d) q.trim(0,d); return q; }).concat(p.tracks.filter(t=>UPB.test(bname(t.name)))); k.duration=d; k.name='home_sit_'+n;
     const hp=p.tracks.find(t=>/Hips\.quaternion$/.test(t.name)), hs=C.sitLoop.tracks.find(t=>/Hips\.quaternion$/.test(t.name)), sp=k.tracks.find(t=>/Spine\.quaternion$/.test(t.name));   // the back is measured from upright, not from the tilted hips
@@ -7828,7 +7840,7 @@ function fixSpots(){ const R=INT.home; if(!R||R.fixed) return; R.fixed=true;
     for(let r=.1;r<=1.2&&!best;r+=.1) for(let k=0;k<24;k++){ const x=s.at.x+Math.cos(k/24*6.283)*r, z=s.at.z+Math.sin(k/24*6.283)*r; if(canReach(x,z)&&r<bd){ bd=r; best={x,z}; } }
     if(best) s.at=best; } }
 // ---- where you are near, and what E does there
-const HOME_LABEL={sit:'Sit down',tv:'Watch TV',dine:()=>HL.food?`Sit and eat your ${DISHES[HL.food].n.toLowerCase()}`:'Sit down',cook:()=>HL.food?'':'Cook food',bath:'Take a bath',bed:'Sleep',music:()=>HL.music?'Stop the music':'Play music',clean:()=>`Cleaning · your house is ${TIDY.pct('flat')}% clean`};
+const HOME_LABEL={sit:'Sit down',tv:'Watch TV',dine:()=>HL.food?`Sit and eat your ${DISHES[HL.food].n.toLowerCase()}`:'Sit down',cook:'Kitchen: cook, eat, pack food',bath:'Take a bath',bed:'Sleep',music:()=>HL.music?'Stop the music':'Play music',clean:()=>`Cleaning · your house is ${TIDY.pct('flat')}% clean`};
 function homeNear(){ const R=INT.home; if(!R||ROOM!==INT||mode!=='interior'||!hero) return null; let best=null, bd=1e9;
   for(const s of R.spots){ if(INT.visit&&s.kind!=='sit'&&s.kind!=='tv') continue; const d=Math.hypot(player.x-s.at.x,player.z-s.at.z); if(d<s.r&&d<bd){ const L=HOME_LABEL[s.kind], t=typeof L==='function'?L():L; if(t){ best={s,label:t}; bd=d; } } }
   if(!best&&HL.music) best={s:{kind:'dance'},label:'Dance'};   // music on: dance anywhere
@@ -8094,7 +8106,7 @@ function homeStart(s){ return roomWise(()=>homeStart0(s)); }
 function homeStart0(s){ if(s.kind==='bath'&&!s.go) return bathMenu(s); const C=homeClips(), R=INT.home||{}, F=homeFx(); { const Sc=ROOM&&ROOM.scene||INT.scene; for(const o of [F.plate,F.water&&F.water.w,...F.steam.map(p=>p.s)]) if(o&&o.parent!==Sc) Sc.add(o); } let clip=null, A={kind:s.kind,s,t:0,lock:true,camH:1.0,yaw:s.yaw||0,at:s.at};
   if(s.kind==='music'){ const on=!HL.music; homeMusic(on); toast(on?mpick(['Music don start! Press E anywhere to dance.','Afrobeat dey play. Shake body!']):'Music off'); return; }
   if(s.kind==='clean') return void tidyMenu();
-  if(s.kind==='cook'&&s.live) HL.dish=s.live; else if(s.kind==='cook'){ if(HL.food) return; if(!HL.dish) return void cookMenu(k=>{ HL.dish=k; homeStart(s); }); }
+  if(s.kind==='cook'&&s.live) HL.dish=s.live; else if(s.kind==='cook'){ if(!HL.dish) return void cookMenu(k=>{ HL.dish=k; homeStart(s); }); }
   if(s.kind==='bed'&&C.sleep.name!=='home_sleep'&&!s.tried){ s.tried=1; moves5().then(M=>{ C.sleep=sleepClip(M,C.info)||C.sleep; }).catch(()=>{}).then(()=>{ if(!HL.act&&mode==='interior') homeStart(s); s.tried=0; }); return; }   // the sleep move comes in the first time
   heroQuiet(); if(PHONE.open) closePhone();
   if(s.kind==='sit'||s.kind==='tv'||s.kind==='dine'){ const eat=s.kind==='dine'&&HL.food;
@@ -8107,6 +8119,7 @@ function homeStart0(s){ if(s.kind==='bath'&&!s.go) return bathMenu(s); const C=h
     if(s.kind==='tv'){ HL.tv=1; if(HL.fx.tv) HL.fx.tv.ch=Math.floor(Math.random()*3); }
     if(eat){ const tb=R.table, p=new THREE.Vector3(s.x+s.n.x*.42,tb?tb.max.y+.012:.78,s.z+s.n.z*.42); if(tb){ p.x=clamp(p.x,tb.min.x+.15,tb.max.x-.15); p.z=clamp(p.z,tb.min.z+.15,tb.max.z-.15); }
       HLIFE().eat(A,{dish:HL.food,at:p,T:10}); A.eatT=0; A.prompt=()=>A.eatT<10?`Eating… ${Math.round(A.eatT*10)}%`:'Stand up'; } }
+  else if(s.kind==='cook'&&s.kept){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; A.cookT=14; A.prompt=()=>'Eating…'; }   // a plate you kept: no cooking, you eat it standing
   else if(s.kind==='cook'){ clip=C.cook; A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.35; { const d=HL.dish||'jollof', W=s.W, r=W?.13:clamp(R.potR+.012,.12,.17), y=W?W.y+.045:R.burnY+.018; HLIFE().cook(A,W?{x:W.x,y,z:W.z,r,h:.15,dish:d,ring:!W.cooker,table:W.table,burn:W.y+.008}:{x:R.pot.x,y,z:R.pot.z,r,h:R.potTop+.02-y,dish:d,burn:R.burnY}); } A.cookT=0; homeLoop('fry',true); A.prompt=()=>`Cooking ${DISHES[HL.dish||'jollof'].n.toLowerCase()}… ${Math.round(A.cookT/14*100)}%`; }
   else if(s.kind==='bath'){ clip=s.tub?C.soak||(C.soak=C2.poseClip(C.info,'home_soak',SOAK())):C.bath; A.p1=new THREE.Vector3(s.x,s.tub?.38-homeMeasure(clip,0).hips.y:s.y,s.z); A.camH=s.tub?.75:1.35; A.fade=true; A.bathT=0; A.prompt=()=>A.bathT<washT(A)?(s.tub?'Soaking in hot water':WASH_SAY[washStage(A.bathT)])+`… ${Math.round(A.bathT/washT(A)*100)}%`:'Come out'; }
   else if(s.kind==='teeth'){ clip=C.teeth||(C.teeth=C2.poseClip(C.info,'home_teeth',TEETH())); A.p1=new THREE.Vector3(s.x,0,s.z); A.camH=1.45; A.brT=0; brushStart(A); A.post=dt=>brushTick(A,dt); A.prompt=()=>brStage(A.brT)<6?`${BR_SAY[brStage(A.brT)]}… ${Math.round(A.brT/12.2*100)}%`:'Finish'; }
@@ -8180,8 +8193,8 @@ function updateHomeAct0(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.le
   if(A.kind==='dine'&&HL.food&&!A.leaving){ A.eatT+=dt; if(A.eatT>=10){ const DH=DISHES[HL.food]; HL.food=0; if(HLIFE().S) HLIFE().S.off=true; FIGHT.hp=Math.min(100,FIGHT.hp+DH.hp); careEat(DH.k); toast(mpick([`Belle don full! That ${DH.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.5);
       const C=homeClips(); if(C.sitIn){ const was=A.seq; seqTo(A,C.sitLoop,'loop'); if(!was) A.seq=null; } else { A.action.stop(); A.action=hero.mixer.clipAction(C.sit); A.action.reset().play(); } A.prompt=null; } }   // done eating: just sit
   if(A.kind==='cook'&&!A.leaving){ A.cookT+=dt; if(A.s.sell){ if(A.cookT>=14&&!A.sold){ A.sold=1; homeLoop('fry',false); A.s.sell(); homeStop(); } } else
-    if(A.cookT>=14&&!A.s.live){ HL.food=HL.dish; cookUse(HL.dish); toast(`${DISHES[HL.food].n} don ready! Go chop am for the dining table.`,4); homeStop(); }
-    else if(A.cookT>=14&&!A.chop&&!A.ate){ const k=A.s.live, D=DISHES[k]; cookUse(k); homeLoop('fry',false); HLIFE().eat(A,{dish:k,T:9,keep:true}); toast(`${D.n} don ready! Chop am hot hot.`,2.6); A.prompt=()=>`Eating… ${Math.min(100,Math.round((A.cookT-14)/9*100))}%`;   // no dining table here: you eat standing
+    if(A.cookT>=14&&!A.s.live){ const k=HL.dish, on=!HL.food; if(on) HL.food=k; cookUse(k); plateAdd(k,on?2:3); toast(`${DISHES[k].n} don ready, 3 plates! ${on?'One dey the dining table, the rest dey your kitchen.':'They dey your kitchen.'}`,4.4); homeStop(); }
+    else if(A.cookT>=14&&!A.chop&&!A.ate){ const k=A.s.live, D=DISHES[k]; if(A.s.kept) plateAdd(k,-1); else { cookUse(k); plateAdd(k,2); } homeLoop('fry',false); HLIFE().eat(A,{dish:k,T:9,keep:true}); toast(A.s.kept?`${D.n} from your kitchen. Chop am!`:`${D.n} don ready, 3 plates! Chop one, 2 dey your kitchen.`,3.2); A.prompt=()=>`Eating… ${Math.min(100,Math.round((A.cookT-14)/9*100))}%`;   // no dining table here: you eat standing
       A.chop=()=>{ A.chop=null; A.ate=1; FIGHT.hp=Math.min(100,FIGHT.hp+D.hp); careEat(D.k); toast(mpick([`Belle don full! That ${D.n.toLowerCase()} sweet die.`,'Chop finish. Body don strong again!']),3.2); }; }
     else if(A.cookT>=23&&A.chop) homeStop(); }
   if(A.kind==='bath'&&A.faded) bathTick(A.bathB,A);
@@ -8189,7 +8202,7 @@ function updateHomeAct0(dt){ const A=HL.act, F=HL.fx; if(A.fade&&!A.faded&&!A.le
     if(A.bathT>=washT(A)&&!A.told){ A.told=1; LIFE.ease=0; LIFE.dirt=0; LIFE_SYNC.warn75=false; LIFE_SYNC.warnDirt=false; lifeSave(); toast(mpick(['You don baff! You dey fresh like new money.','Clean body, clean mind. You dey shine!']),3.5); } }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='done'){ A.leaving=true; A.lt=0; homeFinish(A); }
   if(A.kind==='bed'&&!A.leaving&&HLIFE().S&&HLIFE().S.ph==='sleep'){ A.sleepT+=dt; if(A.sleepT>=4&&!A.told){ A.told=1; FIGHT.hp=100; const bad=TIDY.mode()==='mine'&&TIDY.pct(TIDY.key())<30; careSleep(bad?.3:0); toast(bad?'Dust and mosquito no let you sleep well. Clean your house!':'You sleep well. Body don rest!',3.5); } }
-  if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), own=C.dance.filter((c,i)=>DNC.has(i)), next=own[HL.danceI++%Math.max(1,own.length)]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); na.reset().play(); A.action.crossFadeTo(na,.5,false); A.action=na; A.clip=next; } A.danceT=0; } }
+  if(A.kind==='dance'&&!A.leaving){ A.danceT+=dt; if(!HL.music){ homeStop(); } else if(A.danceT>9){ const C=homeClips(), own=C.dance.filter((c,i)=>DNC.has(i)), next=own[HL.danceI++%Math.max(1,own.length)]; if(next&&next!==A.clip){ const na=hero.mixer.clipAction(next); if(A.prev) A.prev.stop(); na.reset().play(); A.prev=A.action; A.xf=0; A.xs=.5; A.action=na; A.clip=next; } A.danceT=0; } }
   if(A.leaving&&!A.fade&&A.lt>=.3&&A.doneSoon){ const d=A.doneSoon; A.doneSoon=null; d(); } }
 // a plate somebody serves you at a table where you sit (src/restosale.js): you eat it, it fills you, and you stay seated
 function restoEat(k,at,T){ const A=HL.act, D=DISHES[k]; if(!A||A.leaving||!D) return; const C=homeClips(), go=(clip)=>{ if(!C.sitIn||!clip) return; if(A.seq==='in'){ A.loopClip=clip; return; } const was=A.seq; seqTo(A,clip,'loop'); if(!was) A.seq=null; };
@@ -8593,9 +8606,11 @@ GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.
     panel:!$('#settings').hidden||!$('#hus').hidden||!$('#story').hidden||WARD.open||MENU.open||BL.edit||!!(PPL&&(PPL.open||!$('#pplHi').hidden))||!!(GCX&&GCX.open) }) });
 
 function togglePhone(){ if(PHONE.open) closePhone(); else openPhone(); }
-function openPhone(){ if(!started||busy||PHONE.open||(mode==='interior'&&(HL.act||!homeHere()&&!ROOM.visit&&!((isSch(ROOM)||isBk(ROOM)||isCls(ROOM)&&!TCH.J.busy())&&!CBW.on)))||mode==='enter'||(mode==='drive'&&!drive.ride)) return; loadPhone(); PHONE.open=true; closeWard(); $('#settings').hidden=true;
+// inside: your phone works in every room, also when you sit. Not in the middle of a lesson, a bank table, a bath or a meal
+function phoneNo(){ if(mode!=='interior') return ''; if(TCH.J&&TCH.J.busy()||NNY.J&&NNY.J.busy()||CBW.on&&CBW.sch==='class') return 'Finish the work first, then take your phone.'; if(JAIL.left>0) return 'The police hold your phone.'; const A=HL.act; if(A&&!(A.kind==='sit'||A.kind==='tv'||A.kind==='dine'&&!HL.food)) return 'One moment. Finish this first.'; return ''; }
+function openPhone(){ if(!started||busy||PHONE.open||mode==='enter'||(mode==='drive'&&!drive.ride)) return; { const no=phoneNo(); if(no) return void toast(no,2.4); } loadPhone(); PHONE.open=true; document.body.classList.add('phon'); closeWard(); $('#settings').hidden=true;
   if(document.pointerLockElement) document.exitPointerLock(); PH.open(); $('#phoneBtn').setAttribute('aria-pressed','true'); }
-function closePhone(){ if(!PHONE.open) return; PHONE.open=false; PH.close(); PHONE.cam=false; $('#phoneBtn').setAttribute('aria-pressed','false'); if(hero&&hero.fid==='text') hero.fid=null; }
+function closePhone(){ if(!PHONE.open) return; PHONE.open=false; document.body.classList.remove('phon'); PH.close(); PHONE.cam=false; $('#phoneBtn').setAttribute('aria-pressed','false'); if(hero&&hero.fid==='text') hero.fid=null; }
 const fareOf=pl=>Math.max(2500,Math.round((2500+Math.hypot(pl.x-player.x,pl.z-player.z)*1.3/1000*1750)/50)*50);
 const bikeFare=pl=>Math.max(1000,Math.round(fareOf(pl)*.55/50)*50);   // okada: cheaper than a car
 const rideFare=pl=>PHONE.rideKind==='okada'?bikeFare(pl):fareOf(pl);
@@ -11444,7 +11459,7 @@ const backOf=m=>m&&{x:m.x,z:m.z,yaw:m.yaw+Math.PI};   // standing at a door, tur
 function fillRoom(R){ if(R.filled||!PEOPLE.n||!R.fill) return; R.filled=true; R.fill(R); }
 
 // a little menu (hotel rooms, drinks): same look as the black market
-function openMenu(title,note,rows,ask=false,trip=null){ if(CARE_CARD.open) careClose(); if(GCX&&GCX.open) GCX.close(); if(PPL&&PPL.open) PPL.close(); if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=true; MENU.ask=ask; MENU.trip=trip; MENU.k=(MENU.k||0)+1; closePhone(); if(document.pointerLockElement) document.exitPointerLock(); MENU.rows=rows; MENU.title=title; MENU.note=note; menuUI(); $('#menu').hidden=false; lastPrompt=null; }
+function openMenu(title,note,rows,ask=false,trip=null){ if(CARE_CARD.open) careClose(); if(GCX&&GCX.open) GCX.close(); if(PPL&&PPL.open) PPL.close(); if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=true; MENU.ask=ask; MENU.trip=trip; MENU.k=(MENU.k||0)+1; closePhone(); if(document.pointerLockElement) document.exitPointerLock(); MENU.rows=rows; MENU.title=title; MENU.note=note; menuUI(); $('#menu').hidden=false; $('#menu').scrollTop=0; lastPrompt=null; }   // (a hidden list cannot be scrolled: back to the top now that it shows)
 function closeMenu(){ if(!MENU.open) return; if(CST.on) cstClose(); if(JETS) JETS.close(); MENU.open=false; $('#menu').hidden=true; lastPrompt=null; }
 // a tap beside a list puts it away, like Done (not a question you must answer, and not a drag to look around)
 { let D=null; const on=()=>MENU.open&&!MENU.ask&&MENU.title!=='ONE CHANCE!'&&!$('#menu').hidden?'m'+MENU.k:DEALER.open?'s':'';
@@ -11484,7 +11499,7 @@ function shopCard(r,art,el,title){ const lk=r.rank>0&&myRank()<r.rank, sp=SHOPA.
   const a=el('div','mc-a'), q=el('button',!tag&&!r.main?'alt':'',lk?`🔒 From ${rankName(r.rank)}`:poor?'Not enough money':tag?(!(r.price>0)&&sp.word)||payWord(r.name):r.btn||'OK'); q.type='button'; q.disabled=!lk&&(!!r.off||poor); q.addEventListener('click',()=>{ if(!q.disabled) shopPress(r,lk,title); }); a.append(q); c.append(a); return c; }
 // the top of a page that sells one place: its photo, and what comes with it
 function menuHero(h,el){ const b=$('#menuHero'); if(!b) return; b.textContent=''; b.hidden=!h; if(!h) return; for(const a of h.hero){ if(!a) continue; if(a.css){ const i=el('i','mh-sp'); i.style.cssText=a.css; b.append(i); continue; } if(a.th){ const i=el('i','mh-th'); i.dataset.th=a.th; i.style.background=CST.th[a.th]||'#15171b'; b.append(i); continue; } const i=el('img'); i.alt=''; i.decoding='async'; i.src=artUrl(a); if(/pets\//.test(i.src)) i.style.objectPosition='top'; /* (the face, not the belly) */ i.addEventListener('error',()=>i.remove()); b.append(i); } if(h.tags){ const t=el('div','mh-t'); for(const x of h.tags) t.append(el('span',null,x[0].toUpperCase()+x.slice(1))); b.append(t); } }
-function menuUI(){ const b=$('#menuBody'), BX=$('#menu'), top=MENU.drawn===MENU.k?BX.scrollTop:0; MENU.drawn=MENU.k; const LF=!!(MENU.trip&&MENU.trip.lift); BX.classList.toggle('lift',LF); BX.classList.toggle('trip',!!MENU.trip&&!LF); const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }; if(MENU.trip){ menuHero(null,el); BX.classList.remove('cards','hero'); if(LF) return LIFTB.liftUI(b,$('#menu'),MENU.trip,el); return tripUI(); }
+function menuUI(){ const b=$('#menuBody'), BX=$('#menu'), top=MENU.drawn===MENU.k?BX.scrollTop:0; MENU.drawn=MENU.k; const LF=!!(MENU.trip&&MENU.trip.lift), SL=!!(MENU.trip&&MENU.trip.draw); BX.classList.toggle('lift',LF); BX.classList.toggle('salon',SL); BX.classList.toggle('trip',!!MENU.trip&&!LF&&!SL); const el=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }; if(MENU.trip){ menuHero(null,el); BX.classList.remove('cards','hero'); if(LF) return LIFTB.liftUI(b,$('#menu'),MENU.trip,el); if(SL) return MENU.trip.draw(b,BX,el); return tripUI(); }
   const L0=(typeof MENU.rows==='function'?MENU.rows():MENU.rows), T=MENU.title, LL=L0.filter(r=>!r.hero), ART=new Map(LL.map(r=>[r,r.btns?'':SHOPA.rowArt(T,r)])), pays=r=>r.price>0||/₦/.test(r.btn||''), seen=r=>!!(ART.get(r)||r.th||r.css), some=LL.some(r=>!r.btns&&seen(r)||r.card), isCard=r=>!!r.btns||seen(r)||!!r.plan||!!r.card||(some&&pays(r)), cards=LL.filter(isCard), n=cards.length, most=k=>cards.filter(r=>r.shape===k||(k==='tall'&&/88px/.test(r.css||''))).length*2>n;
   const topA=MENU.ask?null:L0.find(r=>r.hero)||(SHOPA.topArt(T)&&!cards.some(r=>!r.plan)?{hero:[SHOPA.topArt(T)]}:null); menuHero(topA,el); BX.classList.toggle('hero',!!topA); BX.classList.toggle('asks',!!MENU.ask);
   for(const [k,v] of Object.entries({cards:n>0,few:n>0&&n<3,three:n===3,hirers:LL.some(r=>r.face),wide:n>0&&most('wide'),tall:n>0&&most('tall'),plans:n>0&&cards.every(r=>r.plan)})) BX.classList.toggle(k,v);
@@ -11647,7 +11662,7 @@ function setupClub(R){ R.isClub=true; fillRoom(R); if(CLUB.cur&&/owambe/i.test(C
   const hues=R.lights.map((L,i)=>i/R.lights.length); let T=0;
   R.tick=dt=>{ T+=dt; const beat=.55+.45*Math.max(0,Math.cos(T*Math.PI*2*2.05)); R.lights.forEach((L,i)=>{ hues[i]=(hues[i]+dt*.05)%1; L.color.setHSL(hues[i],.85,.55); L.intensity=L.userData.base*(.5+beat*.9); }); }; }
 function clubDance(){ if(!hero) return; let C={}; try{ C=homeClips(); }catch(e){} if(!C.dance||!C.dance.length){ toast('Shake body!'); return; } const L=C.dance.map((c,i)=>i).filter(i=>DNC.has(i)), n=L[CLUB.danceI++%L.length], clip=C.dance[n], key='club_dance_'+n;
-  hero.act[key]=hero.act[key]||hero.mixer.clipAction(clip); heroDo(key,{lock:true,to:Math.min(1,14/clip.duration)}); toast(mpick(['You don enter the dance floor. Gbe body e!','Everybody dey look you. You sabi dance!']),2.5); }
+  hero.act[key]=hero.act[key]||hero.mixer.clipAction(clip); if(heroDo(key,{lock:true,to:Math.min(1,14/clip.duration)})) { heroSoftIn(); hero.ov.outW=.35; } toast(mpick(['You don enter the dance floor. Gbe body e!','Everybody dey look you. You sabi dance!']),2.5); }
 
 /* ---- CLUB GBEDU (src/club.js): Odogwu and above. The bouncers look at your rank, your clothes and the police list, then the gate
    fee. Inside: the DJ plays the song you pay for, dance, spray naira, a VIP table with bottles and sparklers. Owambe Lounge stays open to all. */
@@ -11655,9 +11670,10 @@ const GB={need:6,fee:2000000,table:20000000,paid:false,vip:false,tries:0,men:[],
 const GB_F=['p_bisi','p_kemi','p_funmi','p_basira','p_chioma'], GB_M=['p_chidi','p_musa','p_segun','p_sule'], GB_FW=['gown','dinner','jumpsuit','twopiece','iro_buba'], GB_MW=['senator','ankara','nativeset','polo','agbada'];
 const gbIds=L=>L.filter(k=>PEOPLE.casts[k]&&PEOPLE.casts[k].v2), gbPool=L=>{ const A=gbIds(L); if(A.length>3) return A; const f=L===GB_F; for(const k in PEOPLE.casts) if(/^p_/.test(k)&&PEOPLE.casts[k].v2&&!!PEOPLE.casts[k].f===f&&!A.includes(k)) A.push(k); return A; },   // the people of the town differ from day to day: fill up with others
   gbWait=(R,W,M)=>{ R.waited=(R.waited||0)+1; return !W.length||!M.length||(W.length<3||M.length<3)&&R.waited<8; }, gbVip=()=>GB.vip||myRank()>=7, gbName=()=>PROFILE&&PROFILE.name?PROFILE.name:'the big boss';
+const DANCE3=['dance_1','dance_salsa','dance_macarena'];
 function castDance(id,i){ const C=PEOPLE.casts[id]; if(!C) return null; const D=C._dance||(C._dance={}), n='v2_dance'+(i%3+1); if(D[n]) return D[n];
   try{ const M=V2.movesDone, src=M&&M.g.animations.find(a=>a.name===n); if(src) return D[n]=C2.retargetClip(src,M.S,C2.skeletonInfo(C.tpl),{norm:true}); }catch(e){ console.warn('dance',id,e); }
-  return C.clips.dance_1||C.clips.dance_salsa||C.clips[C.idle0]; }
+  const m=[DANCE3[i%3],...DANCE3].find(q=>C.clips[q]); return m?D[n]=raise(C.clips[m],C.tpl,C.off&&C.off[m]):C.clips[C.idle0]; }
 // outside: two men in suits, a red carpet between gold posts
 function gbDoorside(c){ const r=c.r, ry=r.ry, g=new THREE.Group(), d=c.door, gold=new THREE.MeshStandardMaterial({color:0xc79a3c,metalness:.8,roughness:.3}), red=new THREE.MeshStandardMaterial({color:0x7a1426,roughness:.95});
   { const cs=Math.cos(ry), sn=Math.sin(ry), at=(o,u,v,y)=>{ const x=d.x+u*cs+v*sn, z=d.z-u*sn+v*cs; o.position.set(x,groundY(x,z)+y,z); o.rotation.y=ry; o.receiveShadow=true; o.layers.set(1); g.add(o); return o; };
@@ -12657,7 +12673,7 @@ HOMEX=createHome({ suites:SUITEX, resto:RESTOX, bath:bathKit(), bathT:BATHX, gro
   doAct:s=>doAct(s), shisha:()=>SHX(), smoke:(h,host)=>shMenu(h,host), houses:()=>{ const out=[]; for(const p of EST.plots) if(estOwns(p.id)) out.push({id:p.id,kind:'est',st:p.st,p,name:`${p.name} · house ${p.id}, ${p.E.name}`,short:`your ${p.name} (${p.id})`});
     if(LIFE.flat) out.push({id:'flat',kind:'flat',name:'Your flat · Mushin',short:'your flat'}); if(LIFE.resto) out.push({id:'resto',kind:'shop',name:'Your restaurant · Eko Food Plaza',short:'your restaurant'}); for(const id of new Set([LIFE.let,...LIFE.letOwn])){ const L=id&&LETS.by[id]; if(L&&letIn(L)) out.push({id:'let:'+id,kind:'let',now:id===LIFE.let,name:`${L.T.n}, ${L.area}`,short:`your ${L.T.n.toLowerCase()} (${L.area})`}); } return out; },
   stock:k=>{ const L=LETS.by[k.slice(4)]; if(!L) return []; letCond(L); letKit(); return LETR.rooms.stock(L.T.plan||L.t,L.v); },
-  letUse:(I,own)=>/^wardrobe/.test(I.id)?own&&['Change clothes',m=>openWard((m.yaw||0)+Math.PI)]:I.id==='cooker'?own&&['Cook food',m=>cookQuick(m)]:/^tv_/.test(I.id)?['Watch TV',()=>toast(mpick(['TV: Nollywood part 7. The wicked mother-in-law don come again!','TV: Super Eagles dey play. GOAAAL! The whole street shout.','TV: Naija music videos. You sabi all the steps.']),3.4)]:null,
+  letUse:(I,own)=>/^wardrobe/.test(I.id)?own&&['Change clothes',m=>openWard((m.yaw||0)+Math.PI)]:I.id==='cooker'?own&&['Kitchen: cook, eat, pack food',m=>cookQuick(m)]:/^tv_/.test(I.id)?['Watch TV',()=>toast(mpick(['TV: Nollywood part 7. The wicked mother-in-law don come again!','TV: Super Eagles dey play. GOAAAL! The whole street shout.','TV: Naija music videos. You sabi all the steps.']),3.4)]:null,
   doorOut:id=>{ if(id.startsWith('let:')){ const L=LETS.by[id.slice(4)]; return L?{x:L.out.x,z:L.out.z,ry:L.out.ry||0}:null; } if(id==='resto') return {...RESTO_AT.door,ry:RESTO_AT.ry}; if(id==='flat') return {x:APT.door.x+APT.nx*1.3,z:APT.door.z+APT.nz*1.3,ry:APT.ry}; const p=EST.byId[id]; if(!p) return null; const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13];
     const w=EST.pt(p,d[0],d[1]+1.9); return {x:w.x,z:w.z,ry:p.ry}; },
   estOut:p=>{ const S=ESTM.J&&ESTM.J.styles[p.st], d=S&&S.door||[0,-13], w=EST.pt(p,d[0],d[1]+2.3); return {x:w.x,z:w.z,ry:p.ry}; } });
@@ -12665,7 +12681,7 @@ HAIRX=createHair({ THREE, shaped:(root,m,body)=>{ const u=root.userData; if(u.bu
   glb:n=>{ const u=murl(n); DL.exp[u]=MANIFEST[`assets/models/${n}.glb`]||60000; return fetchBuf(u).then(b=>GLL.parseAsync(b,'')).then(lobbyKeep); },
   json:p=>{ const k=AV[p]||MANIFEST[p]; return fetch(k?p+'?v='+k:p).then(r=>{ if(!r.ok) throw new Error(p+' '+r.status); return r.json(); }); },
   assetUrl:f=>{ const p='assets/models/'+f, k=AV[p]||MANIFEST[p]; return k?p+'?v='+k:p; },
-  naira, toast, cash:()=>CASH.n, pay:n=>{ if(CASH.n<n) return false; addCash(-n,undefined,WHY||'Hair salon'); cashHUD(); return true; }, openMenu, openLift, closeMenu, life:()=>LIFE, save:now=>lifeSave(now), myId:myHairId, sit:hairSit,
+  naira, toast, cash:()=>CASH.n, photo:k=>SHOPA.shopUrl(k), pay:(n,why)=>{ if(CASH.n<n) return false; addCash(-n,undefined,why||WHY||'Hair salon'); cashHUD(); return true; }, openMenu, openLift, closeMenu, life:()=>LIFE, save:now=>lifeSave(now), myId:myHairId, sit:hairSit,
   onMine:(pid,id,quiet,beard)=>{ if(hero&&hero.cObj&&isV2(WARD.cur)&&WARD.cur===pid){ if(beard) HAIRX.applyBeard(hero.cObj,pid,(LIFE.hair||{})[pid+'beard']||null); else HAIRX.apply(hero.cObj,pid,id); } if(!quiet) credAdd('buy',10,false); if(ON&&ON.lookNow) ON.lookNow(); } });
 function estTick(dt){ luxTick(dt); if((EST.tk=(EST.tk||0)-dt)>0) return; EST.tk=.4; const px=mode==='drive'&&drive.v?drive.v.x:player.x, pz=mode==='drive'&&drive.v?drive.v.z:player.z;
   if(ESTM.mat) ESTM.mat.glow.emissiveIntensity=ENV.lamp*1.3;
@@ -12961,7 +12977,7 @@ const CBNO={me:null};
 function cbnOn(m){
   if(m.t==='cbnme'){ CBNO.me=m.m; cbDesks(); if(mode==='interior'&&ROOM.name==='int_cbn_hall') cbHallLine(); if(PH) PH.event('cbn'); return; }
   if(m.t==='cbnblk'){ CBK.crew[m.b]=m.l; if(CBNO.me&&CBNO.me.b===m.b) CBNO.me.crew=m.l; cbDesks(); return; }
-  if(m.t==='cbnshift'){ const s=CBNO.me&&CBNO.me.isGov?ROOM&&ROOM.name==='int_cbn_gov'&&ROOM.marks.gov:isCbB()&&CBK.desk; if(!s) return ON.send({t:'cbn',a:'end'}); cbWorkStart(m.ms,{s,msg:`You sit down at your desk. This shift is ${Math.round(m.ms/60000)} minutes. Walk off and you lose it.`}); return; }
+  if(m.t==='cbnshift'){ const s=CBNO.me&&CBNO.me.isGov?ROOM&&ROOM.name==='int_cbn_gov'&&ROOM.marks.gov:isCbB()&&CBK.desk; if(!s) return ON.send({t:'cbn',a:'end'}); cbWorkStart(m.ms,{s,msg:`You sit down at your desk. This shift is ${Math.round(m.ms/60000)} minutes. Look around as you like: only standing up loses it.`}); return; }
   if(m.t==='cbnpaid'){ credAdd('work',40,false,'shift at the Central Bank'); CBW.next=m.n&&m.n<(CBNO.me&&CBNO.me.per||4)?[m.n+1,CBNO.me&&CBNO.me.per||4]:0; toast(`🏦 Shift done. CBN salary ${naira(m.pay)} paid.${m.cut?` Cut ${Math.round(m.cut*100)}%: you missed work.`:''}${m.hold?` Cut ${Math.round(m.hold*100)}%: no certificate.`:''}`,4.2); if(m.up){ bigMsg('PROMOTED 🎉','ok','CBN '+m.up); if(PH) PH.event('sms',{id:'cbn',n:'Central Bank',c:'#0b5d3b',e:'🏛️',x:`Congratulations! You are now ${m.up} at the Central Bank. Your pay goes up from the next shift.`}); } if(PH) PH.event('cbn'); return; }
   if(m.t==='err'||m.t==='ok'){ toast(m.m,3.4); if(m.t==='err'&&CBW.on) cbWorkStop(false,true); if(PH) PH.event('cbn'); } }
 function cbnShift(){ const me=CBNO.me;
@@ -12982,7 +12998,7 @@ const bkrIn=()=>!!(BKJ.J.me&&BKJ.J.me.on||CBNO.me&&CBNO.me.on), bkrSh=()=>CBNO.m
 function bkrOn(m){ const J=BKJ.J;
   if(m.t==='bkrme'){ const was=J.me; J.me=m.m; if(m.m.out&&CBNO.me&&CBNO.me.may===0) ON.send({t:'cbn',a:'info'}); if(m.m.on&&NEWS) for(let b=0;b<20;b++) NEWS.on({x:'bkinv'+b}); if(PH){ PH.event('bankjob'); PH.event('hustle'); } if(BKJ.at) bankDesks(); if(!was) bkrOffer(); bkrPaper(was); return; }
   if(m.t==='bkrcert'){ const n=(J.me&&(J.me.papers||[]).find(q=>q.id===m.k)||{n:''}).n; bigMsg('CERTIFICATE ACCEPTED 🎓','ok',m.up?`You are now ${m.up}`:'Complete pay from now on'); if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'🎓',x:`Your ${n} certificate is in your file. You get your complete pay from the next shift.${m.up?` You are promoted to ${m.up}!`:''}`}); return; }
-  if(m.t==='bkrshift'){ if(!BKJ.desk||mode!=='interior'||!isBk(ROOM)) return bkrSend({a:'end'}); return cbWorkStart(m.ms,{bk:1,s:BKJ.desk,msg:`You sit down at your desk. This shift is ${Math.round(m.ms/60000)} minutes. Walk off and you lose it.`}); }
+  if(m.t==='bkrshift'){ if(!BKJ.desk||mode!=='interior'||!isBk(ROOM)) return bkrSend({a:'end'}); return cbWorkStart(m.ms,{bk:1,s:BKJ.desk,msg:`You sit down at your desk. This shift is ${Math.round(m.ms/60000)} minutes. Look around as you like: only standing up loses it.`}); }
   if(m.t==='bkrfind'){ J.S.found=m.l; J.S.fT=Date.now(); if(PH) PH.event('bankjob'); return; }
   if(m.t==='bkrbonus'){ toast(`👏 ${m.n} came to work. ${naira(m.x)} bonus for the manager.`,4); if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'👏',x:`${m.n} came to work. Your bonus: ${naira(m.x)}. ${m.k} came today.`}); return; }
   if(m.t==='bkrboss'){ bigMsg('BRANCH MANAGER 👑','ok',BKX.BRANCHES[m.b].name); if(PH) PH.event('sms',{id:'bankjob',n:'Your bank',c:'#14508f',e:'👑',x:`The manager's office of ${BKX.BRANCHES[m.b].name} is yours now: ${naira(BKX.POSTS[14][2])} for a full day. Open Bank Job to invite workers.`}); return; }
@@ -13112,14 +13128,16 @@ function cbWorkStart(ms,o={}){ const R=ROOM, M=R&&R.marks, s=o.s||M&&(M.my_desk|
   fadeSwap(()=>{ if(!CBW.on) return; CBW.action=hero.mixer.clipAction(clip); CBW.action.reset().play(); CBW.action.setEffectiveWeight(1); CBW.t=0;
     for(const k of ['idle','walk','walk2','run','text','phone','fight_idle']) if(hero.act[k]) hero.act[k].setEffectiveWeight(0);
     rig.root.position.copy(CBW.p1); rig.root.rotation.y=s.yaw; camState.yaw=s.yaw+(o.sch==='class'?.55:Math.PI+.7); camState.pitch=o.sch==='class'?.24:.3; camState.last=T0;
-    toast(o.msg||`You sit down and open the examination reports. Shift: ${Math.round(ms/60000)} minutes. Walk off and you lose that shift.`,3.6); }); }
+    toast(o.msg||`You sit down and open the examination reports. Shift: ${Math.round(ms/60000)} minutes. Look around as you like: only standing up loses the shift.`,3.6); }); }
 function cbWorkTick(dt){ if(!CBW.action) return; CBW.t+=dt; const [f,s]=inputVec();
-  if(CBW.t>.8&&(Math.abs(f)>.4||Math.abs(s)>.4)){ cbWorkStop(true); return; }
+  // sitting, the stick and the walk keys only turn your head: you lose a shift when you stand up, never when you look around. Work done: a clear push stands you up
+  if(CBW.t>.8&&(f||s)){ if(CBW.sent&&!CBW.sch){ if(Math.hypot(f,s)>.6&&(CBW.up=(CBW.up||0)+dt)>.45){ CBW.up=0; cbWorkStop(true); return; } } else look(s*dt*620,-f*dt*380); } else CBW.up=0;
   rig.root.position.copy(CBW.p1); rig.root.rotation.y=CBW.s.yaw; player.x=CBW.p1.x; player.z=CBW.p1.z; player.y=0; player.speed=0;
   hero.mixer.update(dt); seatLegs({lift:CBW.lift,action:CBW.action,seatY:CBW.seatY,standY:CBW.standY}); heroWeapon();
   if(!CBW.sent&&(T0-CBW.t0)*1000>=CBW.ms+1500){ CBW.sent=true; ON.send(CBW.sch?{t:'sch',a:'quiz'}:{t:CBW.bk?'bkr':'cbn',a:'end'}); } }
-const cbWorkPrompt=()=>{ const left=Math.max(0,CBW.ms/1000-(T0-CBW.t0)); return CBW.sch?CBW.sent?SCHL.q&&!MENU.open?'E to open the question again':'Answer the questions':`${CBW.sch==='class'?'Listening':'Working'}… ${Math.ceil(left)} s · move and you lose it`:CBW.sent?CBW.next?`Start shift ${CBW.next[0]} of ${CBW.next[1]} · or move to stand up`:'Shift done · move to stand up':`Working… ${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')} left · move and you lose the shift`; };
-const cbWorkE=()=>{ if(!CBW.sch&&CBW.sent&&CBW.next) ON.send({t:CBW.bk?'bkr':'cbn',a:'start'}); else cbWorkStop(true); };
+const cbWorkPrompt=()=>{ const left=Math.max(0,CBW.ms/1000-(T0-CBW.t0)); return CBW.sch?CBW.sent?SCHL.q&&!MENU.open?'E to open the question again':'Answer the questions':`${CBW.sch==='class'?'Listening':'Working'}… ${Math.ceil(left)} s · look around as you like`:CBW.sent?CBW.next?`Start shift ${CBW.next[0]} of ${CBW.next[1]} · or move to stand up`:'Shift done · move to stand up':`Working… ${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')} left · look around as you like`; };
+const cbWorkE=()=>{ if(!CBW.sch&&CBW.sent&&CBW.next) ON.send({t:CBW.bk?'bkr':'cbn',a:'start'}); else if(CBW.sent) cbWorkStop(true); else cbUpAsk(); };
+function cbUpAsk(){ const w=CBW.sch==='class'?'class':CBW.sch?'work':'shift'; openMenu('STAND UP NOW?',`If you stand up now, this ${w} does not count.`,[{name:'Stay on your seat',sub:'The time is still running',btn:'Stay',act:()=>closeMenu()},{name:'Stand up',sub:`You lose this ${w}`,btn:'Stand up',act:()=>{ closeMenu(); cbWorkStop(true); }}],true); }
 function cbWorkStop(byYou,quiet){ if(!CBW.on) return; const done=CBW.sent; CBW.on=false;
   if(CBW.sch) ON.send({t:'sch',a:'up'}); else if(!done&&byYou&&!quiet){ ON.send({t:CBW.bk?'bkr':'cbn',a:'end'}); }
   if(CBW.action){ CBW.action.stop(); CBW.action=null; } if(hero&&hero.act.idle){ hero.w.idle=1; hero.act.idle.setEffectiveWeight(1); }
@@ -13519,7 +13537,7 @@ function setupFaceRoom(R){ if(R.ready) return; R.ready=true; const M=R.marks; R.
   R.spot(M.exit,'Go back outside',()=>leaveRoom(ROOMLET.out),1.2);
   R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1,sure:1}),1.3);
   R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.2);
-  R.spot(M.stove,'Cook food',()=>cookQuick(M.stove),1.2);
+  R.spot(M.stove,'Kitchen: cook, eat, pack food',()=>cookQuick(M.stove),1.2);
   R.spot(M.yard,'Back door · toilet or bath (free for tenants)',()=>openMenu('THE COMPOUND','Behind the house: the toilet and the bathroom. Free while your rent dey run.',[
     {name:'Use the toilet',sub:LIFE.ease>=.5?'You need am':'The compound toilet · e no too clean, but e free',btn:'Go',act:()=>{ closeMenu(); lifeEase(mpick(['The compound toilet for the back. E no too clean, but e free.','You use the toilet for the backyard. Free for tenants.'])); }},
     {name:'Take a bucket bath',sub:LIFE.dirt<.15?'You dey clean already':SMELL()?'You dey smell! Baff now':'Cold water from the tank and Joy soap',btn:'Go',off:LIFE.dirt<.15,act:()=>{ closeMenu(); roomBath(); }}]),1.2);
@@ -13565,14 +13583,21 @@ async function letRoom1(L,bare){ const key=(L.T.plan||L.t)+L.v+(bare?'_b':''); l
   return R; }
 async function enterLet(L,view=false,visit='',wake=false,host=null){ if(busy) return; if(!view&&!visit&&!letIn(L)){ letMenu(L); return; } busy=true; if(!wake) toast(view?'The agent dey open the door…':visit?`${visit} dey open the door for you…`:'Opening your door…',2.5); const hk='let:'+L.id; let R=null, bare=false; if(HOMEX&&!view&&(!visit||host&&host.deco.length)) try{ await HOMEX.loadCat(); bare=HOMEX.has('bed_queen'); }catch(e){} letCond(L); try{ R=await letRoom(L,bare); LETR.rooms.night(!!ENV.night); }catch(e){ console.warn('to let',L.id,e); } busy=false; if(!R){ toast('The key no gree turn. Try again small time.'); return; }
   const M=R.marks, T=L.T; R.spots.length=0; R.let=L.id; R.visit=visit; R.label=(view||visit?T.n+(visit?' · ':' to let · '):'Your '+T.n.toLowerCase()+' · ')+L.area; R.spot(M.exit,view?'Go back outside · talk to the agent':'Go back outside',()=>{ leaveRoom(L.out); if(view) setTimeout(()=>{ if(mode==='walk') letMenu(L); },900); },1.2);
-  if(!view&&(!visit||famIs(visit,'let:'+L.id))){ R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1}),1.3); R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.1); if(T.kitchen) R.spot(M.stove,'Cook food',()=>cookQuick(M.stove),1.15);
+  if(!view&&(!visit||famIs(visit,'let:'+L.id))){ R.spot(M.bed,'Sleep',()=>bedGo(R,M.bed,{x:0,z:-1}),1.3); R.spot(M.ward,'Change clothes',()=>openWard((M.ward.yaw||0)+Math.PI),1.1); if(T.kitchen) R.spot(M.stove,'Kitchen: cook, eat, pack food',()=>cookQuick(M.stove),1.15);
     if(M.toilet) R.spot(M.toilet,()=>LIFE.ease<.15?'Your toilet (you no need am now)':'Use your toilet',()=>lifeEase(mpick(['Your own clean toilet. No queue, no ₦250!','You don ease yourself. Body light.'])),.75);
     if(M.bath) R.spot(M.bath,()=>LIFE.dirt<.15?'Your shower (you dey clean already)':'Take your bath',letBath,.8); }
   if(M.sofa) R.spot(M.sofa,'Sit down',()=>{ const m=M.sofa; if(HL.act) return; doAct(sofaSit(ROOM,m)); },.95);
   if(M.tv) R.spot(M.tv,'Watch TV',()=>toast(mpick(['TV: Nollywood part 7. The wicked mother-in-law don come again!','TV: Super Eagles dey play. GOAAAL! The whole street shout.','TV: "This is the nine o\'clock news…" NEPA, no take light o.','TV: Naija music videos. You sabi all the steps.']),3.4),.9);
   if(bare) HOMEX.enterLet(R,hk,`Your ${T.n.toLowerCase()}`,visit?host:null);
+  if(!T.kitchen&&!view&&(!visit||famIs(visit,'let:'+L.id))){ const g=gasSpot(R,M.spawn||M.exit); if(g) R.spot(g,'Your small gas: cook, eat, pack food',()=>cookQuick(g),.7); }   // a zinc or plank room has no kitchen: a gas ring on a small table by the wall
   if(wake) return goRoom(R,M.bed||bare&&HOMEX.bedSide(R,hk)||'spawn','');
   goRoom(R,'spawn',visit?`Welcome to ${visit}'s house. Feel at home!`:view?`${T.n}: ${T.sub}. Look round, then talk to the agent.`:mpick(['Home sweet home.','Your house. Rent paid, mind at rest.','You don reach house. Rest small.'])); }
+// where the small gas goes in a room without a kitchen: free floor you can walk to, a wall behind the table, away from the other things you do there
+function gasSpot(R,from){ const F=R.free||INT.free; if(!F||!from) return null; const S=.2, seen=new Set(), Q=[[0,0]]; let best=null, bs=-1; const at=(i,j)=>({x:from.x+i*S,z:from.z+j*S});
+  for(let n=0;n<Q.length&&n<900;n++){ const [i,j]=Q[n], k=i+','+j; if(seen.has(k)||Math.abs(i)>16||Math.abs(j)>16) continue; seen.add(k); const p=at(i,j); if(n&&!F(p.x,p.z)) continue; for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]) Q.push([i+a,j+b]);
+    let near=9; for(const s of R.spots) near=Math.min(near,Math.hypot(s.x-p.x,s.z-p.z)); if(near<.6) continue;
+    for(let q=0;q<4;q++){ const yaw=q*Math.PI/2, fx=Math.sin(yaw), fz=Math.cos(yaw); let ok=true; for(const d of [.3,.5]) for(const e of [-.2,0,.2]) if(!F(p.x+fx*d+fz*e,p.z+fz*d-fx*e)) ok=false; if(!ok||F(p.x+fx*.9,p.z+fz*.9)) continue; const sc=Math.min(near,1.2)-.05*Math.hypot(p.x-from.x,p.z-from.z); if(sc>bs){ bs=sc; best={x:p.x,z:p.z,yaw}; } } }
+  return best; }
 function letBath(){ if(busy) return; burst(1.4,900,.12,1.1); fadeSwap(()=>{ LIFE.dirt=0; LIFE_SYNC.warnDirt=false; FIGHT.hp=Math.min(100,FIGHT.hp+5); lifeSave(); }); toast(mpick(['Warm shower for your own bathroom. You dey shine!','You don baff well well. Fresh like morning bread.']),3.4); }
 function letWc(L){ const own=letHere(L)||letMine(L.id); openMenu('OUTSIDE TOILET',`${L.T.n} · ${L.T.wc==='zinc'?'zinc':'plank'} toilet for the back`,[
   {name:'Use the toilet',sub:own?LIFE.ease>=.5?'You need am':'Free for you':'Tenants only. The landlord dey watch.',btn:'Go',off:!own,act:()=>{ closeMenu(); lifeEase(mpick(['Outside toilet. Hold your nose, do quick!','You use the outside toilet. A lizard dey look you.'])); }},
@@ -13952,7 +13977,7 @@ function faintTick(dt){ if(LIFE.eat<1){ FAINT.starve=0; FAINT.walk=0; FAINT.n=0;
 const CARE_CARD={open:false};
 function careHelp(){ const c=$('#careCard'); if(CARE_CARD.open){ careClose(); return; }
   const row=(k,h,t)=>`<div class="cr"><i>${PIN.iconSvg(k)}</i><span><b>${h}</b>${t}</span></div>`;
-  c.innerHTML=`<h4>Your body: keep the four rings green</h4>${row('food','Eat','Empty: you faint. Buka, Mama Put ₦1,000, or cook at home.')}${row('bed','Sleep',"Empty: you can't run. Tent, room or bed.")}${row('wc','Toilet','Empty: e go happen 🤣. Public toilet ₦250.')}${row('drop','Bath','Empty: you smell, people run. Bucket bath ₦500 or your shower.')}${row('cash','All green','+10% on your work pay. No money? Church and mosque share free food.')}`;
+  c.innerHTML=`<h4>Your body: keep the four rings green</h4>${row('food','Eat','Empty: you faint. Buka, Mama Put ₦1,000, or your kitchen at home.')}${row('bed','Sleep',"Empty: you can't run. Tent, room or bed.")}${row('wc','Toilet','Empty: e go happen 🤣. Public toilet ₦250.')}${row('drop','Bath','Empty: you smell, people run. Bucket bath ₦500 or your shower.')}${row('cash','All green','+10% on your work pay. No money? Church and mosque share free food.')}`;
   c.hidden=false; c.classList.remove('out','show'); void c.offsetWidth; c.classList.add('show'); CARE_CARD.open=true; CARE_CARD.at=performance.now();
   const at=CARE_CARD.at; setTimeout(()=>{ if(CARE_CARD.open&&CARE_CARD.at===at) careClose(); },12000); }   // (it goes by itself: it covers the news at the top)
 function careClose(){ const c=$('#careCard'); if(!CARE_CARD.open) return; CARE_CARD.open=false; c.classList.remove('show'); c.classList.add('out'); setTimeout(()=>{ if(!CARE_CARD.open) c.hidden=true; },380); }
@@ -13960,7 +13985,7 @@ addEventListener('pointerdown',e=>{ if(CARE_CARD.open&&performance.now()-CARE_CA
 // the market: foodstuff for your kitchen, and cooked food you eat there (for people who have no kitchen)
 const STN={t:-1,s:null};
 function stallNear(){ if(mode!=='walk') return null; if(T0-STN.t<.2&&T0>=STN.t) return STN.s; STN.t=T0; STN.s=null; if(ENV.hour<6||ENV.hour>21.5) return null; let bd=2.1; for(const st of STALLS){ const dx=st.x-player.x, dz=st.z-player.z; if(Math.abs(dx)>2.1||Math.abs(dz)>2.1) continue; const d=Math.hypot(dx,dz); if(d<bd){ bd=d; STN.s=st; } } return STN.s; }
-const hasKitchen=()=>(homeNow()!=='tent'&&!(homeNow()==='room'&&curLet()&&!curLet().T.kitchen))||LIFE.est.length>0||LIFE.estAll.length>0;
+const hasKitchen=()=>homeNow()!=='tent'||LIFE.est.length>0||LIFE.estAll.length>0;
 function foodMarket(st){
   openMenu(st.m.name.toUpperCase(),hasKitchen()?'Seller: "Customer, buy market! My boy go carry am go your kitchen."':'You no get kitchen yet, so buy food wey dem don cook.',()=>{ const k=hasKitchen(), A=FOODS.map(([id,n,sub,p])=>{ const have=LIFE.pan[id]||0; return {food:'r_'+id,stuff:1,name:n,sub:!k?'You need a room or a house to cook':have?`${sub} · ${have} for your kitchen`:sub,tag:naira(p),btns:[{t:!k?'No kitchen':have>=20?'Kitchen full':'Buy',price:p,off:!k||have>=20,act:()=>{ LIFE.pan[id]=have+1; lifeSave(); burst(.08,700,.12,5); if(!STN.told){ STN.told=true; toast('The foodstuff don go your kitchen. Go house, stand by the cooker and cook.',3.8); } }}]}; }),
       B=foodRows('market',(k,n)=>{ closeMenu(); fadeSwap(()=>{ foodDone(k); lifeSave(true); }); toast(`${n}. Belle sweet you!`,3); belly(.15); },LIFE.eat<.12?{off:true,sub:'Your belly full. Carry am for later'}:{});
@@ -13968,8 +13993,15 @@ function foodMarket(st){
 // what your kitchen can make: go(dish) starts the cooking
 const canCook=k=>DISHES[k].need.every(n=>(LIFE.pan[n]||0)>0), foodName=id=>FOODS.find(f=>f[0]===id)[1];
 function cookUse(k){ for(const n of DISHES[k].need){ LIFE.pan[n]=Math.max(0,(LIFE.pan[n]||0)-1); if(!LIFE.pan[n]) delete LIFE.pan[n]; } lifeSave(true); }
-function cookMenu(go){ const L=Object.keys(DISHES).sort((a,b)=>canCook(b)-canCook(a)), any=L.some(canCook), h=FOODS.filter(([id])=>LIFE.pan[id]).map(([id,n])=>`${n} ${LIFE.pan[id]}`).join(', ');
-  openMenu('YOUR KITCHEN',any?`You get: ${h}`:h?`You get ${h}. Buy the rest for market`:'Your kitchen empty. Go market, buy foodstuff',L.map(k=>{ const D=DISHES[k], ok=canCook(k); return {food:DISH_PIC[k],stuff:1,name:D.n,sub:D.need.map(n=>(LIFE.pan[n]?'✓ ':'✗ ')+foodName(n)).join('   '),btns:[{t:ok?'Cook it':'Something is missing',off:!ok,act:()=>{ closeMenu(); go(k); }}]}; })); }
+const KITCH='YOUR KITCHEN', PLT={wait:0}, BRING=500;   // cooked food: one pot gives three plates. You eat one, the others wait in your kitchen, to eat later or to pack in your bag
+function plateAdd(k,n){ const v=Math.max(0,Math.min(9,(LIFE.plates[k]||0)+n)); if(v) LIFE.plates[k]=v; else delete LIFE.plates[k]; lifeSave(true); }
+function platePack(k){ if(!bagOn()) return void toast('Play online to use your bag.',3); if(BAGX.full()) return void toast('Your bag is full. Eat something first, or carry a bigger bag.',3.4); PLT.wait=performance.now(); BAGX.home(DISH_PIC[k]); setTimeout(()=>{ if(PLT.wait&&performance.now()-PLT.wait>3800){ PLT.wait=0; if(MENU.open&&MENU.title===KITCH) menuUI(); } },4000); }
+function plateEat(k){ if(LIFE.eat<.05) return void toast('Your belly is full. Keep it for later, or pack it in your bag.',3); closeMenu(); const at={x:player.x,z:player.z}; doAct({kind:'cook',live:k,kept:1,x:at.x,z:at.z,yaw:player.yaw,at}); }
+function cookMenu(go){ const h=FOODS.filter(([id])=>LIFE.pan[id]).map(([id,n])=>`${n} ${LIFE.pan[id]}`).join(', ');
+  openMenu(KITCH,h?`Foodstuff: ${h}. One pot gives 3 plates.`:'No foodstuff yet. Buy it here or at the market. One pot gives 3 plates.',()=>{ const L=Object.keys(DISHES), P=L.filter(k=>LIFE.plates[k]>0);
+    return [...P.map(k=>({food:DISH_PIC[k],stuff:1,name:`${DISHES[k].n}, ready`,tag:`${LIFE.plates[k]} plate${LIFE.plates[k]>1?'s':''}`,sub:'In your kitchen. Eat now, or carry it with you.',btns:[{t:'Eat',act:()=>plateEat(k)},{t:PLT.wait?'Packing…':'Pack in bag',off:!!PLT.wait,act:()=>platePack(k)}]})),
+      ...L.sort((a,b)=>canCook(b)-canCook(a)).map(k=>{ const D=DISHES[k], ok=canCook(k), no=D.need.filter(n=>!LIFE.pan[n]), p=no.reduce((s,n)=>s+FOODS.find(f=>f[0]===n)[3],BRING), full=(LIFE.plates[k]||0)>6;
+        return {food:DISH_PIC[k],stuff:1,name:D.n,sub:D.need.map(n=>(LIFE.pan[n]?'✓ ':'✗ ')+foodName(n)).join('   '),btns:[ok?{t:full?'Eat what you have first':'Cook 3 plates',off:full,act:()=>{ closeMenu(); go(k); }}:{t:`Bring the rest · ${naira(p)}`,price:p,act:()=>{ for(const n of no) LIFE.pan[n]=(LIFE.pan[n]||0)+1; lifeSave(true); burst(.08,700,.12,5); toast(`The market boy bring ${no.map(n=>foodName(n).toLowerCase()).join(' and ')}. Oya cook!`,2.8); }}]}; })]; }); }
 function cookQuick(m){ if(HL.act||busy) return; cookMenu(k=>{ if(mode!=='interior'||HL.act) return; const at={x:player.x,z:player.z}, yw=m&&m.yaw!=null?m.yaw:null, sx=yw==null?at.x:m.x, sz=yw==null?at.z:m.z;
   let W=HLIFE().worktop(sx,sz,yw,rig.root); if(!W){ const a=yw==null?player.yaw:yw; W={x:sx+Math.sin(a)*.62,z:sz+Math.cos(a)*.62,y:.8,yaw:a,table:true}; }   // no kitchen top here: a small table with a gas ring
   doAct({kind:'cook',live:k,W,x:sx,z:sz,yaw:W.yaw,at}); }); }
@@ -14543,7 +14575,7 @@ HTL.J=HJX.createHotelJob({...jobAct('hoteljob','Your hotel','#7a2636','🏨'),se
   join:h=>{ jobTake('hotel'); htlSend({a:'join',h}); },quit:()=>htlSend({a:'quit'}),isLobby:R=>!!R&&/^int_(hotel|eko)_lobby$/.test(R.name),isCorridor:R=>!!R&&/^hot_corr/.test(R.name),inRoom:()=>!!HTL.room&&ROOM===HTL.room.R,
   dirtLeft:()=>{ const w=hotelDirt(); return w?TIDY.key()===w.key&&TIDY.mode()==='hotel'?TIDY.left():w.n:0; },lift:f=>liftRide(/^hot_corr/.test(ROOM.name)?H.floor:0,f),corridor:(f,n)=>goFloor(f,n),enterRoom:hotelWorkRoom,guest:hotelCaller});
 /* ---- the school nanny and the Principal's visits (src/nanny.js): both are in a class that is not theirs */
-NNY.J=NNX.createNanny({...jobAct('nannyjob','The school','#2b6c8a','🧹'),send:(o,sc)=>sc?schSend(o):nnySend(o),classes:()=>TCHX.CLASSES,kids:()=>TCH.K,card:TCH.J.band,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},mark:k=>ROOM.marks[k]||player,board:L=>tchBoard(L),pos:()=>player,woman:()=>{ const C=hero&&PEOPLE.casts[WARD.cur]; return !!(C&&C.f); },busy:()=>TIDY.busy(),place:()=>tchPlace(),
+NNY.J=NNX.createNanny({...jobAct('nannyjob','The school','#2b6c8a','🧹'),send:(o,sc)=>sc?schSend(o):nnySend(o),classes:()=>TCHX.CLASSES,kids:()=>TCH.K,card:TCH.J.band,seat:i=>TCH.K.list[i]||{x:1e6,z:1e6},mark:k=>ROOM.marks[k]||player,board:L=>tchBoard(L),pos:()=>player,woman:()=>isF(),busy:()=>TIDY.busy(),place:()=>tchPlace(),
   beep:k=>k===2?phoneBeep(880,.08,.14):k===3?phoneBeep(1180,.05,.1):k?phoneBeep(1320,.1,.16):phoneBeep(300,.14,.14),mess:o=>classMess(o),drop:k=>classDrop(k),enter:(m,f)=>classWork(f),out:()=>classBack(),inSchool:()=>mode!=='interior'||!ROOM?0:ROOM.name==='int_staff'?2:isSch(ROOM)||ROOM.name==='int_class'?1:0,
   join:()=>{ if(cbnStaff()) return toast('You work at the Central Bank. Leave that work first.',4); jobTake('nanny'); nnySend({a:'join'}); },quit:()=>nnySend({a:'quit'}),go:()=>{ closePhone(); if(mode==='interior'&&isCls(ROOM)) return toast('Take the broom at the blue door.',2.6); const p=tchPlace(); if(p&&mode!=='interior'){ mapView.setDest(p.x,p.z,{...p,work:true}); toast(`Follow the arrows to ${p.name}.`,2.6); } },
   point:s=>{ const k=s&&ROOM&&ROOM.name==='int_class'?`${s.x},${s.z}`:''; if(k===NNY.pk) return; NNY.pk=k; NNY.line=arrowsOff(NNY.line); if(!k) return; const lane=s.x<-3?-2.62:s.x+.875, top=-3.4; NNY.line=arrowLine(ROOM.scene,s.z<-2?[[player.x,player.z],...(player.z>-2?[[player.x,top]]:[]),[s.x,s.z]]:[[player.x,player.z],[lane,Math.min(player.z,top)],[lane,s.z]]); }});
@@ -14569,8 +14601,8 @@ function hotelKit(){ const J=HTL.J, me=J&&J.me, id=WARD.cur; if(!hero||!hero.cOb
   if(me&&me.on){ const add=['hotel',...(me.p>=4?['hoteldesk']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('hoteldesk')&&me.p>=4?'👔 Your front desk suit is in your wardrobe.':'👔 Your hotel uniform is in your wardrobe. You wear it at work.',4.5); } }
   const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
   const gate=!!(BNC.J&&BNC.J.W.on), nny=!!(NNY.J&&NNY.J.W.on&&mode==='interior'), inn=nny||!!(J&&J.W.on&&mode==='interior');   // (the club lends its bouncers a black suit for the night: it is not theirs, so it is not in the wardrobe)
-  if(gate||inn){ const i=fitsOf(C,gate?['suit','office']:[!nny&&me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0}; wearFit(i,true); keep(); } }
-  else if(WKIT.on&&mode!=='interior'&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&(w.g?/^(suit|office)$/:/^hotel/).test(o.id)) wearFit(w.i,true); } }
+  if(gate||inn){ const i=fitsOf(C,gate?['suit','office']:[!nny&&me&&me.p>=4?'hoteldesk':'hotel'])[0]; if(i!==undefined&&fitOf(id)!==i){ if(!WKIT.on||WKIT.on.id!==id) WKIT.on={id,i:fitOf(id),g:gate?1:0,n:nny?1:0}; wearFit(i,true); keep(); } }
+  else if(WKIT.on&&(mode!=='interior'||WKIT.on.n)&&!busy){ const w=WKIT.on, o=outs[fitOf(id)]; WKIT.on=null; keep(); if(w.id===id&&o&&(w.g?/^(suit|office)$/:/^hotel/).test(o.id)) wearFit(w.i,true); } }
 // the dirt of a worker's shift (src/tidy.js does the sweeping and the mopping)
 function hotelDirt(){ const J=HTL.J, W=J&&J.W; if(!W||!W.on||mode!=='interior'||!J.atWork()) return null; const lob=ROOM.name==='int_hotel_lobby', q=HTL.room, at=q&&q.R===ROOM&&q.i===W.i&&W.k==='rooms'?'room':lob?0:/^hot_corr/.test(ROOM.name)?H.floor:-1, n=at===-1?0:J.dirt(at); return n?{key:`hotel:${W.n}:${W.i}`,R:ROOM,mode:'hotel',n,ok:lob?(x,z)=>z<7.4&&x<11.4:null}:null; }
 async function hotelWorkRoom(f,n){ if(busy) return; const b=Object.keys(HOTEL_KINDS).find(k=>HOTEL_KINDS[k].f===f&&n>=HOTEL_KINDS[k].d[0]&&n<=HOTEL_KINDS[k].d[1])||'std', L=hotLook(H.cur), v=n%3, R=await hotGet(`${b}_${L}_${v}`,k=>k.room(b,L,v,hotNight()),'Opening the door…'); if(!R) return;
@@ -14866,7 +14898,7 @@ function schOn(m){
   if(m.t==='schprin'){ if(!ON||m.n!==ON.myName) toast(`🏫 ${m.n} is the new Principal of the two schools.`,4.5); return; }
   if(m.t==='schans'){ const c=schC(m.k), w=m.by?`Principal ${m.by}`:'The school board'; toast(m.ok?`🎉 ${w} accepted you for ${c.n}! Pay the fee to start.`:`${w} said no to ${c.n}: ${m.why}.`,5); if(PH) PH.event('sms',{id:'school',n:'Admissions',c:'#16284f',e:'🏫',x:m.ok?`Congratulations! You are admitted to study ${c.n} at ${m.s==='vip'?VIP_NAME:'the government school'}. Pay ${naira(m.s==='vip'?c.vip:c.fee)} in the School app within 7 days.`:`We are sorry. ${c.n}: ${m.why}. You can apply again in 10 minutes.`}); return; }
   if(m.t==='err'||m.t==='ok'){ toast(m.m,3.6); if(m.t==='err'&&CBW.on&&CBW.sch) cbWorkStop(false,true); return; }
-  if(m.t==='schsit'){ const M=ROOM&&ROOM.marks, c=schC(m.k); if(!M||!isSch(ROOM)||mode!=='interior') return schSend({a:'up'}); return cbWorkStart(m.ms,{s:m.kind==='class'?M.my_seat:M.work_desk,sch:m.kind,msg:m.kind==='class'?`${c.e} ${c.n}. Listen well: three questions dey come. Move and you lose the class.`:`${c.e} You sit down to work. Three cases to decide. Move and you stop.`}); }
+  if(m.t==='schsit'){ const M=ROOM&&ROOM.marks, c=schC(m.k); if(!M||!isSch(ROOM)||mode!=='interior') return schSend({a:'up'}); return cbWorkStart(m.ms,{s:m.kind==='class'?M.my_seat:M.work_desk,sch:m.kind,msg:m.kind==='class'?`${c.e} ${c.n}. Listen well: three questions dey come. Look around as you like, but stay on your seat.`:`${c.e} You sit down to work. Three cases to decide. Move and you stop.`}); }
   if(m.t==='schq'){ setTimeout(()=>{ if(CBW.on&&CBW.sch) schAsk(m); },m.i>1?1500:0); return; }
   if(m.t==='schr'){ toast(m.ok?'✅ Correct!':`❌ No. The answer is: ${m.right}`,2.6); return; }
   if(m.t==='schend'){ const c=schC(m.k); CBW.sent=true; setTimeout(()=>{ if(CBW.on&&CBW.sch) cbWorkStop(false,true);
@@ -16076,8 +16108,9 @@ BAGX=createBag({THREE,mapPlace:p=>{ PLACES.push(p); mapView.stat=null; }, solid:
   me:sp=>{ if(!hero||(mode!=='walk'&&mode!=='interior')) return null; if(sp){ hero.still=0; hero.fid=null; } if(bagMe.o!==hero.cObj){ bagMe.o=hero.cObj; bagMe.D=homeInfo(); } return {obj:hero.cObj,D:bagMe.D,rest:hero.rest,yaw:player.yaw,y:player.y}; },
   other:id=>{ const R=bagFolk().find(q=>q.id===id), b=R?manBodyOf(R):null; if(b) b.whole=/^on_spray/.test(R.cn||''); return b; },
   crowd:hypeAdd, sprayMove:sprStart, sprayOn:()=>sprOn()>0, sprayStop:()=>{ if(sprOn()) heroEnd(); }, sprayWarm:()=>sprLoad(),
+  homeGot:k=>{ const d=Object.keys(DISH_PIC).find(q=>DISH_PIC[q]===k); PLT.wait=0; if(d) plateAdd(d,-1); if(MENU.open&&MENU.title===KITCH) menuUI(); },
   handsBusy:k=>k!=='pack'&&(gunOut()||(FARM&&FARM.busy())||!!CB.act||!!HL.act||FIGHT.ko), near:()=>ON&&ON.nearby?ON.nearby().filter(q=>!q.v&&Math.hypot(q.x-player.x,q.z-player.z)<4.5).map(q=>({id:q.id,n:q.n})):[], full:()=>LIFE.eat<.05,
-  eat:k=>{ foodDone(k); const n=foodHave(k)-1; toast(`${FOOD[k][0]} from your bag. ${isDrink(k)?'Body don cool.':'E sweet!'} ${n>0?n+' remain.':'E don finish, buy another one.'}`,2.8); }, pic:k=>assetUrl(foodPic(k)), changed:()=>{ if(MENU.open&&$('#menu').classList.contains('cards')) menuUI(); },
+  eat:k=>{ foodDone(k); const n=foodHave(k)-1; toast(`${FOOD[k][0]} from your bag. ${isDrink(k)?'Body don cool.':'E sweet!'} ${n>0?n+' remain.':'E don finish, buy another one.'}`,2.8); }, pic:k=>assetUrl(foodPic(k)), changed:()=>{ PLT.wait=0; if(MENU.open&&$('#menu').classList.contains('cards')) menuUI(); },
   board:()=>mySkate?{svg:SK_IC,lv:SKT.level(),ride:()=>skateGo(),card:()=>SKT.card()}:null, things:()=>[...(GOLDS&&GOLDS.state.d&&GOLDS.state.d.bags?[{n:'The gold',e:'🎒',q:GOLDS.state.d.bags,s:'In your side bag, for your clients'}]:[]),...Object.keys(ARMS.own).filter(k=>k!=='fists'&&k!=='board'&&ARMS.own[k]&&WEAPONS[k]).map(k=>({n:WEAPONS[k].name,e:k==='ak'?'🔫':k==='gren'?'💣':k==='molo'?'🍾':'🗡️',q:WEAPONS[k].throw?ARMS.own[k]:0,s:ARMS.cur===k?'In your hand':'In your bag',btn:ARMS.cur===k?'PUT AWAY':'TAKE OUT',act:()=>selectWeapon(ARMS.cur===k?'fists':k)}))],
   poses:()=>BIZ&&BIZ.sites?Object.entries(BIZ.sites()).filter(([k])=>/^pos_/.test(k)).map(([,b])=>({x:b.x,z:b.z,name:'POS stand'})):[], way:()=>{ const q=BAGX.nearest(); if(q){ mapView.setDest(q.x,q.z,{name:q.name,x:q.x,z:q.z}); toast(`📍 The nearest cash: ${q.name}, ${fmtDist(Math.hypot(q.x-player.x,q.z-player.z))} away.`,3.4); } },
   sprayed:n=>{ const inn=mode==='interior'&&ROOM, club=inn&&ROOM.isClub&&GB.show, ow=inn&&ROOM.ow&&owNow(), c=credAdd('spray',Math.round(ow?Math.min(120,Math.sqrt(n/5000))*(inPartyWear()?2:1):club?Math.min(120,Math.sqrt(n/20000)):Math.min(60,Math.sqrt(n/60000))),false,'you spray money'); if(ow) OW.sprayed+=n; if(club) GB.show.say(gbName()+' '+naira(n),11);
@@ -16253,7 +16286,7 @@ PLACES.push({name:'Dance Street',sub:'Dance on the stage, battle, win new moves'
   D(14.2,11,2,'Buy a cold drink',()=>openMenu('COLD DRINKS','"E cold die!"',()=>foodRows('cold',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Body don cool. Oya, dance!`,2.4); })));
   D(-15.6,13.6,2,'Buy suya',()=>openMenu('SUYA & CHOPS','Hot from the fire',()=>foodRows('street',(k,n)=>{ closeMenu(); foodDone(k); toast(`${n}. Pepper dey!`,2.4); }))); }
 if(SPEAKERS) SPEAKERS.push(dsAt(9.6,-9.6));   // the towers by the stage play like the speakers on the corners
-const dsClip=(f,clip)=>{ if(!f||!clip) return; f.mixer.stopAllAction(); const a=f.mixer.clipAction(clip); a.reset().play(); a.time=Math.random()*clip.duration; f.nm='dance'; }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
+const dsClip=(f,clip)=>{ if(!f||!clip) return; const a=f.mixer.clipAction(clip); f.nm='dance'; if(a.isRunning()&&a.getEffectiveWeight()>.9) return; for(const b of f.mixer._actions) if(b!==a&&b.isRunning()) b.fadeOut(.35); a.reset(); a.time=Math.random()*clip.duration; a.setEffectiveWeight(1); a.fadeIn(.35).play(); }, dsHail=f=>f.C.clips.hail||f.C.clips.talk||f.C.clips.f_talk;
 function dsPeople(parent,at,list,crowd,rivals,dj){ const W=gbPool(GB_F), Mn=gbPool(GB_M); if(W.length<3||Mn.length<3) return false; const put=(id,m,clip,f)=>cbnPerson(parent,id,at(m),clip,list,f?DS_F:DS_M), O={crowd:[],riv:[],dj:null};
   crowd.forEach((m,i)=>{ const f=i%2===1, id=f?W[(i>>1)%W.length]:Mn[(i>>1)%Mn.length], C=PEOPLE.casts[id], p=put(id,m,m.dance!==undefined?castDance(id,m.dance):i%3?C.clips[C.idle0]:C.clips.hail||C.clips[C.idle0],f); if(p){ p.idle=m.dance!==undefined?castDance(id,m.dance):C.clips[C.idle0]; p.go=castDance(id,i); p.guest=!!m.guest; O.crowd.push(p); } });
   rivals.forEach((m,i)=>{ const f=i===1, id=f?W[1]:Mn[(i+1)%Mn.length], p=put(id,m,castDance(id,i),f); if(p) p.go=castDance(id,i+1); O.riv.push(p); }); O.dj=put(Mn[2],dj,castDance(Mn[2],2),false); return O; }
@@ -16270,6 +16303,19 @@ const sprClip=(D,k)=>C2.retargetClip(SPR.g.g.animations.find(a=>a.name==='spray_
 const sprFree=()=>hero&&(mode==='walk'||mode==='interior')&&!HL.act&&!SWIM.on&&!CLIMB.on&&!FIGHT.ko&&dsEmote()<0&&!(DNC&&DNC.busy())&&player.speed<.4;
 function sprStart(n){ const k=sprStyle(n); if(!sprFree()||!SPR.g){ sprLoad(); return 0; } let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; if(SPR.for!==hero.cObj){ SPR.clip={}; SPR.for=hero.cObj; } const c=SPR.clip[k]=SPR.clip[k]||sprClip(C.info,k), key='spray_'+k;
   const a=hero.act[key]=hero.mixer.clipAction(c); a.setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!(hero.ov&&hero.ov.name===key)&&!heroDo(key,{lock:false,force:true,to:1e6})) return 0; hero.ov.inW=.25; camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; return c.duration; }
+/* THE MONEY DANCE (src/joy.js). Whatever brings money in, he is happy about it: the pocket is watched, so every kind of money counts. He waits until he
+   stands free (out of the car, no card on the screen, no police, no fight), turns to you and dances; a step stops it. */
+const JOY={was:null,who:'',n:0,t:0,calm:0,last:-99,for:null,clip:null}, joyOn=()=>{ const o=hero&&hero.ov, on=o&&o.name==='joy'; return on?1:0; };
+function joyMake(info){ if(JOY.for!==hero.cObj){ JOY.clip=null; JOY.for=hero.cObj; } return JOY.clip=JOY.clip||roomWise(()=>JOYX.joyClip(info)); }
+function joyStart(){ if(!sprFree()) return 0; let C={}; try{ C=homeClips(); }catch(e){} if(!C.info) return 0; const c=joyMake(C.info), key='joy', a=hero.act[key]=hero.mixer.clipAction(c);
+  a.setLoop(THREE.LoopOnce,1); a.clampWhenFinished=true; if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true})) return 0; heroSoftIn(); hero.ov.outW=.35; JOY.last=T0; return c.duration; }
+function joyTick(dt){ const w=ON&&ON.signedIn?ON.myName||'on':'off'; if(!started||JOY.was===null||JOY.who!==w){ JOY.was=CASH.n; if(JOY.who!==w||!started){ JOY.who=w; JOY.hush=T0+2.5; } }   // coming in, or changing account, is not earning
+  const d=CASH.n-JOY.was; JOY.was=CASH.n; if(d>0&&T0>(JOY.hush||0)){ JOY.n+=d; JOY.t=T0; }
+  if(joyOn()){ const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||MENU.open||SPQ.on||CB.act||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; player.yaw=lerpA(player.yaw,camState.yaw+Math.PI*JOYX.joyTurn(hero.ov.t),1-Math.exp(-9*dt)); hero.cObj.userData.joyT=.25; return; }   // first his back to you, then round to you
+  if(!JOY.n) return; if(T0-JOY.t>180){ JOY.n=0; return; }   // too long ago
+  if(!hero||hero.ov||SPQ.on||CB.act||!sprFree()||!cardFree()||mode==='drive'||(NEWS&&NEWS.busy())||starCount()||FIGHT.near||BEG.on||CARRY.p||(CRAFT&&CRAFT.busy())||(mode==='interior'&&/mosque|church/.test(ROOM.name))){ JOY.calm=0; return; }
+  if((JOY.calm+=dt)<.35) return; if(JOY.n<5e4&&T0-JOY.last<15){ JOY.n=0; return; } if(JOY.for!==hero.cObj||!JOY.clip){ let I=null; try{ I=homeClips().info; }catch(e){} if(I){ joyMake(I); return; } }   // working the dance out takes a moment: do that one frame before it starts, so the start is smooth
+  JOY.n=0; JOY.calm=0; joyStart(); }
 function sprTick(){ if(!sprOn()) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')||!BAGX.spraying()){ heroEnd(); return; } hero.still=0; hero.fid=null; }
 /* THE PEOPLE AROUND SOMEBODY SPRAYING MONEY. Only real players spray; the street people never do: they come, stand round and look, wave and hail, or
    jump with both hands up. Two or more players spraying in one place: everybody turns to the one who has sprayed the most there (each player's sprays add
@@ -16328,19 +16374,19 @@ function hypeTick(dt){ if(!HYPE.who.size){ if(HYPE.top||HYPE.room){ HYPE.top=nul
     if(T){ if(T.noise&&(T.ps.length>2||mode==='interior')){ T.noise=false; if(SND&&SND.has('cheer')) SND.play('cheer',{b:'voice',gain:T.last>=1e6?.6:.35}); }
       if(HYPE.had&&HYPE.had!==T.id&&me&&T0-HYPE.said>2){ if(T===me&&HYPE.who.has(HYPE.had)){ HYPE.said=T0; toast(`You don pass ${HYPE.who.get(HYPE.had).name}! Everybody dey hail you now.`,3.4); } else if(HYPE.had==='me'){ HYPE.said=T0; toast(`${T.name} don spray pass you! Everybody don face am.`,3.4); } } HYPE.had=T.id; } else HYPE.had=null; }
   if(mode==='interior'){ HYPE.room=2; hypeRoom(HYPE.top&&HYPE.top.on?HYPE.top:null,dt); } }
-function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTick(); hypeTick(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
+function dsUpdate(dt){ beachUpdate(dt); if(DNC) DNC.update(dt); dsTick(); sprTick(); joyTick(dt); hypeTick(dt); const d=mode==='interior'?1e9:dsDist(); if(!DSX.B){ if(d<460&&started){ DSX.B=createDanceStreet({THREE,merge:mergeGeometries,low:Q===QUAL.low||isTouch,aniso:Math.min(8,maxAniso)}); scene.add(DSX.B.root); if(DSX.king) DSX.B.setKing(DSX.king); } return; }
   DS_LIT+=((DNC&&DNC.loud()&&d<30?1.9:0)-DS_LIT)*Math.min(1,dt*2.5); const on=d<Math.min(700,Q.draw*1.5); DSX.B.root.visible=on; if(on) DSX.B.tick(dt,ENV.lamp,d,DSX.bpm); }
 // the emotes made from real dancers' videos: the first three share moves8.glb, each other one has its own file, fetched when somebody picks it (or a friend near you dances it)
 const V8={job:{},done:{},for:null,clip:{}}, V8N=['dance_street','dance_shuffle','dance_groove','dance_sharp','dance_cowprint','dance_blue','dance_kungfu','dance_redcap','dance_spin','dance_squad','dance_bridge','dance_sway','dance_street2','dance_variations'], v8File=k=>k<3?'moves8':V8N[k];
 function v8Moves(k=0){ const f=v8File(k); return V8.done[f]?Promise.resolve(V8.done[f]):V8.job[f]||(V8.job[f]=fetchBuf(purl(f)).then(b=>GLL.parseAsync(b,'')).then(g=>(V8.done[f]={g,S:C2.skeletonInfo(g.scene)})).catch(e=>{ console.warn(f,e); V8.job[f]=null; return null; })); }
-const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}); };
+const v8Clip=(D,k=0)=>{ const M=V8.done[v8File(k)]; return mendDance(C2.retargetClip(M.g.animations.find(a=>a.name===V8N[k]),M.S,D,{norm:true,travel:true}),V8N[k]); };
 // when an emote began, in twentieths of a second of the server's clock (1-65535): sent with the move, so friends who do the same emote, and everybody who watches, see one beat
 const dsClock=()=>(DNC?DNC.clock():performance.now())/50, dsNow=()=>(Math.floor(dsClock())&0xffff)||1;
 function dsBeat(a,q,first){ const d=a.getClip().duration, w=((((dsClock()%65536)-q+65536)%65536)*.05)%d; let e=(w-a.time)%d; if(e>d/2) e-=d; else if(e<-d/2) e+=d; if(Math.abs(e)>.9||first){ a.time=w; e=0; } a.timeScale=Math.abs(e)<.03?1:1+Math.max(-.22,Math.min(.22,e*1.2)); }   // a little off the beat: the dance runs a touch faster or slower till it is back on it (it used to jump, which looked like lag on a slow phone)
-function dsTick(){ const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
+function dsTick(){ if(hero&&hero.out&&(HL.act||CB.act||SPQ.on||(mode!=='walk'&&mode!=='interior'))) heroOutDrop(); const e=hero?dsEmote():-1; if(e<0||(DNC&&DNC.busy())) return; const [f,s]=inputVec(); if(Math.hypot(f,s)>.3||player.speed>.4||FIGHT.ko||PHONE.open||HL.act||SWIM.on||CLIMB.on||(mode!=='walk'&&mode!=='interior')){ heroEnd(); return; } hero.still=0; hero.fid=null; if(hero.ov.dq) dsBeat(hero.ov.a,hero.ov.dq); }
 const dsEmote=()=>{ const o=hero&&hero.ov, m=o&&/^emote_(\d+)$/.exec(o.name); return m?+m[1]:-1; };
 async function dsPlay(i,round,q,who){ if(mode==='interior'&&ROOM.name==='int_mosque'){ toast('Not here. The mosque is a place of prayer.',2); return false; } if(!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko||(!round&&(BAGX&&BAGX.busy&&BAGX.busy()))) return false; if(!V2.movesDone) await Promise.race([v2Moves().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]); let C={}; try{ C=homeClips(); }catch(e){} let clip=C.dance&&C.dance[i]; if(i>=3){ if(!V8N[i-3]||!C.info||!await v8Moves(i-3)||!hero||(mode!=='walk'&&mode!=='interior')||HL.act||SWIM.on||FIGHT.ko) return false; if(V8.for!==hero.cObj){ V8.clip={}; V8.for=hero.cObj; } clip=V8.clip[i]=V8.clip[i]||v8Clip(homeClips().info,i-3); } if(!clip) return false; const key='emote_'+i, face=()=>{ if(round) return; if(who){ const p=ON.nearby().find(p=>p.id===who.id); if(p&&p.r!==undefined) player.yaw=p.r; } if(q===undefined||who){ camState.yaw=player.yaw+Math.PI+.35; camState.last=T0; } }; if(hero.ov&&hero.ov.name===key){ if(!round&&(q||!hero.ov.dq)){ hero.ov.dq=q||dsNow(); face(); } return true; }
-  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; if(!round){ hero.ov.dq=q||dsNow(); hero.ov.inW=.3; dsBeat(hero.ov.a,hero.ov.dq,1); face(); } return true; }
+  hero.act[key]=hero.mixer.clipAction(clip); hero.act[key].setLoop(THREE.LoopRepeat,Infinity); if(ARMS.cur!=='fists') selectWeapon('fists'); crOff(); player.speed=0; if(!heroDo(key,{lock:false,force:true,to:1e6})) return false; heroSoftIn(); if(!round){ hero.ov.dq=q||dsNow(); dsBeat(hero.ov.a,hero.ov.dq,1); face(); } return true; }
 async function enterDanceHall(){ if(busy) return; const wait=v2Moves().catch(()=>{}), R=await intGet('int_dance','The Dance Hall is opening…'); if(!R) return; busy=true; try{ await Promise.race([wait,new Promise(r=>setTimeout(r,6000))]); }finally{ busy=false; } setupDance(R); R.label='Dance Hall'; goRoom(R,'spawn','The floor is yours. Who wants a battle?'); }
 function setupDance(R){ R.isClub=true; R.music=['afrobeats','amapiano','street']; fillRoom(R); if(R.ready) return; R.ready=true; const M=R.marks, S=R.scene; R.camDist=3.4; R.out=()=>DS_DOOR; S.background=new THREE.Color(0x0b0810); S.environmentIntensity=.42;
   for(const o of S.children){ if(o.isHemisphereLight){ o.intensity=2.1; o.color.set('#f1e2ff'); } else if(o.isDirectionalLight){ o.intensity=.35; o.castShadow=false; } else if(o.isMesh&&o.material.color&&o.material.color.getHex()===0xf3efe8) o.material.color.set('#17111f'); }
@@ -16478,7 +16524,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   const fit=n=>C.clips&&C.clips[n]?C.clips[n]:(PEOPLE.clips[n]?fitClip(PEOPLE.clips[n],names,hips.position):null), pc=n=>C2.poseClip(D,'on_'+n,C2.POSES[n]);
   const sit=async()=>{ const M=V2.movesDone||await v2Moves(), c=M&&M.g.animations.find(a=>a.name==='v2_sit'); return c?C2.retargetClip(c,M.S,D,{norm:true,travel:true}):pc('sit'); };
   let c=null;
-  if(k==='sit') c=await sit();
+  if(k==='joy') c=JOYX.joyClip(D); else if(k==='sit') c=await sit();
   else if(k==='eat'){ const ARM=/(Shoulder|Arm|ForeArm|Hand)\.quaternion$/, eat=pc('eat'); c=(await sit()).clone(); c.tracks=c.tracks.filter(t=>!ARM.test(bname(t.name))).concat(eat.tracks.filter(t=>ARM.test(bname(t.name)))); c.duration=eat.duration; }
   else if(k==='cook'||k==='sweep'||k==='bath') c=pc(k);
   else if(k==='bed'){ c=fit('f_lie')||fit('lie'); }
@@ -16486,7 +16532,7 @@ async function onlineExtra(C,X,name){ const D=C.info, k=name.slice(3), names=new
   else if(k==='crawl'||k==='tread'){ c=C2.poseClip(D,'on_'+k,swimKeys()[k]); }
   else if(/^dance([3-9]|1\d)$/.test(k)&&V8N[k.slice(5)-3]){ const q=k.slice(5)-3; if(await v8Moves(q)) c=v8Clip(D,q); }
   else if(/^spray[123]$/.test(k)){ if(await sprLoad()) c=sprClip(D,+k[5]); }
-  else if(/^dance/.test(k)) c=fit(['dance_1','dance_salsa','dance_macarena'][+k.slice(5)]);
+  else if(/^dance/.test(k)){ const n=DANCE3[+k.slice(5)]; c=raise(fit(n),C.tpl,C.off&&C.off[n]); }
   if(!c) return; X.off[name]=0; X.clips[name]=c; }
 function onlineMe(){ if(mode==='interior'&&T0-enteredAt<.5) return {h:1};
   if(mode==='drive'&&drive.v){ const v=drive.v; return {x:v.x,y:v.y,z:v.z,r:v.h,a:'d',s:drive.ride?v.speed:drive.speed,v:v.type,vc:typeof v.color==='string'?v.color:'',q:ONME.q,...(v.fr?{rd:v.fr}:{})}; }
@@ -16500,6 +16546,7 @@ function onlineWalk(){
     if(H&&!H.leaving&&H.seq!=='out'){ const k=H.kind==='dance'?dn(H.clip):{sit:H.rsEat?'ea':'si',tv:'si',dine:H.eatT!==undefined?'ea':'si',cook:'ck',bath:H.s&&H.s.tub?'si':'ba',bed:'bd'}[H.kind]; if(H.net){ if(H.sleepT>0) return {...at('bd'),...H.net}; } else if(H.code) return at(H.code()); else if(k&&(!H.fade||H.faded)) return {...at(H.s&&H.s.sh?'sh'+shCode(H.s.sh):k),...(H.kind==='dance'?{q:0}:{})}; }
     if(SWIM.on) return {...at(SWIM.p>.5?'s1':'s2'),s:player.speed};
     { const e=dsEmote(); if(e>=0) return {...at('d'+(e+1)),q:hero.ov.dq||0,x:player.x,y:player.y,z:player.z,r:player.yaw}; }
+    { if(joyOn()) return {...at('y1'),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     { const e=sprOn(); if(e) return {...at('m'+e),x:player.x,y:player.y,z:player.z,r:player.yaw}; }
     if(hero&&hero.ov&&/^club_dance/.test(hero.ov.name)) return {...at(dn(hero.ov.a.getClip())),y:player.y,q:0}; }
   const sp=player.speed; let a='i';
@@ -16562,8 +16609,9 @@ try{ PPL=createPeople({ look:chatSkin, bank:()=>BKJ.J.boss(), toBank:n=>bkrSend(
   jobWord:jb=>{ const big=jobLabel(jb||''), J=jobOf(String(jb||'').split(':')[0]); return big||(J?J.n||J.name||'':''); }, job:i=>{ const jb=ON?ON.jobOf(i):'', big=jobLabel(jb), J=jobOf(jb.split(':')[0]); return big||(J?J.n||J.name||'':''); }, opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); }, count:n=>{ if(PH) PH.event('dm',{n}); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('people',e); }
 // game news by email, the owner's messages, and the device you play on (src/news.js; the server keeps them: server/src/contacts.js)
+const cardFree=()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; };   // nothing else is going on: a card may open, he may dance
 var NEWS=null; try{ NEWS=createNews({ send:o=>!!ON&&ON.send(o), toast, name:()=>ON&&ON.myName||'', daily:()=>CRAFT?CRAFT.get('gift'):false, signed:()=>!!(ON&&ON.signedIn), device:()=>liveBeat.kind(), wait:90e3,
-  free:()=>{ if(!started||busy||mode==='enter'||HL.act||giftCard.on||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; },
+  free:()=>cardFree(),
   seen:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } }); }catch(e){ console.warn('news',e); }
 // the four faces inside a hotel (src/faces.js), made once the online part is there
 var FCX=null; setTimeout(()=>{ try{ if(ON&&ON.FACE) FCX=FCSX.createFaces({faces:ON.FACE,sprite:k=>ON.faceSprite(k),send:o=>ON.send(o),toast,here:()=>started&&ON.signedIn&&inHotel(),hush:()=>ON.closeChat(),free:()=>!document.body.classList.contains('phoneon')&&!document.querySelector('[role=dialog]:not([hidden])'),where:()=>mode==='interior'&&ROOM.scene?{hold:ROOM.scene,x:player.x,y:player.y||0,z:player.z,cx:camera.position.x,cz:camera.position.z}:null}); }catch(e){ console.warn('faces',e); } },0);
@@ -16817,7 +16865,7 @@ if(PERF){ renderer.info.autoReset=false; const el=document.createElement('div');
       return {st:ESTM.st,styles:Object.keys(ESTM.styles),cols:EST.list.map(E=>!!E.cols),palms:EST.list.map(E=>(E.palms||[]).length),boxes:Object.fromEntries(Object.entries(ESTM.styles).map(([k,S])=>[k,[S.boxes.length,S.gboxes.length]])),
         own:{est:LIFE.est,all:LIFE.estAll,home:LIFE.estHome},cash:CASH.n,pos:[Math.round(player.x),Math.round(player.z)],tent:LIFEC&&[Math.round(LIFEC.tent.x),Math.round(LIFEC.tent.z)],mem:performance.memory&&Math.round(performance.memory.usedJSHeapSize/1e6),menu:MENU.open?MENU.title:null,boards:EST.list.map(E=>E.board&&E.board.visible),gateOff:EST.plots.filter(p=>p.gateIt&&p.gateIt.off).map(p=>p.id)}; },
     estPt:(id,u,v)=>EST.at(EST.list.find(q=>q.id===id),u,v), plotPt:(id,lx,lz)=>{ const p=EST.byId[id]; return {...EST.pt(p,lx,lz),ry:p.ry}; },
-    sets:()=>SETS.map(S=>({n:S.name,st:S.state,cols:S.cols,folk:S.folk?S.folk.length:0,seats:S.seats?S.seats.length:0,near:S.near_&&S.near_.visible,started,mode})), cbn:()=>CBN,cbnFake:on=>{ CBNO.fake=on; },cbnScan,enterCBN,cbnLift,cbnOn,cbw:()=>CBW,cbWorkStart,openPhoneTo:k=>{ loadPhone(); PHONE.open=true; PH.openTo(k); },cbnDoor:()=>DOORS.filter(d=>/Central/.test(d.label)),home:w=>HOMEX?HOMEX.test(w):-1, hairX:()=>HAIRX, faceCam:(on=true,d=1.1,side=.35)=>{ if(!on){ DEVCAM=null; return 0; } let head=null; hero.cObj.traverse(o=>{ if(!head&&o.isBone&&/Head$/.test(o.name)) head=o; }); hero.cObj.updateMatrixWorld(true); const hp=head.getWorldPosition(new THREE.Vector3()); hp.y+=.04; const f=new THREE.Vector3(Math.sin(player.yaw),0,Math.cos(player.yaw)), r=new THREE.Vector3(f.z,0,-f.x); DEVCAM={p:hp.clone().addScaledVector(f,d).addScaledVector(r,side).add(new THREE.Vector3(0,.15,0)),t:hp.clone()}; return 1; }, hairPut:id=>HAIRX.put(id), hairMenu:(k)=>hairMenu('TEST','',isF()?'f':'m',k||['cut','natural','braids','euro','wig'],1,null), heroInfo:()=>{ const out=[]; hero.cObj.traverse(o=>{ if(/hair|scalp/.test(o.name)) out.push([o.name,o.visible,o.isSkinnedMesh?o.geometry.attributes.position.count:0,!!o.userData.hairx]); }); return {ward:WARD.cur,out,h:LIFE.hair}; }, pressDoor:()=>{ const d=doorNear(); if(!d) return null; const l=typeof d.label==='function'?d.label():d.label; d.act(); return l; }, tp:(x,z,yaw)=>{ player.x=x; player.z=z; if(yaw!=null){ player.yaw=yaw; camState.yaw=yaw; } camState.last=-10; return [x,z]; }, get mode(){ return mode; }, estP:id=>EST.byId[id], enterEst:(id,fl)=>HOMEX.enterEst(EST.byId[id],fl||0), homeOrder:(id,h,via)=>HOMEX.order(id,h,via||'app'), enterNH:()=>enterNaijaHome(), enterApt:()=>enterApt(), enterRoom:()=>enterFaceRoom(), doorsAll:()=>DOORS.map(d=>({l:typeof d.label==='function'?d.label():d.label,x:+d.x.toFixed(2),z:+d.z.toFixed(2)})), life:()=>LIFE, giveCash:n=>{ addCash(n); cashHUD(); return CASH.n; }, buyEst:id=>{ if(!LIFE.est.includes(id)) LIFE.est.push(id); estOwned(); if(HOMEX) HOMEX.lifeChanged(); return LIFE.est; }, roomSpots:()=>mode==='interior'&&ROOM.spots?ROOM.spots.map(s=>[typeof s.label==='function'?s.label():s.label,+s.x.toFixed(2),+s.z.toFixed(2)]):[], press:()=>{ const s=roomSpot(); if(s){ s.act(); return typeof s.label==='function'?s.label():s.label; } return null; },doors:()=>DOORS.filter(d=>/Board/.test(typeof d.label==='string'?d.label:'')).map(d=>[Math.round(d.x),Math.round(d.z)]), boardPl:i=>{ const d=DOORS.filter(d=>/Board/.test(typeof d.label==='string'?d.label:''))[i||0]; if(!d) return null; d.act(); return true; }, roomInfo:()=>({mode,room:ROOM&&ROOM.name,folk:ROOM&&ROOM.folk?ROOM.folk.length:0,marks:ROOM&&ROOM.marks?Object.keys(ROOM.marks).length:0}),
+    sets:()=>SETS.map(S=>({n:S.name,st:S.state,cols:S.cols,folk:S.folk?S.folk.length:0,seats:S.seats?S.seats.length:0,near:S.near_&&S.near_.visible,started,mode})), cbn:()=>CBN,cbnFake:on=>{ CBNO.fake=on; },cbnScan,enterCBN,cbnLift,cbnOn,cbw:()=>CBW,cbWorkStart,openPhoneTo:k=>{ loadPhone(); PHONE.open=true; document.body.classList.add('phon'); PH.openTo(k); },cbnDoor:()=>DOORS.filter(d=>/Central/.test(d.label)),home:w=>HOMEX?HOMEX.test(w):-1, hairX:()=>HAIRX, faceCam:(on=true,d=1.1,side=.35)=>{ if(!on){ DEVCAM=null; return 0; } let head=null; hero.cObj.traverse(o=>{ if(!head&&o.isBone&&/Head$/.test(o.name)) head=o; }); hero.cObj.updateMatrixWorld(true); const hp=head.getWorldPosition(new THREE.Vector3()); hp.y+=.04; const f=new THREE.Vector3(Math.sin(player.yaw),0,Math.cos(player.yaw)), r=new THREE.Vector3(f.z,0,-f.x); DEVCAM={p:hp.clone().addScaledVector(f,d).addScaledVector(r,side).add(new THREE.Vector3(0,.15,0)),t:hp.clone()}; return 1; }, hairPut:id=>HAIRX.put(id), hairMenu:(k)=>hairMenu('TEST','',isF()?'f':'m',k||['cut','natural','braids','euro','wig'],1,null), heroInfo:()=>{ const out=[]; hero.cObj.traverse(o=>{ if(/hair|scalp/.test(o.name)) out.push([o.name,o.visible,o.isSkinnedMesh?o.geometry.attributes.position.count:0,!!o.userData.hairx]); }); return {ward:WARD.cur,out,h:LIFE.hair}; }, pressDoor:()=>{ const d=doorNear(); if(!d) return null; const l=typeof d.label==='function'?d.label():d.label; d.act(); return l; }, tp:(x,z,yaw)=>{ player.x=x; player.z=z; if(yaw!=null){ player.yaw=yaw; camState.yaw=yaw; } camState.last=-10; return [x,z]; }, get mode(){ return mode; }, estP:id=>EST.byId[id], enterEst:(id,fl)=>HOMEX.enterEst(EST.byId[id],fl||0), homeOrder:(id,h,via)=>HOMEX.order(id,h,via||'app'), enterNH:()=>enterNaijaHome(), enterApt:()=>enterApt(), enterRoom:()=>enterFaceRoom(), doorsAll:()=>DOORS.map(d=>({l:typeof d.label==='function'?d.label():d.label,x:+d.x.toFixed(2),z:+d.z.toFixed(2)})), life:()=>LIFE, giveCash:n=>{ addCash(n); cashHUD(); return CASH.n; }, buyEst:id=>{ if(!LIFE.est.includes(id)) LIFE.est.push(id); estOwned(); if(HOMEX) HOMEX.lifeChanged(); return LIFE.est; }, roomSpots:()=>mode==='interior'&&ROOM.spots?ROOM.spots.map(s=>[typeof s.label==='function'?s.label():s.label,+s.x.toFixed(2),+s.z.toFixed(2)]):[], press:()=>{ const s=roomSpot(); if(s){ s.act(); return typeof s.label==='function'?s.label():s.label; } return null; },doors:()=>DOORS.filter(d=>/Board/.test(typeof d.label==='string'?d.label:'')).map(d=>[Math.round(d.x),Math.round(d.z)]), boardPl:i=>{ const d=DOORS.filter(d=>/Board/.test(typeof d.label==='string'?d.label:''))[i||0]; if(!d) return null; d.act(); return true; }, roomInfo:()=>({mode,room:ROOM&&ROOM.name,folk:ROOM&&ROOM.folk?ROOM.folk.length:0,marks:ROOM&&ROOM.marks?Object.keys(ROOM.marks).length:0}),
     cam(px,py,pz,tx,ty,tz){ if(px===undefined){ DEVCAM=null; return null; } DEVCAM={p:new THREE.Vector3(px,py,pz),t:new THREE.Vector3(tx,ty,tz)}; player.x=tx; player.z=tz; return {tmb:TMB?{z:TMB.z,xs:TMB.xs,xb:TMB.xBlock,shore:SHORE_X}:null,air:AIRPORT?{TX:AIRPORT.TX,TZ:AIRPORT.TZ,RZ:AIRPORT.RZ}:null}; },
     look(q,back=60,h=30,yaw=null){ if(!q){ DEVCAM=null; return; } const pl=PLACES.find(p=>p.name&&p.name.toLowerCase().includes(q.toLowerCase())); if(!pl) return null; const a=yaw??Math.atan2(player.x-pl.x,player.z-pl.z);
       DEVCAM={p:new THREE.Vector3(pl.x+Math.sin(a)*back,h,pl.z+Math.cos(a)*back),t:new THREE.Vector3(pl.x,h*.15,pl.z)}; player.x=pl.x+Math.sin(a)*back*.6; player.z=pl.z+Math.cos(a)*back*.6; return pl.name; },
