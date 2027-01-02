@@ -2,6 +2,7 @@
 //   PORT (8080), DB_PATH (/data/naija.db), ORIGINS (pages allowed to connect, comma separated),
 //   SITE_URL (https://naijastreet.app: where the password links open),
 //   TRUST_PROXY=1 behind Fly (the player's address comes from Fly-Client-IP), RESEND_API_KEY + MAIL_FROM for reset emails.
+import { guard } from './guard.js';
 import http from 'node:http';
 import path from 'node:path';
 import { accept } from './ws.js';
@@ -46,8 +47,13 @@ function ipOf(req) {
 }
 function originOk(o) { return !o || ORIGINS.includes(o) || LOCAL.test(o) || ORIGINS.includes('*'); }
 
+// Bots knock with broken addresses all day ("//", "http://["): those get a plain "no", never an error that stops the server
+const urlOf = req => { try { return new URL(req.url, 'http://x'); } catch (e) { return null; } };
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, 'http://x');
+  try { route(req, res); } catch (e) { log('error', 'http', e && e.stack || e); try { if (!res.headersSent) res.writeHead(500); res.end(); } catch (_) { /* gone */ } }
+});
+function route(req, res) {
+  const url = urlOf(req); if (!url) { res.writeHead(400); return res.end(); }
   if (url.pathname.startsWith('/admin') && admin.handle(req, res, url, ipOf(req))) return;
   if (url.pathname === '/phone') return phones.handle(req, res, ipOf(req), originOk(req.headers.origin));
   if (url.pathname === '/newpass') return links.handle(req, res, ipOf(req), originOk(req.headers.origin));
@@ -57,10 +63,11 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/stats') { res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ online: world.online, proto: PROTO })); }
   if (url.pathname === '/') { res.writeHead(200, { ...cors, 'Content-Type': 'text/plain' }); return res.end('Naija Streets game server. Players connect at /ws.'); }
   res.writeHead(404, cors); res.end();
-});
+}
 server.on('upgrade', (req, socket, head) => {
-  const url = new URL(req.url, 'http://x');
-  if (url.pathname !== '/ws') { socket.end('HTTP/1.1 404 Not Found\r\n\r\n'); return; }
+  socket.on('error', () => { /* the other side hung up: nothing to do */ });
+  const url = urlOf(req);
+  if (!url || url.pathname !== '/ws') { socket.end('HTTP/1.1 404 Not Found\r\n\r\n'); return; }
   if (!originOk(req.headers.origin)) { socket.end('HTTP/1.1 403 Forbidden\r\n\r\n'); return; }
   const ip = ipOf(req), n = perIp.get(ip) || 0;
   if (world.conns >= MAX_CONNS || n >= MAX_PER_IP) { socket.end('HTTP/1.1 503 Service Unavailable\r\n\r\n'); return; }
@@ -70,19 +77,25 @@ server.on('upgrade', (req, socket, head) => {
   ws.on('close', () => { const k = (perIp.get(ip) || 1) - 1; if (k > 0) perIp.set(ip, k); else perIp.delete(ip); });
   world.join(ws, ip);
 });
+server.on('error', e => { log('error', 'server', e && e.stack || e); process.exit(1); });   // the port is not free: nothing to keep alive
 server.on('clientError', (e, socket) => { try { socket.end('HTTP/1.1 400 Bad Request\r\n\r\n'); } catch (_) { /* gone */ } });
 
 world.start();
+// An error nobody caught: written down, and the game goes on for everybody else. Too many in one minute: save, stop, and let the host start it fresh
+let errs = [];
+function oops(e) { log('error', 'uncaught', e && e.stack || e); const t = Date.now(); errs = errs.filter(x => t - x < 60e3); errs.push(t); if (errs.length > 50) stop('too many errors', 1); }
+process.on('uncaughtException', oops); process.on('unhandledRejection', oops);
+if (DB_PATH !== ':memory:') guard({ ms: +process.env.FREEZE_MS || 30e3 , log });
 // a clean copy of the database every day (kept a week) next to it, on top of Fly's own volume snapshots
 function backup() { try { const f = db.backup(BACKUP_DIR); if (f) log('backup', f); } catch (e) { log('backup failed', e && e.message); } }
 if (DB_PATH !== ':memory:') { setTimeout(backup, 60e3).unref(); setInterval(backup, 24 * 3600e3).unref(); }
 server.listen(PORT, () => log(`listening on ${PORT}; db ${DB_PATH}; ${db.users()} accounts; email reset ${mail.on ? 'on' : 'off'}`));
 
 let stopping = false;
-function stop(sig) {
+function stop(sig, code = 0) {
   if (stopping) return; stopping = true; log('stopping on', sig);
   world.stop(); server.close();
-  setTimeout(() => { try { db.close(); } catch (e) { /* already closed */ } process.exit(0); }, 600);
+  setTimeout(() => { try { db.close(); } catch (e) { /* already closed */ } process.exit(code); }, 600);
 }
 process.on('SIGTERM', () => stop('SIGTERM'));
 process.on('SIGINT', () => stop('SIGINT'));

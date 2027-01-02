@@ -569,7 +569,7 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
         else if (!C.user) fn(C, m); else if (!two.stop(C, m)) { fn(C, m); if (C.user) two.after(C, m); }
       } catch (e) { log('error', m.t, e && e.stack || e); err(C, m.t, 'Something went wrong. Try again.'); }
     });
-    ws.on('close', () => { leaveWorld(C); conns.delete(C); });
+    ws.on('close', () => { try { leaveWorld(C); } catch (e) { log('error', 'leave', e && e.stack || e); if (C.user && online.get(C.user.id) === C) online.delete(C.user.id); } conns.delete(C); });
     return C;
   }
 
@@ -626,13 +626,16 @@ export function createWorld({ db, mail, now = () => Date.now(), log = () => {}, 
   function prune() { for (const k in L) L[k].prune(); db.pruneSessions(now() - SESSION_DAYS * 864e5); friends.prune(); homes.prune(); dm.prune(); groups.prune(); watch.prune(); for (const C of online.values()) if (C.user) careers.see(C.user.id); }
 
   let timers = [];
+  // one part that fails must not stop the others, or throw every player out: it is written down (once a minute), and tried again next time
+  const told = new Map();
+  const every = (f, ms) => setInterval(() => { try { f(); } catch (e) { const k = String(e && e.message), t = now(); if (!(t - told.get(k) < 60e3)) { told.set(k, t); if (told.size > 200) told.clear(); log('error', 'timer', e && e.stack || e); } } }, ms);
   return {
     join,
     start() {
       let bt = now();
-      timers = [setInterval(() => football.tick(), 33), setInterval(tick, TICK), setInterval(slow, 5000), setInterval(pings, 25000), setInterval(prune, 10 * 60e3),
-        setInterval(() => { const t = now(); biz.tick((t - bt) / 1000); bt = t; }, 5000), setInterval(() => biz.flush(), 15000), setInterval(() => biz.pushAll(), 2000),
-        setInterval(() => park.tick(), 1000), setInterval(() => resto.tick(), 1000), setInterval(() => park.flush(), 15000), setInterval(() => law.tick(), 2000), setInterval(() => deskjob.tick(), 2000), setInterval(() => meet.tick(), 2000), setInterval(() => cbn.tick(), 60e3), setInterval(() => civil.tick(), 15e3), setInterval(() => teacher.tick(), 60e3), setInterval(() => school.tick(), 10e3), setInterval(() => work.tick(), 60e3), setInterval(() => daily.tick(), 60e3), setInterval(() => mega.tick(), 5 * 60e3), setInterval(() => jets.tick(), 60e3), setInterval(() => yachts.tick(), 5e3), setInterval(() => love.tick(), LOVE.bondEvery), setInterval(() => politics.tick(), POL.tick)];
+      timers = [every(() => football.tick(), 33), every(tick, TICK), every(slow, 5000), every(pings, 25000), every(prune, 10 * 60e3),
+        every(() => { const t = now(); biz.tick((t - bt) / 1000); bt = t; }, 5000), every(() => biz.flush(), 15000), every(() => biz.pushAll(), 2000),
+        every(() => park.tick(), 1000), every(() => resto.tick(), 1000), every(() => park.flush(), 15000), every(() => law.tick(), 2000), every(() => deskjob.tick(), 2000), every(() => meet.tick(), 2000), every(() => cbn.tick(), 60e3), every(() => civil.tick(), 15e3), every(() => teacher.tick(), 60e3), every(() => school.tick(), 10e3), every(() => work.tick(), 60e3), every(() => daily.tick(), 60e3), every(() => mega.tick(), 5 * 60e3), every(() => jets.tick(), 60e3), every(() => yachts.tick(), 5e3), every(() => love.tick(), LOVE.bondEvery), every(() => politics.tick(), POL.tick)];
     },
     stop() { timers.forEach(clearInterval); timers = []; biz.flush(); park.flush(); for (const C of conns) { flushCash(C); C.ws.close(1012, 'server restarting'); } },
     football,
