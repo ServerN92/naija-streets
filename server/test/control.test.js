@@ -53,6 +53,8 @@ test('only the owner reads it; the page itself can be read by a browser; a profi
   try { const U = `http://127.0.0.1:${srv.address().port}/admin`, H = { headers: { Authorization: 'Bearer test-owner-key' } };
     for (const p of ['stats', 'users', 'money', 'server', 'links', 'log', 'user?id=' + a]) { assert.equal((await fetch(U + '/api/' + p)).status, 401, p); const r = await fetch(U + '/api/' + p, H), txt = await r.text(); assert.equal(r.status, 200, p); assert.ok(!/"(salt|hash|th)"/.test(txt), p); }
     const l = await (await fetch(U + '/api/users?page=-3&group=nope&sort=nope', H)).json(); assert.equal(l.rows[0].name, 'Ada'); assert.equal(l.groups.length, Object.keys(GROUPS).length);
+    const sw = await fetch(U + '-sw.js'); assert.equal(sw.status, 200); assert.match(sw.headers.get('content-type'), /javascript/); new Function(await sw.text());
+    for (let i = 0; i < 40; i++) mk('Extra_' + i, 1, 1); const big = await fetch(U + '/api/users', { headers: { ...H.headers, 'Accept-Encoding': 'br' } }); assert.equal(big.headers.get('content-encoding'), 'br'); assert.equal((await big.json()).rows.length, 41); assert.ok(!(await (await fetch(U)).text()).includes('__MAPV__')); const mj = await fetch(U + '/map.json?v=1'); assert.equal(mj.status, 200); assert.ok((await mj.json()).areas.length);
     const page = await (await fetch(U)).text(); new Function(page.match(/<script>([\s\S]*)<\/script>/)[1]);
   } finally { srv.close(); srv.closeAllConnections(); }
 });

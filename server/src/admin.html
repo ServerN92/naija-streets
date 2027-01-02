@@ -93,6 +93,7 @@ textarea{font:inherit;color:inherit;background:#0D1014;border:1px solid var(--li
 .figs.pf b{font-size:22px}
 .sx{background:var(--panel);border-radius:12px;padding:4px 20px}.sx>div{display:grid;grid-template-columns:150px minmax(110px,auto) 1fr minmax(110px,auto);gap:16px;align-items:center;padding:14px 0}.sx>div+div{border-top:1px solid var(--line)}.sx a{color:inherit;text-decoration:none}.sx a:hover b{color:var(--danfo)}.sx b{font-size:20px}.sx small{display:block;color:var(--soft);font-size:14px}.sx a:last-child{text-align:right}.sxb{display:flex;gap:3px;height:12px}.sxb i{border-radius:3px;background:#6ea8ff;min-width:3px}.sxb i+i{background:var(--danfo)}.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}.c3 h2 small{font-size:15px;font-weight:400}.c3 p{margin:0 0 10px}.rk{width:22px;color:var(--soft)}.tt{white-space:nowrap}.act b{font-size:24px;overflow-wrap:anywhere}.act small{margin-top:2px}
 @media(max-width:1100px){.c3{display:block}}
+body.upd::after{content:'';position:fixed;z-index:99;left:0;top:0;height:3px;width:30%;background:var(--danfo);animation:upd 1s ease-in-out infinite alternate}@keyframes upd{to{left:70%}}
 .sxb.no{background:var(--raise);border-radius:3px}
 @media(max-width:820px){.sx{padding:2px 16px}.sx>div{grid-template-columns:1fr 1fr;gap:6px 12px}.sx .w{grid-column:1/-1;font-weight:600}.sxb{grid-column:1/-1;order:9}}
 @media(max-width:820px){.lv{display:block}.lv>div+div{margin-top:22px}.map{height:56vh;min-height:320px;margin-inline:-14px;border-radius:0}.figs.t3{grid-template-columns:1fr 1fr}.figs.t3>*{padding:14px 16px}.figs.t3>*:nth-child(3){grid-column:1/-1;border-left:0}.figs.t3 b{font-size:24px}.figs b{overflow-wrap:anywhere}}
@@ -118,16 +119,29 @@ const DID = { cash: 'Money', block: 'Blocked', seen: 'Report read', unblock: 'Un
 const KIND = { play: 'In the game, reason not recorded', start: 'New account', gift: 'Welcome gift', 'admin refund': 'Police money given back by you', 'admin give': 'Given by you', 'admin take': 'Seized by you', 'admin set': 'Set by you' };
 let KEY = null, ST = null, U = null, grp = 'all', sort = 'id', page = 0, mdays = 1, pdays = 7, osf = '', ctf = '', sxf = '', mtab = 'game', draft = { m: '', who: 'all', to: null, n: '' }, MADE = {}, turn = 0, at = '', MAP = null, kind = 'all', SL = null, dir = '', least = 0, mq = '', cdays = 7, LV = null;
 let KEEP = {};   // pages seen before: shown at once, then made fresh
-try { const h = sessionStorage.getItem('nsHome'); if (h) KEEP['#home'] = h; } catch (e) { /* private window */ }
+try { KEEP = JSON.parse(sessionStorage.getItem('nsPages')) || {}; } catch (e) { /* private window */ }
+const keepIt = (k, h) => { delete KEEP[k]; KEEP[k] = h; for (const x of Object.keys(KEEP).slice(0, -12)) delete KEEP[x]; try { sessionStorage.setItem('nsPages', JSON.stringify(KEEP)); } catch (e) { /* full, or a private window */ } };   // gone when the tab is closed or the page is locked
 const seenAt = {};   // how far down each page was, so going back lands in the same place
 try { KEY = sessionStorage.getItem('nsAdminKey'); } catch (e) { /* private window */ }
 
-async function api(p, body) {
-  const r = await fetch('/admin/api/' + p, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+const WARM = new Map(); let STALE = 0;   // answers asked for a moment before they are needed
+async function ask1(p, body) {
+  let r; try { r = await fetch('/admin/api/' + p, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : { signal: AbortSignal.timeout(15e3) }) }); } catch (e) { r = null; }
+  if (!r || [502, 503, 504].includes(r.status)) throw Object.assign(new Error(body ? 'The server did not answer. Check if it was done before you try again.' : 'The server did not answer. Your internet may be weak, or the game is restarting.'), { net: 1 });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401) { lock(j.e); throw new Error(j.e); }
   if (!r.ok) throw new Error(j.e || 'Something went wrong (' + r.status + ').');
   return j;
+}
+async function api(p, body) {
+  if (body) { WARM.clear(); return ask1(p, body); }
+  const w = WARM.get(p); if (w) { WARM.delete(p); const t = Date.now() - w.t; if (t < 6e4) { const r = await w.r; if (r) { if (t > 8e3) STALE = 1; return r; } } }
+  try { return await ask1(p); } catch (e) { if (!e.net || p.startsWith('list')) throw e; await new Promise(f => setTimeout(f, 800)); return ask1(p); }   // one more try
+}
+function warm(h) {   // the page behind a link is asked for when the mouse or the finger reaches it
+  if (!KEY) return; const [v, a, b] = h.slice(1).split('/');
+  const L = v === 'player' ? [...(U && U.id === +a && !U.old ? [] : ['user?id=' + a]), ...(b === 'story' || b === 'money' ? ['story?id=' + a + '&kind=' + (b === 'money' ? 'money' : kind)] : [])] : { home: ['stats', 'live'], live: ['live'], players: ['users?q=&sort=' + sort + '&group=all&os=&ct=&sx=&page=0'], police: ['police?days=' + cdays], active: ['active'], careers: ['careers'], moves: ['moves?' + mvq()], money: ['money?days=' + mdays], reports: ['reports'] }[v] || [];
+  for (const p of L) { const w = WARM.get(p); if (!w || Date.now() - w.t > 2e4) WARM.set(p, { t: Date.now(), r: ask1(p).catch(() => null) }); }
 }
 let tt; function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => t.className = 'toast', bad ? 4500 : 2600); }
 function ask(h, p, yes, cls, fn) {
@@ -175,7 +189,7 @@ function days(L, who) { let d = '', h = ''; for (const x of L) { const k = dayOf
 // with everything together an arrest and its fine are one line, not two
 const once = (L, k) => k !== 'all' ? L : L.filter(x => { if (x.l && /^admin (give|take|refund|set)/.test(x.k || '') && L.some(y => y.o && Math.abs(y.t - x.t) < 5e3)) return false; const e = x.l && /^Police fine/.test(x.w || '') && L.find(y => y.k === 'jail' && y.n === -(x.d - x.held) && Math.abs(y.t - x.t) < 3e4); if (e) e.bal = x.bal; return !e; });
 const older = n => n ? '<button class="b" data-older="' + n + '" style="margin-top:14px">Show older</button>' : '';
-const mapd = async () => MAP || (MAP = await api('map').catch(() => ({})));
+const mapd = async () => MAP || (MAP = await fetch('/admin/map.json?v=__MAPV__').then(r => r.ok ? r.json() : api('map')).catch(() => ({})));
 
 const which = q => 'q=' + encodeURIComponent(q) + '&sort=' + sort + '&group=' + grp + '&os=' + osf + '&ct=' + encodeURIComponent(ctf) + '&sx=' + sxf;
 const grey = s => '<span class="soft">' + s + '</span>';
@@ -397,14 +411,16 @@ async function draw(keep) {
   const open = keep ? [...document.querySelectorAll('main details')].map(d => d.open) : [];
   const wd = v === 'live', put = h => { $('main').className = wd ? 'wide' : ''; $('main').innerHTML = h; };
   if (!keep && at !== key) { at = ''; const k = v !== 'player' && v !== 'live' && KEEP[key]; if (k) { put(k); scrollTo(0, v === 'players' ? seenAt[key] || 0 : 0); } else if (!(v === 'player' && U && $('main .tabs'))) put(LATER); }
-  let h; try { h = await V[v](v === 'players' ? decodeURIComponent(b || '') : a, b); } catch (e) { if (!KEY) return; h = '<h1>Could not open this page</h1><p class="soft">' + esc(e.message) + '</p><button class="b y" data-again>Try again</button>'; }
+  if (!keep) document.body.classList.add('upd');
+  let h; try { h = await V[v](v === 'players' ? decodeURIComponent(b || '') : a, b); } catch (e) { if (!KEY) return; if (e.net && n === turn && (KEEP[key] || at === key)) { toast('The server did not answer. This is what you saw last. Trying again…', 1); setTimeout(() => { if (n === turn && KEY) draw(1); }, 5e3); return; } h = '<h1>Could not open this page</h1><p class="soft">' + esc(e.message) + '</p><button class="b y" data-again>Try again</button>'; }
   if (n !== turn || !KEY) return;   // another page was opened meanwhile
-  if (['home', 'players', 'police', 'reports', 'money', 'health', 'history', 'careers', 'active'].includes(v)) { KEEP[key] = h; if (v === 'home') try { sessionStorage.setItem('nsHome', h); } catch (e) { /* private window */ } }
-  put(h); at = key; document.querySelectorAll('main details').forEach((d, i) => d.open = !!open[i]);
+  if (['home', 'players', 'police', 'reports', 'money', 'health', 'history', 'careers', 'active'].includes(v)) keepIt(key, h);
+  document.body.classList.remove('upd'); put(h); at = key; document.querySelectorAll('main details').forEach((d, i) => d.open = !!open[i]);
   if ($('#pq')) find('#pq', '#phits', '/password');
   const on = $('.tabs .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   sample();
   if (!keep) scrollTo(0, v === 'players' ? seenAt[key] || 0 : 0);
+  if (STALE) { STALE = 0; if (!keep && v !== 'player') draw(1); }
 }
 // ---- older lines, filters
 const mvq = b => 'dir=' + dir + '&min=' + least + '&q=' + encodeURIComponent(mq) + (b ? '&before=' + b : '');
@@ -485,7 +501,7 @@ function login(msg) {
   turn++; $('#root').innerHTML = '<div class="login"><form><div class="brand"><b>NAIJA</b> STREETS<small>Control Room</small></div><input id="key" type="password" autocomplete="current-password" placeholder="Owner’s key" aria-label="Owner’s key"><button class="b y">Open</button><p class="err" role="alert">' + esc(msg || '') + '</p></form></div>';
   $('.login form').onsubmit = async e => { e.preventDefault(); KEY = $('#key').value.trim(); if (!KEY) return; try { ST = await api('stats'); try { sessionStorage.setItem('nsAdminKey', KEY); } catch (x) { /* private window */ } draw();  } catch (x) { if ($('.err')) { KEY = null; $('.err').textContent = x.message; } } };
 }
-function lock(msg) { KEY = null; ST = U = LV = SL = null; MADE = {}; KEEP = {}; try { sessionStorage.removeItem('nsAdminKey'); sessionStorage.removeItem('nsHome'); } catch (e) { /* private window */ } if ($('#ask').open) $('#ask').close(); login(msg); }
+function lock(msg) { KEY = null; WARM.clear(); document.body.classList.remove('upd'); ST = U = LV = SL = null; MADE = {}; KEEP = {}; try { sessionStorage.removeItem('nsAdminKey'); sessionStorage.removeItem('nsPages'); } catch (e) { /* private window */ } if ($('#ask').open) $('#ask').close(); login(msg); }
 
 document.addEventListener('click', e => {
   const c = s => e.target.closest(s); let b;
@@ -516,7 +532,14 @@ addEventListener('hashchange', () => { const [v, a] = route(); if (v !== 'player
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'amt') e.preventDefault(); });
 setInterval(() => { if (!KEY || document.hidden) return; const v = route()[0]; if (v === 'home' || v === 'health' || v === 'police') draw(1); if (v !== 'home') badge(); }, 30000);
 addEventListener('resize', () => { if (route()[0] === 'live' && LV && $('#mi')) liveOn(); });
+let hov; const at2 = e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); return a && a.getAttribute('href') !== location.hash ? a : null; };
+document.addEventListener('pointerover', e => { clearTimeout(hov); const a = e.pointerType === 'mouse' && at2(e); if (a) hov = setTimeout(() => warm(a.getAttribute('href')), 60); });
+document.addEventListener('pointerdown', e => { used = 1; const a = at2(e); if (a) warm(a.getAttribute('href')); });
+let used = 0; document.addEventListener('keydown', () => { used = 1; });
 draw();
+// the page itself is kept on this device, so it opens at once (admin-sw.js); a newer page shows by itself if nothing was touched yet
+if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { if (e.data !== 'new' || used) return; try { if (Date.now() - (sessionStorage.getItem('nsNew') || 0) < 6e4) return; sessionStorage.setItem('nsNew', Date.now()); } catch (x) { return; } location.reload(); }); navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' }).catch(() => {}); }
+setTimeout(() => { if (KEY && !document.hidden) ['#players', '#police', '#active', '#moves'].forEach(warm); }, 2500);
 // the letters come after the page, so a slow network never holds it back
 setTimeout(() => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;500;600;700&display=swap'; document.head.append(l); }, 300);
 </script></body></html>

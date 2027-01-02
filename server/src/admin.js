@@ -10,9 +10,10 @@ import { createLinks } from './links.js';
 import { CT, cleanMsg } from './contacts.js';
 
 // the page, squeezed once at start; the browser keeps it and only asks whether it is still the same one
-const PAGE = fs.readFileSync(new URL('./admin.html', import.meta.url)), PAGE_BR = zlib.brotliCompressSync(PAGE), ETAG = '"' + crypto.createHash('sha256').update(PAGE).digest('hex').slice(0, 20) + '"';
 const MAP = (() => { try { return { img: fs.readFileSync(new URL('./adminmap.webp', import.meta.url)), d: JSON.parse(fs.readFileSync(new URL('./adminmap.json', import.meta.url), 'utf8')) }; } catch (e) { return null; } })();   // the city from above (made by tools/admin_map.mjs)
 const MAPV = MAP ? crypto.createHash('sha256').update(MAP.img).digest('hex').slice(0, 10) : '';
+const PAGE = Buffer.from(fs.readFileSync(new URL('./admin.html', import.meta.url), 'utf8').replace('__MAPV__', MAPV)), PAGE_BR = zlib.brotliCompressSync(PAGE), ETAG = '"' + crypto.createHash('sha256').update(PAGE).digest('hex').slice(0, 20) + '"';
+const SW = fs.readFileSync(new URL('./admin-sw.js', import.meta.url)), MAPJ = MAP && Buffer.from(JSON.stringify({ ...MAP.d, v: MAPV })), MAPB = MAP && zlib.brotliCompressSync(MAPJ);
 
 const tries = new Limits(10, 10 / 900);   // 10 wrong keys per 15 minutes from one address
 
@@ -47,7 +48,11 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
   const lasts = h => h === 1 ? '1 hour' : h >= 48 ? Math.round(h / 24) + ' days' : h + ' hours';
   const record = (a, u, detail) => { db.adminLog(now(), a, u && u.id, u && u.name, detail); log('admin', a, u && u.name, detail || ''); };
 
-  function json(res, code, body) { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }); res.end(JSON.stringify(body)); }
+  function json(res, code, body) {   // long answers are packed small: the owner may be far away or on a weak line
+    const s = JSON.stringify(body), H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, pack = s.length > 1200 && /\bbr\b/.test((res.req && res.req.headers['accept-encoding']) || '');
+    if (!pack) { res.writeHead(code, H); res.end(s); return; }
+    zlib.brotliCompress(s, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } }, (e, b) => { res.writeHead(code, e ? H : { ...H, 'Content-Encoding': 'br' }); res.end(e ? s : b); });
+  }
   function readBody(req) { return new Promise(r => { let s = ''; req.on('data', d => { s += d; if (s.length > 8192) req.destroy(); }); req.on('end', () => { try { r(JSON.parse(s || '{}')); } catch (e) { r({}); } }); }); }
 
   function profile(u, t) {
@@ -180,10 +185,12 @@ export function createAdmin({ db, world, token, log = () => {}, phones = null, l
 
   function handle(req, res, url, ip) {
     if (url.pathname === '/admin/map.webp' && MAP) { res.writeHead(200, { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Robots-Tag': 'noindex', 'Content-Length': MAP.img.length }); res.end(MAP.img); return true; }
+    if (url.pathname === '/admin/map.json' && MAPJ) { const br = /\bbr\b/.test(req.headers['accept-encoding'] || ''); res.writeHead(200, { 'Content-Type': 'application/json', ...(br ? { 'Content-Encoding': 'br' } : {}), Vary: 'Accept-Encoding', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Robots-Tag': 'noindex' }); res.end(br ? MAPB : MAPJ); return true; }   // (only the names of places)
+    if (url.pathname === '/admin-sw.js') { res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' }); res.end(SW); return true; }
     if (url.pathname === '/admin' || url.pathname === '/admin/') {
       const br = /\bbr\b/.test(req.headers['accept-encoding'] || ''), same = req.headers['if-none-match'] === ETAG;
       res.writeHead(same ? 304 : 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-cache', ETag: ETAG, Vary: 'Accept-Encoding', ...(br && !same ? { 'Content-Encoding': 'br' } : {}), 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY',
-        'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:" });
+        'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; worker-src 'self'; img-src 'self' data:" });
       res.end(same ? undefined : br ? PAGE_BR : PAGE); return true;
     }
     if (url.pathname.startsWith('/admin/api/')) { api(req, res, url, ip).catch(e => { log('admin error', e); json(res, 500, { e: 'Error.' }); }); return true; }
