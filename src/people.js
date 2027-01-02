@@ -138,7 +138,7 @@ export function createPeople(A) {
       if (!F.length) bd.append(mk('p', 'nt', 'All your friends are here already. To make a new friend, tap a player and choose Add friend.'));
     } else if (view === 'card') {
       h3.textContent = who; hf.append(face(who, 40)); const fr = A.friend(who), b = D.blk.some(n => same(n, who)); sm.textContent = fr === 1 ? 'Your friend' : fr === 2 ? 'Friend request sent' : b ? 'Blocked' : '';
-      const add = (...q) => bd.append(op(...q));
+      if (A.integ) A.integ(bd, who); const add = (...q) => bd.append(op(...q));
       if (A.bank && A.bank() && !b) add('Invite to my bank', 'They can take a desk in your branch', '', () => { A.toBank(who); });
       if (!fr && !b) add('Add friend', 'Ride together and visit each other', '', () => { A.addFriend(who); }); if (!T) add(A.muted(who) ? 'Unmute' : 'Mute', 'You do not see what they say in open chat, on this phone', '', () => { A.mute(who); draw(1); });
       add('Report', 'Send their bad messages to the owner of the game', '', () => go('rep')); if (T) add('Delete this chat', 'It goes away for you. They must say hi again', '', () => { if (send({ a: 'del', n: who })) go('list'); });

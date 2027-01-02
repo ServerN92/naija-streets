@@ -22,9 +22,10 @@ test('a cleaning job pays once every spot is clean, only inside that house, not 
 });
 test('rich houses open with experience, and each day has an end', () => {
   const T = setup(), a = T.mk('Bayo'); T.sv.handle(a, { a: 'take', k: 'oga', h: 'est:A01' }); assert.match(T.last(a, 'err').m, /20 more jobs/); T.sv.handle(a, { a: 'take', k: '__proto__', h: 'est:A01' });
-  for (let i = 0; i < 8; i++) doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(a.cash, 8 * 50000); doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(a.cash, 8 * 50000); assert.match(T.last(a, 'err').m, /tomorrow/);
-  T.adv(864e5); for (let i = 0; i < 8; i++) doJob(T, a, 'room', 'let:wood:1:1'); T.adv(864e5); a.cash = 0; for (let i = 0; i < 3; i++) doJob(T, a, 'est', 'est:B02'); assert.equal(a.cash, 10000000, 'two a day'); T.sv.handle(a, { a: 'drop' });
-  for (let i = 0; i < 2; i++) doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(T.last(a, 'svpaid').up, 'oga'); a.cash = 0; doJob(T, a, 'oga', 'est:A01'); assert.equal(a.cash, 20000000);
+  const day = (k, h, n = 1) => { for (let i = 0; i < n; i++) { T.adv(864e5); doJob(T, a, k, h); doJob(T, a, k, h); } };
+  for (let i = 0; i < 2; i++) doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(a.cash, 2 * 50000); doJob(T, a, 'room', 'let:wood:1:1'); assert.equal(a.cash, 2 * 50000, 'two a day, no more'); assert.match(T.last(a, 'err').m, /tomorrow/);
+  day('room', 'let:wood:1:1', 4); assert.equal(T.last(a, 'svpaid').up, 'est'); a.cash = 0; day('est', 'est:B02'); doJob(T, a, 'est', 'est:B02'); assert.equal(a.cash, 10000000, 'two a day'); T.sv.handle(a, { a: 'drop' });
+  day('room', 'let:wood:1:1', 4); assert.equal(T.last(a, 'svpaid').up, 'oga'); a.cash = 0; T.adv(864e5); doJob(T, a, 'oga', 'est:A01'); assert.equal(a.cash, 20000000);
   T.sv.handle(a, { a: 'take', k: 'room', h: 'let:wood:1:1' }); T.adv(SV.takeMs + 1); T.sv.tick(); assert.equal(T.last(a, 'svme').job, null);
 });
 test('a player hires a player to clean: held, cleaned spot by spot, paid', () => {
@@ -53,7 +54,7 @@ test('graduates earn more, and an old cheap price is lifted to the lowest one al
   T.db.raw.prepare('INSERT INTO svc(uid,data) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET data=excluded.data').run(a.user.id, JSON.stringify({ on: 1, k: 'clean', p: 1000 })); a.svc = null; T.sv.handle(b, { a: 'me' }); assert.deepEqual(T.last(b, 'svme').list, [{ n: 'Ngozi', k: 'clean', p: SV.min, w: 0, g: 1, c: '' }]);
 });
 test('the ranks of the cleaners follow the finished jobs, and a sacked cleaner goes one step down', () => {
-  const T = setup(), a = T.mk('Ngozi'), h = 'let:zinc:10:-20'; assert.equal(T.sv.rank(a.user.id), 0); for (let i = 0; i < 6; i++) doJob(T, a, 'room', h); assert.equal(T.sv.rank(a.user.id), 2);
+  const T = setup(), a = T.mk('Ngozi'), h = 'let:zinc:10:-20'; assert.equal(T.sv.rank(a.user.id), 0); for (let i = 0; i < 6; i++) { doJob(T, a, 'room', h); T.adv(432e5); } assert.equal(T.sv.rank(a.user.id), 2);
   T.sv.demote(a.user.id, 1); assert.equal(T.sv.rank(a.user.id), 1); assert.equal(T.last(a, 'svme').n, 2);
 });
 test('a food seller sets a price, works one shift at the joint of the player who hires, and is paid when it was a good shift', () => {

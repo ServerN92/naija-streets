@@ -3,7 +3,7 @@
    day there is a kick-off every ten minutes: you sign up on the phone and the team bus brings you to the stadium when it starts.
    On a training day you go to the stadium and train your speed and your accuracy. The server (server/src/football.js) keeps the
    teams, plays the matches and pays; src/football/netmatch.js draws them. The numbers are the server's own (football.test.js compares). */
-import { footballView } from './footballapp.js?v=c8fdd926e3';
+import { footballView } from './footballapp.js?v=0cc9d00853';
 export const TEAMS = [['Mushin Stars', 5e5, 225e3, 1e5], ['Surulere Rangers', 8e5, 36e4, 1e5], ['Eko United', 12e5, 9e5, 9e5]];
 export const PER_DAY = 4, DRILLS = 2;
 const two = n => String(n).padStart(2, '0'), clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${two(s % 60)}`; }, mins = ms => { const m = Math.max(1, Math.ceil(ms / 60e3)); return m > 90 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} minute${m === 1 ? '' : 's'}`; };

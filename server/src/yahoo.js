@@ -27,7 +27,7 @@ export function createYahoo({ db, now = () => Date.now(), log = () => {}, ctx })
         if (d.st === 'learn' || d.st === 'free') return err('You dey already.');
         if (d.jail > t) return err('You dey EFCC custody.');
         if (!ctx.spend(C, YH.fee, 'yahoo fee')) return err(`The Oga: "₦2,000,000 or nothing. Go find money."`);
-        Object.assign(d, blank(), { st: 'learn', t0: t, caught: d.caught }); put(uid, d); log('yahoo start', C.user.name); me(C, d);
+        Object.assign(d, blank(), { st: 'learn', t0: t, caught: d.caught }); put(uid, d); log('yahoo start', C.user.name); if (ctx.integ) ctx.integ(uid, 'yahoo'); me(C, d);
         return ctx.ok(C, 'yh', 'The Oga: "Welcome to the game. Seven days, one lesson a day, at that desk. Miss two days and you are out."');
       }
       case 'lesson': {

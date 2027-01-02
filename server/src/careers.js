@@ -13,19 +13,20 @@ import { STOREJOB, storePost } from './storejob.js';
 import { GUARD, guardPost } from './guardjob.js';
 import { HOSPJOB, hospPost } from './hospjob.js';
 import { NANNY, nannyPost } from './nanny.js';
+import { CIVIL, govPost } from './civil.js';
 import { COURSES } from './courses.js';
 import { FOOTBALL } from './football.js';
 
 const R4 = { boss: ['Petty trader', 'Business owner', 'Big oga', 'Chairman', 'Odogwu'], seller: ['New face', 'Street plug', 'The connect', 'Big connect', 'The ghost'] };   // (the game's own words: src/game.js JOB_RANK)
 export const CAREERS = [
-  ...['okada', 'resto', 'farmer'].map(c => [c, PLACES[c].title]), ['banker', 'Branch Manager'], ['cbn', 'Governor'], ['teacher', TCH.classes[TCH.classes.length - 1][0] + ' teacher'], ['nanny', 'School Matron'], ['hotel', 'Hotel Manager'], ['hospital', 'Head Doctor'], ['store', 'Store Manager'], ['guard', 'Chief Security Officer'], ['bouncer', 'Chief of Security'], ['police', PLACES.police.title], ['cleaning', PLACES.cleaning.title],
+  ...['okada', 'resto', 'farmer'].map(c => [c, PLACES[c].title]), ['banker', 'Branch Manager'], ['cbn', 'Governor'], ['teacher', TCH.classes[TCH.classes.length - 1][0] + ' teacher'], ['nanny', 'School Matron'], ['hotel', 'Hotel Manager'], ['hospital', 'Head Doctor'], ['store', 'Store Manager'], ['guard', 'Chief Security Officer'], ['civil', 'Director General'], ['bouncer', 'Chief of Security'], ['police', PLACES.police.title], ['cleaning', PLACES.cleaning.title],
   ['football', FOOTBALL.teams[FOOTBALL.teams.length - 1].name + ' player'],
   ['agbero', 'Park Chairman'], ['boss', R4.boss[4]], ['seller', R4.seller[4]], ...Object.keys(COURSES).map(c => [c, PLACES[c].title])];
 const GOV = CBN.ranks.length - 1, parse = s => { try { return JSON.parse(s) || {}; } catch (e) { return {}; } };
 // the payments that prove a start or the top, from before dates were written down
-const SHIFTS = [['hotel', 'hoteljob', hotelPost, HOTELJOB.posts.length - 1, HOTELJOB.posts, 'shift'], ['bouncer', 'bouncer', bouncerPost, BOUNCER.posts.length - 1, BOUNCER.posts, 'night'],
+const SHIFTS = [['civil', 'civil', govPost, CIVIL.posts.length - 1, CIVIL.posts, 'shift'], ['hotel', 'hoteljob', hotelPost, HOTELJOB.posts.length - 1, HOTELJOB.posts, 'shift'], ['bouncer', 'bouncer', bouncerPost, BOUNCER.posts.length - 1, BOUNCER.posts, 'night'],
   ['hospital', 'hospjob', hospPost, HOSPJOB.posts.length - 1, HOSPJOB.posts, 'shift'], ['store', 'storejob', storePost, STOREJOB.posts.length - 1, STOREJOB.posts, 'shift'], ['guard', 'guardjob', guardPost, GUARD.posts.length - 1, GUARD.posts, 'shift'], ['nanny', 'nanny', nannyPost, NANNY.posts.length - 1, NANNY.posts, 'class']];
-const STARTS = [[/^bank salary/, 'banker'], [/^CBN salary/, 'cbn'], [/^teacher salary/, 'teacher'], [/^hotel wage/, 'hotel'], [/^nanny wage/, 'nanny'], [/^bouncer wage/, 'bouncer'], [/^cleaning /, 'cleaning'], [/^football match/, 'football'], [/^(ticket|street ticket|park union) /, 'agbero'], [/^buy /, 'boss'], [/^gold delivered/, 'seller'], [/^restaurant$/, 'resto'], [/^work (\w+)$/, 0]];
+const STARTS = [[/^bank salary/, 'banker'], [/^CBN salary/, 'cbn'], [/^teacher salary/, 'teacher'], [/^hotel wage/, 'hotel'], [/^government salary/, 'civil'], [/^nanny wage/, 'nanny'], [/^bouncer wage/, 'bouncer'], [/^cleaning /, 'cleaning'], [/^football match/, 'football'], [/^(ticket|street ticket|park union) /, 'agbero'], [/^buy /, 'boss'], [/^gold delivered/, 'seller'], [/^restaurant$/, 'resto'], [/^work (\w+)$/, 0]];
 const TOPS = [[/^boss (\w+)$/, 0], [/^manager bonus/, 'banker']];
 
 export function createCareers({ db, work, park, law, now = () => Date.now() }) {

@@ -195,6 +195,7 @@ export function createGuide(api) {
     tip.style.left = Math.round(Math.max(8, Math.min(W - w - 8, x))) + 'px'; tip.style.top = Math.round(Math.max(8, Math.min(H - h - 8, y))) + 'px'; }
   function tips(s, dt, busy) {
     const quiet = document.getElementById('toast'), loud = quiet && !quiet.hidden && quiet.classList.contains('show');
+    const tk = document.getElementById('nwK'); if (tk && !tk.hidden) { if (G.cur) endTip(false); return; }   // a ticket asks you something: no tips over it
     if (G.nw) { G.tipT += dt; if (G.tipT > G.dur || G.ctx !== 'play') endNews(); else seat(); return; }
     if (G.cur) { if (G.cur.ctx !== G.ctx) { endTip(G.tipT > 3); return; } if (hand.hidden === false && G.cur.ctx !== 'phone') { endTip(G.tipT > 4); return; } G.tipT += dt; if (G.tipT > G.dur) endTip(true); else seat(); return; }
     if (G.gap > 0) { G.gap -= dt; return; }

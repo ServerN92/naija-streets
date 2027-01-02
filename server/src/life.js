@@ -33,6 +33,8 @@ export function lifeOk(d, now = Date.now()) {
     dirt: Math.round(num(d.dirt, 0, 1) * 1000) / 1000,     // the bath bar: how dirty you are (full: you smell)
     ntc: Math.round(num(d.ntc, 0, 2 * 2 * 3600)),         // the landlord's notice still running (seconds of play)
     job: typeof d.job === 'string' && /^[a-z_]{2,16}$/.test(d.job) ? d.job : '',   // the hustle you picked
+    job2: typeof d.job2 === 'string' && /^[a-z_]{2,16}$/.test(d.job2) && d.job2 !== d.job ? d.job2 : '',   // the second one (two at most: twojobs.js)
+    tk2: num(d.tk2, 0, 20) | 0,
     tk: num(d.tk, 0, 20) | 0, tkn: num(d.tkn, 0, 1e5) | 0,                       // how far along its tasks
     hk: num(d.hk, 0, 40) | 0,                              // pure water sachets in your bag
     ...(d.sp ? { sp: num(d.sp, 0, 19) | 0, sb: num(d.sb, 0, 9) | 0, sl: LETID(d.sl) ? d.sl : '' } : {}),   // where you started (starts.js), your bed in a camp, the house of it: free until you rent or buy

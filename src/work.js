@@ -368,6 +368,6 @@ export function createWorkRooms(P, B) {
     return [K, F];
   }
 
-  const all = { int_bank: bank, int_bank_up: bankUp, int_school: school, int_school_vip: schoolVip, int_cbn_hall: hall, int_cbn_office: office, int_cbn_canteen: canteen, int_cbn_vault: vault, int_cbn_gov: governor, int_police: police, int_efcc: efcc };
+  const all = { int_bank: bank, int_bank_up: bankUp, int_school: school, int_school_vip: schoolVip, int_cbn_hall: hall, int_cbn_office: office, int_cbn_canteen: canteen, int_cbn_vault: vault, int_cbn_gov: governor, int_police: police, int_efcc: efcc, ...B.gov(P, B, { LW, wood, steel, dark, paper, pane, chair, visitor, monitor, papers, desk, cabinet, files, printer, flags, table, panelLight, wallGlass, lifts, bench, upstairs, box4, pod, board, officeCarpet, slats, slab, C }) };
   return { names: Object.keys(all), async build(name) { if (name === 'int_cbn_lift') return { scene: B.lift(C) }; const [K, F, more] = all[name](), g = await assemble(K, F, name); if (more) more(g.scene); return g; } };
 }
