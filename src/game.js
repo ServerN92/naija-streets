@@ -13,79 +13,79 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import * as CLOCK from './clock.js?v=453ec5dd4a';
-import * as SHOPA from './shopart.js?v=453ec5dd4a';
-import * as C2 from './char2.js?v=453ec5dd4a';
-import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=453ec5dd4a';
-import { createPhone } from './phone.js?v=453ec5dd4a';
-import { createGuide } from './guide.js?v=453ec5dd4a'; import * as PIN from './pins.js?v=453ec5dd4a'; import { createWayLine, createTurnChip } from './wayline.js?v=453ec5dd4a'; import { taxiLight } from './taxilight.js?v=453ec5dd4a';
+import * as CLOCK from './clock.js?v=aedd098618';
+import * as SHOPA from './shopart.js?v=aedd098618';
+import * as C2 from './char2.js?v=aedd098618';
+import { skBody, skBodyReset, skNew, skMove, skPose as skBodyPose, skFall, skFallPoints, skFallPose } from './skater.js?v=aedd098618';
+import { createPhone } from './phone.js?v=aedd098618';
+import { createGuide } from './guide.js?v=aedd098618'; import * as PIN from './pins.js?v=aedd098618'; import { createWayLine, createTurnChip } from './wayline.js?v=aedd098618'; import { taxiLight } from './taxilight.js?v=aedd098618';
 import { createSound } from './sound.js?v=426ffe52db';
-import { createFootball } from './football.js?v=453ec5dd4a';
-import * as FJX from './footballjob.js?v=453ec5dd4a'; import { createNetMatch } from './football/netmatch.js?v=453ec5dd4a'; import * as FSIM from './football/sim.js?v=453ec5dd4a';
-import { createHair } from './hair.js?v=453ec5dd4a';
-import { createFaces } from './face.js?v=453ec5dd4a';
-import { createHome } from './home.js?v=453ec5dd4a';
-import * as INTERIOR from './interior.js?v=453ec5dd4a';
-import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=453ec5dd4a'; import { createRentals, mayLet, boardSpot, boardFace } from './rentals.js?v=453ec5dd4a'; import * as FMC from './faceme.js?v=453ec5dd4a'; import { createOutside } from './outside.js?v=453ec5dd4a';
-import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=453ec5dd4a';
-import { STAND, createDealer } from './dealer.js?v=453ec5dd4a';
-import { createMega } from './mega.js?v=453ec5dd4a';
-import { createFans } from './fans.js?v=453ec5dd4a';
-import { createGrad, drawCap } from './grad.js?v=453ec5dd4a';
-import { createTidy } from './tidy.js?v=453ec5dd4a'; import { createPets, petClean } from './pets.js?v=453ec5dd4a'; import { createPetBody } from './petbody.js?v=453ec5dd4a'; import * as PETWR from './petwear.js?v=453ec5dd4a'; import { createServicesApp } from './services.js?v=453ec5dd4a'; import { createCraftApp } from './craft.js?v=453ec5dd4a';
-import { HOSPITALS, BEDS as HSP_BEDS, tallAt as hspTall, rampAt as hspRamp, createHospital } from './hospital.js?v=453ec5dd4a'; import * as HSX from './hospjob.js?v=453ec5dd4a'; import * as DKJ from './deskjob.js?v=453ec5dd4a'; import { createDeskRooms, LOOKS as DSK_LOOK, STAFF as DSK_STAFF, POSTS as DSK_POSTS } from './deskrooms.js?v=453ec5dd4a';
-import * as BKX from './bankjob.js?v=453ec5dd4a'; import * as HJX from './hoteljob.js?v=453ec5dd4a'; import * as SJX from './storejob.js?v=453ec5dd4a'; import * as CIVX from './civil.js?v=453ec5dd4a'; import * as GVB from './govbuild.js?v=453ec5dd4a'; import { createGovRooms } from './govrooms.js?v=453ec5dd4a'; import * as FCSX from './faces.js?v=453ec5dd4a'; import * as BNX from './bouncer.js?v=453ec5dd4a'; import * as NNX from './nanny.js?v=453ec5dd4a'; import * as BKY from './bankyard.js?v=453ec5dd4a'; import * as DCODE from './dresscode.js?v=453ec5dd4a'; import * as LIFTB from './liftui.js?v=453ec5dd4a'; import * as RESTOX from './resto.js?v=453ec5dd4a'; import { createRestoSale } from './restosale.js?v=453ec5dd4a'; import { createChatRoom } from './chatroom.js?v=453ec5dd4a'; import { createPeople } from './people.js?v=453ec5dd4a'; import { createTalk } from './talk.js?v=453ec5dd4a'; import { createLiveMap } from './livemap.js?v=453ec5dd4a'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=453ec5dd4a';
-import * as GDX from './guardjob.js?v=453ec5dd4a';
-import * as JOYX from './joy.js?v=453ec5dd4a';
-import { mendDance, raise } from './dancefix.js?v=453ec5dd4a';
-import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=453ec5dd4a';
-import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=453ec5dd4a';
-import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=453ec5dd4a';
-import * as SHOEB from './shoes.js?v=453ec5dd4a'; import * as NAILS from './nails.js?v=453ec5dd4a'; import * as COACHX from './coachroom.js?v=453ec5dd4a'; import * as DSKB from './deskwork.js?v=453ec5dd4a'; import * as TWOB from './twojobs.js?v=453ec5dd4a'; import * as GWRB from './guardwear.js?v=453ec5dd4a'; import * as LOOKB from './looks.js?v=453ec5dd4a'; import { createDress } from './dress.js?v=453ec5dd4a';
-import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=453ec5dd4a';
-import { createTailor } from './tailor.js?v=453ec5dd4a';
-import * as BATHX from './bath.js?v=453ec5dd4a';
+import { createFootball } from './football.js?v=aedd098618';
+import * as FJX from './footballjob.js?v=aedd098618'; import { createNetMatch } from './football/netmatch.js?v=aedd098618'; import * as FSIM from './football/sim.js?v=aedd098618';
+import { createHair } from './hair.js?v=aedd098618';
+import { createFaces } from './face.js?v=aedd098618';
+import { createHome } from './home.js?v=aedd098618';
+import * as INTERIOR from './interior.js?v=aedd098618';
+import { LET_TYPES, LET_DOORS, createLetRooms } from './lets.js?v=aedd098618'; import { createRentals, mayLet, boardSpot, boardFace } from './rentals.js?v=aedd098618'; import * as FMC from './faceme.js?v=aedd098618'; import { createOutside } from './outside.js?v=aedd098618';
+import { HOTEL_KINDS, createHotelRooms } from './hotel.js?v=aedd098618';
+import { STAND, createDealer } from './dealer.js?v=aedd098618';
+import { createMega } from './mega.js?v=aedd098618';
+import { createFans } from './fans.js?v=aedd098618';
+import { createGrad, drawCap } from './grad.js?v=aedd098618';
+import { createTidy } from './tidy.js?v=aedd098618'; import { createPets, petClean } from './pets.js?v=aedd098618'; import { createPetBody } from './petbody.js?v=aedd098618'; import * as PETWR from './petwear.js?v=aedd098618'; import { createServicesApp } from './services.js?v=aedd098618'; import { createCraftApp } from './craft.js?v=aedd098618';
+import { HOSPITALS, BEDS as HSP_BEDS, tallAt as hspTall, rampAt as hspRamp, createHospital } from './hospital.js?v=aedd098618'; import * as HSX from './hospjob.js?v=aedd098618'; import * as DKJ from './deskjob.js?v=aedd098618'; import { createDeskRooms, LOOKS as DSK_LOOK, STAFF as DSK_STAFF, POSTS as DSK_POSTS } from './deskrooms.js?v=aedd098618';
+import * as BKX from './bankjob.js?v=aedd098618'; import * as HJX from './hoteljob.js?v=aedd098618'; import * as SJX from './storejob.js?v=aedd098618'; import * as CIVX from './civil.js?v=aedd098618'; import * as GVB from './govbuild.js?v=aedd098618'; import { createGovRooms } from './govrooms.js?v=aedd098618'; import * as FCSX from './faces.js?v=aedd098618'; import * as BNX from './bouncer.js?v=aedd098618'; import * as NNX from './nanny.js?v=aedd098618'; import * as BKY from './bankyard.js?v=aedd098618'; import * as DCODE from './dresscode.js?v=aedd098618'; import * as LIFTB from './liftui.js?v=aedd098618'; import * as RESTOX from './resto.js?v=aedd098618'; import { createRestoSale } from './restosale.js?v=aedd098618'; import { createChatRoom } from './chatroom.js?v=aedd098618'; import { createPeople } from './people.js?v=aedd098618'; import { createTalk } from './talk.js?v=aedd098618'; import { createLiveMap } from './livemap.js?v=aedd098618'; import { chatLook, know } from './chatlook.js?v=1'; import { createNews } from './news.js?v=aedd098618';
+import * as GDX from './guardjob.js?v=aedd098618';
+import * as JOYX from './joy.js?v=aedd098618';
+import { mendDance, raise } from './dancefix.js?v=aedd098618';
+import { createCampus, VIP_NAME, GOV_NAME, VIP_PLAN, GOV_PLAN } from './school.js?v=aedd098618';
+import { GOWNS, GOWN, umPrice, gownPic, gownClean, parse as gownParse, createGowns } from './gowns.js?v=aedd098618';
+import { JEWELS, JEWEL, JKINDS, METALS, jewelPic, jewelParse, jewelText, jewelClean, jewelKinds, createJewelWear } from './jewels.js?v=aedd098618';
+import * as SHOEB from './shoes.js?v=aedd098618'; import * as NAILS from './nails.js?v=aedd098618'; import * as COACHX from './coachroom.js?v=aedd098618'; import * as DSKB from './deskwork.js?v=aedd098618'; import * as TWOB from './twojobs.js?v=aedd098618'; import * as GWRB from './guardwear.js?v=aedd098618'; import * as LOOKB from './looks.js?v=aedd098618'; import { createDress } from './dress.js?v=aedd098618';
+import { createSwim, SWIM_STYLES, SWIM_COL } from './swim.js?v=aedd098618';
+import { createTailor } from './tailor.js?v=aedd098618';
+import * as BATHX from './bath.js?v=aedd098618';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=453ec5dd4a';
-import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=453ec5dd4a';
-import { createWorkRooms } from './work.js?v=453ec5dd4a';
-import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=453ec5dd4a';
-import * as TCHX from './teach.js?v=453ec5dd4a';
-import { createHomeRooms } from './homes.js?v=453ec5dd4a';
-import { createLounge, LOUNGE } from './lounge.js?v=453ec5dd4a';
-import { createClubRoom, clubShow, GBEDU } from './club.js?v=453ec5dd4a';
-import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=453ec5dd4a';
-import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=453ec5dd4a';
-import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=453ec5dd4a';
-import { createDance } from './dance.js?v=453ec5dd4a';
-import { createSecret } from './secret.js?v=453ec5dd4a';
-import { createSeller } from './seller.js?v=453ec5dd4a';
-import { createBag } from './bag.js?v=453ec5dd4a';
-import { createSkate } from './skatesport.js?v=453ec5dd4a';
-import { createFarm } from './farm.js?v=453ec5dd4a';
-import { createCrops } from './farmcrops.js?v=453ec5dd4a'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=453ec5dd4a'; import { createFarmBody } from './farmbody.js?v=453ec5dd4a';
-import { createAnimals } from './animals.js?v=453ec5dd4a';
-import { createNature } from './nature.js?v=453ec5dd4a';
-import { createBusiness } from './business.js?v=453ec5dd4a';
-import { createOnline } from './online.js?v=453ec5dd4a';
-import { createPolice } from './police.js?v=453ec5dd4a';
-import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=453ec5dd4a';
-import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=453ec5dd4a';
-import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=453ec5dd4a';
-import { createHomeLife } from './homelife.js?v=453ec5dd4a';
-import { createShisha } from './shisha.js?v=453ec5dd4a';
-import { YS, YM, YPRICE, YPAINT, YBACK, YPEOPLE, YWAY, HULLS as YHULLS, LETTERS as YLETTERS, ROOMS as YROOMS, JETTY as YJETTY, yachtAt, yFree, yTall, yachtBoxes, createYachts, createYachtRooms } from './yacht.js?v=453ec5dd4a';
-import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=453ec5dd4a';
+import { createVilla, VILLA, VILLA_BOX, VILLA_CUT } from './villa.js?v=aedd098618';
+import { LUX as LUX_PLAN, POOLS as POOL_KINDS, POOL_OF, GARAGE_OF, poolSpot, garSpot, poolStand, poolWet, WATER_Y, createLux, yardTex, YARD_M } from './lux.js?v=aedd098618';
+import { createWorkRooms } from './work.js?v=aedd098618';
+import { createClassRooms, createPupils, POSE_OF } from './classroom.js?v=aedd098618';
+import * as TCHX from './teach.js?v=aedd098618';
+import { createHomeRooms } from './homes.js?v=aedd098618';
+import { createLounge, LOUNGE } from './lounge.js?v=aedd098618';
+import { createClubRoom, clubShow, GBEDU } from './club.js?v=aedd098618';
+import { createWorship, createWorshipRooms, POSE as WPOSE, OF_CODE as WCODE, nowOn as wOn, useClock as wClock } from './worship.js?v=aedd098618';
+import { BCH, beachY, beachSwim, inBeach, beachLand, beachBoxes, beachPalms, beachAt, BSPOT, BFOLK, SEA_GLSL, SEA_COL, SEA_FOAM, foamTex, createBeach } from './beach.js?v=aedd098618';
+import { DST, DST_BOX, dsAt, dsIn, dsStep, createDanceStreet, createDanceHall, hallShow } from './dancestreet.js?v=aedd098618';
+import { createDance } from './dance.js?v=aedd098618';
+import { createSecret } from './secret.js?v=aedd098618';
+import { createSeller } from './seller.js?v=aedd098618';
+import { createBag } from './bag.js?v=aedd098618';
+import { createSkate } from './skatesport.js?v=aedd098618';
+import { createFarm } from './farm.js?v=aedd098618';
+import { createCrops } from './farmcrops.js?v=aedd098618'; import { createKit, UNIT as FARM_UNIT } from './farmkit.js?v=aedd098618'; import { createFarmBody } from './farmbody.js?v=aedd098618';
+import { createAnimals } from './animals.js?v=aedd098618';
+import { createNature } from './nature.js?v=aedd098618';
+import { createBusiness } from './business.js?v=aedd098618';
+import { createOnline } from './online.js?v=aedd098618';
+import { createPolice } from './police.js?v=aedd098618';
+import { createPark as createUnion, wearVest, vestInfo } from './park.js?v=aedd098618';
+import { MapView, GPS_RED, GPS_GREEN, isWork } from './mapview.js?v=aedd098618';
+import { placeType, iconSvg, iconImg, ICONS as PIC_ICONS, GROUPS as PLACE_GROUPS } from './placeicons.js?v=aedd098618';
+import { createHomeLife } from './homelife.js?v=aedd098618';
+import { createShisha } from './shisha.js?v=aedd098618';
+import { YS, YM, YPRICE, YPAINT, YBACK, YPEOPLE, YWAY, HULLS as YHULLS, LETTERS as YLETTERS, ROOMS as YROOMS, JETTY as YJETTY, yachtAt, yFree, yTall, yachtBoxes, createYachts, createYachtRooms } from './yacht.js?v=aedd098618';
+import { SHIP, BERTH, ANCHOR, STAND as SHIP_STAND, QM, shipAt, deckFree, deckTall, inPool, createShip, createStand, createTender, createSalon } from './ship.js?v=aedd098618';
 const FACES=createFaces(THREE);   // blinking, talking mouths and a glance at you (src/face.js)
 window.__nsOK = true;
 // the page and the game code must come from the same release; if a cached page meets newer code, fetch a fresh page
-import * as SUITEX from './suiteshop.js?v=453ec5dd4a';
-import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=453ec5dd4a';   // the police checkpoint: the sign over the road, the bars, the card with the metres
-import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=453ec5dd4a';   // the twenty places a new player can start from
-const BUILD='453ec5dd4a';
-import { createWetBridge } from './wet.js?v=453ec5dd4a';
-import { createSpeedFx } from './speedfx.js?v=453ec5dd4a';
-import { createJets } from './jets.js?v=453ec5dd4a';
+import * as SUITEX from './suiteshop.js?v=aedd098618';
+import { cpBuild, cpCard, cpMats, cpLevel, cpFine, barX, BUMPS, bumpSpeed } from './checkpoint.js?v=aedd098618';   // the police checkpoint: the sign over the road, the bars, the card with the metres
+import { STARTS, startGuess, campAt as netAt, campBeds, campParts, bedParts, campBoard, NET_COLS, BED_TOP } from './starts.js?v=aedd098618';   // the twenty places a new player can start from
+const BUILD='aedd098618';
+import { createWetBridge } from './wet.js?v=aedd098618';
+import { createSpeedFx } from './speedfx.js?v=aedd098618';
+import { createJets } from './jets.js?v=aedd098618';
 import { FOOD, MENU as FOOD_AT, DISH_PIC, foodPic, isDrink, canBag } from './food.js?v=1';
 { const m=document.querySelector('meta[name="ns-build"]'), hb=m&&m.content; let n=0; try{ n=+(sessionStorage.getItem('ns-reload')||0); }catch(e){}
   if(hb!==BUILD&&n<2&&!/[?&]fresh=/.test(location.search)){ try{ sessionStorage.setItem('ns-reload',String(n+1)); }catch(e){} location.replace(location.pathname+'?fresh='+Date.now()); await new Promise(()=>{}); }
@@ -136,7 +136,7 @@ function leanStart(){
   sw('lights_fragment_maps','radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness );','if( material.roughness < .5 ) radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ); else radiance += iblIrradiance * RECIPROCAL_PI;'); }
 Object.defineProperty(THREE.Material.prototype,'forceSinglePass',{configurable:true,get(){ return true; },set(){}});   // see-through things are drawn once, not back then front: half the work and fewer drawing programs
 THIN=import('./libs/meshopt_simplifier.js').then(async m=>{ await m.MeshoptSimplifier.ready; return m.MeshoptSimplifier; }).catch(e=>{ console.warn('simplifier',e); return null; });
-  try{ const w=new Worker(new URL('./slim.js?v=453ec5dd4a',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
+  try{ const w=new Worker(new URL('./slim.js?v=aedd098618',import.meta.url),{type:'module'}); w.onmessage=e=>{ if(e.data.ready){ SLIM.ok=true; return; } const f=SLIM.cb; SLIM.cb=null; SLIM.busy=false; try{ if(f) f(e.data.out); }catch(q){ console.warn('slim',q); } }; w.onerror=e=>{ console.warn('slim worker',e.message); SLIM.ok=false; }; SLIM.w=w; }catch(e){ console.warn('slim worker',e); }
   { const si=THREE.BufferGeometry.prototype.setIndex; THREE.BufferGeometry.prototype.setIndex=function(i){ if(this._thin){ this._thin=null; this.drawRange.count=Infinity; } return si.call(this,i); }; }   // (other clothes on: the body starts whole again)
 }
 // fewer triangles from the same points (no new points: the pictures, the skin and the wheels stay right)
@@ -4914,7 +4914,7 @@ $('#rotateOk').addEventListener('click',()=>{ rotateSeen=true; checkRotate(); })
 
 /* ================= actions ================= */
 let enteredAt=0;
-async function fadeSwap(fn){ busy=true; $('#fade').classList.add('on'); await new Promise(r=>setTimeout(r,380)); fn(); await frameWait(); $('#fade').classList.remove('on'); busy=false; }
+async function fadeSwap(fn,ready){ busy=true; $('#fade').classList.add('on'); await new Promise(r=>setTimeout(r,380)); fn(); await frameWait(); if(ready) try{ await ready(); }catch(e){ console.warn('fade',e); } $('#fade').classList.remove('on'); busy=false; }
 function action(){ if(busy||!started||CLIMB.on) return; if(SHP.ride){ SHP.ride.t=99; return; } if(MENU.open) return closeMenu(); if(rogNear()) return rogPay();
   if(mode==='walk'){ if(CB.act) return cbPress(); if(DEALER.open) return closeShop(); if(WARD.open) return closeWard(); if(BT.st==='carry'&&BT.carrier) return btStruggle(); if(KID.tied>0) return kidStruggle(); if(RWY.on||trainNear()) return trainAction(); if(MG.on) return mgOff(); { const mv=mgNear(); if(mv) return mgOn(mv); } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(nearBox()) return takeBox(); if(nearHostage()) return freeHostage(); { const B=capoNear(); if(B) return capoMenu(B); } if(CROOK.demand&&crookPay()) return; if(gateNear()) return gatePay(); if(rideHere()) return rideEnter(); { const f=frNear(); if(f) return frRideStart(f); } if(GOLDS&&GOLDS.action()) return; if(BAGX&&BAGX.action()) return; if(SECRET&&SECRET.action()) return; if(FARM&&FARM.action()) return; if(BIZ&&BIZ.action()) return; if(UNION&&UNION.action()) return; if(POLICE&&POLICE.action()) return; if(nearDealer()) return openShop(); if(nearChair()) return openChair(); { const tg=nearToll(); if(tg) return payToll(tg); } { const rb=robNear(); if(rb) return robChoose(rb); } if(CRAFT&&CRAFT.near()) return CRAFT.talk(); if(FANS&&FANS.near()&&!nearDoor()) return FANS.menu(); { const av=agbCollectNear(); if(av) return agbCollect(av); } if(nearDoor()) return LIFE.flat?enterApt():visitLabel('flat')?visitGo('flat',(n,d)=>enterApt(n,d)):flatMenu(); if(nearHotel()) return enterLobby(0); if(asoSell()) return; if(hawkSell()) return; if(begStop()) return begStart(); if(dateNear()) return doDate(); { const RK=romKissNear(); if(RK) return romKiss(RK); } { const LV=loverNear(); if(LV) return loveAct(LV); } if(LIFE.hk<20&&kioskAt()&&!doorNear()) return kioskBuy(); { const dr=doorNear(); if(dr) return dr.act(); } if(SWIM.on&&!isMx()) return void swimMenu(); { const st=stallNear(); if(st) return foodMarket(st); } if(JACK.go||(hero&&hero.ov&&hero.ov.name==='threaten')) return; if(stationNear()>=0) return void trainAction(); if(ARMS.cur==='board'&&mySkate&&mySkate.carried) return boardRide(); const v=nearestVehicle(); if(v&&v===RIDE.v){ if(RIDE.state==='waiting'||Math.abs(v.speed)<1.5) rideEnter(); return; } if(v&&v.forSale) return buyLotCar(v); if(v&&v.impounded){ toast(`Impounded. Pay ${naira(LT.fee)} at the impound office (by the gate) to collect it.`,3); return; } if(v&&v.ai){ v.ai.wait=Math.max(v.ai.wait||0,1); return hitchAsk(v); } if(v) return enterCar(v); }
   else if(mode==='drive'){ if(JR.on) return jrEnd(); if(landPayNear()) return landPay(); if(BT.st==='ride'&&drive.v===BT.v){ toast('Your hands are tied in the back of the truck.',1.6); return; } if(rbNear()) return void rbTalk(); { const Y=mechNear(); if(Y) return void garageMenu(Y); } if(!drive.ride&&gateNear()) return gatePay(); if(!drive.ride&&nearChop()) return chopSell(); { const tg=nearToll(); if(tg&&!drive.ride) return payToll(tg); } { const ag=!drive.ride&&agbPayNear(); if(ag) return agbPay(ag); } if(!drive.ride&&FANS&&FANS.near()) return FANS.menu();
@@ -7379,18 +7379,16 @@ function hitPlayer(dmg,from,how){ if(FIGHT.ko||FIGHT.dead||busy||mode==='interio
   if(how==='shot'&&(MR()<.7||aimingNow())) return;   // a bullet: a jolt, not always a stagger
   const o=hero&&hero.ov; if(!o||!o.lock||(o.atk&&!o.heavy)) heroDo(MR()<.6?'hit_head':'hit_body',{force:true,ts:1.8}); FIGHT.chain=0; FIGHT.buf=null; }
 // dead: you fall, the screen goes dark, and you wake up at LUTH with your stars gone
-function playerDie(how){ if(FIGHT.dead) return; if(UNION&&UNION.fightHere()) UNION.downed(); FIGHT.hp=0; FIGHT.ko=true; FIGHT.dead=true; FIGHT.koT=0; player.speed=0; carryDrop(true); if(ON&&ON.tell) ON.tell('died',{m:({car:'Hit by a car',crash:'Car crash',shot:'Shot',blast:'Explosion',fire:'Fire',beaten:'Beaten up'})[how]||String(how||'')});
+function playerDie(how){ if(FIGHT.dead) return; HWK.bill=hspBill(how); if(UNION&&UNION.fightHere()) UNION.downed(); FIGHT.hp=0; FIGHT.ko=true; FIGHT.dead=true; FIGHT.koT=0; player.speed=0; carryDrop(true); if(ON&&ON.tell) ON.tell('died',{m:({car:'Hit by a car',crash:'Car crash',shot:'Shot',blast:'Explosion',fire:'Fire',beaten:'Beaten up'})[how]||String(how||'')});
   if(mode==='drive'&&drive.v){ drive.speed=0; drive.v.speed=0; }
   else if(thrOn()) THR.o.dead=true;   // already flying: you stay down where you land
   else if(!THR.pre&&!heroThrow(-Math.sin(player.yaw),-Math.cos(player.yaw),0,true)) heroDo('uppercut',{force:true,ts:1.2,onEnd:()=>heroDo('lie',{force:true,pause:true})});   // beaten, shot: you go over backwards
   for(const p of FIGHT.attackers) calmPed(p); const ban=deathBanner(how,THR.v);
   if(THR.pre) THR.msg=ban; else { bloodPool(player.x,player.z,1.4,4); bigMsg(...ban); }   // thrown: the blood and the words when you land
   toast(how==='train'?'The train jam you. You don die!':how==='car'?'You were hit by a car. You don die!':how==='crash'?'You crashed. You don die!':how==='shot'?(FIGHT.byCop?'Police bullets got you. You don die!':'Bullets got you. You don die!'):how==='blast'?'The blast got you. You don die!':how==='fire'?'The fire got you. You don die!':'The area boys beat you finish. You don die!',3.2);
-  setTimeout(()=>{ fadeSwap(()=>{ if(mode==='drive') exitCar(); if(hero&&hero.ov){ hero.ov.a.stop(); hero.ov=null; } releaseCop(); clearCops(); CASE.on=false; if(RAID.v) leaveRaid(true); FIGHT.heat=0; FIGHT.ko=false; FIGHT.dead=false; FIGHT.hp=100; FIGHT.calmT=99; WOUND.me.list=[]; const soon=T0-(FIGHT.wokeT??-999)<180; FIGHT.wokeT=T0;
-    const hd=HSP.sites[0], wk=hd?{x:hd.x+Math.sin(hd.ry)*1.6,z:hd.z+Math.cos(hd.ry)*1.6,ry:hd.ry}:LUTH;   // you come out of the hospital door itself
-    Object.assign(player,{x:wk.x,z:wk.z,yaw:wk.ry,speed:0}); player.y=0; camState.yaw=wk.ry; camState.pitch=.26;
-    const bill=soon?0:Math.min(CASH.n,Math.round(Math.min(5e7,Math.max(15000,CASH.n*.1))/50)*50); if(bill) addCash(-bill,undefined,'Hospital bill'); ARMS.aim=false; ARMS.trig=false;
-    toast(`You woke up at LUTH, Idi-Araba. The doctors don patch you up (${soon?'no bill this time':'bill '+naira(bill)}). Take am easy o!`,5); }); },THR.pre?4400:3600); }
+  setTimeout(hspWake,THR.pre?4400:3600); }
+function patchUp(){ if(mode==='drive') exitCar(); if(hero&&hero.ov){ hero.ov.a.stop(); hero.ov=null; } releaseCop(); clearCops(); CASE.on=false; if(RAID.v) leaveRaid(true); FIGHT.heat=0; FIGHT.ko=false; FIGHT.dead=false; FIGHT.hp=100; FIGHT.calmT=99; WOUND.me.list=[]; FIGHT.wokeT=T0; ARMS.aim=false; ARMS.trig=false;
+  const hd=HSP.sites[0], wk=hd?{x:hd.x+Math.sin(hd.ry)*1.6,z:hd.z+Math.cos(hd.ry)*1.6,ry:hd.ry}:LUTH; Object.assign(player,{x:wk.x,z:wk.z,yaw:wk.ry,speed:0}); player.y=0; camState.yaw=wk.ry; camState.pitch=.26; }   // you come out of the hospital door itself
 // ---- the police
 const badMan=p=>!!p.robber||(!!p.crook&&(p.gang==='kid'||p.gang==='str'))||T0-(p.badT??-99)<40;   // robbers and kidnappers: the police thank you
 function crime(p,k=1){ const civ=p.cast!=='areaboy'&&!p.cop; if(civ&&!badMan(p)) igDid('fight'); addHeat((civ?.15:.05)*k);
@@ -8624,7 +8622,7 @@ GD=createGuide({ icon:PIN.iconSvg, touch:()=>touchUI, click:()=>phoneBeep(1500,.
 
 function togglePhone(){ if(PHONE.open) closePhone(); else openPhone(); }
 // inside: your phone works in every room, also when you sit. Not in the middle of a lesson, a bank table, a bath or a meal
-function phoneNo(){ if(mode!=='interior') return ''; if(TCH.J&&TCH.J.busy()||NNY.J&&NNY.J.busy()||HSP.R===ROOM&&HSP.J&&HSP.J.W.on||CBW.on&&CBW.sch==='class') return 'Finish the work first, then take your phone.'; if(JAIL.left>0) return 'The police hold your phone.'; const A=HL.act; if(A&&!(A.kind==='sit'||A.kind==='tv'||A.kind==='dine'&&!HL.food)) return 'One moment. Finish this first.'; return ''; }
+function phoneNo(){ if(mode!=='interior') return ''; if(HWK.on) return 'You are still weak. Follow the arrows and go outside first.'; if(TCH.J&&TCH.J.busy()||NNY.J&&NNY.J.busy()||HSP.R===ROOM&&HSP.J&&HSP.J.W.on||CBW.on&&CBW.sch==='class') return 'Finish the work first, then take your phone.'; if(JAIL.left>0) return 'The police hold your phone.'; const A=HL.act; if(A&&!(A.kind==='sit'||A.kind==='tv'||A.kind==='dine'&&!HL.food)) return 'One moment. Finish this first.'; return ''; }
 function openPhone(){ if(!started||busy||PHONE.open||mode==='enter'||(mode==='drive'&&!drive.ride)) return; { const no=phoneNo(); if(no) return void toast(no,2.4); } loadPhone(); PHONE.open=true; document.body.classList.add('phon'); closeWard(); $('#settings').hidden=true;
   if(document.pointerLockElement) document.exitPointerLock(); PH.open(); $('#phoneBtn').setAttribute('aria-pressed','true'); }
 function closePhone(){ if(!PHONE.open) return; PHONE.open=false; document.body.classList.remove('phon'); PH.close(); PHONE.cam=false; $('#phoneBtn').setAttribute('aria-pressed','false'); if(hero&&hero.fid==='text') hero.fid=null; }
@@ -11466,7 +11464,7 @@ function folk(parent,cast,at,clips,list){ const C=PEOPLE.casts[cast]; if(!C||!at
   const f={root,mixer,inner,C,cast,nm}; if(list) list.push(f); return f; }
 function folkDo(f,clips){ if(!f) return; const C=f.C, nm=[].concat(clips).find(n=>C.clips[n]); if(!nm) return; f.nm=nm; f.mixer.stopAllAction(); const a=f.mixer.clipAction(C.clips[nm]); a.reset().play(); f.inner.position.y=C.y0+(C.off[nm]||0); }
 function roomSpot(){ if(mode!=='interior'||!ROOM.spots||!ROOM.spots.length) return null; let best=null, bd=1e9;
-  for(const s of ROOM.spots){ const d=Math.hypot(player.x-s.x,player.z-s.z); if(d<s.r&&d<bd){ bd=d; best=s; } } return best; }
+  for(const s of ROOM.spots){ if(HWK.on&&!s.way) continue; const d=Math.hypot(player.x-s.x,player.z-s.z); if(d<s.r&&d<bd){ bd=d; best=s; } } return best; }
 const spotLabel=s=>typeof s.label==='function'?s.label():s.label;
 function goRoom(R,at,msg){ if(!R) return; if(WARD.open) closeWard(); if(ROOM===INT&&mode==='interior') homeLeave();
   fadeSwap(()=>{ const p=typeof at==='string'?R.marks[at]:at, sd=ON&&ON.signedIn&&typeof at==='string'?R.visit?.8:(ON.myId%3-1)*.6:0, q=R.nearFree(p.x+Math.cos(p.yaw||0)*sd,p.z-Math.sin(p.yaw||0)*sd);   // friends who come in together do not stand inside each other
@@ -14606,6 +14604,7 @@ const noShift=()=>!!HUS.shl&&HUS.shl.n<=0&&HUS.shl.d===new Date().toDateString()
 const STOJ={J:null,F:null}, stoSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'sto',...o}); };   // the furniture store: src/storejob.js
 const HTL={J:null,prop:null,kind:'',room:null}, BNC={J:null,men:{},list:[],t:0}, CIV={J:null,at:-1,f:0,R:null,line:null,key:'',t:0,bill:0,billT:0,ride:false,trip:null}, isGov=R=>!!R&&/^int_gov_/.test(R.name||''), civSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'gov',...o}); }, PJ=id=>id==='store'?STOJ.J:id==='hotel'?HTL.J:id==='bouncer'?BNC.J:id==='guard'?GRD.J:id==='hospital'?HSP.J:id==='office'?DSK.J:id==='football'?FBJ.J:id==='nanny'?NNY.J:id==='civil'?CIV.J:null, htlSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'htl',...o}); else badLine(o.a); }, bncSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'bnc',...o}); else badLine(o.a); };
 const GRD={J:null,at:[],door:null,kT:-99,qT:-99}, grdSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'grd',...o}); };   // the security officer (see below)
+const HWK={on:false,bill:0,late:0};   // waking up in the hospital after you died
 const HSP={J:null,R:null,i:0,t:0,sites:[],rooms:{},kit:null,prop:null}, hspSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'hsp',...o}); };   // the hospitals: everything else is in one block, further down
 const DSK={J:null,R:null,k:'',t:0,sT:0,oT:0,n:1,sites:{},rooms:{},kit:null}, dskSend=o=>{ if(ON&&ON.signedIn) ON.send({t:'dsk',...o}); else badLine(o.a); };   // the work of a school certificate (one block, after the hospitals)
 const NNY={J:null,line:null,pk:''}, nnySend=o=>{ if(ON&&ON.signedIn) ON.send({t:'nny',...o}); };
@@ -15334,11 +15333,27 @@ JOBS.push({id:'hospital',n:'Doctor and nurse',e:'🩺',now:0,d:'Start as a nursi
 JOB_RANK.hospital=HSX.POSTS.map(q=>q[0]); JOB_HOW.hospital='shifts in the hospital'; DAY_WORK.hospital=()=>({t:'Today: work your 4 shifts at the hospital',ok:()=>HSP.J.left()<=0,go:()=>HSP.J.place()});
 HUS_INFO.hospital={pay:'₦400,000 a day, up to ₦14,500,000 a day',need:'Nothing. Apply and start · play online',hard:2,tag:'NEW · 10 POSTS TO CLIMB'}; JOB_STEPS.hospital=[['phone','Apply in Hospital Job'],['door','Work at the hospital'],['cash','Get paid and move up']];
 // ---- inside
-async function enterHospital(i){ if(busy) return; const s=HSP.sites[i]; if(!s) return; let R=HSP.rooms[i];
-  if(!R){ busy=true; toast('Opening the hospital…',2.5); v2Moves().catch(()=>{}); try{ const beds=hspBeds(); { const q=hspKit().build(i,beds); R=buildSimsRoom('hot_hospital_'+i,q); R.live=q.tick; } R.beds=beds; hspLight(R); if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{});
+async function enterHospital(i){ if(busy) return; const s=HSP.sites[i]; if(!s) return; if(!HSP.rooms[i]){ busy=true; toast('Opening the hospital…',2.5); } const R=await hspRoom(i); busy=false; if(!R) return toast('The door no gree open. Try again small time.');
+  goRoom(R,'spawn',HSP.J.me&&HSP.J.me.on&&HSP.J.me.h===i?null:`Welcome to ${s.name}. Read the signs: every room has its name.`); }
+async function hspRoom(i){ const s=HSP.sites[i]; let R=HSP.rooms[i];
+  if(!R){ v2Moves().catch(()=>{}); try{ const beds=hspBeds(); { const q=hspKit().build(i,beds); R=buildSimsRoom('hot_hospital_'+i,q); R.live=q.tick; } R.beds=beds; hspLight(R); if(renderer.compileAsync) await renderer.compileAsync(R.scene,camera).catch(()=>{});
       for(const k in HSP.rooms) HSP.rooms[k].scene.traverse(o=>{ if(o.isMesh&&/^(WALL_|PIECES)/.test(o.name)) o.geometry.dispose(); if(o.isDirectionalLight&&o.shadow.map) o.shadow.map.dispose(); }); HSP.rooms={[i]:R}; }   // (one is kept)
-    catch(e){ console.warn('hospital',e); R=null; } busy=false; if(!R) return toast('The door no gree open. Try again small time.'); }
-  HSP.i=i; HSP.R=R; hspKit().night(hotNight()); R.label=s.name; R.out=()=>s; setupHospital(R); goRoom(R,'spawn',HSP.J.me&&HSP.J.me.on&&HSP.J.me.h===i?null:`Welcome to ${s.name}. Read the signs: every room has its name.`); }
+    catch(e){ console.warn('hospital',e); R=null; } if(!R) return null; }
+  HSP.i=i; HSP.R=R; hspKit().night(hotNight()); R.label=s.name; R.out=()=>s; setupHospital(R); return R; }
+/* ---- you died: you wake up in a bed of the ward, stand up by yourself and follow the arrows to the door. Inside you can do nothing else
+   (fighting and guns are off in every building, the phone and the work wait). Outside the hospital takes its money: 20,000 to 100,000, by how bad it was.
+   The bill is kept on this device until it is paid, so closing the game in the ward does not lose it. */
+function hspBill(how){ const k=clamp(({beaten:.1,dog:.1,fire:.5,crash:.5,car:.55,shot:.65,blast:.9,train:1}[how]??.3)+Math.min(.2,WOUND.me.list.length*.04),0,1); return Math.round((20000+80000*k)/500)*500; }
+const hspOwe=v=>{ if(v!==undefined) HWK.bill=v; try{ if(v===undefined) return +localStorage.getItem('naija-hospbill')||0; if(v) localStorage.setItem('naija-hospbill',String(v)); else localStorage.removeItem('naija-hospbill'); }catch(e){} return HWK.bill; };
+async function hspWake(){ const wait=ms=>new Promise(r=>setTimeout(r,ms)), till=async(f,ms)=>{ const t=performance.now(); while(!f()){ if(performance.now()-t>ms) return false; await wait(60); } return true; }; hspOwe(HWK.bill); HWK.late=0;
+  let R=null, bed=null; await fadeSwap(patchUp,async()=>{ if(!HSP.sites[0]) return; R=await hspRoom(0); if(!R) return; HWK.on=true;
+    const m=R.marks[isF()?'f4':'m4'], q=R.nearFree(m.x,m.z); ROOM=R; mode='interior'; enteredAt=T0; R.scene.add(rig.root); Object.assign(player,{x:q.x,z:q.z,y:0,yaw:m.yaw||0,speed:0}); Object.assign(camState,{yaw:player.yaw,pitch:.3,dist:R.camDist}); setScene(R.scene); if(R.onEnter) R.onEnter();
+    await Promise.race([Promise.all([moves5(),v2Moves()]).catch(()=>{}),wait(9000)]); if(HL.clips&&!HL.clips.sitIn&&V2.movesDone) HL.clips=null; const B=R.wakeBed&&R.wakeBed.m===m?R.wakeBed:(R.wakeBed={m,...(bedAt(R,m,{x:Math.sin(m.head),z:Math.cos(m.head),sure:1})||{no:1})}); if(B.no) return;
+    homeFx(); homeStart({kind:'bed',...B,at:{x:q.x,z:q.z},wake:1,plain:isF()?'#d8b3c4':'#9cc3cc'}); if(await till(()=>HL.act,5000)){ bed=HL.act; bed.told=1; bed.hold=1; } await wait(350); });
+  if(!R) return;   // the room did not come: you stand at the hospital's door, and pay there
+  toast(`You are in ${HSP.sites[0].name}. The doctors saved you.`,4); if(bed){ await wait(2600); if(HL.act===bed){ bed.hold=0; homeStop(); } await till(()=>HL.act!==bed,9000); } if(HWK.on&&mode==='interior'){ toast('Follow the arrows. Go outside.',4.5); const g=hspGuide(), P=g&&guidePath(R,player.x,player.z,g.m.x,g.m.z), p=P&&P[Math.min(5,P.length-1)]; if(p){ player.yaw=Math.atan2(p.x-player.x,p.z-player.z); camState.yaw=player.yaw; camState.pitch=.3; camState.last=T0; } } }
+function hspWakeTick(dt){ if(HWK.on){ if(mode==='interior'&&ROOM===HSP.R){ if(!busy&&!HL.act) for(const k of ['exit','exit_2']){ const m=ROOM.marks[k]; if(Math.hypot(m.x-player.x,m.z-player.z)<.95){ leaveRoom(HSP.sites[HSP.i]); break; } } return; } if(mode==='interior'||busy) return; HWK.on=false; HWK.late=9; }
+  if(!started||mode!=='walk'||busy||FIGHT.dead||FIGHT.ko) return; if((HWK.late+=dt)<8) return; HWK.late=6; const w=hspOwe(), b=Math.min(CASH.n,w); if(!w) return; hspOwe(0); FIGHT.wokeT=T0; if(b) addCash(-b,undefined,'Hospital bill'); toast(b?`Hospital bill: ${naira(b)}. Take am easy o!`:'You have no money, so the hospital let you go free. Take am easy o!',5); }
 // calm, warm light: the walls that look away from the sun are not grey, and nothing flat or see-through throws a shadow
 function hspLight(R){ for(const l of R.scene.children){ if(l.isHemisphereLight){ l.color.set(0xfff8ee); l.groundColor.set(0xb5aa98); l.intensity=1.35; } if(l.isDirectionalLight){ l.intensity=.75; Object.assign(l.shadow.camera,{left:-15,right:15,top:15,bottom:-17}); l.shadow.radius=4; l.shadow.camera.updateProjectionMatrix(); } } for(const o of R.own) if(o.material.userData&&o.material.userData.flat||o.material.isMeshBasicMaterial||o.name==='FAN') o.castShadow=false; }
 const hspFit=(id,k)=>{ const VC=npcCast(PEOPLE.casts[id].who||id); return VC&&fitsOf(VC,[k]).length?[k]:['office','suit']; };
@@ -15356,7 +15371,7 @@ function setupHospital(R){ fillRoom(R); if(R.ready) return; R.ready=true; const 
     (lite?[2,9]:[1,2,4,7,10,13,16,18]).forEach((n,i)=>guestOf(workSit(R,i%2?m(i):w(i),M['wait_'+n]),'seat_'+n));
     const rd=[[1.8,6.2,2],[1.75,.65],[-.6,.65],[-3.1,.75,6],[-7.8,.6,4],[-.6,.65],[1.75,.65],[1.75,-7.1],[-.6,-7.1],[-3.1,-7.1,6],[-7.8,-7.1,4],[-.6,-7.1],[1.75,-7.1],[2.0,-12.6,3],[1.75,3.6]]; cbnWalker(R,w(4),rd,{fit:hspFit(w(4),'nurse'),speed:1.1}); if(!lite) cbnWalker(R,m(2),[...rd.slice(7),...rd.slice(0,7)],{fit:hspFit(m(2),'doctor'),speed:1}); if(!lite) cbnWalker(R,m(1),[[-3.6,10.6,1],[-4.0,8.1,5],[.2,7.9],[5.2,8.1,7],[4.9,10.9,1],[4.9,8.1],[.2,7.9],[-3.4,8.1]],{fit:['senator','polo','kaftan'],speed:1}); };
   fillRoom(R);
-  for(const k of ['exit','exit_2']) R.spot(M[k],'Go outside',()=>leaveRoom(HSP.sites[HSP.i]),1.3);
+  for(const k of ['exit','exit_2']) R.spot(M[k],'Go outside',()=>leaveRoom(HSP.sites[HSP.i]),1.3).way=1;
   for(const k of ['back','pharm','lab','doc','scrub','table','head',...R.beds]) hide(R.spot(M[k],()=>{ const w=J.at(k); return w?w.label:''; },()=>{ const w=J.at(k); if(w){ player.yaw=M[k].yaw; player.speed=0; w.act(); } },1.1),()=>J.at(k)?1.15:0);
   hide(R.spot(M.desk,'Ask the nurse',()=>toast('Nurse: "Sick? Go to VITAL SIGNS first, that door. Then follow your line on the floor: every department has its own colour. The pharmacy is that window."',5.5),1.2),()=>J.W.on?0:1.2);
   // you as a patient: the nurse of VITAL SIGNS looks at you, the pharmacy sells you something for the way
@@ -15370,7 +15385,7 @@ function setupHospital(R){ fillRoom(R); if(R.ready) return; R.ready=true; const 
 function hspCaller(where){ const o={here:false,away:0}, R=HSP.R; if(!R) return null; const g={o,doc:where==='doc',b:hotelBody(R,Math.random()<.5?1:0,['jeans','tee_jeans','polo','ankara','iro_buba','kaftan'],false)}; if(!g.b){ setTimeout(()=>{ o.here=true; },1500); return o; }   // (the people are still on their way: the work goes on)
   const M=R.marks, a=R.nearFree(...(g.doc?[M.in.x,M.in.z]:[M.spawn.x,M.spawn.z])), t=g.doc?R.nearFree(M.doc_go.x,M.doc_go.z):R.nearFree(M.desk.x,M.desk.z); hotelPut(g,a); g.way=hotelPath(R,a,t); R.call.push(g); return o; }
 function hspCalls(R,dt){ for(const g of [...R.call]){ const r=g.b.root; if(g.o.away&&!g.go){ g.go=1; g.o.here=false; g.way=hotelPath(R,r.position,R.nearFree(R.marks.exit.x,R.marks.exit.z)); } const end=hotelStep(g,dt,1.5); if(!end) continue; if(g.go){ g.b.mixer.stopAllAction(); r.removeFromParent(); const i=R.folk.indexOf(g.b); if(i>=0) R.folk.splice(i,1); R.call.splice(R.call.indexOf(g),1); } else { if(!g.o.here){ g.o.here=true; phoneBeep(1046,.12,.15); } r.rotation.y=lerpA(r.rotation.y,g.doc?Math.PI/2:Math.PI,Math.min(1,dt*6)); } } }
-function hspGuide(){ const g=HSP.J.guide(), m=g&&HSP.R.marks[g.to]; return m&&Math.hypot(m.x-player.x,m.z-player.z)>.9?{m,txt:g.txt}:null; }
+function hspGuide(){ if(HWK.on){ if(HL.act) return null; const M=HSP.R.marks, d=m=>Math.hypot(m.x-player.x,m.z-player.z); return {m:d(M.exit)<d(M.exit_2)?M.exit:M.exit_2,txt:'WAY OUT'}; } const g=HSP.J.guide(), m=g&&HSP.R.marks[g.to]; return m&&Math.hypot(m.x-player.x,m.z-player.z)>.9?{m,txt:g.txt}:null; }
 // the clothes: the nurse uniform comes with the job, the white coat from the laboratory up. You wear them when a shift starts; your own clothes come back outside (they wait in WKIT, like the hotel's)
 function hspWear(){ const J=HSP.J, me=J.me, id=WARD.cur; if(!hero||!hero.cObj||WARD.busy) return; const C=isV2(id)?V2.casts[id]:null, outs=C&&C.meta&&C.meta.outfits; if(!outs) return; const keep=()=>{ try{ if(WKIT.on) localStorage.setItem('naija-workwear',JSON.stringify(WKIT.on)); else localStorage.removeItem('naija-workwear'); }catch(e){} };
   if(me&&me.on){ const add=['nurse',...(me.p>=HSX.DOCTOR?['doctor']:[])].filter(k=>!LIFE.own.includes(k)&&outs.some(o=>o.id===k)); if(add.length){ LIFE.own.push(...add); lifeSave(true); toast(add.includes('doctor')?'🥼 Your white coat is in your wardrobe.':'🩺 Your nurse uniform is in your wardrobe. You wear it at work, and outside too if you like.',4.5); } }
@@ -15382,7 +15397,7 @@ function hspTray(){ const on=mode==='interior'&&HSP.R===ROOM&&HSP.J.W.on&&!!HSP.
 // the ambulance that stands before the EMERGENCY door
 function hspAmb(g){ const a=g.userData.amb; if(a) whenModel('v_ambulance',M=>{ const q=new THREE.Group(), lo=hspLite()&&M.geo1, o=new THREE.Mesh(lo?M.geo1:M.geo,lo?M.mat1||M.mat:M.mat); q.add(o); q.position.set(a.x,a.y,a.z); q.rotation.y=a.ry; o.layers.set(1); o.castShadow=Q.shadows; g.add(q); g.amb=q; }); }
 // ---- every picture: the work, the clothes, and the signs outside (made when you come near, so a phone far away carries nothing)
-function hspTick(dt){ HSP.J.tick(dt); hspWear(); hspTray(); if((HSP.t-=dt)>0) return; HSP.t=.5; const p=mode==='drive'&&drive.v?drive.v:player; for(const s of HSP.sites) if(s){ const near=mode!=='interior'&&Math.hypot(s.x-p.x,s.z-p.z)<Math.min(Q.draw,260);
+function hspTick(dt){ HSP.J.tick(dt); hspWakeTick(dt); hspWear(); hspTray(); if((HSP.t-=dt)>0) return; HSP.t=.5; const p=mode==='drive'&&drive.v?drive.v:player; for(const s of HSP.sites) if(s){ const near=mode!=='interior'&&Math.hypot(s.x-p.x,s.z-p.z)<Math.min(Q.draw,260);
     if(near&&!s.g&&!s.bad) try{ const g=s.g=hspKit().front(s.i,s.o); g.position.set(s.b.cx,groundY(s.x,s.z),s.b.cz); g.rotation.y=s.ry; g.traverse(o=>{ o.layers.set(1); if(o.isMesh) o.castShadow=Q.shadows; }); scene.add(g); hspAmb(g);  }catch(e){ s.bad=1; console.warn('hospital signs',e); } if(s.g) s.g.visible=near; } }
 
 // the security officer among the works (the work itself: guardjob.js)
@@ -16495,7 +16510,7 @@ BAGX=createBag({THREE,mapPlace:p=>{ PLACES.push(p); mapView.stat=null; }, solid:
   walkTo:(x,z)=>{ if(ARMS.cur!=='fists') selectWeapon('fists'); FWALK.go={x,z,t:0,max:2.6,sp:WALK_V,d:9}; }, walkingTo:()=>!!FWALK.go, moving:()=>player.speed>.7||FIGHT.ko||!!RIDE.v, stopWalk:()=>{ FWALK.go=null; }, stay:(x,z,dt)=>{ const k=1-Math.exp(-12*dt); player.x+=(x-player.x)*k; player.z+=(z-player.z)*k; rig.root.position.x=player.x; rig.root.position.z=player.z; }, face:(y,dt)=>{ player.yaw=lerpA(player.yaw,y,1-Math.exp(-10*dt)); }, look:(y,dt)=>{ camState.yaw=lerpA(camState.yaw,y,1-Math.exp(-3.5*dt)); },
   low:Q===QUAL.low,moves:createFarmBody,naira,short:nairaShort,toast,beep:(f,d,v)=>phoneBeep(f,d,v),world:scene,scene:()=>mode==='interior'&&ROOM?ROOM.scene:scene,floor:(x,z,y)=>mode==='interior'?y:walkY(x,z,y),
   send:o=>!!(ON&&ON.signedIn&&ON.send(o)), signed:()=>!!(ON&&ON.signedIn), signIn:()=>{ if(ON) ON.openPanel(); }, bank:()=>CASH.n, sync:()=>lifeSave(true), started:()=>started&&!busy, walking:()=>mode==='walk', outside:()=>mode!=='interior',
-  can:()=>started&&!busy&&(mode==='walk'||mode==='interior'), button:()=>started&&!busy&&(mode==='walk'||mode==='interior')&&!mapView.isOpen, others0:()=>{ closeMenu(); closePhone(); closeWard(); }, player:()=>({x:player.x,z:player.z}),
+  can:()=>started&&!busy&&(mode==='walk'||mode==='interior'), button:()=>!HWK.on&&started&&!busy&&(mode==='walk'||mode==='interior')&&!mapView.isOpen, others0:()=>{ closeMenu(); closePhone(); closeWard(); }, player:()=>({x:player.x,z:player.z}),
   body:()=>hero&&(mode==='walk'||mode==='interior')?{root:hero.cObj,key:WARD.cur+':'+fitOf(WARD.cur)}:null, others:bagFolk, seller:()=>hasJob('seller')&&!!(GOLDS&&GOLDS.joined()),
   me:sp=>{ if(!hero||(mode!=='walk'&&mode!=='interior')) return null; if(sp){ hero.still=0; hero.fid=null; } if(bagMe.o!==hero.cObj){ bagMe.o=hero.cObj; bagMe.D=homeInfo(); } return {obj:hero.cObj,D:bagMe.D,rest:hero.rest,yaw:player.yaw,y:player.y}; },
   other:id=>{ const R=bagFolk().find(q=>q.id===id), b=R?manBodyOf(R):null; if(b) b.whole=/^on_spray/.test(R.cn||''); return b; },
@@ -16787,7 +16802,7 @@ function setupDance(R){ R.isClub=true; R.music=['afrobeats','amapiano','street']
   fillRoom(R); R.spot(M.exit,'Go back outside',()=>leaveRoom(DS_DOOR),1.5); R.spot(M.ring,'Take the floor 🔥',()=>DNC&&DNC.floorMenu(),2.6); if(DNC&&DNC.movesOn) R.spot(M.learn,'Teach a move to another dancer',()=>DNC&&DNC.teachMenu(),1.7); R.spot(M.board,'Top dancers of the week',()=>DNC&&DNC.topMenu(),1.5);
   let fT=0; R.tick=dt=>{ if(!R.filled&&(fT-=dt)<0){ fT=1; fillRoom(R); } show.tick(dt,DSX.bpm); dsCrowd(dt,DSX.in); }; }
 DNC=createDance({THREE,naira,toast,big:(a,b)=>bigMsg(a,'rankup',b),beep:(f,d,v)=>phoneBeep(f,d,v),send:o=>!!(ON&&ON.signedIn&&ON.send(o)),signed:()=>!!(ON&&ON.signedIn),signIn:()=>{ if(ON) ON.openPanel(); },pid:()=>ON?ON.myId:-1,touch:()=>touchUI||isTouch,sound:()=>SND,
-  can:()=>started&&!busy&&(mode==='walk'||mode==='interior')&&!HL.act,button:()=>started&&!busy&&(mode==='walk'||mode==='interior')&&!mapView.isOpen,closeAll:()=>{ closeMenu(); closePhone(); closeWard(); if(BAGX) BAGX.close(); },menu:openMenu,closeMenu,
+  can:()=>!HWK.on&&started&&!busy&&(mode==='walk'||mode==='interior')&&!HL.act,button:()=>!HWK.on&&started&&!busy&&(mode==='walk'||mode==='interior')&&!mapView.isOpen,closeAll:()=>{ closeMenu(); closePhone(); closeWard(); if(BAGX) BAGX.close(); },menu:openMenu,closeMenu,
   ready:i=>i<3||!!V8N[i-3],began:()=>hero&&hero.ov&&hero.ov.dq||0,dancers:()=>{ if(!ON||!ON.signedIn||!ON.nearby) return []; const L=[]; for(const q of ON.nearby()){ if(q.v||!q.q||!/^d\d+$/.test(q.a)) continue; q.d=Math.hypot(q.x-player.x,q.z-player.z); if(q.d<14&&Math.abs(q.y-player.y)<3) L.push(q); } return L; },play:dsPlay,stop:()=>{ if(dsEmote()>=0) heroEnd(); },dancing:dsEmote,venue:()=>dsHall()?{hall:true}:mode==='walk'&&dsDist()<28?{hall:false}:null,nearby:(r=16)=>ON&&ON.nearby?ON.nearby().filter(q=>!q.v&&Math.hypot(q.x-player.x,q.z-player.z)<r).slice(0,6):[],
   place:i=>{ const q=dsSlot(i); if(CARRY.p) carryDrop(true); if(ARMS.cur!=='fists') selectWeapon('fists'); Object.assign(player,{x:q.x,y:q.y,z:q.z,yaw:q.yaw,speed:0}); rig.root.position.set(q.x,q.y,q.z); camState.yaw=q.yaw+Math.PI; camState.pitch=.13; camState.last=T0; if(document.pointerLockElement) document.exitPointerLock(); },
   // the last dancer goes down to the people when the next one comes up
@@ -17003,7 +17018,7 @@ try{ PPL=createPeople({ look:chatSkin, integ:(b,n)=>integOf(b,n), bank:()=>BKJ.J
   jobWord:jb=>{ const big=jobLabel(jb||''), J=jobOf(String(jb||'').split(':')[0]); return big||(J?J.n||J.name||'':''); }, job:i=>{ const jb=ON?ON.jobOf(i):'', big=jobLabel(jb), J=jobOf(jb.split(':')[0]); return big||(J?J.n||J.name||'':''); }, opening:()=>{ closePhone(); if(ON) ON.closeChat(); if(GCX&&GCX.open) GCX.close(); }, count:n=>{ if(PH) PH.event('dm',{n}); },
   typing:on=>{ if(on){ for(const k in K) K[k]=false; if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } } }); }catch(e){ console.warn('people',e); }
 // game news by email, the owner's messages, and the device you play on (src/news.js; the server keeps them: server/src/contacts.js)
-const cardFree=()=>{ if(!started||busy||CBW.on||GWR.on||mode==='enter'||HL.act||TWOB.open()||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||CBW.on&&CBW.sch||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; };   // nothing else is going on: a card may open, he may dance
+const cardFree=()=>{ if(!started||busy||HWK.on||FIGHT.dead||CBW.on||GWR.on||mode==='enter'||HL.act||TWOB.open()||!$('#rotate').hidden||!$('#hus').hidden||TCH.J.busy()||TCH.J.S.done||CBW.on&&CBW.sch||mapView.isOpen||(PPL&&PPL.open)||(TALKX&&TALKX.on)||(LIVEX&&LIVEX.open)||(GCX&&GCX.open)||MENU.open||PHONE.open||(!isTouch&&mode==='drive')||!$('#onlinePanel').hidden||!$('#settings').hidden) return false; return true; };   // nothing else is going on: a card may open, he may dance
 var NEWS=null; try{ NEWS=createNews({ send:o=>!!ON&&ON.send(o), toast, name:()=>ON&&ON.myName||'', daily:()=>CRAFT?CRAFT.get('gift'):false, signed:()=>!!(ON&&ON.signedIn), device:()=>liveBeat.kind(), wait:90e3,
   free:()=>cardFree()&&![HTL,BNC,STOJ,HSP,GRD,DSK].some(w=>w.J&&w.J.W.on)&&!NNY.J.busy()&&!(CBW.on&&!CBW.sent),   // (a letter waits until your shift is over)
   seen:()=>{ if(document.pointerLockElement) try{ document.exitPointerLock(); }catch(e){} } }); }catch(e){ console.warn('news',e); }
